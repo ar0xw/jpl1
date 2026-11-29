@@ -1,0 +1,453 @@
+﻿num,category_name,indonesian,kanji,kana,romaji,example,example_kana,example_id
+1,Kata Sifat (形容詞),Cantik / Bersih,綺麗,きれい,kirei,綺麗な人,きれいなひと,Orang yang cantik
+2,Kata Sifat (形容詞),Tampan,ハンサム,ハンサム,hansamu,ハンサムな人,ハンサムなひと,Orang yang tampan
+3,Kata Sifat (形容詞),Baik Hati / Ramah,親切,しんせつ,shinsetsu,親切な人,しんせつなひと,Orang yang ramah/baik hati
+4,Kata Sifat (形容詞),Sehat / Bersemangat,元気,げんき,genki,元気な人,げんきなひと,Orang yang sehat
+5,Kata Sifat (形容詞),Terkenal,有名,ゆうめい,yuumei,有名な山,ゆうめいなやま,Gunung yang terkenal
+6,Kata Sifat (形容詞),Ramai,賑やか,にぎやか,nigiyaka,賑やかな町,にぎやかなまち,Kota yang ramai
+7,Kata Sifat (形容詞),Tenang / Sepi,静か,しずか,shizuka,静かな町,しずかなまち,Kota yang tenang/sepi
+8,Kata Sifat (形容詞),Gembira / Menyenangkan,楽しい,たのしい,tanoshii,楽しいパーティー,たのしいパーティー,Pesta yang menyenangkan
+9,Kata Sifat (形容詞),Besar,大きい,おおきい,ookii,大きい鞄,おおきいかばん,Tas yang besar
+10,Kata Sifat (形容詞),Kecil,小さい,ちいさい,chiisai,小さい鞄,ちいさいかばん,Tas yang kecil
+11,Kata Sifat (形容詞),Baru,新しい,あたらしい,atarashii,新しい本,あたらしいほん,Buku yang baru
+12,Kata Sifat (形容詞),Lama / Kuno,古い,ふるい,furui,古い本,ふるいほん,Buku yang lama
+13,Kata Sifat (形容詞),Bagus / Baik,良い,いい,ii,いい成績,いいせいせき,Nilai/prestasi yang bagus
+14,Kata Sifat (形容詞),Jelek / Buruk,悪い,わるい,warui,悪い成績,わるいせいせき,Nilai/prestasi yang jelek
+15,Kata Sifat (形容詞),Panas (Suhu),暑い,あつい,atsui,暑い国,あついくに,Negara yang berhawa panas
+16,Kata Sifat (形容詞),Dingin (Suhu),寒い,さむい,samui,寒い部屋,さむいへや,Kamar yang dingin
+17,Kata Sifat (形容詞),Panas (Benda),熱い,あつい,atsui,熱いお茶,あついおちゃ,Teh yang panas
+18,Kata Sifat (形容詞),Dingin (Benda),冷たい,つめたい,tsumetai,冷たいジュース,つめたいジュース,Jus yang dingin
+19,Kata Sifat (形容詞),Mudah,易しい,やさしい,yasashii,易しい問題,やさしいもんだい,Soal yang mudah
+20,Kata Sifat (形容詞),Sulit,難しい,むずかしい,muzukashii,難しい問題,むずかしいもんだい,Soal yang sulit
+21,Kata Sifat (形容詞),Tinggi,高い,たかい,takai,高い山,たかいやま,Gunung yang tinggi
+22,Kata Sifat (形容詞),Rendah,低い,ひくい,hikui,低い山,ひくいやま,Gunung yang rendah
+23,Kata Sifat (形容詞),Mahal,高い,たかい,takai,高いシャツ,たかいシャツ,Kemeja yang mahal
+24,Kata Sifat (形容詞),Murah,安い,やすい,yasui,安いシャツ,やすいシャツ,Kemeja yang murah
+25,Kata Sifat (形容詞),Menarik,面白い,おもしろい,omoshiroi,面白い番組,おもしろいばんぐみ,Acara TV yang menarik
+26,Kata Sifat (形容詞),Membosankan,詰まらない,つまらない,tsumaranai,詰まらない番組,つまらないばんぐみ,Acara TV yang membosankan
+27,Kata Sifat (形容詞),Enak / Lezat,美味しい,おいしい,oishii,美味しい料理,おいしいりょうり,Masakan yang lezat
+28,Kata Sifat (形容詞),Hambar / Tidak Enak,不味い,まずい,mazui,不味い料理,まずいりょうり,Masakan yang tidak enak
+29,Kata Sifat (形容詞),Putih,白い,しろい,shiroi,白いペン,しろいペン,Pena yang putih
+30,Kata Sifat (形容詞),Hitam,黒い,くろい,kuroi,黒い鉛筆,くろいえんぴつ,Pensil yang hitam
+31,Kata Sifat (形容詞),Merah,赤い,あかい,akai,赤いマーカー,あかいマーカー,Spidol yang merah
+32,Kata Sifat (形容詞),Biru,青い,あおい,aoi,青いボールペン,あおいボールペン,Pulpen yang biru
+33,Kata Sifat (形容詞),Suka,好き,すき,suki,好きな物,すきなもの,Benda/hal yang disukai
+34,Kata Sifat (形容詞),Benci / Tidak Suka,嫌い,きらい,kirai,嫌いな物,きらいなもの,Benda/hal yang dibenci
+35,Kata Sifat (形容詞),Pandai / Mahir,上手,じょうず,jouzu,上手な歌,じょうずなうた,Nyanyian yang pandai/merdu
+36,Kata Sifat (形容詞),Bodoh / Kurang Mahir,下手,へた,heta,下手な歌,へたなうた,Nyanyian yang belum mahir
+37,Kata Sifat (形容詞),Dekat,近い,ちかい,chikai,近いうち,ちかいうち,Rumah yang dekat
+38,Kata Sifat (形容詞),Jauh,遠い,とおい,tooi,遠いうち,とおいうち,Rumah yang jauh
+39,Kata Sifat (形容詞),Cepat,速い,はやい,hayai,速い乗り物,はやいのりもの,Kendaraan yang cepat
+40,Kata Sifat (形容詞),Lambat,遅い,おそい,osoi,遅い乗り物,おそいのりもの,Kendaraan yang lambat
+41,Kata Sifat (形容詞),Banyak,多い,おおい,ooi,人が多い所,ひとがおおいところ,Tempat yang banyak orang
+42,Kata Sifat (形容詞),Sedikit,少ない,すくない,sukunai,人が少ない所,ひとがすくないところ,Tempat yang sedikit orang
+43,Kata Sifat (形容詞),Hangat,暖かい,あたたかい,atatakai,暖かい部屋,あたたかいへや,Kamar yang hangat
+44,Kata Sifat (形容詞),Sejuk,涼しい,すずしい,suzushii,涼しい部屋,すずしいへや,Kamar yang sejuk
+45,Kata Sifat (形容詞),Panjang,長い,ながい,nagai,長い鉛筆,ながいえんぴつ,Pensil yang panjang
+46,Kata Sifat (形容詞),Pendek,短い,みじかい,mijikai,短い鉛筆,みじかいえんぴつ,Pensil yang pendek
+47,Kata Sifat (形容詞),Berat,重い,おもい,omoi,重い鞄,おもいかばん,Tas yang berat
+48,Kata Sifat (形容詞),Ringan,軽い,かるい,karui,軽い鞄,かるいかばん,Tas yang ringan
+49,Kata Sifat (形容詞),Manis,甘い,あまい,amai,甘いお菓子,あまいおかし,Kue/camilan yang manis
+50,Kata Sifat (形容詞),Pedas,辛い,からい,karai,辛い食べ物,からいたべもの,Makanan yang pedas
+51,Kata Sifat (形容詞),Senggang / Luang,暇,ひま,hima,暇な人,ひまなひと,Orang yang senggang/ada waktu
+52,Kata Sifat (形容詞),Sibuk,忙しい,いそがしい,isogashii,忙しい人,いそがしいひと,Orang yang sibuk
+53,Kata Sifat (形容詞),Muda,若い,わかい,wakai,若い人,わかいひと,Orang yang muda
+54,Kata Sifat (形容詞),Tua / Lebih Tua,年上,としうえ,toshiue,年上の人,としうえのひと,Orang yang lebih tua
+55,Kata Sifat (形容詞),Penting / Berharga,大切,たいせつ,taisetsu,大切な物,たいせつなもの,Benda yang berharga/penting
+56,Kata Sifat (形容詞),Ingin / Mau,欲しい,ほしい,hoshii,欲しいカメラ,ほしいカメラ,Kamera yang diinginkan
+57,Kata Sifat (形容詞),Terang,明るい,あかるい,akarui,明るい部屋,あかるいへや,Kamar yang terang
+58,Kata Sifat (形容詞),Gelap,暗い,くらい,kurai,暗い部屋,くらいへや,Kamar yang gelap
+59,Kata Sifat (形容詞),Luas,広い,ひろい,hiroi,広い部屋,ひろいへや,Kamar yang luas
+60,Kata Sifat (形容詞),Sempit,狭い,せまい,semai,狭い部屋,せまいへや,Kamar yang sempit
+61,Kata Sifat (形容詞),Praktis,便利,べんり,benri,便利な電卓,べんりなでんたく,Kalkulator yang praktis
+62,Kata Sifat (形容詞),Tidak Praktis,不便,ふべん,fuben,不便な方法,ふべんなほうほう,Cara yang tidak praktis
+63,Kata Sifat (形容詞),Sederhana / Mudah,簡単,かんたん,kantan,簡単なカメラ,かんたんなカメラ,Kamera yang sederhana/mudah
+64,Kata Sifat (形容詞),Rumit,複雑,ふくざつ,fukuzatsu,複雑なカメラ,ふくざつなカメラ,Kamera yang rumit
+65,Kata Sifat (形容詞),Tinggi (Badan),背が高い,せがたかい,se ga takai,背が高い人,せがたかいひと,Orang yang berbadan tinggi
+66,Kata Sifat (形容詞),Pendek (Badan),背が低い,せがひくい,se ga hikui,背が低い人,せがひくいひと,Orang yang berbadan pendek
+67,Kata Sifat (形容詞),Berbahaya,危ない,あぶない,abunai,危ない所,あぶないところ,Tempat yang berbahaya
+68,Kata Sifat (形容詞),Senang / Bahagia,嬉しい,うれしい,ureshii,嬉しい気持ち,うれしいきもち,Perasaan yang gembira/senang
+69,Kata Sifat (形容詞),Sedih,悲しい,かなしい,kanashii,悲しい気持ち,かなしいきもち,Perasaan yang sedih
+70,Kata Sifat (形容詞),Kesepian,寂しい,さびしい,sabishii,寂しい気持ち,さびしいきもち,Perasaan yang kesepian
+71,Kata Sifat (形容詞),Mengantuk,眠い,ねむい,nemui,眠い時間,ねむいじかん,Waktu yang mengantuk
+1,Kata Kerja (動詞),Bangun Tidur,起きる,おきる,okiru,朝６時に起きる,あさろくじにおきる,Bangun jam 6 pagi
+2,Kata Kerja (動詞),Tidur,寝る,ねる,neru,夜１１時に寝る,よるじゅういちじにねる,Tidur jam 11 malam
+3,Kata Kerja (動詞),Bekerja,働く,はたらく,hataraku,会社で働く,かいしゃではたらく,Bekerja di perusahaan
+4,Kata Kerja (動詞),Istirahat / Libur,休む,やすむ,yasumu,少し休む,すこしやすむ,Istirahat sebentar
+5,Kata Kerja (動詞),Belajar,勉強する,べんきょうする,benkyou suru,日本語を勉強する,にほんごをべんきょうする,Belajar bahasa Jepang
+6,Kata Kerja (動詞),Pergi,行く,いく,iku,東京へ行く,とうきょうへいく,Pergi ke Tokyo
+7,Kata Kerja (動詞),Datang,来る,くる,kuru,日本へ来る,にほんへくる,Datang ke Jepang
+8,Kata Kerja (動詞),Pulang,帰る,かえる,kaeru,うちへ帰る,うちへかえる,Pulang ke rumah
+9,Kata Kerja (動詞),Makan,食べる,たべる,taberu,ご飯を食べる,ごはんをたべる,Makan nasi
+10,Kata Kerja (動詞),Minum,飲む,のむ,nomu,水を飲む,みずをのむ,Minum air
+11,Kata Kerja (動詞),Menghisap (Rokok),吸う,すう,suu,たばこを吸う,たばこをすう,Merokok
+12,Kata Kerja (動詞),Membaca,読む,よむ,yomu,本を読む,ほんをよむ,Membaca buku
+13,Kata Kerja (動詞),Melihat / Menonton,見る,みる,miru,テレビを見る,テレビをみる,Menonton TV
+14,Kata Kerja (動詞),Mendengar,聞く,きく,kiku,ラジオを聞く,ラジオをきく,Mendengarkan radio
+15,Kata Kerja (動詞),Menulis,書く,かく,kaku,手紙を書く,てがみをかく,Menulis surat
+16,Kata Kerja (動詞),Membeli,買う,かう,kau,パンを買う,パンをかう,Membeli roti
+17,Kata Kerja (動詞),Memotret / Mengambil Gambar,撮る,とる,toru,写真を撮る,しゃしんをとる,Mengambil foto
+18,Kata Kerja (動詞),Praktek / Magang,実習する,じっしゅうする,jisshuu suru,工場で実習する,こうじょうでじっしゅうする,Praktek di pabrik
+19,Kata Kerja (動詞),Bermain Pingpong,ピンポンする,ピンポンする,pinpon suru,友達とピンポンする,ともだちとピンポンする,Bermain pingpong dengan teman
+20,Kata Kerja (動詞),Memulai,始める,はじめる,hajimeru,授業を始める,じゅぎょうをはじめる,Memulai pelajaran
+21,Kata Kerja (動詞),Selesai / Berakhir,終わる,おわる,owaru,仕事が終わる,しごとがおわる,Pekerjaan selesai
+22,Kata Kerja (動詞),Memerlukan (Waktu / Biaya),掛かる,かかる,kakaru,時間が掛かる,じかんがかかる,Memerlukan waktu
+23,Kata Kerja (動詞),Memotong,切る,きる,kiru,リンゴを切る,リンゴをきる,Memotong apel
+24,Kata Kerja (動詞),Memperbaiki / Servis,修理する,しゅうりする,shuuri suru,車を修理する,くるまをしゅうりする,Memperbaiki mobil
+25,Kata Kerja (動詞),Memberi,上げる,あげる,ageru,プレゼントをあげる,プレゼントをあげる,Memberi hadiah
+26,Kata Kerja (動詞),Menerima,貰う,もらう,morau,プレゼントをもらう,プレゼントをもらう,Menerima hadiah
+27,Kata Kerja (動詞),Meminjamkan,貸す,かす,kasu,本を貸す,ほんをかす,Meminjamkan buku
+28,Kata Kerja (動詞),Meminjam,借りる,かりる,kariru,本を借りる,ほんをかりる,Meminjam buku
+29,Kata Kerja (動詞),Mengajarkan,教える,おしえる,oshieru,英語を教える,えいごをおしえる,Mengajar bahasa Inggris
+30,Kata Kerja (動詞),Belajar (dari orang),習う,ならう,narau,日本語を習う,にほんごをならう,Belajar bahasa Jepang
+31,Kata Kerja (動詞),Mengirim,送る,おくる,okuru,荷物を送る,にもつをおくる,Mengirim barang/paket
+32,Kata Kerja (動詞),Sampai / Tiba,着く,つく,tsuku,駅に着く,えきにつく,Tiba di stasiun
+33,Kata Kerja (動詞),Menelepon,掛ける,かける,kakeru,電話をかける,でんわをかける,Menelepon
+34,Kata Kerja (動詞),Bertemu,会う,あう,au,友達に会う,ともだちにあう,Bertemu teman
+35,Kata Kerja (動詞),Ada / Punya (Benda Mati),有る,ある,aru,車がある,くるまがある,Punya/ada mobil
+36,Kata Kerja (動詞),Mengerti / Paham,分かる,わかる,wakaru,日本語が分かる,にほんごがわかる,Mengerti bahasa Jepang
+37,Kata Kerja (動詞),Ada (Benda Hidup),居る,いる,iru,子供がいる,こどもがいる,Ada anak kecil
+38,Kata Kerja (動詞),Ada (Benda Mati),有る,ある,aru,机の上に本がある,つくえのうえにほんがある,Ada buku di atas meja
+39,Kata Kerja (動詞),Berada (Benda Hidup),居る,いる,iru,日本にいる,にほんにいる,Berada di Jepang
+40,Kata Kerja (動詞),Mencuci Pakaian,洗濯する,せんたくする,sentaku suru,服を洗濯する,ふくをせんたくする,Mencuci pakaian
+41,Kata Kerja (動詞),Membersihkan,掃除する,そうじする,souji suru,部屋を掃除する,へやをそうじする,Membersihkan kamar
+42,Kata Kerja (動詞),Membuat,作る,つくる,tsukuru,料理を作る,りょうりをつくる,Membuat masakan
+43,Kata Kerja (動詞),Mengirim (Surat) / Mengeluarkan,出す,だす,dasu,手紙を出す,てがみをだす,Mengirimkan surat
+44,Kata Kerja (動詞),Menukar / Mengganti,換える,かえる,kaeru,お金を換える,おかねをかえる,Menukar uang
+45,Kata Kerja (動詞),Bermain,遊ぶ,あそぶ,asobu,公園で遊ぶ,こうえんであそぶ,Bermain di taman
+46,Kata Kerja (動詞),Jalan-jalan / Berjalan Santai,散歩する,さんぽする,sanpo suru,公園を散歩する,こうえんをさんぽする,Jalan-jalan di taman
+47,Kata Kerja (動詞),Berbelanja,買い物する,かいものする,kaimono suru,デパートで買い物する,デパートでかいものする,Berbelanja di toserba
+48,Kata Kerja (動詞),Melancong / Berwisata,見物する,けんぶつする,kenbutsu suru,京都を見物する,きょうとをけんぶつする,Berwisata melihat Kyoto
+49,Kata Kerja (動詞),Meninjau / Studi Tur,見学する,けんがくする,kengaku suru,工場を見学する,こうじょうをけんがくする,Kunjungan studi di pabrik
+50,Kata Kerja (動詞),Menikah,結婚する,けっこんする,kekkon suru,彼女と結婚する,かのじょとけっこんする,Menikah dengannya
+51,Kata Kerja (動詞),Masuk,入る,はいる,hairu,部屋に入る,へやにはいる,Masuk ke kamar
+52,Kata Kerja (動詞),Keluar,出る,でる,deru,部屋を出る,へやをでる,Keluar dari kamar
+53,Kata Kerja (動詞),Berbicara,話す,はなす,hanasu,日本語で話す,にほんごではなす,Berbicara dalam bahasa Jepang
+54,Kata Kerja (動詞),Mengatakan / Berkata,言う,いう,iu,「ありがとう」と言う,「ありがとう」という,Mengatakan 'terima kasih'
+55,Kata Kerja (動詞),Menunggu,待つ,まつ,matsu,バスを待つ,バスをまつ,Menunggu bus
+56,Kata Kerja (動詞),Buru-buru / Cepat-cepat,急ぐ,いそぐ,isogu,急いで行く,いそいでいく,Pergi bergegas
+57,Kata Kerja (動詞),Memanggil,呼ぶ,よぶ,yobu,タクシーを呼ぶ,タクシーをよぶ,Memanggil taksi
+58,Kata Kerja (動詞),Memperlihatkan,見せる,みせる,miseru,写真を見せる,しゃしんをみせる,Memperlihatkan foto
+59,Kata Kerja (動詞),Memberitahu / Mengajar,教える,おしえる,oshieru,道を教える,みちをおしえる,Memberitahu jalan
+60,Kata Kerja (動詞),Mengingat / Menghafal,覚える,おぼえる,oboeru,単語を覚える,たんごをおぼえる,Menghafal kosakata
+61,Kata Kerja (動詞),Turun (Hujan / Salju),降る,ふる,furu,雨が降る,あめがふる,Hujan turun
+62,Kata Kerja (動詞),Mengambil,取る,とる,toru,塩を取る,しおをとる,Mengambilkan garam
+63,Kata Kerja (動詞),Berdiri,立つ,たつ,tatsu,席を立つ,せきをたつ,Berdiri dari kursi
+64,Kata Kerja (動詞),Duduk,座る,すわる,suwaru,椅子に座る,いすにすわる,Duduk di kursi
+65,Kata Kerja (動詞),Meletakkan / Menaruh,置く,おく,oku,机の上に置く,つくえのうえにおく,Menaruh di atas meja
+66,Kata Kerja (動詞),Membawa / Memegang,持つ,もつ,motsu,荷物を持つ,にもつをもつ,Membawa barang
+67,Kata Kerja (動詞),Menyalakan (Lampu/Alat),点ける,つける,tsukeru,電気をつける,でんきをつける,Menyalakan lampu
+68,Kata Kerja (動詞),Memadamkan / Mematikan,消す,けす,kesu,電気を消す,でんきをけす,Mematikan lampu
+69,Kata Kerja (動詞),Membuka,開ける,あける,akeru,ドアを開ける,ドアをあける,Membuka pintu
+70,Kata Kerja (動詞),Menutup,閉める,しめる,shimeru,ドアを閉める,ドアをしめる,Menutup pintu
+71,Kata Kerja (動詞),Membantu,手伝う,てつだう,tetsudau,仕事を手伝う,しごとをてつだう,Membantu pekerjaan
+72,Kata Kerja (動詞),Menggunakan / Memakai,使う,つかう,tsukau,箸を使う,はしをつかう,Menggunakan sumpit
+73,Kata Kerja (動詞),Tahu / Kenal,知る,しる,shiru,あの人を知る,あのひとをしる,Tahu/kenal orang itu
+74,Kata Kerja (動詞),Tinggal / Bermukim,住む,すむ,sumu,東京に住む,とうきょうにすむ,Tinggal di Tokyo
+75,Kata Kerja (動詞),Menjual,売る,うる,uru,車を売る,くるまをうる,Menjual mobil
+76,Kata Kerja (動詞),Memakai (Baju),着る,きる,kiru,シャツを着る,シャツをきる,Memakai kemeja
+77,Kata Kerja (動詞),Mengembalikan,返す,かえす,kaesu,本を返す,ほんをかえす,Mengembalikan buku
+78,Kata Kerja (動詞),Membayar,払う,はらう,harau,お金を払う,おかねをはらう,Membayar uang
+79,Kata Kerja (動詞),Naik (Kendaraan),乗る,のる,noru,電車に乗る,でんしゃにのる,Naik kereta listrik
+80,Kata Kerja (動詞),Turun (Kendaraan),降りる,おりる,oriru,電車を降りる,でんしゃをおりる,Turun dari kereta
+81,Kata Kerja (動詞),Berhenti,止まる,とまる,tomaru,車が止まる,くるまがとまる,Mobil berhenti
+82,Kata Kerja (動詞),Berjalan Kaki,歩く,あるく,aruku,歩いて行く,あるいていく,Pergi dengan jalan kaki
+83,Kata Kerja (動詞),Bermanfaat / Berguna,役に立つ,やくにたつ,yaku ni tatsu,役に立つ本,やくにたつほん,Buku yang bermanfaat
+84,Kata Kerja (動詞),Perlu / Membutuhkan,要る,いる,iru,ビザが要る,ビザがいる,Perlu visa
+85,Kata Kerja (動詞),Susah / Bingung / Mengalami Masalah,困る,こまる,komaru,道に迷って困る,みちにまよってこまる,Bingung tersesat jalan
+86,Kata Kerja (動詞),Menghilangkan,無くす,なくす,nakusu,鍵を無くす,かぎをなくす,Menghilangkan kunci
+87,Kata Kerja (動詞),Melepas (Pakaian/Sepatu),脱ぐ,ぬぐ,nugu,靴を脱ぐ,くつをぬぐ,Melepas sepatu
+88,Kata Kerja (動詞),Menyentuh,触る,さわる,sawaru,機械に触る,きかいにさわる,Menyentuh mesin
+89,Kata Kerja (動詞),Tertawa / Tersenyum,笑う,わらう,warau,大きな声で笑う,おおきなこえでわらう,Tertawa dengan suara keras
+90,Kata Kerja (動詞),Lupa,忘れる,わすれる,wasureru,宿題を忘れる,しゅくだいをわすれる,Lupa pekerjaan rumah
+91,Kata Kerja (動詞),Memasukkan,入れる,いれる,ireru,砂糖を入れる,さとうをいれる,Memasukkan gula
+92,Kata Kerja (動詞),Mengeluarkan,出す,だす,dasu,お金を出す,おかねをだす,Mengeluarkan uang
+93,Kata Kerja (動詞),Menghentikan,止める,とめる,tomeru,車を止める,くるまをとめる,Menghentikan mobil
+94,Kata Kerja (動詞),Khawatir / Cemas,心配する,しんぱいする,shinpai suru,家族を心配する,かぞくをしんぱいする,Mengkhawatirkan keluarga
+95,Kata Kerja (動詞),Berhati-hati,気をつける,きをつける,ki o tsukeru,車に気をつける,くるまにきをつける,Berhati-hati pada mobil
+96,Kata Kerja (動詞),Membawa Pergi,持っていく,もっていく,motte iku,傘を持っていく,かさをもっていく,Membawa payung pergi
+97,Kata Kerja (動詞),Membawa Datang,持って来る,もってくる,motte kuru,書類を持って来る,しょるいをもってくる,Membawa dokumen kemari
+98,Kata Kerja (動詞),Sembuh (Penyakit),治る,なおる,naoru,風邪が治る,かぜがなおる,Flu sembuh
+99,Kata Kerja (動詞),Memperbaiki / Membetulkan,直す,なおす,naosu,時計を直す,とけいをなおす,Membetulkan jam
+100,Kata Kerja (動詞),Bermain (Alat Musik Petik/Tuts),弾く,ひく,hiku,ピアノを弾く,ピアノをひく,Bermain piano
+101,Kata Kerja (動詞),Menyanyi,歌う,うたう,utau,歌を歌う,うたをうたう,Menyanyikan lagu
+102,Kata Kerja (動詞),Berenang,泳ぐ,およぐ,oyogu,プールで泳ぐ,プールでおよぐ,Berenang di kolam renang
+103,Kata Kerja (動詞),Menyetir / Mengemudi,運転する,うんてんする,unten suru,車を運転する,くるまをうんてんする,Menyetir mobil
+104,Kata Kerja (動詞),Meminjam,借りる,かりる,kariru,傘を借りる,かさをかりる,Meminjam payung
+105,Kata Kerja (動詞),Mencuci (Wajah/Tangan),洗う,あらう,arau,手を洗う,てをあらう,Mencuci tangan
+106,Kata Kerja (動詞),Mandi / Mengguyur,浴びる,あびる,abiru,シャワーを浴びる,シャワーをあびる,Mandi shower
+107,Kata Kerja (動詞),Meninggalkan Rumah / Pergi Keluar,出かける,でかける,dekakeru,友達と出かける,ともだちとでかける,Pergi keluar bersama teman
+108,Kata Kerja (動詞),Mengetuk (Pintu),ノックする,ノックする,nokku suru,ドアをノックする,ドアをノックする,Mengetuk pintu
+109,Kata Kerja (動詞),Rusak,故障する,こしょうする,koshou suru,機械が故障する,きかいがこしょうする,Mesin rusak
+110,Kata Kerja (動詞),Bertanya / Mendengar,聞く,きく,kiku,先生に聞く,せんせいにきく,Bertanya kepada guru
+111,Kata Kerja (動詞),Menginap,泊まる,とまる,tomaru,ホテルに泊まる,ホテルにとまる,Menginap di hotel
+112,Kata Kerja (動詞),Berhenti / Berhenti Kerja,辞める,やめる,yameru,仕事を辞める,しごとをやめる,Berhenti bekerja
+113,Kata Kerja (動詞),Mengira / Berpikir,思う,おもう,omou,そう思う,そうおもう,Berpikir begitu
+114,Kata Kerja (動詞),Menyeberang,渡る,わたる,wataru,橋を渡る,はしをわたる,Menyeberangi jembatan
+115,Kata Kerja (動詞),Belok,曲がる,まがる,magaru,右へ曲がる,みぎへまがる,Belok ke kanan
+116,Kata Kerja (動詞),Memperhatikan / Waspada,注意する,ちゅういする,chuui suru,車に注意する,くるまにちゅういする,Memperhatikan kendaraan
+117,Kata Kerja (動詞),Ganti Kendaraan,乗り換える,のりかえる,norikaeru,電車を乗り換える,でんしゃをのりかえる,Ganti kereta
+118,Kata Kerja (動詞),Lahir,生まれる,うまれる,umareru,日本で生まれる,にほんでうまれる,Lahir di Jepang
+119,Kata Kerja (動詞),Bertanya,質問する,しつもんする,shitsumon suru,先生に質問する,せんせいにしつもんする,Mengajukan pertanyaan pada guru
+120,Kata Kerja (動詞),Menggambar / Melukis,描く,かく,kaku,絵を描く,えをかく,Melukis gambar
+121,Kata Kerja (動詞),Merakit,組み立てる,くみたてる,kumitateru,家具を組み立てる,かぐをくみたてる,Merakit perabot
+122,Kata Kerja (動詞),Membongkar,分解する,ぶんかいする,bunkai suru,機械を分解する,きかいをぶんかいする,Membongkar mesin
+123,Kata Kerja (動詞),Menjelaskan,説明する,せつめいする,setsumei suru,使い方を説明する,つかいかたをせつめいする,Menjelaskan cara penggunaan
+124,Kata Kerja (動詞),Memeriksa / Mencari Tahu,調べる,しらべる,shiraberu,辞書で調べる,じしょでしらべる,Mencari di kamus
+125,Kata Kerja (動詞),Berpikir,考える,かんがえる,kangaeru,よく考える,よくかんがえる,Berpikir baik-baik
+126,Kata Kerja (動詞),Bergerak,動く,うごく,ugoku,機械が動く,きかいがうごく,Mesin bergerak
+127,Kata Kerja (動詞),Menekan / Mendorong,押す,おす,osu,ボタンを押す,ボタンをおす,Menekan tombol
+128,Kata Kerja (動詞),Menarik,引く,ひく,hiku,綱を引く,つなをひく,Menarik tali
+129,Kata Kerja (動詞),Menyala (Lampu/Listrik),点く,つく,tsuku,電気がつく,でんきがつく,Lampu menyala
+130,Kata Kerja (動詞),Padam / Mati (Lampu/Listrik),消える,きえる,kieru,電気が消える,でんきがきえる,Lampu padam
+131,Kata Kerja (動詞),Kelihatan / Terlihat,見える,みえる,mieru,富士山が見える,ふじさんがみえる,Gunung Fuji terlihat
+132,Kata Kerja (動詞),Kedengaran / Terdengar,聞こえる,きこえる,kikoeru,音が聞こえる,おとがきこえる,Suara terdengar
+133,Kata Kerja (動詞),Jadi / Selesai / Bisa,出来る,できる,dekiru,ビルができる,ビルができる,Gedung selesai dibangun
+134,Kata Kerja (動詞),Menyetel / Mengeset / Menyesuaikan,調節する,ちょうせつする,chousetsu suru,音量を調節する,おんりょうをちょうせつする,Menyetel volume suara
+135,Kata Kerja (動詞),Mengoperasikan (Mesin),操作する,そうさする,sousa suru,機械を操作する,きかいをそうさする,Mengoperasikan mesin
+136,Kata Kerja (動詞),Makan / Bersantap,食事する,しょくじする,shokuji suru,家族と食事する,かぞくとしょくじする,Makan bersama keluarga
+137,Kata Kerja (動詞),Meninggal Dunia / Mati,死ぬ,しぬ,shinu,ペットが死ぬ,ペットがしぬ,Hewan peliharaan mati
+1,Kata Benda (名詞),Dunia,世界,せかい,sekai,世界の国,せかいのくに,Negara-negara di dunia
+2,Kata Benda (名詞),Asia,アジア,アジア,ajia,アジアの国,アジアのくに,Negara Asia
+3,Kata Benda (名詞),Eropa,ヨーロッパ,ヨーロッパ,yo-roppa,ヨーロッパ旅行,ヨーロッパりょこう,Wisata ke Eropa
+4,Kata Benda (名詞),Afrika,アフリカ,アフリカ,afurika,アフリカ大陸,アフリカたいりく,Benua Afrika
+5,Kata Benda (名詞),Jepang,日本,にほん,nihon,日本の文化,にほんのぶんか,Budaya Jepang
+6,Kata Benda (名詞),Indonesia,インドネシア,インドネシア,indoneshia,インドネシア人,インドネシアじん,Orang Indonesia
+7,Kata Benda (名詞),China / Tiongkok,中国,ちゅうごく,chuugoku,中国語,ちゅうごくご,Bahasa Mandarin
+8,Kata Benda (名詞),Korea Selatan,韓国,かんこく,kankoku,韓国料理,かんこくりょうり,Masakan Korea
+9,Kata Benda (名詞),Malaysia,マレーシア,マレーシア,mare-shia,マレーシアから来た,マレーシアからきた,Datang dari Malaysia
+10,Kata Benda (名詞),Thailand,タイ,タイ,tai,タイ料理,タイりょうり,Masakan Thailand
+11,Kata Benda (名詞),Filipina,フィリピン,フィリピン,firipin,フィリピンの島,フィリピンのしま,Kepulauan Filipina
+12,Kata Benda (名詞),Vietnam,ベトナム,ベトナム,betonamu,ベトナムコーヒー,ベトナムコーヒー,Kopi Vietnam
+13,Kata Benda (名詞),Singapura,シンガポール,シンガポール,shingapo-ru,シンガポールの街,シンガポールのまち,Kota Singapura
+14,Kata Benda (名詞),Brunei,ブルネイ,ブルネイ,burunei,ブルネイ王国,ブルネイおうこく,Kerajaan Brunei
+15,Kata Benda (名詞),Hongkong,香港,ホンコン,honkon,香港の夜景,ホンコンのやけい,Pemandangan malam Hong Kong
+16,Kata Benda (名詞),India,インド,インド,indo,インドカレー,インドカレー,Kari India
+17,Kata Benda (名詞),Arab Saudi,サウジアラビア,サウジアラビア,saujiarabia,サウジアラビアの砂漠,サウジアラビアのさばく,Gurun Arab Saudi
+18,Kata Benda (名詞),Australia,オーストラリア,オーストラリア,o-sutoraria,オーストラリア旅行,オーストラリアりょこう,Wisata ke Australia
+19,Kata Benda (名詞),Inggris,イギリス,イギリス,igirisu,イギリスの車,イギリスのくるま,Mobil Inggris
+20,Kata Benda (名詞),Jerman,ドイツ,ドイツ,doitsu,ドイツ語,ドイツご,Bahasa Jerman
+21,Kata Benda (名詞),Perancis,フランス,フランス,furansu,フランス料理,フランスりょうり,Masakan Prancis
+22,Kata Benda (名詞),Italia,イタリア,イタリア,itaria,イタリア料理,イタリアりょうり,Masakan Italia
+23,Kata Benda (名詞),Belanda,オランダ,オランダ,oranda,オランダのチューリップ,オランダのチューリップ,Bunga tulip Belanda
+24,Kata Benda (名詞),Spanyol,スペイン,スペイン,supein,スペイン語,スペインご,Bahasa Spanyol
+25,Kata Benda (名詞),Rusia,ロシア,ロシア,roshia,ロシアの冬,ロシアのふゆ,Musim dingin Rusia
+26,Kata Benda (名詞),Amerika Serikat,アメリカ,アメリカ,amerika,アメリカ人,アメリカじん,Orang Amerika
+27,Kata Benda (名詞),Kanada,カナダ,カナダ,kanada,カナダの自然,カナダのしぜん,Alam Kanada
+28,Kata Benda (名詞),Buku,本,ほん,hon,日本語の本,にほんごのほん,Buku bahasa Jepang
+29,Kata Benda (名詞),Kamus,辞書,じしょ,jisho,電子辞書,でんしじしょ,Kamus elektronik
+30,Kata Benda (名詞),Koran,新聞,しんぶん,shinbun,毎日の新聞,まいにちのしんぶん,Koran harian
+31,Kata Benda (名詞),Majalah,雑誌,ざっし,zasshi,ファッション雑誌,ファッションざっし,Majalah fashion
+32,Kata Benda (名詞),Kotak / Dus,箱,はこ,hako,段ボールの箱,だんボールのはこ,Kotak kardus
+33,Kata Benda (名詞),Tas,鞄,かばん,kaban,革の鞄,かわのかばん,Tas kulit
+34,Kata Benda (名詞),Kunci,鍵,かぎ,kagi,部屋の鍵,へやのかぎ,Kunci kamar
+35,Kata Benda (名詞),Pensil,鉛筆,えんぴつ,enpitsu,黒い鉛筆,くろいえんぴつ,Pensil hitam
+36,Kata Benda (名詞),Bolpoin,ボールペン,ボールペン,bo-rupen,青いボールペン,あおいボールペン,Bolpoin biru
+37,Kata Benda (名詞),Pena,ペン,ペン,pen,万年筆とペン,まんねんひつとペン,Pena dan bulpen
+38,Kata Benda (名詞),Buku Catatan,ノート,ノート,no-to,授業のノート,じゅぎょうのノート,Buku catatan pelajaran
+39,Kata Benda (名詞),Kertas,紙,かみ,kami,白い紙,しろいかみ,Kertas putih
+40,Kata Benda (名詞),Rokok,煙草,たばこ,tabako,たばこを吸う,たばこをすう,Merokok
+41,Kata Benda (名詞),Korek Api,マッチ,マッチ,macchi,マッチを擦る,マッチをする,Menyalakan korek api batang
+42,Kata Benda (名詞),Asbak,灰皿,はいざら,haizara,テーブルの上の灰皿,テーブルのうえのはいざら,Asbak di atas meja
+43,Kata Benda (名詞),Korek Gas / Pemantik,ライター,ライター,raita-,ガスライター,ガスライター,Korek gas
+44,Kata Benda (名詞),Meja (Tulis / Belajar),机,つくえ,tsukue,木製の机,もくせいのつくえ,Meja belajar kayu
+45,Kata Benda (名詞),Kursi,椅子,いす,isu,座りやすい椅子,すわりやすいいす,Kursi yang nyaman diduduki
+46,Kata Benda (名詞),Jendela,窓,まど,mado,窓を開ける,まどをあける,Membuka jendela
+47,Kata Benda (名詞),Lampu Listrik / Listrik,電気,でんき,denki,電気をつける,でんきをつける,Menyalakan lampu listrik
+48,Kata Benda (名詞),Saklar,スイッチ,スイッチ,suicchi,スイッチを入れる,スイッチをいれる,Menghidupkan saklar
+49,Kata Benda (名詞),Pintu,ドア,ドア,doa,ドアをノックする,ドアをノックする,Mengetuk pintu
+50,Kata Benda (名詞),Televisi,テレビ,テレビ,terebi,テレビを見る,テレビをみる,Menonton televisi
+51,Kata Benda (名詞),Radio,ラジオ,ラジオ,rajio,ラジオを聞く,ラジオをきく,Mendengarkan radio
+52,Kata Benda (名詞),Jam / Arloji,時計,とけい,tokei,壁掛けの時計,かべかけのとけい,Jam dinding
+53,Kata Benda (名詞),Kamera,カメラ,カメラ,kamera,新しいカメラ,あたらしいカメラ,Kamera baru
+54,Kata Benda (名詞),Mobil,自動車,じどうしゃ,jidousha,日本の自動車,にほんのじどうしゃ,Mobil Jepang
+55,Kata Benda (名詞),Rumah,家,うち,uchi,私の家,わたしのうち,Rumah saya
+56,Kata Benda (名詞),Halaman / Kebun,庭,にわ,niwa,広い庭,ひろいにわ,Halaman yang luas
+57,Kata Benda (名詞),Perusahaan / Kantor,会社,かいしゃ,kaisha,自動車の会社,じどうしゃのかいしゃ,Perusahaan otomotif
+58,Kata Benda (名詞),Kantor,事務所,じむしょ,jimusho,会社の事務所,かいしゃのじむしょ,Kantor perusahaan
+59,Kata Benda (名詞),Bagian Penerima Tamu,受付,うけつけ,uketsuke,ホテルの受付,ホテルのうけつけ,Resepsionis hotel
+60,Kata Benda (名詞),Lobi,ロビー,ロビー,robi-,ホテルのロビー,ホテルのロビー,Lobi hotel
+61,Kata Benda (名詞),Kamar,部屋,へや,heya,明るい部屋,あかるいへや,Kamar yang terang
+62,Kata Benda (名詞),Toilet / Kamar Kecil,お手洗い,おてあらい,otearai,きれいなお手洗い,きれいなおてあらい,Toilet yang bersih
+63,Kata Benda (名詞),Ruang Kelas,教室,きょうしつ,kyoushitsu,日本語の教室,にほんごのきょうしつ,Ruang kelas bahasa Jepang
+64,Kata Benda (名詞),Kantin / Ruang Makan,食堂,しょくどう,shokudou,会社の食堂,かいしゃのしょくどう,Kantin perusahaan
+65,Kata Benda (名詞),Jurusan / Keahlian,専門,せんもん,senmon,大学の専門,だいがくのせんもん,Bidang keahlian kuliah
+66,Kata Benda (名詞),Listrik,電気,でんき,denki,電気代を払う,でんきだいをはらう,Membayar tagihan listrik
+67,Kata Benda (名詞),Mesin,機械,きかい,kikai,工場の機械,こうじょうのきかい,Mesin pabrik
+68,Kata Benda (名詞),Komputer,コンピューター,コンピューター,konpyu-ta-,コンピューターを使う,コンピューターをつかう,Menggunakan komputer
+69,Kata Benda (名詞),Pagi Hari,朝,あさ,asa,爽やかな朝,さわやかなあさ,Pagi yang segar
+70,Kata Benda (名詞),Siang Hari,昼,ひる,hiru,昼の１２時,ひるのじゅうにじ,Jam 12 siang
+71,Kata Benda (名詞),Malam Hari,晩,ばん,ban,今夜の晩ご飯,こんやのばんごはん,Makan malam nanti malam
+72,Kata Benda (名詞),Sebelum Jam 12 Siang (AM),午前,ごぜん,gozen,午前９時,ごぜんくじ,Jam 9 pagi (AM)
+73,Kata Benda (名詞),Setelah Jam 12 Siang (PM),午後,ごご,gogo,午後３時,ごごさんじ,Jam 3 sore (PM)
+74,Kata Benda (名詞),Stasiun,駅,えき,eki,電車の駅,でんしゃのえき,Stasiun kereta
+75,Kata Benda (名詞),Pabrik,工場,こうじょう,koujou,自動車工場,じどうしゃこうじょう,Pabrik mobil
+76,Kata Benda (名詞),Bank,銀行,ぎんこう,ginkou,銀行でお金を下ろす,ぎんこうでおかねをおろす,Mengambil uang di bank
+77,Kata Benda (名詞),Rumah Sakit,病院,びょういん,byouin,大きな病院,おおきなびょういん,Rumah sakit besar
+78,Kata Benda (名詞),Department Store / Toserba,デパート,デパート,depa-to,デパートで買い物,デパートでかいもの,Belanja di toserba
+79,Kata Benda (名詞),Toko Buku,本屋,ほんや,hon'ya,駅前の本屋,えきまえのほんや,Toko buku depan stasiun
+80,Kata Benda (名詞),Tempat Pangkas Rambut,床屋,とこや,tokoya,床屋で髪を切る,とこやでかみをきる,Potong rambut di tempat cukur
+81,Kata Benda (名詞),Hari Ulang Tahun,誕生日,たんじょうび,tanjoubi,お誕生日おめでとう,おたんじょうびおめでとう,Selamat ulang tahun
+82,Kata Benda (名詞),Pesawat Terbang,飛行機,ひこうき,hikouki,日本の飛行機,にほんのひこうき,Pesawat Jepang
+83,Kata Benda (名詞),Kereta Super Cepat (Shinkansen),新幹線,しんかんせん,shinkansen,新幹線に乗る,しんかんせんにのる,Naik Shinkansen
+84,Kata Benda (名詞),Kereta Listrik,電車,でんしゃ,densha,満員電車,まんいんでんしゃ,Kereta listrik penuh sesak
+85,Kata Benda (名詞),Kereta Bawah Tanah,地下鉄,ちかてつ,chikatetsu,東京の地下鉄,とうきょうのちかてつ,Kereta bawah tanah Tokyo
+86,Kata Benda (名詞),Taksi,タクシー,タクシー,takushi-,タクシーで行く,タクシーでいく,Pergi naik taksi
+87,Kata Benda (名詞),Bus,バス,バス,basu,バス停で待つ,バステイでまつ,Menunggu di halte bus
+88,Kata Benda (名詞),Sepeda,自転車,じてんしゃ,jitensha,自転車に乗る,じてんしゃにのる,Mengendarai sepeda
+89,Kata Benda (名詞),Berjalan Kaki,歩いて,あるいて,aruite,駅まで歩いて行く,えきまであるいていく,Pergi jalan kaki ke stasiun
+90,Kata Benda (名詞),Kapal Laut,船,ふね,fune,大きな船,おおきなふね,Kapal laut yang besar
+91,Kata Benda (名詞),Sendirian,一人で,ひとりで,hitori de,一人で旅行する,ひとりでりょこうする,Bepergian sendirian
+92,Kata Benda (名詞),Bersama (Teman),友達と,ともだちと,tomodachi to,友達と遊ぶ,ともだちとあそぶ,Bermain bersama teman
+93,Kata Benda (名詞),Bersama (Pacar),恋人と,こいびとと,koibito to,恋人とデートする,こいびととデートする,Kencan bersama kekasih
+94,Kata Benda (名詞),Sarapan / Makan Pagi,朝ご飯,あさごはん,asagohan,毎日の朝ご飯,まいにちのあさごはん,Makan pagi setiap hari
+95,Kata Benda (名詞),Makan Siang,昼ご飯,ひるごはん,hirugohan,美味しい昼ご飯,おいしいひるごはん,Makan siang yang lezat
+96,Kata Benda (名詞),Makan Malam,晩ご飯,ばんごはん,bangohan,家族と晩ご飯,かぞくとばんごはん,Makan malam bersama keluarga
+97,Kata Benda (名詞),Makanan,食べ物,たべもの,tabemono,美味しい食べ物,おいしいたべもの,Makanan enak
+98,Kata Benda (名詞),Nasi,ご飯,ごはん,gohan,温かいご飯,あたたかいごはん,Nasi hangat
+99,Kata Benda (名詞),Roti,パン,パン,pan,焼きたてのパン,やきたてのパン,Roti panggang baru
+100,Kata Benda (名詞),Daging,肉,にく,niku,新鮮な肉,しんせんなにく,Daging segar
+101,Kata Benda (名詞),Ikan,魚,さかな,sakana,生魚（刺身）,なまさかな（さしみ）,Ikan mentah (sashimi)
+102,Kata Benda (名詞),Telur,卵,たまご,tamago,ゆで卵,ゆでたまご,Telur rebus
+103,Kata Benda (名詞),Sayuran,野菜,やさい,yasai,新鮮な野菜,しんせんなやさい,Sayuran segar
+104,Kata Benda (名詞),Buah-buahan,果物,くだもの,kudamono,甘い果物,あまいくだもの,Buah yang manis
+105,Kata Benda (名詞),Apel,林檎,りんご,ringo,赤いりんご,あかいりんご,Apel merah
+106,Kata Benda (名詞),Jeruk,蜜柑,みかん,mikan,甘いみかん,あまいみかん,Jeruk manis
+107,Kata Benda (名詞),Pisang,バナナ,バナナ,banana,黄色いバナナ,きいろいバナナ,Pisang kuning
+108,Kata Benda (名詞),Anggur,葡萄,ぶどう,budou,紫のぶどう,むらさきのぶどう,Anggur ungu
+109,Kata Benda (名詞),Nanas,パイナップル,パイナップル,painappuru,甘酸っぱいパイナップル,あまずっぱいパイナップル,Nanas asam manis
+110,Kata Benda (名詞),Semangka,西瓜,すいか,suika,冷たいすいか,つめたいすいか,Semangka dingin
+111,Kata Benda (名詞),Minuman,飲み物,のみもの,nomimono,冷たい飲み物,つめたいのみもの,Minuman dingin
+112,Kata Benda (名詞),Kopi,コーヒー,コーヒー,ko-hi-,ブラックコーヒー,ブラックコーヒー,Kopi hitam
+113,Kata Benda (名詞),Teh (Hitam/Barat),紅茶,こうちゃ,koucha,レモンティー,レモンティー,Teh lemon / teh hitam
+114,Kata Benda (名詞),Teh Hijau Jepang,お茶,おちゃ,ocha,温かいお茶,あたたかいおちゃ,Teh hijau hangat
+115,Kata Benda (名詞),Susu Sapi,牛乳,ぎゅうにゅう,gyuunyuu,新鮮な牛乳,しんせんなぎゅうにゅう,Susu sapi segar
+116,Kata Benda (名詞),Jus,ジュース,ジュース,ju-su,オレンジジュース,オレンジジュース,Jus jeruk
+117,Kata Benda (名詞),Bir,ビール,ビール,bi-ru,冷えたビール,ひえたビール,Bir dingin
+118,Kata Benda (名詞),Wiski,ウイスキー,ウイスキー,uisuki-,ロックのウイスキー,ロックのウイスキー,Wiski on the rocks
+119,Kata Benda (名詞),Sake (Arak Jepang),お酒,おさけ,osake,日本のお酒,にほんのおさけ,Sake Jepang
+120,Kata Benda (名詞),Air,水,みず,mizu,冷たい水,つめたいみず,Air dingin
+121,Kata Benda (名詞),Kemeja / Pakaian,シャツ,シャツ,shatsu,白いシャツ,しろいシャツ,Kemeja putih
+122,Kata Benda (名詞),Dasi,ネクタイ,ネクタイ,nekutai,ネクタイを締める,ネクタイをしめる,Memakai dasi
+123,Kata Benda (名詞),Sepatu,靴,くつ,kutsu,黒い革靴,くろいかわぐつ,Sepatu kulit hitam
+124,Kata Benda (名詞),Obat,薬,くすり,kusuri,風邪の薬,かぜのくすり,Obat flu
+125,Kata Benda (名詞),Bunga,花,はな,hana,きれいな花,きれいなはな,Bunga yang indah
+126,Kata Benda (名詞),Surat,手紙,てがみ,tegami,家族への手紙,かぞくへのてがみ,Surat untuk keluarga
+127,Kata Benda (名詞),Perangko,切手,きって,kitte,記念切手,きねんきって,Perangko peringatan
+128,Kata Benda (名詞),Amplop,封筒,ふうとう,fuutou,手紙の封筒,てがみのふうとう,Amplop surat
+129,Kata Benda (名詞),Pos Udara (Air Mail),エアメール,エアメール,eame-ru,エアメールで送る,エアメールでおくる,Mengirim via pos udara
+130,Kata Benda (名詞),Kartu Pos,葉書,はがき,hagaki,年賀状の葉書,ねんがじょうのはがき,Kartu pos tahun baru
+131,Kata Benda (名詞),Kartu Pos Bergambar,絵葉書,えはがき,ehagaki,富士山の絵葉書,ふじさんのえはがき,Kartu pos bergambar Gn. Fuji
+132,Kata Benda (名詞),Karcis / Tiket,切符,きっぷ,kippu,電車の切符,でんしゃのきっぷ,Tiket kereta
+133,Kata Benda (名詞),Film / Bioskop,映画,えいが,eiga,映画館で映画を見る,えいがかんでえいがをみる,Nonton bioskop
+134,Kata Benda (名詞),Kuliah / Kuliah Umum,講義,こうぎ,kougi,大学の講義,だいがくのこうぎ,Kuliah umum universitas
+135,Kata Benda (名詞),Sumpit,箸,はし,hashi,箸で食べる,はしでたべる,Makan dengan sumpit
+136,Kata Benda (名詞),Sendok,スプーン,スプーン,supu-n,カレースプーン,カレースプーン,Sendok kari
+137,Kata Benda (名詞),Garpu,フォーク,フォーク,fo-ku,ナイフとフォーク,ナイフとフォーク,Garpu dan pisau
+138,Kata Benda (名詞),Pisau Makan,ナイフ,ナイフ,naifu,果物ナイフ,くだものナイフ,Pisau buah
+139,Kata Benda (名詞),Obeng,ドライバー,ドライバー,doraiba-,プラスドライバー,プラスドライバー,Obeng plus
+140,Kata Benda (名詞),Kunci Pas,スパナ,スパナ,supana,ボルトを締めるスパナ,ボルトをしめるスパナ,Kunci pas baut
+141,Kata Benda (名詞),Tang,ペンチ,ペンチ,penchi,針金を切るペンチ,はりがねをきるペンチ,Tang pemotong kawat
+142,Kata Benda (名詞),Gunting,鋏,はさみ,hasami,紙を切るはさみ,かみをきるはさみ,Gunting pemotong kertas
+143,Kata Benda (名詞),Pisau Lipat,ナイフ,ナイフ,naifu,ポケットナイフ,ポケットナイフ,Pisau lipat saku
+144,Kata Benda (名詞),Keluarga,家族,かぞく,kazoku,私の家族,わたしのかぞく,Keluarga saya
+145,Kata Benda (名詞),Saudara Kandung,兄弟,きょうだい,kyoudai,三人兄弟,さんにんきょうだい,Tiga bersaudara
+146,Kata Benda (名詞),Ayah (Orang Lain),お父さん,おとうさん,otousan,友達のお父さん,ともだちのおとうさん,Ayah dari teman
+147,Kata Benda (名詞),Ibu (Orang Lain),お母さん,おかあさん,okaasan,優しいお母さん,やさしいおかあさん,Ibu yang baik hati
+148,Kata Benda (名詞),Kakak Laki-laki (Orang Lain),お兄さん,おにいさん,oniisan,背の高いお兄さん,せのたかいおにいさん,Kakak laki-laki yang tinggi
+149,Kata Benda (名詞),Kakak Perempuan (Orang Lain),お姉さん,おねえさん,oneesan,綺麗なお姉さん,きれいなおねえさん,Kakak perempuan yang cantik
+150,Kata Benda (名詞),Adik Laki-laki (Orang Lain),弟さん,おとうとさん,otoutosan,元気な弟さん,げんきなおとうとさん,Adik laki-laki yang sehat
+151,Kata Benda (名詞),Adik Perempuan (Orang Lain),妹さん,いもうとさん,imoutosan,可愛い妹さん,かわいいいもうとさん,Adik perempuan yang manis
+152,Kata Benda (名詞),Barang / Bagasi / Paket,荷物,にもつ,nimotsu,重い荷物,おもいにもつ,Barang yang berat
+153,Kata Benda (名詞),Katalog,カタログ,カタログ,katarogu,商品のカタログ,しょうひんのカタログ,Katalog produk
+154,Kata Benda (名詞),Laporan,レポート,レポート,repo-to,宿題のレポート,しゅくだいのレポート,Laporan tugas
+155,Kata Benda (名詞),Uang,お金,おかね,okane,お金を貯める,おかねをためる,Menabung uang
+156,Kata Benda (名詞),Gunung,山,やま,yama,富士山,ふじさん,Gunung Fuji
+157,Kata Benda (名詞),Sungai,川,かわ,kawa,澄んだ川,すんだかわ,Sungai yang jernih
+158,Kata Benda (名詞),Kota,町,まち,machi,賑やかな町,にぎやかなまち,Kota yang ramai
+159,Kata Benda (名詞),Laut,海,うみ,umi,青い海,あおいうみ,Laut yang biru
+160,Kata Benda (名詞),Daging Babi,豚肉,ぶたにく,butaniku,豚肉の生姜焼き,ぶたにくのしょうがやき,Tumis jahe daging babi
+161,Kata Benda (名詞),Daging Ayam,鶏肉,とりにく,toriniku,焼き鳥と鶏肉,やきとりととりにく,Sate ayam & daging ayam
+162,Kata Benda (名詞),Daging Sapi,牛肉,ぎゅうにく,gyuuniku,すき焼きの牛肉,すきやきのぎゅうにく,Daging sapi untuk sukiyaki
+163,Kata Benda (名詞),Masakan,料理,りょうり,ryouri,母の手料理,ははのてりょうり,Masakan buatan ibu
+164,Kata Benda (名詞),Olahraga,スポーツ,スポーツ,supo-tsu,週末のスポーツ,しゅうまつのスポーツ,Olahraga akhir pekan
+165,Kata Benda (名詞),Tenis Meja / Pingpong,ピンポン,ピンポン,pinpon,卓球とピンポン,たっきゅうとピンポン,Permainan tenis meja
+166,Kata Benda (名詞),Tenis,テニス,テニス,tenisu,テニスコート,テニスコート,Lapangan tenis
+167,Kata Benda (名詞),Sepak Bola,サッカー,サッカー,sakka-,サッカーの試合,サッカーのしあい,Pertandingan sepak bola
+168,Kata Benda (名詞),Ski,スキー,スキー,suki-,スキーに行く,スキーにいく,Pergi main ski ke salju
+169,Kata Benda (名詞),Bisbol,野球,やきゅう,yakyuu,プロ野球の試合,プロやきゅうのしあい,Pertandingan pro baseball
+170,Kata Benda (名詞),Musik,音楽,おんがく,ongaku,クラシック音楽,クラシックおんがく,Musik klasik
+171,Kata Benda (名詞),Lagu,歌,うた,uta,日本の歌,にほんのうた,Lagu Jepang
+172,Kata Benda (名詞),Gitar,ギター,ギター,gita-,アコースティックギター,アコースティックギター,Gitar akustik
+173,Kata Benda (名詞),Dansa / Menari,ダンス,ダンス,dansu,社交ダンス,しゃこうダンス,Dansa berpasangan
+174,Kata Benda (名詞),Huruf Kanji,漢字,かんじ,kanji,漢字を覚える,かんじをおぼえる,Menghafal huruf kanji
+175,Kata Benda (名詞),Huruf Hiragana,平仮名,ひらがな,hiragana,ひらがなを書く,ひらがなをかく,Menulis hiragana
+176,Kata Benda (名詞),Huruf Katakana,片仮名,かたかな,katakana,カタカナの単語,カタカナのたんご,Kosakata katakana
+177,Kata Benda (名詞),Huruf Romawi,ローマ字,ローマじ,ro-maji,ローマ字で書く,ローマじでかく,Menulis dalam romaji
+178,Kata Benda (名詞),Kantor Pos,郵便局,ゆうびんきょく,yuubinkyoku,郵便局へ行く,ゆうびんきょくへいく,Pergi ke kantor pos
+179,Kata Benda (名詞),Kotak Pos / Bis Surat,ポスト,ポスト,posuto,ポストに手紙を入れる,ポストにてがみをいれる,Memasukkan surat ke bis surat
+180,Kata Benda (名詞),Restoran,レストラン,レストラン,resutoran,高級レストラン,こうきゅうレストラン,Restoran mewah
+181,Kata Benda (名詞),Sekolah,学校,がっこう,gakkou,小学校と中学校,しょうがっこうとちゅうがっこう,Sekolah dasar dan menengah
+182,Kata Benda (名詞),Kedutaan Besar,大使館,たいしかん,taishikan,日本大使館,にほんたいしかん,Kedutaan Besar Jepang
+183,Kata Benda (名詞),Paspor,パスポート,パスポート,pasupo-to,パスポートの更新,パスポートのこうしん,Perpanjangan paspor
+184,Kata Benda (名詞),Taman,公園,こうえん,kouen,緑の公園,みどりのこうえん,Taman hijau
+185,Kata Benda (名詞),Gedung Bertingkat,ビル,ビル,biru,高い高層ビル,たかいこうそうビル,Gedung pencakar langit
+186,Kata Benda (名詞),Laki-laki / Pria,男の人,おとこのひと,otoko no hito,親切な男の人,しんせつなおとこのひと,Pria yang ramah
+187,Kata Benda (名詞),Perempuan / Wanita,女の人,おんなのひと,onna no hito,優しい女の人,やさしいおんなのひと,Wanita yang lembut
+188,Kata Benda (名詞),Atas,上,うえ,ue,机の上,つくえのうえ,Di atas meja
+189,Kata Benda (名詞),Bawah,下,した,shita,机の下,つくえのした,Di bawah meja
+190,Kata Benda (名詞),Depan,前,まえ,mae,駅の前,えきのまえ,Di depan stasiun
+191,Kata Benda (名詞),Belakang,後ろ,うしろ,ushiro,車の後ろ,くるまのうしろ,Di belakang mobil
+192,Kata Benda (名詞),Kanan,右,みぎ,migi,右の手（右手）,みぎのて（みぎて）,Tangan kanan / sebelah kanan
+193,Kata Benda (名詞),Kiri,左,ひだり,hidari,左側を歩く,ひだりがわをあるく,Berjalan di sisi kiri
+194,Kata Benda (名詞),Dalam,中,なか,naka,箱の中,はこのなか,Di dalam kotak
+195,Kata Benda (名詞),Luar,外,そと,soto,部屋の外,へやのそと,Di luar kamar
+196,Kata Benda (名詞),Antara,間,あいだ,aida,駅と銀行の間,えきとぎんこうのあいだ,Di antara stasiun dan bank
+197,Kata Benda (名詞),Cuaca,天気,てんき,tenki,今日のいい天気,きょうのいいてんき,Cuaca bagus hari ini
+198,Kata Benda (名詞),Cerah,晴れ,はれ,hare,明日は晴れです,あしたははれです,Besok cerah
+199,Kata Benda (名詞),Mendung / Berawan,曇り,くもり,kumori,曇りの天気,くもりのてんき,Cuaca mendung
+200,Kata Benda (名詞),Hujan,雨,あめ,ame,大雨が降る,おおあめがふる,Hujan deras turun
+201,Kata Benda (名詞),Salju,雪,ゆき,yuki,白い雪だるま,しろいゆきだるま,Boneka salju putih
+202,Kata Benda (名詞),Rekreasi / Wisata,旅行,りょこう,ryokou,京都旅行,きょうとりょこう,Wisata perjalanan ke Kyoto
+203,Kata Benda (名詞),Oleh-oleh / Suvenir,お土産,おみやげ,omiyage,日本のお土産,にほんのおみやげ,Oleh-oleh khas Jepang
+204,Kata Benda (名詞),Pekerjaan,仕事,しごと,shigoto,毎日の仕事,まいにちのしごと,Pekerjaan sehari-hari
+205,Kata Benda (名詞),Guru / Dosen / Dokter,先生,せんせい,sensei,日本語の先生,にほんごのせんせい,Guru bahasa Jepang
+206,Kata Benda (名詞),Karyawan Perusahaan,サラリーマン,サラリーマン,sarari-man,日本のサラリーマン,にほんのサラリーマン,Pekerja kantoran Jepang
+207,Kata Benda (名詞),Polisi,お巡りさん,おまわりさん,omawarisan,交番のお巡りさん,こうばんのおまわりさん,Pak polisi di pos koban
+208,Kata Benda (名詞),Dokter,医者,いしゃ,isha,病院の医者,びょういんのいしゃ,Dokter di rumah sakit
+209,Kata Benda (名詞),Insinyur / Teknisi Mesin,エンジニア,エンジニア,enjinia,機械エンジニア,きかいエンジニア,Insinyur mesin
+210,Kata Benda (名詞),Radio Kaset,ラジカセ,ラジカセ,rajikase,懐かしいラジカセ,なつかしいラジカセ,Radio kaset antik
+211,Kata Benda (名詞),Garam,塩,しお,shio,料理の塩,りょうりのしお,Garam dapur untuk memasak
+212,Kata Benda (名詞),Gula,砂糖,さとう,satou,甘い白砂糖,あまいしろざとう,Gula pasir manis
+213,Kata Benda (名詞),Kecap Asin Jepang,醤油,しょうゆ,shouyu,刺身と醤油,さしみとしょうゆ,Kecap asin shoyu
+214,Kata Benda (名詞),Sabun Mandi,石鹸,せっけん,sekken,いい香りの石鹸,いいかおりのせっけん,Sabun mandi wangi
+215,Kata Benda (名詞),Handuk,タオル,タオル,taoru,清潔なタオル,せいけつなタオル,Handuk bersih
+216,Kata Benda (名詞),Pasta Gigi / Odol,歯磨き粉,はみがき,hamigaki,歯磨き粉をつける,はみがきこをつける,Memakai pasta gigi
+217,Kata Benda (名詞),Sikat Gigi,歯ブラシ,はブラシ,haburashi,新しい歯ブラシ,あたらしいはブラシ,Sikat gigi baru
+218,Kata Benda (名詞),Sampo,シャンプー,シャンプー,shanpu-,髪を洗うシャンプー,かみをあらうシャンプー,Sampo pencuci rambut
+219,Kata Benda (名詞),Payung,傘,かさ,kasa,雨の日の傘,あめのひのかさ,Payung di hari hujan
+220,Kata Benda (名詞),Pakaian / Baju,服,ふく,fuku,新しい服,あたらしいふく,Baju baru
+221,Kata Benda (名詞),Kimono (Baju Khas Jepang),着物,きもの,kimono,伝統的な着物,でんとうてきなきもの,Baju adat tradisional kimono
+222,Kata Benda (名詞),Wajah / Muka,顔,かお,kao,笑顔の顔,えがおのかお,Wajah tersenyum
+223,Kata Benda (名詞),Rambut,髪,かみ,kami,黒い髪,くろいかみ,Rambut hitam
+224,Kata Benda (名詞),Mata,目,め,me,大きな目,おおきなめ,Mata yang besar
+225,Kata Benda (名詞),Telinga,耳,みみ,mimi,耳を澄ます,みみをすます,Mendengarkan telinga
+226,Kata Benda (名詞),Hidung,鼻,はな,hana,高い鼻,たかいはな,Hidung mancung
+227,Kata Benda (名詞),Mulut,口,くち,kuchi,口を開ける,くちをあける,Membuka mulut
+228,Kata Benda (名詞),Gigi,歯,は,ha,白い歯,しろいは,Gigi yang putih
+229,Kata Benda (名詞),Tangan,手,て,te,きれいな手,きれいなて,Tangan yang bersih
+230,Kata Benda (名詞),Kaki,足,あし,ashi,長い足,ながいあし,Kaki yang jenjang
+231,Kata Benda (名詞),Peralatan Listrik / Elektronik,電気製品,でんきせいひん,denkiseihin,日本の電気製品,にほんのでんきせいひん,Peralatan elektronik Jepang
+232,Kata Benda (名詞),Kulkas / Lemari Es,冷蔵庫,れいぞうこ,reizouko,大きな冷蔵庫,おおきなれいぞうこ,Lemari es besar
+233,Kata Benda (名詞),Penanak Nasi (Rice Cooker),炊飯器,すいはんき,suihanki,電気炊飯器,でんきすいはんき,Rice cooker listrik
+234,Kata Benda (名詞),Penghisap Debu (Vacuum Cleaner),掃除機,そうじき,soujiki,掃除機で掃除する,そうじきでそうじする,Membersihkan dengan vacuum cleaner
+235,Kata Benda (名詞),Mesin Cuci,洗濯機,せんたくき,sentakuki,全自動洗濯機,ぜんじどうせんたくき,Mesin cuci otomatis
+236,Kata Benda (名詞),Mantel / Jas Luar,オーバー,オーバー,o-ba-,暖かいオーバー,あたたかいオーバー,Mantel hangat
+237,Kata Benda (名詞),Jas Hujan / Mantel Mantel,コート,コート,ko-to,冬のコート,ふゆのコート,Mantel musim dingin
+238,Kata Benda (名詞),Sweater,セーター,セーター,se-ta-,毛糸のセーター,けいとのセーター,Sweater rajut wol
+239,Kata Benda (名詞),Topi,帽子,ぼうし,boushi,麦わら帽子,むぎわらぼうし,Topi anyam
+240,Kata Benda (名詞),Sarung Tangan,手袋,てぶくろ,tebukuro,革の手袋,かわのてぶくろ,Sarung tangan kulit
+241,Kata Benda (名詞),Syal / Selendang Leher,マフラー,マフラー,mafura-,ウールのマフラー,ウールのマフラー,Syal leher wol
+242,Kata Benda (名詞),Perempatan Jalan,交差点,こうさてん,kousaten,広い交差点,ひろいこうさてん,Perempatan jalan yang ramai
+243,Kata Benda (名詞),Lampu Lalu Lintas / Lampu Merah,信号,しんごう,shingou,赤信号と青信号,あかしんごうとあおしんごう,Lampu lalu lintas merah dan hijau
+244,Kata Benda (名詞),Hobi / Kegemaran,趣味,しゅみ,shumi,私の趣味は読書です,わたしのしゅみはどくしょです,Hobi saya adalah membaca buku

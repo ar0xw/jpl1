@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kana Flashcard Interaktif - Hiragana & Katakana</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      overscroll-behavior-y: contain;
+    }
+
+    /* Efek 3D Flip Kartu */
+    .perspective-stage {
+      perspective: 1200px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Lubang ring ala flashcard fisik di referensi */
+    .ring-hole {
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Animasi denyut ikon mic saat aktif */
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+    }
+    .mic-listening {
+      animation: pulseRing 1.4s infinite;
+    }
+
+    /* Highlight hijau saat jawaban benar */
+    .card-correct-glow {
+      box-shadow: 0 0 0 3px #10b981, 0 16px 32px -8px rgba(16, 185, 129, 0.35) !important;
+    }
+
+    /* Animasi getar saat salah */
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .anim-shake {
+      animation: shakeWrong 0.3s ease-in-out;
+    }
+
+    /* Sembunyikan scrollbar di tab horizontal */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] bg-slate-100 dark:bg-black text-slate-900 dark:text-slate-100 flex flex-col justify-between select-none transition-colors duration-200">
+
+  <!-- TOP HEADER -->
+  <header class="w-full max-w-md mx-auto px-4 pt-3 pb-1.5 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div id="systemIconBadge" class="w-9 h-9 rounded-2xl bg-brand-500/15 dark:bg-brand-400/15 border border-brand-500/30 flex items-center justify-center font-jp font-black text-brand-500 dark:text-brand-400 text-lg">
+        ひ
+      </div>
+      <div>
+        <h1 id="appTitleText" class="text-sm font-extrabold tracking-tight leading-tight">Hiragana Flashcard</h1>
+        <p id="masteredSummary" class="text-[11px] font-medium text-slate-500 dark:text-zinc-400">0 / 71 hafal</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <!-- Navigasi ke Kosakata Bergambar -->
+      <a href="index.html" class="px-2.5 py-1.5 rounded-xl bg-amber-500/10 dark:bg-amber-400/10 border border-amber-500/30 text-xs font-bold text-amber-600 dark:text-amber-400 active:scale-95 transition flex items-center gap-1" title="Buka Flashcard Kosakata Bergambar (Minna no Nihongo)">
+        <span>🖼️</span>
+        <span class="hidden sm:inline">Kosakata</span>
+      </a>
+
+      <!-- Tombol Switcher Hiragana / Katakana -->
+      <button id="systemToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-brand-500/10 dark:bg-brand-400/10 border border-brand-500/30 text-xs font-bold text-brand-600 dark:text-brand-400 active:scale-95 transition">
+        <span id="systemToggleLabel">カタカナ Katakana</span>
+      </button>
+
+      <!-- Tombol Cetak / PDF -->
+      <a href="print-kana.html" target="_blank" title="Flashcard Cetak Bolak-Balik (A4)" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm active:scale-95 transition flex items-center gap-1">
+        <span>🖨️</span>
+        <span class="hidden sm:inline">Cetak</span>
+      </a>
+
+      <!-- Tombol Daftar Semua Huruf -->
+      <button id="openGridBtn" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm active:scale-95 transition">
+        Daftar
+      </button>
+      
+      <!-- Tombol Mode AMOLED Gelap / Terang -->
+      <button id="themeToggleBtn" aria-label="Ganti Tema" class="w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center justify-center text-slate-700 dark:text-amber-300 shadow-sm active:scale-95 transition">
+        <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- BAR AKUN GOOGLE & CLOUD PROGRESS -->
+  <div class="w-full max-w-md mx-auto px-4 pb-1">
+    <div id="authGuestBar" class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 text-[11px]">
+      <span class="text-slate-500 dark:text-zinc-400">Progress tersimpan lokal di browser</span>
+      <button id="openLoginModalBtn" class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-zinc-900 font-bold flex items-center gap-1.5 active:scale-95 transition">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+        Login Google
+      </button>
+    </div>
+
+    <div id="authUserBar" class="hidden flex items-center justify-between px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-[11px]">
+      <div class="flex items-center gap-2 min-w-0">
+        <img id="userAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E" alt="Avatar" class="w-5 h-5 rounded-full object-cover bg-slate-200 dark:bg-zinc-800" />
+        <span id="userNameText" class="font-bold text-slate-800 dark:text-slate-100 truncate">User</span>
+        <span id="cloudSyncBadge" class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">☁️ Tersimpan</span>
+      </div>
+      <button id="userLogoutBtn" class="text-[11px] font-bold text-slate-500 dark:text-zinc-400 hover:text-rose-500 transition shrink-0 ml-2">Keluar</button>
+    </div>
+  </div>
+
+  <!-- KONTROL MODE, FILTER DECK & PROGRES -->
+  <section class="w-full max-w-md mx-auto px-4 pt-1">
+    <!-- Switcher Mode Belajar vs Mode Test Acak -->
+    <div class="grid grid-cols-2 gap-1.5 p-1 mb-2 rounded-2xl bg-slate-200/80 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+      <button id="modeStudyBtn" class="py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-brand-500 dark:text-brand-400 shadow-sm transition">
+        📖 Belajar
+      </button>
+      <button id="modeTestBtn" class="py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-zinc-400 transition">
+        ⚡ Mode Test (Acak)
+      </button>
+    </div>
+
+    <!-- Filter Kategori Deck -->
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2" id="deckTabs">
+      <button data-deck="basic" class="deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition">Dasar (46)</button>
+      <button data-deck="dakuten" class="deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition">Dakuten (25)</button>
+      <button data-deck="all" class="deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition">Semua (71)</button>
+      <button data-deck="unmastered" class="deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition">Belum Hafal</button>
+    </div>
+
+    <!-- Info Nomor Kartu + Ukuran + Acak -->
+    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400 mt-0.5 mb-1.5">
+      <span id="cardCounter" class="font-bold">Kartu 1 / 46</span>
+      <div class="flex items-center gap-3">
+        <button id="sizeToggleBtn" class="font-bold text-brand-500 dark:text-brand-400 hover:underline">Ukuran: Jumbo</button>
+        <button id="shuffleBtn" class="flex items-center gap-1 font-bold hover:text-brand-500 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span id="shuffleLabel">Urut</span>
+        </button>
+      </div>
+    </div>
+    <div class="w-full h-1.5 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+      <div id="progressBar" class="h-full bg-brand-500 dark:bg-brand-400 rounded-full transition-all duration-300" style="width: 2%;"></div>
+    </div>
+  </section>
+
+  <!-- AREA UTAMA -->
+  <main class="flex-1 w-full max-w-md mx-auto px-4 flex flex-col items-center justify-center py-2.5">
+
+    <!-- ==================== 1. MODE BELAJAR ==================== -->
+    <div id="studyView" class="w-full flex flex-col items-center">
+      <div id="cardStage" class="w-full h-[225px] sm:h-[240px] perspective-stage">
+        <div id="flashcard" class="card-inner cursor-pointer">
+
+          <!-- SISI DEPAN (Persis gaya fisik: Lubang Ring + Aksara Jumbo + 3 Contoh Kata Jepang Interaktif) -->
+          <div id="cardFrontFace" class="card-face bg-white dark:bg-zinc-900 rounded-3xl shadow-xl shadow-slate-300/60 dark:shadow-none border border-slate-200/80 dark:border-zinc-800 px-5 py-4 flex items-center justify-between relative overflow-hidden">
+            <!-- Lubang Ring Kiri Atas -->
+            <div class="ring-hole w-5 h-5 rounded-full bg-slate-200 dark:bg-black border border-slate-300 dark:border-zinc-700 absolute top-3.5 left-3.5"></div>
+
+            <!-- Tombol Audio Pelafalan Huruf -->
+            <button id="speakBtn" type="button" aria-label="Dengar pelafalan huruf" class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-brand-500/15 text-brand-500 dark:text-brand-400 flex items-center justify-center active:scale-90 transition z-10" title="Dengar suara huruf">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+            </button>
+
+            <!-- Kolom Kiri: Aksara Super Besar -->
+            <div class="w-[44%] h-full flex items-center justify-center pt-2">
+              <span id="frontChar" class="font-jp font-black text-brand-500 dark:text-brand-400 leading-none select-none transition-all duration-200" style="font-size: 6.4rem;">
+                あ
+              </span>
+            </div>
+
+            <!-- Kolom Kanan: 3 Contoh Kata Jepang (Bisa di-klik untuk dengar suara kata) -->
+            <div id="frontWordsList" class="w-[56%] pl-2 pr-5 flex flex-col justify-center gap-1.5 text-base sm:text-lg font-jp font-bold text-slate-800 dark:text-slate-100">
+              <!-- Diisi via JavaScript -->
+            </div>
+
+            <span class="absolute bottom-2.5 right-4 text-[10px] font-medium text-slate-400 dark:text-zinc-500">Tap balik ↻</span>
+          </div>
+
+          <!-- SISI BELAKANG (Romaji Besar + 3 Romaji & Arti Indonesia + Lubang Ring Kanan) -->
+          <div id="cardBackFace" class="card-face card-back bg-white dark:bg-zinc-900 rounded-3xl shadow-xl shadow-slate-300/60 dark:shadow-none border border-slate-200/80 dark:border-zinc-800 px-5 py-4 flex items-center justify-between relative overflow-hidden">
+            <!-- Lubang Ring Kanan Atas -->
+            <div class="ring-hole w-5 h-5 rounded-full bg-slate-200 dark:bg-black border border-slate-300 dark:border-zinc-700 absolute top-3.5 right-3.5"></div>
+
+            <!-- Kolom Kiri: Romaji Besar -->
+            <div class="w-[34%] h-full flex flex-col items-center justify-center border-r border-slate-100 dark:border-zinc-800 pr-2">
+              <span id="backRomaji" class="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-brand-500 dark:text-brand-400">
+                A
+              </span>
+              <span id="backTypeLabel" class="mt-1.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">
+                Dasar
+              </span>
+            </div>
+
+            <!-- Kolom Kanan: Daftar 3 Contoh Kata (Romaji + Arti) -->
+            <div id="backMeaningsList" class="w-[66%] pl-3 pr-4 flex flex-col justify-center gap-2 text-xs sm:text-sm">
+              <!-- Diisi via JavaScript -->
+            </div>
+
+            <span class="absolute bottom-2.5 left-4 text-[10px] font-medium text-slate-400 dark:text-zinc-500">Tap depan ↺</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 2. MODE TEST (ACAK) ==================== -->
+    <div id="testView" class="hidden w-full flex-col items-center">
+      <!-- Bar Skor & Streak -->
+      <div class="w-full flex items-center justify-between mb-2.5 px-0.5">
+        <div class="flex items-center gap-1.5 text-xs font-bold">
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
+            ✓ <span id="testCorrectCount">0</span>
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300">
+            ✕ <span id="testWrongCount">0</span>
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300">
+            🔥 <span id="testStreakCount">0</span>
+          </span>
+        </div>
+        <button id="restartTestBtn" class="text-xs font-bold text-brand-500 dark:text-brand-400 hover:underline">
+          Acak Ulang
+        </button>
+      </div>
+
+      <!-- Area Soal Aktif -->
+      <div id="testQuestionWrap" class="w-full flex flex-col items-center">
+        <div id="testCardBox" class="w-full h-[180px] sm:h-[195px] bg-white dark:bg-zinc-900 rounded-3xl shadow-xl shadow-slate-300/60 dark:shadow-none border border-slate-200/80 dark:border-zinc-800 flex flex-col items-center justify-center relative overflow-hidden transition-shadow">
+          <div class="ring-hole w-5 h-5 rounded-full bg-slate-200 dark:bg-black border border-slate-300 dark:border-zinc-700 absolute top-3.5 left-3.5"></div>
+          <span id="testTypeBadge" class="absolute top-3.5 right-4 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+            Dasar • Acak
+          </span>
+          <span id="testChar" class="font-jp font-black text-brand-500 dark:text-brand-400 leading-none select-none transition-all duration-200" style="font-size: 6.8rem;">
+            あ
+          </span>
+          <span id="testFeedbackLabel" class="absolute bottom-2.5 text-xs font-bold text-slate-400 dark:text-zinc-500">
+            Pilih Romaji atau ucapkan suaranya
+          </span>
+        </div>
+
+        <!-- 4 Tombol Pilihan Ganda Romaji -->
+        <div id="testOptionsGrid" class="w-full grid grid-cols-2 gap-2.5 mt-3">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Layar Hasil Akhir Test -->
+      <div id="testResultWrap" class="hidden w-full bg-white dark:bg-zinc-900 rounded-3xl shadow-xl shadow-slate-300/60 dark:shadow-none border border-slate-200/80 dark:border-zinc-800 p-5 flex-col items-center text-center">
+        <div class="text-xs font-bold uppercase tracking-wider text-brand-500 dark:text-brand-400">Hasil Test Acak</div>
+        <div id="testFinalPercent" class="text-5xl font-extrabold text-slate-900 dark:white mt-1">100%</div>
+        <p id="testFinalSummary" class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Benar 46 dari 46 huruf</p>
+
+        <div id="testMissedSection" class="hidden w-full mt-3.5 text-left">
+          <div class="text-xs font-bold text-rose-500 mb-1.5">Perlu diulang (<span id="testMissedCount">0</span>):</div>
+          <div id="testMissedList" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
+        </div>
+
+        <div class="w-full grid grid-cols-1 gap-2 mt-4">
+          <button id="retryMissedBtn" class="hidden w-full py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-sm active:scale-95 transition">
+            Ulangi yang Salah Saja
+          </button>
+          <button id="retryAllTestBtn" class="w-full py-3 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-md shadow-brand-500/25 active:scale-95 transition">
+            Test Acak Lagi 🔀
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 3. PANEL SUARA (VOICE CHECK) ==================== -->
+    <div class="w-full mt-3 flex flex-col items-center gap-1.5">
+      <button id="voiceToggleBtn" type="button" class="w-full py-2.5 px-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm flex items-center justify-between active:scale-[0.99] transition">
+        <div class="flex items-center gap-3 text-left min-w-0">
+          <div id="micIconWrap" class="w-9 h-9 shrink-0 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div id="voiceBtnTitle" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">Mode Suara (Auto-Lanjut)</div>
+            <div id="voiceStatusText" class="text-[11px] text-slate-500 dark:text-zinc-400 truncate">Tap untuk cek pelafalan Jepang</div>
+          </div>
+        </div>
+        <span id="voiceBadge" class="shrink-0 ml-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">
+          OFF
+        </span>
+      </button>
+
+      <p id="interactionHint" class="text-[11px] text-slate-400 dark:text-zinc-500 text-center">
+        Geser kiri / kanan untuk pindah • Tap kata untuk dengar lafalnya
+      </p>
+    </div>
+
+  </main>
+
+  <!-- FOOTER KONTROL BELAJAR -->
+  <footer id="studyFooter" class="w-full max-w-md mx-auto px-4 pb-4 pt-1">
+    <div class="grid grid-cols-3 gap-2.5">
+      <button id="prevBtn" class="py-3 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 font-bold text-xs text-slate-700 dark:text-slate-200 shadow-sm active:scale-95 transition flex items-center justify-center gap-1">
+        <span>←</span> Sebelumnya
+      </button>
+
+      <button id="masterBtn" class="py-3 rounded-2xl bg-emerald-500/15 dark:bg-emerald-500/20 border border-emerald-500/30 font-bold text-xs text-emerald-700 dark:text-emerald-300 active:scale-95 transition flex items-center justify-center gap-1">
+        <span id="masterBtnText">Tandai Hafal</span>
+      </button>
+
+      <button id="nextBtn" class="py-3 rounded-2xl bg-brand-500 hover:bg-brand-600 font-bold text-xs text-white shadow-md shadow-brand-500/25 active:scale-95 transition flex items-center justify-center gap-1">
+        Selanjutnya <span>→</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- MODAL DAFTAR 71 HURUF -->
+  <div id="gridModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div class="w-full max-w-md max-h-[82dvh] bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3.5 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+        <div>
+          <h2 id="modalGridTitle" class="text-sm font-extrabold">Daftar 71 Huruf</h2>
+          <p class="text-[11px] text-slate-500 dark:text-zinc-400">Tap huruf mana saja untuk langsung buka kartunya</p>
+        </div>
+        <button id="closeGridBtn" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+      <div id="charGridContainer" class="p-3.5 overflow-y-auto grid grid-cols-5 gap-2">
+        <!-- Diisi via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN GOOGLE -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-extrabold">Simpan Progress Belajar</h2>
+        <button id="closeLoginModalBtn" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-zinc-400 mb-4">
+        Login dengan akun Google untuk menyimpan daftar Hiragana & Katakana yang sudah hafal agar tidak hilang saat ganti perangkat atau hapus cache.
+      </p>
+
+      <div id="googleBtnContainer" class="flex justify-center py-2"></div>
+
+      <div id="googleNotConfiguredBox" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-700 dark:text-amber-300 space-y-1.5">
+        <div class="font-bold">⚙️ Setup Google Client ID Diperlukan</div>
+        <p>Admin server belum mengisi <code class="font-mono font-bold">googleClientId</code> di <code class="font-mono">data/config.json</code>.</p>
+        <p class="text-[10px] opacity-80">Buat OAuth Client ID (Web Application) gratis di Google Cloud Console lalu masukkan ke <code class="font-mono">/home/one/Projects/kana-flashcards/data/config.json</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI RINGAN -->
+  <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Notifikasi
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATABASE HIRAGANA (71 KARAKTER)
+    // =========================================================================
+    const HIRAGANA_DATA = [
+      { char: 'あ', romaji: 'a', type: 'basic', words: [['あめ', 'Ame', 'Hujan'], ['あさ', 'Asa', 'Pagi'], ['あか', 'Aka', 'Merah']] },
+      { char: 'い', romaji: 'i', type: 'basic', words: [['いぬ', 'Inu', 'Anjing'], ['いえ', 'Ie', 'Rumah'], ['いす', 'Isu', 'Kursi']] },
+      { char: 'う', romaji: 'u', type: 'basic', words: [['うみ', 'Umi', 'Laut'], ['うた', 'Uta', 'Lagu'], ['うえ', 'Ue', 'Atas']] },
+      { char: 'え', romaji: 'e', type: 'basic', words: [['えき', 'Eki', 'Stasiun'], ['え', 'E', 'Gambar'], ['えん', 'En', 'Yen']] },
+      { char: 'お', romaji: 'o', type: 'basic', words: [['おちゃ', 'Ocha', 'Teh'], ['おと', 'Oto', 'Suara'], ['おに', 'Oni', 'Iblis']] },
+
+      { char: 'か', romaji: 'ka', type: 'basic', words: [['かさ', 'Kasa', 'Payung'], ['かみ', 'Kami', 'Kertas'], ['かわ', 'Kawa', 'Sungai']] },
+      { char: 'き', romaji: 'ki', type: 'basic', words: [['き', 'Ki', 'Pohon'], ['きた', 'Kita', 'Utara'], ['きる', 'Kiru', 'Memotong']] },
+      { char: 'く', romaji: 'ku', type: 'basic', words: [['くつ', 'Kutsu', 'Sepatu'], ['くも', 'Kumo', 'Awan'], ['くち', 'Kuchi', 'Mulut']] },
+      { char: 'け', romaji: 'ke', type: 'basic', words: [['けさ', 'Kesa', 'Tadi pagi'], ['けむり', 'Kemuri', 'Asap'], ['いけ', 'Ike', 'Kolam']] },
+      { char: 'こ', romaji: 'ko', type: 'basic', words: [['こども', 'Kodomo', 'Anak'], ['こえ', 'Koe', 'Suara'], ['ここ', 'Koko', 'Di sini']] },
+
+      { char: 'さ', romaji: 'sa', type: 'basic', words: [['さくら', 'Sakura', 'Bunga sakura'], ['さかな', 'Sakana', 'Ikan'], ['さむい', 'Samui', 'Dingin']] },
+      { char: 'し', romaji: 'shi', type: 'basic', words: [['しろ', 'Shiro', 'Putih'], ['しお', 'Shio', 'Garam'], ['した', 'Shita', 'Bawah']] },
+      { char: 'す', romaji: 'su', type: 'basic', words: [['すし', 'Sushi', 'Sushi'], ['すき', 'Suki', 'Suka'], ['すな', 'Suna', 'Pasir']] },
+      { char: 'せ', romaji: 'se', type: 'basic', words: [['せかい', 'Sekai', 'Dunia'], ['せなか', 'Senaka', 'Punggung'], ['みせ', 'Mise', 'Toko']] },
+      { char: 'そ', romaji: 'so', type: 'basic', words: [['そら', 'Sora', 'Langit'], ['そと', 'Soto', 'Luar'], ['そこ', 'Soko', 'Di situ']] },
+
+      { char: 'た', romaji: 'ta', type: 'basic', words: [['たべる', 'Taberu', 'Makan'], ['たかい', 'Takai', 'Tinggi'], ['たこ', 'Tako', 'Gurita']] },
+      { char: 'ち', romaji: 'chi', type: 'basic', words: [['ちず', 'Chizu', 'Peta'], ['ちち', 'Chichi', 'Ayah'], ['ちかい', 'Chikai', 'Dekat']] },
+      { char: 'つ', romaji: 'tsu', type: 'basic', words: [['つき', 'Tsuki', 'Bulan'], ['つくえ', 'Tsukue', 'Meja'], ['つよい', 'Tsuyoi', 'Kuat']] },
+      { char: 'て', romaji: 'te', type: 'basic', words: [['て', 'Te', 'Tangan'], ['てがみ', 'Tegami', 'Surat'], ['てんき', 'Tenki', 'Cuaca']] },
+      { char: 'と', romaji: 'to', type: 'basic', words: [['とり', 'Tori', 'Burung'], ['とけい', 'Tokei', 'Jam'], ['とも', 'Tomo', 'Teman']] },
+
+      { char: 'な', romaji: 'na', type: 'basic', words: [['なつ', 'Natsu', 'Musim panas'], ['なまえ', 'Namae', 'Nama'], ['なか', 'Naka', 'Dalam']] },
+      { char: 'に', romaji: 'ni', type: 'basic', words: [['にほん', 'Nihon', 'Jepang'], ['にく', 'Niku', 'Daging'], ['にじ', 'Niji', 'Pelangi']] },
+      { char: 'ぬ', romaji: 'nu', type: 'basic', words: [['ぬの', 'Nuno', 'Kain'], ['いぬ', 'Inu', 'Anjing'], ['ぬる', 'Nuru', 'Mengecat']] },
+      { char: 'ね', romaji: 'ne', type: 'basic', words: [['ねこ', 'Neko', 'Kucing'], ['ねる', 'Neru', 'Tidur'], ['ねつ', 'Netsu', 'Demam']] },
+      { char: 'の', romaji: 'no', type: 'basic', words: [['のむ', 'Nomu', 'Minum'], ['のり', 'Nori', 'Rumput laut'], ['のど', 'Nodo', 'Tenggorokan']] },
+
+      { char: 'は', romaji: 'ha', type: 'basic', words: [['はな', 'Hana', 'Bunga'], ['はる', 'Haru', 'Musim semi'], ['はやい', 'Hayai', 'Cepat']] },
+      { char: 'ひ', romaji: 'hi', type: 'basic', words: [['ひと', 'Hito', 'Orang'], ['ひく', 'Hiku', 'Menarik'], ['ひだり', 'Hidari', 'Kiri']] },
+      { char: 'ふ', romaji: 'fu', type: 'basic', words: [['ふゆ', 'Fuyu', 'Musim dingin'], ['ふね', 'Fune', 'Kapal'], ['ふじ', 'Fuji', 'Gunung Fuji']] },
+      { char: 'へ', romaji: 'he', type: 'basic', words: [['へや', 'Heya', 'Kamar'], ['へび', 'Hebi', 'Ular'], ['へた', 'Heta', 'Tidak mahir']] },
+      { char: 'ほ', romaji: 'ho', type: 'basic', words: [['ほし', 'Hoshi', 'Bintang'], ['ほん', 'Hon', 'Buku'], ['ほね', 'Hone', 'Tulang']] },
+
+      { char: 'ま', romaji: 'ma', type: 'basic', words: [['まど', 'Mado', 'Jendela'], ['まち', 'Machi', 'Kota'], ['まえ', 'Mae', 'Depan']] },
+      { char: 'み', romaji: 'mi', type: 'basic', words: [['みず', 'Mizu', 'Air'], ['みみ', 'Mimi', 'Telinga'], ['みち', 'Michi', 'Jalan']] },
+      { char: 'む', romaji: 'mu', type: 'basic', words: [['むし', 'Mushi', 'Serangga'], ['むら', 'Mura', 'Desa'], ['むね', 'Mune', 'Dada']] },
+      { char: 'め', romaji: 'me', type: 'basic', words: [['め', 'Me', 'Mata'], ['あめ', 'Ame', 'Hujan'], ['めがね', 'Megane', 'Kacamata']] },
+      { char: 'も', romaji: 'mo', type: 'basic', words: [['もり', 'Mori', 'Hutan'], ['もも', 'Momo', 'Persik'], ['もの', 'Mono', 'Barang']] },
+
+      { char: 'や', romaji: 'ya', type: 'basic', words: [['やま', 'Yama', 'Gunung'], ['やすい', 'Yasui', 'Murah'], ['やさい', 'Yasai', 'Sayuran']] },
+      { char: 'ゆ', romaji: 'yu', type: 'basic', words: [['ゆき', 'Yuki', 'Salju'], ['ゆめ', 'Yume', 'Mimpi'], ['ゆび', 'Yubi', 'Jari']] },
+      { char: 'よ', romaji: 'yo', type: 'basic', words: [['よる', 'Yoru', 'Malam'], ['よむ', 'Yomu', 'Membaca'], ['よこ', 'Yoko', 'Samping']] },
+
+      { char: 'ら', romaji: 'ra', type: 'basic', words: [['らく', 'Raku', 'Nyaman'], ['からい', 'Karai', 'Pedas'], ['そら', 'Sora', 'Langit']] },
+      { char: 'り', romaji: 'ri', type: 'basic', words: [['りんご', 'Ringo', 'Apel'], ['とり', 'Tori', 'Burung'], ['りす', 'Risu', 'Tupai']] },
+      { char: 'る', romaji: 'ru', type: 'basic', words: [['るす', 'Rusu', 'Tidak di rumah'], ['さる', 'Saru', 'Monyet'], ['よる', 'Yoru', 'Malam']] },
+      { char: 'れ', romaji: 're', type: 'basic', words: [['れきし', 'Rekishi', 'Sejarah'], ['かれ', 'Kare', 'Dia (lk)'], ['これ', 'Kore', 'Ini']] },
+      { char: 'ろ', romaji: 'ro', type: 'basic', words: [['ろく', 'Roku', 'Enam'], ['くろ', 'Kuro', 'Hitam'], ['しろ', 'Shiro', 'Putih']] },
+
+      { char: 'わ', romaji: 'wa', type: 'basic', words: [['わたし', 'Watashi', 'Saya'], ['かわ', 'Kawa', 'Sungai'], ['わかい', 'Wakai', 'Muda']] },
+      { char: 'を', romaji: 'wo', type: 'basic', words: [['ほんを', 'Hon wo', 'Buku (objek)'], ['みずを', 'Mizu wo', 'Air (objek)'], ['ごはんを', 'Gohan wo', 'Nasi (objek)']] },
+      { char: 'ん', romaji: 'n', type: 'basic', words: [['ほん', 'Hon', 'Buku'], ['てんき', 'Tenki', 'Cuaca'], ['にほん', 'Nihon', 'Jepang']] },
+
+      // 25 DAKUTEN
+      { char: 'が', romaji: 'ga', type: 'dakuten', words: [['がくせい', 'Gakusei', 'Pelajar'], ['ながい', 'Nagai', 'Panjang'], ['かぎ', 'Kagi', 'Kunci']] },
+      { char: 'ぎ', romaji: 'gi', type: 'dakuten', words: [['ぎんこう', 'Ginkou', 'Bank'], ['かぎ', 'Kagi', 'Kunci'], ['みぎ', 'Migi', 'Kanan']] },
+      { char: 'ぐ', romaji: 'gu', type: 'dakuten', words: [['ぐあい', 'Guai', 'Kondisi'], ['すぐ', 'Sugu', 'Segera'], ['かぐ', 'Kagu', 'Perabot']] },
+      { char: 'げ', romaji: 'ge', type: 'dakuten', words: [['げんき', 'Genki', 'Sehat'], ['かげ', 'Kage', 'Bayangan'], ['あげる', 'Ageru', 'Memberi']] },
+      { char: 'ご', romaji: 'go', type: 'dakuten', words: [['ごはん', 'Gohan', 'Nasi'], ['ごご', 'Gogo', 'Sore'], ['りんご', 'Ringo', 'Apel']] },
+
+      { char: 'ざ', romaji: 'za', type: 'dakuten', words: [['ざっし', 'Zasshi', 'Majalah'], ['ひざ', 'Hiza', 'Lutut'], ['かざる', 'Kazaru', 'Menghias']] },
+      { char: 'じ', romaji: 'ji', type: 'dakuten', words: [['じかん', 'Jikan', 'Waktu'], ['じしょ', 'Jisho', 'Kamus'], ['にじ', 'Niji', 'Pelangi']] },
+      { char: 'ず', romaji: 'zu', type: 'dakuten', words: [['みず', 'Mizu', 'Air'], ['ちず', 'Chizu', 'Peta'], ['ずっと', 'Zutto', 'Terus']] },
+      { char: 'ぜ', romaji: 'ze', type: 'dakuten', words: [['かぜ', 'Kaze', 'Angin'], ['ぜんぶ', 'Zenbu', 'Semua'], ['なぜ', 'Naze', 'Mengapa']] },
+      { char: 'ぞ', romaji: 'zo', type: 'dakuten', words: [['ぞう', 'Zou', 'Gajah'], ['かぞく', 'Kazoku', 'Keluarga'], ['のぞく', 'Nozoku', 'Mengintip']] },
+
+      { char: 'だ', romaji: 'da', type: 'dakuten', words: [['だれ', 'Dare', 'Siapa'], ['からだ', 'Karada', 'Tubuh'], ['だいすき', 'Daisuki', 'Sangat suka']] },
+      { char: 'ぢ', romaji: 'ji', type: 'dakuten', words: [['はなぢ', 'Hanaji', 'Mimisan'], ['ちぢむ', 'Chijimu', 'Menyusut'], ['みぢか', 'Mijika', 'Dekat']] },
+      { char: 'づ', romaji: 'zu', type: 'dakuten', words: [['つづく', 'Tsuzuku', 'Berlanjut'], ['みかづき', 'Mikazuki', 'Bulan sabit'], ['きづく', 'Kizuku', 'Menyadari']] },
+      { char: 'で', romaji: 'de', type: 'dakuten', words: [['でんわ', 'Denwa', 'Telepon'], ['でんしゃ', 'Densha', 'Kereta'], ['でぐち', 'Deguchi', 'Pintu keluar']] },
+      { char: 'ど', romaji: 'do', type: 'dakuten', words: [['どこ', 'Doko', 'Di mana'], ['まど', 'Mado', 'Jendela'], ['こども', 'Kodomo', 'Anak']] },
+
+      { char: 'ば', romaji: 'ba', type: 'dakuten', words: [['ばしょ', 'Basho', 'Tempat'], ['かばん', 'Kaban', 'Tas'], ['おばあさん', 'Obaasan', 'Nenek']] },
+      { char: 'び', romaji: 'bi', type: 'dakuten', words: [['ゆび', 'Yubi', 'Jari'], ['へび', 'Hebi', 'Ular'], ['はなび', 'Hanabi', 'Kembang api']] },
+      { char: 'ぶ', romaji: 'bu', type: 'dakuten', words: [['ぶた', 'Buta', 'Babi'], ['しんぶん', 'Shinbun', 'Koran'], ['あぶない', 'Abunai', 'Bahaya']] },
+      { char: 'べ', romaji: 'be', type: 'dakuten', words: [['べんきょう', 'Benkyou', 'Belajar'], ['たべる', 'Taberu', 'Makan'], ['なべ', 'Nabe', 'Panci']] },
+      { char: 'ぼ', romaji: 'bo', type: 'dakuten', words: [['ぼうし', 'Boushi', 'Topi'], ['ぼたん', 'Botan', 'Kancing'], ['のぼる', 'Noboru', 'Mendaki']] },
+
+      { char: 'ぱ', romaji: 'pa', type: 'dakuten', words: [['ぱん', 'Pan', 'Roti'], ['いっぱい', 'Ippai', 'Penuh'], ['しんぱい', 'Shinpai', 'Khawatir']] },
+      { char: 'ぴ', romaji: 'pi', type: 'dakuten', words: [['えんぴつ', 'Enpitsu', 'Pensil'], ['ぴかぴか', 'Pikapika', 'Berkilau'], ['ぴあの', 'Piano', 'Piano']] },
+      { char: 'ぷ', romaji: 'pu', type: 'dakuten', words: [['てんぷら', 'Tempura', 'Tempura'], ['きっぷ', 'Kippu', 'Tiket'], ['ぷーる', 'Puuru', 'Kolam renang']] },
+      { char: 'ぺ', romaji: 'pe', type: 'dakuten', words: [['ぺん', 'Pen', 'Pena'], ['ぺらぺら', 'Perapera', 'Lancar'], ['ほっぺ', 'Hoppe', 'Pipi']] },
+      { char: 'ぽ', romaji: 'po', type: 'dakuten', words: [['さんぽ', 'Sanpo', 'Jalan-jalan'], ['ぽけっと', 'Poketto', 'Saku'], ['たんぽぽ', 'Tanpopo', 'Dandelion']] }
+    ];
+
+    // =========================================================================
+    // DATABASE KATAKANA (71 KARAKTER)
+    // =========================================================================
+    const KATAKANA_DATA = [
+      { char: 'ア', romaji: 'a', type: 'basic', words: [['アイス', 'Aisu', 'Es krim'], ['アパート', 'Apaato', 'Apartemen'], ['アメリカ', 'Amerika', 'Amerika']] },
+      { char: 'イ', romaji: 'i', type: 'basic', words: [['インク', 'Inku', 'Tinta'], ['イギリス', 'Igirisu', 'Inggris'], ['イラスト', 'Irasuto', 'Ilustrasi']] },
+      { char: 'ウ', romaji: 'u', type: 'basic', words: [['ウェブ', 'Webu', 'Web'], ['ウイルス', 'Uirusu', 'Virus'], ['ウール', 'Uuru', 'Wol']] },
+      { char: 'エ', romaji: 'e', type: 'basic', words: [['エレベーター', 'Erebeetaa', 'Lift'], ['エアコン', 'Eakon', 'AC'], ['エネルギー', 'Enerugii', 'Energi']] },
+      { char: 'オ', romaji: 'o', type: 'basic', words: [['オレンジ', 'Orenji', 'Jeruk'], ['オフィス', 'Ofisu', 'Kantor'], ['オンライン', 'Onrain', 'Online']] },
+
+      { char: 'カ', romaji: 'ka', type: 'basic', words: [['カメラ', 'Kamera', 'Kamera'], ['カレー', 'Karee', 'Kari'], ['カード', 'Kaado', 'Kartu']] },
+      { char: 'キ', romaji: 'ki', type: 'basic', words: [['キーボード', 'Kiiboudo', 'Keyboard'], ['キッチン', 'Kicchin', 'Dapur'], ['キャンプ', 'Kyanpu', 'Kemah']] },
+      { char: 'ク', romaji: 'ku', type: 'basic', words: [['クラス', 'Kurasu', 'Kelas'], ['クラブ', 'Kurabu', 'Klub'], ['クリーム', 'Kuriimu', 'Krim']] },
+      { char: 'ケ', romaji: 'ke', type: 'basic', words: [['ケーキ', 'Keeki', 'Kue'], ['ケース', 'Keesu', 'Kotak'], ['ケチャップ', 'Kechappu', 'Kecap']] },
+      { char: 'コ', romaji: 'ko', type: 'basic', words: [['コーヒー', 'Koohii', 'Kopi'], ['コイン', 'Koin', 'Koin'], ['コース', 'Koosu', 'Kursus']] },
+
+      { char: 'サ', romaji: 'sa', type: 'basic', words: [['サラダ', 'Sarada', 'Salad'], ['サイン', 'Sain', 'Tanda tangan'], ['サンドイッチ', 'Sandoicchi', 'Sandwich']] },
+      { char: 'シ', romaji: 'shi', type: 'basic', words: [['シャツ', 'Shatsu', 'Kemeja'], ['シャワー', 'Shawaa', 'Shower'], ['システム', 'Shisutemu', 'Sistem']] },
+      { char: 'ス', romaji: 'su', type: 'basic', words: [['スーパー', 'Suupaa', 'Supermarket'], ['スポーツ', 'Supootsu', 'Olahraga'], ['スプーン', 'Supuun', 'Sendok']] },
+      { char: 'セ', romaji: 'se', type: 'basic', words: [['セーター', 'Seetaa', 'Sweater'], ['センター', 'Sentaa', 'Pusat'], ['セット', 'Setto', 'Paket']] },
+      { char: 'ソ', romaji: 'so', type: 'basic', words: [['ソファ', 'Sofa', 'Sofa'], ['ソース', 'Soosu', 'Saus'], ['ソフト', 'Sofuto', 'Software']] },
+
+      { char: 'タ', romaji: 'ta', type: 'basic', words: [['タクシー', 'Takushii', 'Taksi'], ['タオル', 'Taoru', 'Handuk'], ['タイプ', 'Taipu', 'Tipe']] },
+      { char: 'チ', romaji: 'chi', type: 'basic', words: [['チーズ', 'Chiizu', 'Keju'], ['チケット', 'Chiketto', 'Tiket'], ['チーム', 'Chiimu', 'Tim']] },
+      { char: 'ツ', romaji: 'tsu', type: 'basic', words: [['ツアー', 'Tsuaa', 'Tur'], ['ツナ', 'Tsuna', 'Ikan tuna'], ['ツール', 'Tsuuru', 'Alat']] },
+      { char: 'テ', romaji: 'te', type: 'basic', words: [['テスト', 'Tesuto', 'Ujian/Tes'], ['テレビ', 'Terebi', 'Televisi'], ['テーブル', 'Teeburu', 'Meja']] },
+      { char: 'ト', romaji: 'to', type: 'basic', words: [['トマト', 'Tomato', 'Tomat'], ['トイレ', 'Toire', 'Toilet'], ['ドア', 'Doa', 'Pintu']] },
+
+      { char: 'ナ', romaji: 'na', type: 'basic', words: [['ナイフ', 'Naifu', 'Pisau'], ['ナンバー', 'Nanbaa', 'Nomor'], ['ナプキン', 'Napukin', 'Serbet']] },
+      { char: 'ニ', romaji: 'ni', type: 'basic', words: [['ニュース', 'Nyuusu', 'Berita'], ['ネクタイ', 'Nekutai', 'Dasi'], ['ニックネーム', 'Nikkuneemu', 'Nama']] },
+      { char: 'ヌ', romaji: 'nu', type: 'basic', words: [['ヌードル', 'Nuudoru', 'Mi'], ['カヌー', 'Kanuu', 'Kano'], ['マヌカ', 'Manuka', 'Madu']] },
+      { char: 'ネ', romaji: 'ne', type: 'basic', words: [['ネクタイ', 'Nekutai', 'Dasi'], ['ネット', 'Netto', 'Internet'], ['ノート', 'Nooto', 'Catatan']] },
+      { char: 'ノ', romaji: 'no', type: 'basic', words: [['ノート', 'Nooto', 'Catatan'], ['ノック', 'Nokku', 'Ketukan'], ['ノーマル', 'Noomaru', 'Normal']] },
+
+      { char: 'ハ', romaji: 'ha', type: 'basic', words: [['ハンバーガー', 'Hanbaagaa', 'Burger'], ['ハワイ', 'Hawai', 'Hawaii'], ['ハム', 'Hamu', 'Daging ham']] },
+      { char: 'ヒ', romaji: 'hi', type: 'basic', words: [['ヒーター', 'Hiitaa', 'Pemanas'], ['ヒーロー', 'Hiiroo', 'Pahlawan'], ['ヒット', 'Hitto', 'Populer']] },
+      { char: 'フ', romaji: 'fu', type: 'basic', words: [['フォーク', 'Fooku', 'Garpu'], ['フルーツ', 'Furuutsu', 'Buah'], ['ファン', 'Fan', 'Penggemar']] },
+      { char: 'ヘ', romaji: 'he', type: 'basic', words: [['ヘリコプター', 'Herikoputaa', 'Helikopter'], ['ヘルメット', 'Herumetto', 'Helm'], ['ヘッドホン', 'Heddohon', 'Headphone']] },
+      { char: 'ホ', romaji: 'ho', type: 'basic', words: [['ホテル', 'Hoteru', 'Hotel'], ['ホーム', 'Hoomu', 'Peron'], ['ホワイト', 'Howaito', 'Putih']] },
+
+      { char: 'マ', romaji: 'ma', type: 'basic', words: [['マスク', 'Masuku', 'Masker'], ['マイク', 'Maiku', 'Mikrofon'], ['マンション', 'Manshon', 'Apartemen']] },
+      { char: 'ミ', romaji: 'mi', type: 'basic', words: [['ミルク', 'Miruku', 'Susu'], ['ミス', 'Misu', 'Kesalahan'], ['ミーティング', 'Miitingu', 'Rapat']] },
+      { char: 'ム', romaji: 'mu', type: 'basic', words: [['ムービー', 'Muubii', 'Film'], ['ムード', 'Muudo', 'Suasana'], ['ミュージカル', 'Myuujikaru', 'Musikal']] },
+      { char: 'メ', romaji: 'me', type: 'basic', words: [['メロン', 'Meron', 'Melon'], ['メニュー', 'Menyuu', 'Menu'], ['メール', 'Meeru', 'Email']] },
+      { char: 'モ', romaji: 'mo', type: 'basic', words: [['モニター', 'Monitaa', 'Monitor'], ['モデル', 'Moderu', 'Model'], ['モーター', 'Mootaa', 'Motor']] },
+
+      { char: 'ヤ', romaji: 'ya', type: 'basic', words: [['ヤシ', 'Yashi', 'Pohon kelapa'], ['ヤング', 'Yangu', 'Muda'], ['ダイヤ', 'Daiya', 'Berlian']] },
+      { char: 'ユ', romaji: 'yu', type: 'basic', words: [['ユーザー', 'Yuuzaa', 'User/Pengguna'], ['ユーモア', 'Yuumoa', 'Humor'], ['ユニフォーム', 'Yunifoomu', 'Seragam']] },
+      { char: 'ヨ', romaji: 'yo', type: 'basic', words: [['ヨーグルト', 'Yooguruto', 'Yogurt'], ['ヨーロッパ', 'Yooroppa', 'Eropa'], ['ヨット', 'Yotto', 'Kapal layar']] },
+
+      { char: 'ラ', romaji: 'ra', type: 'basic', words: [['ラジオ', 'Rajio', 'Radio'], ['ライオン', 'Raion', 'Singa'], ['ランチ', 'Ranchi', 'Makan siang']] },
+      { char: 'リ', romaji: 'ri', type: 'basic', words: [['リモコン', 'Rimokon', 'Remote'], ['リーダー', 'Riidaa', 'Pemimpin'], ['リンゴ', 'Ringo', 'Apel']] },
+      { char: 'ル', romaji: 'ru', type: 'basic', words: [['ルール', 'Ruuru', 'Aturan'], ['ルーム', 'Ruumu', 'Ruangan'], ['ルート', 'Ruuto', 'Rute']] },
+      { char: 'レ', romaji: 're', type: 'basic', words: [['レモン', 'Remon', 'Lemon'], ['レストラン', 'Resutoran', 'Restoran'], ['レベル', 'Reberu', 'Level']] },
+      { char: 'ロ', romaji: 'ro', type: 'basic', words: [['ロボット', 'Robotto', 'Robot'], ['ロッカー', 'Rokkaa', 'Loker'], ['ロケット', 'Roketto', 'Roket']] },
+
+      { char: 'ワ', romaji: 'wa', type: 'basic', words: [['ワイン', 'Wain', 'Wine'], ['ワイシャツ', 'Waishatsu', 'Kemeja'], ['ワイド', 'Waido', 'Lebar']] },
+      { char: 'ヲ', romaji: 'wo', type: 'basic', words: [['ヲ', 'Wo', 'Partikel'], ['ヲタク', 'Wotaku', 'Otaku'], ['ヲルガン', 'Worgan', 'Organ musik']] },
+      { char: 'ン', romaji: 'n', type: 'basic', words: [['パン', 'Pan', 'Roti'], ['ペン', 'Pen', 'Pena'], ['コイン', 'Koin', 'Koin']] },
+
+      // 25 DAKUTEN KATAKANA
+      { char: 'ガ', romaji: 'ga', type: 'dakuten', words: [['ガス', 'Gasu', 'Gas'], ['ガラス', 'Garasu', 'Kaca'], ['ガイド', 'Gaido', 'Pemandu']] },
+      { char: 'ギ', romaji: 'gi', type: 'dakuten', words: [['ギター', 'Gitaa', 'Gitar'], ['ギフト', 'Gifuto', 'Hadiah'], ['ギャグ', 'Gyagu', 'Lelucon']] },
+      { char: 'グ', romaji: 'gu', type: 'dakuten', words: [['グラス', 'Gurasu', 'Gelas'], ['グループ', 'Guruupu', 'Grup'], ['ゲーム', 'Geemu', 'Game']] },
+      { char: 'ゲ', romaji: 'ge', type: 'dakuten', words: [['ゲーム', 'Geemu', 'Game'], ['ゲスト', 'Gesuto', 'Tamu'], ['ゲート', 'Geeto', 'Gerbang']] },
+      { char: 'ゴ', romaji: 'go', type: 'dakuten', words: [['ゴルフ', 'Gorufu', 'Golf'], ['ゴール', 'Gooru', 'Gawang'], ['ゴム', 'Gomu', 'Karet']] },
+
+      { char: 'ザ', romaji: 'za', type: 'dakuten', words: [['デザイン', 'Dezain', 'Desain'], ['レーザー', 'Reezaa', 'Laser'], ['ピザ', 'Piza', 'Pizza']] },
+      { char: 'ジ', romaji: 'ji', type: 'dakuten', words: [['ジーンズ', 'Jiinzu', 'Jeans'], ['ジュース', 'Juusu', 'Jus'], ['ジャム', 'Jamu', 'Selai']] },
+      { char: 'ズ', romaji: 'zu', type: 'dakuten', words: [['ズボン', 'Zubon', 'Celana'], ['サイズ', 'Saizu', 'Ukuran'], ['チーズ', 'Chiizu', 'Keju']] },
+      { char: 'ゼ', romaji: 'ze', type: 'dakuten', words: [['ゼロ', 'Zero', 'Nol'], ['ゼリー', 'Zerii', 'Jeli'], ['プレゼン', 'Purezen', 'Presentasi']] },
+      { char: 'ゾ', romaji: 'zo', type: 'dakuten', words: [['ゾーン', 'Zoon', 'Zona'], ['リゾート', 'Rizooto', 'Resor'], ['オゾン', 'Ozon', 'Ozon']] },
+
+      { char: 'ダ', romaji: 'da', type: 'dakuten', words: [['ダンス', 'Dansu', 'Dansa'], ['ダイヤ', 'Daiya', 'Berlian'], ['データ', 'Deeta', 'Data']] },
+      { char: 'ヂ', romaji: 'ji', type: 'dakuten', words: [['ヂーゼル', 'Jiizeru', 'Diesel'], ['ヂ', 'Ji', 'Variasi dakuon'], ['ラジオヂャ', 'Rajioja', 'Radio kuno']] },
+      { char: 'ヅ', romaji: 'zu', type: 'dakuten', words: [['カンヅメ', 'Kanzume', 'Kalengan'], ['ヅ', 'Zu', 'Variasi dakuon'], ['アイヅ', 'Aizu', 'Aizu']] },
+      { char: 'デ', romaji: 'de', type: 'dakuten', words: [['デスク', 'Desuku', 'Meja kerja'], ['デザイン', 'Dezain', 'Desain'], ['デパート', 'Depaato', 'Dept Store']] },
+      { char: 'ド', romaji: 'do', type: 'dakuten', words: [['ドア', 'Doa', 'Pintu'], ['ドライブ', 'Doraibu', 'Menyetir'], ['ドラマ', 'Dorama', 'Drama']] },
+
+      { char: 'バ', romaji: 'ba', type: 'dakuten', words: [['バス', 'Basu', 'Bus'], ['バター', 'Bataa', 'Mentega'], ['バナナ', 'Banana', 'Pisang']] },
+      { char: 'ビ', romaji: 'bi', type: 'dakuten', words: [['ビル', 'Biru', 'Gedung'], ['ビール', 'Biiru', 'Bir'], ['ビデオ', 'Bideo', 'Video']] },
+      { char: 'ブ', romaji: 'bu', type: 'dakuten', words: [['ベッド', 'Beddo', 'Kasur'], ['ブーツ', 'Buutsu', 'Sepatu boot'], ['ブログ', 'Burogu', 'Blog']] },
+      { char: 'ベ', romaji: 'be', type: 'dakuten', words: [['ベルト', 'Beruto', 'Ikat pinggang'], ['ベッド', 'Beddo', 'Tempat tidur'], ['ベスト', 'Besuto', 'Terbaik']] },
+      { char: 'ボ', romaji: 'bo', type: 'dakuten', words: [['ボール', 'Booru', 'Bola'], ['ボタン', 'Botan', 'Kancing'], ['ボーイ', 'Booi', 'Anak cowok']] },
+
+      { char: 'パ', romaji: 'pa', type: 'dakuten', words: [['パーティー', 'Paatii', 'Pesta'], ['パン', 'Pan', 'Roti'], ['パスポート', 'Pasupooto', 'Paspor']] },
+      { char: 'ピ', romaji: 'pi', type: 'dakuten', words: [['ピアノ', 'Piano', 'Piano'], ['ピンク', 'Pinku', 'Merah muda'], ['ピザ', 'Piza', 'Pizza']] },
+      { char: 'プ', romaji: 'pu', type: 'dakuten', words: [['プール', 'Puuru', 'Kolam renang'], ['プリン', 'Purin', 'Puding'], ['プレゼント', 'Purezento', 'Kado']] },
+      { char: 'ペ', romaji: 'pe', type: 'dakuten', words: [['ペン', 'Pen', 'Pena'], ['ページ', 'Peeji', 'Halaman'], ['ペット', 'Petto', 'Peliharaan']] },
+      { char: 'ポ', romaji: 'po', type: 'dakuten', words: [['ポスト', 'Posuto', 'Kotak pos'], ['ポケット', 'Poketto', 'Saku'], ['ポスター', 'Posutaa', 'Poster']] }
+    ];
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    let currentSystem = 'hiragana'; // 'hiragana' | 'katakana'
+    let appMode = 'study'; // 'study' | 'test'
+    let currentDeckType = 'basic';
+    let deck = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let isShuffled = false;
+    let sizeMode = 'jumbo'; // 'jumbo' | 'max'
+
+    let hiraganaMastered = new Set();
+    let katakanaMastered = new Set();
+
+    // State Mode Test Acak
+    let testDeck = [];
+    let testIndex = 0;
+    let testCorrect = 0;
+    let testWrong = 0;
+    let testStreak = 0;
+    let testMissedItems = [];
+    let testLocked = false;
+
+    // State Voice Recognition & TTS
+    let recognition = null;
+    let isVoiceActive = false;
+    let isAdvancingVoice = false;
+    let isSpeakingTTS = false;
+    let audioCtx = null;
+
+    // =========================================================================
+    // REFERENSI ELEMEN DOM
+    // =========================================================================
+    const systemIconBadge = document.getElementById('systemIconBadge');
+    const appTitleText = document.getElementById('appTitleText');
+    const systemToggleBtn = document.getElementById('systemToggleBtn');
+    const systemToggleLabel = document.getElementById('systemToggleLabel');
+    const modalGridTitle = document.getElementById('modalGridTitle');
+
+    const flashcardEl = document.getElementById('flashcard');
+    const cardFrontFace = document.getElementById('cardFrontFace');
+    const cardBackFace = document.getElementById('cardBackFace');
+    const frontCharEl = document.getElementById('frontChar');
+    const frontWordsListEl = document.getElementById('frontWordsList');
+    const backRomajiEl = document.getElementById('backRomaji');
+    const backTypeLabelEl = document.getElementById('backTypeLabel');
+    const backMeaningsListEl = document.getElementById('backMeaningsList');
+    const cardCounterEl = document.getElementById('cardCounter');
+    const progressBarEl = document.getElementById('progressBar');
+    const masteredSummaryEl = document.getElementById('masteredSummary');
+    const masterBtnTextEl = document.getElementById('masterBtnText');
+    const sizeToggleBtn = document.getElementById('sizeToggleBtn');
+    const shuffleBtnEl = document.getElementById('shuffleBtn');
+    const shuffleLabelEl = document.getElementById('shuffleLabel');
+    const toastBoxEl = document.getElementById('toastBox');
+
+    const modeStudyBtn = document.getElementById('modeStudyBtn');
+    const modeTestBtn = document.getElementById('modeTestBtn');
+    const studyViewEl = document.getElementById('studyView');
+    const testViewEl = document.getElementById('testView');
+    const studyFooterEl = document.getElementById('studyFooter');
+    const interactionHintEl = document.getElementById('interactionHint');
+
+    const testQuestionWrap = document.getElementById('testQuestionWrap');
+    const testResultWrap = document.getElementById('testResultWrap');
+    const testCardBox = document.getElementById('testCardBox');
+    const testCharEl = document.getElementById('testChar');
+    const testTypeBadge = document.getElementById('testTypeBadge');
+    const testFeedbackLabel = document.getElementById('testFeedbackLabel');
+    const testOptionsGrid = document.getElementById('testOptionsGrid');
+    const testCorrectCountEl = document.getElementById('testCorrectCount');
+    const testWrongCountEl = document.getElementById('testWrongCount');
+    const testStreakCountEl = document.getElementById('testStreakCount');
+    const testFinalPercentEl = document.getElementById('testFinalPercent');
+    const testFinalSummaryEl = document.getElementById('testFinalSummary');
+    const testMissedSection = document.getElementById('testMissedSection');
+    const testMissedCountEl = document.getElementById('testMissedCount');
+    const testMissedListEl = document.getElementById('testMissedList');
+    const retryMissedBtn = document.getElementById('retryMissedBtn');
+
+    const voiceToggleBtn = document.getElementById('voiceToggleBtn');
+    const micIconWrap = document.getElementById('micIconWrap');
+    const voiceBtnTitle = document.getElementById('voiceBtnTitle');
+    const voiceStatusText = document.getElementById('voiceStatusText');
+    const voiceBadge = document.getElementById('voiceBadge');
+
+    // =========================================================================
+    // LOCALSTORAGE & HAPTIC
+    // =========================================================================
+    try {
+      hiraganaMastered = new Set(JSON.parse(localStorage.getItem('hiragana_mastered_v2') || '[]'));
+      katakanaMastered = new Set(JSON.parse(localStorage.getItem('katakana_mastered_v2') || '[]'));
+    } catch (e) {}
+
+    function getActiveMasteredSet() {
+      return currentSystem === 'hiragana' ? hiraganaMastered : katakanaMastered;
+    }
+
+    let currentUser = null;
+    let googleClientId = null;
+    let syncTimer = null;
+
+    function syncProgressToCloud() {
+      if (!currentUser) return;
+      const badge = document.getElementById('cloudSyncBadge');
+      if (badge) badge.textContent = '⏳ Menyimpan...';
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(async () => {
+        try {
+          const res = await fetch('/api/progress', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              hiraganaMastered: [...hiraganaMastered],
+              katakanaMastered: [...katakanaMastered]
+            })
+          });
+          if (res.ok && badge) badge.textContent = '☁️ Tersimpan';
+        } catch {
+          if (badge) badge.textContent = '⚠️ Offline';
+        }
+      }, 300);
+    }
+
+    function saveMastered(skipCloud = false) {
+      try {
+        localStorage.setItem('hiragana_mastered_v2', JSON.stringify([...hiraganaMastered]));
+        localStorage.setItem('katakana_mastered_v2', JSON.stringify([...katakanaMastered]));
+      } catch (e) {}
+      const set = getActiveMasteredSet();
+      const total = currentSystem === 'hiragana' ? HIRAGANA_DATA.length : KATAKANA_DATA.length;
+      masteredSummaryEl.textContent = `${set.size} / ${total} hafal`;
+      if (!skipCloud) syncProgressToCloud();
+    }
+
+    function triggerHaptic(duration = 20) {
+      if ('vibrate' in navigator) {
+        try { navigator.vibrate(duration); } catch (e) {}
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastBoxEl.textContent = msg;
+      toastBoxEl.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBoxEl.classList.add('opacity-0');
+      }, 1700);
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function highlightTargetChar(word, targetChar) {
+      return word.split('').map(ch =>
+        ch === targetChar
+          ? `<span class="text-brand-500 dark:text-brand-400 font-black">${ch}</span>`
+          : ch
+      ).join('');
+    }
+
+    // =========================================================================
+    // AUDIO ENGINE (SFX + JAPANESE TTS)
+    // =========================================================================
+    function playSuccessChime() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } catch (e) {}
+    }
+
+    function playWrongTone() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(150, now + 0.16);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      } catch (e) {}
+    }
+
+    function speakJapanese(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio TTS tidak didukung browser ini');
+        return;
+      }
+      isSpeakingTTS = true;
+      if (isVoiceActive && recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ja-JP';
+      utter.rate = 0.85;
+      utter.onend = () => {
+        isSpeakingTTS = false;
+        if (isVoiceActive && !isAdvancingVoice) startListeningSafe();
+      };
+      utter.onerror = () => {
+        isSpeakingTTS = false;
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // SPEECH RECOGNITION (VOICE AUTO-CHECK)
+    // =========================================================================
+    function normalizeSpeechText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[\s。、！？!?.,・「」]/g, '')
+        .trim();
+    }
+
+    function checkVoiceMatch(transcripts, item) {
+      const validTargets = new Set([
+        item.char,
+        item.romaji,
+        ...item.words.map(w => w[0]),
+        ...item.words.map(w => w[1].toLowerCase())
+      ]);
+
+      for (const raw of transcripts) {
+        const clean = normalizeSpeechText(raw);
+        if (!clean) continue;
+        for (const target of validTargets) {
+          const normTarget = normalizeSpeechText(target);
+          if (!normTarget) continue;
+          if (clean === normTarget || (normTarget.length >= 2 && clean.includes(normTarget))) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function updateVoiceUI(statusMsg = null, state = 'normal') {
+      if (!isVoiceActive) {
+        voiceBtnTitle.textContent = 'Mode Suara (Auto-Lanjut)';
+        voiceStatusText.textContent = 'Tap untuk cek pelafalan Jepang';
+        voiceBadge.textContent = 'OFF';
+        voiceBadge.className = 'shrink-0 ml-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400';
+        micIconWrap.className = 'w-9 h-9 shrink-0 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 flex items-center justify-center transition-colors';
+        return;
+      }
+
+      if (state === 'correct') {
+        voiceBtnTitle.textContent = 'Pelafalan Benar! ✓';
+        voiceStatusText.textContent = statusMsg || 'Lanjut otomatis...';
+        voiceBadge.textContent = 'OK';
+        voiceBadge.className = 'shrink-0 ml-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+        micIconWrap.className = 'w-9 h-9 shrink-0 rounded-xl bg-emerald-500 text-white flex items-center justify-center transition-colors';
+      } else {
+        const cur = appMode === 'test' ? testDeck[testIndex] : deck[currentIndex];
+        voiceBtnTitle.textContent = 'Mendengarkan...';
+        voiceStatusText.textContent = statusMsg || (cur
+          ? (appMode === 'test' ? `Ucapkan bacaan "${cur.char}" untuk jawab` : `Ucapkan "${cur.char}" atau contoh katanya`)
+          : 'Silakan bicara...');
+        voiceBadge.textContent = 'ON';
+        voiceBadge.className = 'shrink-0 ml-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-brand-500/15 text-brand-500 dark:text-brand-400';
+        micIconWrap.className = 'w-9 h-9 shrink-0 rounded-xl bg-brand-500 text-white flex items-center justify-center mic-listening transition-colors';
+      }
+    }
+
+    function initSpeechRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Browser ini belum mendukung pengenalan suara');
+        return null;
+      }
+
+      const rec = new SpeechRec();
+      rec.lang = 'ja-JP';
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 5;
+
+      rec.onresult = (event) => {
+        if (!isVoiceActive || isAdvancingVoice || isSpeakingTTS) return;
+        const item = appMode === 'test' ? testDeck[testIndex] : deck[currentIndex];
+        if (!item) return;
+        if (appMode === 'test' && (testLocked || testIndex >= testDeck.length)) return;
+
+        const latestResult = event.results[event.results.length - 1];
+        const alternatives = [];
+        for (let i = 0; i < latestResult.length; i++) {
+          alternatives.push(latestResult[i].transcript);
+        }
+
+        const primaryHeard = alternatives[0] || '';
+        const isMatch = checkVoiceMatch(alternatives, item);
+
+        if (isMatch) {
+          isAdvancingVoice = true;
+          try { rec.stop(); } catch (e) {}
+
+          if (appMode === 'test') {
+            updateVoiceUI(`Terdengar: "${primaryHeard}" ✓`, 'correct');
+            handleTestAnswer(item.romaji, null, true);
+            return;
+          }
+
+          playSuccessChime();
+          triggerHaptic(40);
+          updateVoiceUI(`Terdengar: "${primaryHeard}" ✓`, 'correct');
+          const activeFace = isFlipped ? cardBackFace : cardFrontFace;
+          activeFace.classList.add('card-correct-glow');
+
+          setTimeout(() => {
+            activeFace.classList.remove('card-correct-glow');
+            nextCard();
+            isAdvancingVoice = false;
+            if (isVoiceActive) {
+              updateVoiceUI();
+              startListeningSafe();
+            }
+          }, 700);
+        } else {
+          updateVoiceUI(`Terdengar: "${primaryHeard}" — coba lagi`);
+        }
+      };
+
+      rec.onerror = (event) => {
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          isVoiceActive = false;
+          updateVoiceUI();
+          showToast('Izinkan akses mikrofon di browser dulu ya');
+        }
+      };
+
+      rec.onend = () => {
+        if (isVoiceActive && !isAdvancingVoice && !isSpeakingTTS) {
+          setTimeout(() => {
+            if (isVoiceActive && !isAdvancingVoice && !isSpeakingTTS) {
+              startListeningSafe();
+            }
+          }, 180);
+        }
+      };
+
+      return rec;
+    }
+
+    function startListeningSafe() {
+      if (!recognition) recognition = initSpeechRecognition();
+      if (!recognition) {
+        isVoiceActive = false;
+        updateVoiceUI();
+        return;
+      }
+      try {
+        recognition.start();
+      } catch (e) {}
+    }
+
+    voiceToggleBtn.addEventListener('click', () => {
+      triggerHaptic(20);
+      isVoiceActive = !isVoiceActive;
+      if (isVoiceActive) {
+        isAdvancingVoice = false;
+        updateVoiceUI();
+        startListeningSafe();
+      } else {
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+        updateVoiceUI();
+      }
+    });
+
+    // =========================================================================
+    // LOGIKA DECK & RENDERING KARTU
+    // =========================================================================
+    function getActiveDataset() {
+      return currentSystem === 'hiragana' ? HIRAGANA_DATA : KATAKANA_DATA;
+    }
+
+    function buildDeck(type) {
+      currentDeckType = type;
+      const data = getActiveDataset();
+      const masteredSet = getActiveMasteredSet();
+      let filtered = [];
+
+      if (type === 'basic') {
+        filtered = data.filter(i => i.type === 'basic');
+      } else if (type === 'dakuten') {
+        filtered = data.filter(i => i.type === 'dakuten');
+      } else if (type === 'unmastered') {
+        filtered = data.filter(i => !masteredSet.has(i.char));
+        if (!filtered.length) {
+          showToast(`Semua 71 ${currentSystem === 'hiragana' ? 'Hiragana' : 'Katakana'} sudah hafal!`);
+          currentDeckType = 'all';
+          filtered = [...data];
+        }
+      } else {
+        filtered = [...data];
+      }
+
+      deck = [...filtered];
+      if (isShuffled) shuffleArray(deck);
+      currentIndex = 0;
+      isFlipped = false;
+      flashcardEl.classList.remove('is-flipped');
+
+      updateDeckTabsUI();
+      saveMastered();
+
+      if (appMode === 'test') {
+        startTestSession();
+      } else {
+        renderCard();
+      }
+    }
+
+    function updateDeckTabsUI() {
+      document.querySelectorAll('.deck-tab').forEach(btn => {
+        const active = btn.dataset.deck === currentDeckType;
+        btn.className = active
+          ? 'deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-brand-500 text-white shadow-sm transition'
+          : 'deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 border border-slate-200 dark:border-zinc-800 transition';
+      });
+    }
+
+    function renderCard() {
+      if (!deck.length) return;
+      const item = deck[currentIndex];
+
+      // Aksara besar
+      frontCharEl.textContent = item.char;
+      frontCharEl.style.fontSize = sizeMode === 'max' ? '7.6rem' : '6.4rem';
+
+      // 3 Contoh kata di depan (bisa ditap untuk dengar lafalnya langsung)
+      frontWordsListEl.innerHTML = item.words.map(([jp, rom]) => `
+        <div data-speak="${jp}" class="word-speak-item flex items-center justify-between gap-1 py-0.5 px-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 transition cursor-pointer" title="Tap dengar kata">
+          <span class="leading-tight tracking-wide">${highlightTargetChar(jp, item.char)}</span>
+          <span class="text-[10px] text-slate-400 dark:text-zinc-500 font-normal">🔊</span>
+        </div>
+      `).join('');
+
+      // Romaji & arti di sisi belakang
+      backRomajiEl.textContent = item.romaji.toUpperCase();
+      backTypeLabelEl.textContent = item.type === 'basic' ? 'Dasar' : 'Dakuten';
+      backMeaningsListEl.innerHTML = item.words.map(([jp, rom, meaning]) => `
+        <div data-speak="${jp}" class="word-speak-item flex items-center justify-between gap-2 border-b border-slate-100 dark:border-zinc-800/80 py-1 last:border-none last:pb-0 hover:bg-slate-50 dark:hover:bg-zinc-800/50 rounded px-1 transition cursor-pointer" title="Tap dengar kata">
+          <span class="font-bold text-brand-500 dark:text-brand-400">${rom}</span>
+          <span class="font-medium text-slate-600 dark:text-zinc-300 text-right">${meaning}</span>
+        </div>
+      `).join('');
+
+      // Progres & status
+      cardCounterEl.textContent = `Kartu ${currentIndex + 1} / ${deck.length}`;
+      progressBarEl.style.width = `${((currentIndex + 1) / deck.length) * 100}%`;
+
+      const masteredSet = getActiveMasteredSet();
+      const isMastered = masteredSet.has(item.char);
+      masterBtnTextEl.textContent = isMastered ? 'Sudah Hafal ✓' : 'Tandai Hafal';
+
+      if (isVoiceActive && appMode === 'study' && !isAdvancingVoice) {
+        updateVoiceUI();
+      }
+    }
+
+    function flipCard() {
+      triggerHaptic(15);
+      isFlipped = !isFlipped;
+      flashcardEl.classList.toggle('is-flipped', isFlipped);
+    }
+
+    function nextCard() {
+      if (!deck.length) return;
+      triggerHaptic(15);
+      currentIndex = (currentIndex + 1) % deck.length;
+      isFlipped = false;
+      flashcardEl.classList.remove('is-flipped');
+      renderCard();
+    }
+
+    function prevCard() {
+      if (!deck.length) return;
+      triggerHaptic(15);
+      currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+      isFlipped = false;
+      flashcardEl.classList.remove('is-flipped');
+      renderCard();
+    }
+
+    // Switcher Hiragana vs Katakana
+    systemToggleBtn.addEventListener('click', () => {
+      triggerHaptic(25);
+      if (currentSystem === 'hiragana') {
+        currentSystem = 'katakana';
+        systemIconBadge.textContent = 'カ';
+        appTitleText.textContent = 'Katakana Flashcard';
+        systemToggleLabel.textContent = 'ひらがな Hiragana';
+        modalGridTitle.textContent = 'Daftar 71 Katakana';
+      } else {
+        currentSystem = 'hiragana';
+        systemIconBadge.textContent = 'ひ';
+        appTitleText.textContent = 'Hiragana Flashcard';
+        systemToggleLabel.textContent = 'カタカナ Katakana';
+        modalGridTitle.textContent = 'Daftar 71 Hiragana';
+      }
+      buildDeck(currentDeckType);
+      showToast(`Beralih ke mode ${currentSystem === 'hiragana' ? 'Hiragana' : 'Katakana'}!`);
+    });
+
+    // Delegasi tap kata untuk langsung membaca pengucapan Jepang kata tersebut
+    document.addEventListener('click', (e) => {
+      const item = e.target.closest('.word-speak-item');
+      if (!item) return;
+      e.stopPropagation();
+      const word = item.dataset.speak;
+      if (word) {
+        triggerHaptic(15);
+        speakJapanese(word);
+      }
+    });
+
+    // =========================================================================
+    // LOGIKA MODE TEST (ACAK)
+    // =========================================================================
+    function setAppMode(mode) {
+      triggerHaptic(20);
+      appMode = mode;
+      const isTest = mode === 'test';
+
+      modeStudyBtn.className = !isTest
+        ? 'py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-brand-500 dark:text-brand-400 shadow-sm transition'
+        : 'py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-zinc-400 transition';
+      modeTestBtn.className = isTest
+        ? 'py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-brand-500 dark:text-brand-400 shadow-sm transition'
+        : 'py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-zinc-400 transition';
+
+      if (isTest) {
+        studyViewEl.classList.add('hidden');
+        studyViewEl.classList.remove('flex');
+        studyFooterEl.classList.add('hidden');
+        shuffleBtnEl.classList.add('hidden');
+
+        testViewEl.classList.remove('hidden');
+        testViewEl.classList.add('flex');
+        interactionHintEl.textContent = 'Huruf diacak otomatis • Tap pilihan Romaji atau jawab suara';
+        startTestSession();
+      } else {
+        testViewEl.classList.add('hidden');
+        testViewEl.classList.remove('flex');
+
+        studyViewEl.classList.remove('hidden');
+        studyViewEl.classList.add('flex');
+        studyFooterEl.classList.remove('hidden');
+        shuffleBtnEl.classList.remove('hidden');
+        interactionHintEl.textContent = 'Geser kiri / kanan untuk pindah • Tap kata untuk dengar lafalnya';
+        renderCard();
+      }
+    }
+
+    function startTestSession(customItems = null) {
+      const source = customItems && customItems.length ? [...customItems] : [...deck];
+      if (!source.length) return;
+
+      testDeck = [...source];
+      shuffleArray(testDeck);
+      testIndex = 0;
+      testCorrect = 0;
+      testWrong = 0;
+      testStreak = 0;
+      testMissedItems = [];
+      testLocked = false;
+      isAdvancingVoice = false;
+
+      testResultWrap.classList.add('hidden');
+      testResultWrap.classList.remove('flex');
+      testQuestionWrap.classList.remove('hidden');
+
+      renderTestQuestion();
+    }
+
+    function generateRomajiChoices(correctItem) {
+      const data = getActiveDataset();
+      const sameTypePool = data.filter(
+        item => item.type === correctItem.type && item.romaji !== correctItem.romaji
+      );
+      const pool = sameTypePool.length >= 3
+        ? sameTypePool
+        : data.filter(item => item.romaji !== correctItem.romaji);
+
+      const uniqueRomajis = [...new Set(pool.map(i => i.romaji))];
+      shuffleArray(uniqueRomajis);
+      const options = [correctItem.romaji, ...uniqueRomajis.slice(0, 3)];
+      shuffleArray(options);
+      return options;
+    }
+
+    function renderTestQuestion() {
+      testCorrectCountEl.textContent = testCorrect;
+      testWrongCountEl.textContent = testWrong;
+      testStreakCountEl.textContent = testStreak;
+
+      if (testIndex >= testDeck.length) {
+        showTestResults();
+        return;
+      }
+
+      const item = testDeck[testIndex];
+      testLocked = false;
+
+      cardCounterEl.textContent = `Soal ${testIndex + 1} / ${testDeck.length}`;
+      progressBarEl.style.width = `${((testIndex + 1) / testDeck.length) * 100}%`;
+
+      testCardBox.classList.remove('card-correct-glow', 'anim-shake');
+      testCharEl.textContent = item.char;
+      testCharEl.style.fontSize = sizeMode === 'max' ? '8rem' : '6.8rem';
+      testTypeBadge.textContent = item.type === 'basic' ? 'Dasar • Acak' : 'Dakuten • Acak';
+      testFeedbackLabel.textContent = 'Pilih Romaji atau ucapkan suaranya';
+      testFeedbackLabel.className = 'absolute bottom-2.5 text-xs font-bold text-slate-400 dark:text-zinc-500';
+
+      const choices = generateRomajiChoices(item);
+      testOptionsGrid.innerHTML = choices.map(rom => `
+        <button data-romaji="${rom}" class="test-opt-btn h-14 rounded-2xl bg-white dark:bg-zinc-900 border-2 border-slate-200 dark:border-zinc-800 text-xl font-extrabold text-slate-800 dark:text-slate-100 shadow-sm active:scale-95 transition">
+          ${rom}
+        </button>
+      `).join('');
+
+      if (isVoiceActive) {
+        updateVoiceUI();
+        startListeningSafe();
+      }
+    }
+
+    function handleTestAnswer(selectedRomaji, clickedBtn = null, viaVoice = false) {
+      if (testLocked || testIndex >= testDeck.length) return;
+      testLocked = true;
+
+      const item = testDeck[testIndex];
+      const isCorrect = selectedRomaji === item.romaji;
+      const optionButtons = testOptionsGrid.querySelectorAll('.test-opt-btn');
+
+      if (isCorrect) {
+        testCorrect++;
+        testStreak++;
+        playSuccessChime();
+        triggerHaptic(40);
+        testCardBox.classList.add('card-correct-glow');
+        testFeedbackLabel.textContent = viaVoice ? `Benar lewat suara! (${item.romaji}) ✓` : `Benar! (${item.romaji}) ✓`;
+        testFeedbackLabel.className = 'absolute bottom-2.5 text-xs font-bold text-emerald-600 dark:text-emerald-400';
+
+        optionButtons.forEach(btn => {
+          if (btn.dataset.romaji === item.romaji) {
+            btn.className = 'test-opt-btn h-14 rounded-2xl bg-emerald-500 border-2 border-emerald-500 text-xl font-extrabold text-white shadow-md transition';
+          }
+        });
+      } else {
+        testWrong++;
+        testStreak = 0;
+        if (!testMissedItems.some(m => m.char === item.char)) {
+          testMissedItems.push(item);
+        }
+        playWrongTone();
+        triggerHaptic(80);
+        testCardBox.classList.add('anim-shake');
+        testFeedbackLabel.textContent = `Salah — harusnya ${item.romaji}`;
+        testFeedbackLabel.className = 'absolute bottom-2.5 text-xs font-bold text-rose-500';
+
+        optionButtons.forEach(btn => {
+          if (btn.dataset.romaji === item.romaji) {
+            btn.className = 'test-opt-btn h-14 rounded-2xl bg-emerald-500 border-2 border-emerald-500 text-xl font-extrabold text-white shadow-md transition';
+          } else if (btn === clickedBtn) {
+            btn.className = 'test-opt-btn h-14 rounded-2xl bg-rose-500 border-2 border-rose-500 text-xl font-extrabold text-white transition';
+          }
+        });
+      }
+
+      testCorrectCountEl.textContent = testCorrect;
+      testWrongCountEl.textContent = testWrong;
+      testStreakCountEl.textContent = testStreak;
+
+      setTimeout(() => {
+        testIndex++;
+        isAdvancingVoice = false;
+        renderTestQuestion();
+      }, isCorrect ? 600 : 1100);
+    }
+
+    function showTestResults() {
+      testQuestionWrap.classList.add('hidden');
+      testResultWrap.classList.remove('hidden');
+      testResultWrap.classList.add('flex');
+
+      const total = testDeck.length;
+      const pct = total ? Math.round((testCorrect / total) * 100) : 0;
+      testFinalPercentEl.textContent = `${pct}%`;
+      testFinalSummaryEl.textContent = `Benar ${testCorrect} dari ${total} huruf acak`;
+      cardCounterEl.textContent = 'Test Selesai 🎉';
+      progressBarEl.style.width = '100%';
+
+      if (testMissedItems.length > 0) {
+        testMissedSection.classList.remove('hidden');
+        retryMissedBtn.classList.remove('hidden');
+        testMissedCountEl.textContent = testMissedItems.length;
+        testMissedListEl.innerHTML = testMissedItems.map(item => `
+          <span class="px-2.5 py-1 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-xs font-bold text-slate-800 dark:text-slate-100">
+            <span class="font-jp text-rose-600 dark:text-rose-400 mr-1">${item.char}</span>${item.romaji}
+          </span>
+        `).join('');
+      } else {
+        testMissedSection.classList.add('hidden');
+        retryMissedBtn.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & TOUCH GESTURES
+    // =========================================================================
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isSwiping = false;
+
+    const cardStage = document.getElementById('cardStage');
+    cardStage.addEventListener('touchstart', (e) => {
+      if (e.target.closest('#speakBtn') || e.target.closest('.word-speak-item')) return;
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+      isSwiping = false;
+    }, { passive: true });
+
+    cardStage.addEventListener('touchmove', (e) => {
+      const dx = Math.abs(e.changedTouches[0].screenX - touchStartX);
+      const dy = Math.abs(e.changedTouches[0].screenY - touchStartY);
+      if (dx > 14 && dx > dy) isSwiping = true;
+    }, { passive: true });
+
+    cardStage.addEventListener('touchend', (e) => {
+      if (e.target.closest('#speakBtn') || e.target.closest('.word-speak-item')) return;
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (isSwiping && Math.abs(dx) > 42) {
+        if (dx < 0) nextCard();
+        else prevCard();
+      }
+    });
+
+    flashcardEl.addEventListener('click', (e) => {
+      if (e.target.closest('#speakBtn') || e.target.closest('.word-speak-item') || isSwiping) return;
+      flipCard();
+    });
+
+    document.getElementById('speakBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const item = deck[currentIndex];
+      if (item) {
+        triggerHaptic(15);
+        speakJapanese(item.char);
+      }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', nextCard);
+    document.getElementById('prevBtn').addEventListener('click', prevCard);
+
+    document.getElementById('masterBtn').addEventListener('click', () => {
+      const item = deck[currentIndex];
+      if (!item) return;
+      triggerHaptic(25);
+      const masteredSet = getActiveMasteredSet();
+      if (masteredSet.has(item.char)) {
+        masteredSet.delete(item.char);
+        showToast(`"${item.char}" ditandai belum hafal`);
+      } else {
+        masteredSet.add(item.char);
+        showToast(`"${item.char}" (${item.romaji}) hafal! ✓`);
+      }
+      saveMastered();
+      renderCard();
+    });
+
+    // Tab Deck (Dasar / Dakuten / Semua / Belum Hafal)
+    document.getElementById('deckTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.deck-tab');
+      if (!tab) return;
+      triggerHaptic(15);
+      buildDeck(tab.dataset.deck);
+    });
+
+    // Switcher Mode Belajar vs Test
+    modeStudyBtn.addEventListener('click', () => setAppMode('study'));
+    modeTestBtn.addEventListener('click', () => setAppMode('test'));
+    document.getElementById('restartTestBtn').addEventListener('click', () => {
+      startTestSession();
+      showToast('Soal test diacak ulang 🔀');
+    });
+    document.getElementById('retryAllTestBtn').addEventListener('click', () => startTestSession());
+    retryMissedBtn.addEventListener('click', () => startTestSession(testMissedItems));
+
+    testOptionsGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.test-opt-btn');
+      if (!btn) return;
+      handleTestAnswer(btn.dataset.romaji, btn, false);
+    });
+
+    // Toggle Ukuran Aksara
+    sizeToggleBtn.addEventListener('click', () => {
+      triggerHaptic(15);
+      sizeMode = sizeMode === 'jumbo' ? 'max' : 'jumbo';
+      sizeToggleBtn.textContent = sizeMode === 'max' ? 'Ukuran: Max' : 'Ukuran: Jumbo';
+      if (appMode === 'test') {
+        testCharEl.style.fontSize = sizeMode === 'max' ? '8rem' : '6.8rem';
+      } else {
+        renderCard();
+      }
+    });
+
+    // Toggle Acak di Mode Belajar
+    shuffleBtnEl.addEventListener('click', () => {
+      triggerHaptic(15);
+      isShuffled = !isShuffled;
+      shuffleLabelEl.textContent = isShuffled ? 'Acak' : 'Urut';
+      buildDeck(currentDeckType);
+      showToast(isShuffled ? 'Urutan kartu diacak 🔀' : 'Urutan kartu standar');
+    });
+
+    // Toggle Tema Gelap / Terang
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      triggerHaptic(20);
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Modal Grid 71 Huruf
+    const gridModal = document.getElementById('gridModal');
+    const charGridContainer = document.getElementById('charGridContainer');
+
+    document.getElementById('openGridBtn').addEventListener('click', () => {
+      triggerHaptic(15);
+      const data = getActiveDataset();
+      const masteredSet = getActiveMasteredSet();
+
+      charGridContainer.innerHTML = data.map((item, idx) => {
+        const done = masteredSet.has(item.char);
+        return `
+          <button data-idx="${idx}" class="grid-char-btn py-2.5 rounded-2xl border ${done ? 'bg-emerald-500/15 border-emerald-500/40' : 'bg-slate-50 dark:bg-zinc-800/80 border-slate-200 dark:border-zinc-700'} flex flex-col items-center justify-center active:scale-95 transition">
+            <span class="font-jp text-xl font-black text-brand-500 dark:text-brand-400 leading-none">${item.char}</span>
+            <span class="text-[11px] font-bold text-slate-600 dark:text-zinc-300 mt-1">${item.romaji}</span>
+          </button>
+        `;
+      }).join('');
+      gridModal.classList.remove('hidden');
+    });
+
+    document.getElementById('closeGridBtn').addEventListener('click', () => {
+      gridModal.classList.add('hidden');
+    });
+
+    gridModal.addEventListener('click', (e) => {
+      if (e.target === gridModal) gridModal.classList.add('hidden');
+      const btn = e.target.closest('.grid-char-btn');
+      if (!btn) return;
+      triggerHaptic(15);
+      const data = getActiveDataset();
+      const selectedItem = data[Number(btn.dataset.idx)];
+      gridModal.classList.add('hidden');
+      isShuffled = false;
+      shuffleLabelEl.textContent = 'Urut';
+      setAppMode('study');
+      buildDeck(selectedItem.type);
+      const targetIdx = deck.findIndex(i => i.char === selectedItem.char);
+      if (targetIdx !== -1) {
+        currentIndex = targetIdx;
+        renderCard();
+      }
+    });
+
+    // Dukungan Keyboard PC
+    document.addEventListener('keydown', (e) => {
+      if (appMode !== 'study') return;
+      if (e.key === 'ArrowRight') nextCard();
+      else if (e.key === 'ArrowLeft') prevCard();
+      else if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    // =========================================================================
+    // GOOGLE AUTH & CLOUD SYNC
+    // =========================================================================
+    const loginModal = document.getElementById('loginModal');
+    const authGuestBar = document.getElementById('authGuestBar');
+    const authUserBar = document.getElementById('authUserBar');
+
+    function updateAuthUI() {
+      if (currentUser) {
+        authGuestBar.classList.add('hidden');
+        authUserBar.classList.remove('hidden');
+        document.getElementById('userAvatar').src = currentUser.picture || '';
+        document.getElementById('userNameText').textContent = currentUser.name || currentUser.email;
+      } else {
+        authUserBar.classList.add('hidden');
+        authGuestBar.classList.remove('hidden');
+      }
+    }
+
+    function applyCloudUser(user) {
+      currentUser = user;
+      if (user) {
+        (user.hiraganaMastered || []).forEach(c => hiraganaMastered.add(c));
+        (user.katakanaMastered || []).forEach(c => katakanaMastered.add(c));
+        saveMastered(true);
+        renderCard();
+      }
+      updateAuthUI();
+    }
+
+    window.handleGoogleCredential = async (response) => {
+      try {
+        const res = await fetch('/api/auth/google', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            credential: response.credential,
+            hiraganaMastered: [...hiraganaMastered],
+            katakanaMastered: [...katakanaMastered]
+          })
+        });
+        const rawText = await res.text();
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error(`Koneksi terputus / URL tunnel kedaluwarsa (HTTP ${res.status}). Silakan buka URL terbaru dari Localify.`);
+        }
+        if (!res.ok) throw new Error(data.error || 'Login gagal');
+        loginModal.classList.add('hidden');
+        applyCloudUser(data.user);
+        showToast(`Selamat datang, ${data.user.name}! Progress disinkronkan ☁️`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+
+    function renderGoogleButton() {
+      const container = document.getElementById('googleBtnContainer');
+      const notCfg = document.getElementById('googleNotConfiguredBox');
+      if (!googleClientId) {
+        container.innerHTML = '';
+        notCfg.classList.remove('hidden');
+        return;
+      }
+      notCfg.classList.add('hidden');
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.initialize({
+          client_id: googleClientId,
+          callback: window.handleGoogleCredential
+        });
+        container.innerHTML = '';
+        window.google.accounts.id.renderButton(container, {
+          theme: document.documentElement.classList.contains('dark') ? 'filled_black' : 'outline',
+          size: 'large',
+          shape: 'pill',
+          text: 'signin_with'
+        });
+      }
+    }
+
+    document.getElementById('openLoginModalBtn').addEventListener('click', () => {
+      renderGoogleButton();
+      loginModal.classList.remove('hidden');
+    });
+    document.getElementById('closeLoginModalBtn').addEventListener('click', () => loginModal.classList.add('hidden'));
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) loginModal.classList.add('hidden');
+    });
+
+    document.getElementById('userLogoutBtn').addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      currentUser = null;
+      updateAuthUI();
+      showToast('Berhasil keluar dari akun Google');
+    });
+
+    async function initAuth() {
+      try {
+        const [cfgRes, meRes] = await Promise.all([
+          fetch('/api/auth/config').then(r => r.json()),
+          fetch('/api/auth/me').then(r => r.json())
+        ]);
+        googleClientId = cfgRes.googleClientId || null;
+        if (meRes.user) {
+          applyCloudUser(meRes.user);
+        } else {
+          updateAuthUI();
+        }
+      } catch {}
+    }
+
+    // Inisialisasi awal
+    saveMastered(true);
+    buildDeck('basic');
+    initAuth();
+  </script>
+</body>
+</html>

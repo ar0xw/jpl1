@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cetak Kosakata & Gambar Minna no Nihongo (A4 Print-Ready)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 24px 24px 24px 340px;
+      transition: padding-left 0.25s ease;
+    }
+
+    body.sidebar-collapsed {
+      padding-left: 32px;
+    }
+
+    /* =========================================================================
+       SIDEBAR KONTROL CETAK (Hanya tampil di layar, otomatis disembunyikan saat cetak)
+       ========================================================================= */
+    .print-controls {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      bottom: 16px;
+      width: 300px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px;
+      z-index: 999;
+      overflow-y: auto;
+      transition: transform 0.25s ease;
+    }
+
+    body.sidebar-collapsed .print-controls {
+      transform: translateX(-320px);
+    }
+
+    .toggle-sidebar-btn {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 1000;
+      background: #0369a1;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      display: none;
+    }
+
+    body.sidebar-collapsed .toggle-sidebar-btn {
+      display: block;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #1e293b;
+      outline: none;
+      background: #f8fafc;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: #0369a1;
+      background: #ffffff;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #0369a1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #0369a1;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .btn-primary:hover {
+      background: #075985;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* =========================================================================
+       HALAMAN A4 CETAK
+       ========================================================================= */
+    .pages-container {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+      background: #ffffff;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    /* HEADER HALAMAN */
+    .sheet-header {
+      text-align: center;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 2px solid #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .sheet-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+
+    .sheet-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    /* GRID TABEL ASLI (4 KOLOM x 6 BARIS = 24 KARTU) */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(6, minmax(0, 1fr));
+      flex: 1;
+      border: 2px solid #0f172a;
+      background: #0f172a;
+      gap: 1.5px; /* Garis pemisah antar sel */
+      min-height: 0;
+    }
+
+    .card-cell {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3px 5px;
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* NOMOR & ARTI INDONESIA */
+    .cell-top {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #0f172a;
+      line-height: 1.2;
+      padding-bottom: 2px;
+      border-bottom: 1px solid #e2e8f0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .cell-num {
+      color: #0369a1;
+      font-weight: 900;
+      margin-right: 3px;
+    }
+
+    /* ILUSTRASI GAMBAR */
+    .cell-media {
+      flex: 1 1 0;
+      height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .cell-media.is-blank {
+      flex: 1;
+      width: 100%;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0;
+    }
+
+    .blank-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 36px;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 6px;
+      background-color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #94a3b8;
+    }
+
+    .blank-placeholder .canva-icon {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .blank-placeholder .canva-text {
+      font-size: 7.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #94a3b8;
+    }
+
+    .hide-guide .blank-placeholder {
+      border: none !important;
+      background: transparent !important;
+    }
+
+    .hide-guide .blank-placeholder * {
+      display: none !important;
+    }
+
+    .cell-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: contrast(1.15);
+    }
+
+    /* TEKS JEPANG */
+    .cell-bottom {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      text-align: center;
+    }
+
+    .cell-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .cell-jp ruby {
+      ruby-position: over;
+    }
+
+    .cell-jp rt {
+      font-size: 7.5px;
+      color: #0369a1;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .cell-romaji {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .cell-example {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 8.5px;
+      color: #334155;
+      line-height: 1.15;
+      background: #f8fafc;
+      border-radius: 4px;
+      padding: 1px 3px;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================================
+       MODE FLASHCARD POTONG (PANDUAN GUNTING & LUBANG RING)
+       ========================================================================= */
+    .layout-flashcard .grid-container {
+      background: #e2e8f0;
+      gap: 8px;
+      border: none;
+      padding: 4px;
+    }
+
+    .layout-flashcard .card-cell {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 8px 8px 6px 8px;
+    }
+
+    .layout-flashcard .ring-guide {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 10px;
+      height: 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 50%;
+      background: #f8fafc;
+    }
+
+    /* FOOTER LEMBAR CETAK */
+    .sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      font-size: 9px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       MEDIA PRINT CSS: OPTIMALISASI KERTAS A4 & FIT-TO-PAGE
+       ========================================================================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm 10mm;
+      }
+
+      body {
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .no-print, .print-controls, .toggle-sidebar-btn {
+        display: none !important;
+      }
+
+      .pages-container {
+        gap: 0 !important;
+      }
+
+      .a4-sheet {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: 281mm !important;
+        min-height: 0 !important;
+        max-height: 281mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+      }
+
+      .a4-sheet:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .card-cell {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .grid-container {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR KONTROL CETAK -->
+  <aside class="print-controls no-print" id="printSidebar">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h2 style="font-size: 16px; font-weight: 800; color: #0f172a;">Pengaturan Cetak</h2>
+      <button onclick="toggleSidebar()" style="background: none; border: none; font-size: 18px; cursor: pointer; color: #64748b;">✕</button>
+    </div>
+
+    <!-- Pilihan Kategori / Batch per 3 Halaman -->
+    <div class="control-group">
+      <label class="control-label">Pilih Bagian yang Dicetak</label>
+      <select id="categoryFilter" onchange="renderPrintPages()">
+        <option value="all">Semua Kosakata (20 Lembar A4 / 452 Kata)</option>
+        <optgroup label="Batch per 3 Halaman (Batas Aman Canva)">
+          <option value="sifat_1-3">1. Kata Sifat: Hal 1-3 (71 Kata • #1-#71)</option>
+          <option value="kerja_1-3">2. Kata Kerja: Hal 1-3 (72 Kata • #1-#72)</option>
+          <option value="kerja_4-6">3. Kata Kerja: Hal 4-6 (65 Kata • #73-#137)</option>
+          <option value="benda_1-3">4. Kata Benda: Hal 1-3 (72 Kata • #1-#72)</option>
+          <option value="benda_4-6">5. Kata Benda: Hal 4-6 (72 Kata • #73-#144)</option>
+          <option value="benda_7-9">6. Kata Benda: Hal 7-9 (72 Kata • #145-#216)</option>
+          <option value="benda_10-11">7. Kata Benda: Hal 10-11 (28 Kata • #217-#244)</option>
+        </optgroup>
+        <optgroup label="Kategori Utuh">
+          <option value="sifat">Semua Kata Sifat (3 Lembar)</option>
+          <option value="kerja">Semua Kata Kerja (6 Lembar)</option>
+          <option value="benda">Semua Kata Benda (11 Lembar)</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <!-- Pilihan Tata Letak -->
+    <div class="control-group">
+      <label class="control-label">Format Tata Letak</label>
+      <select id="layoutMode" onchange="toggleLayout()">
+        <option value="sheet">Format Lembar Dokumen Asli (Grid Tabel 24)</option>
+        <option value="flashcard">Format Kartu Potong (Gunting & Lubang Ring)</option>
+      </select>
+    </div>
+
+    <!-- Pilihan Gaya Ilustrasi -->
+    <div class="control-group">
+      <label class="control-label">Gaya Ilustrasi</label>
+      <select id="illustrationStyle" onchange="renderPrintPages()">
+        <option value="modern" selected>🎨 Tampilkan Ilustrasi Gambar (Lengkap)</option>
+        <option value="ai">🤖 Ilustrasi AI (Generatif Buku Jepang)</option>
+        <option value="canva">✨ Ilustrasi Canva AI (Magic Media)</option>
+        <option value="classic">📜 Ilustrasi Klasik (Scan Asli Minna no Nihongo)</option>
+        <option value="blank">⬜ Kosongkan Gambar (Space Ilustrasi Canva)</option>
+      </select>
+    </div>
+
+    <!-- Opsi Kotak Panduan Saat Kosong -->
+    <div class="control-group" id="guideBoxControl">
+      <label class="toggle-row">
+        <span>Garis Pembatas Space Canva</span>
+        <input type="checkbox" id="showGuideBox" checked onchange="toggleGuideBox()">
+      </label>
+    </div>
+
+    <!-- Opsi Tampilan Teks -->
+    <div class="control-group">
+      <label class="control-label">Elemen Teks Kartu</label>
+      <label class="toggle-row">
+        <span>Sertakan Romaji</span>
+        <input type="checkbox" id="showRomaji" checked onchange="toggleRomaji()">
+      </label>
+      <label class="toggle-row">
+        <span>Sertakan Contoh Frasa</span>
+        <input type="checkbox" id="showExample" checked onchange="toggleExample()">
+      </label>
+      <label class="toggle-row">
+        <span>Tampilkan Furigana (Bacaan)</span>
+        <input type="checkbox" id="showFurigana" checked onchange="toggleFurigana()">
+      </label>
+    </div>
+
+    <!-- Info Jumlah -->
+    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: 12px; color: #475569;">
+      <div style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">Informasi Dokumen:</div>
+      <div>Total Kartu: <strong id="infoCardCount">452</strong></div>
+      <div>Total Halaman A4: <strong id="infoPageCount">20</strong> lembar</div>
+    </div>
+
+    <!-- Tombol Tindakan -->
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto;">
+      <button class="btn btn-primary" onclick="window.print()">
+        🖨️ Cetak / Simpan PDF
+      </button>
+      <a href="data/canva-bulk-vocab.csv" download class="btn btn-secondary" style="border: 1px solid #7dd3fc; background: #e0f2fe; color: #075985;" title="Unduh CSV untuk fitur Buat Sekaligus (Bulk Create) di Canva">
+        📊 Unduh CSV (Canva Bulk Create)
+      </a>
+      <a href="canva.html" class="btn btn-secondary" style="border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3;">
+        ✨ Studio Canva AI
+      </a>
+      <a href="index.html" class="btn btn-secondary">
+        ← Kembali ke Web App Flashcard
+      </a>
+    </div>
+  </aside>
+
+  <!-- Tombol Tampilkan Sidebar saat Disembunyikan -->
+  <button class="toggle-sidebar-btn no-print" onclick="toggleSidebar()">
+    ⚙️ Atur Cetak
+  </button>
+
+  <!-- CONTAINER LEMBAR A4 -->
+  <main class="pages-container" id="pagesContainer">
+    <!-- Di-generate otomatis oleh JavaScript -->
+  </main>
+
+  <!-- Load Database Kosakata -->
+  <script src="data/vocab.js"></script>
+  <script>
+    const CARDS_PER_PAGE = 24;
+
+    function toggleSidebar() {
+      document.body.classList.toggle('sidebar-collapsed');
+    }
+
+    function toggleLayout() {
+      const mode = document.getElementById('layoutMode').value;
+      const container = document.getElementById('pagesContainer');
+      if (mode === 'flashcard') {
+        container.classList.add('layout-flashcard');
+      } else {
+        container.classList.remove('layout-flashcard');
+      }
+    }
+
+    function toggleRomaji() {
+      const show = document.getElementById('showRomaji').checked;
+      document.querySelectorAll('.cell-romaji').forEach(el => {
+        el.style.display = show ? 'block' : 'none';
+      });
+    }
+
+    function toggleExample() {
+      const show = document.getElementById('showExample').checked;
+      document.querySelectorAll('.cell-example').forEach(el => {
+        el.style.display = show ? 'block' : 'none';
+      });
+    }
+
+    function toggleGuideBox() {
+      const show = document.getElementById('showGuideBox').checked;
+      const container = document.getElementById('pagesContainer');
+      if (!show) {
+        container.classList.add('hide-guide');
+      } else {
+        container.classList.remove('hide-guide');
+      }
+    }
+
+    function toggleFurigana() {
+      const show = document.getElementById('showFurigana').checked;
+      document.querySelectorAll('rt').forEach(el => {
+        el.style.display = show ? '' : 'none';
+      });
+    }
+
+    // Format Kanji + Furigana Ruby tag
+    function formatRuby(card) {
+      if (!card.kanji || card.kanji === card.kana) {
+        return card.kana;
+      }
+      return `<ruby>${card.kanji}<rt>${card.kana}</rt></ruby>`;
+    }
+
+    function formatExampleRuby(card) {
+      if (!card.example) return '';
+      return card.example;
+    }
+
+    function renderPrintPages() {
+      const filter = document.getElementById('categoryFilter').value;
+      const imgStyle = document.getElementById('illustrationStyle')?.value || 'modern';
+      const container = document.getElementById('pagesContainer');
+      container.innerHTML = '';
+
+      // Check if 3-page batch is selected (e.g. kerja_4-6)
+      if (filter.includes('_')) {
+        const parts = filter.split('_');
+        const cat = parts[0];
+        const [sPage, ePage] = parts[1].split('-').map(Number);
+        const catItems = VOCAB_DATA.filter(item => item.category === cat);
+        const startIdx = (sPage - 1) * CARDS_PER_PAGE;
+        const endIdx = ePage * CARDS_PER_PAGE;
+        const sliceItems = catItems.slice(startIdx, endIdx);
+        const subSheets = Math.ceil(sliceItems.length / CARDS_PER_PAGE);
+
+        for (let p = 0; p < subSheets; p++) {
+          const actualPageNum = sPage + p;
+          const pageCards = sliceItems.slice(p * CARDS_PER_PAGE, (p + 1) * CARDS_PER_PAGE);
+
+          let pageTitle = "DAFTAR KOSAKATA DAN GAMBAR";
+          if (cat === 'sifat') {
+            pageTitle = `DAFTAR KATA SIFAT DAN GAMBAR ( ${actualPageNum} )`;
+          } else if (cat === 'kerja') {
+            pageTitle = `DAFTAR KATA KERJA DAN GAMBAR ( ${actualPageNum} )`;
+          } else if (cat === 'benda') {
+            pageTitle = `DAFTAR KATA BENDA DAN GAMBAR ( ${actualPageNum} )`;
+          }
+
+          const sheet = document.createElement('section');
+          sheet.className = 'a4-sheet';
+
+          sheet.innerHTML = `
+            <header class="sheet-header">
+              <div>
+                <h1 class="sheet-title">${pageTitle}</h1>
+              </div>
+              <div class="sheet-sub">Minna no Nihongo • Halaman ${actualPageNum} (${cat.toUpperCase()})</div>
+            </header>
+            <div class="grid-container" id="grid_${cat}_${actualPageNum}"></div>
+            <footer class="sheet-footer">
+              <span>Bahan Ajar Bahasa Jepang (Kenshusei / Tokutei Ginou / Minna no Nihongo)</span>
+              <span>Hal. ${actualPageNum}</span>
+            </footer>
+          `;
+
+          const grid = sheet.querySelector(`#grid_${cat}_${actualPageNum}`);
+
+          for (let i = 0; i < CARDS_PER_PAGE; i++) {
+            const card = pageCards[i];
+            const cell = document.createElement('div');
+            cell.className = 'card-cell';
+
+            if (card) {
+              let mediaHtml = '';
+              if (imgStyle === 'blank') {
+                mediaHtml = `
+                  <div class="cell-media is-blank">
+                    <div class="blank-placeholder">
+                      <span class="canva-icon">🖼️</span>
+                      <span class="canva-text">Space Canva</span>
+                    </div>
+                  </div>
+                `;
+              } else {
+                let currentImg = card.image;
+                if (imgStyle === 'canva') {
+                  currentImg = `/assets/images_canva/${card.category}/${card.num}.webp`;
+                } else if (imgStyle === 'ai') {
+                  currentImg = card.ai_image || card.image;
+                } else if (imgStyle === 'classic') {
+                  currentImg = card.classic_image || card.image;
+                }
+                const displaySrc = currentImg ? `${currentImg}?t=${Date.now()}` : '';
+                mediaHtml = `
+                  <div class="cell-media">
+                    <img src="${displaySrc}" alt="${card.romaji}" class="cell-img" loading="eager" />
+                  </div>
+                `;
+              }
+
+              cell.innerHTML = `
+                <div class="ring-guide"></div>
+                <div class="cell-top">
+                  <span class="cell-num">${card.num}.</span>
+                  <span>${card.indonesian}</span>
+                </div>
+                ${mediaHtml}
+                <div class="cell-bottom">
+                  <div class="cell-jp">${formatRuby(card)}</div>
+                  <div class="cell-romaji">${card.romaji}</div>
+                  ${card.example ? `<div class="cell-example" title="${card.example_id}">${card.example}</div>` : ''}
+                </div>
+              `;
+            } else {
+              cell.innerHTML = `<div style="flex:1;"></div>`;
+            }
+
+            grid.appendChild(cell);
+          }
+
+          container.appendChild(sheet);
+        }
+        return;
+      }
+
+      let categoriesToRender = [];
+      if (filter === 'all') {
+        categoriesToRender = ['sifat', 'kerja', 'benda'];
+      } else {
+        categoriesToRender = [filter];
+      }
+
+      let totalCardsCount = 0;
+      let totalSheetsCount = 0;
+
+      categoriesToRender.forEach(cat => {
+        const catItems = VOCAB_DATA.filter(item => item.category === cat);
+        totalCardsCount += catItems.length;
+        const catSheets = Math.ceil(catItems.length / CARDS_PER_PAGE);
+        totalSheetsCount += catSheets;
+
+        for (let p = 0; p < catSheets; p++) {
+          const pageCards = catItems.slice(p * CARDS_PER_PAGE, (p + 1) * CARDS_PER_PAGE);
+
+          let pageTitle = "DAFTAR KOSAKATA DAN GAMBAR";
+          if (cat === 'sifat') {
+            pageTitle = `DAFTAR KATA SIFAT DAN GAMBAR ( ${p + 1} )`;
+          } else if (cat === 'kerja') {
+            pageTitle = `DAFTAR KATA KERJA DAN GAMBAR ( ${p + 1} )`;
+          } else if (cat === 'benda') {
+            pageTitle = `DAFTAR KATA BENDA DAN GAMBAR ( ${p + 1} )`;
+          }
+
+          const sheet = document.createElement('section');
+          sheet.className = 'a4-sheet';
+
+          sheet.innerHTML = `
+            <header class="sheet-header">
+              <div>
+                <h1 class="sheet-title">${pageTitle}</h1>
+              </div>
+              <div class="sheet-sub">Minna no Nihongo • Bagian ${p + 1} dari ${catSheets}</div>
+            </header>
+            <div class="grid-container" id="grid_${cat}_${p}"></div>
+            <footer class="sheet-footer">
+              <span>Bahan Ajar Bahasa Jepang (Kenshusei / Tokutei Ginou / Minna no Nihongo)</span>
+              <span>Hal. ${p + 1}</span>
+            </footer>
+          `;
+
+          const grid = sheet.querySelector(`#grid_${cat}_${p}`);
+
+          for (let i = 0; i < CARDS_PER_PAGE; i++) {
+            const card = pageCards[i];
+            const cell = document.createElement('div');
+            cell.className = 'card-cell';
+
+            if (card) {
+              let mediaHtml = '';
+              if (imgStyle === 'blank') {
+                mediaHtml = `
+                  <div class="cell-media is-blank">
+                    <div class="blank-placeholder">
+                      <span class="canva-icon">🖼️</span>
+                      <span class="canva-text">Space Canva</span>
+                    </div>
+                  </div>
+                `;
+              } else {
+                let currentImg = card.image;
+                if (imgStyle === 'canva') {
+                  currentImg = `/assets/images_canva/${card.category}/${card.num}.webp`;
+                } else if (imgStyle === 'ai') {
+                  currentImg = card.ai_image || card.image;
+                } else if (imgStyle === 'classic') {
+                  currentImg = card.classic_image || card.image;
+                }
+                const displaySrc = currentImg ? `${currentImg}?t=${Date.now()}` : '';
+                mediaHtml = `
+                  <div class="cell-media">
+                    <img src="${displaySrc}" alt="${card.romaji}" class="cell-img" loading="eager" />
+                  </div>
+                `;
+              }
+
+              cell.innerHTML = `
+                <div class="ring-guide"></div>
+                <div class="cell-top">
+                  <span class="cell-num">${card.num}.</span>
+                  <span>${card.indonesian}</span>
+                </div>
+                ${mediaHtml}
+                <div class="cell-bottom">
+                  <div class="cell-jp">${formatRuby(card)}</div>
+                  <div class="cell-romaji">${card.romaji}</div>
+                  ${card.example ? `<div class="cell-example" title="${card.example_id}">${card.example}</div>` : ''}
+                </div>
+              `;
+            } else {
+              cell.innerHTML = `<div style="flex:1;"></div>`;
+            }
+
+            grid.appendChild(cell);
+          }
+
+          container.appendChild(sheet);
+        }
+      });
+
+      document.getElementById('infoCardCount').textContent = totalCardsCount;
+      document.getElementById('infoPageCount').textContent = totalSheetsCount;
+
+      toggleRomaji();
+      toggleExample();
+      toggleFurigana();
+      toggleLayout();
+    }
+
+    // Jalankan render awal
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPrintPages();
+    });
+  </script>
+</body>
+</html>

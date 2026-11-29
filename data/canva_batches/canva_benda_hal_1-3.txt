@@ -1,0 +1,364 @@
+=== KATA BENDA: BAGIAN 1 (HALAMAN 1 - 3) (72 KATA) ===
+Format Prompt Khusus Canva AI (Magic Media / Text-to-Image)
+Gaya: Japanese textbook flashcard style, cute clean minimalist flat vector, square 1:1, white background
+
+[benda_1] NO. 1 - 世界 (せかい / sekai) - Dunia
+PROMPT:
+Planet Earth globe showing blue oceans and continents, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_2] NO. 2 - アジア (アジア / ajia) - Asia
+PROMPT:
+Map of the Asian continent highlighted with cherry blossoms, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_3] NO. 3 - ヨーロッパ (ヨーロッパ / yo-roppa) - Eropa
+PROMPT:
+Map of the European continent with historic landmarks, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_4] NO. 4 - アフリカ (アフリカ / afurika) - Afrika
+PROMPT:
+Map of the African continent with gentle savanna acacia tree, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_5] NO. 5 - 日本 (にほん / nihon) - Jepang
+PROMPT:
+National flag of Japan, clean white with red circle, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_6] NO. 6 - インドネシア (インドネシア / indoneshia) - Indonesia
+PROMPT:
+National flag of Indonesia, clean horizontal red and white, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_7] NO. 7 - 中国 (ちゅうごく / chuugoku) - China / Tiongkok
+PROMPT:
+National flag of China, red banner with gold stars, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_8] NO. 8 - 韓国 (かんこく / kankoku) - Korea Selatan
+PROMPT:
+National flag of South Korea, white with taegeuk and trigrams, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_9] NO. 9 - マレーシア (マレーシア / mare-shia) - Malaysia
+PROMPT:
+National flag of Malaysia, striped with crescent and star, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_10] NO. 10 - タイ (タイ / tai) - Thailand
+PROMPT:
+National flag of Thailand, red white and blue stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_11] NO. 11 - フィリピン (フィリピン / firipin) - Filipina
+PROMPT:
+National flag of Philippines, blue red white with sun and stars, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_12] NO. 12 - ベトナム (ベトナム / betonamu) - Vietnam
+PROMPT:
+National flag of Vietnam, red with bright yellow star, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_13] NO. 13 - シンガポール (シンガポール / shingapo-ru) - Singapura
+PROMPT:
+National flag of Singapore, red white with crescent and five stars, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_14] NO. 14 - ブルネイ (ブルネイ / burunei) - Brunei
+PROMPT:
+National flag of Brunei, yellow with black white diagonal crest, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_15] NO. 15 - 香港 (ホンコン / honkon) - Hongkong
+PROMPT:
+Regional flag of Hong Kong, red with white bauhinia flower, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_16] NO. 16 - インド (インド / indo) - India
+PROMPT:
+National flag of India, tricolor saffron white green with chakra, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_17] NO. 17 - サウジアラビア (サウジアラビア / saujiarabia) - Arab Saudi
+PROMPT:
+National flag of Saudi Arabia, green with Arabic script and sword, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_18] NO. 18 - オーストラリア (オーストラリア / o-sutoraria) - Australia
+PROMPT:
+National flag of Australia, blue with Union Jack and Southern Cross, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_19] NO. 19 - イギリス (イギリス / igirisu) - Inggris
+PROMPT:
+National flag of United Kingdom Union Jack, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_20] NO. 20 - ドイツ (ドイツ / doitsu) - Jerman
+PROMPT:
+National flag of Germany, horizontal black red gold stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_21] NO. 21 - フランス (フランス / furansu) - Perancis
+PROMPT:
+National flag of France, tricolor blue white red stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_22] NO. 22 - イタリア (イタリア / itaria) - Italia
+PROMPT:
+National flag of Italy, tricolor green white red stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_23] NO. 23 - オランダ (オランダ / oranda) - Belanda
+PROMPT:
+National flag of Netherlands, horizontal red white blue stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_24] NO. 24 - スペイン (スペイン / supein) - Spanyol
+PROMPT:
+National flag of Spain, red yellow red with coat of arms, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_25] NO. 25 - ロシア (ロシア / roshia) - Rusia
+PROMPT:
+National flag of Russia, horizontal white blue red stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_26] NO. 26 - アメリカ (アメリカ / amerika) - Amerika Serikat
+PROMPT:
+National flag of United States Stars and Stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_27] NO. 27 - カナダ (カナダ / kanada) - Kanada
+PROMPT:
+National flag of Canada, red white red with red maple leaf, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_28] NO. 28 - 本 (ほん / hon) - Buku
+PROMPT:
+A neat closed hardcover reading book on a table, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_29] NO. 29 - 辞書 (じしょ / jisho) - Kamus
+PROMPT:
+A thick Japanese dictionary book with indexed pages, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_30] NO. 30 - 新聞 (しんぶん / shinbun) - Koran
+PROMPT:
+A folded printed daily newspaper with articles and photos, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_31] NO. 31 - 雑誌 (ざっし / zasshi) - Majalah
+PROMPT:
+A glossy lifestyle magazine with colorful cover, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_32] NO. 32 - 箱 (はこ / hako) - Kotak / Dus
+PROMPT:
+A sturdy cardboard delivery box taped closed, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_33] NO. 33 - 鞄 (かばん / kaban) - Tas
+PROMPT:
+A stylish everyday backpack school bag with straps, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_34] NO. 34 - 鍵 (かぎ / kagi) - Kunci
+PROMPT:
+A shiny metallic house key with a keychain tag, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_35] NO. 35 - 鉛筆 (えんぴつ / enpitsu) - Pensil
+PROMPT:
+A sharp classic yellow wooden pencil with eraser, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_36] NO. 36 - ボールペン (ボールペン / bo-rupen) - Bolpoin
+PROMPT:
+A sleek blue ballpoint pen with click button, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_37] NO. 37 - ペン (ペン / pen) - Pena
+PROMPT:
+An elegant fountain pen with metallic nib, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_38] NO. 38 - ノート (ノート / no-to) - Buku Catatan
+PROMPT:
+A spiral bound notebook with lined paper pages, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_39] NO. 39 - 紙 (かみ / kami) - Kertas
+PROMPT:
+A clean blank sheet of white A4 paper, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_40] NO. 40 - 煙草 (たばこ / tabako) - Rokok
+PROMPT:
+A cigarette with subtle rising smoke, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_41] NO. 41 - マッチ (マッチ / macchi) - Korek Api
+PROMPT:
+A wooden safety matchstick with red phosphorus head, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_42] NO. 42 - 灰皿 (はいざら / haizara) - Asbak
+PROMPT:
+A ceramic ashtray on a table, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_43] NO. 43 - ライター (ライター / raita-) - Korek Gas / Pemantik
+PROMPT:
+A pocket gas lighter with a small flame, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_44] NO. 44 - 机 (つくえ / tsukue) - Meja (Tulis / Belajar)
+PROMPT:
+A clean wooden study desk with drawers, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_45] NO. 45 - 椅子 (いす / isu) - Kursi
+PROMPT:
+A comfortable wooden chair with backrest, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_46] NO. 46 - 窓 (まど / mado) - Jendela
+PROMPT:
+A bright glass window with sun shining outside, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_47] NO. 47 - 電気 (でんき / denki) - Lampu Listrik / Listrik
+PROMPT:
+A glowing incandescent electric lightbulb, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_48] NO. 48 - スイッチ (スイッチ / suicchi) - Saklar
+PROMPT:
+A modern wall electric light switch turned on, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_49] NO. 49 - ドア (ドア / doa) - Pintu
+PROMPT:
+A classic wooden interior room door with handle, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_50] NO. 50 - テレビ (テレビ / terebi) - Televisi
+PROMPT:
+A modern flat-screen television on a TV stand, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_51] NO. 51 - ラジオ (ラジオ / rajio) - Radio
+PROMPT:
+A classic vintage portable radio with antenna, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_52] NO. 52 - 時計 (とけい / tokei) - Jam / Arloji
+PROMPT:
+A stylish wristwatch showing time, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_53] NO. 53 - カメラ (カメラ / kamera) - Kamera
+PROMPT:
+A digital SLR camera with lens and strap, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_54] NO. 54 - 自動車 (じどうしゃ / jidousha) - Mobil
+PROMPT:
+A cute modern compact family passenger car, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_55] NO. 55 - 家 (うち / uchi) - Rumah
+PROMPT:
+A cozy residential house with small garden and roof, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_56] NO. 56 - 庭 (にわ / niwa) - Halaman / Kebun
+PROMPT:
+A lovely home garden courtyard with green lawn and flowering plants, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_57] NO. 57 - 会社 (かいしゃ / kaisha) - Perusahaan / Kantor
+PROMPT:
+A modern commercial company office headquarters building, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_58] NO. 58 - 事務所 (じむしょ / jimusho) - Kantor
+PROMPT:
+A business office room with desks and computers, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_59] NO. 59 - 受付 (うけつけ / uketsuke) - Bagian Penerima Tamu
+PROMPT:
+A welcoming reception information counter with service bell, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_60] NO. 60 - ロビー (ロビー / robi-) - Lobi
+PROMPT:
+A comfortable hotel lobby lounge with sofas and lighting, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_61] NO. 61 - 部屋 (へや / heya) - Kamar
+PROMPT:
+A tidy bedroom with a single bed and nightstand, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_62] NO. 62 - お手洗い (おてあらい / otearai) - Toilet / Kamar Kecil
+PROMPT:
+A clean modern restroom toilet suite, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_63] NO. 63 - 教室 (きょうしつ / kyoushitsu) - Ruang Kelas
+PROMPT:
+A school classroom with student desks and chalkboard, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_64] NO. 64 - 食堂 (しょくどう / shokudou) - Kantin / Ruang Makan
+PROMPT:
+A school cafeteria dining hall with serving counter and tables, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_65] NO. 65 - 専門 (せんもん / senmon) - Jurusan / Keahlian
+PROMPT:
+A university graduation mortarboard cap and diploma scroll, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_66] NO. 66 - 電気 (でんき / denki) - Listrik
+PROMPT:
+Electric power lightning bolt spark symbol, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_67] NO. 67 - 機械 (きかい / kikai) - Mesin
+PROMPT:
+Precision interlocking industrial cogs and gears machinery, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_68] NO. 68 - コンピューター (コンピューター / konpyu-ta-) - Komputer
+PROMPT:
+A desktop personal computer with monitor, keyboard and mouse, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_69] NO. 69 - 朝 (あさ / asa) - Pagi Hari
+PROMPT:
+Morning sunrise over the horizon with gentle morning glow, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_70] NO. 70 - 昼 (ひる / hiru) - Siang Hari
+PROMPT:
+Bright midday sunshine high in a clear sky, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_71] NO. 71 - 晩 (ばん / ban) - Malam Hari
+PROMPT:
+Night sky with crescent moon and twinkling stars, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_72] NO. 72 - 午前 (ごぜん / gozen) - Sebelum Jam 12 Siang (AM)
+PROMPT:
+A clock showing 10:00 AM before noon morning, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+

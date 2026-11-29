@@ -1,0 +1,911 @@
+=== KUMPULAN PROMPT CANVA AI UNTUK 452 KOSAKATA MINNA NO NIHONGO ===
+
+--- KATA SIFAT (形容詞) ---
+1. 綺麗 (kirei) - Cantik / Bersih
+Prompt: Clean sparkling tidy room with a vase of flowers on table, cute clean minimalist flat vector clipart, Japanese textbook flashcard style, soft vibrant pastel colors, pure white background, no text, square 1:1
+2. ハンサム (hansamu) - Tampan
+Prompt: Friendly smiling handsome young man wearing a neat collared shirt, cute minimalist flat vector illustration, Japanese flashcard style, soft pastel colors, pure white background, no text, square 1:1
+3. 親切 (shinsetsu) - Baik Hati / Ramah
+Prompt: Kind smiling person gently helping an elder carry groceries, cute minimalist flat vector illustration, Japanese flashcard style, warm pastel colors, pure white background, no text, square 1:1
+4. 元気 (genki) - Sehat / Bersemangat
+Prompt: Energetic cheerful healthy boy jumping with raised arms smiling brightly, cute minimalist flat vector illustration, Japanese flashcard style, vibrant pastel colors, pure white background, no text, square 1:1
+5. 有名 (yuumei) - Terkenal
+Prompt: Famous celebrity character smiling under warm spotlights with sparkling stars, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+6. 賑やか (nigiyaka) - Ramai
+Prompt: Bustling lively festival street with colorful lantern banners and cheerful crowds, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+7. 静か (shizuka) - Tenang / Sepi
+Prompt: Peaceful quiet serene room with a sleeping cat on a rug, gentle breeze, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+8. 楽しい (tanoshii) - Gembira / Menyenangkan
+Prompt: Joyful happy children playing and laughing together with balloons, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+9. 大きい (ookii) - Besar
+Prompt: Huge friendly cute elephant next to a tiny apple showing contrast, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+10. 小さい (chiisai) - Kecil
+Prompt: Tiny cute little ladybug perched on a green leaf, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+11. 新しい (atarashii) - Baru
+Prompt: Brand new shiny wrapped present box with colorful ribbon and sparkles, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+12. 古い (furui) - Lama / Kuno
+Prompt: Vintage antique hourglass and aged scroll parchment, cute minimalist flat vector illustration, Japanese flashcard style, warm earthy pastel colors, pure white background, no text, square 1:1
+13. 良い (ii) - Bagus / Baik
+Prompt: Bright glowing golden thumbs up sign with happy stars, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+14. 悪い (warui) - Jelek / Buruk
+Prompt: Cracked broken weathered wooden chair with a sad cloud, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+15. 暑い (atsui) - Panas (Suhu)
+Prompt: Sun shining hot summer day with character fanning face wiping sweat, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+16. 寒い (samui) - Dingin (Suhu)
+Prompt: Cold winter day with shivering cute character wearing scarf and mittens next to a snowman, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+17. 熱い (atsui) - Panas (Benda)
+Prompt: Hot steaming cup of tea with swirl steam rising, cute minimalist flat vector illustration, Japanese flashcard style, warm pastel colors, pure white background, no text, square 1:1
+18. 冷たい (tsumetai) - Dingin (Benda)
+Prompt: Cold refreshing glass of iced drink with ice cubes and lemon slice, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+19. 易しい (yasashii) - Mudah
+Prompt: Simple easy 1+1 math quiz with a big bright green checkmark, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+20. 難しい (muzukashii) - Sulit
+Prompt: Complicated puzzle maze with character scratching head thinking hard, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+21. 高い (takai) - Tinggi
+Prompt: Tall towering snow-capped mountain peak touching the clouds, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+22. 低い (hikui) - Rendah
+Prompt: Low gentle rolling green grassy hill with a tiny tree, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+23. 高い (takai) - Mahal
+Prompt: Expensive sparkling diamond ring inside an open velvet jewelry box with price tags, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+24. 安い (yasui) - Murah
+Prompt: Cheap golden coin with a 50% discount sale shopping tag, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+25. 面白い (omoshiroi) - Menarik
+Prompt: Exciting funny comedy movie playing on cinema screen with popcorn, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+26. 詰まらない (tsumaranai) - Membosankan
+Prompt: Bored sleepy character resting chin in hands yawning at a blank screen, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+27. 美味しい (oishii) - Enak / Lezat
+Prompt: Delicious appetizing slice of strawberry cake with happy face savoring food, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+28. 不味い (mazui) - Hambar / Tidak Enak
+Prompt: Unappetizing burnt tasteless toast with a displeased character face, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+29. 白い (shiroi) - Putih
+Prompt: Fluffy pure white bunny rabbit sitting on grass, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+30. 黒い (kuroi) - Hitam
+Prompt: Cute sleek black cat with bright yellow eyes and a red collar, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+31. 赤い (akai) - Merah
+Prompt: Bright shiny red apple with a tiny green leaf, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+32. 青い (aoi) - Biru
+Prompt: Vibrant sparkling deep blue ocean wave droplet, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+33. 好き (suki) - Suka
+Prompt: Big glowing red heart held lovingly by a smiling cute character, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+34. 嫌い (kirai) - Benci / Tidak Suka
+Prompt: Cute character making an X gesture with arms disliking broccoli with frowning face, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+35. 上手 (jouzu) - Pandai / Mahir
+Prompt: Skilled artist character proudly finishing a beautiful painting on canvas, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+36. 下手 (heta) - Bodoh / Kurang Mahir
+Prompt: Clumsy character missing a tennis ball with funny dizzy face, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+37. 近い (chikai) - Dekat
+Prompt: Two friendly neighbor houses situated closely right next to each other, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+38. 遠い (tooi) - Jauh
+Prompt: Distant lighthouse across wide ocean viewed through brass telescope, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+39. 速い (hayai) - Cepat
+Prompt: Super fast streamlined bullet train speeding with motion blur lines, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+40. 遅い (osoi) - Lambat
+Prompt: Cute friendly green snail crawling slowly along a wooden path, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+41. 多い (ooi) - Banyak
+Prompt: Abundant harvest basket filled to the brim with many colorful vegetables, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+42. 少ない (sukunai) - Sedikit
+Prompt: Single small strawberry sitting lonely in the center of a wide white plate, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+43. 暖かい (atatakai) - Hangat
+Prompt: Warm gentle spring sunlight shining on blooming sakura cherry blossom branch, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+44. 涼しい (suzushii) - Sejuk
+Prompt: Cool autumn breeze blowing colorful orange and red maple leaves, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+45. 長い (nagai) - Panjang
+Prompt: Very long colorful wooden pencil lying next to a measuring ruler, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+46. 短い (mijikai) - Pendek
+Prompt: Cute short stubby crayon worn down from drawing, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+47. 重い (omoi) - Berat
+Prompt: Heavy heavy iron barbell weight that a strong character is lifting, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+48. 軽い (karui) - Ringan
+Prompt: Light fluffy soft white feather floating gently in the air, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+49. 甘い (amai) - Manis
+Prompt: Sweet colorful swirled candy lollipop and sugar candies, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+50. 辛い (karai) - Pedas
+Prompt: Hot red chili pepper with cartoon flames and spices, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+51. 暇 (hima) - Senggang / Luang
+Prompt: Relaxed character resting peacefully on a comfortable sofa sipping tea, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+52. 忙しい (isogashii) - Sibuk
+Prompt: Busy office worker character with multiple tasks holding papers and ringing phone, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+53. 若い (wakai) - Muda
+Prompt: Cute smiling young baby taking first steps happily, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+54. 年上 (toshiue) - Tua / Lebih Tua
+Prompt: Kind gentle elderly grandfather with silver hair and glasses smiling warmly, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+55. 大切 (taisetsu) - Penting / Berharga
+Prompt: Golden key and a glowing precious treasure chest, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+56. 欲しい (hoshii) - Ingin / Mau
+Prompt: Cute character with sparkling pleading eyes hoping for a gift box, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+57. 明るい (akarui) - Terang
+Prompt: Bright glowing warm lightbulb illuminating the entire room, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+58. 暗い (kurai) - Gelap
+Prompt: Dark room with only a tiny candle flame flickering in the center, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+59. 広い (hiroi) - Luas
+Prompt: Wide expansive vast green field with open blue sky, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+60. 狭い (semai) - Sempit
+Prompt: Narrow tight cardboard box that a cute cat is squeezing into, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+61. 便利 (benri) - Praktis
+Prompt: Handy multifunctional Swiss army pocket knife with several tools open, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+62. 不便 (fuben) - Tidak Praktis
+Prompt: Complicated broken stairs with missing steps causing trouble, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+63. 簡単 (kantan) - Sederhana / Mudah
+Prompt: Simple clean easy origami paper boat on a calm puddle, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+64. 複雑 (fukuzatsu) - Rumit
+Prompt: Intricate tangled yarn ball or maze with many colorful twists, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+65. 背が高い (se ga takai) - Tinggi (Badan)
+Prompt: Tall smiling character standing tall next to a measuring height chart, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+66. 背が低い (se ga hikui) - Pendek (Badan)
+Prompt: Cute short little child standing next to a height chart, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+67. 危ない (abunai) - Berbahaya
+Prompt: Bright yellow triangular warning hazard sign with exclamation mark, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+68. 嬉しい (ureshii) - Senang / Bahagia
+Prompt: Delighted cheerful character jumping joyfully with flower petals falling, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+69. 悲しい (kanashii) - Sedih
+Prompt: Sad gentle character wiping a tear with a handkerchief, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+70. 寂しい (sabishii) - Kesepian
+Prompt: Lonely cute character sitting alone under a quiet starry night sky, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+71. 眠い (nemui) - Mengantuk
+Prompt: Very sleepy character in warm pajamas yawning with a nightcap holding a pillow, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+
+--- KATA KERJA (動詞) ---
+1. 起きる (okiru) - Bangun Tidur
+Prompt: A person waking up in bed stretching arms cheerfully with morning sun, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+2. 寝る (neru) - Tidur
+Prompt: A person sleeping peacefully in bed under warm cozy blanket, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+3. 働く (hataraku) - Bekerja
+Prompt: An office worker sitting at desk typing diligently on laptop, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+4. 休む (yasumu) - Istirahat / Libur
+Prompt: A person relaxing on a beach lounge chair under umbrella sipping coconut drink, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+5. 勉強する (benkyou suru) - Belajar
+Prompt: A student studying attentively with open textbook and writing with pencil, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+6. 行く (iku) - Pergi
+Prompt: A person with small backpack walking away waving goodbye, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+7. 来る (kuru) - Datang
+Prompt: A smiling person arriving and waving hand happily greeting, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+8. 帰る (kaeru) - Pulang
+Prompt: A person happily returning home opening the front door, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+9. 食べる (taberu) - Makan
+Prompt: A person holding chopsticks eating rice happily from a bowl, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+10. 飲む (nomu) - Minum
+Prompt: A person drinking fresh cool water from a transparent glass, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+11. 吸う (suu) - Menghisap (Rokok)
+Prompt: A lit cigarette resting on an ashtray with thin rising smoke, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+12. 読む (yomu) - Membaca
+Prompt: A person sitting comfortably reading a newspaper, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+13. 見る (miru) - Melihat / Menonton
+Prompt: A person watching an exciting movie on a television screen, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+14. 聞く (kiku) - Mendengar
+Prompt: A person listening to music with modern over-ear headphones, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+15. 書く (kaku) - Menulis
+Prompt: A person writing a letter neatly with a fountain pen on paper, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+16. 買う (kau) - Membeli
+Prompt: A customer pushing a grocery shopping cart choosing items, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+17. 撮る (toru) - Memotret / Mengambil Gambar
+Prompt: A photographer holding a camera taking a photo with flash, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+18. 実習する (jisshuu suru) - Praktek / Magang
+Prompt: An apprentice intern in uniform practicing technical assembly work, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+19. ピンポンする (pinpon suru) - Bermain Pingpong
+Prompt: Two table tennis paddles and ball on a ping pong table, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+20. 始める (hajimeru) - Memulai
+Prompt: A runner at the starting line ready to start the race, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+21. 終わる (owaru) - Selesai / Berakhir
+Prompt: A runner crossing the finish line with a checkered flag, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+22. 掛かる (kakaru) - Memerlukan (Waktu / Biaya)
+Prompt: A ticking stopwatch with hourglass showing elapsed time and cost, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+23. 切る (kiru) - Memotong
+Prompt: A pair of sharp scissors neatly cutting a sheet of paper, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+24. 修理する (shuuri suru) - Memperbaiki / Servis
+Prompt: A mechanic repairing a machine using a wrench and screwdriver, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+25. 上げる (ageru) - Memberi
+Prompt: A person warmly presenting a wrapped gift box with both hands, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+26. 貰う (morau) - Menerima
+Prompt: A smiling person happily receiving a wrapped present with open hands, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+27. 貸す (kasu) - Meminjamkan
+Prompt: A person lending an umbrella to a grateful friend, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+28. 借りる (kariru) - Meminjam
+Prompt: A person borrowing a library book from the librarian desk, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+29. 教える (oshieru) - Mengajarkan
+Prompt: A smiling teacher standing by a whiteboard explaining a lesson, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+30. 習う (narau) - Belajar (dari orang)
+Prompt: A student taking notes learning from a teacher in classroom, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+31. 送る (okuru) - Mengirim
+Prompt: A postal mail package with stamps ready to be shipped, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+32. 着く (tsuku) - Sampai / Tiba
+Prompt: An airplane or train arriving at the final station platform, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+33. 掛ける (kakeru) - Menelepon
+Prompt: A person holding a telephone receiver talking on the phone, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+34. 会う (au) - Bertemu
+Prompt: Two friends meeting happily shaking hands and greeting each other, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+35. 有る (aru) - Ada / Punya (Benda Mati)
+Prompt: A sturdy wooden box on the floor holding books and tools, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+36. 分かる (wakaru) - Mengerti / Paham
+Prompt: A person with a glowing lightbulb over head smiling in understanding, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+37. 居る (iru) - Ada (Benda Hidup)
+Prompt: A playful cute cat sitting on a rug alive and well, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+38. 有る (aru) - Ada (Benda Mati)
+Prompt: A desktop computer and books sitting on a wooden study desk, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+39. 居る (iru) - Berada (Benda Hidup)
+Prompt: A cute friendly dog sitting wagging its tail outdoors, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+40. 洗濯する (sentaku suru) - Mencuci Pakaian
+Prompt: A laundry basket full of clothes next to a washing machine, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+41. 掃除する (souji suru) - Membersihkan
+Prompt: A person sweeping the floor cleanly with a broom and dustpan, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+42. 作る (tsukuru) - Membuat
+Prompt: A carpenter crafting a wooden toy with hammer and wood, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+43. 出す (dasu) - Mengirim (Surat) / Mengeluarkan
+Prompt: A person mailing an envelope letter into a red mailbox, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+44. 換える (kaeru) - Menukar / Mengganti
+Prompt: Two hands exchanging foreign currency money banknotes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+45. 遊ぶ (asobu) - Bermain
+Prompt: Children happily flying a colorful kite in the park, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+46. 散歩する (sanpo suru) - Jalan-jalan / Berjalan Santai
+Prompt: A person walking leisurely taking a pleasant stroll in a green park, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+47. 買い物する (kaimono suru) - Berbelanja
+Prompt: A person carrying colorful shopping bags from a department store, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+48. 見物する (kenbutsu suru) - Melancong / Berwisata
+Prompt: A tourist taking photos sightseeing in front of Tokyo Tower, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+49. 見学する (kengaku suru) - Meninjau / Studi Tur
+Prompt: A group of students on a study tour visiting a modern factory, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+50. 結婚する (kekkon suru) - Menikah
+Prompt: A bride and groom holding hands at wedding wearing wedding rings, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+51. 入る (hairu) - Masuk
+Prompt: A person walking through an open door entering a room, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+52. 出る (deru) - Keluar
+Prompt: A person stepping out through an exit door leaving a room, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+53. 話す (hanasu) - Berbicara
+Prompt: Two people sitting having a pleasant friendly conversation, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+54. 言う (iu) - Mengatakan / Berkata
+Prompt: A cartoon speech bubble showing someone speaking words, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+55. 待つ (matsu) - Menunggu
+Prompt: A person waiting patiently at a bus stop looking at wrist watch, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+56. 急ぐ (isogu) - Buru-buru / Cepat-cepat
+Prompt: A person rushing and running fast looking at watch in a hurry, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+57. 呼ぶ (yobu) - Memanggil
+Prompt: A person using a megaphone calling out to attract attention, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+58. 見せる (miseru) - Memperlihatkan
+Prompt: A person showing and displaying a photo album to a friend, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+59. 教える (oshieru) - Memberitahu / Mengajar
+Prompt: A person pointing index finger giving helpful directions, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+60. 覚える (oboeru) - Mengingat / Menghafal
+Prompt: A person writing a memo note with a lightbulb remembering something, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+61. 降る (furu) - Turun (Hujan / Salju)
+Prompt: Raindrops falling from a soft gray cloud with an open umbrella, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+62. 取る (toru) - Mengambil
+Prompt: A hand picking up and taking an item from a shelf, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+63. 立つ (tatsu) - Berdiri
+Prompt: A person standing upright with good posture, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+64. 座る (suwaru) - Duduk
+Prompt: A person sitting comfortably on a wooden chair, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+65. 置く (oku) - Meletakkan / Menaruh
+Prompt: A hand placing and setting down a cup carefully on a table, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+66. 持つ (motsu) - Membawa / Memegang
+Prompt: A person carrying a briefcase or luggage bag in hand, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+67. 点ける (tsukeru) - Menyalakan (Lampu/Alat)
+Prompt: A hand flipping a switch turning on a bright light lamp, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+68. 消す (kesu) - Memadamkan / Mematikan
+Prompt: A hand turning off a switch dimming the light lamp, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+69. 開ける (akeru) - Membuka
+Prompt: A person opening a door into a bright room, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+70. 閉める (shimeru) - Menutup
+Prompt: A person closing a door gently shut, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+71. 手伝う (tetsudau) - Membantu
+Prompt: Two hands reaching out supporting and helping each other, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+72. 使う (tsukau) - Menggunakan / Memakai
+Prompt: A person using chopsticks skillfully to pick up food, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+73. 知る (shiru) - Tahu / Kenal
+Prompt: An identity card with a smiling photo showing acquaintance, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+74. 住む (sumu) - Tinggal / Bermukim
+Prompt: A cozy lovely suburban house where a family lives, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+75. 売る (uru) - Menjual
+Prompt: A shopkeeper behind counter selling goods to a customer, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+76. 着る (kiru) - Memakai (Baju)
+Prompt: A person putting on and wearing a neat t-shirt, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+77. 返す (kaesu) - Mengembalikan
+Prompt: A person returning a borrowed book to the desk, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+78. 払う (harau) - Membayar
+Prompt: A customer paying money at cashier with cash and credit card, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+79. 乗る (noru) - Naik (Kendaraan)
+Prompt: A passenger stepping onto a train carriage boarding, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+80. 降りる (oriru) - Turun (Kendaraan)
+Prompt: A passenger stepping down off the train onto the platform, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+81. 止まる (tomaru) - Berhenti
+Prompt: A red octagonal stop sign indicating halting movement, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+82. 歩く (aruku) - Berjalan Kaki
+Prompt: A person walking on foot wearing comfortable sneakers, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+83. 役に立つ (yaku ni tatsu) - Bermanfaat / Berguna
+Prompt: A handy toolbox with essential tools being very useful, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+84. 要る (iru) - Perlu / Membutuhkan
+Prompt: A passport and boarding pass essential for travel, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+85. 困る (komaru) - Susah / Bingung / Mengalami Masalah
+Prompt: A perplexed character scratching head facing a problem, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+86. 無くす (nakusu) - Menghilangkan
+Prompt: A person searching with magnifying glass having lost a key, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+87. 脱ぐ (nugu) - Melepas (Pakaian/Sepatu)
+Prompt: A person taking off their shoes at Japanese entryway genkan, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+88. 触る (sawaru) - Menyentuh
+Prompt: A hand reaching out gently touching a surface, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+89. 笑う (warau) - Tertawa / Tersenyum
+Prompt: A cheerful person laughing out loud holding stomach with joy, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+90. 忘れる (wasureru) - Lupa
+Prompt: A character scratching head having forgotten something with question mark, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+91. 入れる (ireru) - Memasukkan
+Prompt: A hand putting a letter into an envelope, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+92. 出す (dasu) - Mengeluarkan
+Prompt: A hand taking out coins from a wallet purse, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+93. 止める (tomeru) - Menghentikan
+Prompt: A traffic police holding up hand signaling vehicles to stop, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+94. 心配する (shinpai suru) - Khawatir / Cemas
+Prompt: A character with anxious sweating expression worrying, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+95. 気をつける (ki o tsukeru) - Berhati-hati
+Prompt: A character looking both ways carefully before crossing street, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+96. 持っていく (motte iku) - Membawa Pergi
+Prompt: A person carrying a suitcase taking it away on a trip, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+97. 持って来る (motte kuru) - Membawa Datang
+Prompt: A delivery person bringing and carrying a package to the door, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+98. 治る (naoru) - Sembuh (Penyakit)
+Prompt: A smiling healthy person with a bandage healed and well, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+99. 直す (naosu) - Memperbaiki / Membetulkan
+Prompt: A technician fixing a broken gadget with small screwdriver, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+100. 弾く (hiku) - Bermain (Alat Musik Petik/Tuts)
+Prompt: A pianist playing melodies on a grand piano keyboard, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+101. 歌う (utau) - Menyanyi
+Prompt: A singer singing into a microphone with musical notes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+102. 泳ぐ (oyogu) - Berenang
+Prompt: A swimmer swimming gracefully in a blue swimming pool, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+103. 運転する (unten suru) - Menyetir / Mengemudi
+Prompt: A driver driving a car holding the steering wheel, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+104. 借りる (kariru) - Meminjam
+Prompt: A person borrowing an umbrella on a rainy day, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+105. 洗う (arau) - Mencuci (Wajah/Tangan)
+Prompt: A person washing hands cleanly with soap and running water, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+106. 浴びる (abiru) - Mandi / Mengguyur
+Prompt: A person taking a refreshing shower under warm water, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+107. 出かける (dekakeru) - Meninggalkan Rumah / Pergi Keluar
+Prompt: A person stepping out of front door leaving the house, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+108. ノックする (nokku suru) - Mengetuk (Pintu)
+Prompt: A hand knocking gently on a wooden door 'knock knock', simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+109. 故障する (koshou suru) - Rusak
+Prompt: A broken car engine emitting smoke needing repair, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+110. 聞く (kiku) - Bertanya / Mendengar
+Prompt: A student raising hand asking a question to the teacher, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+111. 泊まる (tomaru) - Menginap
+Prompt: A guest checking into a cozy hotel room for an overnight stay, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+112. 辞める (yameru) - Berhenti / Berhenti Kerja
+Prompt: An employee packing belongings quitting their job, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+113. 思う (omou) - Mengira / Berpikir
+Prompt: A character with thought balloon contemplating and thinking, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+114. 渡る (wataru) - Menyeberang
+Prompt: A pedestrian walking across a bridge over a river, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+115. 曲がる (magaru) - Belok
+Prompt: A car turning right at a road intersection curve, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+116. 注意する (chuui suru) - Memperhatikan / Waspada
+Prompt: A caution alert sign warning people to pay close attention, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+117. 乗り換える (norikaeru) - Ganti Kendaraan
+Prompt: A commuter transferring trains at a subway interchange station, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+118. 生まれる (umareru) - Lahir
+Prompt: A cute newborn baby swaddled peacefully in a cradle, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+119. 質問する (shitsumon suru) - Bertanya
+Prompt: A student raising hand to ask a question in class, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+120. 描く (kaku) - Menggambar / Melukis
+Prompt: An artist painting a colorful landscape on an easel canvas, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+121. 組み立てる (kumitateru) - Merakit
+Prompt: Hands assembling mechanical parts putting together a model, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+122. 分解する (bunkai suru) - Membongkar
+Prompt: Hands taking apart and disassembling a mechanical toy, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+123. 説明する (setsumei suru) - Menjelaskan
+Prompt: A presenter standing before a chart explaining a concept, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+124. 調べる (shiraberu) - Memeriksa / Mencari Tahu
+Prompt: A detective examining clues with a magnifying glass, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+125. 考える (kangaeru) - Berpikir
+Prompt: A character resting chin on hand thinking deeply with gears, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+126. 動く (ugoku) - Bergerak
+Prompt: A small motorized robot toy moving forward smoothly, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+127. 押す (osu) - Menekan / Mendorong
+Prompt: A finger pressing a round power button to push, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+128. 引く (hiku) - Menarik
+Prompt: Hands pulling a sturdy rope in tug of war, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+129. 点く (tsuku) - Menyala (Lampu/Listrik)
+Prompt: A lightbulb turning on and glowing brightly with light, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+130. 消える (kieru) - Padam / Mati (Lampu/Listrik)
+Prompt: A candle flame blowing out and smoke rising in dark, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+131. 見える (mieru) - Kelihatan / Terlihat
+Prompt: Looking through clear spectacles seeing a crisp distant view, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+132. 聞こえる (kikoeru) - Kedengaran / Terdengar
+Prompt: An ear with musical notes showing clear sound hearing, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+133. 出来る (dekiru) - Jadi / Selesai / Bisa
+Prompt: A finished newly constructed modern office building complete, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+134. 調節する (chousetsu suru) - Menyetel / Mengeset / Menyesuaikan
+Prompt: A hand turning knobs adjusting settings on an audio stereo, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+135. 操作する (sousa suru) - Mengoperasikan (Mesin)
+Prompt: An operator working controls operating industrial factory machine, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+136. 食事する (shokuji suru) - Makan / Bersantap
+Prompt: A group of friendly colleagues enjoying a delicious dinner meal together, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+137. 死ぬ (shinu) - Meninggal Dunia / Mati
+Prompt: A peaceful memorial floral tribute with gentle candle, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+
+--- KATA BENDA (名詞) ---
+1. 世界 (sekai) - Dunia
+Prompt: Planet Earth globe showing blue oceans and continents, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+2. アジア (ajia) - Asia
+Prompt: Map of the Asian continent highlighted with cherry blossoms, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+3. ヨーロッパ (yo-roppa) - Eropa
+Prompt: Map of the European continent with historic landmarks, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+4. アフリカ (afurika) - Afrika
+Prompt: Map of the African continent with gentle savanna acacia tree, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+5. 日本 (nihon) - Jepang
+Prompt: National flag of Japan, clean white with red circle, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+6. インドネシア (indoneshia) - Indonesia
+Prompt: National flag of Indonesia, clean horizontal red and white, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+7. 中国 (chuugoku) - China / Tiongkok
+Prompt: National flag of China, red banner with gold stars, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+8. 韓国 (kankoku) - Korea Selatan
+Prompt: National flag of South Korea, white with taegeuk and trigrams, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+9. マレーシア (mare-shia) - Malaysia
+Prompt: National flag of Malaysia, striped with crescent and star, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+10. タイ (tai) - Thailand
+Prompt: National flag of Thailand, red white and blue stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+11. フィリピン (firipin) - Filipina
+Prompt: National flag of Philippines, blue red white with sun and stars, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+12. ベトナム (betonamu) - Vietnam
+Prompt: National flag of Vietnam, red with bright yellow star, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+13. シンガポール (shingapo-ru) - Singapura
+Prompt: National flag of Singapore, red white with crescent and five stars, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+14. ブルネイ (burunei) - Brunei
+Prompt: National flag of Brunei, yellow with black white diagonal crest, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+15. 香港 (honkon) - Hongkong
+Prompt: Regional flag of Hong Kong, red with white bauhinia flower, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+16. インド (indo) - India
+Prompt: National flag of India, tricolor saffron white green with chakra, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+17. サウジアラビア (saujiarabia) - Arab Saudi
+Prompt: National flag of Saudi Arabia, green with Arabic script and sword, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+18. オーストラリア (o-sutoraria) - Australia
+Prompt: National flag of Australia, blue with Union Jack and Southern Cross, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+19. イギリス (igirisu) - Inggris
+Prompt: National flag of United Kingdom Union Jack, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+20. ドイツ (doitsu) - Jerman
+Prompt: National flag of Germany, horizontal black red gold stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+21. フランス (furansu) - Perancis
+Prompt: National flag of France, tricolor blue white red stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+22. イタリア (itaria) - Italia
+Prompt: National flag of Italy, tricolor green white red stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+23. オランダ (oranda) - Belanda
+Prompt: National flag of Netherlands, horizontal red white blue stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+24. スペイン (supein) - Spanyol
+Prompt: National flag of Spain, red yellow red with coat of arms, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+25. ロシア (roshia) - Rusia
+Prompt: National flag of Russia, horizontal white blue red stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+26. アメリカ (amerika) - Amerika Serikat
+Prompt: National flag of United States Stars and Stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+27. カナダ (kanada) - Kanada
+Prompt: National flag of Canada, red white red with red maple leaf, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+28. 本 (hon) - Buku
+Prompt: A neat closed hardcover reading book on a table, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+29. 辞書 (jisho) - Kamus
+Prompt: A thick Japanese dictionary book with indexed pages, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+30. 新聞 (shinbun) - Koran
+Prompt: A folded printed daily newspaper with articles and photos, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+31. 雑誌 (zasshi) - Majalah
+Prompt: A glossy lifestyle magazine with colorful cover, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+32. 箱 (hako) - Kotak / Dus
+Prompt: A sturdy cardboard delivery box taped closed, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+33. 鞄 (kaban) - Tas
+Prompt: A stylish everyday backpack school bag with straps, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+34. 鍵 (kagi) - Kunci
+Prompt: A shiny metallic house key with a keychain tag, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+35. 鉛筆 (enpitsu) - Pensil
+Prompt: A sharp classic yellow wooden pencil with eraser, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+36. ボールペン (bo-rupen) - Bolpoin
+Prompt: A sleek blue ballpoint pen with click button, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+37. ペン (pen) - Pena
+Prompt: An elegant fountain pen with metallic nib, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+38. ノート (no-to) - Buku Catatan
+Prompt: A spiral bound notebook with lined paper pages, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+39. 紙 (kami) - Kertas
+Prompt: A clean blank sheet of white A4 paper, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+40. 煙草 (tabako) - Rokok
+Prompt: A cigarette with subtle rising smoke, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+41. マッチ (macchi) - Korek Api
+Prompt: A wooden safety matchstick with red phosphorus head, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+42. 灰皿 (haizara) - Asbak
+Prompt: A ceramic ashtray on a table, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+43. ライター (raita-) - Korek Gas / Pemantik
+Prompt: A pocket gas lighter with a small flame, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+44. 机 (tsukue) - Meja (Tulis / Belajar)
+Prompt: A clean wooden study desk with drawers, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+45. 椅子 (isu) - Kursi
+Prompt: A comfortable wooden chair with backrest, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+46. 窓 (mado) - Jendela
+Prompt: A bright glass window with sun shining outside, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+47. 電気 (denki) - Lampu Listrik / Listrik
+Prompt: A glowing incandescent electric lightbulb, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+48. スイッチ (suicchi) - Saklar
+Prompt: A modern wall electric light switch turned on, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+49. ドア (doa) - Pintu
+Prompt: A classic wooden interior room door with handle, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+50. テレビ (terebi) - Televisi
+Prompt: A modern flat-screen television on a TV stand, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+51. ラジオ (rajio) - Radio
+Prompt: A classic vintage portable radio with antenna, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+52. 時計 (tokei) - Jam / Arloji
+Prompt: A stylish wristwatch showing time, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+53. カメラ (kamera) - Kamera
+Prompt: A digital SLR camera with lens and strap, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+54. 自動車 (jidousha) - Mobil
+Prompt: A cute modern compact family passenger car, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+55. 家 (uchi) - Rumah
+Prompt: A cozy residential house with small garden and roof, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+56. 庭 (niwa) - Halaman / Kebun
+Prompt: A lovely home garden courtyard with green lawn and flowering plants, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+57. 会社 (kaisha) - Perusahaan / Kantor
+Prompt: A modern commercial company office headquarters building, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+58. 事務所 (jimusho) - Kantor
+Prompt: A business office room with desks and computers, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+59. 受付 (uketsuke) - Bagian Penerima Tamu
+Prompt: A welcoming reception information counter with service bell, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+60. ロビー (robi-) - Lobi
+Prompt: A comfortable hotel lobby lounge with sofas and lighting, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+61. 部屋 (heya) - Kamar
+Prompt: A tidy bedroom with a single bed and nightstand, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+62. お手洗い (otearai) - Toilet / Kamar Kecil
+Prompt: A clean modern restroom toilet suite, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+63. 教室 (kyoushitsu) - Ruang Kelas
+Prompt: A school classroom with student desks and chalkboard, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+64. 食堂 (shokudou) - Kantin / Ruang Makan
+Prompt: A school cafeteria dining hall with serving counter and tables, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+65. 専門 (senmon) - Jurusan / Keahlian
+Prompt: A university graduation mortarboard cap and diploma scroll, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+66. 電気 (denki) - Listrik
+Prompt: Electric power lightning bolt spark symbol, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+67. 機械 (kikai) - Mesin
+Prompt: Precision interlocking industrial cogs and gears machinery, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+68. コンピューター (konpyu-ta-) - Komputer
+Prompt: A desktop personal computer with monitor, keyboard and mouse, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+69. 朝 (asa) - Pagi Hari
+Prompt: Morning sunrise over the horizon with gentle morning glow, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+70. 昼 (hiru) - Siang Hari
+Prompt: Bright midday sunshine high in a clear sky, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+71. 晩 (ban) - Malam Hari
+Prompt: Night sky with crescent moon and twinkling stars, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+72. 午前 (gozen) - Sebelum Jam 12 Siang (AM)
+Prompt: A clock showing 10:00 AM before noon morning, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+73. 午後 (gogo) - Setelah Jam 12 Siang (PM)
+Prompt: Evening sunset with warm orange sky after noon PM, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+74. 駅 (eki) - Stasiun
+Prompt: A bustling railway train station building with sign, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+75. 工場 (koujou) - Pabrik
+Prompt: An industrial factory building with clean chimneys, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+76. 銀行 (ginkou) - Bank
+Prompt: A reputable bank building with classic pillars and ATM, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+77. 病院 (byouin) - Rumah Sakit
+Prompt: A modern hospital building with red medical cross sign, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+78. デパート (depa-to) - Department Store / Toserba
+Prompt: A multi-story shopping department store with display windows, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+79. 本屋 (hon'ya) - Toko Buku
+Prompt: A cozy bookstore storefront with rows of books, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+80. 床屋 (tokoya) - Tempat Pangkas Rambut
+Prompt: A traditional barber shop with red white blue rotating pole, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+81. 誕生日 (tanjoubi) - Hari Ulang Tahun
+Prompt: A festive birthday cake decorated with cream, berries, and candles, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+82. 飛行機 (hikouki) - Pesawat Terbang
+Prompt: A modern passenger airplane flying in the sky, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+83. 新幹線 (shinkansen) - Kereta Super Cepat (Shinkansen)
+Prompt: A Japanese Shinkansen high-speed bullet train on tracks, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+84. 電車 (densha) - Kereta Listrik
+Prompt: A commuter passenger electric train on railway line, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+85. 地下鉄 (chikatetsu) - Kereta Bawah Tanah
+Prompt: A subway underground metro train at station platform, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+86. タクシー (takushi-) - Taksi
+Prompt: A yellow city taxi cab with rooftop sign, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+87. バス (basu) - Bus
+Prompt: A public city transit bus with route display, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+88. 自転車 (jitensha) - Sepeda
+Prompt: A modern commuter bicycle with front basket, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+89. 歩いて (aruite) - Berjalan Kaki
+Prompt: A pair of walking shoes footprints walking forward, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+90. 船 (fune) - Kapal Laut
+Prompt: A large cruise passenger ferry ship sailing on blue ocean, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+91. 一人で (hitori de) - Sendirian
+Prompt: A single silhouette of a person standing alone, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+92. 友達と (tomodachi to) - Bersama (Teman)
+Prompt: Two cheerful friends smiling and walking together, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+93. 恋人と (koibito to) - Bersama (Pacar)
+Prompt: A loving romantic couple holding hands with sweet heart, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+94. 朝ご飯 (asagohan) - Sarapan / Makan Pagi
+Prompt: A wholesome breakfast plate with toast, egg, and coffee cup, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+95. 昼ご飯 (hirugohan) - Makan Siang
+Prompt: A delicious lunch meal with sandwich and bento box, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+96. 晩ご飯 (bangohan) - Makan Malam
+Prompt: A warm dinner bowl of noodles soup and cooked meal, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+97. 食べ物 (tabemono) - Makanan
+Prompt: An assortment of delicious appetizing foods on plates, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+98. ご飯 (gohan) - Nasi
+Prompt: A ceramic bowl of steaming hot fluffy white Japanese rice, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+99. パン (pan) - Roti
+Prompt: A fresh loaf of sliced bakery bread, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+100. 肉 (niku) - Daging
+Prompt: A premium cut of fresh beef steak meat, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+101. 魚 (sakana) - Ikan
+Prompt: A fresh silver fish on cutting board, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+102. 卵 (tamago) - Telur
+Prompt: A whole hen egg with a cracked egg showing yellow yolk, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+103. 野菜 (yasai) - Sayuran
+Prompt: A basket of fresh crunchy vegetables like carrots and broccoli, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+104. 果物 (kudamono) - Buah-buahan
+Prompt: A colorful fruit basket with apples, bananas, and grapes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+105. 林檎 (ringo) - Apel
+Prompt: A crisp shiny red apple with a green leaf, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+106. 蜜柑 (mikan) - Jeruk
+Prompt: A sweet juicy orange mikan tangerine peeled, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+107. バナナ (banana) - Pisang
+Prompt: A bunch of ripe yellow bananas, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+108. 葡萄 (budou) - Anggur
+Prompt: A cluster of ripe purple grapes on the vine, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+109. パイナップル (painappuru) - Nanas
+Prompt: A sweet tropical pineapple fruit with spiky green leaves, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+110. 西瓜 (suika) - Semangka
+Prompt: A refreshing slice of sweet red watermelon with seeds, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+111. 飲み物 (nomimono) - Minuman
+Prompt: A refreshing cold drink in a glass with straw, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+112. コーヒー (ko-hi-) - Kopi
+Prompt: A warm ceramic mug of freshly brewed black coffee, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+113. 紅茶 (koucha) - Teh (Hitam/Barat)
+Prompt: A delicate porcelain teacup of aromatic black tea, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+114. お茶 (ocha) - Teh Hijau Jepang
+Prompt: A traditional Japanese yunomi ceramic cup of green tea ocha, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+115. 牛乳 (gyuunyuu) - Susu Sapi
+Prompt: A carton and glass of fresh cold dairy cow milk, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+116. ジュース (ju-su) - Jus
+Prompt: A vibrant glass of freshly squeezed orange juice with slice, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+117. ビール (bi-ru) - Bir
+Prompt: A frosty glass mug of golden beer with foamy head, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+118. ウイスキー (uisuki-) - Wiski
+Prompt: An elegant tumbler glass of amber scotch whisky on the rocks, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+119. お酒 (osake) - Sake (Arak Jepang)
+Prompt: A traditional Japanese porcelain sake bottle tokkuri and cup, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+120. 水 (mizu) - Air
+Prompt: A clear glass of pure fresh potable drinking water, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+121. シャツ (shatsu) - Kemeja / Pakaian
+Prompt: A neatly pressed collared business dress shirt, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+122. ネクタイ (nekutai) - Dasi
+Prompt: A classic silk necktie with diagonal stripes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+123. 靴 (kutsu) - Sepatu
+Prompt: A pair of polished leather formal shoes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+124. 薬 (kusuri) - Obat
+Prompt: Medical capsule pills and tablets blister pack, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+125. 花 (hana) - Bunga
+Prompt: A beautiful blossoming branch of pink sakura flowers, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+126. 手紙 (tegami) - Surat
+Prompt: A sealed paper postal letter envelope with postage stamp, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+127. 切手 (kitte) - Perangko
+Prompt: A collectible postage stamp with postmark cancellation, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+128. 封筒 (fuutou) - Amplop
+Prompt: A standard blank mailing paper envelope, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+129. エアメール (eame-ru) - Pos Udara (Air Mail)
+Prompt: An airmail envelope with red and blue striped borders and airplane, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+130. 葉書 (hagaki) - Kartu Pos
+Prompt: A blank postal postcard with address lines, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+131. 絵葉書 (ehagaki) - Kartu Pos Bergambar
+Prompt: A scenic picture postcard showing famous landmark, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+132. 切符 (kippu) - Karcis / Tiket
+Prompt: A perforated cinema movie admission ticket stub, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+133. 映画 (eiga) - Film / Bioskop
+Prompt: A classic cinema film reel and movie projector, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+134. 講義 (kougi) - Kuliah / Kuliah Umum
+Prompt: A university lecture hall with professor teaching at podium, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+135. 箸 (hashi) - Sumpit
+Prompt: A pair of wooden chopsticks resting on a ceramic chopstick rest hashioki, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+136. スプーン (supu-n) - Sendok
+Prompt: A shiny metallic dinner soup spoon, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+137. フォーク (fo-ku) - Garpu
+Prompt: A shiny stainless steel dinner fork, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+138. ナイフ (naifu) - Pisau Makan
+Prompt: A sharp kitchen chef knife on cutting board, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+139. ドライバー (doraiba-) - Obeng
+Prompt: A handy mechanical screwdriver tool with handle, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+140. スパナ (supana) - Kunci Pas
+Prompt: A steel adjustable mechanic wrench spanner, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+141. ペンチ (penchi) - Tang
+Prompt: A pair of steel mechanical pliers tang tool, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+142. 鋏 (hasami) - Gunting
+Prompt: A pair of sharp craft scissors, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+143. ナイフ (naifu) - Pisau Lipat
+Prompt: A foldable multi-tool pocket knife, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+144. 家族 (kazoku) - Keluarga
+Prompt: A loving happy family with father, mother, son and daughter, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+145. 兄弟 (kyoudai) - Saudara Kandung
+Prompt: Brothers and sisters siblings posing together happily, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+146. お父さん (otousan) - Ayah (Orang Lain)
+Prompt: A kind dignified father gentleman with glasses, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+147. お母さん (okaasan) - Ibu (Orang Lain)
+Prompt: A warm gentle smiling mother lady, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+148. お兄さん (oniisan) - Kakak Laki-laki (Orang Lain)
+Prompt: A cheerful older teenage brother boy, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+149. お姉さん (oneesan) - Kakak Perempuan (Orang Lain)
+Prompt: A kind smiling older sister girl, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+150. 弟さん (otoutosan) - Adik Laki-laki (Orang Lain)
+Prompt: A playful energetic little younger brother boy, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+151. 妹さん (imoutosan) - Adik Perempuan (Orang Lain)
+Prompt: A sweet cute little younger sister girl, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+152. 荷物 (nimotsu) - Barang / Bagasi / Paket
+Prompt: Travel luggage baggage suitcases packed ready to go, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+153. カタログ (katarogu) - Katalog
+Prompt: A comprehensive product catalog book with illustrated pages, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+154. レポート (repo-to) - Laporan
+Prompt: A business report document attached to a wooden clipboard, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+155. お金 (okane) - Uang
+Prompt: Japanese Yen currency banknotes and metallic coins, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+156. 山 (yama) - Gunung
+Prompt: Snow-capped Mount Fuji majestic mountain under blue sky, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+157. 川 (kawa) - Sungai
+Prompt: A clean winding freshwater river flowing through green banks, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+158. 町 (machi) - Kota
+Prompt: A vibrant modern town cityscape with shops and streetlights, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+159. 海 (umi) - Laut
+Prompt: Rolling blue ocean waves with seafoam, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+160. 豚肉 (butaniku) - Daging Babi
+Prompt: Raw pork meat cutlet with clean presentation, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+161. 鶏肉 (toriniku) - Daging Ayam
+Prompt: Fresh raw chicken poultry breast meat, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+162. 牛肉 (gyuuniku) - Daging Sapi
+Prompt: Fresh premium beef steak meat with marbling, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+163. 料理 (ryouri) - Masakan
+Prompt: A steaming skillet pan of freshly cooked home dish, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+164. スポーツ (supo-tsu) - Olahraga
+Prompt: An arrangement of sports equipment including soccer ball and racket, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+165. ピンポン (pinpon) - Tenis Meja / Pingpong
+Prompt: Table tennis ping pong paddle bat with white ball, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+166. テニス (tenisu) - Tenis
+Prompt: A tennis racket with a bright neon yellow tennis ball, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+167. サッカー (sakka-) - Sepak Bola
+Prompt: A classic black and white stitched leather soccer football, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+168. スキー (suki-) - Ski
+Prompt: A pair of snow skis with ski poles on snowy slope, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+169. 野球 (yakyuu) - Bisbol
+Prompt: A white leather baseball with red stitching and wooden bat, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+170. 音楽 (ongaku) - Musik
+Prompt: A musical treble clef on staff sheet music score, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+171. 歌 (uta) - Lagu
+Prompt: A handheld performance microphone with floating melody notes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+172. ギター (gita-) - Gitar
+Prompt: An acoustic wooden guitar with strings, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+173. ダンス (dansu) - Dansa / Menari
+Prompt: A graceful dancer dancing with flowing dress, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+174. 漢字 (kanji) - Huruf Kanji
+Prompt: Japanese Kanji calligraphy character written with black ink brush, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+175. 平仮名 (hiragana) - Huruf Hiragana
+Prompt: Japanese Hiragana syllabary character written neatly, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+176. 片仮名 (katakana) - Huruf Katakana
+Prompt: Japanese Katakana syllabary character written neatly, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+177. ローマ字 (ro-maji) - Huruf Romawi
+Prompt: Latin alphabet letters ABC Romaji, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+178. 郵便局 (yuubinkyoku) - Kantor Pos
+Prompt: A Japanese post office building with red T postal symbol, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+179. ポスト (posuto) - Kotak Pos / Bis Surat
+Prompt: A classic red public mailbox postbox on street, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+180. レストラン (resutoran) - Restoran
+Prompt: A charming restaurant dining storefront with awning, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+181. 学校 (gakkou) - Sekolah
+Prompt: A school building campus with clock tower and playground, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+182. 大使館 (taishikan) - Kedutaan Besar
+Prompt: A dignified national embassy building with flagstaff, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+183. パスポート (pasupo-to) - Paspor
+Prompt: An international biometric travel passport booklet, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+184. 公園 (kouen) - Taman
+Prompt: A green public park with benches, trees, and water fountain, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+185. ビル (biru) - Gedung Bertingkat
+Prompt: A tall glass skyscraper high-rise commercial building, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+186. 男の人 (otoko no hito) - Laki-laki / Pria
+Prompt: A smart adult man gentleman wearing collared shirt, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+187. 女の人 (onna no hito) - Perempuan / Wanita
+Prompt: A polite adult woman lady wearing blouse, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+188. 上 (ue) - Atas
+Prompt: A clean arrow pointing straight upwards, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+189. 下 (shita) - Bawah
+Prompt: A clean arrow pointing straight downwards, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+190. 前 (mae) - Depan
+Prompt: An arrow pointing forward to the front direction, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+191. 後ろ (ushiro) - Belakang
+Prompt: An arrow pointing backward to the rear behind direction, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+192. 右 (migi) - Kanan
+Prompt: An arrow turning right to the right-hand side, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+193. 左 (hidari) - Kiri
+Prompt: An arrow turning left to the left-hand side, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+194. 中 (naka) - Dalam
+Prompt: An arrow going inside into an open container, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+195. 外 (soto) - Luar
+Prompt: An arrow coming outside out of an open container, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+196. 間 (aida) - Antara
+Prompt: An item positioned between two surrounding pillars, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+197. 天気 (tenki) - Cuaca
+Prompt: Sun with white clouds depicting weather forecast, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+198. 晴れ (hare) - Cerah
+Prompt: A bright glowing smiling sun depicting clear sunny weather, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+199. 曇り (kumori) - Mendung / Berawan
+Prompt: A fluffy gray cloud depicting overcast cloudy weather, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+200. 雨 (ame) - Hujan
+Prompt: A dark raincloud with falling blue raindrops rain, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+201. 雪 (yuki) - Salju
+Prompt: Delicate crystalline white snowflake pattern snow, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+202. 旅行 (ryokou) - Rekreasi / Wisata
+Prompt: Travel tourism camping tent with backpack vacation, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+203. お土産 (omiyage) - Oleh-oleh / Suvenir
+Prompt: A beautifully boxed traditional Japanese souvenir gift omiyage, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+204. 仕事 (shigoto) - Pekerjaan
+Prompt: A professional leather briefcase symbol of work and job, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+205. 先生 (sensei) - Guru / Dosen / Dokter
+Prompt: A respected teacher standing beside chalkboard teaching, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+206. サラリーマン (sarari-man) - Karyawan Perusahaan
+Prompt: A dedicated company salaryman employee in suit with briefcase, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+207. お巡りさん (omawarisan) - Polisi
+Prompt: A polite Japanese police officer omawari-san in uniform, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+208. 医者 (isha) - Dokter
+Prompt: A friendly medical doctor wearing white coat and stethoscope, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+209. エンジニア (enjinia) - Insinyur / Teknisi Mesin
+Prompt: A skilled technical engineer wearing hardhat holding blueprints, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+210. ラジカセ (rajikase) - Radio Kaset
+Prompt: A retro cassette tape player radio boombox, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+211. 塩 (shio) - Garam
+Prompt: A ceramic salt shaker with spilled white salt grains, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+212. 砂糖 (satou) - Gula
+Prompt: A glass sugar bowl with white sugar cubes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+213. 醤油 (shouyu) - Kecap Asin Jepang
+Prompt: A bottle of traditional Japanese soy sauce shoyu with dispenser, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+214. 石鹸 (sekken) - Sabun Mandi
+Prompt: A bar of fragrant bath soap with fresh bubbles, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+215. タオル (taoru) - Handuk
+Prompt: A soft fluffy folded cotton bath towel, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+216. 歯磨き粉 (hamigaki) - Pasta Gigi / Odol
+Prompt: A tube of mint toothpaste with paste squeezed onto brush, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+217. 歯ブラシ (haburashi) - Sikat Gigi
+Prompt: A clean bristled toothbrush for dental hygiene, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+218. シャンプー (shanpu-) - Sampo
+Prompt: A plastic pump bottle of hair shampoo lotion, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+219. 傘 (kasa) - Payung
+Prompt: A classic folded closed rain umbrella, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+220. 服 (fuku) - Pakaian / Baju
+Prompt: A stylish neat dress hanging on a wooden hanger, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+221. 着物 (kimono) - Kimono (Baju Khas Jepang)
+Prompt: A traditional Japanese women's floral kimono robe with wide obi sash, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+222. 顔 (kao) - Wajah / Muka
+Prompt: A cheerful smiling human face with bright eyes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+223. 髪 (kami) - Rambut
+Prompt: Neatly groomed styled human hair, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+224. 目 (me) - Mata
+Prompt: A clear expressive human eye with pupil, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+225. 耳 (mimi) - Telinga
+Prompt: A human ear with sound waves, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+226. 鼻 (hana) - Hidung
+Prompt: A cute human nose profile, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+227. 口 (kuchi) - Mulut
+Prompt: A smiling human mouth with teeth, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+228. 歯 (ha) - Gigi
+Prompt: A clean healthy white tooth sparkling, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+229. 手 (te) - Tangan
+Prompt: An open human hand with five fingers, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+230. 足 (ashi) - Kaki
+Prompt: A human foot and ankle standing, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+231. 電気製品 (denkiseihin) - Peralatan Listrik / Elektronik
+Prompt: An electric power plug and household electronic appliances, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+232. 冷蔵庫 (reizouko) - Kulkas / Lemari Es
+Prompt: A modern double-door kitchen refrigerator fridge, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+233. 炊飯器 (suihanki) - Penanak Nasi (Rice Cooker)
+Prompt: A modern Japanese electric rice cooker suihanki with bowl of rice, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+234. 掃除機 (soujiki) - Penghisap Debu (Vacuum Cleaner)
+Prompt: A modern household canister vacuum cleaner appliance, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+235. 洗濯機 (sentakuki) - Mesin Cuci
+Prompt: A front-loading household electric clothes washing machine, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+236. オーバー (o-ba-) - Mantel / Jas Luar
+Prompt: A warm tailored winter overcoat on mannequin, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+237. コート (ko-to) - Jas Hujan / Mantel Mantel
+Prompt: A hooded waterproof raincoat jacket, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+238. セーター (se-ta-) - Sweater
+Prompt: A warm knitted wool sweater pullover, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+239. 帽子 (boushi) - Topi
+Prompt: A stylish casual baseball cap hat, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+240. 手袋 (tebukuro) - Sarung Tangan
+Prompt: A pair of warm knitted winter gloves, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+241. マフラー (mafura-) - Syal / Selendang Leher
+Prompt: A long warm woolen winter muffler scarf, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+242. 交差点 (kousaten) - Perempatan Jalan
+Prompt: A busy four-way road intersection crossroads with crosswalks, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+243. 信号 (shingou) - Lampu Lalu Lintas / Lampu Merah
+Prompt: A vertical traffic light with bright red signal illuminated, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+244. 趣味 (shumi) - Hobi / Kegemaran
+Prompt: Hobbies collage showing painting palette, guitar, and books, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition

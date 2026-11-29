@@ -1,0 +1,364 @@
+=== KATA KERJA: BAGIAN 1 (HALAMAN 1 - 3) (72 KATA) ===
+Format Prompt Khusus Canva AI (Magic Media / Text-to-Image)
+Gaya: Japanese textbook flashcard style, cute clean minimalist flat vector, square 1:1, white background
+
+[kerja_1] NO. 1 - 起きる (おきる / okiru) - Bangun Tidur
+PROMPT:
+A person waking up in bed stretching arms cheerfully with morning sun, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_2] NO. 2 - 寝る (ねる / neru) - Tidur
+PROMPT:
+A person sleeping peacefully in bed under warm cozy blanket, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_3] NO. 3 - 働く (はたらく / hataraku) - Bekerja
+PROMPT:
+An office worker sitting at desk typing diligently on laptop, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_4] NO. 4 - 休む (やすむ / yasumu) - Istirahat / Libur
+PROMPT:
+A person relaxing on a beach lounge chair under umbrella sipping coconut drink, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_5] NO. 5 - 勉強する (べんきょうする / benkyou suru) - Belajar
+PROMPT:
+A student studying attentively with open textbook and writing with pencil, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_6] NO. 6 - 行く (いく / iku) - Pergi
+PROMPT:
+A person with small backpack walking away waving goodbye, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_7] NO. 7 - 来る (くる / kuru) - Datang
+PROMPT:
+A smiling person arriving and waving hand happily greeting, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_8] NO. 8 - 帰る (かえる / kaeru) - Pulang
+PROMPT:
+A person happily returning home opening the front door, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_9] NO. 9 - 食べる (たべる / taberu) - Makan
+PROMPT:
+A person holding chopsticks eating rice happily from a bowl, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_10] NO. 10 - 飲む (のむ / nomu) - Minum
+PROMPT:
+A person drinking fresh cool water from a transparent glass, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_11] NO. 11 - 吸う (すう / suu) - Menghisap (Rokok)
+PROMPT:
+A lit cigarette resting on an ashtray with thin rising smoke, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_12] NO. 12 - 読む (よむ / yomu) - Membaca
+PROMPT:
+A person sitting comfortably reading a newspaper, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_13] NO. 13 - 見る (みる / miru) - Melihat / Menonton
+PROMPT:
+A person watching an exciting movie on a television screen, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_14] NO. 14 - 聞く (きく / kiku) - Mendengar
+PROMPT:
+A person listening to music with modern over-ear headphones, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_15] NO. 15 - 書く (かく / kaku) - Menulis
+PROMPT:
+A person writing a letter neatly with a fountain pen on paper, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_16] NO. 16 - 買う (かう / kau) - Membeli
+PROMPT:
+A customer pushing a grocery shopping cart choosing items, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_17] NO. 17 - 撮る (とる / toru) - Memotret / Mengambil Gambar
+PROMPT:
+A photographer holding a camera taking a photo with flash, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_18] NO. 18 - 実習する (じっしゅうする / jisshuu suru) - Praktek / Magang
+PROMPT:
+An apprentice intern in uniform practicing technical assembly work, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_19] NO. 19 - ピンポンする (ピンポンする / pinpon suru) - Bermain Pingpong
+PROMPT:
+Two table tennis paddles and ball on a ping pong table, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_20] NO. 20 - 始める (はじめる / hajimeru) - Memulai
+PROMPT:
+A runner at the starting line ready to start the race, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_21] NO. 21 - 終わる (おわる / owaru) - Selesai / Berakhir
+PROMPT:
+A runner crossing the finish line with a checkered flag, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_22] NO. 22 - 掛かる (かかる / kakaru) - Memerlukan (Waktu / Biaya)
+PROMPT:
+A ticking stopwatch with hourglass showing elapsed time and cost, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_23] NO. 23 - 切る (きる / kiru) - Memotong
+PROMPT:
+A pair of sharp scissors neatly cutting a sheet of paper, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_24] NO. 24 - 修理する (しゅうりする / shuuri suru) - Memperbaiki / Servis
+PROMPT:
+A mechanic repairing a machine using a wrench and screwdriver, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_25] NO. 25 - 上げる (あげる / ageru) - Memberi
+PROMPT:
+A person warmly presenting a wrapped gift box with both hands, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_26] NO. 26 - 貰う (もらう / morau) - Menerima
+PROMPT:
+A smiling person happily receiving a wrapped present with open hands, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_27] NO. 27 - 貸す (かす / kasu) - Meminjamkan
+PROMPT:
+A person lending an umbrella to a grateful friend, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_28] NO. 28 - 借りる (かりる / kariru) - Meminjam
+PROMPT:
+A person borrowing a library book from the librarian desk, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_29] NO. 29 - 教える (おしえる / oshieru) - Mengajarkan
+PROMPT:
+A smiling teacher standing by a whiteboard explaining a lesson, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_30] NO. 30 - 習う (ならう / narau) - Belajar (dari orang)
+PROMPT:
+A student taking notes learning from a teacher in classroom, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_31] NO. 31 - 送る (おくる / okuru) - Mengirim
+PROMPT:
+A postal mail package with stamps ready to be shipped, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_32] NO. 32 - 着く (つく / tsuku) - Sampai / Tiba
+PROMPT:
+An airplane or train arriving at the final station platform, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_33] NO. 33 - 掛ける (かける / kakeru) - Menelepon
+PROMPT:
+A person holding a telephone receiver talking on the phone, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_34] NO. 34 - 会う (あう / au) - Bertemu
+PROMPT:
+Two friends meeting happily shaking hands and greeting each other, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_35] NO. 35 - 有る (ある / aru) - Ada / Punya (Benda Mati)
+PROMPT:
+A sturdy wooden box on the floor holding books and tools, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_36] NO. 36 - 分かる (わかる / wakaru) - Mengerti / Paham
+PROMPT:
+A person with a glowing lightbulb over head smiling in understanding, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_37] NO. 37 - 居る (いる / iru) - Ada (Benda Hidup)
+PROMPT:
+A playful cute cat sitting on a rug alive and well, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_38] NO. 38 - 有る (ある / aru) - Ada (Benda Mati)
+PROMPT:
+A desktop computer and books sitting on a wooden study desk, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_39] NO. 39 - 居る (いる / iru) - Berada (Benda Hidup)
+PROMPT:
+A cute friendly dog sitting wagging its tail outdoors, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_40] NO. 40 - 洗濯する (せんたくする / sentaku suru) - Mencuci Pakaian
+PROMPT:
+A laundry basket full of clothes next to a washing machine, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_41] NO. 41 - 掃除する (そうじする / souji suru) - Membersihkan
+PROMPT:
+A person sweeping the floor cleanly with a broom and dustpan, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_42] NO. 42 - 作る (つくる / tsukuru) - Membuat
+PROMPT:
+A carpenter crafting a wooden toy with hammer and wood, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_43] NO. 43 - 出す (だす / dasu) - Mengirim (Surat) / Mengeluarkan
+PROMPT:
+A person mailing an envelope letter into a red mailbox, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_44] NO. 44 - 換える (かえる / kaeru) - Menukar / Mengganti
+PROMPT:
+Two hands exchanging foreign currency money banknotes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_45] NO. 45 - 遊ぶ (あそぶ / asobu) - Bermain
+PROMPT:
+Children happily flying a colorful kite in the park, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_46] NO. 46 - 散歩する (さんぽする / sanpo suru) - Jalan-jalan / Berjalan Santai
+PROMPT:
+A person walking leisurely taking a pleasant stroll in a green park, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_47] NO. 47 - 買い物する (かいものする / kaimono suru) - Berbelanja
+PROMPT:
+A person carrying colorful shopping bags from a department store, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_48] NO. 48 - 見物する (けんぶつする / kenbutsu suru) - Melancong / Berwisata
+PROMPT:
+A tourist taking photos sightseeing in front of Tokyo Tower, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_49] NO. 49 - 見学する (けんがくする / kengaku suru) - Meninjau / Studi Tur
+PROMPT:
+A group of students on a study tour visiting a modern factory, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_50] NO. 50 - 結婚する (けっこんする / kekkon suru) - Menikah
+PROMPT:
+A bride and groom holding hands at wedding wearing wedding rings, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_51] NO. 51 - 入る (はいる / hairu) - Masuk
+PROMPT:
+A person walking through an open door entering a room, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_52] NO. 52 - 出る (でる / deru) - Keluar
+PROMPT:
+A person stepping out through an exit door leaving a room, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_53] NO. 53 - 話す (はなす / hanasu) - Berbicara
+PROMPT:
+Two people sitting having a pleasant friendly conversation, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_54] NO. 54 - 言う (いう / iu) - Mengatakan / Berkata
+PROMPT:
+A cartoon speech bubble showing someone speaking words, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_55] NO. 55 - 待つ (まつ / matsu) - Menunggu
+PROMPT:
+A person waiting patiently at a bus stop looking at wrist watch, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_56] NO. 56 - 急ぐ (いそぐ / isogu) - Buru-buru / Cepat-cepat
+PROMPT:
+A person rushing and running fast looking at watch in a hurry, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_57] NO. 57 - 呼ぶ (よぶ / yobu) - Memanggil
+PROMPT:
+A person using a megaphone calling out to attract attention, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_58] NO. 58 - 見せる (みせる / miseru) - Memperlihatkan
+PROMPT:
+A person showing and displaying a photo album to a friend, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_59] NO. 59 - 教える (おしえる / oshieru) - Memberitahu / Mengajar
+PROMPT:
+A person pointing index finger giving helpful directions, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_60] NO. 60 - 覚える (おぼえる / oboeru) - Mengingat / Menghafal
+PROMPT:
+A person writing a memo note with a lightbulb remembering something, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_61] NO. 61 - 降る (ふる / furu) - Turun (Hujan / Salju)
+PROMPT:
+Raindrops falling from a soft gray cloud with an open umbrella, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_62] NO. 62 - 取る (とる / toru) - Mengambil
+PROMPT:
+A hand picking up and taking an item from a shelf, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_63] NO. 63 - 立つ (たつ / tatsu) - Berdiri
+PROMPT:
+A person standing upright with good posture, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_64] NO. 64 - 座る (すわる / suwaru) - Duduk
+PROMPT:
+A person sitting comfortably on a wooden chair, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_65] NO. 65 - 置く (おく / oku) - Meletakkan / Menaruh
+PROMPT:
+A hand placing and setting down a cup carefully on a table, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_66] NO. 66 - 持つ (もつ / motsu) - Membawa / Memegang
+PROMPT:
+A person carrying a briefcase or luggage bag in hand, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_67] NO. 67 - 点ける (つける / tsukeru) - Menyalakan (Lampu/Alat)
+PROMPT:
+A hand flipping a switch turning on a bright light lamp, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_68] NO. 68 - 消す (けす / kesu) - Memadamkan / Mematikan
+PROMPT:
+A hand turning off a switch dimming the light lamp, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_69] NO. 69 - 開ける (あける / akeru) - Membuka
+PROMPT:
+A person opening a door into a bright room, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_70] NO. 70 - 閉める (しめる / shimeru) - Menutup
+PROMPT:
+A person closing a door gently shut, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_71] NO. 71 - 手伝う (てつだう / tetsudau) - Membantu
+PROMPT:
+Two hands reaching out supporting and helping each other, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[kerja_72] NO. 72 - 使う (つかう / tsukau) - Menggunakan / Memakai
+PROMPT:
+A person using chopsticks skillfully to pick up food, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+

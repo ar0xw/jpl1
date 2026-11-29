@@ -1,0 +1,93 @@
+const CANVA_BATCHES = [
+  {
+    "id": "sifat_hal_1-3",
+    "title": "Kata Sifat (Halaman 1 - 3)",
+    "short_title": "Kata Sifat: Hal 1-3",
+    "category": "sifat",
+    "start_page": 1,
+    "end_page": 3,
+    "start_num": 1,
+    "end_num": 71,
+    "count": 71,
+    "csv_file": "data/canva_batches/canva_sifat_hal_1-3.csv",
+    "txt_file": "data/canva_batches/canva_sifat_hal_1-3.txt"
+  },
+  {
+    "id": "kerja_hal_1-3",
+    "title": "Kata Kerja: Bagian 1 (Halaman 1 - 3)",
+    "short_title": "Kata Kerja: Hal 1-3",
+    "category": "kerja",
+    "start_page": 1,
+    "end_page": 3,
+    "start_num": 1,
+    "end_num": 72,
+    "count": 72,
+    "csv_file": "data/canva_batches/canva_kerja_hal_1-3.csv",
+    "txt_file": "data/canva_batches/canva_kerja_hal_1-3.txt"
+  },
+  {
+    "id": "kerja_hal_4-6",
+    "title": "Kata Kerja: Bagian 2 (Halaman 4 - 6)",
+    "short_title": "Kata Kerja: Hal 4-6",
+    "category": "kerja",
+    "start_page": 4,
+    "end_page": 6,
+    "start_num": 73,
+    "end_num": 137,
+    "count": 65,
+    "csv_file": "data/canva_batches/canva_kerja_hal_4-6.csv",
+    "txt_file": "data/canva_batches/canva_kerja_hal_4-6.txt"
+  },
+  {
+    "id": "benda_hal_1-3",
+    "title": "Kata Benda: Bagian 1 (Halaman 1 - 3)",
+    "short_title": "Kata Benda: Hal 1-3",
+    "category": "benda",
+    "start_page": 1,
+    "end_page": 3,
+    "start_num": 1,
+    "end_num": 72,
+    "count": 72,
+    "csv_file": "data/canva_batches/canva_benda_hal_1-3.csv",
+    "txt_file": "data/canva_batches/canva_benda_hal_1-3.txt"
+  },
+  {
+    "id": "benda_hal_4-6",
+    "title": "Kata Benda: Bagian 2 (Halaman 4 - 6)",
+    "short_title": "Kata Benda: Hal 4-6",
+    "category": "benda",
+    "start_page": 4,
+    "end_page": 6,
+    "start_num": 73,
+    "end_num": 144,
+    "count": 72,
+    "csv_file": "data/canva_batches/canva_benda_hal_4-6.csv",
+    "txt_file": "data/canva_batches/canva_benda_hal_4-6.txt"
+  },
+  {
+    "id": "benda_hal_7-9",
+    "title": "Kata Benda: Bagian 3 (Halaman 7 - 9)",
+    "short_title": "Kata Benda: Hal 7-9",
+    "category": "benda",
+    "start_page": 7,
+    "end_page": 9,
+    "start_num": 145,
+    "end_num": 216,
+    "count": 72,
+    "csv_file": "data/canva_batches/canva_benda_hal_7-9.csv",
+    "txt_file": "data/canva_batches/canva_benda_hal_7-9.txt"
+  },
+  {
+    "id": "benda_hal_10-11",
+    "title": "Kata Benda: Bagian 4 (Halaman 10 - 11)",
+    "short_title": "Kata Benda: Hal 10-11",
+    "category": "benda",
+    "start_page": 10,
+    "end_page": 11,
+    "start_num": 217,
+    "end_num": 244,
+    "count": 28,
+    "csv_file": "data/canva_batches/canva_benda_hal_10-11.csv",
+    "txt_file": "data/canva_batches/canva_benda_hal_10-11.txt"
+  }
+];

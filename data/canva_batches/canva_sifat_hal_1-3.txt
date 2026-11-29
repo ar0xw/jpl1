@@ -1,0 +1,359 @@
+=== KATA SIFAT (HALAMAN 1 - 3) (71 KATA) ===
+Format Prompt Khusus Canva AI (Magic Media / Text-to-Image)
+Gaya: Japanese textbook flashcard style, cute clean minimalist flat vector, square 1:1, white background
+
+[sifat_1] NO. 1 - 綺麗 (きれい / kirei) - Cantik / Bersih
+PROMPT:
+Clean sparkling tidy room with a vase of flowers on table, cute clean minimalist flat vector clipart, Japanese textbook flashcard style, soft vibrant pastel colors, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_2] NO. 2 - ハンサム (ハンサム / hansamu) - Tampan
+PROMPT:
+Friendly smiling handsome young man wearing a neat collared shirt, cute minimalist flat vector illustration, Japanese flashcard style, soft pastel colors, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_3] NO. 3 - 親切 (しんせつ / shinsetsu) - Baik Hati / Ramah
+PROMPT:
+Kind smiling person gently helping an elder carry groceries, cute minimalist flat vector illustration, Japanese flashcard style, warm pastel colors, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_4] NO. 4 - 元気 (げんき / genki) - Sehat / Bersemangat
+PROMPT:
+Energetic cheerful healthy boy jumping with raised arms smiling brightly, cute minimalist flat vector illustration, Japanese flashcard style, vibrant pastel colors, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_5] NO. 5 - 有名 (ゆうめい / yuumei) - Terkenal
+PROMPT:
+Famous celebrity character smiling under warm spotlights with sparkling stars, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_6] NO. 6 - 賑やか (にぎやか / nigiyaka) - Ramai
+PROMPT:
+Bustling lively festival street with colorful lantern banners and cheerful crowds, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_7] NO. 7 - 静か (しずか / shizuka) - Tenang / Sepi
+PROMPT:
+Peaceful quiet serene room with a sleeping cat on a rug, gentle breeze, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_8] NO. 8 - 楽しい (たのしい / tanoshii) - Gembira / Menyenangkan
+PROMPT:
+Joyful happy children playing and laughing together with balloons, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_9] NO. 9 - 大きい (おおきい / ookii) - Besar
+PROMPT:
+Huge friendly cute elephant next to a tiny apple showing contrast, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_10] NO. 10 - 小さい (ちいさい / chiisai) - Kecil
+PROMPT:
+Tiny cute little ladybug perched on a green leaf, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_11] NO. 11 - 新しい (あたらしい / atarashii) - Baru
+PROMPT:
+Brand new shiny wrapped present box with colorful ribbon and sparkles, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_12] NO. 12 - 古い (ふるい / furui) - Lama / Kuno
+PROMPT:
+Vintage antique hourglass and aged scroll parchment, cute minimalist flat vector illustration, Japanese flashcard style, warm earthy pastel colors, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_13] NO. 13 - 良い (いい / ii) - Bagus / Baik
+PROMPT:
+Bright glowing golden thumbs up sign with happy stars, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_14] NO. 14 - 悪い (わるい / warui) - Jelek / Buruk
+PROMPT:
+Cracked broken weathered wooden chair with a sad cloud, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_15] NO. 15 - 暑い (あつい / atsui) - Panas (Suhu)
+PROMPT:
+Sun shining hot summer day with character fanning face wiping sweat, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_16] NO. 16 - 寒い (さむい / samui) - Dingin (Suhu)
+PROMPT:
+Cold winter day with shivering cute character wearing scarf and mittens next to a snowman, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_17] NO. 17 - 熱い (あつい / atsui) - Panas (Benda)
+PROMPT:
+Hot steaming cup of tea with swirl steam rising, cute minimalist flat vector illustration, Japanese flashcard style, warm pastel colors, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_18] NO. 18 - 冷たい (つめたい / tsumetai) - Dingin (Benda)
+PROMPT:
+Cold refreshing glass of iced drink with ice cubes and lemon slice, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_19] NO. 19 - 易しい (やさしい / yasashii) - Mudah
+PROMPT:
+Simple easy 1+1 math quiz with a big bright green checkmark, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_20] NO. 20 - 難しい (むずかしい / muzukashii) - Sulit
+PROMPT:
+Complicated puzzle maze with character scratching head thinking hard, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_21] NO. 21 - 高い (たかい / takai) - Tinggi
+PROMPT:
+Tall towering snow-capped mountain peak touching the clouds, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_22] NO. 22 - 低い (ひくい / hikui) - Rendah
+PROMPT:
+Low gentle rolling green grassy hill with a tiny tree, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_23] NO. 23 - 高い (たかい / takai) - Mahal
+PROMPT:
+Expensive sparkling diamond ring inside an open velvet jewelry box with price tags, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_24] NO. 24 - 安い (やすい / yasui) - Murah
+PROMPT:
+Cheap golden coin with a 50% discount sale shopping tag, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_25] NO. 25 - 面白い (おもしろい / omoshiroi) - Menarik
+PROMPT:
+Exciting funny comedy movie playing on cinema screen with popcorn, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_26] NO. 26 - 詰まらない (つまらない / tsumaranai) - Membosankan
+PROMPT:
+Bored sleepy character resting chin in hands yawning at a blank screen, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_27] NO. 27 - 美味しい (おいしい / oishii) - Enak / Lezat
+PROMPT:
+Delicious appetizing slice of strawberry cake with happy face savoring food, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_28] NO. 28 - 不味い (まずい / mazui) - Hambar / Tidak Enak
+PROMPT:
+Unappetizing burnt tasteless toast with a displeased character face, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_29] NO. 29 - 白い (しろい / shiroi) - Putih
+PROMPT:
+Fluffy pure white bunny rabbit sitting on grass, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_30] NO. 30 - 黒い (くろい / kuroi) - Hitam
+PROMPT:
+Cute sleek black cat with bright yellow eyes and a red collar, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_31] NO. 31 - 赤い (あかい / akai) - Merah
+PROMPT:
+Bright shiny red apple with a tiny green leaf, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_32] NO. 32 - 青い (あおい / aoi) - Biru
+PROMPT:
+Vibrant sparkling deep blue ocean wave droplet, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_33] NO. 33 - 好き (すき / suki) - Suka
+PROMPT:
+Big glowing red heart held lovingly by a smiling cute character, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_34] NO. 34 - 嫌い (きらい / kirai) - Benci / Tidak Suka
+PROMPT:
+Cute character making an X gesture with arms disliking broccoli with frowning face, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_35] NO. 35 - 上手 (じょうず / jouzu) - Pandai / Mahir
+PROMPT:
+Skilled artist character proudly finishing a beautiful painting on canvas, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_36] NO. 36 - 下手 (へた / heta) - Bodoh / Kurang Mahir
+PROMPT:
+Clumsy character missing a tennis ball with funny dizzy face, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_37] NO. 37 - 近い (ちかい / chikai) - Dekat
+PROMPT:
+Two friendly neighbor houses situated closely right next to each other, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_38] NO. 38 - 遠い (とおい / tooi) - Jauh
+PROMPT:
+Distant lighthouse across wide ocean viewed through brass telescope, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_39] NO. 39 - 速い (はやい / hayai) - Cepat
+PROMPT:
+Super fast streamlined bullet train speeding with motion blur lines, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_40] NO. 40 - 遅い (おそい / osoi) - Lambat
+PROMPT:
+Cute friendly green snail crawling slowly along a wooden path, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_41] NO. 41 - 多い (おおい / ooi) - Banyak
+PROMPT:
+Abundant harvest basket filled to the brim with many colorful vegetables, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_42] NO. 42 - 少ない (すくない / sukunai) - Sedikit
+PROMPT:
+Single small strawberry sitting lonely in the center of a wide white plate, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_43] NO. 43 - 暖かい (あたたかい / atatakai) - Hangat
+PROMPT:
+Warm gentle spring sunlight shining on blooming sakura cherry blossom branch, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_44] NO. 44 - 涼しい (すずしい / suzushii) - Sejuk
+PROMPT:
+Cool autumn breeze blowing colorful orange and red maple leaves, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_45] NO. 45 - 長い (ながい / nagai) - Panjang
+PROMPT:
+Very long colorful wooden pencil lying next to a measuring ruler, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_46] NO. 46 - 短い (みじかい / mijikai) - Pendek
+PROMPT:
+Cute short stubby crayon worn down from drawing, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_47] NO. 47 - 重い (おもい / omoi) - Berat
+PROMPT:
+Heavy heavy iron barbell weight that a strong character is lifting, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_48] NO. 48 - 軽い (かるい / karui) - Ringan
+PROMPT:
+Light fluffy soft white feather floating gently in the air, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_49] NO. 49 - 甘い (あまい / amai) - Manis
+PROMPT:
+Sweet colorful swirled candy lollipop and sugar candies, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_50] NO. 50 - 辛い (からい / karai) - Pedas
+PROMPT:
+Hot red chili pepper with cartoon flames and spices, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_51] NO. 51 - 暇 (ひま / hima) - Senggang / Luang
+PROMPT:
+Relaxed character resting peacefully on a comfortable sofa sipping tea, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_52] NO. 52 - 忙しい (いそがしい / isogashii) - Sibuk
+PROMPT:
+Busy office worker character with multiple tasks holding papers and ringing phone, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_53] NO. 53 - 若い (わかい / wakai) - Muda
+PROMPT:
+Cute smiling young baby taking first steps happily, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_54] NO. 54 - 年上 (としうえ / toshiue) - Tua / Lebih Tua
+PROMPT:
+Kind gentle elderly grandfather with silver hair and glasses smiling warmly, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_55] NO. 55 - 大切 (たいせつ / taisetsu) - Penting / Berharga
+PROMPT:
+Golden key and a glowing precious treasure chest, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_56] NO. 56 - 欲しい (ほしい / hoshii) - Ingin / Mau
+PROMPT:
+Cute character with sparkling pleading eyes hoping for a gift box, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_57] NO. 57 - 明るい (あかるい / akarui) - Terang
+PROMPT:
+Bright glowing warm lightbulb illuminating the entire room, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_58] NO. 58 - 暗い (くらい / kurai) - Gelap
+PROMPT:
+Dark room with only a tiny candle flame flickering in the center, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_59] NO. 59 - 広い (ひろい / hiroi) - Luas
+PROMPT:
+Wide expansive vast green field with open blue sky, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_60] NO. 60 - 狭い (せまい / semai) - Sempit
+PROMPT:
+Narrow tight cardboard box that a cute cat is squeezing into, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_61] NO. 61 - 便利 (べんり / benri) - Praktis
+PROMPT:
+Handy multifunctional Swiss army pocket knife with several tools open, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_62] NO. 62 - 不便 (ふべん / fuben) - Tidak Praktis
+PROMPT:
+Complicated broken stairs with missing steps causing trouble, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_63] NO. 63 - 簡単 (かんたん / kantan) - Sederhana / Mudah
+PROMPT:
+Simple clean easy origami paper boat on a calm puddle, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_64] NO. 64 - 複雑 (ふくざつ / fukuzatsu) - Rumit
+PROMPT:
+Intricate tangled yarn ball or maze with many colorful twists, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_65] NO. 65 - 背が高い (せがたかい / se ga takai) - Tinggi (Badan)
+PROMPT:
+Tall smiling character standing tall next to a measuring height chart, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_66] NO. 66 - 背が低い (せがひくい / se ga hikui) - Pendek (Badan)
+PROMPT:
+Cute short little child standing next to a height chart, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_67] NO. 67 - 危ない (あぶない / abunai) - Berbahaya
+PROMPT:
+Bright yellow triangular warning hazard sign with exclamation mark, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_68] NO. 68 - 嬉しい (うれしい / ureshii) - Senang / Bahagia
+PROMPT:
+Delighted cheerful character jumping joyfully with flower petals falling, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_69] NO. 69 - 悲しい (かなしい / kanashii) - Sedih
+PROMPT:
+Sad gentle character wiping a tear with a handkerchief, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_70] NO. 70 - 寂しい (さびしい / sabishii) - Kesepian
+PROMPT:
+Lonely cute character sitting alone under a quiet starry night sky, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+
+[sifat_71] NO. 71 - 眠い (ねむい / nemui) - Mengantuk
+PROMPT:
+Very sleepy character in warm pajamas yawning with a nightcap holding a pillow, cute minimalist flat vector illustration, Japanese flashcard style, pure white background, no text, square 1:1
+------------------------------------------------------------
+

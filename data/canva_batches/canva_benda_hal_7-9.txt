@@ -1,0 +1,364 @@
+=== KATA BENDA: BAGIAN 3 (HALAMAN 7 - 9) (72 KATA) ===
+Format Prompt Khusus Canva AI (Magic Media / Text-to-Image)
+Gaya: Japanese textbook flashcard style, cute clean minimalist flat vector, square 1:1, white background
+
+[benda_145] NO. 145 - 兄弟 (きょうだい / kyoudai) - Saudara Kandung
+PROMPT:
+Brothers and sisters siblings posing together happily, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_146] NO. 146 - お父さん (おとうさん / otousan) - Ayah (Orang Lain)
+PROMPT:
+A kind dignified father gentleman with glasses, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_147] NO. 147 - お母さん (おかあさん / okaasan) - Ibu (Orang Lain)
+PROMPT:
+A warm gentle smiling mother lady, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_148] NO. 148 - お兄さん (おにいさん / oniisan) - Kakak Laki-laki (Orang Lain)
+PROMPT:
+A cheerful older teenage brother boy, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_149] NO. 149 - お姉さん (おねえさん / oneesan) - Kakak Perempuan (Orang Lain)
+PROMPT:
+A kind smiling older sister girl, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_150] NO. 150 - 弟さん (おとうとさん / otoutosan) - Adik Laki-laki (Orang Lain)
+PROMPT:
+A playful energetic little younger brother boy, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_151] NO. 151 - 妹さん (いもうとさん / imoutosan) - Adik Perempuan (Orang Lain)
+PROMPT:
+A sweet cute little younger sister girl, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_152] NO. 152 - 荷物 (にもつ / nimotsu) - Barang / Bagasi / Paket
+PROMPT:
+Travel luggage baggage suitcases packed ready to go, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_153] NO. 153 - カタログ (カタログ / katarogu) - Katalog
+PROMPT:
+A comprehensive product catalog book with illustrated pages, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_154] NO. 154 - レポート (レポート / repo-to) - Laporan
+PROMPT:
+A business report document attached to a wooden clipboard, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_155] NO. 155 - お金 (おかね / okane) - Uang
+PROMPT:
+Japanese Yen currency banknotes and metallic coins, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_156] NO. 156 - 山 (やま / yama) - Gunung
+PROMPT:
+Snow-capped Mount Fuji majestic mountain under blue sky, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_157] NO. 157 - 川 (かわ / kawa) - Sungai
+PROMPT:
+A clean winding freshwater river flowing through green banks, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_158] NO. 158 - 町 (まち / machi) - Kota
+PROMPT:
+A vibrant modern town cityscape with shops and streetlights, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_159] NO. 159 - 海 (うみ / umi) - Laut
+PROMPT:
+Rolling blue ocean waves with seafoam, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_160] NO. 160 - 豚肉 (ぶたにく / butaniku) - Daging Babi
+PROMPT:
+Raw pork meat cutlet with clean presentation, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_161] NO. 161 - 鶏肉 (とりにく / toriniku) - Daging Ayam
+PROMPT:
+Fresh raw chicken poultry breast meat, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_162] NO. 162 - 牛肉 (ぎゅうにく / gyuuniku) - Daging Sapi
+PROMPT:
+Fresh premium beef steak meat with marbling, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_163] NO. 163 - 料理 (りょうり / ryouri) - Masakan
+PROMPT:
+A steaming skillet pan of freshly cooked home dish, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_164] NO. 164 - スポーツ (スポーツ / supo-tsu) - Olahraga
+PROMPT:
+An arrangement of sports equipment including soccer ball and racket, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_165] NO. 165 - ピンポン (ピンポン / pinpon) - Tenis Meja / Pingpong
+PROMPT:
+Table tennis ping pong paddle bat with white ball, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_166] NO. 166 - テニス (テニス / tenisu) - Tenis
+PROMPT:
+A tennis racket with a bright neon yellow tennis ball, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_167] NO. 167 - サッカー (サッカー / sakka-) - Sepak Bola
+PROMPT:
+A classic black and white stitched leather soccer football, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_168] NO. 168 - スキー (スキー / suki-) - Ski
+PROMPT:
+A pair of snow skis with ski poles on snowy slope, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_169] NO. 169 - 野球 (やきゅう / yakyuu) - Bisbol
+PROMPT:
+A white leather baseball with red stitching and wooden bat, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_170] NO. 170 - 音楽 (おんがく / ongaku) - Musik
+PROMPT:
+A musical treble clef on staff sheet music score, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_171] NO. 171 - 歌 (うた / uta) - Lagu
+PROMPT:
+A handheld performance microphone with floating melody notes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_172] NO. 172 - ギター (ギター / gita-) - Gitar
+PROMPT:
+An acoustic wooden guitar with strings, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_173] NO. 173 - ダンス (ダンス / dansu) - Dansa / Menari
+PROMPT:
+A graceful dancer dancing with flowing dress, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_174] NO. 174 - 漢字 (かんじ / kanji) - Huruf Kanji
+PROMPT:
+Japanese Kanji calligraphy character written with black ink brush, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_175] NO. 175 - 平仮名 (ひらがな / hiragana) - Huruf Hiragana
+PROMPT:
+Japanese Hiragana syllabary character written neatly, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_176] NO. 176 - 片仮名 (かたかな / katakana) - Huruf Katakana
+PROMPT:
+Japanese Katakana syllabary character written neatly, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_177] NO. 177 - ローマ字 (ローマじ / ro-maji) - Huruf Romawi
+PROMPT:
+Latin alphabet letters ABC Romaji, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_178] NO. 178 - 郵便局 (ゆうびんきょく / yuubinkyoku) - Kantor Pos
+PROMPT:
+A Japanese post office building with red T postal symbol, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_179] NO. 179 - ポスト (ポスト / posuto) - Kotak Pos / Bis Surat
+PROMPT:
+A classic red public mailbox postbox on street, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_180] NO. 180 - レストラン (レストラン / resutoran) - Restoran
+PROMPT:
+A charming restaurant dining storefront with awning, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_181] NO. 181 - 学校 (がっこう / gakkou) - Sekolah
+PROMPT:
+A school building campus with clock tower and playground, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_182] NO. 182 - 大使館 (たいしかん / taishikan) - Kedutaan Besar
+PROMPT:
+A dignified national embassy building with flagstaff, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_183] NO. 183 - パスポート (パスポート / pasupo-to) - Paspor
+PROMPT:
+An international biometric travel passport booklet, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_184] NO. 184 - 公園 (こうえん / kouen) - Taman
+PROMPT:
+A green public park with benches, trees, and water fountain, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_185] NO. 185 - ビル (ビル / biru) - Gedung Bertingkat
+PROMPT:
+A tall glass skyscraper high-rise commercial building, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_186] NO. 186 - 男の人 (おとこのひと / otoko no hito) - Laki-laki / Pria
+PROMPT:
+A smart adult man gentleman wearing collared shirt, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_187] NO. 187 - 女の人 (おんなのひと / onna no hito) - Perempuan / Wanita
+PROMPT:
+A polite adult woman lady wearing blouse, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_188] NO. 188 - 上 (うえ / ue) - Atas
+PROMPT:
+A clean arrow pointing straight upwards, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_189] NO. 189 - 下 (した / shita) - Bawah
+PROMPT:
+A clean arrow pointing straight downwards, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_190] NO. 190 - 前 (まえ / mae) - Depan
+PROMPT:
+An arrow pointing forward to the front direction, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_191] NO. 191 - 後ろ (うしろ / ushiro) - Belakang
+PROMPT:
+An arrow pointing backward to the rear behind direction, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_192] NO. 192 - 右 (みぎ / migi) - Kanan
+PROMPT:
+An arrow turning right to the right-hand side, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_193] NO. 193 - 左 (ひだり / hidari) - Kiri
+PROMPT:
+An arrow turning left to the left-hand side, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_194] NO. 194 - 中 (なか / naka) - Dalam
+PROMPT:
+An arrow going inside into an open container, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_195] NO. 195 - 外 (そと / soto) - Luar
+PROMPT:
+An arrow coming outside out of an open container, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_196] NO. 196 - 間 (あいだ / aida) - Antara
+PROMPT:
+An item positioned between two surrounding pillars, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_197] NO. 197 - 天気 (てんき / tenki) - Cuaca
+PROMPT:
+Sun with white clouds depicting weather forecast, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_198] NO. 198 - 晴れ (はれ / hare) - Cerah
+PROMPT:
+A bright glowing smiling sun depicting clear sunny weather, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_199] NO. 199 - 曇り (くもり / kumori) - Mendung / Berawan
+PROMPT:
+A fluffy gray cloud depicting overcast cloudy weather, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_200] NO. 200 - 雨 (あめ / ame) - Hujan
+PROMPT:
+A dark raincloud with falling blue raindrops rain, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_201] NO. 201 - 雪 (ゆき / yuki) - Salju
+PROMPT:
+Delicate crystalline white snowflake pattern snow, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_202] NO. 202 - 旅行 (りょこう / ryokou) - Rekreasi / Wisata
+PROMPT:
+Travel tourism camping tent with backpack vacation, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_203] NO. 203 - お土産 (おみやげ / omiyage) - Oleh-oleh / Suvenir
+PROMPT:
+A beautifully boxed traditional Japanese souvenir gift omiyage, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_204] NO. 204 - 仕事 (しごと / shigoto) - Pekerjaan
+PROMPT:
+A professional leather briefcase symbol of work and job, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_205] NO. 205 - 先生 (せんせい / sensei) - Guru / Dosen / Dokter
+PROMPT:
+A respected teacher standing beside chalkboard teaching, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_206] NO. 206 - サラリーマン (サラリーマン / sarari-man) - Karyawan Perusahaan
+PROMPT:
+A dedicated company salaryman employee in suit with briefcase, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_207] NO. 207 - お巡りさん (おまわりさん / omawarisan) - Polisi
+PROMPT:
+A polite Japanese police officer omawari-san in uniform, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_208] NO. 208 - 医者 (いしゃ / isha) - Dokter
+PROMPT:
+A friendly medical doctor wearing white coat and stethoscope, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_209] NO. 209 - エンジニア (エンジニア / enjinia) - Insinyur / Teknisi Mesin
+PROMPT:
+A skilled technical engineer wearing hardhat holding blueprints, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_210] NO. 210 - ラジカセ (ラジカセ / rajikase) - Radio Kaset
+PROMPT:
+A retro cassette tape player radio boombox, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_211] NO. 211 - 塩 (しお / shio) - Garam
+PROMPT:
+A ceramic salt shaker with spilled white salt grains, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_212] NO. 212 - 砂糖 (さとう / satou) - Gula
+PROMPT:
+A glass sugar bowl with white sugar cubes, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_213] NO. 213 - 醤油 (しょうゆ / shouyu) - Kecap Asin Jepang
+PROMPT:
+A bottle of traditional Japanese soy sauce shoyu with dispenser, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_214] NO. 214 - 石鹸 (せっけん / sekken) - Sabun Mandi
+PROMPT:
+A bar of fragrant bath soap with fresh bubbles, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_215] NO. 215 - タオル (タオル / taoru) - Handuk
+PROMPT:
+A soft fluffy folded cotton bath towel, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+
+[benda_216] NO. 216 - 歯磨き粉 (はみがき / hamigaki) - Pasta Gigi / Odol
+PROMPT:
+A tube of mint toothpaste with paste squeezed onto brush, simple clean minimalist flat vector clipart illustration, cute Japanese textbook flashcard style, soft pastel colors, pure solid white background, no text, no watermark, centered square composition
+------------------------------------------------------------
+

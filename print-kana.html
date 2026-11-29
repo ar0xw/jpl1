@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard Hiragana & Katakana Lengkap - Siap Cetak</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            padding: 20px 20px 20px 295px;
+            transition: padding-left 0.25s ease;
+        }
+
+        body.sidebar-minimized {
+            padding-left: 76px;
+        }
+
+        /* Kontrol UI Sidebar Samping (Hilang saat dicetak) */
+        .no-print {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            bottom: 16px;
+            width: 260px;
+            background: white;
+            padding: 16px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            z-index: 200;
+            overflow-y: auto;
+            transition: width 0.25s ease, padding 0.25s ease;
+        }
+
+        .no-print.minimized {
+            width: 52px;
+            padding: 12px 8px;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 12px;
+            width: 100%;
+        }
+
+        .no-print.minimized .header-top {
+            justify-content: center;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        h1 {
+            font-size: 1.05rem;
+            line-height: 1.35;
+            color: #111827;
+        }
+
+        .no-print.minimized h1,
+        .no-print.minimized .menu-section-label,
+        .no-print.minimized .instructions,
+        .no-print.minimized .btn-label {
+            display: none;
+        }
+
+        .btn-minimize {
+            padding: 7px;
+            min-width: 34px;
+            min-height: 34px;
+            justify-content: center;
+            background-color: #f3f4f6;
+            color: #374151;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-minimize:hover {
+            background-color: #e5e7eb;
+            color: #111827;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .menu-section {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .menu-section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #6b7280;
+        }
+
+        button, a.btn-link {
+            padding: 9px 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            text-decoration: none;
+        }
+
+        .no-print.minimized button, .no-print.minimized a.btn-link {
+            padding: 9px 0;
+            justify-content: center;
+        }
+
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .btn-print {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-print:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-toggle {
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-toggle:hover {
+            background-color: #e5e7eb;
+        }
+
+        .btn-toggle.active {
+            background-color: #0ea5e9;
+            color: white;
+        }
+
+        .btn-lock.active {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        /* Mode Anti-Touch (Kunci Sentuhan pada Layar) */
+        body.anti-touch-active .page-container {
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: none;
+        }
+
+        /* Fallback Fullscreen dalam iFrame/Preview */
+        body.pseudo-fullscreen {
+            background-color: #e5e7eb;
+        }
+
+        body.pseudo-fullscreen .no-print {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            max-width: 100%;
+            border-radius: 0 0 12px 12px;
+        }
+
+        /* Notifikasi Toast Ringan */
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #1f2937;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .toast-msg.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: #f3f4f6;
+            padding: 4px;
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        .no-print.minimized .filter-group {
+            padding: 2px;
+            background: transparent;
+        }
+
+        .btn-filter {
+            padding: 7px 10px;
+            font-size: 0.82rem;
+            background: transparent;
+            color: #4b5563;
+            border-radius: 7px;
+            text-align: left;
+        }
+
+        .btn-filter.active {
+            background: white;
+            color: #111827;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .no-print.minimized .btn-filter.active {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .instructions {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            color: #374151;
+            background: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-top: auto;
+        }
+
+        /* ================= TATA LETAK HALAMAN & KARTU (5 cm x 3,4 cm) ================= */
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            width: 100%;
+        }
+
+        .sheet-front-wrapper,
+        .sheet-back-wrapper {
+            background: white;
+            padding: 12mm;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            width: fit-content;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #1e40af;
+            background: #eff6ff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            gap: 12px;
+        }
+
+        .sheet-header.back-badge {
+            color: #065f46;
+            background: #ecfdf5;
+        }
+
+        /* Grid 4 Kolom x 8 Baris = 32 Kartu ukuran 50mm (5cm) x 34mm */
+        .a4-sheet {
+            display: grid;
+            grid-template-columns: repeat(4, 50mm);
+            grid-template-rows: repeat(8, 34mm);
+            border-top: 1px dashed #9ca3af;
+            border-left: 1px dashed #9ca3af;
+            background: white;
+        }
+
+        .card {
+            width: 50mm;
+            height: 34mm;
+            border-right: 1px dashed #9ca3af;
+            border-bottom: 1px dashed #9ca3af;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 3.5mm 3mm 2.5mm 3.5mm;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .card.back-side {
+            background: #fafafa;
+        }
+
+        .card.empty-slot {
+            background: #f9fafb;
+        }
+
+        /* Tanda lubang ring kecil di pojok kiri atas */
+        .punch-hole {
+            position: absolute;
+            top: 2mm;
+            left: 2mm;
+            width: 2.6mm;
+            height: 2.6mm;
+            border-radius: 50%;
+            border: 0.6px solid #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 1.5mm;
+            right: 2.5mm;
+            font-size: 5.5pt;
+            font-weight: 600;
+            color: #9ca3af;
+            letter-spacing: 0.02em;
+        }
+
+        /* SISI DEPAN: Aksara Besar Kiri + 3 Contoh Kana Kanan */
+        .front-left {
+            width: 44%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 1.5mm;
+        }
+
+        .kana-main {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 23pt;
+            font-weight: 700;
+            color: #0284c7;
+            line-height: 1.05;
+            white-space: nowrap;
+        }
+
+        .kana-main.katakana-color {
+            color: #e11d48;
+        }
+
+        .kana-main.yoon {
+            font-size: 16.5pt;
+            letter-spacing: -0.04em;
+        }
+
+        .front-right {
+            width: 56%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.2mm;
+            padding-left: 2mm;
+            padding-top: 2mm;
+            border-left: 1px solid #f1f5f9;
+        }
+
+        .word-kana {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 7.8pt;
+            font-weight: 500;
+            color: #1f2937;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .word-kana .hl {
+            color: #0284c7;
+            font-weight: 700;
+        }
+
+        .word-kana.katakana-hl .hl {
+            color: #e11d48;
+        }
+
+        /* SISI BELAKANG: Romaji Kiri + Arti Kanan */
+        .back-left {
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 1.5mm;
+        }
+
+        .romaji-main {
+            font-size: 15pt;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.1;
+            text-align: center;
+        }
+
+        .kana-small-ref {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 7pt;
+            color: #6b7280;
+            margin-top: 1mm;
+        }
+
+        .back-right {
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.2mm;
+            padding-left: 2mm;
+            padding-top: 2mm;
+            border-left: 1px solid #e5e7eb;
+        }
+
+        .word-meaning {
+            font-size: 6.2pt;
+            color: #374151;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .word-meaning strong {
+            color: #111827;
+        }
+
+        /* Filter Tampilan Sisi */
+        body.preview-front .sheet-back-wrapper {
+            display: none;
+        }
+
+        body.preview-back .sheet-front-wrapper {
+            display: none;
+        }
+
+        /* ================= PENGATURAN CETAK A4 ================= */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 5mm;
+            }
+
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .no-print,
+            .sheet-header,
+            .toast-msg {
+                display: none !important;
+            }
+
+            .page-container {
+                gap: 0;
+                display: block;
+            }
+
+            .sheet-front-wrapper,
+            .sheet-back-wrapper {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+                margin: 0 auto !important;
+                page-break-after: always;
+                break-after: page;
+                overflow: visible !important;
+                display: flex !important;
+                justify-content: center !important;
+            }
+
+            .sheet-front-wrapper:last-child,
+            .sheet-back-wrapper:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+
+            .card {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 12px 12px 12px 72px;
+            }
+            .no-print:not(.minimized) {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body class="preview-all">
+
+    <aside class="no-print" id="side-menu">
+        <div class="header-top">
+            <h1>🇯🇵 Flashcard Kana Bolak-Balik</h1>
+            <button class="btn-minimize" id="btn-minimize" onclick="toggleSidebar()" title="Minimize / Perluas Menu" aria-label="Minimize Menu">
+                <svg id="icon-minimize" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                    <polyline points="16 15 13 12 16 9"></polyline>
+                </svg>
+            </button>
+        </div>
+
+        <div class="controls">
+            <!-- Navigasi ke Web App Interaktif -->
+            <a href="kana.html" class="btn-link btn-toggle" style="background: #e0f2fe; color: #0369a1; font-weight: 700;">
+                <span class="btn-icon">📱</span>
+                <span class="btn-label">Buka Web App Interaktif</span>
+            </a>
+
+            <div class="menu-section">
+                <span class="menu-section-label">Jenis Aksara</span>
+                <div class="filter-group">
+                    <button class="btn-filter active" onclick="setFilter('all', this)" title="Semua (208)">
+                        <span class="btn-icon">🗂️</span>
+                        <span class="btn-label">Semua (208)</span>
+                    </button>
+                    <button class="btn-filter" onclick="setFilter('hiragana', this)" title="Hiragana (104)">
+                        <span class="btn-icon">あ</span>
+                        <span class="btn-label">Hiragana (104)</span>
+                    </button>
+                    <button class="btn-filter" onclick="setFilter('katakana', this)" title="Katakana (104)">
+                        <span class="btn-icon">ア</span>
+                        <span class="btn-label">Katakana (104)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <span class="menu-section-label">Tampilan Sisi</span>
+                <div class="filter-group">
+                    <button class="btn-filter active" onclick="setSideView('all', this)" title="Semua Sisi">
+                        <span class="btn-icon">📑</span>
+                        <span class="btn-label">Semua Sisi</span>
+                    </button>
+                    <button class="btn-filter" onclick="setSideView('front', this)" title="Depan Saja">
+                        <span class="btn-icon">📄</span>
+                        <span class="btn-label">Depan Saja</span>
+                    </button>
+                    <button class="btn-filter" onclick="setSideView('back', this)" title="Belakang Saja">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-label">Belakang Saja</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <span class="menu-section-label">Opsi & Cetak</span>
+                <button class="btn-toggle btn-lock" id="btn-antitouch" onclick="toggleAntiTouch()" title="Anti-Touch">
+                    <span class="btn-icon" id="icon-antitouch">🔓</span>
+                    <span class="btn-label" id="label-antitouch">Anti-Touch: OFF</span>
+                </button>
+                <button class="btn-toggle" id="btn-fullscreen" onclick="toggleFullscreen()" title="Fullscreen">
+                    <span class="btn-icon">⛶</span>
+                    <span class="btn-label" id="label-fullscreen">Fullscreen</span>
+                </button>
+                <button class="btn-print" onclick="window.print()" title="Cetak Bolak-Balik (PDF)">
+                    <span class="btn-icon">🖨️</span>
+                    <span class="btn-label">Cetak Bolak-Balik</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <strong>Panduan Cetak (5 cm × 3,4 cm):</strong>
+            <ul style="margin-left: 16px; margin-top: 4px;">
+                <li>32 kartu/lembar A4 (4×8).</li>
+                <li><strong>Hal. Ganjil:</strong> Depan (Aksara).</li>
+                <li><strong>Hal. Genap:</strong> Belakang (Romaji, posisi otomatis <em>mirror</em>).</li>
+                <li>Gunakan opsi <em>Flip on Long Edge</em> & skala <strong>100%</strong>.</li>
+            </ul>
+        </div>
+    </aside>
+
+    <div class="page-container" id="flashcard-root"></div>
+    <div class="toast-msg" id="toast-msg"></div>
+
+    <script>
+        // Data lengkap: Aksara + 3 Contoh Kata (Kana & Romaji+Arti)
+        const kanaData = [
+            // ================= HIRAGANA =================
+            { type: "hiragana", tag: "Hiragana • Seion", k: "あ", r: "a", w: [["あめ", "ame (hujan)"], ["あさ", "asa (pagi)"], ["あか", "aka (merah)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "い", r: "i", w: [["いぬ", "inu (anjing)"], ["いす", "isu (kursi)"], ["いえ", "ie (rumah)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "う", r: "u", w: [["うみ", "umi (laut)"], ["うた", "uta (lagu)"], ["うえ", "ue (atas)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "え", r: "e", w: [["えき", "eki (stasiun)"], ["えん", "en (yen)"], ["えがお", "egao (senyum)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "お", r: "o", w: [["おちゃ", "ocha (teh)"], ["おと", "oto (suara)"], ["おに", "oni (iblis)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Seion", k: "か", r: "ka", w: [["かさ", "kasa (payung)"], ["かお", "kao (wajah)"], ["かみ", "kami (kertas)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "き", r: "ki", w: [["きた", "kita (utara)"], ["きく", "kiku (mendengar)"], ["きいろ", "kiiro (kuning)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "く", r: "ku", w: [["くも", "kumo (awan)"], ["くつ", "kutsu (sepatu)"], ["くち", "kuchi (mulut)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "け", r: "ke", w: [["けさ", "kesa (tadi pagi)"], ["けむり", "kemuri (asap)"], ["けしごむ", "keshigomu (penghapus)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "こ", r: "ko", w: [["こども", "kodomo (anak)"], ["こえ", "koe (suara)"], ["こめ", "kome (beras)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Seion", k: "さ", r: "sa", w: [["さかな", "sakana (ikan)"], ["さる", "saru (monyet)"], ["さけ", "sake (sake)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "し", r: "shi", w: [["しお", "shio (garam)"], ["しろ", "shiro (putih)"], ["した", "shita (bawah)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "す", r: "su", w: [["すし", "sushi (sushi)"], ["すいか", "suika (semangka)"], ["すな", "suna (pasir)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "せ", r: "se", w: [["せんせい", "sensei (guru)"], ["せかい", "sekai (dunia)"], ["せなか", "senaka (punggung)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "そ", r: "so", w: [["そら", "sora (langit)"], ["そと", "soto (luar)"], ["そば", "soba (mi soba)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Seion", k: "た", r: "ta", w: [["たまご", "tamago (telur)"], ["たべる", "taberu (makan)"], ["たかい", "takai (tinggi)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "ち", r: "chi", w: [["ちず", "chizu (peta)"], ["ちち", "chichi (ayah)"], ["ちいさい", "chiisai (kecil)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "つ", r: "tsu", w: [["つき", "tsuki (bulan)"], ["つくえ", "tsukue (meja)"], ["つよい", "tsuyoi (kuat)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "て", r: "te", w: [["てがみ", "tegami (surat)"], ["てんき", "tenki (cuaca)"], ["てら", "tera (kuil)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "と", r: "to", w: [["とり", "tori (burung)"], ["とけい", "tokei (jam)"], ["ともだち", "tomodachi (teman)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Seion", k: "な", r: "na", w: [["なつ", "natsu (musim panas)"], ["なまえ", "namae (nama)"], ["なか", "naka (dalam)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "に", r: "ni", w: [["にく", "niku (daging)"], ["にわ", "niwa (halaman)"], ["にし", "nishi (barat)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "ぬ", r: "nu", w: [["ぬの", "nuno (kain)"], ["ぬるい", "nurui (hangat kuku)"], ["ぬま", "numa (rawa)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "ね", r: "ne", w: [["ねこ", "neko (kucing)"], ["ねる", "neru (tidur)"], ["ねだん", "nedan (harga)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "の", r: "no", w: [["のむ", "nomu (minum)"], ["のり", "nori (rumput laut)"], ["のど", "nodo (tenggorokan)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Seion", k: "は", r: "ha", w: [["はな", "hana (bunga)"], ["はる", "haru (musim semi)"], ["はし", "hashi (sumpit)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "ひ", r: "hi", w: [["ひと", "hito (orang)"], ["ひる", "hiru (siang)"], ["ひだり", "hidari (kiri)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "ふ", r: "fu", w: [["ふね", "fune (kapal)"], ["ふゆ", "fuyu (musim dingin)"], ["ふく", "fuku (pakaian)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "へ", r: "he", w: [["へや", "heya (kamar)"], ["へび", "hebi (ular)"], ["へた", "heta (tidak mahir)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "ほ", r: "ho", w: [["ほし", "hoshi (bintang)"], ["ほん", "hon (buku)"], ["ほね", "hone (tulang)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Seion", k: "ま", r: "ma", w: [["まど", "mado (jendela)"], ["まち", "machi (kota)"], ["まえ", "mae (depan)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "み", r: "mi", w: [["みず", "mizu (air)"], ["みみ", "mimi (telinga)"], ["みち", "michi (jalan)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "む", r: "mu", w: [["むし", "mushi (serangga)"], ["むら", "mura (desa)"], ["むね", "mune (dada)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "め", r: "me", w: [["めがね", "megane (kacamata)"], ["めし", "meshi (nasi)"], ["めだか", "medaka (ikan kecil)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "も", r: "mo", w: [["もも", "momo (persik)"], ["もり", "mori (hutan)"], ["もの", "mono (benda)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Seion", k: "や", r: "ya", w: [["やま", "yama (gunung)"], ["やさい", "yasai (sayur)"], ["やすみ", "yasumi (libur)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "ゆ", r: "yu", w: [["ゆき", "yuki (salju)"], ["ゆめ", "yume (mimpi)"], ["ゆび", "yubi (jari)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "よ", r: "yo", w: [["よる", "yoru (malam)"], ["よむ", "yomu (membaca)"], ["よこ", "yoko (samping)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Seion", k: "ら", r: "ra", w: [["らいねん", "rainen (tahun depan)"], ["らく", "raku (nyaman)"], ["らくだ", "rakuda (unta)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "り", r: "ri", w: [["りんご", "ringo (apel)"], ["りす", "risu (tupai)"], ["りゆう", "riyuu (alasan)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "る", r: "ru", w: [["るす", "rusu (tidak di rumah)"], ["さる", "saru (monyet)"], ["みる", "miru (melihat)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "れ", r: "re", w: [["れきし", "rekishi (sejarah)"], ["れい", "rei (nol/salam)"], ["れんしゅう", "renshuu (latihan)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "ろ", r: "ro", w: [["ろく", "roku (enam)"], ["ろうか", "rouka (koridor)"], ["くろ", "kuro (hitam)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Seion", k: "わ", r: "wa", w: [["わたし", "watashi (saya)"], ["わかい", "wakai (muda)"], ["わに", "wani (buaya)"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "を", r: "wo (o)", w: [["ほんをよむ", "hon wo yomu"], ["みずをのむ", "mizu wo nomu"], ["ごはんをたべる", "gohan wo taberu"]] },
+            { type: "hiragana", tag: "Hiragana • Seion", k: "ん", r: "n", w: [["ほん", "hon (buku)"], ["てんき", "tenki (cuaca)"], ["せんせい", "sensei (guru)"]] },
+
+            // Hiragana Dakuon & Handakuon (25)
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "が", r: "ga", w: [["がっこう", "gakkou (sekolah)"], ["がいこく", "gaikoku (luar negeri)"], ["がくせい", "gakusei (pelajar)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ぎ", r: "gi", w: [["ぎんこう", "ginkou (bank)"], ["ぎゅうにゅう", "gyuunyuu (susu)"], ["かぎ", "kagi (kunci)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ぐ", r: "gu", w: [["ぐあい", "guai (kondisi)"], ["ぐんて", "gunte (sarung tangan)"], ["かぐ", "kagu (perabot)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "げ", r: "ge", w: [["げんき", "genki (sehat)"], ["げつようび", "getsuyoubi (Senin)"], ["げんかん", "genkan (teras masuk)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ご", r: "go", w: [["ごはん", "gohan (nasi)"], ["ごご", "gogo (sore/PM)"], ["ごぜん", "gozen (pagi/AM)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ざ", r: "za", w: [["ざっし", "zasshi (majalah)"], ["ざぶとん", "zabuton (bantal duduk)"], ["ざんねん", "zannen (sayang sekali)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "じ", r: "ji", w: [["じかん", "jikan (waktu)"], ["じしょ", "jisho (kamus)"], ["じぶん", "jibun (diri sendiri)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ず", r: "zu", w: [["ずぼん", "zubon (celana)"], ["ずつう", "zutsuu (sakit kepala)"], ["ちず", "chizu (peta)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ぜ", r: "ze", w: [["ぜんぶ", "zenbu (semua)"], ["ぜろ", "zero (nol)"], ["かぜ", "kaze (angin/masuk angin)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ぞ", r: "zo", w: [["ぞう", "zou (gajah)"], ["かぞく", "kazoku (keluarga)"], ["ぞうり", "zouri (sandal Jepang)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "だ", r: "da", w: [["だいがく", "daigaku (universitas)"], ["だいじょうぶ", "daijoubu (tidak apa)"], ["だれ", "dare (siapa)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ぢ", r: "ji (di)", w: [["はなぢ", "hanaji (mimisan)"], ["ちぢむ", "chijimu (menyusut)"], ["みぢか", "mijika (dekat)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "づ", r: "zu (du)", w: [["つづく", "tsuzuku (berlanjut)"], ["かたづける", "katazukeru (merapikan)"], ["みかづき", "mikazuki (bulan sabit)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "で", r: "de", w: [["でんわ", "denwa (telepon)"], ["でんしゃ", "densha (kereta)"], ["でぐち", "deguchi (pintu keluar)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ど", r: "do", w: [["どようび", "doyoubi (Sabtu)"], ["どこ", "doko (di mana)"], ["どろぼう", "dorobou (pencuri)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ば", r: "ba", w: [["ばしょ", "basho (tempat)"], ["ばんごはん", "bangohan (makan malam)"], ["かばん", "kaban (tas)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "び", r: "bi", w: [["びょういん", "byouin (rumah sakit)"], ["びじゅつかん", "bijutsukan (museum)"], ["えび", "ebi (udang)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ぶ", r: "bu", w: [["ぶta", "buta (babi)"], ["ぶんか", "bunka (budaya)"], ["しんぶん", "shinbun (koran)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "べ", r: "be", w: [["べんきょう", "benkyou (belajar)"], ["べんり", "benri (praktis)"], ["おべんとう", "obentou (bekal)"]] },
+            { type: "hiragana", tag: "Hiragana • Dakuon", k: "ぼ", r: "bo", w: [["ぼうし", "boushi (topi)"], ["ぼく", "boku (aku - lk)"], ["ぼたん", "botan (tombol/kancing)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Handakuon", k: "ぱ", r: "pa", w: [["ぱん", "pan (roti)"], ["いっぱい", "ippai (penuh)"], ["しんぱい", "shinpai (khawatir)"]] },
+            { type: "hiragana", tag: "Hiragana • Handakuon", k: "ぴ", r: "pi", w: [["えんぴつ", "enpitsu (pensil)"], ["ぴかぴか", "pikapika (berkilau)"], ["ぴったり", "pittari (pas)"]] },
+            { type: "hiragana", tag: "Hiragana • Handakuon", k: "ぷ", r: "pu", w: [["てんぷら", "tenpura (tempura)"], ["きっぷ", "kippu (tiket)"], ["いっぷん", "ippun (1 menit)"]] },
+            { type: "hiragana", tag: "Hiragana • Handakuon", k: "ぺ", r: "pe", w: [["ぺらぺら", "perapera (fasih)"], ["ぺこぺこ", "pekopeko (lapar)"], ["ほっぺた", "hoppeta (pipi)"]] },
+            { type: "hiragana", tag: "Hiragana • Handakuon", k: "ぽ", r: "po", w: [["さんぽ", "sanpo (jalan-jalan)"], ["たんぽぽ", "tanpopo (dandelion)"], ["しっぽ", "shippo (ekor)"]] },
+
+            // Hiragana Yoon (33)
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "きゃ", r: "kya", w: [["きゃく", "kyaku (tamu)"], ["きゃくしつ", "kyakushitsu (kabin)"], ["おきゃくさま", "okyakusama (pelanggan)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "きゅ", r: "kyu", w: [["きゅうり", "kyuuri (timun)"], ["きゅう", "kyuu (sembilan)"], ["やきゅう", "yakyuu (bisbol)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "きょ", r: "kyo", w: [["きょう", "kyou (hari ini)"], ["きょうしつ", "kyoushitsu (kelas)"], ["きょねん", "kyonen (tahun lalu)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "しゃ", r: "sha", w: [["しゃしん", "shashin (foto)"], ["しゃちょう", "shachou (direktur)"], ["かいしゃ", "kaisha (perusahaan)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "しゅ", r: "shu", w: [["しゅくだい", "shukudai (PR)"], ["しゅみ", "shumi (hobi)"], ["しゅじん", "shujin (suami)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "しょ", r: "sho", w: [["しょくじ", "shokuji (makan)"], ["しょうゆ", "shouyu (kecap asin)"], ["じしょ", "jisho (kamus)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ちゃ", r: "cha", w: [["おちゃ", "ocha (teh)"], ["ちゃいろ", "chairo (cokelat)"], ["こうちゃ", "koucha (teh hitam)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ちゅ", r: "chu", w: [["ちゅうごく", "chuugoku (Tiongkok)"], ["ちゅうい", "chuui (perhatian)"], ["とちゅう", "tochuu (di tengah jalan)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ちょ", r: "cho", w: [["ちょっと", "chotto (sebentar)"], ["ちょうちょ", "choucho (kupu-kupu)"], ["ちょきん", "chokin (tabungan)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "にゃ", r: "nya", w: [["にゃんこ", "nyanko (meong)"], ["にゃあ", "nyaa (suara kucing)"], ["こんにゃく", "konnyaku (konyaku)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "にゅ", r: "nyu", w: [["ぎゅうにゅう", "gyuunyuu (susu)"], ["にゅうがく", "nyuugaku (masuk sekolah)"], ["にゅういん", "nyuuin (rawat inap)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "にょ", r: "nyo", w: [["にょうぼう", "nyoubou (istri)"], ["にょろにょろ", "nyoronyoro (meliuk)"], ["にょう", "nyou (urine)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ひゃ", r: "hya", w: [["ひゃく", "hyaku (seratus)"], ["ひゃっかてん", "hyakkaten (toserba)"], ["ひゃくえん", "hyakuen (100 yen)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ひゅ", r: "hyu", w: [["ひゅうが", "hyuuga (sinar surya)"], ["ひゅうひゅう", "hyuuhyuu (desir angin)"], ["ひゅっと", "hyutto (melesat)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ひょ", r: "hyo", w: [["ひょう", "hyou (macan tutul)"], ["ひょうか", "hyouka (penilaian)"], ["ひょうじょう", "hyoujou (ekspresi)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "みゃ", r: "mya", w: [["みゃく", "myaku (denyut nadi)"], ["さんみゃく", "sanmyaku (pegunungan)"], ["どうみゃく", "doumyaku (arteri)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "みゅ", r: "myu", w: [["みゅうじっく", "myuujikku (musik)"], ["みゅーず", "myuuzu (inspirasi)"], ["みゅーと", "myuuto (bisu)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "みょ", r: "myo", w: [["みょうじ", "myouji (nama marga)"], ["みょうにち", "myounichi (besok)"], ["きみょう", "kimyou (aneh)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "りゃ", r: "rya", w: [["りゃく", "ryaku (singkatan)"], ["りゃくご", "ryakugo (kata singkatan)"], ["しょうりゃく", "shouryaku (penghilangan)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "りゅ", r: "ryu", w: [["りゅう", "ryuu (naga)"], ["りゅうがく", "ryuugaku (studi luar negeri)"], ["りゅうこう", "ryuukou (tren)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "りょ", r: "ryo", w: [["りょこう", "ryokou (wisata)"], ["りょうり", "ryouri (masakan)"], ["りょかん", "ryokan (penginapan)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ぎゃ", r: "gya", w: [["ぎゃく", "gyaku (kebalikan)"], ["ぎゃくてん", "gyakuten (berbalik arah)"], ["ぎゃくたい", "gyakutai (penyiksaan)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ぎゅ", r: "gyu", w: [["ぎゅうにく", "gyuuniku (daging sapi)"], ["ぎゅうどん", "gyuudon (nasi sapi)"], ["ぎゅうにゅう", "gyuunyuu (susu sapi)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ぎょ", r: "gyo", w: [["ぎょうざ", "gyoza (pangsit)"], ["にんぎょう", "ningyou (boneka)"], ["きんぎょ", "kingyo (ikan mas)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "じゃ", r: "ja", w: [["じゃま", "jama (gangguan)"], ["じゃがいも", "jagaimo (kentang)"], ["じゃあね", "jaane (sampai jumpa)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "じゅ", r: "ju", w: [["じゅぎょう", "jugyou (pelajaran)"], ["じゅう", "juu (sepuluh)"], ["じゅんび", "junbi (persiapan)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "じょ", r: "jo", w: [["じょうず", "jouzu (mahir)"], ["じょせい", "josei (wanita)"], ["じょうぶ", "joubu (kuat/awet)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "びゃ", r: "bya", w: [["さんびゃく", "sanbyaku (300)"], ["びゃくや", "byakuya (malam terang)"], ["びゃくだん", "byakudan (cendana)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "びゅ", r: "byu", w: [["ごびゅう", "gobyuu (kekeliruan)"], ["びゅうびゅう", "byuubyuu (angin kencang)"], ["びゅっと", "byutto (melesat)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "びょ", r: "byo", w: [["びょうき", "byouki (sakit)"], ["びょういん", "byouin (rumah sakit)"], ["いちびょう", "ichibyou (1 detik)"]] },
+
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ぴゃ", r: "pya", w: [["ろっぴゃく", "roppyaku (600)"], ["はっぴゃく", "happyaku (800)"], ["さんぜんろっぴゃく", "3600"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ぴゅ", r: "pyu", w: [["ぴゅうぴゅう", "pyuupyuu (siulan angin)"], ["ぴゅっと", "pyutto (meluncur)"], ["ぴゅー", "pyuu (desing)"]] },
+            { type: "hiragana", tag: "Hiragana • Yoon", isYoon: true, k: "ぴょ", r: "pyo", w: [["はっぴょう", "happyou (presentasi)"], ["ぴょんぴょん", "pyonpyon (melompat)"], ["とうひょう", "touhyou (voting)"]] },
+
+            // ================= KATAKANA =================
+            { type: "katakana", tag: "Katakana • Seion", k: "ア", r: "a", w: [["アイス", "aisu (es krim)"], ["アジア", "ajia (Asia)"], ["アニメ", "anime (anime)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "イ", r: "i", w: [["インド", "indo (India)"], ["インク", "inku (tinta)"], ["イベント", "ibento (acara)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ウ", r: "u", w: [["ウイルス", "uirusu (virus)"], ["ウール", "uuru (wol)"], ["ウエスト", "uesuto (pinggang)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "エ", r: "e", w: [["エアコン", "eakon (AC)"], ["エネルギー", "enerugii (energi)"], ["エプロン", "epuron (celemek)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "オ", r: "o", w: [["オレンジ", "orenji (jeruk)"], ["オフィス", "ofisu (kantor)"], ["オイル", "oiru (minyak)"]] },
+
+            { type: "katakana", tag: "Katakana • Seion", k: "カ", r: "ka", w: [["カメラ", "kamera (kamera)"], ["カード", "kaado (kartu)"], ["カレー", "karee (kari)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "キ", r: "ki", w: [["キウイ", "kiui (kiwi)"], ["キロ", "kiro (kilo)"], ["キッチン", "kicchin (dapur)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ク", r: "ku", w: [["クラス", "kurasu (kelas)"], ["クラブ", "kurabu (klub)"], ["クッキー", "kukkii (kue kering)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ケ", r: "ke", w: [["ケーキ", "keeki (kue)"], ["ケース", "keesu (kotak)"], ["ケチャップ", "kechappu (saus tomat)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "コ", r: "ko", w: [["コーヒー", "koohii (kopi)"], ["コップ", "koppu (gelas)"], ["コート", "kooto (mantel)"]] },
+
+            { type: "katakana", tag: "Katakana • Seion", k: "サ", r: "sa", w: [["サラダ", "sarada (salad)"], ["サッカー", "sakkaa (sepak bola)"], ["サイズ", "saizu (ukuran)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "シ", r: "shi", w: [["シャツ", "shatsu (kemeja)"], ["シール", "shiiru (stiker)"], ["シーズン", "shiizun (musim)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ス", r: "su", w: [["スポーツ", "supootsu (olahraga)"], ["スプーン", "supuun (sendok)"], ["スーパー", "suupaa (swalayan)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "セ", r: "se", w: [["セーター", "seetaa (sweter)"], ["セット", "setto (set)"], ["センター", "sentaa (pusat)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ソ", r: "so", w: [["ソファ", "sofa (sofa)"], ["ソース", "soosu (saus)"], ["ソフト", "sofuto (lunak)"]] },
+
+            { type: "katakana", tag: "Katakana • Seion", k: "タ", r: "ta", w: [["タクシー", "takushii (taksi)"], ["タオル", "taoru (handuk)"], ["タイプ", "taipu (tipe)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "チ", r: "chi", w: [["チーズ", "chiizu (keju)"], ["チーム", "chiimu (tim)"], ["チケット", "chiketto (tiket)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ツ", r: "tsu", w: [["ツアー", "tsuaa (tur)"], ["ツリー", "tsurii (pohon)"], ["ツール", "tsuuru (alat)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "テ", r: "te", w: [["テレビ", "terebi (TV)"], ["テスト", "tesuto (ujian)"], ["テーブル", "teeburu (meja)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ト", r: "to", w: [["トマト", "tomato (tomat)"], ["トイレ", "toire (toilet)"], ["トラック", "torakku (truk)"]] },
+
+            { type: "katakana", tag: "Katakana • Seion", k: "ナ", r: "na", w: [["ナイフ", "naifu (pisau)"], ["ナンバー", "nanbaa (nomor)"], ["バナナ", "banana (pisang)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ニ", r: "ni", w: [["ニット", "nitto (rajutan)"], ["テニス", "tenisu (tenis)"], ["アニメ", "anime (anime)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ヌ", r: "nu", w: [["ヌードル", "nuudoru (mi)"], ["カヌー", "kanuu (kano)"], ["タヌキ", "tanuki (rakun)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ネ", r: "ne", w: [["ネクタイ", "nekutai (dasi)"], ["ネット", "netto (internet)"], ["エネルギー", "enerugii (energi)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ノ", r: "no", w: [["ノート", "nooto (buku catatan)"], ["ピアノ", "piano (piano)"], ["モノ", "mono (mono)"]] },
+
+            { type: "katakana", tag: "Katakana • Seion", k: "ハ", r: "ha", w: [["ハンバーガー", "hanbaagaa (burger)"], ["ハム", "hamu (ham)"], ["ハート", "haato (hati)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ヒ", r: "hi", w: [["ヒーター", "hiitaa (pemanas)"], ["ヒント", "hinto (petunjuk)"], ["コーヒー", "koohii (kopi)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "フ", r: "fu", w: [["フォーク", "fooku (garpu)"], ["フルーツ", "furuutsu (buah)"], ["フィルム", "firumu (film)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ヘ", r: "he", w: [["ヘリコプター", "herikoputaa (heli)"], ["ヘルメット", "herumetto (helm)"], ["ヘア", "hea (rambut)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ホ", r: "ho", w: [["ホテル", "hoteru (hotel)"], ["ホーム", "hoomu (peron/rumah)"], ["ホワイト", "howaito (putih)"]] },
+
+            { type: "katakana", tag: "Katakana • Seion", k: "マ", r: "ma", w: [["マスク", "masuku (masker)"], ["マップ", "mappu (peta)"], ["トマト", "tomato (tomat)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ミ", r: "mi", w: [["ミルク", "miruku (susu)"], ["ミス", "misu (kesalahan)"], ["ミニ", "mini (mini)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ム", r: "mu", w: [["ムービー", "muubii (film)"], ["ゲーム", "geemu (game)"], ["チーム", "chiimu (tim)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "メ", r: "me", w: [["メモ", "memo (catatan)"], ["メニュー", "menyuu (menu)"], ["メール", "meeru (email)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "モ", r: "mo", w: [["モニター", "monitaa (monitor)"], ["モデル", "moderu (model)"], ["メモ", "memo (catatan)"]] },
+
+            { type: "katakana", tag: "Katakana • Seion", k: "ヤ", r: "ya", w: [["ヤフー", "yahuu (Yahoo)"], ["タイヤ", "taiya (ban)"], ["ダイヤ", "daiya (berlian)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ユ", r: "yu", w: [["ユニフォーム", "yunifoomu (seragam)"], ["ユーロ", "yuuro (Euro)"], ["ユーザー", "yuuzaa (pengguna)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ヨ", r: "yo", w: [["ヨーグルト", "yooguruto (yogurt)"], ["ヨガ", "yoga (yoga)"], ["ヨーロッパ", "yooroppa (Eropa)"]] },
+
+            { type: "katakana", tag: "Katakana • Seion", k: "ラ", r: "ra", w: [["ラジオ", "rajio (radio)"], ["ラーメン", "raamen (ramen)"], ["ライト", "raito (lampu)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "リ", r: "ri", w: [["リズム", "rizumu (ritme)"], ["リスト", "risuto (daftar)"], ["リボン", "ribon (pita)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ル", r: "ru", w: [["ルール", "ruuru (aturan)"], ["ホテル", "hoteru (hotel)"], ["プール", "puuru (kolam)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "レ", r: "re", w: [["レモン", "remon (lemon)"], ["レストラン", "resutoran (restoran)"], ["レベル", "reberu (level)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ロ", r: "ro", w: [["ロボット", "robotto (robot)"], ["ロック", "rokku (kunci/rock)"], ["キロ", "kiro (kilo)"]] },
+
+            { type: "katakana", tag: "Katakana • Seion", k: "ワ", r: "wa", w: [["ワイン", "wain (anggur)"], ["ワンピース", "wanpiisu (gaun)"], ["シャワー", "shawaa (shower)"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ヲ", r: "wo (o)", w: [["ヲタク", "wotaku (otaku)"], ["ヲ", "partikel objek"], ["カードヲ", "kaado wo"]] },
+            { type: "katakana", tag: "Katakana • Seion", k: "ン", r: "n", w: [["パン", "pan (roti)"], ["ペン", "pen (pulpen)"], ["エアコン", "eakon (AC)"]] },
+
+            // Katakana Dakuon & Handakuon (25)
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ガ", r: "ga", w: [["ガラス", "garasu (kaca)"], ["ガス", "gasu (gas)"], ["ガム", "gamu (permen karet)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ギ", r: "gi", w: [["ギター", "gitaa (gitar)"], ["ギフト", "gifuto (hadiah)"], ["エネルギー", "enerugii (energi)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "グ", r: "gu", w: [["グラス", "gurasu (gelas)"], ["グループ", "guruupu (grup)"], ["バッグ", "baggu (tas)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ゲ", r: "ge", w: [["ゲーム", "geemu (game)"], ["ゲスト", "gesuto (tamu)"], ["ゲート", "geeto (gerbang)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ゴ", r: "go", w: [["ゴルフ", "gorufu (golf)"], ["ゴミ", "gomi (sampah)"], ["ゴール", "gooru (gol/tujuan)"]] },
+
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ザ", r: "za", w: [["デザイン", "dezain (desain)"], ["ピザ", "piza (piza)"], ["レーザー", "reezaa (laser)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ジ", r: "ji", w: [["ジーンズ", "jiinzu (jins)"], ["ラジオ", "rajio (radio)"], ["ページ", "peeji (halaman)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ズ", r: "zu", w: [["ズー", "zuu (kebun binatang)"], ["チーズ", "chiizu (keju)"], ["サイズ", "saizu (ukuran)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ゼ", r: "ze", w: [["ゼロ", "zero (nol)"], ["ゼリー", "zerii (jeli)"], ["プレゼント", "purezento (kado)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ゾ", r: "zo", w: [["ゾーン", "zoon (zona)"], ["リゾート", "rizooto (resor)"], ["アマゾン", "amazon (Amazon)"]] },
+
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ダ", r: "da", w: [["ダンス", "dansu (dansa)"], ["サラダ", "sarada (salad)"], ["ダイヤ", "daiya (berlian)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ヂ", r: "ji (di)", w: [["ハナヂ", "hanaji (mimisan)"], ["チヂム", "chijimu (menyusut)"], ["ヂ", "bunyi ji/di"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ヅ", r: "zu (du)", w: [["ツヅク", "tsuzuku (lanjut)"], ["ミカヅキ", "mikazuki (bulan sabit)"], ["ヅ", "bunyi zu/du"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "デ", r: "de", w: [["デパート", "depaato (mal)"], ["データ", "deeta (data)"], ["デザイン", "dezain (desain)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ド", r: "do", w: [["ドア", "doa (pintu)"], ["ドラマ", "dorama (drama)"], ["カード", "kaado (kartu)"]] },
+
+            { type: "katakana", tag: "Katakana • Dakuon", k: "バ", r: "ba", w: [["バナナ", "banana (pisang)"], ["バス", "basu (bus)"], ["バッグ", "baggu (tas)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ビ", r: "bi", w: [["ビル", "biru (gedung)"], ["ビデオ", "bideo (video)"], ["テレビ", "terebi (TV)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ブ", r: "bu", w: [["ブラウス", "burausu (blus)"], ["ブーツ", "buutsu (sepatu bot)"], ["テーブル", "teeburu (meja)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ベ", r: "be", w: [["ベッド", "beddo (tempat tidur)"], ["ベルト", "beruto (ikat pinggang)"], ["レベル", "reberu (level)"]] },
+            { type: "katakana", tag: "Katakana • Dakuon", k: "ボ", r: "bo", w: [["ボール", "booru (bola)"], ["ボタン", "botan (tombol)"], ["ロボット", "robotto (robot)"]] },
+
+            { type: "katakana", tag: "Katakana • Handakuon", k: "パ", r: "pa", w: [["パソコン", "pasokon (laptop)"], ["パン", "pan (roti)"], ["パーティー", "paatii (pesta)"]] },
+            { type: "katakana", tag: "Katakana • Handakuon", k: "ピ", r: "pi", w: [["ピアノ", "piano (piano)"], ["ピンク", "pinku (merah muda)"], ["ピザ", "piza (piza)"]] },
+            { type: "katakana", tag: "Katakana • Handakuon", k: "プ", r: "pu", w: [["プール", "puuru (kolam renang)"], ["プレゼント", "purezento (kado)"], ["スプーン", "supuun (sendok)"]] },
+            { type: "katakana", tag: "Katakana • Handakuon", k: "ペ", r: "pe", w: [["ペン", "pen (pulpen)"], ["ページ", "peeji (halaman)"], ["ペット", "petto (peliharaan)"]] },
+            { type: "katakana", tag: "Katakana • Handakuon", k: "ポ", r: "po", w: [["ポスト", "posuto (kotak pos)"], ["ポケット", "poketto (saku)"], ["スポーツ", "supootsu (olahraga)"]] },
+
+            // Katakana Yoon (33)
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "キャ", r: "kya", w: [["キャンプ", "kyanpu (kemah)"], ["キャベツ", "kyabetsu (kubis)"], ["キャリア", "kyaria (karier)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "キュ", r: "kyu", w: [["キュート", "kyuuto (imut)"], ["キューブ", "kyuubu (kubus)"], ["バーベキュー", "baabekyuu (BBQ)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "キョ", r: "kyo", w: [["キョウ", "kyou (hari ini)"], ["トウキョウ", "toukyou (Tokyo)"], ["キョウト", "kyouto (Kyoto)"]] },
+
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "シャ", r: "sha", w: [["シャワー", "shawaa (shower)"], ["シャツ", "shatsu (kemeja)"], ["シャンプー", "shanpuu (sampo)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "シュ", r: "shu", w: [["シューズ", "shuuzu (sepatu)"], ["シュート", "shuuto (tendangan)"], ["ティッシュ", "tisshu (tisu)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ショ", r: "sho", w: [["ショップ", "shoppu (toko)"], ["ショー", "shoo (pertunjukan)"], ["ショック", "shokku (kaget)"]] },
+
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "チャ", r: "cha", w: [["チャンス", "chansu (kesempatan)"], ["チャンネル", "channeru (saluran)"], ["チャーハン", "chaahan (nasi goreng)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "チュ", r: "chu", w: [["チューリップ", "chuurippu (tulip)"], ["チューブ", "chuubu (tabung)"], ["シチュー", "shichuu (rebusan)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "チョ", r: "cho", w: [["チョコレート", "chokoreeto (cokelat)"], ["チョーク", "chooku (kapur)"], ["チョッキ", "chokki (rompi)"]] },
+
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ニャ", r: "nya", w: [["ニャー", "nyaa (suara kucing)"], ["ケニヤ", "keniya (Kenya)"], ["コンニャク", "konnyaku (konyaku)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ニュ", r: "nyu", w: [["ニュース", "nyuusu (berita)"], ["メニュー", "menyuu (menu)"], ["ニューヨーク", "nyuuyooku (New York)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ニョ", r: "nyo", w: [["ニョッキ", "nyokki (gnocchi)"], ["ニョロニョロ", "nyoronyoro (meliuk)"], ["ニョ", "bunyi nyo"]] },
+
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ヒャ", r: "hya", w: [["ヒャク", "hyaku (seratus)"], ["ヒャッカテン", "hyakkaten (toserba)"], ["ヒャ", "bunyi hya"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ヒュ", r: "hyu", w: [["ヒューマン", "hyuuman (manusia)"], ["ヒューズ", "hyuuzu (sekring)"], ["ヒュッテ", "hyutte (pondok gunung)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ヒョ", r: "hyo", w: [["ヒョウ", "hyou (macan tutul)"], ["ヒョウカ", "hyouka (penilaian)"], ["ヒョ", "bunyi hyo"]] },
+
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ミャ", r: "mya", w: [["ミャンマー", "myanmaa (Myanmar)"], ["ミャク", "myaku (nadi)"], ["ミャ", "bunyi mya"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ミュ", r: "myu", w: [["ミュージック", "myuujikku (musik)"], ["ミュージアム", "myuujiamu (museum)"], ["ミュート", "myuuto (bisu)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ミョ", r: "myo", w: [["ミョウジ", "myouji (marga)"], ["キミョウ", "kimyou (aneh)"], ["ミョ", "bunyi myo"]] },
+
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "リャ", r: "rya", w: [["リャクゴ", "ryakugo (singkatan)"], ["リャク", "ryaku (ringkas)"], ["リャ", "bunyi rya"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "リュ", r: "ryu", w: [["リュック", "ryukku (ransel)"], ["リュウ", "ryuu (naga)"], ["スクリュー", "sukuryuu (baling-baling)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "リョ", r: "ryo", w: [["リョコウ", "ryokou (wisata)"], ["リョウリ", "ryouri (masakan)"], ["リョカン", "ryokan (penginapan)"]] },
+
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ギャ", r: "gya", w: [["ギャラリー", "gyararii (galeri)"], ["ギャング", "gyangu (geng)"], ["ギャグ", "gyagu (lelucon)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ギュ", r: "gyu", w: [["フィギュア", "figyua (figur)"], ["ギュウニク", "gyuuniku (daging sapi)"], ["ギュ", "bunyi gyu"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ギョ", r: "gyo", w: [["ギョウザ", "gyoza (pangsit)"], ["キンギョ", "kingyo (ikan mas)"], ["ニンギョウ", "ningyou (boneka)"]] },
+
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ジャ", r: "ja", w: [["ジャケット", "jaketto (jaket)"], ["ジャム", "jamu (selai)"], ["ジャズ", "jazu (jaz)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ジュ", r: "ju", w: [["ジュース", "juusu (jus)"], ["ジュニア", "junia (junior)"], ["スケジュール", "sukejuuru (jadwal)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ジョ", r: "jo", w: [["ジョギング", "jogingu (joging)"], ["ジョーク", "jooku (candaan)"], ["ジョン", "jon (John)"]] },
+
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ビャ", r: "bya", w: [["サンビャク", "sanbyaku (300)"], ["ビャクヤ", "byakuya (malam terang)"], ["ビャ", "bunyi bya"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ビュ", r: "byu", w: [["インタビュー", "intabyuu (wawancara)"], ["ビュー", "byuu (pemandangan)"], ["デビュー", "debyuu (debut)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ビョ", r: "byo", w: [["ビョウイン", "byouin (rumah sakit)"], ["ビョウキ", "byouki (sakit)"], ["ビョ", "bunyi byo"]] },
+
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ピャ", r: "pya", w: [["ロッピャク", "roppyaku (600)"], ["ハッピャク", "happyaku (800)"], ["ピャ", "bunyi pya"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ピュ", r: "pyu", w: [["ピューマ", "pyuuma (puma)"], ["ピュア", "pyua (murni)"], ["コンピュータ", "konpyuuta (komputer)"]] },
+            { type: "katakana", tag: "Katakana • Yoon", isYoon: true, k: "ピョ", r: "pyo", w: [["ハッピョウ", "happyou (presentasi)"], ["ピョンピョン", "pyonpyon (lompat)"], ["ピョ", "bunyi pyo"]] }
+        ];
+
+        let currentFilter = 'all';
+        let isAntiTouch = false;
+        let toastTimer = null;
+
+        function showToast(text) {
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = text;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        // Helper untuk menyorot huruf target di dalam contoh kata Kana
+        function highlightKana(word, targetKana) {
+            if (word.includes(targetKana)) {
+                return word.replace(targetKana, `<span class="hl">${targetKana}</span>`);
+            }
+            // Fallback untuk Yoon atau karakter pertama
+            return `<span class="hl">${word.charAt(0)}</span>${word.slice(1)}`;
+        }
+
+        function createFrontCardHTML(card) {
+            const isKata = card.type === 'katakana';
+            const wordsHTML = card.w.map(item =>
+                `<div class="word-kana ${isKata ? 'katakana-hl' : ''}">${highlightKana(item[0], card.k)}</div>`
+            ).join('');
+
+            return `
+                <div class="punch-hole"></div>
+                <span class="card-tag">${card.tag}</span>
+                <div class="front-left">
+                    <div class="kana-main ${isKata ? 'katakana-color' : ''} ${card.isYoon ? 'yoon' : ''}">${card.k}</div>
+                </div>
+                <div class="front-right">
+                    ${wordsHTML}
+                </div>
+            `;
+        }
+
+        function createBackCardHTML(card) {
+            const meaningsHTML = card.w.map(item => {
+                const parts = item[1].split(' (');
+                const romaWord = parts[0];
+                const indoMean = parts[1] ? `(${parts[1]}` : '';
+                return `<div class="word-meaning"><strong>${romaWord}</strong> ${indoMean}</div>`;
+            }).join('');
+
+            return `
+                <div class="punch-hole"></div>
+                <span class="card-tag">Belakang • ${card.k}</span>
+                <div class="back-left">
+                    <div class="romaji-main">${card.r}</div>
+                    <div class="kana-small-ref">${card.k}</div>
+                </div>
+                <div class="back-right">
+                    ${meaningsHTML}
+                </div>
+            `;
+        }
+
+        function renderSheets() {
+            const root = document.getElementById('flashcard-root');
+            root.innerHTML = '';
+
+            const filtered = kanaData.filter(item => currentFilter === 'all' || item.type === currentFilter);
+            const cols = 4;
+            const rows = 8;
+            const cardsPerPage = cols * rows; // 32 kartu per halaman (50mm x 34mm)
+
+            for (let i = 0; i < filtered.length; i += cardsPerPage) {
+                const chunk = filtered.slice(i, i + cardsPerPage);
+                // Lengkapi jadi 32 slot agar mirroring 4 kolom selalu presisi
+                while (chunk.length < cardsPerPage) {
+                    chunk.push(null);
+                }
+
+                const pageNum = Math.floor(i / cardsPerPage) + 1;
+
+                // --- HALAMAN DEPAN ---
+                const frontWrapper = document.createElement('div');
+                frontWrapper.className = 'sheet-front-wrapper';
+                frontWrapper.innerHTML = `<div class="sheet-header"><span>📄 Halaman ${pageNum * 2 - 1} — SISI DEPAN (Aksara & Contoh Kana)</span><span>Ukuran potong: 5 cm × 3,4 cm</span></div>`;
+
+                const frontGrid = document.createElement('div');
+                frontGrid.className = 'a4-sheet';
+
+                chunk.forEach(card => {
+                    const el = document.createElement('div');
+                    if (!card) {
+                        el.className = 'card empty-slot';
+                    } else {
+                        el.className = 'card front-side';
+                        el.innerHTML = createFrontCardHTML(card);
+                    }
+                    frontGrid.appendChild(el);
+                });
+                frontWrapper.appendChild(frontGrid);
+                root.appendChild(frontWrapper);
+
+                // --- HALAMAN BELAKANG (MIRRORED PER BARIS 4 KOLOM) ---
+                // Baris [0, 1, 2, 3] menjadi [3, 2, 1, 0] agar saat kertas dibalik horizontal pas di belakangnya
+                const mirroredChunk = [];
+                for (let r = 0; r < cardsPerPage; r += cols) {
+                    const rowSlice = chunk.slice(r, r + cols).reverse();
+                    mirroredChunk.push(...rowSlice);
+                }
+
+                const backWrapper = document.createElement('div');
+                backWrapper.className = 'sheet-back-wrapper';
+                backWrapper.innerHTML = `<div class="sheet-header back-badge"><span>🔄 Halaman ${pageNum * 2} — SISI BELAKANG (Romaji & Arti — Posisi Mirrored)</span><span>Cetak di balik Halaman ${pageNum * 2 - 1}</span></div>`;
+
+                const backGrid = document.createElement('div');
+                backGrid.className = 'a4-sheet';
+
+                mirroredChunk.forEach(card => {
+                    const el = document.createElement('div');
+                    if (!card) {
+                        el.className = 'card empty-slot';
+                    } else {
+                        el.className = 'card back-side';
+                        el.innerHTML = createBackCardHTML(card);
+                    }
+                    backGrid.appendChild(el);
+                });
+                backWrapper.appendChild(backGrid);
+                root.appendChild(backWrapper);
+            }
+        }
+
+        function setFilter(filter, btnEl) {
+            currentFilter = filter;
+            btnEl.parentElement.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+            renderSheets();
+        }
+
+        function setSideView(side, btnEl) {
+            document.body.classList.remove('preview-all', 'preview-front', 'preview-back');
+            document.body.classList.add(`preview-${side}`);
+            btnEl.parentElement.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+        }
+
+        function toggleAntiTouch() {
+            isAntiTouch = !isAntiTouch;
+            const btn = document.getElementById('btn-antitouch');
+            const iconEl = document.getElementById('icon-antitouch');
+            const labelEl = document.getElementById('label-antitouch');
+            document.body.classList.toggle('anti-touch-active', isAntiTouch);
+
+            if (isAntiTouch) {
+                btn.classList.add('active');
+                iconEl.textContent = '🔒';
+                labelEl.textContent = 'Anti-Touch: ON';
+                showToast('🔒 Anti-Touch Aktif — Area kartu terkunci dari sentuhan');
+            } else {
+                btn.classList.remove('active');
+                iconEl.textContent = '🔓';
+                labelEl.textContent = 'Anti-Touch: OFF';
+                showToast('🔓 Anti-Touch Nonaktif');
+            }
+        }
+
+        function toggleSidebar() {
+            const menu = document.getElementById('side-menu');
+            const icon = document.getElementById('icon-minimize');
+            const isMinimized = menu.classList.toggle('minimized');
+            document.body.classList.toggle('sidebar-minimized', isMinimized);
+
+            // Putar panah ikon saat minimized
+            icon.style.transform = isMinimized ? 'rotate(180deg)' : 'rotate(0deg)';
+            icon.style.transition = 'transform 0.25s ease';
+        }
+
+        async function toggleFullscreen() {
+            const btn = document.getElementById('btn-fullscreen');
+            const labelEl = document.getElementById('label-fullscreen');
+            const isNativeFS = !!document.fullscreenElement;
+            const isPseudoFS = document.body.classList.contains('pseudo-fullscreen');
+
+            if (!isNativeFS && !isPseudoFS) {
+                try {
+                    if (document.documentElement.requestFullscreen) {
+                        await document.documentElement.requestFullscreen();
+                    } else {
+                        throw new Error('Fullscreen API unavailable');
+                    }
+                } catch (err) {
+                    // Fallback jika dibuka di dalam iframe pratinjau yang memblokir Fullscreen API
+                    document.body.classList.add('pseudo-fullscreen');
+                    btn.classList.add('active');
+                    labelEl.textContent = 'Keluar Fullscreen';
+                    showToast('⛶ Mode Layar Penuh Aktif');
+                }
+            } else {
+                if (isNativeFS && document.exitFullscreen) {
+                    await document.exitFullscreen().catch(() => {});
+                }
+                document.body.classList.remove('pseudo-fullscreen');
+                btn.classList.remove('active');
+                labelEl.textContent = 'Fullscreen';
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            const btn = document.getElementById('btn-fullscreen');
+            const labelEl = document.getElementById('label-fullscreen');
+            if (document.fullscreenElement) {
+                btn.classList.add('active');
+                labelEl.textContent = 'Keluar Fullscreen';
+            } else if (!document.body.classList.contains('pseudo-fullscreen')) {
+                btn.classList.remove('active');
+                labelEl.textContent = 'Fullscreen';
+            }
+        });
+
+        // Render awal
+        renderSheets();
+    </script>
+</body>
+</html>
