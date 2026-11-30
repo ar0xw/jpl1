@@ -29,21 +29,21 @@
       --bg-card-subtle: #F5F1EB;
       --border-main: #E7E1D7;
       --border-subtle: #EFEAE2;
-      --text-main: #232725;
-      --text-muted: #646A66;
-      --text-soft: #8D948F;
-      --matcha: #3A6946;
-      --matcha-bg: #EDF5EF;
-      --matcha-border: #C8DEC9;
-      --indigo: #2D4862;
-      --indigo-bg: #EDF3F8;
-      --indigo-border: #C6D7E6;
-      --ochre: #8F5E33;
-      --ochre-bg: #F8EFE6;
-      --ochre-border: #E6CEB6;
-      --kbd-bg: #F0EAE0;
-      --kbd-border: #DDD5C7;
-      --kbd-text: #3E4440;
+      --text-main: #1F2321;
+      --text-muted: #4B524D;
+      --text-soft: #5A625C;
+      --matcha: #2E5839;
+      --matcha-bg: #EAF3EC;
+      --matcha-border: #BCD4BF;
+      --indigo: #243D54;
+      --indigo-bg: #E9F0F6;
+      --indigo-border: #BDD0E0;
+      --ochre: #7D4F27;
+      --ochre-bg: #F8EFE5;
+      --ochre-border: #E5CBB1;
+      --kbd-bg: #EFE8DC;
+      --kbd-border: #D5CCC0;
+      --kbd-text: #2B312E;
     }
 
     html.dark {
@@ -53,17 +53,17 @@
       --border-main: #33373A;
       --border-subtle: #2B2E30;
       --text-main: #ECE7DF;
-      --text-muted: #A3A7A3;
-      --text-soft: #737874;
-      --matcha: #83B28E;
-      --matcha-bg: rgba(131, 178, 142, 0.12);
-      --matcha-border: rgba(131, 178, 142, 0.28);
-      --indigo: #8EB4D8;
-      --indigo-bg: rgba(142, 180, 216, 0.12);
-      --indigo-border: rgba(142, 180, 216, 0.28);
-      --ochre: #E0AE82;
-      --ochre-bg: rgba(224, 174, 130, 0.12);
-      --ochre-border: rgba(224, 174, 130, 0.28);
+      --text-muted: #B8C0BA;
+      --text-soft: #9EABA1;
+      --matcha: #88B993;
+      --matcha-bg: rgba(136, 185, 147, 0.14);
+      --matcha-border: rgba(136, 185, 147, 0.32);
+      --indigo: #96BBDF;
+      --indigo-bg: rgba(150, 187, 223, 0.14);
+      --indigo-border: rgba(150, 187, 223, 0.32);
+      --ochre: #E5B489;
+      --ochre-bg: rgba(229, 180, 137, 0.14);
+      --ochre-border: rgba(229, 180, 137, 0.32);
       --kbd-bg: #2B2E30;
       --kbd-border: #3E4346;
       --kbd-text: #D5D0C7;
@@ -76,6 +76,21 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    h1 {
+      font-size: 1.75rem; /* 28px */
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 1.375rem; /* 22px */
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.125rem; /* 18px */
+      line-height: 1.4;
+    }
+
     .font-mincho {
       font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
     }
@@ -83,6 +98,8 @@
     .paper-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-main);
+      padding: 1.5rem;
+      border-radius: 1rem;
       box-shadow: 0 2px 8px -2px rgba(35, 39, 37, 0.04), 0 1px 3px rgba(35, 39, 37, 0.02);
       transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
     }
@@ -95,7 +112,7 @@
       background-color: var(--kbd-bg);
       border: 1px solid var(--kbd-border);
       color: var(--kbd-text);
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
@@ -109,11 +126,11 @@
   <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: rgba(var(--bg-page), 0.85); border-color: var(--border-main);">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <a href="index.html" class="p-2 -ml-2 rounded-xl border transition hover:opacity-80" style="border-color: var(--border-main); background-color: var(--bg-card);" title="Kembali ke Beranda">
+        <a href="index.html" class="p-2.5 -ml-2 rounded-xl border transition hover:opacity-80" style="border-color: var(--border-main); background-color: var(--bg-card);" title="Kembali ke Beranda">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
         </a>
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-lg shadow-sm" style="background-color: var(--matcha-bg); color: var(--matcha); border: 1px solid var(--matcha-border);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg shadow-sm" style="background-color: var(--matcha-bg); color: var(--matcha); border: 1px solid var(--matcha-border);">
             🌾
           </div>
           <div>
@@ -126,16 +143,16 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border transition" style="border-color: var(--border-main); background-color: var(--bg-card); color: var(--text-main);">
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border transition" style="border-color: var(--border-main); background-color: var(--bg-card); color: var(--text-main);">
           <span>🖼️ Flashcard</span>
         </a>
-        <a href="tulis.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border transition shadow-sm" style="background-color: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-border);">
+        <a href="tulis.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border transition shadow-sm" style="background-color: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-border);">
           <span>✍️ Latihan Tulis</span>
         </a>
 
         <!-- Theme Toggle Button (Paper Krem <-> Dark Sumi) -->
-        <button id="themeToggle" class="w-9 h-9 rounded-xl border flex items-center justify-center transition" style="border-color: var(--border-main); background-color: var(--bg-card); color: var(--text-main);" title="Ganti Mode Kertas / Malam">
+        <button id="themeToggle" class="w-10 h-10 rounded-xl border flex items-center justify-center transition" style="border-color: var(--border-main); background-color: var(--bg-card); color: var(--text-main);" title="Ganti Mode Kertas / Malam">
           <svg id="themeIconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg id="themeIconMoon" class="w-4 h-4 block dark:hidden text-stone-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
@@ -162,7 +179,7 @@
       </div>
 
       <!-- Quick Shortcuts Info for PC -->
-      <div class="hidden lg:flex flex-col gap-2 p-3.5 rounded-xl border text-xs shrink-0" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
+      <div class="hidden lg:flex flex-col gap-2 pl-6 border-l text-xs shrink-0" style="border-color: var(--border-subtle);">
         <span class="font-bold text-[11px] mb-0.5" style="color: var(--text-muted);">⌨️ Pintasan Keyboard PC:</span>
         <div class="flex items-center gap-2.5">
           <span class="kbd-chip">Spasi</span>
@@ -184,7 +201,7 @@
   <main class="max-w-6xl w-full mx-auto p-4 md:p-6 space-y-6 flex-1">
     
     <!-- Tab Navigation Bar -->
-    <div class="flex p-1.5 rounded-2xl border overflow-x-auto gap-1.5" style="background-color: var(--bg-card); border-color: var(--border-main);">
+    <div class="flex p-2 rounded-2xl border overflow-x-auto gap-2" style="background-color: var(--bg-card); border-color: var(--border-main); padding: 0.75rem;">
       <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 whitespace-nowrap shadow-sm" style="background-color: var(--matcha); color: #FFFFFF;">
         <span>🌾</span>
         <span>Kosakata Lapangan (30)</span>
@@ -203,16 +220,16 @@
     <section id="tab-view-vocab" class="space-y-4">
       
       <!-- Filter Chips & Search Bar -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-2xl border paper-card">
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-          <button onclick="filterVocabType('all')" class="v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm" data-type="all" style="background-color: var(--matcha); color: #FFFFFF;">Semua (30)</button>
-          <button onclick="filterVocabType('alat')" class="v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition border" data-type="alat" style="color: var(--text-muted); border-color: var(--border-main); background-color: var(--bg-page);">🛠️ Alat & Mesin</button>
-          <button onclick="filterVocabType('budidaya')" class="v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition border" data-type="budidaya" style="color: var(--text-muted); border-color: var(--border-main); background-color: var(--bg-page);">🌱 Budidaya & Panen</button>
-          <button onclick="filterVocabType('media')" class="v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition border" data-type="media" style="color: var(--text-muted); border-color: var(--border-main); background-color: var(--bg-page);">🧪 Tanah & Pupuk</button>
-          <button onclick="filterVocabType('k3')" class="v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition border" data-type="k3" style="color: var(--text-muted); border-color: var(--border-main); background-color: var(--bg-page);">🦺 Keselamatan K3</button>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-2xl border paper-card">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+          <button onclick="filterVocabType('all')" class="v-filter-btn px-3.5 py-2 rounded-lg text-xs font-bold transition shadow-sm" data-type="all" style="background-color: var(--matcha); color: #FFFFFF;">Semua (30)</button>
+          <button onclick="filterVocabType('alat')" class="v-filter-btn px-3.5 py-2 rounded-lg text-xs font-bold transition border" data-type="alat" style="color: var(--text-muted); border-color: var(--border-main); background-color: var(--bg-page);">🛠️ Alat & Mesin</button>
+          <button onclick="filterVocabType('budidaya')" class="v-filter-btn px-3.5 py-2 rounded-lg text-xs font-bold transition border" data-type="budidaya" style="color: var(--text-muted); border-color: var(--border-main); background-color: var(--bg-page);">🌱 Budidaya & Panen</button>
+          <button onclick="filterVocabType('media')" class="v-filter-btn px-3.5 py-2 rounded-lg text-xs font-bold transition border" data-type="media" style="color: var(--text-muted); border-color: var(--border-main); background-color: var(--bg-page);">🧪 Tanah & Pupuk</button>
+          <button onclick="filterVocabType('k3')" class="v-filter-btn px-3.5 py-2 rounded-lg text-xs font-bold transition border" data-type="k3" style="color: var(--text-muted); border-color: var(--border-main); background-color: var(--bg-page);">🦺 Keselamatan K3</button>
         </div>
 
-        <input type="text" id="vocab-search" placeholder="Cari kata (romaji / arti)..." oninput="searchVocab(this.value)" class="rounded-xl px-3 py-1.5 text-xs border focus:outline-none w-full sm:w-56 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-main); color: var(--text-main);">
+        <input type="text" id="vocab-search" placeholder="Cari kata (romaji / arti)..." oninput="searchVocab(this.value)" class="rounded-xl px-3.5 py-2 text-xs border focus:outline-none w-full sm:w-56 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-main); color: var(--text-main);">
       </div>
 
       <!-- Grid Cards Kosakata Pertanian -->
@@ -240,34 +257,34 @@
           </div>
           <p class="text-xs mt-2.5 leading-relaxed" style="color: var(--text-muted);">Pola paling mendasar yang digunakan atasan untuk memberi perintah atau penugasan kerja di lapangan.</p>
           
-          <div class="mt-4 space-y-2.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-soft);">Contoh Percakapan Nyata di Kebun:</div>
+          <div class="mt-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-soft);">Contoh Percakapan Nyata di Kebun:</div>
             
-            <div class="p-3 rounded-xl border flex items-start justify-between gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);">
+            <div class="py-3 px-1 flex items-start justify-between gap-4 border-b" style="border-color: var(--border-subtle);">
               <div>
                 <div class="font-mincho text-base font-bold" style="color: var(--text-main);">この野菜をコンテナに入れてください。</div>
                 <div class="text-[11px] font-mono mt-0.5" style="color: var(--matcha);">このやさいをコンテナにいれてください。</div>
                 <div class="text-xs mt-1" style="color: var(--text-muted);">Tolong masukkan sayuran ini ke dalam kontainer.</div>
               </div>
-              <button onclick="speakWord('この野菜をコンテナに入れてください。')" class="p-2 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
+              <button onclick="speakWord('この野菜をコンテナに入れてください。')" class="p-2.5 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
             </div>
             
-            <div class="p-3 rounded-xl border flex items-start justify-between gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);">
+            <div class="py-3 px-1 flex items-start justify-between gap-4 border-b" style="border-color: var(--border-subtle);">
               <div>
                 <div class="font-mincho text-base font-bold" style="color: var(--text-main);">赤いトマトだけ収穫してください。</div>
                 <div class="text-[11px] font-mono mt-0.5" style="color: var(--matcha);">あかいトマトだけしゅうかくしてください。</div>
                 <div class="text-xs mt-1" style="color: var(--text-muted);">Tolong panen hanya tomat yang berwarna merah.</div>
               </div>
-              <button onclick="speakWord('赤いトマトだけ収穫してください。')" class="p-2 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
+              <button onclick="speakWord('赤いトマトだけ収穫してください。')" class="p-2.5 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
             </div>
             
-            <div class="p-3 rounded-xl border flex items-start justify-between gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);">
+            <div class="py-3 px-1 flex items-start justify-between gap-4" style="border-color: var(--border-subtle);">
               <div>
                 <div class="font-mincho text-base font-bold" style="color: var(--text-main);">ハウスの窓を開けてください。</div>
                 <div class="text-[11px] font-mono mt-0.5" style="color: var(--matcha);">ハウスのまどをあけてください。</div>
                 <div class="text-xs mt-1" style="color: var(--text-muted);">Tolong buka jendela rumah kaca (greenhouse).</div>
               </div>
-              <button onclick="speakWord('ハウスの窓を開けてください。')" class="p-2 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
+              <button onclick="speakWord('ハウスの窓を開けてください。')" class="p-2.5 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
             </div>
           </div>
         </div>
@@ -283,25 +300,25 @@
           </div>
           <p class="text-xs mt-2.5 leading-relaxed" style="color: var(--text-muted);">Pola peringatan keras untuk keselamatan kerja agar tidak terjadi kecelakaan atau kerusakan mesin.</p>
           
-          <div class="mt-4 space-y-2.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-soft);">Contoh Percakapan Nyata di Kebun:</div>
+          <div class="mt-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-soft);">Contoh Percakapan Nyata di Kebun:</div>
             
-            <div class="p-3 rounded-xl border flex items-start justify-between gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);">
+            <div class="py-3 px-1 flex items-start justify-between gap-4 border-b" style="border-color: var(--border-subtle);">
               <div>
                 <div class="font-mincho text-base font-bold" style="color: var(--text-main);">エンジンを止めずに触ってはいけません。</div>
                 <div class="text-[11px] font-mono mt-0.5" style="color: var(--ochre);">エンジンをとめずにさわってはいけません。</div>
                 <div class="text-xs mt-1" style="color: var(--text-muted);">Dilarang menyentuh tanpa mematikan mesin terlebih dahulu!</div>
               </div>
-              <button onclick="speakWord('エンジンを止めずに触ってはいけません。')" class="p-2 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
+              <button onclick="speakWord('エンジンを止めずに触ってはいけません。')" class="p-2.5 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
             </div>
             
-            <div class="p-3 rounded-xl border flex items-start justify-between gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);">
+            <div class="py-3 px-1 flex items-start justify-between gap-4" style="border-color: var(--border-subtle);">
               <div>
                 <div class="font-mincho text-base font-bold" style="color: var(--text-main);">マスクなしで農薬をまいてはいけません。</div>
                 <div class="text-[11px] font-mono mt-0.5" style="color: var(--ochre);">マスクなしでのうやくをまいてはいけません。</div>
                 <div class="text-xs mt-1" style="color: var(--text-muted);">Tidak boleh menyemprot pestisida tanpa memakai masker!</div>
               </div>
-              <button onclick="speakWord('マスクなしで農薬をまいてはいけません。')" class="p-2 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
+              <button onclick="speakWord('マスクなしで農薬をまいてはいけません。')" class="p-2.5 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
             </div>
           </div>
         </div>
@@ -317,25 +334,25 @@
           </div>
           <p class="text-xs mt-2.5 leading-relaxed" style="color: var(--text-muted);">Pola untuk menunjukkan aturan dan SOP yang wajib dipatuhi setiap hari di pertanian Jepang.</p>
           
-          <div class="mt-4 space-y-2.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-soft);">Contoh Percakapan Nyata di Kebun:</div>
+          <div class="mt-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-soft);">Contoh Percakapan Nyata di Kebun:</div>
             
-            <div class="p-3 rounded-xl border flex items-start justify-between gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);">
+            <div class="py-3 px-1 flex items-start justify-between gap-4 border-b" style="border-color: var(--border-subtle);">
               <div>
                 <div class="font-mincho text-base font-bold" style="color: var(--text-main);">作業の前に安全靴を履かなければなりません。</div>
                 <div class="text-[11px] font-mono mt-0.5" style="color: var(--indigo);">さぎょうのまえにあんぜんぐつをはかなければなりません。</div>
                 <div class="text-xs mt-1" style="color: var(--text-muted);">Sebelum bekerja harus memakai sepatu safety / bot pengaman.</div>
               </div>
-              <button onclick="speakWord('作業の前に安全靴を履かなければなりません。')" class="p-2 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
+              <button onclick="speakWord('作業の前に安全靴を履かなければなりません。')" class="p-2.5 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
             </div>
             
-            <div class="p-3 rounded-xl border flex items-start justify-between gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);">
+            <div class="py-3 px-1 flex items-start justify-between gap-4" style="border-color: var(--border-subtle);">
               <div>
                 <div class="font-mincho text-base font-bold" style="color: var(--text-main);">熱中症を防ぐために、水分補給をしなければなりません。</div>
                 <div class="text-[11px] font-mono mt-0.5" style="color: var(--indigo);">ねっちゅうしょうをふせぐために、すいぶんほきゅうをしなければなりません。</div>
                 <div class="text-xs mt-1" style="color: var(--text-muted);">Wajib minum air untuk mencegah sengatan panas (heatstroke).</div>
               </div>
-              <button onclick="speakWord('熱中症を防ぐために、水分補給をしなければなりません。')" class="p-2 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
+              <button onclick="speakWord('熱中症を防ぐために、水分補給をしなければなりません。')" class="p-2.5 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
             </div>
           </div>
         </div>
@@ -351,16 +368,16 @@
           </div>
           <p class="text-xs mt-2.5 leading-relaxed" style="color: var(--text-muted);">Digunakan saat mandor meminta persiapan alat/bahan sebelum pekerjaan dimulai besok.</p>
           
-          <div class="mt-4 space-y-2.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-soft);">Contoh Percakapan Nyata di Kebun:</div>
+          <div class="mt-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-soft);">Contoh Percakapan Nyata di Kebun:</div>
             
-            <div class="p-3 rounded-xl border flex items-start justify-between gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);">
+            <div class="py-3 px-1 flex items-start justify-between gap-4" style="border-color: var(--border-subtle);">
               <div>
                 <div class="font-mincho text-base font-bold" style="color: var(--text-main);">明日の朝使うコンテナを準備しておいてください。</div>
                 <div class="text-[11px] font-mono mt-0.5" style="color: var(--matcha);">あすのあさつかうコンテナをじゅんびしておいてください。</div>
                 <div class="text-xs mt-1" style="color: var(--text-muted);">Tolong siapkan terlebih dahulu kontainer yang akan dipakai besok pagi.</div>
               </div>
-              <button onclick="speakWord('明日の朝使うコンテナを準備しておいてください。')" class="p-2 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
+              <button onclick="speakWord('明日の朝使うコンテナを準備しておいてください。')" class="p-2.5 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
             </div>
           </div>
         </div>
@@ -376,16 +393,16 @@
           </div>
           <p class="text-xs mt-2.5 leading-relaxed" style="color: var(--text-muted);">Sangat berguna ketika Anda menemukan situasi tidak biasa dan ingin meminta saran mandor.</p>
           
-          <div class="mt-4 space-y-2.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-soft);">Contoh Percakapan Nyata di Kebun:</div>
+          <div class="mt-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-soft);">Contoh Percakapan Nyata di Kebun:</div>
             
-            <div class="p-3 rounded-xl border flex items-start justify-between gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);">
+            <div class="py-3 px-1 flex items-start justify-between gap-4" style="border-color: var(--border-subtle);">
               <div>
                 <div class="font-mincho text-base font-bold" style="color: var(--text-main);">この虫を見つけたら、どうしたらいいですか。</div>
                 <div class="text-[11px] font-mono mt-0.5" style="color: var(--indigo);">このむしをみつけたら、どうしたらいいですか。</div>
                 <div class="text-xs mt-1" style="color: var(--text-muted);">Kalau menemukan serangga ini, sebaiknya saya bagaimana?</div>
               </div>
-              <button onclick="speakWord('この虫を見つけたら、どうしたらいいですか。')" class="p-2 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
+              <button onclick="speakWord('この虫を見つけたら、どうしたらいいですか。')" class="p-2.5 rounded-lg border transition hover:scale-105 shrink-0" style="background-color: var(--bg-card); border-color: var(--border-main);" title="Putar Suara">🔊</button>
             </div>
           </div>
         </div>
@@ -395,13 +412,13 @@
 
     <!-- ================= TAB 3: SIMULASI UJIAN OTAFF (CBT) ================= -->
     <section id="tab-view-otaff" class="hidden space-y-5">
-      <div class="p-4 rounded-2xl border flex items-center justify-between gap-3 text-xs" style="background-color: var(--ochre-bg); border-color: var(--ochre-border); color: var(--text-main);">
+      <div class="p-4 sm:p-5 rounded-2xl border flex items-center justify-between gap-3 text-xs" style="background-color: var(--ochre-bg); border-color: var(--ochre-border); color: var(--text-main); padding: 1.25rem;">
         <div>
           <strong>Format Resmi Ujian OTAFF:</strong> Soal disajikan dalam teks Bahasa Jepang ber-furigana. Pilihlah jawaban paling tepat (A, B, atau C) menggunakan mouse atau tombol <kbd class="kbd-chip">1</kbd> <kbd class="kbd-chip">2</kbd> <kbd class="kbd-chip">3</kbd> pada keyboard.
         </div>
-        <div class="font-mono text-xs font-bold px-3 py-1 rounded-xl shrink-0 border" id="otaff-score-badge" style="background-color: var(--bg-card); border-color: var(--border-main); color: var(--ochre);">
+        <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-xl shrink-0" id="otaff-score-badge" style="color: var(--ochre);">
           Skor: 0 / 5
-        </div>
+        </span>
       </div>
 
       <div id="otaff-quiz-container" class="space-y-4">
@@ -523,7 +540,7 @@
       }
 
       container.innerHTML = filtered.map((v, idx) => `
-        <div onclick="selectVocabItem(${idx})" class="paper-card p-4 sm:p-5 rounded-2xl cursor-pointer flex flex-col justify-between group">
+        <div onclick="selectVocabItem(${idx})" class="paper-card p-5 rounded-2xl cursor-pointer flex flex-col justify-between group">
           <div>
             <div class="flex items-start justify-between gap-3">
               <div>
@@ -533,14 +550,14 @@
                   <span class="font-mono text-[11px]" style="color: var(--text-soft);">${v.romaji}</span>
                 </div>
               </div>
-              <button onclick="event.stopPropagation(); speakWord('${v.kana}')" class="w-8 h-8 rounded-xl border flex items-center justify-center transition hover:scale-105 shrink-0" style="background-color: var(--bg-card-subtle); border-color: var(--border-main); color: var(--text-main);" title="Putar Suara">
+              <button onclick="event.stopPropagation(); speakWord('${v.kana}')" class="w-9 h-9 rounded-xl border flex items-center justify-center transition hover:scale-105 shrink-0" style="background-color: var(--bg-card-subtle); border-color: var(--border-main); color: var(--text-main);" title="Putar Suara">
                 🔊
               </button>
             </div>
             <div class="text-sm font-semibold mt-3" style="color: var(--text-main);">${v.indonesian}</div>
           </div>
 
-          <div class="mt-4 pt-3 border-t -mx-4 -mb-4 sm:-mx-5 sm:-mb-5 p-3.5 sm:p-4 rounded-b-2xl" style="border-color: var(--border-subtle); background-color: var(--bg-card-subtle);">
+          <div class="mt-4 pt-3.5 border-t" style="border-color: var(--border-subtle);">
             <div class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-soft);">Contoh Lapangan:</div>
             <div class="font-mincho text-xs font-semibold mt-1" style="color: var(--text-main);">${v.example}</div>
             <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${v.example_id}</div>
@@ -558,9 +575,9 @@
     function renderOtaffQuestions() {
       const container = document.getElementById('otaff-quiz-container');
       container.innerHTML = OTAFF_DATA.map((q, qIdx) => `
-        <div id="otaff-card-${qIdx}" class="paper-card p-5 sm:p-6 rounded-2xl space-y-3">
+        <div id="otaff-card-${qIdx}" class="paper-card p-5 sm:p-6 rounded-2xl space-y-3.5">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full font-mono border" style="background-color: var(--ochre-bg); color: var(--ochre); border-color: var(--ochre-border);">${q.category}</span>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full font-mono border" style="background-color: var(--ochre-bg); color: var(--ochre); border-color: var(--ochre-border);">${q.category}</span>
             <span class="text-xs" style="color: var(--text-soft);">Soal ${qIdx + 1} dari ${OTAFF_DATA.length}</span>
           </div>
 
@@ -569,14 +586,14 @@
 
           <div class="space-y-2 mt-3">
             ${q.options.map((opt, optIdx) => `
-              <button onclick="answerOtaffQuestion(${qIdx}, ${optIdx})" id="opt-btn-${qIdx}-${optIdx}" class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition flex items-center gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-main); color: var(--text-main);">
+              <button onclick="answerOtaffQuestion(${qIdx}, ${optIdx})" id="opt-btn-${qIdx}-${optIdx}" class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-medium transition flex items-center gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-main); color: var(--text-main);">
                 <span class="w-6 h-6 rounded-lg font-mono font-bold flex items-center justify-center text-xs shrink-0 border" style="background-color: var(--bg-card); border-color: var(--border-main); color: var(--text-muted);">${String.fromCharCode(65 + optIdx)}</span>
                 <span class="font-mincho">${opt}</span>
               </button>
             `).join('')}
           </div>
 
-          <div id="otaff-expl-${qIdx}" class="hidden p-3.5 rounded-xl border text-xs leading-relaxed mt-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-main); color: var(--text-main);">
+          <div id="otaff-expl-${qIdx}" class="hidden pt-3.5 border-t text-xs leading-relaxed mt-3.5" style="border-color: var(--border-subtle); color: var(--text-main);">
             <!-- Explanation injected on answer -->
           </div>
         </div>
