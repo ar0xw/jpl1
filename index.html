@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+JP:wght@600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -15,7 +15,8 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            jp: ['"Noto Sans JP"', 'sans-serif'],
+            jp: ['"Shippori Mincho"', '"Noto Serif JP"', 'serif'],
+            mincho: ['"Shippori Mincho"', '"Noto Serif JP"', 'serif'],
           },
           colors: {
             brand: {
@@ -30,13 +31,34 @@
     }
   </script>
   <style>
+    :root {
+      --bg-page: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --border-main: #E8E2D8;
+      --text-main: #232725;
+      --text-muted: #646A66;
+      --matcha: #3A6946;
+    }
+
+    html.dark {
+      --bg-page: #161718;
+      --bg-card: #202224;
+      --border-main: #33373A;
+      --text-main: #ECE7DF;
+      --text-muted: #A3A7A3;
+      --matcha: #83B28E;
+    }
+
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
     }
 
     body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
       overscroll-behavior-y: contain;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     h1 {
@@ -102,12 +124,12 @@
     }
     rt {
       font-size: 0.55em;
-      color: #0ea5e9;
+      color: #3A6946;
       font-weight: 600;
       letter-spacing: 0;
     }
     .dark rt {
-      color: #38bdf8;
+      color: #83B28E;
     }
 
     /* Custom scrollbar */
@@ -124,12 +146,12 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-200">
+<body class="min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- =========================================================================
        HEADER UTAMA
        ========================================================================= -->
-  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3">
+  <header class="sticky top-0 z-40 bg-[#FAF7F2]/90 dark:bg-[#161718]/90 backdrop-blur-md border-b border-[#E8E2D8] dark:border-[#33373A] px-4 py-3">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
       
       <!-- Logo & Judul -->
@@ -190,7 +212,7 @@
   <!-- =========================================================================
        TAB NAVIGASI KATEGORI & MODE
        ========================================================================= -->
-  <nav class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2 sticky top-[61px] z-30 shadow-sm">
+  <nav class="bg-[#FAF7F2]/95 dark:bg-[#161718]/95 border-b border-[#E8E2D8] dark:border-[#33373A] px-4 py-2 sticky top-[61px] z-30 shadow-sm">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
       
       <!-- Kategori Filter -->
@@ -273,19 +295,19 @@
         <div class="card-inner" id="cardInner">
           
           <!-- SISI DEPAN -->
-          <div class="card-face card-front bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-black/60 flex flex-col justify-between relative overflow-hidden select-none">
+          <div class="card-face card-front bg-white dark:bg-[#202224] rounded-3xl p-6 border border-[#E8E2D8] dark:border-[#33373A] shadow-md shadow-stone-300/30 dark:shadow-black/40 flex flex-col justify-between relative overflow-hidden select-none">
             
             <!-- Lubang Ring ala Flashcard Fisik -->
-            <div class="absolute top-5 left-5 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 ring-hole flex items-center justify-center">
-              <div class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-900"></div>
+            <div class="absolute top-5 left-5 w-6 h-6 rounded-full bg-[#FAF7F2] dark:bg-[#161718] border border-[#E8E2D8] dark:border-[#33373A] ring-hole flex items-center justify-center">
+              <div class="w-2 h-2 rounded-full bg-[#E8E2D8] dark:border-[#33373A]"></div>
             </div>
 
             <!-- Header Kartu Depan -->
             <div class="flex justify-between items-start pl-8">
               <div>
-                <span class="text-xs font-black text-slate-400 dark:text-slate-500 tracking-wider" id="cardFrontNum">NO. 1</span>
+                <span class="text-xs font-bold text-stone-400 dark:text-stone-500 tracking-wider" id="cardFrontNum">NO. 1</span>
               </div>
-              <button onclick="event.stopPropagation(); playCurrentAudio()" class="w-10 h-10 rounded-full bg-brand-500/10 hover:bg-brand-500 text-brand-600 dark:text-brand-400 hover:text-white flex items-center justify-center transition shadow-sm" title="Dengarkan Suara (Audio)">
+              <button onclick="event.stopPropagation(); playCurrentAudio()" class="w-10 h-10 rounded-full bg-emerald-500/10 hover:bg-emerald-600 text-emerald-700 dark:text-emerald-400 hover:text-white flex items-center justify-center transition shadow-sm" title="Dengarkan Suara (Audio)">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
@@ -298,16 +320,16 @@
 
             <!-- Tulisan Jepang (Kanji + Furigana) -->
             <div class="text-center pt-2 pb-1">
-              <div class="font-jp text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" id="cardFrontJp">
+              <div class="font-jp text-3xl sm:text-4xl font-bold text-stone-900 dark:text-stone-100 tracking-tight" id="cardFrontJp">
                 <!-- Ruby Furigana -->
               </div>
-              <div class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 mt-1" id="cardFrontRomaji">
+              <div class="text-xs sm:text-sm font-semibold text-stone-500 dark:text-stone-400 mt-1" id="cardFrontRomaji">
                 <!-- Romaji -->
               </div>
             </div>
 
             <!-- Petunjuk Sentuh Bawah -->
-            <div class="text-center text-[11px] font-semibold text-slate-400 dark:text-slate-500 flex items-center justify-center gap-1">
+            <div class="text-center text-[11px] font-semibold text-stone-400 dark:text-stone-500 flex items-center justify-center gap-1">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
               <span>Ketuk untuk melihat arti Indonesia & contoh</span>
             </div>
@@ -315,33 +337,33 @@
           </div>
 
           <!-- SISI BELAKANG -->
-          <div class="card-face card-back bg-slate-900 dark:bg-slate-900 text-white rounded-3xl p-6 border-2 border-slate-700 shadow-xl flex flex-col justify-between select-none">
+          <div class="card-face card-back bg-[#1F2321] text-white rounded-3xl p-6 border border-[#3A403D] shadow-xl flex flex-col justify-between select-none">
             
             <div class="flex justify-between items-start">
-              <span class="text-xs font-bold text-slate-400 tracking-wider" id="cardBackNum">NO. 1</span>
-              <button onclick="event.stopPropagation(); playCurrentAudio()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-slate-700 text-white flex items-center justify-center transition">
+              <span class="text-xs font-bold text-stone-400 tracking-wider" id="cardBackNum">NO. 1</span>
+              <button onclick="event.stopPropagation(); playCurrentAudio()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
 
             <!-- Arti Indonesia Utama -->
             <div class="text-center my-auto py-4">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Arti Bahasa Indonesia</span>
-              <h2 class="text-3xl sm:text-4xl font-extrabold text-amber-400 leading-snug" id="cardBackIndo">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-400 block mb-1">Arti Bahasa Indonesia</span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-[#F5BE73] leading-snug" id="cardBackIndo">
                 Cantik / Bersih
               </h2>
-              <div class="mt-2 inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-300" id="cardBackType">
+              <div class="mt-2 inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-stone-300" id="cardBackType">
                 Kata Sifat-na
               </div>
             </div>
 
             <!-- Contoh Frasa / Kalimat -->
-            <div class="py-3 px-2 text-center border-t border-slate-800">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Contoh Frasa</span>
+            <div class="py-3 px-2 text-center border-t border-stone-800">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">Contoh Frasa</span>
               <div class="font-jp text-lg sm:text-xl font-bold text-white" id="cardBackExJp">
                 <!-- Contoh frasa Jepang -->
               </div>
-              <div class="text-xs font-medium text-slate-300 mt-1" id="cardBackExId">
+              <div class="text-xs font-medium text-stone-300 mt-1" id="cardBackExId">
                 <!-- Arti frasa Indonesia -->
               </div>
             </div>
