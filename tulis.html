@@ -7,12 +7,26 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&family=Shippori+Mincho:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --nb-bg: #F0F2F5;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #E4E7EC;
+      --nb-ink: #18181B;
+      --nb-muted: #52525B;
+      --nb-yellow: #FEF08A;
+      --nb-blue: #2563EB;
+      --nb-mint: #BBF7D0;
+      --nb-mint-ink: #14532D;
+      --nb-coral: #FECACA;
+      --nb-coral-ink: #991B1B;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #FAF7F2;
-      color: #1F2321;
+      font-family: 'Archivo', sans-serif;
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
     }
     .font-klee {
       font-family: 'Klee One', cursive;
@@ -20,23 +34,46 @@
     .font-jp {
       font-family: 'Noto Sans JP', sans-serif;
     }
-    .font-mincho {
-      font-family: 'Shippori Mincho', serif;
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
     }
-    
+
+    .nb-card {
+      background: var(--nb-surface);
+      border: 2px solid var(--nb-ink);
+      border-radius: 10px;
+      padding: 0.875rem 1rem;
+      box-shadow: 3px 3px 0 var(--nb-ink);
+    }
+
+    .nb-btn {
+      border: 1.5px solid var(--nb-ink);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+    }
+    .nb-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-ink);
+    }
+    .nb-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--nb-ink);
+    }
+
     .sheet-paper {
       background: #ffffff;
-      border: 1px solid #E7E1D7;
-      box-shadow: 0 10px 30px -5px rgba(45, 40, 35, 0.08), 0 4px 12px rgba(45, 40, 35, 0.04);
-      border-radius: 16px;
+      border: 2px solid var(--nb-ink);
+      box-shadow: 3px 3px 0 var(--nb-ink);
+      border-radius: 10px;
     }
     .table-mlc {
       border-collapse: collapse;
       width: 100%;
-      border: 1.5px solid #000000;
+      border: 1.5px solid #18181B;
     }
     .table-mlc td, .table-mlc th {
-      border: 1px solid #000000;
+      border: 1px solid #18181B;
       padding: 0;
       vertical-align: middle;
     }
@@ -69,12 +106,12 @@
     }
     
     @keyframes pulseGreen {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
     }
     .correct-pulse {
-      animation: pulseGreen 1s ease-out 1;
+      animation: pulseGreen 0.8s ease-out 1;
     }
 
     @media print {
@@ -86,6 +123,7 @@
         padding: 0 !important;
       }
       .sheet-paper {
+        border: none !important;
         box-shadow: none !important;
         border-radius: 0 !important;
         margin: 0 !important;
@@ -100,91 +138,93 @@
     }
   </style>
 </head>
-<body class="p-2 sm:p-6 flex flex-col items-center">
+<body class="p-3 sm:p-6 flex flex-col items-center">
 
   <!-- ================= TOP TOOLBAR (NO-PRINT) ================= -->
-  <header class="no-print max-w-4xl w-full mb-4 bg-white border border-[#E7E1D7] p-3.5 rounded-2xl text-[#1F2321] shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+  <header class="no-print max-w-4xl w-full mb-4 nb-card p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
     <div class="flex items-center gap-3">
-      <a href="index.html" class="p-2 -ml-1 text-stone-500 hover:text-stone-900 rounded-lg hover:bg-stone-100 transition" title="Kembali ke Beranda">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+      <a href="index.html" class="nb-btn p-2 flex items-center justify-center bg-white text-[#18181B]" title="Kembali ke Beranda">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
       </a>
       <div>
-        <h1 class="text-sm font-bold flex items-center gap-2">
+        <h1 class="text-base sm:text-lg font-extrabold flex items-center gap-2 flex-wrap">
           <span>Lembar Kerja Menulis & Deteksi AI</span>
-          <span class="text-[10px] bg-[#EAF3EC] text-[#2E5839] border border-[#BCD4BF] px-2 py-0.5 rounded-full font-mono font-semibold">AI Handwriting OCR</span>
+          <span class="text-xs px-2 py-0.5 rounded border-[1.5px] font-mono font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-ink);">Handwriting OCR</span>
         </h1>
-        <p class="text-xs text-stone-500">Tulis langsung di kotak latihan atau tulis jawaban kuis dengan tulisan tangan untuk dideteksi otomatis.</p>
+        <p class="text-xs mt-0.5" style="color: var(--nb-muted);">Tulis langsung di kotak latihan atau tulis jawaban kuis untuk dideteksi otomatis.</p>
       </div>
     </div>
 
     <div class="flex items-center gap-2 w-full sm:w-auto">
-      <select id="select-page" onchange="renderWorksheet(parseInt(this.value))" class="bg-[#FAF7F2] border border-[#E7E1D7] text-[#1F2321] text-xs font-bold rounded-xl px-3 py-2 focus:outline-none focus:border-[#3A6946] cursor-pointer flex-1 sm:flex-none">
-        <option value="4">📄 Halaman 4: Baris A & Ka (あ・か)</option>
-        <option value="5">📄 Halaman 5: Baris Sa & Ta (さ・た)</option>
-        <option value="6">📄 Halaman 6: Baris Na & Ha (な・は)</option>
-        <option value="7">📄 Halaman 7: Baris Ma & Ya (ま・や)</option>
-        <option value="8">📄 Halaman 8: Baris Ra, Wa, N (ら・わ・ん)</option>
-        <option value="14">📄 Halaman 14: Katakana Baris A & Ka (ア・カ)</option>
-        <option value="15">📄 Halaman 15: Katakana Baris Sa (サ)</option>
+      <select id="select-page" onchange="renderWorksheet(parseInt(this.value))" class="border-[1.5px] border-[#18181B] bg-[#F3F2ED] text-[#18181B] text-xs font-bold rounded-md px-3 py-2 focus:outline-none cursor-pointer flex-1 sm:flex-none">
+        <option value="4">Halaman 4: Baris A &amp; Ka (あ・か)</option>
+        <option value="5">Halaman 5: Baris Sa &amp; Ta (さ・た)</option>
+        <option value="6">Halaman 6: Baris Na &amp; Ha (な・は)</option>
+        <option value="7">Halaman 7: Baris Ma &amp; Ya (ま・や)</option>
+        <option value="8">Halaman 8: Baris Ra, Wa, N (ら・わ・ん)</option>
+        <option value="14">Halaman 14: Katakana Baris A &amp; Ka (ア・カ)</option>
+        <option value="15">Halaman 15: Katakana Baris Sa (サ)</option>
       </select>
-      <button onclick="window.print()" class="px-3.5 py-2 bg-[#3A6946] hover:bg-[#2E5437] text-white text-xs font-bold rounded-xl shadow-sm active:scale-95 transition flex items-center gap-1.5 whitespace-nowrap">
-        <span>🖨️ Cetak A4</span>
+      <button onclick="window.print()" class="nb-btn px-3.5 py-2 bg-[#2563EB] text-white text-xs font-bold flex items-center gap-1.5 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+        <span>Cetak A4</span>
       </button>
     </div>
   </header>
 
   <!-- ================= STICKY PEN TOOLBAR (NO-PRINT) ================= -->
-  <div class="no-print sticky top-3 z-40 max-w-4xl w-full mb-3 bg-white/95 backdrop-blur-md border border-[#E7E1D7] p-2.5 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-2.5 text-[#1F2321] text-xs">
+  <div class="no-print sticky top-3 z-40 max-w-4xl w-full mb-4 nb-card p-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
     
-    <!-- Pilihan Alat Tulis: Pensil, Pulpen Biru, Tinta Merah, Penghapus -->
-    <div class="flex items-center gap-1 p-0.5">
-      <button onclick="setTool('pencil', '#1e293b')" id="btn-tool-pencil" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-[#3A6946] text-white shadow-sm">
-        <span>✏️ Pensil Hitam</span>
+    <!-- Pilihan Alat Tulis -->
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <button onclick="setTool('pencil', '#1e293b')" id="btn-tool-pencil" class="tool-btn nb-btn px-2.5 py-1.5 font-bold flex items-center gap-1.5 bg-[#FEF08A] text-[#18181B]">
+        <span class="w-2.5 h-2.5 rounded-sm bg-[#1e293b] inline-block border border-[#18181B]"></span>
+        <span>Pensil Hitam</span>
       </button>
-      <button onclick="setTool('pen-blue', '#2563eb')" id="btn-tool-blue" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-stone-600 hover:text-stone-900 transition flex items-center gap-1.5">
-        <span>🖊️ Tinta Biru</span>
+      <button onclick="setTool('pen-blue', '#2563eb')" id="btn-tool-blue" class="tool-btn nb-btn px-2.5 py-1.5 font-bold flex items-center gap-1.5 bg-white text-[#18181B]">
+        <span class="w-2.5 h-2.5 rounded-sm bg-[#2563eb] inline-block border border-[#18181B]"></span>
+        <span>Tinta Biru</span>
       </button>
-      <button onclick="setTool('pen-red', '#dc2626')" id="btn-tool-red" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-stone-600 hover:text-stone-900 transition flex items-center gap-1.5">
-        <span>🔴 Merah</span>
+      <button onclick="setTool('pen-red', '#dc2626')" id="btn-tool-red" class="tool-btn nb-btn px-2.5 py-1.5 font-bold flex items-center gap-1.5 bg-white text-[#18181B]">
+        <span class="w-2.5 h-2.5 rounded-sm bg-[#dc2626] inline-block border border-[#18181B]"></span>
+        <span>Merah</span>
       </button>
-      <button onclick="setTool('eraser', null)" id="btn-tool-eraser" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-stone-600 hover:text-stone-900 transition flex items-center gap-1.5">
-        <span>🧹 Penghapus</span>
+      <button onclick="setTool('eraser', null)" id="btn-tool-eraser" class="tool-btn nb-btn px-2.5 py-1.5 font-bold flex items-center gap-1.5 bg-white text-[#18181B]">
+        <span>Penghapus</span>
       </button>
     </div>
 
     <!-- Ketebalan Kuas & Aksi Cepat -->
-    <div class="flex items-center gap-2">
-      <div class="flex items-center gap-1 p-0.5">
-        <span class="text-[11px] text-stone-500 font-semibold mr-1">Tebal:</span>
-        <button onclick="setStrokeWidth(2)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold text-stone-500 hover:text-stone-900" data-w="2">Tipis</button>
-        <button onclick="setStrokeWidth(3.5)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold bg-[#3A6946] text-white shadow-sm" data-w="3.5">Sedang</button>
-        <button onclick="setStrokeWidth(5.5)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold text-stone-500 hover:text-stone-900" data-w="5.5">Tebal</button>
+    <div class="flex items-center gap-2 flex-wrap">
+      <div class="flex items-center gap-1">
+        <span class="text-xs font-mono font-bold mr-1" style="color: var(--nb-muted);">Tebal:</span>
+        <button onclick="setStrokeWidth(2)" class="width-btn px-2 py-1 rounded border-[1.5px] border-[#18181B] text-xs font-bold bg-white text-[#18181B]" data-w="2">Tipis</button>
+        <button onclick="setStrokeWidth(3.5)" class="width-btn px-2 py-1 rounded border-[1.5px] border-[#18181B] text-xs font-bold bg-[#FEF08A] text-[#18181B]" data-w="3.5">Sedang</button>
+        <button onclick="setStrokeWidth(5.5)" class="width-btn px-2 py-1 rounded border-[1.5px] border-[#18181B] text-xs font-bold bg-white text-[#18181B]" data-w="5.5">Tebal</button>
       </div>
 
-      <button onclick="undoLastStroke()" class="px-2.5 py-1.5 hover:bg-stone-100 text-stone-700 rounded-xl flex items-center gap-1 font-bold active:scale-95 transition" title="Undo Goresan Terakhir">
-        <span>↩️</span>
-        <span class="hidden sm:inline">Undo</span>
+      <button onclick="undoLastStroke()" class="nb-btn px-2.5 py-1.5 bg-white text-[#18181B] flex items-center gap-1 font-bold" title="Undo Goresan Terakhir">
+        <span>&larr; Undo</span>
       </button>
-      <button onclick="clearAllCanvases()" class="px-2.5 py-1.5 hover:bg-rose-50 text-rose-600 rounded-xl flex items-center gap-1 font-bold active:scale-95 transition" title="Bersihkan Semua Coretan di Halaman Ini">
-        <span>🗑️</span>
-        <span class="hidden sm:inline">Hapus Semua</span>
+      <button onclick="clearAllCanvases()" class="nb-btn px-2.5 py-1.5 bg-[#FECACA] text-[#991B1B] flex items-center gap-1 font-bold" title="Bersihkan Semua Coretan">
+        <span>Hapus Semua</span>
       </button>
     </div>
 
   </div>
 
-  <!-- ================= AUTHENTIC A4 WORKSHEET SHEET (1:1 MIRIP ASLI) ================= -->
-  <main class="sheet-paper max-w-4xl w-full p-4 sm:p-8 relative select-none">
+  <!-- ================= AUTHENTIC A4 WORKSHEET SHEET ================= -->
+  <main class="sheet-paper max-w-4xl w-full p-4 sm:p-7 relative select-none">
     
     <!-- HEADER ASLI MLC MEGURO LANGUAGE CENTER -->
-    <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-200">
-      <div class="flex items-center gap-2 text-xs font-mono text-slate-500 no-print">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>Silakan tulis langsung menggunakan stylus, jari (HP), atau mouse di dalam kotak-kotak latihan di bawah</span>
+    <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-[#18181B]">
+      <div class="flex items-center gap-2 text-xs font-mono text-[#52525B] no-print">
+        <span class="inline-block w-2 h-2 rounded-sm bg-[#16A34A] border border-[#18181B]"></span>
+        <span>Tulis langsung menggunakan mouse, stylus, atau jari di kotak latihan</span>
       </div>
-      <div class="ml-auto flex items-center gap-1.5">
-        <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-gradient-to-r from-red-500 via-amber-400 to-sky-500 text-white font-black text-xs tracking-tighter">MLC</span>
-        <span class="text-blue-600 font-extrabold text-sm tracking-tight font-sans">Meguro Language Center</span>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="inline-flex items-center justify-center px-2 py-0.5 rounded border-[1.5px] border-[#18181B] bg-[#FEF08A] text-[#18181B] font-mono font-extrabold text-xs">MLC</span>
+        <span class="text-[#18181B] font-extrabold text-sm tracking-tight">Meguro Language Center</span>
       </div>
     </div>
 
@@ -193,71 +233,69 @@
       <!-- Injected by JavaScript -->
     </div>
 
-    <!-- BOTTOM PAGE NUMBER (PERSIS SEPERTI DI PDF) -->
-    <div class="mt-8 pt-3 text-center font-sans font-bold text-emerald-600 text-sm" id="page-footer-num">
+    <!-- BOTTOM PAGE NUMBER -->
+    <div class="mt-8 pt-3 text-center font-mono font-bold text-[#18181B] text-sm" id="page-footer-num">
       3
     </div>
 
   </main>
 
   <!-- ================= POPUP KANVAS DETEKSI TULISAN TANGAN KUIS (NO-PRINT) ================= -->
-  <div id="quiz-handwriting-modal" class="no-print fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-3">
-    <div class="bg-slate-900 border border-slate-700 rounded-3xl p-5 max-w-md w-full shadow-2xl flex flex-col items-center animate-in fade-in zoom-in duration-200 text-white">
+  <div id="quiz-handwriting-modal" class="no-print fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-3">
+    <div class="nb-card p-5 max-w-md w-full flex flex-col items-center">
       
       <!-- Modal Header -->
-      <div class="w-full flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+      <div class="w-full flex items-center justify-between pb-3 mb-3 border-b-2 border-[#18181B]">
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-400 font-mono" id="hw-target-label">Soal #1</span>
-            <span class="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-bold">Deteksi AI Aktif</span>
+            <span class="text-xs font-bold uppercase tracking-wider font-mono text-[#2563EB]" id="hw-target-label">Soal #1</span>
+            <span class="text-xs px-2 py-0.5 rounded border-[1.5px] border-[#18181B] font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Deteksi AI Aktif</span>
           </div>
-          <div class="text-base font-bold text-white mt-0.5" id="hw-target-word">aka (red)</div>
+          <div class="text-base font-extrabold mt-1" id="hw-target-word">aka (red)</div>
         </div>
-        <button onclick="closeQuizHandwritingModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition">
+        <button onclick="closeQuizHandwritingModal()" class="nb-btn w-8 h-8 bg-[#EAE8E0] text-[#18181B] font-bold flex items-center justify-center">
           ✕
         </button>
       </div>
 
       <!-- Instruction / Hint -->
-      <div class="w-full flex items-center justify-between text-xs text-slate-400 mb-2">
-        <span>Tulis huruf bahasa Jepang di dalam kotak:</span>
-        <span id="hw-detect-status" class="text-sky-400 font-semibold text-[11px]">Menunggu tulisan...</span>
+      <div class="w-full flex items-center justify-between text-xs mb-2" style="color: var(--nb-muted);">
+        <span class="font-semibold">Tulis huruf bahasa Jepang di kotak:</span>
+        <span id="hw-detect-status" class="font-mono font-bold text-xs text-[#2563EB]">Menunggu tulisan...</span>
       </div>
 
-      <!-- 2-Box Writing Pad Area for Kana Word -->
-      <div class="relative w-full h-[160px] bg-white rounded-2xl border-2 border-slate-800 overflow-hidden touch-none select-none shadow-inner">
-        <!-- 2 Kuadran Grid Garis Silang -->
+      <!-- 2-Box Writing Pad Area -->
+      <div class="relative w-full h-[160px] bg-white rounded-md border-2 border-[#18181B] overflow-hidden touch-none select-none">
         <div class="absolute inset-0 grid grid-cols-2 pointer-events-none">
           <div class="quadrant-box border-r border-slate-300"></div>
           <div class="quadrant-box"></div>
         </div>
-        <!-- Active Drawing Canvas -->
         <canvas id="quizHwCanvas" class="quiz-canvas relative z-10 w-full h-full block cursor-crosshair"></canvas>
       </div>
 
       <!-- Real-time Recognition Candidate Strip -->
-      <div class="w-full mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 overflow-x-auto scrollbar-none flex-1">
-          <span class="text-[11px] text-slate-500 shrink-0">Hasil AI:</span>
+      <div class="w-full mt-3 pt-2.5 border-t-2 border-[#18181B] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 overflow-x-auto flex-1">
+          <span class="text-xs font-mono font-bold shrink-0" style="color: var(--nb-muted);">Hasil AI:</span>
           <div id="hw-candidates" class="flex items-center gap-1.5">
-            <span class="text-xs text-slate-500 font-jp italic">Belum ada goresan</span>
+            <span class="text-xs font-jp" style="color: var(--nb-muted);">Belum ada goresan</span>
           </div>
         </div>
-        <button onclick="speakTargetModalWord()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Dengar Suara Target">
-          🔊
+        <button onclick="speakTargetModalWord()" class="nb-btn p-1.5 bg-[#FEF08A] text-[#18181B] shrink-0" title="Dengar Suara Target">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
         </button>
       </div>
 
       <!-- Action Buttons -->
-      <div class="w-full grid grid-cols-3 gap-2 mt-4 text-xs font-bold">
-        <button onclick="clearQuizHwCanvas()" class="py-2.5 bg-red-950/40 hover:bg-red-900/50 text-red-300 rounded-xl border border-red-800/40 transition">
-          🗑️ Hapus
+      <div class="w-full grid grid-cols-3 gap-2.5 mt-4 text-xs font-bold">
+        <button onclick="clearQuizHwCanvas()" class="nb-btn py-2.5 bg-[#FECACA] text-[#991B1B]">
+          Hapus
         </button>
-        <button onclick="undoQuizHwStroke()" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 transition">
-          ↩️ Undo
+        <button onclick="undoQuizHwStroke()" class="nb-btn py-2.5 bg-white text-[#18181B]">
+          Undo
         </button>
-        <button onclick="manualAcceptTarget()" class="py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl shadow-md transition">
-          ✓ Konfirmasi
+        <button onclick="manualAcceptTarget()" class="nb-btn py-2.5 bg-[#2563EB] text-white">
+          Konfirmasi
         </button>
       </div>
 
@@ -573,17 +611,26 @@
       if (color) currentColor = color;
 
       document.querySelectorAll('.tool-btn').forEach(b => {
-        b.className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold text-stone-600 hover:text-stone-900 transition flex items-center gap-1.5';
+        b.classList.remove('bg-[#FEF08A]', 'bg-[#DBEAFE]', 'bg-[#FECACA]', 'bg-[#EAE8E0]');
+        b.classList.add('bg-white', 'text-[#18181B]');
       });
 
       if (tool === 'pencil') {
-        document.getElementById('btn-tool-pencil').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-[#3A6946] text-white shadow-sm';
+        const b = document.getElementById('btn-tool-pencil');
+        b.classList.remove('bg-white');
+        b.classList.add('bg-[#FEF08A]');
       } else if (tool === 'pen-blue') {
-        document.getElementById('btn-tool-blue').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-[#2D4862] text-white shadow-sm';
+        const b = document.getElementById('btn-tool-blue');
+        b.classList.remove('bg-white');
+        b.classList.add('bg-[#DBEAFE]');
       } else if (tool === 'pen-red') {
-        document.getElementById('btn-tool-red').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-[#9C3838] text-white shadow-sm';
+        const b = document.getElementById('btn-tool-red');
+        b.classList.remove('bg-white');
+        b.classList.add('bg-[#FECACA]');
       } else if (tool === 'eraser') {
-        document.getElementById('btn-tool-eraser').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-[#8F5E33] text-white shadow-sm';
+        const b = document.getElementById('btn-tool-eraser');
+        b.classList.remove('bg-white');
+        b.classList.add('bg-[#EAE8E0]');
       }
     }
 
@@ -591,9 +638,9 @@
       currentSize = w;
       document.querySelectorAll('.width-btn').forEach(b => {
         if (parseFloat(b.dataset.w) === w) {
-          b.className = 'width-btn px-2 py-0.5 rounded text-[11px] font-bold bg-[#3A6946] text-white shadow-sm';
+          b.className = 'width-btn px-2 py-1 rounded border-[1.5px] border-[#18181B] text-xs font-bold bg-[#FEF08A] text-[#18181B]';
         } else {
-          b.className = 'width-btn px-2 py-0.5 rounded text-[11px] font-bold text-stone-500 hover:text-stone-900';
+          b.className = 'width-btn px-2 py-1 rounded border-[1.5px] border-[#18181B] text-xs font-bold bg-white text-[#18181B]';
         }
       });
     }
@@ -741,15 +788,14 @@
       pageData.sections.forEach((sec, secIdx) => {
         html += `
           <div class="mb-6">
-            <div class="flex items-end mb-1 text-[11px] font-sans font-semibold text-slate-700 select-none">
+            <div class="flex items-end mb-1 text-xs font-sans font-bold text-[#18181B] select-none">
               <div class="w-10 sm:w-14"></div>
-              <div class="w-14 sm:w-16 text-center text-sm" title="Handwriting style">✍️</div>
-              <div class="w-16 sm:w-20 text-center flex items-center justify-center gap-1" title="Printing font style">
-                <span>Printing</span>
-                <span>↳</span>
+              <div class="w-12 sm:w-16 text-center" title="Handwriting style">Tulis</div>
+              <div class="w-14 sm:w-20 text-center flex items-center justify-center gap-1" title="Printing font style">
+                <span>Cetak</span>
               </div>
-              <div class="flex-1 text-right text-[11px] text-slate-500 pr-2">
-                ${sec.note ? `<span class="font-bold text-slate-800">${sec.note}</span>` : '<span class="text-slate-400">Tulis langsung pada kotak di bawah ➔</span>'}
+              <div class="flex-1 text-right text-xs text-[#52525B] pr-2">
+                ${sec.note ? `<span class="font-bold text-[#18181B]">${sec.note}</span>` : '<span>Tulis langsung pada kotak di bawah &rarr;</span>'}
               </div>
             </div>
 
@@ -859,10 +905,10 @@
       
       let out = `
         <div class="mt-6 pt-2">
-          <div class="font-sans font-bold text-sm tracking-tight text-black mb-3 select-none flex items-center justify-between">
+          <div class="font-sans font-extrabold text-sm tracking-tight text-[#18181B] mb-3 select-none flex items-center justify-between">
             <span>[QUIZ] &nbsp; Write the following words in ${targetScript}.</span>
-            <span class="text-xs font-semibold text-emerald-600 no-print flex items-center gap-1">
-              <span>✍️ Tulis Tangan AI / ⌨️ Ketik</span>
+            <span class="text-xs font-mono font-bold text-[#14532D] bg-[#BBF7D0] border border-[#18181B] px-2 py-0.5 rounded no-print">
+              Tulis Tangan AI / Ketik
             </span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5">
@@ -870,16 +916,16 @@
 
       quizList.forEach((q, idx) => {
         out += `
-          <div class="flex items-center justify-between gap-2 border-b-2 border-black pb-1 group" id="quiz-row-${prefix}-${idx}">
-            <div class="text-sm font-sans font-bold text-black shrink-0 whitespace-nowrap">
-              ${q.num}. ${q.romaji} <span class="font-normal text-slate-600">(${q.arti})</span>
+          <div class="flex items-center justify-between gap-2 border-b-2 border-[#18181B] pb-1.5 group" id="quiz-row-${prefix}-${idx}">
+            <div class="text-sm font-sans font-bold text-[#18181B] shrink-0 whitespace-nowrap">
+              ${q.num}. ${q.romaji} <span class="font-normal text-[#52525B]">(${q.arti})</span>
             </div>
             
             <div class="flex items-center gap-1.5 flex-1 max-w-[210px] ml-auto">
               <!-- Tombol Tulis Tangan AI untuk Soal Ini -->
-              <button onclick="openQuizHandwriting('${prefix}', ${idx}, '${q.romaji}', '${q.kana}', '${q.arti}')" class="no-print p-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-bold transition flex items-center gap-0.5 shrink-0" title="Tulis dengan tangan (Deteksi AI)">
-                <span>✍️</span>
-                <span class="text-[10px] hidden sm:inline">Tulis AI</span>
+              <button onclick="openQuizHandwriting('${prefix}', ${idx}, '${q.romaji}', '${q.kana}', '${q.arti}')" class="no-print px-2 py-1 rounded border-[1.5px] border-[#18181B] bg-[#FEF08A] hover:bg-[#FDE047] text-[#18181B] text-xs font-bold transition flex items-center gap-1 shrink-0" title="Tulis dengan tangan (Deteksi AI)">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                <span class="text-xs hidden sm:inline">Tulis</span>
               </button>
 
               <input type="text" 
@@ -887,9 +933,11 @@
                      placeholder="Ketik..."
                      autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                      oninput="checkQuizInput('${prefix}', ${idx}, '${q.romaji}', '${q.kana}')"
-                     class="w-full text-right font-jp font-bold text-base text-black bg-transparent outline-none border-none placeholder-slate-300">
-              <span id="quiz-check-${prefix}-${idx}" class="text-xs hidden text-emerald-600 font-bold">✓</span>
-              <button onclick="speakWord('${q.kana}')" class="no-print text-xs text-slate-400 hover:text-sky-600 p-0.5 shrink-0" title="Dengar Suara">🔊</button>
+                     class="w-full text-right font-jp font-bold text-base text-[#18181B] bg-transparent outline-none border-none placeholder-zinc-400">
+              <span id="quiz-check-${prefix}-${idx}" class="text-xs hidden text-[#16A34A] font-extrabold">OK</span>
+              <button onclick="speakWord('${q.kana}')" class="no-print text-[#52525B] hover:text-[#2563EB] p-1 shrink-0" title="Dengar Suara">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
             </div>
           </div>
         `;
