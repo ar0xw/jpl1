@@ -265,11 +265,6 @@
           <span class="hidden sm:inline">Latihan Tulis</span>
         </a>
 
-        <a href="pertanian.html" class="nb-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Pusat Belajar Tokutei Ginou Pertanian (N5/N4 & Ujian OTAFF)">
-          <span class="hidden sm:inline">TG Pertanian</span>
-          <span class="sm:hidden">Tani</span>
-        </a>
-
         <a href="canva.html" class="nb-btn hidden md:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);" title="Buka Studio Canva AI untuk Generate & Upload Gambar">
           <span>Studio Canva</span>
         </a>
@@ -297,7 +292,7 @@
       <!-- Kategori Filter -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 pr-1">
         <button onclick="setCategory('all')" id="tab_all" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-blue); color: #FFFFFF;">
-          Semua (482)
+          Semua (452)
         </button>
         <button onclick="setCategory('sifat')" id="tab_sifat" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Kata Sifat (71)
@@ -307,9 +302,6 @@
         </button>
         <button onclick="setCategory('benda')" id="tab_benda" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Kata Benda (244)
-        </button>
-        <button onclick="setCategory('pertanian')" id="tab_pertanian" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
-          Pertanian TG (30)
         </button>
         <button onclick="setCategory('fav')" id="tab_fav" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Favorit (<span id="favCount">0</span>)
@@ -654,12 +646,13 @@
 
     // Inisialisasi Filter List
     function updateFilteredList() {
+      const publicVocab = VOCAB_DATA.filter(item => item.category !== 'pertanian');
       if (currentCategory === 'all') {
-        filteredList = [...VOCAB_DATA];
+        filteredList = [...publicVocab];
       } else if (currentCategory === 'fav') {
-        filteredList = VOCAB_DATA.filter(item => favorites.includes(item.id));
+        filteredList = publicVocab.filter(item => favorites.includes(item.id));
       } else {
-        filteredList = VOCAB_DATA.filter(item => item.category === currentCategory);
+        filteredList = publicVocab.filter(item => item.category === currentCategory);
       }
       
       document.getElementById('favCount').textContent = favorites.length;
@@ -669,13 +662,8 @@
     function setCategory(cat) {
       currentCategory = cat;
       document.querySelectorAll('.cat-tab').forEach(btn => {
-        if (btn.id === 'tab_pertanian') {
-          btn.style.backgroundColor = 'var(--nb-mint)';
-          btn.style.color = 'var(--nb-mint-ink)';
-        } else {
-          btn.style.backgroundColor = 'var(--nb-surface)';
-          btn.style.color = 'var(--nb-ink)';
-        }
+        btn.style.backgroundColor = 'var(--nb-surface)';
+        btn.style.color = 'var(--nb-ink)';
       });
       const activeBtn = document.getElementById(`tab_${cat}`);
       if (activeBtn) {
@@ -976,7 +964,7 @@
       document.getElementById('quizRomajiWord').textContent = q.romaji;
 
       // Buat 4 opsi jawaban (1 benar, 3 salah)
-      const wrongPool = VOCAB_DATA.filter(item => item.id !== q.id);
+      const wrongPool = VOCAB_DATA.filter(item => item.id !== q.id && item.category !== 'pertanian');
       const shuffledWrong = wrongPool.sort(() => 0.5 - Math.random()).slice(0, 3);
       const options = [q, ...shuffledWrong].sort(() => 0.5 - Math.random());
 
