@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Latihan Menulis Aksara Kana (Hiragana & Katakana) - Meguro Method</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      touch-action: manipulation;
+    }
+    .touch-none {
+      touch-action: none;
+    }
+    /* Kanvas Grid Buku Latihan Jepang */
+    .kanvas-wrapper {
+      position: relative;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      body {
+        background: white !important;
+        color: black !important;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-brand-500/30">
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <header class="no-print sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="p-2 -ml-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition" title="Kembali ke Beranda">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-sky-500/20 text-lg">✍️</div>
+          <div>
+            <h1 class="text-base font-bold leading-tight flex items-center gap-2">
+              Latihan Menulis Kana
+              <span class="text-[10px] font-semibold uppercase tracking-wider bg-sky-500/20 text-sky-400 px-2 py-0.5 rounded-full border border-sky-500/30">Step 1 MLC</span>
+            </h1>
+            <p class="text-xs text-slate-400">Meguro Method: Lembar Latihan & Kuis Kata</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="kana.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 rounded-lg border border-slate-700 transition">
+          <span>📇 Flashcard Kana</span>
+        </a>
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-500/40 rounded-lg transition shadow-sm">
+          <span>🖨️ Cetak Lembar Kerja</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN APP CONTAINER ================= -->
+  <main class="no-print flex-1 max-w-6xl w-full mx-auto p-4 md:p-6 space-y-6">
+
+    <!-- TAB SISTEM: HIRAGANA VS KATAKANA -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
+      <div class="flex p-1 bg-slate-950 rounded-xl border border-slate-800 w-full sm:w-auto">
+        <button id="btn-tab-hiragana" onclick="switchScript('hiragana')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-lg text-sm font-bold transition flex items-center justify-center gap-2 bg-sky-500 text-white shadow-md shadow-sky-500/25">
+          <span>あ</span>
+          <span>Hiragana (ひらがな)</span>
+        </button>
+        <button id="btn-tab-katakana" onclick="switchScript('katakana')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition flex items-center justify-center gap-2">
+          <span>ア</span>
+          <span>Katakana (カタカナ)</span>
+        </button>
+      </div>
+
+      <!-- ROW SELECTOR DROPDOWN / CHIPS -->
+      <div class="w-full sm:w-auto flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+        <label for="row-select" class="text-xs font-semibold text-slate-400 whitespace-nowrap">Pilih Baris:</label>
+        <select id="row-select" onchange="switchRow(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-semibold text-slate-200 focus:outline-none focus:border-sky-500">
+          <!-- Filled by JS -->
+        </select>
+      </div>
+    </div>
+
+    <!-- CHARACTER PICKER STRIP -->
+    <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3.5">
+      <div class="text-xs font-semibold text-slate-400 mb-2.5 flex items-center justify-between">
+        <span>PILIH HURUF UNTUK DILATIH:</span>
+        <span id="row-title-badge" class="text-sky-400 bg-sky-950/60 border border-sky-800/60 px-2 py-0.5 rounded text-[11px] font-bold">Baris A (あ行)</span>
+      </div>
+      <div id="char-chips-container" class="flex gap-2.5 overflow-x-auto pb-1 scrollbar-none">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- WORKBENCH: CANVAS (KIRI) & PANDUAN GORESAN (KANAN) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- SISI KIRI: CANVAS DRAWING STAGE -->
+      <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col items-center">
+        
+        <!-- Header Info Kanvas -->
+        <div class="w-full flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Kanvas Latihan 4 Kuadran</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="speakCurrentChar()" class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-sky-300 bg-sky-950/60 hover:bg-sky-900 border border-sky-800/60 rounded-lg transition" title="Dengarkan Pengucapan Asli">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              <span>Suara</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kanvas Stage Container -->
+        <div class="kanvas-wrapper relative w-[320px] h-[320px] sm:w-[360px] sm:h-[360px] bg-slate-950 rounded-2xl border-2 border-slate-700/80 overflow-hidden select-none touch-none">
+          
+          <!-- Layer 1: Garis Bantu 4 Kuadran (Dashed Crosshair) -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Garis Tengah Vertikal -->
+            <line x1="50%" y1="0" x2="50%" y2="100%" stroke="rgba(239, 68, 68, 0.35)" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <!-- Garis Tengah Horizontal -->
+            <line x1="0" y1="50%" x2="100%" y2="50%" stroke="rgba(239, 68, 68, 0.35)" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <!-- Border Kotak Dalam -->
+            <rect x="5%" y="5%" width="90%" height="90%" fill="none" stroke="rgba(148, 163, 184, 0.15)" stroke-width="1" stroke-dasharray="4 4"/>
+          </svg>
+
+          <!-- Layer 2: Bayangan Huruf untuk Menjiplak (Watermark Tracing) -->
+          <div id="watermark-guide" class="absolute inset-0 flex items-center justify-center font-jp font-black text-[210px] sm:text-[240px] text-slate-700/40 pointer-events-none select-none transition-opacity duration-200">
+            あ
+          </div>
+
+          <!-- Layer 3: Canvas Utama Interaktif untuk Menggambar -->
+          <canvas id="paintCanvas" class="absolute inset-0 w-full h-full cursor-crosshair z-10"></canvas>
+        </div>
+
+        <!-- TOOLBAR KONTROL DI BAWAH KANVAS -->
+        <div class="w-full mt-5 space-y-3.5">
+          
+          <!-- Baris Kontrol: Kuas & Warna -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+            
+            <!-- Pilihan Warna Tinta -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400 font-semibold">Tinta:</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setPenColor('#ffffff')" class="color-btn w-6 h-6 rounded-full bg-white ring-2 ring-sky-500 ring-offset-2 ring-offset-slate-950 transition" data-color="#ffffff" title="Putih Bersih"></button>
+                <button onclick="setPenColor('#38bdf8')" class="color-btn w-6 h-6 rounded-full bg-sky-400 hover:scale-110 transition" data-color="#38bdf8" title="Biru Neon"></button>
+                <button onclick="setPenColor('#ef4444')" class="color-btn w-6 h-6 rounded-full bg-red-500 hover:scale-110 transition" data-color="#ef4444" title="Merah Guru"></button>
+                <button onclick="setPenColor('#10b981')" class="color-btn w-6 h-6 rounded-full bg-emerald-500 hover:scale-110 transition" data-color="#10b981" title="Hijau"></button>
+              </div>
+            </div>
+
+            <!-- Ketebalan Kuas -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400 font-semibold">Kuas:</span>
+              <div class="flex items-center bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+                <button onclick="setPenSize(8)" class="size-btn px-2 py-1 text-xs font-semibold rounded text-slate-400 hover:text-white" data-size="8">Tipis</button>
+                <button onclick="setPenSize(14)" class="size-btn px-2 py-1 text-xs font-semibold rounded bg-sky-500 text-white" data-size="14">Sedang</button>
+                <button onclick="setPenSize(22)" class="size-btn px-2 py-1 text-xs font-semibold rounded text-slate-400 hover:text-white" data-size="22">Tebal</button>
+              </div>
+            </div>
+
+            <!-- Tombol Toggle Tracing -->
+            <button id="btn-toggle-trace" onclick="toggleTraceGuide()" class="text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+              <span>👁️ Bayangan: On</span>
+            </button>
+          </div>
+
+          <!-- Baris Aksi: Undo, Clear, Download -->
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="undoStroke()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 flex items-center justify-center gap-1.5 transition active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+              <span>Undo</span>
+            </button>
+            <button onclick="clearCanvas()" class="px-3 py-2 bg-red-950/40 hover:bg-red-900/50 text-red-300 text-xs font-semibold rounded-xl border border-red-800/50 flex items-center justify-center gap-1.5 transition active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              <span>Hapus</span>
+            </button>
+            <button onclick="downloadWriting()" class="px-3 py-2 bg-emerald-950/50 hover:bg-emerald-900/60 text-emerald-300 text-xs font-semibold rounded-xl border border-emerald-700/50 flex items-center justify-center gap-1.5 transition active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Simpan</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- SISI KANAN: PANDUAN URUTAN GORESAN & KOSAKATA -->
+      <div class="lg:col-span-5 space-y-4">
+        
+        <!-- Kartu Identitas Huruf & Langkah Goresan -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <div class="flex items-start justify-between pb-4 border-b border-slate-800">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Target Karakter</div>
+              <div class="flex items-baseline gap-3 mt-1">
+                <span id="detail-char" class="font-jp text-5xl font-black text-white">あ</span>
+                <div>
+                  <span id="detail-romaji" class="text-2xl font-extrabold text-sky-400 font-mono">a</span>
+                  <div id="detail-strokes" class="text-xs font-semibold text-emerald-400">3 Goresan (Strokes)</div>
+                </div>
+              </div>
+            </div>
+            <button onclick="speakCurrentChar()" class="w-12 h-12 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-400 flex items-center justify-center transition active:scale-95">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+            </button>
+          </div>
+
+          <!-- Langkah Urutan Goresan (Stroke Order Steps) -->
+          <div class="mt-4">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+              <span>📋 Urutan Menulis (Kakijun):</span>
+            </h4>
+            <div id="stroke-steps-list" class="space-y-2">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Contoh Kata (Meguro Vocabulary Reference) -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3 flex items-center justify-between">
+            <span>📖 Contoh Kosakata dengan Huruf Ini:</span>
+            <span class="text-[10px] text-slate-500">MLC Japanese</span>
+          </h4>
+          <div id="example-words-container" class="grid grid-cols-2 gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= SECTION KUIS LATIHAN MENULIS DARI PDF ================= -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 md:p-6 mt-6">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-800">
+        <div>
+          <h3 class="text-base md:text-lg font-bold text-white flex items-center gap-2">
+            <span>📝 Kuis Menulis Kosakata (Worksheet Quiz)</span>
+            <span class="text-[10px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full">Tes Mandiri</span>
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">Gabungkan huruf-huruf yang sudah dipelajari menjadi kata utuh seperti pada lembar kerja MLC.</p>
+        </div>
+        <button onclick="toggleAllQuizAnswers()" id="btn-toggle-all-quiz" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-400 text-xs font-bold rounded-xl border border-slate-700 transition">
+          Buka Semua Kunci Jawaban
+        </button>
+      </div>
+
+      <div id="quiz-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= PRINTABLE WORKSHEET VIEW (A4 MLC FORMAT) ================= -->
+  <div class="print-only max-w-4xl mx-auto p-6 bg-white text-slate-900 font-sans">
+    <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3 mb-4">
+      <div>
+        <h2 class="text-2xl font-black tracking-tight" id="print-sheet-title">HIRAGANA WRITING WORKSHEET</h2>
+        <p class="text-sm font-semibold text-slate-600">Meguro Language Center Japanese School Method · JPL1 Flashcard</p>
+      </div>
+      <div class="text-right text-xs text-slate-500">
+        <div>Name: ______________________</div>
+        <div class="mt-1">Date: ______________________</div>
+      </div>
+    </div>
+
+    <div id="print-rows-container" class="space-y-4">
+      <!-- Populated on print -->
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="no-print border-t border-slate-800/80 bg-slate-950 py-6 mt-12 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>Latihan Menulis Aksara Kana · Berdasarkan kurikulum Meguro Language Center (MLC) Tokyo</div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-slate-300 transition">Beranda</a>
+        <a href="kana.html" class="hover:text-slate-300 transition">Flashcard Kana</a>
+        <a href="print-kana.html" class="hover:text-slate-300 transition">Cetak Flashcard</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPT LOGIC ================= -->
+  <script>
+    const HIRAGANA_DATA = [{"id": "a", "name": "Baris A (あ行)", "chars": [{"char": "あ", "romaji": "a", "strokes": 3, "steps": ["① Garis horizontal atas (kiri ke kanan)", "② Garis vertikal melengkung sedikit di tengah", "③ Lingkaran loop besar dari kiri bawah melingkar ke kanan bawah"], "words": [["あか", "Aka", "Merah"], ["あお", "Ao", "Biru"], ["あさ", "Asa", "Pagi"], ["あめ", "Ame", "Hujan"]]}, {"char": "い", "romaji": "i", "strokes": 2, "steps": ["① Garis kiri melengkung dengan kail (hane) di ujung", "② Garis kanan lebih pendek melengkung ke dalam"], "words": [["いえ", "Ie", "Rumah"], ["いぬ", "Inu", "Anjing"], ["いす", "Isu", "Kursi"], ["いま", "Ima", "Sekarang"]]}, {"char": "う", "romaji": "u", "strokes": 2, "steps": ["① Titik/garis pendek miring di atas", "② Lengkungan besar seperti telinga dari kiri atas ke bawah"], "words": [["うえ", "Ue", "Atas"], ["うみ", "Umi", "Laut"], ["うた", "Uta", "Lagu"], ["うし", "Ushi", "Sapi"]]}, {"char": "え", "romaji": "e", "strokes": 2, "steps": ["① Garis titik miring pendek di atas", "② Satu tarikan garis: mendatar, turun miring, lalu melengkung bergelombang ke kanan bawah"], "words": [["えき", "Eki", "Stasiun"], ["え", "E", "Gambar / Lukisan"], ["えん", "En", "Yen"], ["えび", "Ebi", "Udang"]]}, {"char": "お", "romaji": "o", "strokes": 3, "steps": ["① Garis horizontal pendek", "② Garis vertikal turun lurus lalu melingkar besar ke kanan", "③ Titik aksen di kanan atas"], "words": [["おと", "Oto", "Suara"], ["おちゃ", "Ocha", "Teh"], ["おかね", "Okane", "Uang"], ["おとこ", "Otoko", "Laki-laki"]]}], "quiz": [{"romaji": "aka", "arti": "Merah", "kana": "あか"}, {"romaji": "ao", "arti": "Biru", "kana": "あお"}, {"romaji": "aki", "arti": "Musim gugur", "kana": "あき"}, {"romaji": "eki", "arti": "Stasiun", "kana": "えき"}, {"romaji": "ie", "arti": "Rumah", "kana": "いえ"}, {"romaji": "ue", "arti": "Atas", "kana": "うえ"}]}, {"id": "ka", "name": "Baris Ka (か行)", "chars": [{"char": "か", "romaji": "ka", "strokes": 3, "steps": ["① Garis lengkung utama dari kiri atas berbelok turun dengan kail", "② Garis vertikal sedikit miring melengkung di kiri", "③ Titik/garis pendek di kanan atas"], "words": [["かさ", "Kasa", "Payung"], ["かみ", "Kami", "Kertas"], ["かわ", "Kawa", "Sungai"], ["かき", "Kaki", "Kesemek"]]}, {"char": "き", "romaji": "ki", "strokes": 4, "steps": ["① Garis horizontal atas miring sedikit ke atas", "② Garis horizontal kedua sejajar di bawahnya", "③ Garis vertikal miring menembus keduanya dengan kail", "④ Lengkungan bawah terpisah"], "words": [["き", "Ki", "Pohon"], ["きた", "Kita", "Utara"], ["きる", "Kiru", "Memotong"], ["きせつ", "Kisetsu", "Musim"]]}, {"char": "く", "romaji": "ku", "strokes": 1, "steps": ["① Satu tarikan sudut siku lancip (menghadap ke kiri seperti tanda '<')"], "words": [["くつ", "Kutsu", "Sepatu"], ["くも", "Kumo", "Awan"], ["くち", "Kuchi", "Mulut"], ["くるま", "Kuruma", "Mobil"]]}, {"char": "け", "romaji": "ke", "strokes": 3, "steps": ["① Garis vertikal kiri dengan kail di ujung bawah", "② Garis horizontal tengah", "③ Garis vertikal kanan melengkung lembut"], "words": [["けさ", "Kesa", "Tadi pagi"], ["けむり", "Kemuri", "Asap"], ["いけ", "Ike", "Kolam"], ["けしき", "Keshiki", "Pemandangan"]]}, {"char": "こ", "romaji": "ko", "strokes": 2, "steps": ["① Garis horizontal atas dengan kail kecil", "② Garis horizontal bawah melengkung sedikit"], "words": [["こども", "Kodomo", "Anak"], ["こえ", "Koe", "Suara"], ["ここ", "Koko", "Di sini"], ["こめ", "Kome", "Beras"]]}], "quiz": [{"romaji": "kaki", "arti": "Kesemek", "kana": "かき"}, {"romaji": "kiku", "arti": "Mendengar / Krisan", "kana": "きく"}, {"romaji": "ike", "arti": "Kolam", "kana": "いけ"}, {"romaji": "koe", "arti": "Suara", "kana": "こえ"}, {"romaji": "koko", "arti": "Di sini", "kana": "ここ"}, {"romaji": "okii", "arti": "Besar", "kana": "おおきい"}]}, {"id": "sa", "name": "Baris Sa (さ行)", "chars": [{"char": "さ", "romaji": "sa", "strokes": 3, "steps": ["① Garis horizontal miring ke atas", "② Garis vertikal miring menembus dengan kail ke kiri bawah", "③ Lengkungan bawah terpisah"], "words": [["さくら", "Sakura", "Bunga Sakura"], ["さかな", "Sakana", "Ikan"], ["さむい", "Samui", "Dingin"]]}, {"char": "し", "romaji": "shi", "strokes": 1, "steps": ["① Satu tarikan garis vertikal turun lalu melengkung ke kanan seperti pancing"], "words": [["しろ", "Shiro", "Putih"], ["しお", "Shio", "Garam"], ["した", "Shita", "Bawah"]]}, {"char": "す", "romaji": "su", "strokes": 2, "steps": ["① Garis horizontal dari kiri ke kanan", "② Garis vertikal turun, membuat lingkaran loop kecil di tengah, lalu menjulur lurus ke bawah"], "words": [["すし", "Sushi", "Sushi"], ["すき", "Suki", "Suka"], ["すな", "Suna", "Pasir"]]}, {"char": "せ", "romaji": "se", "strokes": 3, "steps": ["① Garis horizontal agak panjang", "② Garis vertikal kanan turun dan berbelok ke kiri", "③ Garis vertikal kiri menembus garis horizontal"], "words": [["せかい", "Sekai", "Dunia"], ["せなか", "Senaka", "Punggung"], ["みせ", "Mise", "Toko"]]}, {"char": "そ", "romaji": "so", "strokes": 1, "steps": ["① Satu tarikan garis zigzag: garis horizontal, turun miring, lalu setengah lingkaran terbuka di bawah"], "words": [["そら", "Sora", "Langit"], ["そと", "Soto", "Luar"], ["そこ", "Soko", "Di situ"]]}], "quiz": [{"romaji": "asa", "arti": "Pagi", "kana": "あさ"}, {"romaji": "kasa", "arti": "Payung", "kana": "かさ"}, {"romaji": "shio", "arti": "Garam", "kana": "しお"}, {"romaji": "sushi", "arti": "Sushi", "kana": "すし"}, {"romaji": "soto", "arti": "Luar", "kana": "そと"}, {"romaji": "soko", "arti": "Di situ", "kana": "そこ"}]}, {"id": "ta", "name": "Baris Ta (た行)", "chars": [{"char": "た", "romaji": "ta", "strokes": 4, "steps": ["① Garis horizontal atas", "② Garis miring turun memotong garis pertama", "③ Garis horizontal pendek di kanan", "④ Garis lengkung bawah pendek"], "words": [["たべる", "Taberu", "Makan"], ["たかい", "Takai", "Tinggi / Mahal"], ["たこ", "Tako", "Gurita"]]}, {"char": "ち", "romaji": "chi", "strokes": 2, "steps": ["① Garis horizontal miring sedikit", "② Garis vertikal turun lalu melengkung membulat ke kanan bawah"], "words": [["ちず", "Chizu", "Peta"], ["ちち", "Chichi", "Ayah"], ["ちかい", "Chikai", "Dekat"]]}, {"char": "つ", "romaji": "tsu", "strokes": 1, "steps": ["① Satu tarikan garis melengkung seperti ombak besar dari kiri atas membulat ke kanan bawah"], "words": [["つき", "Tsuki", "Bulan"], ["つくえ", "Tsukue", "Meja"], ["つよい", "Tsuyoi", "Kuat"]]}, {"char": "て", "romaji": "te", "strokes": 1, "steps": ["① Satu tarikan garis: mendatar dari kiri ke kanan lalu melengkung setengah lingkaran ke kiri bawah"], "words": [["て", "Te", "Tangan"], ["てがみ", "Tegami", "Surat"], ["てんき", "Tenki", "Cuaca"]]}, {"char": "と", "romaji": "to", "strokes": 2, "steps": ["① Garis pendek miring turun", "② Lengkungan besar terbuka seperti huruf C"], "words": [["とり", "Tori", "Burung"], ["とけい", "Tokei", "Jam"], ["ともだち", "Tomodachi", "Teman"]]}], "quiz": [{"romaji": "shita", "arti": "Bawah", "kana": "した"}, {"romaji": "tokei", "arti": "Jam", "kana": "とけい"}, {"romaji": "chikatetsu", "arti": "Kereta bawah tanah", "kana": "ちかてつ"}, {"romaji": "tsukue", "arti": "Meja", "kana": "つくえ"}, {"romaji": "uta", "arti": "Lagu", "kana": "うた"}, {"romaji": "kutsu", "arti": "Sepatu", "kana": "くつ"}]}, {"id": "na", "name": "Baris Na (な行)", "chars": [{"char": "な", "romaji": "na", "strokes": 4, "steps": ["① Garis horizontal", "② Garis miring turun", "③ Titik pendek di kanan atas", "④ Garis vertikal turun dengan lingkaran simpul kecil"], "words": [["なつ", "Natsu", "Musim panas"], ["なまえ", "Namae", "Nama"], ["なか", "Naka", "Dalam"]]}, {"char": "に", "romaji": "ni", "strokes": 3, "steps": ["① Garis vertikal kiri dengan kail", "② Garis horizontal atas", "③ Garis horizontal bawah"], "words": [["にほん", "Nihon", "Jepang"], ["にく", "Niku", "Daging"], ["にじ", "Niji", "Pelangi"]]}, {"char": "ぬ", "romaji": "nu", "strokes": 2, "steps": ["① Garis miring turun dari kiri ke kanan", "② Garis melengkung melingkar besar dengan simpul loop di ujung kanan"], "words": [["ぬの", "Nuno", "Kain"], ["いぬ", "Inu", "Anjing"], ["ぬる", "Nuru", "Mengecat"]]}, {"char": "ね", "romaji": "ne", "strokes": 2, "steps": ["① Garis vertikal lurus kiri", "② Garis zigzag horizontal lalu loop simpul di ujung kanan"], "words": [["ねこ", "Neko", "Kucing"], ["ねる", "Neru", "Tidur"], ["ねつ", "Netsu", "Demam"]]}, {"char": "の", "romaji": "no", "strokes": 1, "steps": ["① Satu tarikan garis spiral melingkar dari tengah ke kiri bawah lalu membulat penuh ke kanan"], "words": [["のむ", "Nomu", "Minum"], ["のり", "Nori", "Rumput laut"], ["のど", "Nodo", "Tenggorokan"]]}], "quiz": [{"romaji": "inu", "arti": "Anjing", "kana": "いぬ"}, {"romaji": "neko", "arti": "Kucing", "kana": "ねこ"}, {"romaji": "sakana", "arti": "Ikan", "kana": "さかな"}, {"romaji": "kuni", "arti": "Negara", "kana": "くに"}, {"romaji": "natsu", "arti": "Musim panas", "kana": "なつ"}, {"romaji": "okane", "arti": "Uang", "kana": "おかね"}]}, {"id": "ha", "name": "Baris Ha (は行)", "chars": [{"char": "は", "romaji": "ha", "strokes": 3, "steps": ["① Garis vertikal kiri dengan kail", "② Garis horizontal pendek", "③ Garis vertikal turun lalu melingkar membuat simpul di bawah"], "words": [["はな", "Hana", "Bunga"], ["はる", "Haru", "Musim semi"], ["はい", "Hai", "Ya"]]}, {"char": "ひ", "romaji": "hi", "strokes": 1, "steps": ["① Satu tarikan garis: mendatar pendek, turun melengkung seperti huruf U, lalu turun ke kanan"], "words": [["ひと", "Hito", "Orang"], ["ひ", "Hi", "Api / Matahari"], ["ひだり", "Hidari", "Kiri"]]}, {"char": "ふ", "romaji": "fu", "strokes": 4, "steps": ["① Titik atas", "② Garis tengah melengkung", "③ Titik kiri", "④ Titik kanan"], "words": [["ふゆ", "Fuyu", "Musim dingin"], ["ふね", "Fune", "Kapal"], ["ふじさん", "Fujisan", "Gunung Fuji"]]}, {"char": "へ", "romaji": "he", "strokes": 1, "steps": ["① Satu tarikan garis segitiga atap: naik miring pendek lalu turun panjang ke kanan"], "words": [["へや", "Heya", "Kamar"], ["へび", "Hebi", "Ular"], ["へた", "Heta", "Tidak pandai"]]}, {"char": "ほ", "romaji": "ho", "strokes": 4, "steps": ["① Garis vertikal kiri", "② Garis horizontal atas", "③ Garis horizontal bawah", "④ Garis vertikal menembus garis bawah dan melingkar membuat simpul"], "words": [["ほし", "Hoshi", "Bintang"], ["ほん", "Hon", "Buku"], ["ほね", "Hone", "Tulang"]]}], "quiz": [{"romaji": "hana", "arti": "Bunga / Hidung", "kana": "はな"}, {"romaji": "hito", "arti": "Orang", "kana": "ひと"}, {"romaji": "fune", "arti": "Kapal laut", "kana": "ふね"}, {"romaji": "heya", "arti": "Kamar", "kana": "へや"}, {"romaji": "hoshi", "arti": "Bintang", "kana": "ほし"}, {"romaji": "fuyu", "arti": "Musim dingin", "kana": "ふゆ"}]}, {"id": "ma", "name": "Baris Ma (ま行)", "chars": [{"char": "ま", "romaji": "ma", "strokes": 3, "steps": ["① Garis horizontal atas lebih panjang", "② Garis horizontal kedua sejajar", "③ Garis vertikal menembus keduanya dan melingkar loop di bawah"], "words": [["まど", "Mado", "Jendela"], ["まち", "Machi", "Kota"], ["まえ", "Mae", "Depan"]]}, {"char": "み", "romaji": "mi", "strokes": 2, "steps": ["① Garis horizontal miring turun, berputar loop lalu mendatar ke kanan", "② Garis miring melengkung memotong di kanan"], "words": [["みず", "Mizu", "Air"], ["みみ", "Mimi", "Telinga"], ["みち", "Michi", "Jalan"]]}, {"char": "む", "romaji": "mu", "strokes": 3, "steps": ["① Garis horizontal pendek", "② Garis vertikal turun, berputar loop lalu melengkung naik ke kanan", "③ Titik aksen di kanan atas"], "words": [["むし", "Mushi", "Serangga"], ["むら", "Mura", "Desa"], ["むね", "Mune", "Dada"]]}, {"char": "め", "romaji": "me", "strokes": 2, "steps": ["① Garis miring sedikit melengkung dari kiri atas ke kanan bawah", "② Lengkungan besar menyilang dan memutar setengah lingkaran"], "words": [["め", "Me", "Mata"], ["あめ", "Ame", "Hujan"], ["めがね", "Megane", "Kacamata"]]}, {"char": "も", "romaji": "mo", "strokes": 3, "steps": ["① Satu tarikan seperti kail pancing (vertikal turun lalu melengkung ke atas)", "② Garis horizontal atas memotong kail", "③ Garis horizontal bawah sejajar"], "words": [["もり", "Mori", "Hutan"], ["もも", "Momo", "Persik"], ["もの", "Mono", "Benda"]]}], "quiz": [{"romaji": "machi", "arti": "Kota", "kana": "まち"}, {"romaji": "mizu", "arti": "Air", "kana": "みず"}, {"romaji": "michi", "arti": "Jalan", "kana": "みち"}, {"romaji": "momo", "arti": "Buah persik", "kana": "もも"}, {"romaji": "atama", "arti": "Kepala", "kana": "あたま"}, {"romaji": "yasumi", "arti": "Libur / Istirahat", "kana": "やすみ"}]}, {"id": "ya_ra_wa", "name": "Baris Ya, Ra, Wa, N (や・ら・わ・ん行)", "chars": [{"char": "や", "romaji": "ya", "strokes": 3, "steps": ["① Lengkungan utama dari kiri atas berbelok melengkung turun", "② Titik kecil di kiri atas", "③ Garis miring lurus menyilang"], "words": [["やま", "Yama", "Gunung"], ["やすみ", "Yasumi", "Libur"], ["やさい", "Yasai", "Sayuran"]]}, {"char": "ゆ", "romaji": "yu", "strokes": 2, "steps": ["① Garis vertikal turun, memutar membulat ke kanan atas", "② Garis vertikal panjang memotong dari atas ke bawah"], "words": [["ゆき", "Yuki", "Salju"], ["ゆめ", "Yume", "Mimpi"], ["ゆび", "Yubi", "Jari"]]}, {"char": "よ", "romaji": "yo", "strokes": 2, "steps": ["① Garis horizontal pendek", "② Garis vertikal turun memotong dan melingkar membuat loop di bawah"], "words": [["よる", "Yoru", "Malam"], ["よむ", "Yomu", "Membaca"], ["よこ", "Yoko", "Samping"]]}, {"char": "ら", "romaji": "ra", "strokes": 2, "steps": ["① Titik/garis pendek di atas", "② Lengkungan bulat terbuka di bawah"], "words": [["らいげつ", "Raigetsu", "Bulan depan"], ["さくら", "Sakura", "Sakura"], ["そら", "Sora", "Langit"]]}, {"char": "り", "romaji": "ri", "strokes": 2, "steps": ["① Garis vertikal kiri pendek dengan kail", "② Garis vertikal kanan panjang melengkung lembut"], "words": [["りんご", "Ringo", "Apel"], ["とり", "Tori", "Burung"], ["もり", "Mori", "Hutan"]]}, {"char": "る", "romaji": "ru", "strokes": 1, "steps": ["① Satu tarikan: mendatar, turun miring, lalu setengah lingkaran dengan loop kecil di ujung"], "words": [["くるま", "Kuruma", "Mobil"], ["はる", "Haru", "Musim semi"], ["よる", "Yoru", "Malam"]]}, {"char": "れ", "romaji": "re", "strokes": 2, "steps": ["① Garis vertikal lurus kiri", "② Garis zigzag horizontal lalu melengkung ke luar kanan"], "words": [["れいぞうこ", "Reizouko", "Kulkas"], ["これ", "Kore", "Ini"], ["きれいに", "Kirei", "Cantik/Bersih"]]}, {"char": "ろ", "romaji": "ro", "strokes": 1, "steps": ["① Satu tarikan mirip angka 3 (tanpa loop di ujungnya)"], "words": [["しろ", "Shiro", "Putih"], ["くろ", "Kuro", "Hitam"], ["ふろ", "Furo", "Bak mandi"]]}, {"char": "わ", "romaji": "wa", "strokes": 2, "steps": ["① Garis vertikal lurus kiri", "② Garis zigzag lalu melengkung membulat mulus ke kanan (tanpa loop)"], "words": [["わたし", "Watashi", "Saya"], ["かわ", "Kawa", "Sungai"], ["わらう", "Warau", "Tertawa"]]}, {"char": "を", "romaji": "wo", "strokes": 3, "steps": ["① Garis horizontal pendek", "② Garis vertikal miring memotong lalu berbelok horizontal", "③ Lengkungan setengah lingkaran memotong"], "words": [["ほんをよむ", "Hon o yomu", "Membaca"], ["みずをのむ", "Mizu o nomu", "Minum"]]}, {"char": "ん", "romaji": "n", "strokes": 1, "steps": ["① Satu tarikan menyerupai huruf 'n' cetak miring dengan lengkungan halus"], "words": [["ほん", "Hon", "Buku"], ["にほん", "Nihon", "Jepang"], ["てんき", "Tenki", "Cuaca"]]}], "quiz": [{"romaji": "yama", "arti": "Gunung", "kana": "やま"}, {"romaji": "tori", "arti": "Burung", "kana": "とり"}, {"romaji": "watashi", "arti": "Saya", "kana": "わたし"}, {"romaji": "nihon", "arti": "Jepang", "kana": "にほん"}, {"romaji": "kuruma", "arti": "Mobil", "kana": "くるま"}, {"romaji": "hon", "arti": "Buku", "kana": "ほん"}]}];
+    const KATAKANA_DATA = [{"id": "k_a", "name": "Baris A (ア行)", "chars": [{"char": "ア", "romaji": "a", "strokes": 2, "steps": ["① Garis horizontal berbelok miring ke kiri bawah", "② Garis melengkung lembut ke kiri bawah"], "words": [["アイス", "Aisu", "Es krim"], ["アメリカ", "Amerika", "Amerika"]]}, {"char": "イ", "romaji": "i", "strokes": 2, "steps": ["① Garis miring turun dari kanan atas ke kiri bawah", "② Garis vertikal lurus ke bawah"], "words": [["イギリス", "Igirisu", "Inggris"], ["インド", "Indo", "India"]]}, {"char": "ウ", "romaji": "u", "strokes": 3, "steps": ["① Titik atas vertikal pendek", "② Titik kiri pendek", "③ Garis horizontal berbelok miring ke kiri bawah"], "words": [["ウエブ", "Uebu", "Web"], ["ウイスキー", "Uisukii", "Wiski"]]}, {"char": "エ", "romaji": "e", "strokes": 3, "steps": ["① Garis horizontal atas", "② Garis vertikal tengah", "③ Garis horizontal bawah lebih panjang (mirip huruf I kapital)"], "words": [["エレベーター", "Erebeetaa", "Lift"], ["エアコン", "Eakon", "AC"]]}, {"char": "オ", "romaji": "o", "strokes": 3, "steps": ["① Garis horizontal atas", "② Garis vertikal dengan kail di bawah", "③ Garis miring menyilang dari sudut kiri"], "words": [["オレンジ", "Orenji", "Jeruk"], ["オフィス", "Ofisu", "Kantor"]]}], "quiz": [{"romaji": "eakon", "arti": "AC (Air conditioner)", "kana": "エアコン"}, {"romaji": "aisu", "arti": "Es (Ice)", "kana": "アイス"}, {"romaji": "orenji", "arti": "Jeruk (Orange)", "kana": "オレンジ"}]}, {"id": "k_ka", "name": "Baris Ka (カ行)", "chars": [{"char": "カ", "romaji": "ka", "strokes": 2, "steps": ["① Garis horizontal berbelok ke kiri bawah dengan kail", "② Garis miring melengkung di kiri"], "words": [["カメラ", "Kamera", "Kamera"], ["カード", "Kaado", "Kartu"]]}, {"char": "キ", "romaji": "ki", "strokes": 3, "steps": ["① Garis horizontal atas", "② Garis horizontal bawah sejajar", "③ Garis miring memotong keduanya"], "words": [["キー", "Kii", "Kunci"], ["キロ", "Kiro", "Kilo"]]}, {"char": "ク", "romaji": "ku", "strokes": 2, "steps": ["① Garis miring pendek di kiri", "② Garis horizontal berbelok melengkung panjang ke kiri bawah"], "words": [["クラス", "Kurasu", "Kelas"], ["クッキー", "Kukkii", "Kue kering"]]}, {"char": "ケ", "romaji": "ke", "strokes": 3, "steps": ["① Garis miring kiri", "② Garis horizontal tengah", "③ Garis melengkung panjang menyilang"], "words": [["ケーキ", "Keeki", "Kue bolu"], ["ケース", "Keesu", "Kotak/Case"]]}, {"char": "コ", "romaji": "ko", "strokes": 2, "steps": ["① Garis horizontal atas berbelok vertikal ke bawah", "② Garis horizontal bawah menutup"], "words": [["コーヒー", "Koohii", "Kopi"], ["コイン", "Koin", "Koin"]]}], "quiz": [{"romaji": "kamera", "arti": "Kamera", "kana": "カメラ"}, {"romaji": "keeki", "arti": "Kue tart", "kana": "ケーキ"}, {"romaji": "koohii", "arti": "Kopi", "kana": "コーヒー"}]}, {"id": "k_sa_ta", "name": "Baris Sa & Ta (サ・タ行)", "chars": [{"char": "サ", "romaji": "sa", "strokes": 3, "steps": ["① Garis horizontal", "② Garis vertikal kiri pendek", "③ Garis vertikal kanan panjang melengkung"], "words": [["サラダ", "Sarada", "Salad"], ["サイン", "Sain", "Tanda tangan"]]}, {"char": "シ", "romaji": "shi", "strokes": 3, "steps": ["① Titik atas mendatar", "② Titik tengah mendatar", "③ Sapuan miring dari KIRI BAWAH melesat ke KANAN ATAS"], "words": [["シャツ", "Shatsu", "Kemeja"], ["タクシー", "Takushii", "Taksi"]]}, {"char": "ス", "romaji": "su", "strokes": 2, "steps": ["① Garis horizontal berbelok miring ke kiri bawah", "② Garis miring ke kanan bawah"], "words": [["スポーツ", "Supootsu", "Olahraga"], ["スーパー", "Suupaa", "Supermarket"]]}, {"char": "セ", "romaji": "se", "strokes": 2, "steps": ["① Garis horizontal berbelok vertikal dengan kail", "② Garis vertikal kanan memotong horizontal"], "words": [["セーター", "Seetaa", "Sweter"], ["センター", "Sentaa", "Pusat"]]}, {"char": "ソ", "romaji": "so", "strokes": 2, "steps": ["① Titik miring atas mengarah ke bawah", "② Sapuan dari KANAN ATAS meluncur ke KIRI BAWAH (tegak lurus)"], "words": [["ソース", "Soosu", "Saus"], ["ソファ", "Sofa", "Sofa"]]}, {"char": "タ", "romaji": "ta", "strokes": 3, "steps": ["① Garis miring pendek", "② Garis horizontal berbelok melengkung ke kiri bawah", "③ Garis titik/miring di dalam"], "words": [["タクシー", "Takushii", "Taksi"], ["タオル", "Taoru", "Handuk"]]}, {"char": "チ", "romaji": "chi", "strokes": 3, "steps": ["① Garis miring atas", "② Garis horizontal tengah", "③ Lengkungan memutar di kanan"], "words": [["チーズ", "Chiizu", "Keju"], ["チケット", "Chiketto", "Tiket"]]}, {"char": "ツ", "romaji": "tsu", "strokes": 3, "steps": ["① Titik kiri berdiri vertikal", "② Titik kanan berdiri vertikal", "③ Sapuan dari KANAN ATAS meluncur tajam ke KIRI BAWAH (tegak vertikal)"], "words": [["ツアー", "Tsuaa", "Tur"], ["スーツ", "Suutsu", "Jas"]]}, {"char": "テ", "romaji": "te", "strokes": 3, "steps": ["① Garis horizontal atas", "② Garis horizontal tengah", "③ Garis lengkung turun ke kiri"], "words": [["テレビ", "Terebi", "Televisi"], ["テスト", "Tesuto", "Ujian"]]}, {"char": "ト", "romaji": "to", "strokes": 2, "steps": ["① Garis vertikal lurus ke bawah", "② Garis miring pendek di sebelah kanan"], "words": [["トイレ", "Toire", "Toilet"], ["トマト", "Tomato", "Tomat"]]}], "quiz": [{"romaji": "terebi", "arti": "Televisi", "kana": "テレビ"}, {"romaji": "toire", "arti": "Toilet", "kana": "トイレ"}, {"romaji": "takushii", "arti": "Taksi", "kana": "タクシー"}, {"romaji": "tesuto", "arti": "Ujian / Test", "kana": "テスト"}]}, {"id": "k_special", "name": "Tes Khusus: シ vs ツ & ソ vs ン", "chars": [{"char": "シ", "romaji": "shi", "strokes": 3, "steps": ["① Titik atas mendatar", "② Titik tengah sejajar mendatar", "③ Sapuan dari KIRI BAWAH meluncur ke KANAN ATAS (lebih mendatar/horizontal)"], "words": [["シャツ", "Shatsu", "Kemeja"], ["タクシー", "Takushii", "Taksi"]]}, {"char": "ツ", "romaji": "tsu", "strokes": 3, "steps": ["① Titik kiri berdiri vertikal", "② Titik kanan berdiri vertikal", "③ Sapuan dari KANAN ATAS meluncur ke KIRI BAWAH (lebih tegak vertikal)"], "words": [["ツアー", "Tsuaa", "Tur"], ["スーツ", "Suutsu", "Jas"]]}, {"char": "ソ", "romaji": "so", "strokes": 2, "steps": ["① Titik miring atas mengarah ke bawah", "② Sapuan dari KANAN ATAS meluncur ke KIRI BAWAH (tegak lurus vertikal)"], "words": [["ソース", "Soosu", "Saus"], ["ソフト", "Sofuto", "Software"]]}, {"char": "ン", "romaji": "n", "strokes": 2, "steps": ["① Titik miring mendatar", "② Sapuan dari KIRI BAWAH meluncur melesat ke KANAN ATAS (mendatar horizontal)"], "words": [["パン", "Pan", "Roti"], ["ペン", "Pen", "Pulpen"]]}], "quiz": [{"romaji": "takushii", "arti": "Taksi (pakai シ)", "kana": "タクシー"}, {"romaji": "shatsu", "arti": "Kemeja (pakai シ dan ツ)", "kana": "シャツ"}, {"romaji": "pan", "arti": "Roti (pakai ン)", "kana": "パン"}, {"romaji": "soosu", "arti": "Saus (pakai ソ)", "kana": "ソース"}]}, {"id": "k_na_ha_ma", "name": "Baris Na, Ha, Ma, Ya, Ra, Wa (ナ・ハ・マ・ラ行)", "chars": [{"char": "ナ", "romaji": "na", "strokes": 2, "steps": ["① Garis horizontal", "② Garis melengkung turun ke kiri"], "words": [["ナイフ", "Naifu", "Pisau"]]}, {"char": "ニ", "romaji": "ni", "strokes": 2, "steps": ["① Garis horizontal atas", "② Garis horizontal bawah lebih panjang"], "words": [["ニュース", "Nyuusu", "Berita"]]}, {"char": "ハ", "romaji": "ha", "strokes": 2, "steps": ["① Garis miring kiri", "② Garis miring kanan"], "words": [["ハンバーガー", "Hanbaagaa", "Hamburger"]]}, {"char": "マ", "romaji": "ma", "strokes": 2, "steps": ["① Garis horizontal berbelok miring ke kiri bawah", "② Garis titik/miring di kanan"], "words": [["マスク", "Masuku", "Masker"]]}, {"char": "ラ", "romaji": "ra", "strokes": 2, "steps": ["① Garis horizontal pendek atas", "② Sudut siku melengkung ke kiri bawah"], "words": [["ラジオ", "Rajio", "Radio"]]}, {"char": "ロ", "romaji": "ro", "strokes": 3, "steps": ["① Garis vertikal kiri", "② Sudut siku atas ke kanan lalu turun", "③ Garis horizontal bawah menutup kotak"], "words": [["ロシア", "Roshia", "Rusia"]]}, {"char": "ワ", "romaji": "wa", "strokes": 2, "steps": ["① Garis vertikal kiri pendek", "② Garis horizontal berbelok melengkung ke kiri bawah"], "words": [["ワイン", "Wain", "Anggur (Wine)"]]}], "quiz": [{"romaji": "rajio", "arti": "Radio", "kana": "ラジオ"}, {"romaji": "naifu", "arti": "Pisau", "kana": "ナイフ"}, {"romaji": "wain", "arti": "Anggur (Wine)", "kana": "ワイン"}]}];
+
+    let currentScript = 'hiragana'; // 'hiragana' | 'katakana'
+    let currentRowId = 'a';
+    let currentCharIndex = 0;
+    let showTrace = true;
+    let penColor = '#ffffff';
+    let penSize = 14;
+
+    // Canvas state & history
+    const canvas = document.getElementById('paintCanvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+    let lastX = 0;
+    let lastY = 0;
+    let strokeHistory = [];
+
+    // Initialize Canvas Resolution (High DPI / Retina)
+    function initCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 2;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      saveCanvasState();
+    }
+
+    function saveCanvasState() {
+      if (strokeHistory.length > 25) strokeHistory.shift();
+      strokeHistory.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+    }
+
+    function undoStroke() {
+      if (strokeHistory.length > 1) {
+        strokeHistory.pop(); // remove current
+        const prevState = strokeHistory[strokeHistory.length - 1];
+        ctx.putImageData(prevState, 0, 0);
+      } else if (strokeHistory.length === 1) {
+        clearCanvas();
+      }
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      strokeHistory = [];
+      saveCanvasState();
+    }
+
+    // Drawing Events (Mouse + Touch)
+    function getCanvasCoordinates(e) {
+      const rect = canvas.getBoundingClientRect();
+      let clientX, clientY;
+      if (e.touches && e.touches.length > 0) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      } else {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      }
+      return [clientX - rect.left, clientY - rect.top];
+    }
+
+    function startDrawing(e) {
+      e.preventDefault();
+      isDrawing = true;
+      const [x, y] = getCanvasCoordinates(e);
+      lastX = x;
+      lastY = y;
+      ctx.beginPath();
+      ctx.arc(x, y, penSize / 4, 0, Math.PI * 2);
+      ctx.fillStyle = penColor;
+      ctx.fill();
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const [x, y] = getCanvasCoordinates(e);
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = penColor;
+      ctx.lineWidth = penSize;
+      ctx.stroke();
+      lastX = x;
+      lastY = y;
+    }
+
+    function stopDrawing(e) {
+      if (isDrawing) {
+        isDrawing = false;
+        saveCanvasState();
+      }
+    }
+
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    window.addEventListener('mouseup', stopDrawing);
+
+    canvas.addEventListener('touchstart', startDrawing, { passive: false });
+    canvas.addEventListener('touchmove', draw, { passive: false });
+    window.addEventListener('touchend', stopDrawing);
+
+    // Pen Tools
+    function setPenColor(color) {
+      penColor = color;
+      document.querySelectorAll('.color-btn').forEach(btn => {
+        if (btn.dataset.color === color) {
+          btn.classList.add('ring-2', 'ring-sky-500', 'ring-offset-2', 'ring-offset-slate-950');
+        } else {
+          btn.classList.remove('ring-2', 'ring-sky-500', 'ring-offset-2', 'ring-offset-slate-950');
+        }
+      });
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        if (parseInt(btn.dataset.size) === size) {
+          btn.className = 'size-btn px-2 py-1 text-xs font-semibold rounded bg-sky-500 text-white';
+        } else {
+          btn.className = 'size-btn px-2 py-1 text-xs font-semibold rounded text-slate-400 hover:text-white';
+        }
+      });
+    }
+
+    function toggleTraceGuide() {
+      showTrace = !showTrace;
+      const el = document.getElementById('watermark-guide');
+      const btn = document.getElementById('btn-toggle-trace');
+      if (showTrace) {
+        el.style.opacity = '0.35';
+        btn.innerHTML = '<span>👁️ Bayangan: On</span>';
+      } else {
+        el.style.opacity = '0';
+        btn.innerHTML = '<span>🙈 Bayangan: Off</span>';
+      }
+    }
+
+    function downloadWriting() {
+      const link = document.createElement('a');
+      const char = getCurrentChar().char;
+      link.download = `latihan_menulis_${char}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // Audio native pronunciation
+    function speakWord(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ja-JP';
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function speakCurrentChar() {
+      const c = getCurrentChar();
+      if (c) speakWord(c.char);
+    }
+
+    // Data Access Helpers
+    function getActiveDataset() {
+      return currentScript === 'hiragana' ? HIRAGANA_DATA : KATAKANA_DATA;
+    }
+
+    function getCurrentRow() {
+      const ds = getActiveDataset();
+      return ds.find(r => r.id === currentRowId) || ds[0];
+    }
+
+    function getCurrentChar() {
+      const row = getCurrentRow();
+      return row.chars[currentCharIndex] || row.chars[0];
+    }
+
+    // Switch Script (Hiragana / Katakana)
+    function switchScript(script) {
+      currentScript = script;
+      const btnH = document.getElementById('btn-tab-hiragana');
+      const btnK = document.getElementById('btn-tab-katakana');
+      if (script === 'hiragana') {
+        btnH.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-lg text-sm font-bold transition flex items-center justify-center gap-2 bg-sky-500 text-white shadow-md shadow-sky-500/25';
+        btnK.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition flex items-center justify-center gap-2';
+        currentRowId = 'a';
+      } else {
+        btnK.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-lg text-sm font-bold transition flex items-center justify-center gap-2 bg-sky-500 text-white shadow-md shadow-sky-500/25';
+        btnH.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition flex items-center justify-center gap-2';
+        currentRowId = 'k_a';
+      }
+      currentCharIndex = 0;
+      renderRowSelector();
+      renderCharacterChips();
+      renderActiveCharacter();
+      renderQuizSection();
+      clearCanvas();
+    }
+
+    function switchRow(rowId) {
+      currentRowId = rowId;
+      currentCharIndex = 0;
+      renderCharacterChips();
+      renderActiveCharacter();
+      renderQuizSection();
+      clearCanvas();
+    }
+
+    function selectCharacter(index) {
+      currentCharIndex = index;
+      renderCharacterChips();
+      renderActiveCharacter();
+      clearCanvas();
+    }
+
+    // Render Row Dropdown
+    function renderRowSelector() {
+      const ds = getActiveDataset();
+      const sel = document.getElementById('row-select');
+      sel.innerHTML = ds.map(r => `<option value="${r.id}" ${r.id === currentRowId ? 'selected' : ''}>${r.name}</option>`).join('');
+    }
+
+    // Render Character Chips
+    function renderCharacterChips() {
+      const row = getCurrentRow();
+      document.getElementById('row-title-badge').textContent = row.name;
+      const container = document.getElementById('char-chips-container');
+      container.innerHTML = row.chars.map((c, idx) => {
+        const isSelected = idx === currentCharIndex;
+        return `
+          <button onclick="selectCharacter(${idx})" class="flex-shrink-0 px-4 py-2.5 rounded-xl border transition flex flex-col items-center min-w-[64px] ${
+            isSelected 
+              ? 'bg-sky-500 border-sky-400 text-white shadow-lg shadow-sky-500/30 ring-2 ring-sky-400/50' 
+              : 'bg-slate-950/80 hover:bg-slate-800 border-slate-800 text-slate-300'
+          }">
+            <span class="font-jp text-2xl font-bold leading-none">${c.char}</span>
+            <span class="text-[11px] font-mono mt-1 opacity-80">${c.romaji}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Render Active Character Workbench Details
+    function renderActiveCharacter() {
+      const c = getCurrentChar();
+      document.getElementById('watermark-guide').textContent = c.char;
+      document.getElementById('detail-char').textContent = c.char;
+      document.getElementById('detail-romaji').textContent = c.romaji;
+      document.getElementById('detail-strokes').textContent = `${c.strokes} Goresan (Strokes)`;
+
+      // Steps list
+      const stepsContainer = document.getElementById('stroke-steps-list');
+      stepsContainer.innerHTML = c.steps.map(step => `
+        <div class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-950/60 border border-slate-800/80 text-xs text-slate-300">
+          <span class="text-sky-400 font-bold shrink-0">${step.slice(0, 1)}</span>
+          <span class="leading-relaxed">${step.slice(1).trim()}</span>
+        </div>
+      `).join('');
+
+      // Example Words
+      const wordsContainer = document.getElementById('example-words-container');
+      wordsContainer.innerHTML = c.words.map(([kana, romaji, arti]) => `
+        <div onclick="speakWord('${kana}')" class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-slate-700 transition cursor-pointer group">
+          <div class="flex items-center justify-between">
+            <span class="font-jp text-lg font-bold text-white group-hover:text-sky-400 transition">${kana}</span>
+            <span class="text-[10px] text-slate-500 group-hover:text-slate-300">🔊</span>
+          </div>
+          <div class="text-[11px] font-mono text-sky-400 font-medium">${romaji}</div>
+          <div class="text-xs text-slate-400 truncate mt-0.5">${arti}</div>
+        </div>
+      `).join('');
+    }
+
+    // Render Quiz Section
+    function renderQuizSection() {
+      const row = getCurrentRow();
+      const grid = document.getElementById('quiz-cards-grid');
+      if (!row.quiz || row.quiz.length === 0) {
+        grid.innerHTML = '<p class="text-xs text-slate-500 col-span-3">Tidak ada kuis khusus untuk baris ini.</p>';
+        return;
+      }
+      grid.innerHTML = row.quiz.map((q, idx) => `
+        <div class="bg-slate-950/80 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-sky-400 bg-sky-950/50 border border-sky-800/50 px-2 py-0.5 rounded">${q.romaji}</span>
+              <span class="text-[10px] text-slate-500">Soal #${idx + 1}</span>
+            </div>
+            <div class="text-sm font-semibold text-slate-200 mt-2">${q.arti}</div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
+            <div id="quiz-ans-${idx}" class="font-jp text-xl font-black text-emerald-400 hidden">${q.kana}</div>
+            <button onclick="toggleQuizAnswer(${idx})" id="quiz-btn-${idx}" class="text-xs font-bold text-slate-400 hover:text-white bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700 transition">
+              Buka Jawaban
+            </button>
+            <button onclick="speakWord('${q.kana}')" class="text-xs text-slate-400 hover:text-sky-400 p-1 rounded" title="Dengar Suara">
+              🔊
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleQuizAnswer(idx) {
+      const ansEl = document.getElementById(`quiz-ans-${idx}`);
+      const btnEl = document.getElementById(`quiz-btn-${idx}`);
+      if (ansEl.classList.contains('hidden')) {
+        ansEl.classList.remove('hidden');
+        btnEl.textContent = 'Tutup';
+        btnEl.classList.add('text-emerald-400');
+      } else {
+        ansEl.classList.add('hidden');
+        btnEl.textContent = 'Buka Jawaban';
+        btnEl.classList.remove('text-emerald-400');
+      }
+    }
+
+    let allQuizOpen = false;
+    function toggleAllQuizAnswers() {
+      allQuizOpen = !allQuizOpen;
+      const row = getCurrentRow();
+      row.quiz.forEach((_, idx) => {
+        const ansEl = document.getElementById(`quiz-ans-${idx}`);
+        const btnEl = document.getElementById(`quiz-btn-${idx}`);
+        if (allQuizOpen) {
+          ansEl.classList.remove('hidden');
+          btnEl.textContent = 'Tutup';
+          btnEl.classList.add('text-emerald-400');
+        } else {
+          ansEl.classList.add('hidden');
+          btnEl.textContent = 'Buka Jawaban';
+          btnEl.classList.remove('text-emerald-400');
+        }
+      });
+      document.getElementById('btn-toggle-all-quiz').textContent = allQuizOpen ? 'Tutup Semua Kunci Jawaban' : 'Buka Semua Kunci Jawaban';
+    }
+
+    // Prepare Printable Worksheet
+    window.onbeforeprint = function() {
+      const row = getCurrentRow();
+      document.getElementById('print-sheet-title').textContent = `${currentScript.toUpperCase()} - ${row.name} WORKSHEET`;
+      const container = document.getElementById('print-rows-container');
+      container.innerHTML = row.chars.map(c => `
+        <div class="border border-slate-300 rounded-lg p-2.5 flex items-center gap-3">
+          <!-- Master Box with Stroke -->
+          <div class="w-16 h-16 border-2 border-slate-800 rounded flex flex-col items-center justify-center bg-slate-50 shrink-0">
+            <span class="font-jp text-3xl font-black">${c.char}</span>
+            <span class="text-[9px] font-mono font-bold">${c.romaji} (${c.strokes}s)</span>
+          </div>
+          <!-- Tracing Box 1 -->
+          <div class="w-16 h-16 border border-dashed border-slate-400 rounded flex items-center justify-center font-jp text-3xl text-slate-300 font-light shrink-0">
+            ${c.char}
+          </div>
+          <!-- Tracing Box 2 -->
+          <div class="w-16 h-16 border border-dashed border-slate-400 rounded flex items-center justify-center font-jp text-3xl text-slate-200 font-light shrink-0">
+            ${c.char}
+          </div>
+          <!-- Blank Practice Boxes (4 Kuadran) -->
+          <div class="w-16 h-16 border border-slate-400 rounded relative shrink-0">
+            <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-slate-300"></div>
+            <div class="absolute inset-y-0 left-1/2 border-l border-dashed border-slate-300"></div>
+          </div>
+          <div class="w-16 h-16 border border-slate-400 rounded relative shrink-0">
+            <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-slate-300"></div>
+            <div class="absolute inset-y-0 left-1/2 border-l border-dashed border-slate-300"></div>
+          </div>
+          <div class="w-16 h-16 border border-slate-400 rounded relative shrink-0">
+            <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-slate-300"></div>
+            <div class="absolute inset-y-0 left-1/2 border-l border-dashed border-slate-300"></div>
+          </div>
+          <!-- Stroke Guide Notes -->
+          <div class="text-[11px] text-slate-600 pl-2 leading-tight flex-1">
+            ${c.steps.map(s => `<div>${s}</div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    };
+
+    // Window Load
+    window.addEventListener('load', () => {
+      initCanvas();
+      renderRowSelector();
+      renderCharacterChips();
+      renderActiveCharacter();
+      renderQuizSection();
+    });
+
+    window.addEventListener('resize', () => {
+      // Keep canvas drawing state intact across window resizes
+    });
+  </script>
+</body>
+</html>
