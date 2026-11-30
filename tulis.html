@@ -7,12 +7,12 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&family=Shippori+Mincho:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #0b0f19;
-      color: #0f172a;
+      background-color: #FAF7F2;
+      color: #1F2321;
     }
     .font-klee {
       font-family: 'Klee One', cursive;
@@ -20,11 +20,15 @@
     .font-jp {
       font-family: 'Noto Sans JP', sans-serif;
     }
+    .font-mincho {
+      font-family: 'Shippori Mincho', serif;
+    }
     
     .sheet-paper {
       background: #ffffff;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-      border-radius: 12px;
+      border: 1px solid #E7E1D7;
+      box-shadow: 0 10px 30px -5px rgba(45, 40, 35, 0.08), 0 4px 12px rgba(45, 40, 35, 0.04);
+      border-radius: 16px;
     }
     .table-mlc {
       border-collapse: collapse;
@@ -99,22 +103,22 @@
 <body class="p-2 sm:p-6 flex flex-col items-center">
 
   <!-- ================= TOP TOOLBAR (NO-PRINT) ================= -->
-  <header class="no-print max-w-4xl w-full mb-4 bg-slate-900 border border-slate-800 p-3.5 rounded-2xl text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3">
+  <header class="no-print max-w-4xl w-full mb-4 bg-white border border-[#E7E1D7] p-3.5 rounded-2xl text-[#1F2321] shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
     <div class="flex items-center gap-3">
-      <a href="index.html" class="p-2 -ml-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition" title="Kembali ke Beranda">
+      <a href="index.html" class="p-2 -ml-1 text-stone-500 hover:text-stone-900 rounded-lg hover:bg-stone-100 transition" title="Kembali ke Beranda">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
       </a>
       <div>
         <h1 class="text-sm font-bold flex items-center gap-2">
           <span>Lembar Kerja Menulis & Deteksi AI</span>
-          <span class="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono">AI Handwriting OCR</span>
+          <span class="text-[10px] bg-[#EAF3EC] text-[#2E5839] border border-[#BCD4BF] px-2 py-0.5 rounded-full font-mono font-semibold">AI Handwriting OCR</span>
         </h1>
-        <p class="text-xs text-slate-400">Tulis langsung di kotak latihan atau tulis jawaban kuis dengan tulisan tangan untuk dideteksi otomatis.</p>
+        <p class="text-xs text-stone-500">Tulis langsung di kotak latihan atau tulis jawaban kuis dengan tulisan tangan untuk dideteksi otomatis.</p>
       </div>
     </div>
 
     <div class="flex items-center gap-2 w-full sm:w-auto">
-      <select id="select-page" onchange="renderWorksheet(parseInt(this.value))" class="bg-slate-950 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500 cursor-pointer flex-1 sm:flex-none">
+      <select id="select-page" onchange="renderWorksheet(parseInt(this.value))" class="bg-[#FAF7F2] border border-[#E7E1D7] text-[#1F2321] text-xs font-bold rounded-xl px-3 py-2 focus:outline-none focus:border-[#3A6946] cursor-pointer flex-1 sm:flex-none">
         <option value="4">📄 Halaman 4: Baris A & Ka (あ・か)</option>
         <option value="5">📄 Halaman 5: Baris Sa & Ta (さ・た)</option>
         <option value="6">📄 Halaman 6: Baris Na & Ha (な・は)</option>
@@ -123,45 +127,45 @@
         <option value="14">📄 Halaman 14: Katakana Baris A & Ka (ア・カ)</option>
         <option value="15">📄 Halaman 15: Katakana Baris Sa (サ)</option>
       </select>
-      <button onclick="window.print()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-md shadow-emerald-600/30 active:scale-95 transition flex items-center gap-1.5 whitespace-nowrap">
+      <button onclick="window.print()" class="px-3.5 py-2 bg-[#3A6946] hover:bg-[#2E5437] text-white text-xs font-bold rounded-xl shadow-sm active:scale-95 transition flex items-center gap-1.5 whitespace-nowrap">
         <span>🖨️ Cetak A4</span>
       </button>
     </div>
   </header>
 
   <!-- ================= STICKY PEN TOOLBAR (NO-PRINT) ================= -->
-  <div class="no-print sticky top-3 z-40 max-w-4xl w-full mb-3 bg-slate-900/95 backdrop-blur-md border border-slate-700/80 p-2.5 rounded-2xl shadow-2xl flex flex-wrap items-center justify-between gap-2.5 text-white text-xs">
+  <div class="no-print sticky top-3 z-40 max-w-4xl w-full mb-3 bg-white/95 backdrop-blur-md border border-[#E7E1D7] p-2.5 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-2.5 text-[#1F2321] text-xs">
     
     <!-- Pilihan Alat Tulis: Pensil, Pulpen Biru, Tinta Merah, Penghapus -->
-    <div class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
-      <button onclick="setTool('pencil', '#1e293b')" id="btn-tool-pencil" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-sky-500 text-white shadow-sm">
+    <div class="flex items-center gap-1 p-0.5">
+      <button onclick="setTool('pencil', '#1e293b')" id="btn-tool-pencil" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-[#3A6946] text-white shadow-sm">
         <span>✏️ Pensil Hitam</span>
       </button>
-      <button onclick="setTool('pen-blue', '#2563eb')" id="btn-tool-blue" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+      <button onclick="setTool('pen-blue', '#2563eb')" id="btn-tool-blue" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-stone-600 hover:text-stone-900 transition flex items-center gap-1.5">
         <span>🖊️ Tinta Biru</span>
       </button>
-      <button onclick="setTool('pen-red', '#dc2626')" id="btn-tool-red" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+      <button onclick="setTool('pen-red', '#dc2626')" id="btn-tool-red" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-stone-600 hover:text-stone-900 transition flex items-center gap-1.5">
         <span>🔴 Merah</span>
       </button>
-      <button onclick="setTool('eraser', null)" id="btn-tool-eraser" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+      <button onclick="setTool('eraser', null)" id="btn-tool-eraser" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-stone-600 hover:text-stone-900 transition flex items-center gap-1.5">
         <span>🧹 Penghapus</span>
       </button>
     </div>
 
     <!-- Ketebalan Kuas & Aksi Cepat -->
     <div class="flex items-center gap-2">
-      <div class="flex items-center gap-1 bg-slate-950 px-2 py-1 rounded-xl border border-slate-800">
-        <span class="text-[11px] text-slate-400 font-semibold">Tebal:</span>
-        <button onclick="setStrokeWidth(2)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold text-slate-400 hover:text-white" data-w="2">Tipis</button>
-        <button onclick="setStrokeWidth(3.5)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold bg-sky-500 text-white" data-w="3.5">Sedang</button>
-        <button onclick="setStrokeWidth(5.5)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold text-slate-400 hover:text-white" data-w="5.5">Tebal</button>
+      <div class="flex items-center gap-1 p-0.5">
+        <span class="text-[11px] text-stone-500 font-semibold mr-1">Tebal:</span>
+        <button onclick="setStrokeWidth(2)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold text-stone-500 hover:text-stone-900" data-w="2">Tipis</button>
+        <button onclick="setStrokeWidth(3.5)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold bg-[#3A6946] text-white shadow-sm" data-w="3.5">Sedang</button>
+        <button onclick="setStrokeWidth(5.5)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold text-stone-500 hover:text-stone-900" data-w="5.5">Tebal</button>
       </div>
 
-      <button onclick="undoLastStroke()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 flex items-center gap-1 font-bold active:scale-95 transition" title="Undo Goresan Terakhir">
+      <button onclick="undoLastStroke()" class="px-2.5 py-1.5 hover:bg-stone-100 text-stone-700 rounded-xl flex items-center gap-1 font-bold active:scale-95 transition" title="Undo Goresan Terakhir">
         <span>↩️</span>
         <span class="hidden sm:inline">Undo</span>
       </button>
-      <button onclick="clearAllCanvases()" class="px-2.5 py-1.5 bg-red-950/50 hover:bg-red-900/60 text-red-300 rounded-xl border border-red-800/50 flex items-center gap-1 font-bold active:scale-95 transition" title="Bersihkan Semua Coretan di Halaman Ini">
+      <button onclick="clearAllCanvases()" class="px-2.5 py-1.5 hover:bg-rose-50 text-rose-600 rounded-xl flex items-center gap-1 font-bold active:scale-95 transition" title="Bersihkan Semua Coretan di Halaman Ini">
         <span>🗑️</span>
         <span class="hidden sm:inline">Hapus Semua</span>
       </button>
@@ -175,7 +179,7 @@
     <!-- HEADER ASLI MLC MEGURO LANGUAGE CENTER -->
     <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-200">
       <div class="flex items-center gap-2 text-xs font-mono text-slate-500 no-print">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
         <span>Silakan tulis langsung menggunakan stylus, jari (HP), atau mouse di dalam kotak-kotak latihan di bawah</span>
       </div>
       <div class="ml-auto flex items-center gap-1.5">
@@ -232,7 +236,7 @@
       </div>
 
       <!-- Real-time Recognition Candidate Strip -->
-      <div class="w-full mt-3 bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2">
+      <div class="w-full mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 overflow-x-auto scrollbar-none flex-1">
           <span class="text-[11px] text-slate-500 shrink-0">Hasil AI:</span>
           <div id="hw-candidates" class="flex items-center gap-1.5">
@@ -569,17 +573,17 @@
       if (color) currentColor = color;
 
       document.querySelectorAll('.tool-btn').forEach(b => {
-        b.className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5';
+        b.className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold text-stone-600 hover:text-stone-900 transition flex items-center gap-1.5';
       });
 
       if (tool === 'pencil') {
-        document.getElementById('btn-tool-pencil').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-sky-500 text-white shadow-sm';
+        document.getElementById('btn-tool-pencil').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-[#3A6946] text-white shadow-sm';
       } else if (tool === 'pen-blue') {
-        document.getElementById('btn-tool-blue').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm';
+        document.getElementById('btn-tool-blue').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-[#2D4862] text-white shadow-sm';
       } else if (tool === 'pen-red') {
-        document.getElementById('btn-tool-red').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-red-600 text-white shadow-sm';
+        document.getElementById('btn-tool-red').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-[#9C3838] text-white shadow-sm';
       } else if (tool === 'eraser') {
-        document.getElementById('btn-tool-eraser').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-amber-600 text-white shadow-sm';
+        document.getElementById('btn-tool-eraser').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-[#8F5E33] text-white shadow-sm';
       }
     }
 
@@ -587,9 +591,9 @@
       currentSize = w;
       document.querySelectorAll('.width-btn').forEach(b => {
         if (parseFloat(b.dataset.w) === w) {
-          b.className = 'width-btn px-2 py-0.5 rounded text-[11px] font-bold bg-sky-500 text-white';
+          b.className = 'width-btn px-2 py-0.5 rounded text-[11px] font-bold bg-[#3A6946] text-white shadow-sm';
         } else {
-          b.className = 'width-btn px-2 py-0.5 rounded text-[11px] font-bold text-slate-400 hover:text-white';
+          b.className = 'width-btn px-2 py-0.5 rounded text-[11px] font-bold text-stone-500 hover:text-stone-900';
         }
       });
     }

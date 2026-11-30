@@ -20,10 +20,16 @@
           },
           colors: {
             brand: {
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              700: '#0369a1',
+              50: '#F0F5F1',
+              100: '#E2ECE3',
+              200: '#C7DBC9',
+              300: '#A4C3A7',
+              400: '#7AA77F',
+              500: '#3A6946',
+              600: '#2E5437',
+              700: '#23412B',
+              800: '#192E1E',
+              900: '#101F14',
             }
           }
         }
@@ -34,19 +40,25 @@
     :root {
       --bg-page: #FAF7F2;
       --bg-card: #FFFFFF;
-      --border-main: #E8E2D8;
-      --text-main: #232725;
-      --text-muted: #646A66;
+      --border-main: #E7E1D7;
+      --border-subtle: #EFEAE2;
+      --text-main: #1F2321;
+      --text-muted: #525854;
       --matcha: #3A6946;
+      --matcha-bg: #EAF3EC;
+      --matcha-border: #BCD4BF;
     }
 
     html.dark {
       --bg-page: #161718;
       --bg-card: #202224;
       --border-main: #33373A;
+      --border-subtle: #2B2E30;
       --text-main: #ECE7DF;
-      --text-muted: #A3A7A3;
-      --matcha: #83B28E;
+      --text-muted: #A3ACA5;
+      --matcha: #88B993;
+      --matcha-bg: rgba(136, 185, 147, 0.14);
+      --matcha-border: rgba(136, 185, 147, 0.32);
     }
 
     * {
@@ -200,9 +212,9 @@
         </a>
 
         <!-- Dark Mode Toggle -->
-        <button id="themeToggle" class="w-9 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition" title="Ganti Mode Gelap / Terang">
+        <button id="themeToggle" class="w-9 h-9 rounded-xl border border-[#E7E1D7] dark:border-[#33373A] bg-white dark:bg-[#202224] flex items-center justify-center text-stone-600 dark:text-stone-300 hover:opacity-80 transition shadow-sm" title="Ganti Mode Gelap / Terang">
           <svg id="themeIconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <svg id="themeIconMoon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg id="themeIconMoon" class="w-4 h-4 block dark:hidden text-stone-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
       </div>
 
@@ -212,7 +224,7 @@
   <!-- =========================================================================
        TAB NAVIGASI KATEGORI & MODE
        ========================================================================= -->
-  <nav class="bg-[#FAF7F2]/95 dark:bg-[#161718]/95 border-b border-[#E8E2D8] dark:border-[#33373A] px-4 py-2 sticky top-[61px] z-30 shadow-sm">
+  <nav class="bg-[#FAF7F2]/95 dark:bg-[#161718]/95 border-b border-[#E7E1D7] dark:border-[#33373A] px-4 py-2 sticky top-[61px] z-30 shadow-sm">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
       
       <!-- Kategori Filter -->
@@ -220,38 +232,38 @@
         <button onclick="setCategory('all')" id="tab_all" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-brand-500 text-white shadow-sm">
           Semua (482)
         </button>
-        <button onclick="setCategory('sifat')" id="tab_sifat" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+        <button onclick="setCategory('sifat')" id="tab_sifat" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-white dark:bg-[#202224] border border-[#E7E1D7] dark:border-[#33373A] text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white">
           🌸 Kata Sifat (71)
         </button>
-        <button onclick="setCategory('kerja')" id="tab_kerja" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+        <button onclick="setCategory('kerja')" id="tab_kerja" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-white dark:bg-[#202224] border border-[#E7E1D7] dark:border-[#33373A] text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white">
           ⚡ Kata Kerja (137)
         </button>
-        <button onclick="setCategory('benda')" id="tab_benda" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+        <button onclick="setCategory('benda')" id="tab_benda" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-white dark:bg-[#202224] border border-[#E7E1D7] dark:border-[#33373A] text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white">
           📦 Kata Benda (244)
         </button>
-        <button onclick="setCategory('pertanian')" id="tab_pertanian" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 hover:bg-emerald-200 dark:hover:bg-emerald-900 flex items-center gap-1">
+        <button onclick="setCategory('pertanian')" id="tab_pertanian" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-[#EAF3EC] dark:bg-[rgba(136,185,147,0.14)] text-[#2E5839] dark:text-[#88B993] border border-[#BCD4BF] dark:border-[rgba(136,185,147,0.32)] hover:opacity-90 flex items-center gap-1">
           🚜 Pertanian TG (30)
         </button>
-        <button onclick="setCategory('fav')" id="tab_fav" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-amber-500">
+        <button onclick="setCategory('fav')" id="tab_fav" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-white dark:bg-[#202224] border border-[#E7E1D7] dark:border-[#33373A] text-stone-600 dark:text-stone-300 hover:text-amber-500">
           ⭐ Favorit (<span id="favCount">0</span>)
         </button>
-        <a href="kana.html" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-300 dark:border-sky-700 hover:bg-sky-200 dark:hover:bg-sky-900 flex items-center gap-1">
+        <a href="kana.html" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:opacity-90 flex items-center gap-1">
           🇯🇵 Aksara Kana →
         </a>
-        <a href="tulis.html" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 hover:bg-emerald-200 dark:hover:bg-emerald-900 flex items-center gap-1">
+        <a href="tulis.html" class="cat-tab px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:opacity-90 flex items-center gap-1">
           ✍️ Latihan Menulis →
         </a>
       </div>
 
       <!-- Mode Tampilan Switcher -->
-      <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-        <button onclick="setViewMode('flashcard')" id="btnViewFlashcard" class="view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
+      <div class="flex items-center gap-1 bg-[#F4EFE8] dark:bg-[#272A2C] p-1 rounded-xl border border-[#E7E1D7] dark:border-[#33373A]">
+        <button onclick="setViewMode('flashcard')" id="btnViewFlashcard" class="view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white dark:bg-[#202224] text-stone-900 dark:text-stone-100 shadow-sm">
           🎴 Flashcard
         </button>
-        <button onclick="setViewMode('grid')" id="btnViewGrid" class="view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+        <button onclick="setViewMode('grid')" id="btnViewGrid" class="view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white">
           📑 Galeri Grid
         </button>
-        <button onclick="setViewMode('quiz')" id="btnViewQuiz" class="view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+        <button onclick="setViewMode('quiz')" id="btnViewQuiz" class="view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white">
           🎯 Kuis Latihan
         </button>
       </div>
@@ -380,24 +392,24 @@
 
       <!-- KONTROL NAVIGASI KARTU -->
       <div class="w-full flex items-center justify-between gap-3 mt-6">
-        <button onclick="prevCard()" class="flex-1 py-3 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-95">
+        <button onclick="prevCard()" class="flex-1 py-3 px-4 rounded-2xl bg-white dark:bg-[#202224] border border-[#E7E1D7] dark:border-[#33373A] hover:bg-stone-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-100 font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
           <span>Sebelumnya</span>
         </button>
 
-        <button onclick="shuffleCards()" class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-sm shadow-sm transition active:scale-95" title="Acak Urutan Kartu">
+        <button onclick="shuffleCards()" class="p-3 rounded-2xl bg-white dark:bg-[#202224] border border-[#E7E1D7] dark:border-[#33373A] hover:bg-stone-50 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 font-bold text-sm shadow-sm transition active:scale-95" title="Acak Urutan Kartu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
         </button>
 
-        <button onclick="nextCard()" class="flex-1 py-3 px-4 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-slate-900/10 transition active:scale-95">
+        <button onclick="nextCard()" class="flex-1 py-3 px-4 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-900/10 transition active:scale-95">
           <span>Selanjutnya</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
 
       <!-- Panduan Keyboard -->
-      <div class="mt-4 text-center text-xs text-slate-400 dark:text-slate-500 hidden sm:block">
-        Shortcut Keyboard: <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[10px]">Spasi</kbd> Balik • <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[10px]">← / →</kbd> Ganti Kartu • <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[10px]">A</kbd> Audio
+      <div class="mt-4 text-center text-xs text-stone-500 dark:text-stone-400 hidden sm:block">
+        Shortcut Keyboard: <kbd class="px-2 py-0.5 rounded bg-[#EFE8DC] dark:bg-[#2B2E30] text-[#2B312E] dark:text-[#D5D0C7] border border-[#D5CCC0] dark:border-[#3E4346] font-mono text-[10px]">Spasi</kbd> Balik • <kbd class="px-2 py-0.5 rounded bg-[#EFE8DC] dark:bg-[#2B2E30] text-[#2B312E] dark:text-[#D5D0C7] border border-[#D5CCC0] dark:border-[#3E4346] font-mono text-[10px]">← / →</kbd> Ganti Kartu • <kbd class="px-2 py-0.5 rounded bg-[#EFE8DC] dark:bg-[#2B2E30] text-[#2B312E] dark:text-[#D5D0C7] border border-[#D5CCC0] dark:border-[#3E4346] font-mono text-[10px]">A</kbd> Audio
       </div>
 
     </section>
@@ -410,10 +422,10 @@
       <!-- Search & Filter Bar -->
       <div class="w-full flex flex-col sm:flex-row gap-3 mb-6 items-center justify-between">
         <div class="relative w-full sm:w-96">
-          <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari arti, kanji, kana, atau romaji..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium focus:outline-none focus:border-brand-500 shadow-sm" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari arti, kanji, kana, atau romaji..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-[#202224] border border-[#E7E1D7] dark:border-[#33373A] text-sm font-medium focus:outline-none focus:border-brand-500 shadow-sm" />
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </div>
-        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+        <div class="text-xs font-semibold text-stone-500 dark:text-stone-400">
           Menampilkan <span id="gridResultCount" class="text-brand-500 font-bold">452</span> kata
         </div>
       </div>
@@ -431,19 +443,19 @@
     <section id="viewQuiz" class="w-full hidden flex-col items-center max-w-lg">
       
       <!-- Quiz Header / Skor -->
-      <div class="w-full bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 mb-4 flex items-center justify-between shadow-sm">
+      <div class="w-full bg-white dark:bg-[#202224] rounded-2xl p-4 border border-[#E7E1D7] dark:border-[#33373A] mb-4 flex items-center justify-between shadow-sm">
         <div>
-          <span class="text-xs text-slate-400 font-medium">Pertanyaan</span>
-          <div class="text-lg font-black text-slate-800 dark:text-slate-100" id="quizQuestionNum">1 / 10</div>
+          <span class="text-xs text-stone-400 font-medium">Pertanyaan</span>
+          <div class="text-lg font-black text-stone-800 dark:text-stone-100" id="quizQuestionNum">1 / 10</div>
         </div>
         <div class="text-right">
-          <span class="text-xs text-slate-400 font-medium">Skor Saat Ini</span>
+          <span class="text-xs text-stone-400 font-medium">Skor Saat Ini</span>
           <div class="text-lg font-black text-brand-500" id="quizScore">0 Poin</div>
         </div>
       </div>
 
       <!-- Kartu Soal Kuis -->
-      <div id="quizCardBox" class="w-full bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-slate-200 dark:border-slate-800 shadow-xl flex flex-col items-center text-center">
+      <div id="quizCardBox" class="w-full bg-white dark:bg-[#202224] rounded-3xl p-6 border border-[#E7E1D7] dark:border-[#33373A] shadow-md flex flex-col items-center text-center">
         <span class="text-xs font-bold text-slate-400 mb-2">Tebak Arti Kata Bahasa Jepang:</span>
         
         <!-- Gambar Ilustrasi Soal / Space Kosong -->
@@ -488,7 +500,7 @@
   <!-- =========================================================================
        FOOTER
        ========================================================================= -->
-  <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 px-4 text-center text-xs text-slate-500">
+  <footer class="mt-auto border-t border-[#E7E1D7] dark:border-[#33373A] bg-[#FAF7F2] dark:bg-[#161718] py-5 px-4 text-center text-xs text-stone-500 dark:text-stone-400">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <div>
         Recreated from Minna no Nihongo Picture Flashcards (Kata Sifat, Kata Kerja, Kata Benda)
@@ -789,13 +801,13 @@
 
       list.forEach(card => {
         const item = document.createElement('div');
-        item.className = 'bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 shadow-sm hover:shadow-md transition flex flex-col justify-between group';
+        item.className = 'bg-white dark:bg-[#202224] rounded-2xl p-4 border border-[#E7E1D7] dark:border-[#33373A] hover:border-brand-500/50 shadow-sm hover:shadow-md transition flex flex-col justify-between group';
         
-        let catColor = 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20';
+        let catColor = 'bg-[#EAF3EC] dark:bg-[rgba(136,185,147,0.14)] text-[#2E5839] dark:text-[#88B993] border-[#BCD4BF] dark:border-[rgba(136,185,147,0.32)]';
         if (card.category === 'kerja') {
-          catColor = 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20';
+          catColor = 'bg-[#F8EFE5] dark:bg-[rgba(229,180,137,0.14)] text-[#7D4F27] dark:text-[#E5B489] border-[#E5CBB1] dark:border-[rgba(229,180,137,0.32)]';
         } else if (card.category === 'benda') {
-          catColor = 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20';
+          catColor = 'bg-[#E9F0F6] dark:bg-[rgba(150,187,223,0.14)] text-[#243D54] dark:text-[#96BBDF] border-[#BDD0E0] dark:border-[rgba(150,187,223,0.32)]';
         }
 
         let mediaHtml = '';
@@ -806,7 +818,7 @@
         } else {
           const activeImg = getActiveImage(card);
           mediaHtml = `
-            <div class="w-full h-32 rounded-xl bg-slate-50 dark:bg-slate-800/40 p-2 border border-slate-100 dark:border-slate-800 flex items-center justify-center mb-3">
+            <div class="w-full h-32 rounded-xl bg-[#FAF7F2] dark:bg-[#161718] p-2 border border-[#E7E1D7] dark:border-[#33373A] flex items-center justify-center mb-3">
               <img src="${activeImg}" alt="${card.romaji}" onerror="this.onerror=null; this.src='${card.ai_image || card.image}';" class="max-h-full max-w-full object-contain filter contrast-125" loading="lazy" />
             </div>
           `;
@@ -817,7 +829,7 @@
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${catColor}">
               NO. ${card.num} • ${card.category.toUpperCase()}
             </span>
-            <button onclick="playAudioText('${card.kana}')" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-brand-500 group-hover:text-white flex items-center justify-center text-slate-600 dark:text-slate-300 transition" title="Dengarkan Suara">
+            <button onclick="playAudioText('${card.kana}')" class="w-7 h-7 rounded-full bg-stone-100 dark:bg-stone-800 group-hover:bg-brand-500 group-hover:text-white flex items-center justify-center text-stone-600 dark:text-stone-300 transition" title="Dengarkan Suara">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
             </button>
           </div>
@@ -825,11 +837,11 @@
           ${mediaHtml}
 
           <div>
-            <div class="font-jp text-xl font-bold text-slate-900 dark:text-white leading-tight">
+            <div class="font-jp text-xl font-bold text-stone-900 dark:text-stone-100 leading-tight">
               ${formatRuby(card)}
             </div>
-            <div class="text-xs font-semibold text-slate-400 mt-0.5">${card.romaji}</div>
-            <div class="text-sm font-bold text-slate-800 dark:text-slate-200 mt-2 line-clamp-1" title="${card.indonesian}">
+            <div class="text-xs font-semibold text-stone-400 mt-0.5">${card.romaji}</div>
+            <div class="text-sm font-bold text-stone-800 dark:text-stone-200 mt-2 line-clamp-1" title="${card.indonesian}">
               ${card.indonesian}
             </div>
           </div>
