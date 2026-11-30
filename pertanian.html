@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusat Belajar Tokutei Ginou Pertanian (N5 - N4 & Ujian OTAFF)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0f19;
+      color: #f8fafc;
+    }
+    .font-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .kbd-chip {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 11px;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30">
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="p-2 -ml-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition" title="Kembali ke Beranda">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center font-bold text-white shadow-lg shadow-emerald-500/20 text-lg">🚜</div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold leading-tight flex items-center gap-2">
+              <span>Tokutei Ginou Pertanian (農業)</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/30 font-mono">N5 / N4 Focus</span>
+            </h1>
+            <p class="text-xs text-slate-400">Pusat Persiapan Visa Kerja Pertanian & Ujian Keterampilan OTAFF</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 rounded-lg border border-slate-700 transition">
+          <span>🖼️ Flashcard</span>
+        </a>
+        <a href="tulis.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-sky-300 bg-sky-950/60 hover:bg-sky-900/60 border border-sky-500/40 rounded-lg transition shadow-sm">
+          <span>✍️ Latihan Tulis</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO TARGET BANNER ================= -->
+  <section class="max-w-6xl w-full mx-auto p-4 md:p-6 pb-0">
+    <div class="bg-gradient-to-r from-emerald-950/90 via-slate-900 to-teal-950/90 border border-emerald-500/30 rounded-2xl p-5 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2.5 py-0.5 rounded-full">Target: Lolos Visa TG Pertanian Jepang</span>
+          <span class="text-xs font-mono text-slate-400">Desktop Optimized · MSI PRO & PC</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-black text-white mt-2">Kuasai Kosakata Alat, SOP Lapangan & Simulasi Ujian OTAFF</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+          Ujian TG Pertanian menggunakan Bahasa Jepang ber-furigana setara N4. Di sini Anda bisa melatih kosakata teknis pertanian, pola kalimat instruksi mandor, dan simulasi soal CBT.
+        </p>
+      </div>
+
+      <!-- Quick Shortcuts Info for PC -->
+      <div class="hidden lg:flex flex-col gap-1.5 bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs text-slate-300 shrink-0">
+        <span class="font-bold text-slate-400 text-[11px] mb-0.5">⌨️ Pintasan Keyboard PC:</span>
+        <div class="flex items-center gap-2">
+          <span class="kbd-chip">Spasi</span>
+          <span>Putar Suara Audio</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="kbd-chip">◀ / ▶</span>
+          <span>Pindah Kartu Kosakata</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="kbd-chip">1, 2, 3</span>
+          <span>Jawab Soal Ujian CBT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN TAB CONTROLLER ================= -->
+  <main class="max-w-6xl w-full mx-auto p-4 md:p-6 space-y-6 flex-1">
+    
+    <!-- Tab Navigation Bar -->
+    <div class="flex p-1.5 bg-slate-900/90 border border-slate-800 rounded-2xl overflow-x-auto gap-1">
+      <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-emerald-500 text-white shadow-md shadow-emerald-500/25 whitespace-nowrap">
+        <span>🚜</span>
+        <span>Kosakata Lapangan Pertanian (30)</span>
+      </button>
+      <button onclick="switchTab('grammar')" id="tab-btn-grammar" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <span>📋</span>
+        <span>Pola Kalimat Mandor (N5-N4)</span>
+      </button>
+      <button onclick="switchTab('otaff')" id="tab-btn-otaff" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <span>📝</span>
+        <span>Simulasi Ujian OTAFF (CBT)</span>
+      </button>
+    </div>
+
+    <!-- ================= TAB 1: KOSAKATA KHUSUS PERTANIAN ================= -->
+    <section id="tab-view-vocab" class="space-y-4">
+      
+      <!-- Filter Chips & Search Bar -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900/60 p-3 rounded-2xl border border-slate-800">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+          <button onclick="filterVocabType('all')" class="v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white" data-type="all">Semua (30)</button>
+          <button onclick="filterVocabType('alat')" class="v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white bg-slate-800" data-type="alat">🛠️ Alat & Mesin</button>
+          <button onclick="filterVocabType('budidaya')" class="v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white bg-slate-800" data-type="budidaya">🌱 Budidaya & Panen</button>
+          <button onclick="filterVocabType('media')" class="v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white bg-slate-800" data-type="media">🧪 Tanah, Pupuk & Obat</button>
+          <button onclick="filterVocabType('k3')" class="v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white bg-slate-800" data-type="k3">🦺 Keselamatan K3</button>
+        </div>
+
+        <input type="text" id="vocab-search" placeholder="Cari kata (romaji / arti)..." oninput="searchVocab(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 w-full sm:w-56">
+      </div>
+
+      <!-- Grid Cards Kosakata Pertanian -->
+      <div id="vocab-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Injected by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: POLA KALIMAT MANDOR (N5-N4) ================= -->
+    <section id="tab-view-grammar" class="hidden space-y-4">
+      <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800 text-xs text-slate-300 leading-relaxed">
+        💡 <strong>Catatan Mandor Pertanian:</strong> Di kebun atau greenhouse, instruksi atasan biasanya ringkas dan cepat. Pahami rumus di bawah ini agar Anda langsung paham apa yang diperintahkan.
+      </div>
+
+      <div class="space-y-4">
+        
+        <div class="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl hover:border-emerald-500/50 transition">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded">N5</span>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-1 font-jp">〜てください (〜te kudasai)</h3>
+            </div>
+            <div class="text-xs font-bold text-slate-400 text-right">Tolong lakukan... (Instruksi kerja harian dari mandor)</div>
+          </div>
+          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">Pola paling mendasar yang digunakan atasan untuk memberi perintah atau instruksi kerja di ladang.</p>
+          
+          <div class="mt-4 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Contoh Percakapan Nyata di Kebun:</div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">この野菜をコンテナに入れてください。</div>
+                <div class="text-[11px] font-mono text-emerald-400">このやさいをコンテナにいれてください。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Tolong masukkan sayuran ini ke dalam kontainer.</div>
+              </div>
+              <button onclick="speakWord('この野菜をコンテナに入れてください。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">赤いトマトだけ収穫してください。</div>
+                <div class="text-[11px] font-mono text-emerald-400">あかいトマトだけしゅうかくしてください。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Tolong panen hanya tomat yang berwarna merah.</div>
+              </div>
+              <button onclick="speakWord('赤いトマトだけ収穫してください。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">ハウスの窓を開けてください。</div>
+                <div class="text-[11px] font-mono text-emerald-400">ハウスのまどをあけてください。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Tolong buka jendela rumah kaca (greenhouse).</div>
+              </div>
+              <button onclick="speakWord('ハウスの窓を開けてください。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+          </div>
+        </div>
+        
+
+        <div class="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl hover:border-emerald-500/50 transition">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded">N5</span>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-1 font-jp">〜てはいけません (〜te wa ikemasen)</h3>
+            </div>
+            <div class="text-xs font-bold text-slate-400 text-right">Dilarang / Tidak boleh... (Larangan K3 & Keselamatan)</div>
+          </div>
+          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">Pola peringatan keras untuk keselamatan kerja agar tidak terjadi kecelakaan kerja atau kerusakan mesin.</p>
+          
+          <div class="mt-4 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Contoh Percakapan Nyata di Kebun:</div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">エンジンを止めずに触ってはいけません。</div>
+                <div class="text-[11px] font-mono text-emerald-400">エンジンをとめずにさわってはいけません。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Dilarang menyentuh tanpa mematikan mesin terlebih dahulu!</div>
+              </div>
+              <button onclick="speakWord('エンジンを止めずに触ってはいけません。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">マスクなしで農薬をまいてはいけません。</div>
+                <div class="text-[11px] font-mono text-emerald-400">マスクなしでのうやくをまいてはいけません。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Tidak boleh menyemprot pestisida tanpa memakai masker!</div>
+              </div>
+              <button onclick="speakWord('マスクなしで農薬をまいてはいけません。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">濡れた手でスイッチに触ってはいけません。</div>
+                <div class="text-[11px] font-mono text-emerald-400">ぬれたてでスイッチにさわってはいけません。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Dilarang menyentuh saklar listrik dengan tangan basah!</div>
+              </div>
+              <button onclick="speakWord('濡れた手でスイッチに触ってはいけません。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+          </div>
+        </div>
+        
+
+        <div class="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl hover:border-emerald-500/50 transition">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded">N4</span>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-1 font-jp">〜なければなりません (〜nakereba narimasen)</h3>
+            </div>
+            <div class="text-xs font-bold text-slate-400 text-right">Harus / Wajib... (Kewajiban SOP kerja)</div>
+          </div>
+          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">Sangat penting di pertanian Jepang untuk menunjukkan SOP yang wajib dipatuhi setiap hari.</p>
+          
+          <div class="mt-4 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Contoh Percakapan Nyata di Kebun:</div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">作業の前に安全靴を履かなければなりません。</div>
+                <div class="text-[11px] font-mono text-emerald-400">さぎょうのまえにあんぜんぐつをはかなければなりません。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Sebelum bekerja harus memakai sepatu safety.</div>
+              </div>
+              <button onclick="speakWord('作業の前に安全靴を履かなければなりません。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">熱中症を防ぐために、水分補給をしなければなりません。</div>
+                <div class="text-[11px] font-mono text-emerald-400">ねっちゅうしょうをふせぐために、すいぶんほきゅうをしなければなりません。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Harus minum air untuk mencegah sengatan panas.</div>
+              </div>
+              <button onclick="speakWord('熱中症を防ぐために、水分補給をしなければなりません。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">使い終わった道具は元の場所へ戻さなければなりません。</div>
+                <div class="text-[11px] font-mono text-emerald-400">つかいおわったどうぐはもとのばしょへもどさなければなりません。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Alat yang selesai dipakai wajib dikembalikan ke tempat semula.</div>
+              </div>
+              <button onclick="speakWord('使い終わった道具は元の場所へ戻さなければなりません。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+          </div>
+        </div>
+        
+
+        <div class="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl hover:border-emerald-500/50 transition">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded">N4</span>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-1 font-jp">〜ておく (〜te oku)</h3>
+            </div>
+            <div class="text-xs font-bold text-slate-400 text-right">Melakukan persiapan terlebih dahulu untuk nanti</div>
+          </div>
+          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">Digunakan ketika mandor menyuruh menyiapkan alat atau bahan sebelum pekerjaan utama dimulai besok/nanti.</p>
+          
+          <div class="mt-4 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Contoh Percakapan Nyata di Kebun:</div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">明日の朝使うコンテナを準備しておいてください。</div>
+                <div class="text-[11px] font-mono text-emerald-400">あすのあさつかうコンテナをじゅんびしておいてください。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Tolong siapkan terlebih dahulu kontainer yang akan dipakai besok pagi.</div>
+              </div>
+              <button onclick="speakWord('明日の朝使うコンテナを準備しておいてください。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">トラクターに燃料を入れておきます。</div>
+                <div class="text-[11px] font-mono text-emerald-400">トラクターにねんりょうをいれておきます。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Saya akan mengisi bensin traktor terlebih dahulu.</div>
+              </div>
+              <button onclick="speakWord('トラクターに燃料を入れておきます。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+          </div>
+        </div>
+        
+
+        <div class="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl hover:border-emerald-500/50 transition">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded">N4</span>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-1 font-jp">〜たらどうですか / 〜たらいいですか</h3>
+            </div>
+            <div class="text-xs font-bold text-slate-400 text-right">Bagaimana kalau... / Sebaiknya bagaimana?</div>
+          </div>
+          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">Dipakai untuk bertanya kepada atasan saat ragu di ladang: 'Sebaiknya bagaimana?'</p>
+          
+          <div class="mt-4 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Contoh Percakapan Nyata di Kebun:</div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">この虫を見つけたら、どうしたらいいですか。</div>
+                <div class="text-[11px] font-mono text-emerald-400">このむしをみつけたら、どうしたらいいですか。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Kalau menemukan hama serangga ini, sebaiknya saya bagaimana?</div>
+              </div>
+              <button onclick="speakWord('この虫を見つけたら、どうしたらいいですか。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+            <div class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-jp text-sm font-bold text-white">雨が降ったら、ハウスの中で作業をしましょう。</div>
+                <div class="text-[11px] font-mono text-emerald-400">あめがふったら、ハウスのなかでさぎょうをしましょう。</div>
+                <div class="text-xs text-slate-400 mt-0.5">Kalau hujan turun, mari bekerja di dalam greenhouse.</div>
+              </div>
+              <button onclick="speakWord('雨が降ったら、ハウスの中で作業をしましょう。')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 shrink-0" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: SIMULASI UJIAN OTAFF (CBT) ================= -->
+    <section id="tab-view-otaff" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 p-4 rounded-2xl border border-amber-500/30 flex items-center justify-between gap-3 text-xs text-amber-200">
+        <div>
+          <strong>Format Resmi Ujian OTAFF:</strong> Soal disajikan dalam teks Bahasa Jepang ber-furigana. Pilihlah jawaban paling tepat (A, B, atau C).
+        </div>
+        <div class="font-mono text-xs font-bold text-amber-400 shrink-0" id="otaff-score-badge">
+          Skor: 0 / 5
+        </div>
+      </div>
+
+      <div id="otaff-quiz-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 mt-12 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>Modul Spesialisasi Tokutei Ginou Pertanian (N5/N4) · Kurikulum OTAFF Japan</div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-slate-300 transition">Beranda Flashcard</a>
+        <a href="kana.html" class="hover:text-slate-300 transition">Aksara Kana</a>
+        <a href="tulis.html" class="hover:text-slate-300 transition">Latihan Menulis</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const VOCAB_DATA = [{"id": "tani_1", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Traktor (Mesin pembajak lahan)", "kanji": "トラクター", "kana": "トラクター", "romaji": "torakutaa", "type": "alat", "example": "トラクターで畑を耕します。", "example_kana": "トラクターではたけをたがやします。", "example_id": "Membajak ladang menggunakan traktor.", "image": "assets/images/pertanian/traktor.png"}, {"id": "tani_2", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Cangkul (Untuk menggali & membuat guludan)", "kanji": "鍬", "kana": "くわ", "romaji": "kuwa", "type": "alat", "example": "くわで畝（うね）を作ります。", "example_kana": "くわでうねをつくります。", "example_id": "Membuat guludan (bedengan) dengan cangkul.", "image": "assets/images/pertanian/kuwa.png"}, {"id": "tani_3", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Sabit (Untuk memotong rumput / memanen)", "kanji": "鎌", "kana": "かま", "romaji": "kama", "type": "alat", "example": "かまで雑草を刈ります。", "example_kana": "かまでざっそうをかります。", "example_id": "Memotong rumput liar dengan sabit.", "image": "assets/images/pertanian/kama.png"}, {"id": "tani_4", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Gunting Pangkas / Gunting Panen", "kanji": "剪定ばさみ", "kana": "せんていばさみ", "romaji": "sentei-basami", "type": "alat", "example": "はさみで余分な枝を切ります。", "example_kana": "はさみでよぶんなえだをきります。", "example_id": "Memotong cabang berlebih dengan gunting pangkas.", "image": "assets/images/pertanian/hasami.png"}, {"id": "tani_5", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Gerobak Dorong / Angkong (Neko)", "kanji": "一輪車", "kana": "いちりんしゃ", "romaji": "ichirinsha", "type": "alat", "example": "一輪車で堆肥を運びます。", "example_kana": "いちりんしゃでたいひをはこびます。", "example_id": "Mengangkut pupuk kompos menggunakan gerobak dorong.", "image": "assets/images/pertanian/ichirinsha.png"}, {"id": "tani_6", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Alat Semprot Hama (Sprayer)", "kanji": "噴霧器", "kana": "ふんむき", "romaji": "funmuki", "type": "alat", "example": "噴霧器を使って農薬をまきます。", "example_kana": "ふんむきをつかってのうやくをまきます。", "example_id": "Menyemprot pestisida menggunakan sprayer.", "image": "assets/images/pertanian/funmuki.png"}, {"id": "tani_7", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Greenhouse / Rumah Kaca Plastik", "kanji": "ビニールハウス", "kana": "ビニールハウス", "romaji": "biniiru-hausu", "type": "fasilitas", "example": "ハウスの中の温度を管理します。", "example_kana": "ハウスのなかのおんどをかんりします。", "example_id": "Mengatur suhu di dalam rumah plastik (greenhouse).", "image": "assets/images/pertanian/greenhouse.png"}, {"id": "tani_8", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Keranjang Panen / Box Plastik", "kanji": "コンテナ", "kana": "コンテナ", "romaji": "kontena", "type": "alat", "example": "収穫したトマトをコンテナに入れます。", "example_kana": "しゅうかくしたトマトをコンテナにいれます。", "example_id": "Memasukkan tomat yang dipanen ke dalam kontainer.", "image": "assets/images/pertanian/kontena.png"}, {"id": "tani_9", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Gembor / Ceret Siram Air", "kanji": "じょうろ", "kana": "じょうろ", "romaji": "jouro", "type": "alat", "example": "じょうろで苗に水をやります。", "example_kana": "じょうろでなえにみずをやります。", "example_id": "Menyiram air ke bibit tanaman menggunakan gembor.", "image": "assets/images/pertanian/jouro.png"}, {"id": "tani_10", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Bibit / Benih Tanaman", "kanji": "苗", "kana": "なえ", "romaji": "nae", "type": "budidaya", "example": "良い苗を選んで植えます。", "example_kana": "よいなえをえらんでうえます。", "example_id": "Memilih bibit yang bagus lalu menanamnya.", "image": "assets/images/pertanian/nae.png"}, {"id": "tani_11", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Pembibitan / Menyemai Bibit", "kanji": "育苗", "kana": "いくびょう", "romaji": "ikubyou", "type": "budidaya", "example": "トレイで育苗を行います。", "example_kana": "トレイでいくびょうをおこないます。", "example_id": "Melakukan pembibitan tanaman di tray semai.", "image": "assets/images/pertanian/ikubyou.png"}, {"id": "tani_12", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Pindah Tanam (Menanam bibit ke bedengan)", "kanji": "定植", "kana": "ていしょく", "romaji": "teishoku", "type": "budidaya", "example": "苗を畑に定植します。", "example_kana": "なえをはたけにていしょくします。", "example_id": "Melakukan pindah tanam bibit ke ladang.", "image": "assets/images/pertanian/teishoku.png"}, {"id": "tani_13", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Penyiraman Air (Irigasi)", "kanji": "灌水", "kana": "かんすい", "romaji": "kansui", "type": "budidaya", "example": "朝早く灌水をします。", "example_kana": "あさはやくかんすいをします。", "example_id": "Melakukan penyiraman air di pagi hari.", "image": "assets/images/pertanian/kansui.png"}, {"id": "tani_14", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Menyiangi / Mencabut Rumput Liar", "kanji": "除草", "kana": "じょそう", "romaji": "josou", "type": "budidaya", "example": "畝のまわりを除草してください。", "example_kana": "うねのまわりをじょそうしてください。", "example_id": "Tolong siangi rumput liar di sekitar guludan.", "image": "assets/images/pertanian/josou.png"}, {"id": "tani_15", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Penjarangan (Memilih & mencabut tanaman kerdil)", "kanji": "間引き", "kana": "まびき", "romaji": "mabiki", "type": "budidaya", "example": "元気な苗を残して間引きします。", "example_kana": "げんきななえをのこしてまびきします。", "example_id": "Melakukan penjarangan dengan menyisakan bibit yang sehat.", "image": "assets/images/pertanian/mabiki.png"}, {"id": "tani_16", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Panen (Memetik / memungut hasil tanam)", "kanji": "収穫", "kana": "しゅうかく", "romaji": "shuukaku", "type": "budidaya", "example": "熟した果実を収穫します。", "example_kana": "じゅくしたかじつをしゅうかくします。", "example_id": "Memanen buah yang sudah matang.", "image": "assets/images/pertanian/shuukaku.png"}, {"id": "tani_17", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Sortir / Seleksi Mutu (Ukuran & Kualitas)", "kanji": "選別", "kana": "せんべつ", "romaji": "senbetsu", "type": "budidaya", "example": "大きさごとに野菜を選別します。", "example_kana": "おおきさごとにやさいをせんべつします。", "example_id": "Menyortir sayuran berdasarkan ukurannya.", "image": "assets/images/pertanian/senbetsu.png"}, {"id": "tani_18", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Pengiriman Hasil Panen (Ke Koperasi/Pasar)", "kanji": "出荷", "kana": "しゅっか", "romaji": "shukka", "type": "budidaya", "example": "箱詰めして市場へ出荷します。", "example_kana": "はこづめしていちばへしゅっかします。", "example_id": "Mengemas ke dalam kardus lalu mengirimkannya ke pasar.", "image": "assets/images/pertanian/shukka.png"}, {"id": "tani_19", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Tanah Pertanian / Lahan", "kanji": "土壌", "kana": "どじょう", "romaji": "dojou", "type": "media", "example": "土壌の水分を確認します。", "example_kana": "どじょうのすいぶんをかくにんします。", "example_id": "Memeriksa kadar kelembapan tanah lahan.", "image": "assets/images/pertanian/dojou.png"}, {"id": "tani_20", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Pupuk Tanaman", "kanji": "肥料", "kana": "ひりょう", "romaji": "hiryou", "type": "media", "example": "定植前に元肥（肥料）を入れます。", "example_kana": "ていしょくまえにもとごえをいれます。", "example_id": "Memberikan pupuk dasar sebelum pindah tanam.", "image": "assets/images/pertanian/hiryou.png"}, {"id": "tani_21", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Pestisida / Obat Pertanian", "kanji": "農薬", "kana": "のうやく", "romaji": "nouyaku", "type": "media", "example": "農薬を使うときは注意してください。", "example_kana": "のうやくをつかうときはちゅういしてください。", "example_id": "Harap berhati-hati saat menggunakan pestisida.", "image": "assets/images/pertanian/nouyaku.png"}, {"id": "tani_22", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Hama dan Penyakit Tanaman", "kanji": "病害虫", "kana": "びょうがいちゅう", "romaji": "byougaichuu", "type": "media", "example": "葉の裏に病害虫がいないか調べます。", "example_kana": "はのうらにびょうがいちゅうがいないかしらべます。", "example_id": "Memeriksa apakah ada hama di balik daun.", "image": "assets/images/pertanian/byougaichuu.png"}, {"id": "tani_23", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Gulma / Rumput Liar", "kanji": "雑草", "kana": "ざっそう", "romaji": "zassou", "type": "media", "example": "雑草が生えないようにマルチを張ります。", "example_kana": "ざっそうがはえないようにマルチをはります。", "example_id": "Memasang mulsa agar rumput liar tidak tumbuh.", "image": "assets/images/pertanian/zassou.png"}, {"id": "tani_24", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Mulsa Plastik (Penutup tanah bedengan)", "kanji": "マルチ", "kana": "マルチ", "romaji": "maruchi", "type": "media", "example": "黒いマルチを畝に張ります。", "example_kana": "くろいマルチをうねにはります。", "example_id": "Memasang mulsa plastik hitam pada bedengan.", "image": "assets/images/pertanian/maruchi.png"}, {"id": "tani_25", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Sepatu Boot Karet Lapangan", "kanji": "長靴", "kana": "ながぐつ", "romaji": "nagagutsu", "type": "k3", "example": "泥が入らないように長靴を履きます。", "example_kana": "どろがはいらないようにながぐつをはきます。", "example_id": "Memakai sepatu bot karet agar lumpur tidak masuk.", "image": "assets/images/pertanian/nagagutsu.png"}, {"id": "tani_26", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Sarung Tangan Kerja", "kanji": "手袋", "kana": "てぶくろ", "romaji": "tebukuro", "type": "k3", "example": "農薬を混ぜるときはゴム手袋をします。", "example_kana": "のうやくをまぜるときはゴムてぶくろをします。", "example_id": "Memakai sarung tangan karet saat mengaduk pestisida.", "image": "assets/images/pertanian/tebukuro.png"}, {"id": "tani_27", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Heatstroke / Sengatan Panas Matahari (Bahaya Panas!)", "kanji": "熱中症", "kana": "ねっちゅうしょう", "romaji": "necchuushou", "type": "k3", "example": "熱中症を防ぐために水分をとります。", "example_kana": "ねっちゅうしょうをふせぐためにすいぶんをとります。", "example_id": "Minum air untuk mencegah sengatan panas (heatstroke).", "image": "assets/images/pertanian/necchuushou.png"}, {"id": "tani_28", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Asupan Air / Minum (Hidrasi)", "kanji": "水分補給", "kana": "すいぶんほきゅう", "romaji": "suibun-hokyuu", "type": "k3", "example": "作業中はこまめに水分補給をしてください。", "example_kana": "さぎょうちゅうはこまめにすいぶんほきゅうをしてください。", "example_id": "Harap sering-sering minum air saat bekerja.", "image": "assets/images/pertanian/suibun.png"}, {"id": "tani_29", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Istirahat Kerja", "kanji": "休憩", "kana": "きゅうけい", "romaji": "kyuukei", "type": "k3", "example": "10時に15分間休憩します。", "example_kana": "じゅうじにじゅうごふんかんきゅうけいします。", "example_id": "Istirahat selama 15 menit pada jam 10.", "image": "assets/images/pertanian/kyuukei.png"}, {"id": "tani_30", "category": "pertanian", "category_name": "Pertanian TG (農業)", "indonesian": "Inspeksi / Pemeriksaan Mesin Sebelum Kerja", "kanji": "始業前点検", "kana": "しぎょうまえてんけん", "romaji": "shigyoumae-tenken", "type": "k3", "example": "トラクターを使う前に点検します。", "example_kana": "トラクターをつかうまえにてんけんします。", "example_id": "Melakukan pemeriksaan sebelum menggunakan traktor.", "image": "assets/images/pertanian/tenken.png"}];
+    const OTAFF_DATA = [{"id": "q1", "category": "Budidaya Sayuran (耕種)", "question": "【問題 1】定植（ていしょく）についての説明として、最も適切なものを1つ選びなさい。", "question_id": "Pilih 1 penjelasan yang PALING TEPAT mengenai pindah tanam (teishoku)!", "options": ["A. 育苗トレイで育てた苗を、本圃（畑）に植え付けること。", "B. 雑草を抜くこと。", "C. 収穫した野菜を出荷すること。"], "correct": 0, "explanation": "Jawaban A BENAR: 定植 (Teishoku) adalah kegiatan menanam bibit yang telah dibesarkan di tray semai ke lahan/bedengan tanam utama. (B adalah 除草/josou, C adalah 出荷/shukka)."}, {"id": "q2", "category": "Keselamatan Kerja (安全衛生)", "question": "【問題 2】熱中症（ねっちゅうしょう）を予防するために、正しい行動はどれですか。", "question_id": "Manakah tindakan yang BENAR untuk mencegah sengatan panas matahari (heatstroke)?", "options": ["A. のどが渇く前に、こまめに水分や塩分をとる。", "B. 喉が渇いても、昼休みまで絶対に水を飲まない。", "C. ハウスの窓をすべて閉め切って作業する。"], "correct": 0, "explanation": "Jawaban A BENAR: Untuk mencegah sengatan panas (heatstroke), harus sering minum air dan garam/elektrolit secara teratur sebelum merasa sangat haus. Jangan menunggu sampai dehidrasi parah."}, {"id": "q3", "category": "Penggunaan Alat & Mesin (農機具)", "question": "【問題 3】トラクターや耕うん機を使用する時の注意として、正しいものはどれですか。", "question_id": "Manakah hal yang BENAR dan harus diperhatikan saat mengoperasikan traktor / mesin pembajak?", "options": ["A. 作業前には必ず点検を行い、刃に詰まった草を取る時はエンジンを止める。", "B. エンジンをかけたまま、手で刃の泥を取る。", "C. 坂道ではスピードを上げて運転する。"], "correct": 0, "explanation": "Jawaban A BENAR: Sangat penting! Sebelum bekerja wajib inspeksi (tenken), dan saat membersihkan tanah/rumput yang menyangkut di pisau bajak, WAJIB mematikan mesin (engine off) agar tidak terpotong."}, {"id": "q4", "category": "Pemberian Pestisida (農薬散布)", "question": "【問題 4】農薬（のうやく）を散布する時の服装として、不適切なものはどれですか。", "question_id": "Manakah pakaian yang TIDAK TEPAT (SALAH) saat menyemprot pestisida?", "options": ["A. 半そで・半ズボンで、素手（すで）で作業する。", "B. マスク、保護メガネ、ゴム手袋、不浸透性の防護服を着用する。", "C. 風向きに注意して散布する。"], "correct": 0, "explanation": "Jawaban A TIDAK TEPAT (Pilihan yang dicari soal): Menyemprot obat pestisida memakai baju lengan pendek, celana pendek, dan tanpa sarung tangan sangat dilarang karena racun pestisida bisa terserap lewat pori-pori kulit."}, {"id": "q5", "category": "Panen & Sortir (収穫・選別)", "question": "【問題 5】野菜の「選別（せんべつ）」の目的として、正しいものはどれですか。", "question_id": "Apakah tujuan yang benar dari kegiatan 'senbetsu' (sortir hasil panen)?", "options": ["A. 大きさ、形、キズの有無などを確認して、等級ごとに分けること。", "B. 畑に種をまくこと。", "C. 畑に水をまくこと。"], "correct": 0, "explanation": "Jawaban A BENAR: 選別 (Senbetsu) adalah memilah hasil panen berdasarkan ukuran, bentuk, kematangan, dan ada tidaknya cacat/luka agar kualitas produk seragam saat dipasarkan."}];
+
+    let currentFilterType = 'all';
+    let searchQuery = '';
+    let currentActiveIndex = 0;
+    let otaffScores = {};
+
+    // Switch Tabs
+    function switchTab(tab) {
+      ['vocab', 'grammar', 'otaff'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const view = document.getElementById(`tab-view-${t}`);
+        if (t === tab) {
+          btn.className = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-emerald-500 text-white shadow-md shadow-emerald-500/25 whitespace-nowrap';
+          view.classList.remove('hidden');
+        } else {
+          btn.className = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition flex items-center justify-center gap-2 whitespace-nowrap';
+          view.classList.add('hidden');
+        }
+      });
+    }
+
+    // Audio native speech
+    function speakWord(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ja-JP';
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    // Filter Vocab
+    function filterVocabType(type) {
+      currentFilterType = type;
+      document.querySelectorAll('.v-filter-btn').forEach(btn => {
+        if (btn.dataset.type === type) {
+          btn.className = 'v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white';
+        } else {
+          btn.className = 'v-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white bg-slate-800';
+        }
+      });
+      renderVocabCards();
+    }
+
+    function searchVocab(q) {
+      searchQuery = q.toLowerCase().trim();
+      renderVocabCards();
+    }
+
+    function renderVocabCards() {
+      const container = document.getElementById('vocab-grid-container');
+      const filtered = VOCAB_DATA.filter(item => {
+        const matchType = currentFilterType === 'all' || item.type === currentFilterType;
+        const matchSearch = !searchQuery || 
+          item.indonesian.toLowerCase().includes(searchQuery) ||
+          item.romaji.toLowerCase().includes(searchQuery) ||
+          item.kana.includes(searchQuery) ||
+          item.kanji.includes(searchQuery);
+        return matchType && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="col-span-3 text-center py-10 text-xs text-slate-500">Tidak ada kosakata yang cocok.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map((v, idx) => `
+        <div onclick="selectVocabItem(${idx})" class="bg-slate-900/80 border border-slate-800 hover:border-emerald-500/60 p-4 rounded-2xl transition group flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-jp text-2xl font-bold text-white group-hover:text-emerald-400 transition">${v.kanji}</span>
+                <div class="text-xs font-mono font-bold text-emerald-400 mt-0.5">${v.kana} (${v.romaji})</div>
+              </div>
+              <button onclick="event.stopPropagation(); speakWord('${v.kana}')" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-slate-400 hover:text-emerald-300 flex items-center justify-center transition" title="Putar Suara">
+                🔊
+              </button>
+            </div>
+            <div class="text-sm font-semibold text-slate-200 mt-2.5">${v.indonesian}</div>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-slate-800/80 bg-slate-950/60 -mx-4 -mb-4 p-3 rounded-b-2xl">
+            <div class="text-[10px] font-bold uppercase text-slate-500">Contoh Kalimat di Kebun:</div>
+            <div class="font-jp text-xs text-white font-medium mt-1">${v.example}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${v.example_id}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectVocabItem(idx) {
+      currentActiveIndex = idx;
+      speakWord(VOCAB_DATA[idx].kana);
+    }
+
+    // Render OTAFF Questions
+    function renderOtaffQuestions() {
+      const container = document.getElementById('otaff-quiz-container');
+      container.innerHTML = OTAFF_DATA.map((q, qIdx) => `
+        <div id="otaff-card-${qIdx}" class="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-amber-400 bg-amber-950/60 border border-amber-800/60 px-2.5 py-0.5 rounded-full font-mono">${q.category}</span>
+            <span class="text-xs text-slate-500">Soal ${qIdx + 1} dari ${OTAFF_DATA.length}</span>
+          </div>
+
+          <div class="font-jp text-base font-bold text-white leading-relaxed">${q.question}</div>
+          <div class="text-xs text-slate-400 italic">${q.question_id}</div>
+
+          <div class="space-y-2 mt-3">
+            ${q.options.map((opt, optIdx) => `
+              <button onclick="answerOtaffQuestion(${qIdx}, ${optIdx})" id="opt-btn-${qIdx}-${optIdx}" class="w-full text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs sm:text-sm text-slate-200 font-medium transition flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-slate-800 font-mono font-bold flex items-center justify-center text-xs text-slate-400 shrink-0">${String.fromCharCode(65 + optIdx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="otaff-expl-${qIdx}" class="hidden p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed mt-3">
+            <!-- Explanation injected on answer -->
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function answerOtaffQuestion(qIdx, selectedOpt) {
+      const q = OTAFF_DATA[qIdx];
+      const isCorrect = selectedOpt === q.correct;
+      otaffScores[qIdx] = isCorrect ? 1 : 0;
+
+      // Update options styling
+      q.options.forEach((_, optIdx) => {
+        const btn = document.getElementById(`opt-btn-${qIdx}-${optIdx}`);
+        btn.disabled = true;
+        if (optIdx === q.correct) {
+          btn.className = 'w-full text-left p-3 rounded-xl bg-emerald-950/60 border-2 border-emerald-500 text-xs sm:text-sm text-emerald-200 font-bold transition flex items-center gap-2.5';
+        } else if (optIdx === selectedOpt && !isCorrect) {
+          btn.className = 'w-full text-left p-3 rounded-xl bg-rose-950/60 border-2 border-rose-500 text-xs sm:text-sm text-rose-200 font-medium transition flex items-center gap-2.5';
+        } else {
+          btn.className = 'w-full text-left p-3 rounded-xl bg-slate-950/40 border border-slate-900 text-xs sm:text-sm text-slate-600 font-medium transition flex items-center gap-2.5 opacity-60';
+        }
+      });
+
+      // Show explanation
+      const explEl = document.getElementById(`otaff-expl-${qIdx}`);
+      explEl.classList.remove('hidden');
+      explEl.innerHTML = `
+        <div class="font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'} mb-1">
+          ${isCorrect ? '✓ Jawaban Anda Benar!' : '✗ Jawaban Kurang Tepat'}
+        </div>
+        <p>${q.explanation}</p>
+      `;
+
+      // Update Total Score Badge
+      const totalScore = Object.values(otaffScores).reduce((a, b) => a + b, 0);
+      document.getElementById('otaff-score-badge').textContent = `Skor: ${totalScore} / ${OTAFF_DATA.length} (${Math.round((totalScore/OTAFF_DATA.length)*100)}%)`;
+    }
+
+    // Keyboard Shortcuts for PC
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (VOCAB_DATA[currentActiveIndex]) {
+          speakWord(VOCAB_DATA[currentActiveIndex].kana);
+        }
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        currentActiveIndex = (currentActiveIndex + 1) % VOCAB_DATA.length;
+        selectVocabItem(currentActiveIndex);
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        currentActiveIndex = (currentActiveIndex - 1 + VOCAB_DATA.length) % VOCAB_DATA.length;
+        selectVocabItem(currentActiveIndex);
+      }
+    });
+
+    window.addEventListener('load', () => {
+      renderVocabCards();
+      renderOtaffQuestions();
+    });
+  </script>
+</body>
+</html>
