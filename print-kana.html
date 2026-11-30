@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flashcard Hiragana & Katakana Lengkap - Siap Cetak</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Archivo:wght@500;600;700;800&display=swap');
 
         * {
             box-sizing: border-box;
@@ -14,9 +14,9 @@
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FAF7F2;
-            color: #1F2321;
+            font-family: 'Archivo', sans-serif;
+            background-color: #F0F2F5;
+            color: #18181B;
             padding: 20px 20px 20px 295px;
             transition: padding-left 0.25s ease;
         }
@@ -33,10 +33,10 @@
             bottom: 16px;
             width: 260px;
             background: #FFFFFF;
-            border: 1px solid #E7E1D7;
+            border: 2px solid #18181B;
             padding: 16px;
-            border-radius: 16px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 #18181B;
             display: flex;
             flex-direction: column;
             gap: 14px;
@@ -57,7 +57,7 @@
             justify-content: space-between;
             align-items: flex-start;
             gap: 8px;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 2px solid #18181B;
             padding-bottom: 12px;
             width: 100%;
         }
@@ -71,7 +71,8 @@
         h1 {
             font-size: 1.05rem;
             line-height: 1.35;
-            color: #111827;
+            font-weight: 800;
+            color: #18181B;
         }
 
         .no-print.minimized h1,
@@ -86,15 +87,15 @@
             min-width: 34px;
             min-height: 34px;
             justify-content: center;
-            background-color: #f3f4f6;
-            color: #374151;
-            border-radius: 8px;
+            background-color: #EAE8E0;
+            color: #18181B;
+            border: 1.5px solid #18181B;
+            border-radius: 7px;
             flex-shrink: 0;
         }
 
         .btn-minimize:hover {
-            background-color: #e5e7eb;
-            color: #111827;
+            background-color: #FEF08A;
         }
 
         .controls {
@@ -113,26 +114,32 @@
 
         .menu-section-label {
             font-size: 0.72rem;
-            font-weight: 700;
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            color: #6b7280;
+            color: #52525B;
         }
 
         button, a.btn-link {
             padding: 9px 12px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.85rem;
+            border: 1.5px solid #18181B;
+            border-radius: 7px;
+            box-shadow: 2px 2px 0 #18181B;
+            font-weight: 700;
+            font-size: 0.84rem;
             cursor: pointer;
             font-family: inherit;
-            transition: all 0.2s;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
             display: flex;
             align-items: center;
             gap: 8px;
             width: 100%;
             text-decoration: none;
+        }
+
+        button:active, a.btn-link:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0 0 0 #18181B;
         }
 
         .no-print.minimized button, .no-print.minimized a.btn-link {
@@ -149,26 +156,26 @@
         }
 
         .btn-print {
-            background-color: #3A6946;
+            background-color: #2563EB;
             color: white;
         }
 
         .btn-print:hover {
-            background-color: #2E5437;
+            background-color: #1D4ED8;
         }
 
         .btn-toggle {
-            background-color: #F0ECE4;
-            color: #374151;
+            background-color: #FFFFFF;
+            color: #18181B;
         }
 
         .btn-toggle:hover {
-            background-color: #E7E1D7;
+            background-color: #F3F2ED;
         }
 
         .btn-toggle.active {
-            background-color: #3A6946;
-            color: white;
+            background-color: #FEF08A;
+            color: #18181B;
         }
 
         .btn-lock.active {

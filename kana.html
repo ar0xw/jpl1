@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -8,29 +8,22 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            jp: ['"Shippori Mincho"', '"Noto Serif JP"', 'serif'],
-            mincho: ['"Shippori Mincho"', '"Noto Serif JP"', 'serif'],
+            sans: ['"Archivo"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
             brand: {
-              50: '#F0F5F1',
-              100: '#E2ECE3',
-              200: '#C7DBC9',
-              300: '#A4C3A7',
-              400: '#7AA77F',
-              500: '#3A6946',
-              600: '#2E5437',
-              700: '#23412B',
-              800: '#192E1E',
-              900: '#101F14',
+              400: '#60A5FA',
+              500: '#2563EB',
+              600: '#1D4ED8',
             }
           }
         }
@@ -39,27 +32,37 @@
   </script>
   <style>
     :root {
-      --bg-page: #FAF7F2;
-      --bg-card: #FFFFFF;
-      --border-main: #E7E1D7;
-      --border-subtle: #EFEAE2;
-      --text-main: #1F2321;
-      --text-muted: #525854;
-      --matcha: #3A6946;
-      --matcha-bg: #EAF3EC;
-      --matcha-border: #BCD4BF;
+      --nb-bg: #F0F2F5;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #E4E7EC;
+      --nb-ink: #18181B;
+      --nb-muted: #52525B;
+      --nb-shadow: #18181B;
+      --nb-yellow: #FEF08A;
+      --nb-blue: #2563EB;
+      --nb-blue-soft: #DBEAFE;
+      --nb-blue-ink: #1E3A8A;
+      --nb-mint: #BBF7D0;
+      --nb-mint-ink: #14532D;
+      --nb-coral: #FECACA;
+      --nb-coral-ink: #991B1B;
     }
 
     html.dark {
-      --bg-page: #161718;
-      --bg-card: #202224;
-      --border-main: #33373A;
-      --border-subtle: #2B2E30;
-      --text-main: #ECE7DF;
-      --text-muted: #A3ACA5;
-      --matcha: #88B993;
-      --matcha-bg: rgba(136, 185, 147, 0.14);
-      --matcha-border: rgba(136, 185, 147, 0.32);
+      --nb-bg: #141413;
+      --nb-surface: #1F1F1D;
+      --nb-surface-alt: #2A2A27;
+      --nb-ink: #E5E3DC;
+      --nb-muted: #A1A1AA;
+      --nb-shadow: #090908;
+      --nb-yellow: #EAB308;
+      --nb-blue: #3B82F6;
+      --nb-blue-soft: #1E3A8A;
+      --nb-blue-ink: #DBEAFE;
+      --nb-mint: #166534;
+      --nb-mint-ink: #DCFCE7;
+      --nb-coral: #991B1B;
+      --nb-coral-ink: #FEE2E2;
     }
 
     * {
@@ -68,26 +71,59 @@
     }
 
     h1 {
-      font-size: 1.625rem;
-      line-height: 1.25;
-      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      font-weight: 800;
     }
     h2 {
       font-size: 1.25rem;
-      line-height: 1.35;
-      font-weight: 700;
+      line-height: 1.3;
+      font-weight: 800;
     }
     h3 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       line-height: 1.4;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
+      font-family: 'Archivo', sans-serif;
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
       overscroll-behavior-y: contain;
-      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .nb-card {
+      background-color: var(--nb-surface);
+      border: 2px solid var(--nb-ink);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-card-sm {
+      background-color: var(--nb-surface);
+      border: 1.5px solid var(--nb-ink);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+    }
+
+    .nb-btn {
+      border: 1.5px solid var(--nb-ink);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+    }
+
+    .nb-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--nb-shadow);
     }
 
     /* Efek 3D Flip Kartu */
@@ -100,7 +136,7 @@
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card-inner.is-flipped {
@@ -120,24 +156,15 @@
       transform: rotateY(180deg);
     }
 
-    /* Lubang ring ala flashcard fisik di referensi */
-    .ring-hole {
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Animasi denyut ikon mic saat aktif */
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.55); }
-      70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
-    }
     .mic-listening {
-      animation: pulseRing 1.4s infinite;
+      outline: 2px solid var(--nb-blue);
+      outline-offset: 2px;
     }
 
     /* Highlight hijau saat jawaban benar */
     .card-correct-glow {
-      box-shadow: 0 0 0 3px #10b981, 0 16px 32px -8px rgba(16, 185, 129, 0.35) !important;
+      border-color: #16A34A !important;
+      box-shadow: 4px 4px 0 #16A34A !important;
     }
 
     /* Animasi getar saat salah */
@@ -152,7 +179,6 @@
       animation: shakeWrong 0.3s ease-in-out;
     }
 
-    /* Sembunyikan scrollbar di tab horizontal */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -162,52 +188,23 @@
     }
   </style>
 </head>
-<body class="min-h-[100dvh] flex flex-col justify-between select-none transition-colors duration-200">
+<body class="min-h-[100dvh] flex flex-col justify-between select-none">
 
   <!-- TOP HEADER -->
-  <header class="w-full max-w-md mx-auto px-4 pt-3 pb-1.5 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div id="systemIconBadge" class="w-9 h-9 rounded-2xl bg-brand-500/15 dark:bg-brand-400/15 border border-brand-500/30 flex items-center justify-center font-jp font-black text-brand-500 dark:text-brand-400 text-lg">
-        ひ
+  <header class="w-full max-w-lg mx-auto px-4 pt-3.5 pb-2 flex flex-col gap-2.5">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div id="systemIconBadge" class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-lg shrink-0" style="background-color: var(--nb-yellow); border-color: var(--nb-ink); box-shadow: 2px 2px 0 var(--nb-shadow); color: #18181B;">
+          ひ
+        </div>
+        <div>
+          <h1 id="appTitleText" class="text-lg font-extrabold tracking-tight leading-tight">Hiragana Flashcard</h1>
+          <p id="masteredSummary" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 / 71 hafal</p>
+        </div>
       </div>
-      <div>
-        <h1 id="appTitleText" class="text-sm font-extrabold tracking-tight leading-tight">Hiragana Flashcard</h1>
-        <p id="masteredSummary" class="text-[11px] font-medium text-slate-500 dark:text-zinc-400">0 / 71 hafal</p>
-      </div>
-    </div>
 
-    <div class="flex items-center gap-1.5 sm:gap-2">
-      <!-- Navigasi ke Kosakata Bergambar -->
-      <a href="index.html" class="px-2.5 py-1.5 rounded-xl bg-amber-500/10 dark:bg-amber-400/10 border border-amber-500/30 text-xs font-bold text-amber-600 dark:text-amber-400 active:scale-95 transition flex items-center gap-1" title="Buka Flashcard Kosakata Bergambar (Minna no Nihongo)">
-        <span>🖼️</span>
-        <span class="hidden sm:inline">Kosakata</span>
-      </a>
-
-      <!-- Tombol Switcher Hiragana / Katakana -->
-      <button id="systemToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-brand-500/10 dark:bg-brand-400/10 border border-brand-500/30 text-xs font-bold text-brand-600 dark:text-brand-400 active:scale-95 transition">
-        <span id="systemToggleLabel">カタカナ Katakana</span>
-      </button>
-
-      <!-- Tombol Latihan Menulis -->
-      <a href="tulis.html" class="px-2.5 py-1.5 rounded-xl bg-sky-500/10 dark:bg-sky-400/10 border border-sky-500/30 text-xs font-bold text-sky-600 dark:text-sky-400 active:scale-95 transition flex items-center gap-1" title="Latihan Menulis Huruf (Handwriting Practice MLC)">
-        <span>✍️</span>
-        <span class="hidden sm:inline">Latihan Menulis</span>
-      </a>
-
-      <!-- Tombol Cetak / PDF -->
-      <a href="print-kana.html" target="_blank" title="Flashcard Cetak Bolak-Balik (A4)" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm active:scale-95 transition flex items-center gap-1">
-        <span>🖨️</span>
-        <span class="hidden sm:inline">Cetak</span>
-      </a>
-
-      <!-- Tombol Daftar Semua Huruf -->
-      <button id="openGridBtn" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm active:scale-95 transition">
-        Daftar
-      </button>
-      
-      <!-- Tombol Mode AMOLED Gelap / Terang -->
-      <button id="themeToggleBtn" aria-label="Ganti Tema" class="w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center justify-center text-slate-700 dark:text-amber-300 shadow-sm active:scale-95 transition">
-        <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <button id="themeToggleBtn" aria-label="Ganti Tema" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+        <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
         </svg>
         <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -215,54 +212,78 @@
         </svg>
       </button>
     </div>
+
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <a href="index.html" class="nb-btn px-2.5 py-1.5 text-xs font-bold flex items-center gap-1" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Buka Flashcard Kosakata Bergambar">
+        <span>Kosakata</span>
+      </a>
+
+      <button id="systemToggleBtn" class="nb-btn px-2.5 py-1.5 text-xs font-bold" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">
+        <span id="systemToggleLabel">カタカナ Katakana</span>
+      </button>
+
+      <a href="tulis.html" class="nb-btn px-2.5 py-1.5 text-xs font-bold flex items-center gap-1" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);" title="Latihan Menulis Huruf MLC">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+        <span>Tulis</span>
+      </a>
+
+      <a href="print-kana.html" target="_blank" title="Flashcard Cetak Bolak-Balik (A4)" class="nb-btn px-2.5 py-1.5 text-xs font-bold flex items-center gap-1" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+        <span class="hidden sm:inline">Cetak</span>
+      </a>
+
+      <button id="openGridBtn" class="nb-btn px-2.5 py-1.5 text-xs font-bold ml-auto" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+        Daftar 71
+      </button>
+    </div>
   </header>
 
   <!-- BAR AKUN GOOGLE & CLOUD PROGRESS -->
-  <div class="w-full max-w-md mx-auto px-4 pb-1">
-    <div id="authGuestBar" class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 text-[11px]">
-      <span class="text-slate-500 dark:text-zinc-400">Progress tersimpan lokal di browser</span>
-      <button id="openLoginModalBtn" class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-zinc-900 font-bold flex items-center gap-1.5 active:scale-95 transition">
+  <div class="w-full max-w-lg mx-auto px-4 pb-1.5">
+    <div id="authGuestBar" class="nb-card-sm flex items-center justify-between px-3 py-1.5 text-xs">
+      <span style="color: var(--nb-muted);">Progress tersimpan lokal di browser</span>
+      <button id="openLoginModalBtn" class="px-2.5 py-1 rounded border-[1.5px] font-bold flex items-center gap-1.5 transition" style="background-color: var(--nb-surface-alt); border-color: var(--nb-ink); color: var(--nb-ink);">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
         Login Google
       </button>
     </div>
 
-    <div id="authUserBar" class="hidden flex items-center justify-between px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-[11px]">
+    <div id="authUserBar" class="hidden nb-card-sm flex items-center justify-between px-3 py-1.5 text-xs" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
       <div class="flex items-center gap-2 min-w-0">
-        <img id="userAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E" alt="Avatar" class="w-5 h-5 rounded-full object-cover bg-slate-200 dark:bg-zinc-800" />
-        <span id="userNameText" class="font-bold text-slate-800 dark:text-slate-100 truncate">User</span>
-        <span id="cloudSyncBadge" class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">☁️ Tersimpan</span>
+        <img id="userAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E" alt="Avatar" class="w-5 h-5 rounded-full object-cover border" style="border-color: var(--nb-ink);" />
+        <span id="userNameText" class="font-bold truncate">User</span>
+        <span id="cloudSyncBadge" class="text-xs font-mono font-bold shrink-0">Tersimpan</span>
       </div>
-      <button id="userLogoutBtn" class="text-[11px] font-bold text-slate-500 dark:text-zinc-400 hover:text-rose-500 transition shrink-0 ml-2">Keluar</button>
+      <button id="userLogoutBtn" class="text-xs font-bold underline shrink-0 ml-2">Keluar</button>
     </div>
   </div>
 
   <!-- KONTROL MODE, FILTER DECK & PROGRES -->
-  <section class="w-full max-w-md mx-auto px-4 pt-1">
+  <section class="w-full max-w-lg mx-auto px-4 pt-1">
     <!-- Switcher Mode Belajar vs Mode Test Acak -->
-    <div class="grid grid-cols-2 gap-1.5 p-1 mb-2 rounded-2xl bg-slate-200/80 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
-      <button id="modeStudyBtn" class="py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-brand-500 dark:text-brand-400 shadow-sm transition">
-        📖 Belajar
+    <div class="grid grid-cols-2 gap-2 mb-2.5">
+      <button id="modeStudyBtn" class="nb-btn py-2 text-xs font-extrabold" style="background-color: var(--nb-yellow); color: #18181B;">
+        Belajar Kartu
       </button>
-      <button id="modeTestBtn" class="py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-zinc-400 transition">
-        ⚡ Mode Test (Acak)
+      <button id="modeTestBtn" class="nb-btn py-2 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+        Mode Test (Acak)
       </button>
     </div>
 
     <!-- Filter Kategori Deck -->
-    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2" id="deckTabs">
-      <button data-deck="basic" class="deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition">Dasar (46)</button>
-      <button data-deck="dakuten" class="deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition">Dakuten (25)</button>
-      <button data-deck="all" class="deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition">Semua (71)</button>
-      <button data-deck="unmastered" class="deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition">Belum Hafal</button>
+    <div class="flex items-center gap-1.5 flex-wrap py-1" id="deckTabs">
+      <button data-deck="basic" class="deck-tab nb-btn shrink-0 px-3 py-1.5 text-xs font-bold">Dasar (46)</button>
+      <button data-deck="dakuten" class="deck-tab nb-btn shrink-0 px-3 py-1.5 text-xs font-bold">Dakuten (25)</button>
+      <button data-deck="all" class="deck-tab nb-btn shrink-0 px-3 py-1.5 text-xs font-bold">Semua (71)</button>
+      <button data-deck="unmastered" class="deck-tab nb-btn shrink-0 px-3 py-1.5 text-xs font-bold">Belum Hafal</button>
     </div>
 
     <!-- Info Nomor Kartu + Ukuran + Acak -->
-    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400 mt-0.5 mb-1.5">
-      <span id="cardCounter" class="font-bold">Kartu 1 / 46</span>
+    <div class="flex items-center justify-between text-xs mt-1.5 mb-1.5">
+      <span id="cardCounter" class="font-mono font-bold">Kartu 1 / 46</span>
       <div class="flex items-center gap-3">
-        <button id="sizeToggleBtn" class="font-bold text-brand-500 dark:text-brand-400 hover:underline">Ukuran: Jumbo</button>
-        <button id="shuffleBtn" class="flex items-center gap-1 font-bold hover:text-brand-500 transition">
+        <button id="sizeToggleBtn" class="font-bold underline" style="color: var(--nb-blue);">Ukuran: Jumbo</button>
+        <button id="shuffleBtn" class="flex items-center gap-1 font-bold hover:underline">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
@@ -270,26 +291,26 @@
         </button>
       </div>
     </div>
-    <div class="w-full h-1.5 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden">
-      <div id="progressBar" class="h-full bg-brand-500 dark:bg-brand-400 rounded-full transition-all duration-300" style="width: 2%;"></div>
+    <div class="w-full h-2 border-[1.5px] rounded-sm overflow-hidden" style="background-color: var(--nb-surface); border-color: var(--nb-ink);">
+      <div id="progressBar" class="h-full transition-all duration-300" style="width: 2%; background-color: var(--nb-blue);"></div>
     </div>
   </section>
 
   <!-- AREA UTAMA -->
-  <main class="flex-1 w-full max-w-md mx-auto px-4 flex flex-col items-center justify-center py-2.5">
+  <main class="flex-1 w-full max-w-lg mx-auto px-4 flex flex-col items-center justify-center py-3">
 
     <!-- ==================== 1. MODE BELAJAR ==================== -->
     <div id="studyView" class="w-full flex flex-col items-center">
       <div id="cardStage" class="w-full h-[225px] sm:h-[240px] perspective-stage">
         <div id="flashcard" class="card-inner cursor-pointer">
 
-          <!-- SISI DEPAN (Persis gaya fisik: Lubang Ring + Aksara Jumbo + 3 Contoh Kata Jepang Interaktif) -->
-          <div id="cardFrontFace" class="card-face bg-white dark:bg-[#202224] rounded-3xl shadow-md shadow-stone-300/30 dark:shadow-black/40 border border-[#E7E1D7] dark:border-[#33373A] px-5 py-4 flex items-center justify-between relative overflow-hidden">
+          <!-- SISI DEPAN -->
+          <div id="cardFrontFace" class="card-face nb-card px-5 py-4 flex items-center justify-between relative overflow-hidden">
             <!-- Lubang Ring Kiri Atas -->
-            <span class="ring-hole w-5 h-5 rounded-full bg-[#FAF7F2] dark:bg-[#161718] border border-[#E7E1D7] dark:border-[#33373A] absolute top-3.5 left-3.5 inline-block"></span>
+            <span class="w-5 h-5 rounded-full border-[1.5px] absolute top-3.5 left-3.5 inline-block" style="background-color: var(--nb-bg); border-color: var(--nb-ink);"></span>
 
             <!-- Tombol Audio Pelafalan Huruf -->
-            <button id="speakBtn" type="button" aria-label="Dengar pelafalan huruf" class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-brand-500/15 text-brand-500 dark:text-brand-400 flex items-center justify-center active:scale-90 transition z-10" title="Dengar suara huruf">
+            <button id="speakBtn" type="button" aria-label="Dengar pelafalan huruf" class="nb-btn absolute top-3 right-3 w-9 h-9 flex items-center justify-center z-10" style="background-color: var(--nb-yellow); color: #18181B;" title="Dengar suara huruf">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
               </svg>
@@ -297,40 +318,40 @@
 
             <!-- Kolom Kiri: Aksara Super Besar -->
             <div class="w-[44%] h-full flex items-center justify-center pt-2">
-              <span id="frontChar" class="font-jp font-black text-brand-500 dark:text-brand-400 leading-none select-none transition-all duration-200" style="font-size: 6.4rem;">
+              <span id="frontChar" class="font-jp font-black leading-none select-none transition-all duration-200" style="font-size: 6.4rem; color: var(--nb-ink);">
                 あ
               </span>
             </div>
 
-            <!-- Kolom Kanan: 3 Contoh Kata Jepang (Bisa di-klik untuk dengar suara kata) -->
-            <div id="frontWordsList" class="w-[56%] pl-2 pr-5 flex flex-col justify-center gap-1.5 text-base sm:text-lg font-jp font-bold text-stone-800 dark:text-stone-100">
+            <!-- Kolom Kanan: 3 Contoh Kata Jepang -->
+            <div id="frontWordsList" class="w-[56%] pl-2 pr-5 flex flex-col justify-center gap-1.5 text-base sm:text-lg font-jp font-bold">
               <!-- Diisi via JavaScript -->
             </div>
 
-            <span class="absolute bottom-2.5 right-4 text-[10px] font-medium text-stone-400 dark:text-stone-500">Tap balik ↻</span>
+            <span class="absolute bottom-2.5 right-4 text-xs font-mono font-bold" style="color: var(--nb-muted);">Tap balik</span>
           </div>
 
-          <!-- SISI BELAKANG (Romaji Besar + 3 Romaji & Arti Indonesia + Lubang Ring Kanan) -->
-          <div id="cardBackFace" class="card-face card-back bg-white dark:bg-[#202224] rounded-3xl shadow-md shadow-stone-300/30 dark:shadow-black/40 border border-[#E7E1D7] dark:border-[#33373A] px-5 py-4 flex items-center justify-between relative overflow-hidden">
+          <!-- SISI BELAKANG -->
+          <div id="cardBackFace" class="card-face card-back nb-card px-5 py-4 flex items-center justify-between relative overflow-hidden" style="background-color: #18181B; color: #FFFFFF;">
             <!-- Lubang Ring Kanan Atas -->
-            <span class="ring-hole w-5 h-5 rounded-full bg-[#FAF7F2] dark:bg-[#161718] border border-[#E7E1D7] dark:border-[#33373A] absolute top-3.5 right-3.5 inline-block"></span>
+            <span class="w-5 h-5 rounded-full border-[1.5px] border-white bg-zinc-800 absolute top-3.5 right-3.5 inline-block"></span>
 
             <!-- Kolom Kiri: Romaji Besar -->
-            <div class="w-[34%] h-full flex flex-col items-center justify-center border-r border-slate-100 dark:border-zinc-800 pr-2">
-              <span id="backRomaji" class="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-brand-500 dark:text-brand-400">
+            <div class="w-[34%] h-full flex flex-col items-center justify-center border-r border-zinc-700 pr-2">
+              <span id="backRomaji" class="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#FEF08A]">
                 A
               </span>
-              <span id="backTypeLabel" class="mt-1.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">
+              <span id="backTypeLabel" class="mt-2 text-xs font-mono font-bold uppercase px-2 py-0.5 rounded border border-zinc-600 bg-zinc-800 text-zinc-200">
                 Dasar
               </span>
             </div>
 
-            <!-- Kolom Kanan: Daftar 3 Contoh Kata (Romaji + Arti) -->
+            <!-- Kolom Kanan: Daftar 3 Contoh Kata -->
             <div id="backMeaningsList" class="w-[66%] pl-3 pr-4 flex flex-col justify-center gap-2 text-xs sm:text-sm">
               <!-- Diisi via JavaScript -->
             </div>
 
-            <span class="absolute bottom-2.5 left-4 text-[10px] font-medium text-slate-400 dark:text-zinc-500">Tap depan ↺</span>
+            <span class="absolute bottom-2.5 left-4 text-xs font-mono font-bold text-zinc-400">Tap depan</span>
           </div>
 
         </div>
@@ -341,33 +362,33 @@
     <div id="testView" class="hidden w-full flex-col items-center">
       <!-- Bar Skor & Streak -->
       <div class="w-full flex items-center justify-between mb-2.5 px-0.5">
-        <div class="flex items-center gap-1.5 text-xs font-bold">
-          <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
-            ✓ <span id="testCorrectCount">0</span>
+        <div class="flex items-center gap-1.5 text-xs font-mono font-bold">
+          <span class="px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-ink);">
+            Benar <span id="testCorrectCount">0</span>
           </span>
-          <span class="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300">
-            ✕ <span id="testWrongCount">0</span>
+          <span class="px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-coral); color: var(--nb-coral-ink); border-color: var(--nb-ink);">
+            Salah <span id="testWrongCount">0</span>
           </span>
-          <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300">
-            🔥 <span id="testStreakCount">0</span>
+          <span class="px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-yellow); color: #18181B; border-color: var(--nb-ink);">
+            Streak <span id="testStreakCount">0</span>
           </span>
         </div>
-        <button id="restartTestBtn" class="text-xs font-bold text-brand-500 dark:text-brand-400 hover:underline">
+        <button id="restartTestBtn" class="text-xs font-bold underline" style="color: var(--nb-blue);">
           Acak Ulang
         </button>
       </div>
 
       <!-- Area Soal Aktif -->
       <div id="testQuestionWrap" class="w-full flex flex-col items-center">
-        <div id="testCardBox" class="w-full h-[180px] sm:h-[195px] bg-white dark:bg-[#202224] rounded-3xl shadow-md shadow-stone-300/30 dark:shadow-black/40 border border-[#E7E1D7] dark:border-[#33373A] flex flex-col items-center justify-center relative overflow-hidden transition-shadow">
-          <span class="ring-hole w-5 h-5 rounded-full bg-[#FAF7F2] dark:bg-[#161718] border border-[#E7E1D7] dark:border-[#33373A] absolute top-3.5 left-3.5 inline-block"></span>
-          <span id="testTypeBadge" class="absolute top-3.5 right-4 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
-            Dasar • Acak
+        <div id="testCardBox" class="w-full h-[180px] sm:h-[195px] nb-card flex flex-col items-center justify-center relative overflow-hidden">
+          <span class="w-5 h-5 rounded-full border-[1.5px] absolute top-3.5 left-3.5 inline-block" style="background-color: var(--nb-bg); border-color: var(--nb-ink);"></span>
+          <span id="testTypeBadge" class="absolute top-3.5 right-4 text-xs font-mono font-bold uppercase" style="color: var(--nb-muted);">
+            Dasar &middot; Acak
           </span>
-          <span id="testChar" class="font-jp font-black text-brand-500 dark:text-brand-400 leading-none select-none transition-all duration-200" style="font-size: 6.8rem;">
+          <span id="testChar" class="font-jp font-black leading-none select-none transition-all duration-200" style="font-size: 6.8rem; color: var(--nb-ink);">
             あ
           </span>
-          <span id="testFeedbackLabel" class="absolute bottom-2.5 text-xs font-bold text-slate-400 dark:text-zinc-500">
+          <span id="testFeedbackLabel" class="absolute bottom-2.5 text-xs font-bold" style="color: var(--nb-muted);">
             Pilih Romaji atau ucapkan suaranya
           </span>
         </div>
@@ -379,79 +400,79 @@
       </div>
 
       <!-- Layar Hasil Akhir Test -->
-      <div id="testResultWrap" class="hidden w-full bg-white dark:bg-zinc-900 rounded-3xl shadow-xl shadow-slate-300/60 dark:shadow-none border border-slate-200/80 dark:border-zinc-800 p-5 flex-col items-center text-center">
-        <div class="text-xs font-bold uppercase tracking-wider text-brand-500 dark:text-brand-400">Hasil Test Acak</div>
-        <div id="testFinalPercent" class="text-5xl font-extrabold text-slate-900 dark:white mt-1">100%</div>
-        <p id="testFinalSummary" class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Benar 46 dari 46 huruf</p>
+      <div id="testResultWrap" class="hidden w-full nb-card p-5 flex-col items-center text-center">
+        <div class="text-xs font-mono font-bold uppercase" style="color: var(--nb-blue);">Hasil Test Acak</div>
+        <div id="testFinalPercent" class="text-5xl font-extrabold font-mono mt-1">100%</div>
+        <p id="testFinalSummary" class="text-xs mt-1" style="color: var(--nb-muted);">Benar 46 dari 46 huruf</p>
 
         <div id="testMissedSection" class="hidden w-full mt-3.5 text-left">
-          <div class="text-xs font-bold text-rose-500 mb-1.5">Perlu diulang (<span id="testMissedCount">0</span>):</div>
+          <div class="text-xs font-bold mb-1.5" style="color: var(--nb-coral-ink);">Perlu diulang (<span id="testMissedCount">0</span>):</div>
           <div id="testMissedList" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
         </div>
 
-        <div class="w-full grid grid-cols-1 gap-2 mt-4">
-          <button id="retryMissedBtn" class="hidden w-full py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-sm active:scale-95 transition">
+        <div class="w-full grid grid-cols-1 gap-2.5 mt-4">
+          <button id="retryMissedBtn" class="hidden w-full py-3 nb-btn font-bold text-sm" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">
             Ulangi yang Salah Saja
           </button>
-          <button id="retryAllTestBtn" class="w-full py-3 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-md shadow-brand-500/25 active:scale-95 transition">
-            Test Acak Lagi 🔀
+          <button id="retryAllTestBtn" class="w-full py-3 nb-btn font-bold text-sm" style="background-color: var(--nb-blue); color: #FFFFFF;">
+            Test Acak Lagi
           </button>
         </div>
       </div>
     </div>
 
     <!-- ==================== 3. PANEL SUARA (VOICE CHECK) ==================== -->
-    <div class="w-full mt-3 flex flex-col items-center gap-1.5">
-      <button id="voiceToggleBtn" type="button" class="w-full py-2.5 px-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm flex items-center justify-between active:scale-[0.99] transition">
+    <div class="w-full mt-3.5 flex flex-col items-center gap-1.5">
+      <button id="voiceToggleBtn" type="button" class="nb-btn w-full py-2.5 px-3.5 flex items-center justify-between" style="background-color: var(--nb-surface); color: var(--nb-ink);">
         <div class="flex items-center gap-3 text-left min-w-0">
-          <div id="micIconWrap" class="w-9 h-9 shrink-0 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 flex items-center justify-center transition-colors">
+          <div id="micIconWrap" class="w-9 h-9 shrink-0 rounded border-[1.5px] flex items-center justify-center transition-colors" style="background-color: var(--nb-surface-alt); border-color: var(--nb-ink); color: var(--nb-ink);">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
             </svg>
           </div>
           <div class="min-w-0">
-            <div id="voiceBtnTitle" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">Mode Suara (Auto-Lanjut)</div>
-            <div id="voiceStatusText" class="text-[11px] text-slate-500 dark:text-zinc-400 truncate">Tap untuk cek pelafalan Jepang</div>
+            <div id="voiceBtnTitle" class="text-xs font-extrabold">Mode Suara (Auto-Lanjut)</div>
+            <div id="voiceStatusText" class="text-xs truncate" style="color: var(--nb-muted);">Tap untuk cek pelafalan Jepang</div>
           </div>
         </div>
-        <span id="voiceBadge" class="shrink-0 ml-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">
+        <span id="voiceBadge" class="shrink-0 ml-2 px-2.5 py-0.5 rounded border-[1.5px] font-mono text-xs font-extrabold" style="background-color: var(--nb-surface-alt); border-color: var(--nb-ink); color: var(--nb-ink);">
           OFF
         </span>
       </button>
 
-      <p id="interactionHint" class="text-[11px] text-slate-400 dark:text-zinc-500 text-center">
-        Geser kiri / kanan untuk pindah • Tap kata untuk dengar lafalnya
+      <p id="interactionHint" class="text-xs text-center" style="color: var(--nb-muted);">
+        Geser kiri/kanan untuk pindah &middot; Tap kata untuk dengar lafalnya
       </p>
     </div>
 
   </main>
 
   <!-- FOOTER KONTROL BELAJAR -->
-  <footer id="studyFooter" class="w-full max-w-md mx-auto px-4 pb-4 pt-1">
+  <footer id="studyFooter" class="w-full max-w-lg mx-auto px-4 pb-4 pt-1">
     <div class="grid grid-cols-3 gap-2.5">
-      <button id="prevBtn" class="py-3 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 font-bold text-xs text-slate-700 dark:text-slate-200 shadow-sm active:scale-95 transition flex items-center justify-center gap-1">
-        <span>←</span> Sebelumnya
+      <button id="prevBtn" class="nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+        <span>&larr;</span> Sebelumnya
       </button>
 
-      <button id="masterBtn" class="py-3 rounded-2xl bg-emerald-500/15 dark:bg-emerald-500/20 border border-emerald-500/30 font-bold text-xs text-emerald-700 dark:text-emerald-300 active:scale-95 transition flex items-center justify-center gap-1">
+      <button id="masterBtn" class="nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
         <span id="masterBtnText">Tandai Hafal</span>
       </button>
 
-      <button id="nextBtn" class="py-3 rounded-2xl bg-brand-500 hover:bg-brand-600 font-bold text-xs text-white shadow-md shadow-brand-500/25 active:scale-95 transition flex items-center justify-center gap-1">
-        Selanjutnya <span>→</span>
+      <button id="nextBtn" class="nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" style="background-color: var(--nb-blue); color: #FFFFFF;">
+        Selanjutnya <span>&rarr;</span>
       </button>
     </div>
   </footer>
 
   <!-- MODAL DAFTAR 71 HURUF -->
-  <div id="gridModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
-    <div class="w-full max-w-md max-h-[82dvh] bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-4 py-3.5 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+  <div id="gridModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end sm:items-center justify-center p-3">
+    <div class="w-full max-w-md max-h-[82dvh] nb-card flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 border-b-2 flex items-center justify-between" style="border-color: var(--nb-ink);">
         <div>
-          <h2 id="modalGridTitle" class="text-sm font-extrabold">Daftar 71 Huruf</h2>
-          <p class="text-[11px] text-slate-500 dark:text-zinc-400">Tap huruf mana saja untuk langsung buka kartunya</p>
+          <h2 id="modalGridTitle" class="text-base font-extrabold">Daftar 71 Huruf</h2>
+          <p class="text-xs" style="color: var(--nb-muted);">Tap huruf mana saja untuk langsung buka kartunya</p>
         </div>
-        <button id="closeGridBtn" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-sm font-bold">✕</button>
+        <button id="closeGridBtn" class="nb-btn w-8 h-8 flex items-center justify-center text-sm font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">✕</button>
       </div>
       <div id="charGridContainer" class="p-3.5 overflow-y-auto grid grid-cols-5 gap-2">
         <!-- Diisi via JavaScript -->
@@ -460,28 +481,27 @@
   </div>
 
   <!-- MODAL LOGIN GOOGLE -->
-  <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 p-5 shadow-2xl">
+  <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm nb-card p-5">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-sm font-extrabold">Simpan Progress Belajar</h2>
-        <button id="closeLoginModalBtn" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-xs font-bold">✕</button>
+        <h2 class="text-base font-extrabold">Simpan Progress Belajar</h2>
+        <button id="closeLoginModalBtn" class="nb-btn w-8 h-8 flex items-center justify-center text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">✕</button>
       </div>
-      <p class="text-xs text-slate-500 dark:text-zinc-400 mb-4">
-        Login dengan akun Google untuk menyimpan daftar Hiragana & Katakana yang sudah hafal agar tidak hilang saat ganti perangkat atau hapus cache.
+      <p class="text-xs mb-4" style="color: var(--nb-muted);">
+        Login dengan akun Google untuk menyimpan daftar Hiragana & Katakana yang sudah hafal agar tidak hilang saat ganti perangkat.
       </p>
 
       <div id="googleBtnContainer" class="flex justify-center py-2"></div>
 
-      <section id="googleNotConfiguredBox" class="hidden p-3 rounded-xl border-l-4 border-amber-500 bg-amber-500/10 text-[11px] text-amber-800 dark:text-amber-200 space-y-1.5">
-        <div class="font-bold">⚙️ Setup Google Client ID Diperlukan</div>
-        <p>Admin server belum mengisi <code class="font-mono font-bold">googleClientId</code> di <code class="font-mono">data/config.json</code>.</p>
-        <p class="text-[10px] opacity-80">Buat OAuth Client ID (Web Application) gratis di Google Cloud Console lalu masukkan ke <code class="font-mono">/home/one/Projects/kana-flashcards/data/config.json</code>.</p>
-      </section>
+      <div id="googleNotConfiguredBox" class="hidden pt-3 border-t-2 text-xs space-y-1.5" style="border-color: var(--nb-ink); color: var(--nb-ink);">
+        <div class="font-bold">Setup Google Client ID Diperlukan</div>
+        <p style="color: var(--nb-muted);">Admin server belum mengisi <code class="font-mono font-bold">googleClientId</code> di <code class="font-mono">data/config.json</code>.</p>
+      </div>
     </div>
   </div>
 
   <!-- TOAST NOTIFIKASI RINGAN -->
-  <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+  <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg border-[1.5px] text-xs font-bold opacity-0 pointer-events-none transition-opacity duration-200" style="background-color: #18181B; border-color: #18181B; box-shadow: 2px 2px 0 var(--nb-shadow); color: #FFFFFF;">
     Notifikasi
   </div>
 
@@ -833,7 +853,7 @@
     function highlightTargetChar(word, targetChar) {
       return word.split('').map(ch =>
         ch === targetChar
-          ? `<span class="text-brand-500 dark:text-brand-400 font-black">${ch}</span>`
+          ? `<span class="font-black underline decoration-2" style="color: var(--nb-blue);">${ch}</span>`
           : ch
       ).join('');
     }
@@ -952,17 +972,29 @@
         voiceBtnTitle.textContent = 'Mode Suara (Auto-Lanjut)';
         voiceStatusText.textContent = 'Tap untuk cek pelafalan Jepang';
         voiceBadge.textContent = 'OFF';
-        voiceBadge.className = 'shrink-0 ml-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400';
-        micIconWrap.className = 'w-9 h-9 shrink-0 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 flex items-center justify-center transition-colors';
+        voiceBadge.className = 'shrink-0 ml-2 px-2.5 py-0.5 rounded border-[1.5px] font-mono text-xs font-extrabold';
+        voiceBadge.style.backgroundColor = 'var(--nb-surface-alt)';
+        voiceBadge.style.borderColor = 'var(--nb-ink)';
+        voiceBadge.style.color = 'var(--nb-ink)';
+        micIconWrap.className = 'w-9 h-9 shrink-0 rounded border-[1.5px] flex items-center justify-center transition-colors';
+        micIconWrap.style.backgroundColor = 'var(--nb-surface-alt)';
+        micIconWrap.style.borderColor = 'var(--nb-ink)';
+        micIconWrap.style.color = 'var(--nb-ink)';
         return;
       }
 
       if (state === 'correct') {
-        voiceBtnTitle.textContent = 'Pelafalan Benar! ✓';
+        voiceBtnTitle.textContent = 'Pelafalan Benar!';
         voiceStatusText.textContent = statusMsg || 'Lanjut otomatis...';
         voiceBadge.textContent = 'OK';
-        voiceBadge.className = 'shrink-0 ml-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
-        micIconWrap.className = 'w-9 h-9 shrink-0 rounded-xl bg-emerald-500 text-white flex items-center justify-center transition-colors';
+        voiceBadge.className = 'shrink-0 ml-2 px-2.5 py-0.5 rounded border-[1.5px] font-mono text-xs font-extrabold';
+        voiceBadge.style.backgroundColor = 'var(--nb-mint)';
+        voiceBadge.style.borderColor = 'var(--nb-ink)';
+        voiceBadge.style.color = 'var(--nb-mint-ink)';
+        micIconWrap.className = 'w-9 h-9 shrink-0 rounded border-[1.5px] flex items-center justify-center transition-colors';
+        micIconWrap.style.backgroundColor = 'var(--nb-mint)';
+        micIconWrap.style.borderColor = 'var(--nb-ink)';
+        micIconWrap.style.color = 'var(--nb-mint-ink)';
       } else {
         const cur = appMode === 'test' ? testDeck[testIndex] : deck[currentIndex];
         voiceBtnTitle.textContent = 'Mendengarkan...';
@@ -970,8 +1002,14 @@
           ? (appMode === 'test' ? `Ucapkan bacaan "${cur.char}" untuk jawab` : `Ucapkan "${cur.char}" atau contoh katanya`)
           : 'Silakan bicara...');
         voiceBadge.textContent = 'ON';
-        voiceBadge.className = 'shrink-0 ml-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-brand-500/15 text-brand-500 dark:text-brand-400';
-        micIconWrap.className = 'w-9 h-9 shrink-0 rounded-xl bg-brand-500 text-white flex items-center justify-center mic-listening transition-colors';
+        voiceBadge.className = 'shrink-0 ml-2 px-2.5 py-0.5 rounded border-[1.5px] font-mono text-xs font-extrabold';
+        voiceBadge.style.backgroundColor = 'var(--nb-blue)';
+        voiceBadge.style.borderColor = 'var(--nb-ink)';
+        voiceBadge.style.color = '#FFFFFF';
+        micIconWrap.className = 'w-9 h-9 shrink-0 rounded border-[1.5px] flex items-center justify-center mic-listening transition-colors';
+        micIconWrap.style.backgroundColor = 'var(--nb-blue)';
+        micIconWrap.style.borderColor = 'var(--nb-ink)';
+        micIconWrap.style.color = '#FFFFFF';
       }
     }
 
@@ -1128,9 +1166,14 @@
     function updateDeckTabsUI() {
       document.querySelectorAll('.deck-tab').forEach(btn => {
         const active = btn.dataset.deck === currentDeckType;
-        btn.className = active
-          ? 'deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-brand-500 text-white shadow-sm transition'
-          : 'deck-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 border border-slate-200 dark:border-zinc-800 transition';
+        btn.className = 'deck-tab nb-btn shrink-0 px-3 py-1.5 text-xs font-bold';
+        if (active) {
+          btn.style.backgroundColor = 'var(--nb-blue)';
+          btn.style.color = '#FFFFFF';
+        } else {
+          btn.style.backgroundColor = 'var(--nb-surface)';
+          btn.style.color = 'var(--nb-ink)';
+        }
       });
     }
 
@@ -1142,11 +1185,11 @@
       frontCharEl.textContent = item.char;
       frontCharEl.style.fontSize = sizeMode === 'max' ? '7.6rem' : '6.4rem';
 
-      // 3 Contoh kata di depan (bisa ditap untuk dengar lafalnya langsung)
+      // 3 Contoh kata di depan
       frontWordsListEl.innerHTML = item.words.map(([jp, rom]) => `
-        <div data-speak="${jp}" class="word-speak-item flex items-center justify-between gap-1 py-0.5 px-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 transition cursor-pointer" title="Tap dengar kata">
+        <div data-speak="${jp}" class="word-speak-item flex items-center justify-between gap-1 py-1 px-2 rounded border border-transparent hover:border-[var(--nb-ink)] transition cursor-pointer" title="Tap dengar kata">
           <span class="leading-tight tracking-wide">${highlightTargetChar(jp, item.char)}</span>
-          <span class="text-[10px] text-slate-400 dark:text-zinc-500 font-normal">🔊</span>
+          <svg class="w-3.5 h-3.5 shrink-0 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
         </div>
       `).join('');
 
@@ -1154,9 +1197,9 @@
       backRomajiEl.textContent = item.romaji.toUpperCase();
       backTypeLabelEl.textContent = item.type === 'basic' ? 'Dasar' : 'Dakuten';
       backMeaningsListEl.innerHTML = item.words.map(([jp, rom, meaning]) => `
-        <div data-speak="${jp}" class="word-speak-item flex items-center justify-between gap-2 border-b border-slate-100 dark:border-zinc-800/80 py-1 last:border-none last:pb-0 hover:bg-slate-50 dark:hover:bg-zinc-800/50 rounded px-1 transition cursor-pointer" title="Tap dengar kata">
-          <span class="font-bold text-brand-500 dark:text-brand-400">${rom}</span>
-          <span class="font-medium text-slate-600 dark:text-zinc-300 text-right">${meaning}</span>
+        <div data-speak="${jp}" class="word-speak-item flex items-center justify-between gap-2 border-b border-zinc-700 py-1 last:border-none last:pb-0 hover:bg-zinc-800 rounded px-1.5 transition cursor-pointer" title="Tap dengar kata">
+          <span class="font-mono font-bold text-[#FEF08A]">${rom}</span>
+          <span class="font-medium text-zinc-200 text-right">${meaning}</span>
         </div>
       `).join('');
 
@@ -1237,12 +1280,13 @@
       appMode = mode;
       const isTest = mode === 'test';
 
-      modeStudyBtn.className = !isTest
-        ? 'py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-brand-500 dark:text-brand-400 shadow-sm transition'
-        : 'py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-zinc-400 transition';
-      modeTestBtn.className = isTest
-        ? 'py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-brand-500 dark:text-brand-400 shadow-sm transition'
-        : 'py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-zinc-400 transition';
+      modeStudyBtn.className = !isTest ? 'nb-btn py-2 text-xs font-extrabold' : 'nb-btn py-2 text-xs font-bold';
+      modeStudyBtn.style.backgroundColor = !isTest ? 'var(--nb-yellow)' : 'var(--nb-surface)';
+      modeStudyBtn.style.color = !isTest ? '#18181B' : 'var(--nb-ink)';
+
+      modeTestBtn.className = isTest ? 'nb-btn py-2 text-xs font-extrabold' : 'nb-btn py-2 text-xs font-bold';
+      modeTestBtn.style.backgroundColor = isTest ? 'var(--nb-yellow)' : 'var(--nb-surface)';
+      modeTestBtn.style.color = isTest ? '#18181B' : 'var(--nb-ink)';
 
       if (isTest) {
         studyViewEl.classList.add('hidden');
@@ -1323,13 +1367,14 @@
       testCardBox.classList.remove('card-correct-glow', 'anim-shake');
       testCharEl.textContent = item.char;
       testCharEl.style.fontSize = sizeMode === 'max' ? '8rem' : '6.8rem';
-      testTypeBadge.textContent = item.type === 'basic' ? 'Dasar • Acak' : 'Dakuten • Acak';
+      testTypeBadge.textContent = item.type === 'basic' ? 'Dasar \u00B7 Acak' : 'Dakuten \u00B7 Acak';
       testFeedbackLabel.textContent = 'Pilih Romaji atau ucapkan suaranya';
-      testFeedbackLabel.className = 'absolute bottom-2.5 text-xs font-bold text-slate-400 dark:text-zinc-500';
+      testFeedbackLabel.className = 'absolute bottom-2.5 text-xs font-bold';
+      testFeedbackLabel.style.color = 'var(--nb-muted)';
 
       const choices = generateRomajiChoices(item);
       testOptionsGrid.innerHTML = choices.map(rom => `
-        <button data-romaji="${rom}" class="test-opt-btn h-14 rounded-2xl bg-white dark:bg-zinc-900 border-2 border-slate-200 dark:border-zinc-800 text-xl font-extrabold text-slate-800 dark:text-slate-100 shadow-sm active:scale-95 transition">
+        <button data-romaji="${rom}" class="test-opt-btn nb-btn h-14 text-xl font-extrabold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           ${rom}
         </button>
       `).join('');
@@ -1354,12 +1399,13 @@
         playSuccessChime();
         triggerHaptic(40);
         testCardBox.classList.add('card-correct-glow');
-        testFeedbackLabel.textContent = viaVoice ? `Benar lewat suara! (${item.romaji}) ✓` : `Benar! (${item.romaji}) ✓`;
-        testFeedbackLabel.className = 'absolute bottom-2.5 text-xs font-bold text-emerald-600 dark:text-emerald-400';
+        testFeedbackLabel.textContent = viaVoice ? `Benar lewat suara (${item.romaji})` : `Benar (${item.romaji})`;
+        testFeedbackLabel.style.color = 'var(--nb-mint-ink)';
 
         optionButtons.forEach(btn => {
           if (btn.dataset.romaji === item.romaji) {
-            btn.className = 'test-opt-btn h-14 rounded-2xl bg-emerald-500 border-2 border-emerald-500 text-xl font-extrabold text-white shadow-md transition';
+            btn.style.backgroundColor = 'var(--nb-mint)';
+            btn.style.color = 'var(--nb-mint-ink)';
           }
         });
       } else {
@@ -1372,13 +1418,15 @@
         triggerHaptic(80);
         testCardBox.classList.add('anim-shake');
         testFeedbackLabel.textContent = `Salah — harusnya ${item.romaji}`;
-        testFeedbackLabel.className = 'absolute bottom-2.5 text-xs font-bold text-rose-500';
+        testFeedbackLabel.style.color = 'var(--nb-coral-ink)';
 
         optionButtons.forEach(btn => {
           if (btn.dataset.romaji === item.romaji) {
-            btn.className = 'test-opt-btn h-14 rounded-2xl bg-emerald-500 border-2 border-emerald-500 text-xl font-extrabold text-white shadow-md transition';
+            btn.style.backgroundColor = 'var(--nb-mint)';
+            btn.style.color = 'var(--nb-mint-ink)';
           } else if (btn === clickedBtn) {
-            btn.className = 'test-opt-btn h-14 rounded-2xl bg-rose-500 border-2 border-rose-500 text-xl font-extrabold text-white transition';
+            btn.style.backgroundColor = 'var(--nb-coral)';
+            btn.style.color = 'var(--nb-coral-ink)';
           }
         });
       }
@@ -1403,7 +1451,7 @@
       const pct = total ? Math.round((testCorrect / total) * 100) : 0;
       testFinalPercentEl.textContent = `${pct}%`;
       testFinalSummaryEl.textContent = `Benar ${testCorrect} dari ${total} huruf acak`;
-      cardCounterEl.textContent = 'Test Selesai 🎉';
+      cardCounterEl.textContent = 'Test Selesai';
       progressBarEl.style.width = '100%';
 
       if (testMissedItems.length > 0) {
@@ -1411,8 +1459,8 @@
         retryMissedBtn.classList.remove('hidden');
         testMissedCountEl.textContent = testMissedItems.length;
         testMissedListEl.innerHTML = testMissedItems.map(item => `
-          <span class="px-2.5 py-1 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-xs font-bold text-slate-800 dark:text-slate-100">
-            <span class="font-jp text-rose-600 dark:text-rose-400 mr-1">${item.char}</span>${item.romaji}
+          <span class="px-2.5 py-1 rounded border-[1.5px] text-xs font-bold" style="background-color: var(--nb-coral); color: var(--nb-coral-ink); border-color: var(--nb-ink);">
+            <span class="font-jp font-black mr-1">${item.char}</span>${item.romaji}
           </span>
         `).join('');
       } else {
@@ -1529,10 +1577,16 @@
       showToast(isShuffled ? 'Urutan kartu diacak 🔀' : 'Urutan kartu standar');
     });
 
-    // Toggle Tema Gelap / Terang
+    // Toggle Tema Gelap / Terang (Light Default)
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
       triggerHaptic(20);
-      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
 
     // Modal Grid 71 Huruf
@@ -1547,9 +1601,9 @@
       charGridContainer.innerHTML = data.map((item, idx) => {
         const done = masteredSet.has(item.char);
         return `
-          <button data-idx="${idx}" class="grid-char-btn py-2.5 rounded-2xl border ${done ? 'bg-emerald-500/15 border-emerald-500/40' : 'bg-slate-50 dark:bg-zinc-800/80 border-slate-200 dark:border-zinc-700'} flex flex-col items-center justify-center active:scale-95 transition">
-            <span class="font-jp text-xl font-black text-brand-500 dark:text-brand-400 leading-none">${item.char}</span>
-            <span class="text-[11px] font-bold text-slate-600 dark:text-zinc-300 mt-1">${item.romaji}</span>
+          <button data-idx="${idx}" class="grid-char-btn nb-btn py-2.5 flex flex-col items-center justify-center" style="background-color: ${done ? 'var(--nb-mint)' : 'var(--nb-surface)'}; color: ${done ? 'var(--nb-mint-ink)' : 'var(--nb-ink)'};">
+            <span class="font-jp text-xl font-black leading-none">${item.char}</span>
+            <span class="font-mono text-xs font-bold mt-1">${item.romaji}</span>
           </button>
         `;
       }).join('');
