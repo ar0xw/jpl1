@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meguro Language Center - Hiragana & Katakana Worksheets</title>
+  <title>Lembar Kerja Latihan Menulis Kana - Meguro Language Center</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #0f172a;
+      background-color: #0b0f19;
       color: #0f172a;
     }
     .font-klee {
@@ -21,11 +21,11 @@
       font-family: 'Noto Sans JP', sans-serif;
     }
     
-    /* Authentic Worksheet Grid System */
+    /* Authentic Sheet Container */
     .sheet-paper {
       background: #ffffff;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-      min-height: 1050px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      border-radius: 12px;
     }
     .table-mlc {
       border-collapse: collapse;
@@ -35,11 +35,10 @@
     .table-mlc td, .table-mlc th {
       border: 1px solid #000000;
       padding: 0;
-      text-align: center;
       vertical-align: middle;
     }
     
-    /* Crosshair quadrant lines for practice boxes */
+    /* 4-Quadrant Dashed Crosshairs */
     .quadrant-box {
       position: relative;
     }
@@ -49,7 +48,7 @@
       top: 50%;
       left: 0;
       right: 0;
-      border-top: 1px dashed rgba(180, 180, 180, 0.55);
+      border-top: 1px dashed rgba(200, 200, 200, 0.85);
       pointer-events: none;
     }
     .quadrant-box::after {
@@ -58,21 +57,14 @@
       left: 50%;
       top: 0;
       bottom: 0;
-      border-left: 1px dashed rgba(180, 180, 180, 0.55);
+      border-left: 1px dashed rgba(200, 200, 200, 0.85);
       pointer-events: none;
     }
     
-    /* Underlined quiz inputs */
-    .quiz-underline-input {
-      border: none;
-      border-bottom: 1.5px solid #000000;
-      outline: none;
-      background: transparent;
-      transition: all 0.2s;
-    }
-    .quiz-underline-input:focus {
-      border-bottom-color: #0284c7;
-      background-color: rgba(224, 242, 254, 0.5);
+    /* Active Row Drawing Canvas */
+    .row-canvas {
+      touch-action: none;
+      user-select: none;
     }
     
     @media print {
@@ -85,38 +77,38 @@
       }
       .sheet-paper {
         box-shadow: none !important;
+        border-radius: 0 !important;
         margin: 0 !important;
         width: 100% !important;
         max-width: 100% !important;
-        padding: 0.5cm !important;
+        padding: 0.4cm !important;
       }
       @page {
         size: A4 portrait;
-        margin: 0.8cm;
+        margin: 0.6cm;
       }
     }
   </style>
 </head>
 <body class="p-2 sm:p-6 flex flex-col items-center">
 
-  <!-- ================= TOP APP TOOLBAR (NO-PRINT) ================= -->
-  <header class="no-print max-w-4xl w-full mb-5 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-3.5 rounded-2xl text-white shadow-xl">
+  <!-- ================= TOP TOOLBAR (NO-PRINT) ================= -->
+  <header class="no-print max-w-4xl w-full mb-4 bg-slate-900 border border-slate-800 p-3.5 rounded-2xl text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3">
     <div class="flex items-center gap-3">
       <a href="index.html" class="p-2 -ml-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition" title="Kembali ke Beranda">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
       </a>
       <div>
         <h1 class="text-sm font-bold flex items-center gap-2">
-          <span>Lembar Kerja Menulis (1:1 Mirip Asli)</span>
-          <span class="text-[10px] bg-sky-500/20 text-sky-400 border border-sky-500/30 px-2 py-0.5 rounded-full font-mono">MLC Meguro</span>
+          <span>Lembar Kerja Menulis Langsung</span>
+          <span class="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono">1 Contoh Saja</span>
         </h1>
-        <p class="text-xs text-slate-400">Format tata letak lembar latihan persis seperti dokumen asli Meguro Language Center</p>
+        <p class="text-xs text-slate-400">Teks contoh cukup 1 di kotak pertama, kotak lainnya bersih kosong untuk Anda tulis langsung di layar.</p>
       </div>
     </div>
 
-    <!-- Page Selector & Action Buttons -->
-    <div class="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
-      <select id="select-page" onchange="renderWorksheet(parseInt(this.value))" class="bg-slate-950 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500 cursor-pointer">
+    <div class="flex items-center gap-2 w-full sm:w-auto">
+      <select id="select-page" onchange="renderWorksheet(parseInt(this.value))" class="bg-slate-950 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500 cursor-pointer flex-1 sm:flex-none">
         <option value="4">📄 Halaman 4: Baris A & Ka (あ・か)</option>
         <option value="5">📄 Halaman 5: Baris Sa & Ta (さ・た)</option>
         <option value="6">📄 Halaman 6: Baris Na & Ha (な・は)</option>
@@ -131,91 +123,70 @@
     </div>
   </header>
 
-  <!-- ================= POPUP FLOATING DRAWING PAD MODAL (NO-PRINT) ================= -->
-  <div id="drawing-modal" class="no-print fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-3xl p-5 max-w-md w-full shadow-2xl flex flex-col items-center animate-in fade-in zoom-in duration-200">
-      <div class="w-full flex items-center justify-between pb-3 mb-3 border-b border-slate-800 text-white">
-        <div class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center text-sm" id="modal-char-romaji">a</span>
-          <div>
-            <div class="text-xs font-bold" id="modal-char-title">Latihan Goresan: あ</div>
-            <div class="text-[10px] text-slate-400" id="modal-char-strokes">3 Goresan (Strokes)</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="speakCurrentModalChar()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition" title="Suara">
-            🔊
-          </button>
-          <button onclick="closeDrawingModal()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition">
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <!-- Canvas Stage 4 Kuadran -->
-      <div class="relative w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] bg-slate-950 rounded-2xl border-2 border-slate-700 overflow-hidden touch-none select-none">
-        <!-- Garis Silang Dashed -->
-        <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-          <line x1="50%" y1="0" x2="50%" y2="100%" stroke="rgba(239, 68, 68, 0.4)" stroke-width="1.5" stroke-dasharray="5 5"/>
-          <line x1="0" y1="50%" x2="100%" y2="50%" stroke="rgba(239, 68, 68, 0.4)" stroke-width="1.5" stroke-dasharray="5 5"/>
-        </svg>
-        <!-- Bayangan Tracing -->
-        <div id="modal-watermark" class="absolute inset-0 flex items-center justify-center font-jp font-black text-[200px] text-slate-700/40 pointer-events-none select-none">
-          あ
-        </div>
-        <canvas id="modalCanvas" class="absolute inset-0 w-full h-full cursor-crosshair z-10"></canvas>
-      </div>
-
-      <!-- Controls -->
-      <div class="w-full mt-4 space-y-2.5">
-        <div class="flex items-center justify-between text-white text-xs">
-          <div class="flex items-center gap-1.5">
-            <span>Tinta:</span>
-            <button onclick="setModalPenColor('#ffffff')" class="w-6 h-6 rounded-full bg-white ring-2 ring-sky-500"></button>
-            <button onclick="setModalPenColor('#38bdf8')" class="w-6 h-6 rounded-full bg-sky-400"></button>
-            <button onclick="setModalPenColor('#ef4444')" class="w-6 h-6 rounded-full bg-red-500"></button>
-          </div>
-          <button onclick="toggleModalWatermark()" id="btn-toggle-modal-wm" class="px-2.5 py-1 bg-slate-800 text-[11px] rounded-lg border border-slate-700">
-            Bayangan: On
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="clearModalCanvas()" class="py-2 bg-red-950/40 hover:bg-red-900/50 text-red-300 text-xs font-semibold rounded-xl border border-red-800/40 transition">
-            🗑️ Hapus Kanvas
-          </button>
-          <button onclick="closeDrawingModal()" class="py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold rounded-xl transition">
-            ✅ Selesai Latihan
-          </button>
-        </div>
-      </div>
+  <!-- ================= STICKY PEN TOOLBAR (NO-PRINT) ================= -->
+  <div class="no-print sticky top-3 z-40 max-w-4xl w-full mb-3 bg-slate-900/95 backdrop-blur-md border border-slate-700/80 p-2.5 rounded-2xl shadow-2xl flex flex-wrap items-center justify-between gap-2.5 text-white text-xs">
+    
+    <!-- Pilihan Alat Tulis: Pensil, Pulpen Biru, Tinta Merah, Penghapus -->
+    <div class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+      <button onclick="setTool('pencil', '#1e293b')" id="btn-tool-pencil" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-sky-500 text-white shadow-sm">
+        <span>✏️ Pensil Hitam</span>
+      </button>
+      <button onclick="setTool('pen-blue', '#2563eb')" id="btn-tool-blue" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+        <span>🖊️ Tinta Biru</span>
+      </button>
+      <button onclick="setTool('pen-red', '#dc2626')" id="btn-tool-red" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+        <span>🔴 Merah</span>
+      </button>
+      <button onclick="setTool('eraser', null)" id="btn-tool-eraser" class="tool-btn px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+        <span>🧹 Penghapus</span>
+      </button>
     </div>
+
+    <!-- Ketebalan Kuas & Aksi Cepat -->
+    <div class="flex items-center gap-2">
+      <!-- Ketebalan -->
+      <div class="flex items-center gap-1 bg-slate-950 px-2 py-1 rounded-xl border border-slate-800">
+        <span class="text-[11px] text-slate-400 font-semibold">Tebal:</span>
+        <button onclick="setStrokeWidth(2)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold text-slate-400 hover:text-white" data-w="2">Tipis</button>
+        <button onclick="setStrokeWidth(3.5)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold bg-sky-500 text-white" data-w="3.5">Sedang</button>
+        <button onclick="setStrokeWidth(5.5)" class="width-btn px-2 py-0.5 rounded text-[11px] font-bold text-slate-400 hover:text-white" data-w="5.5">Tebal</button>
+      </div>
+
+      <!-- Undo & Clear -->
+      <button onclick="undoLastStroke()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 flex items-center gap-1 font-bold active:scale-95 transition" title="Undo Goresan Terakhir">
+        <span>↩️</span>
+        <span class="hidden sm:inline">Undo</span>
+      </button>
+      <button onclick="clearAllCanvases()" class="px-2.5 py-1.5 bg-red-950/50 hover:bg-red-900/60 text-red-300 rounded-xl border border-red-800/50 flex items-center gap-1 font-bold active:scale-95 transition" title="Bersihkan Semua Coretan di Halaman Ini">
+        <span>🗑️</span>
+        <span class="hidden sm:inline">Hapus Semua</span>
+      </button>
+    </div>
+
   </div>
 
   <!-- ================= AUTHENTIC A4 WORKSHEET SHEET (1:1 MIRIP ASLI) ================= -->
-  <main class="sheet-paper max-w-4xl w-full p-6 sm:p-10 rounded-xl relative select-none">
+  <main class="sheet-paper max-w-4xl w-full p-4 sm:p-8 relative select-none">
     
     <!-- HEADER ASLI MLC MEGURO LANGUAGE CENTER -->
-    <div class="flex items-center justify-between pb-3 mb-3">
-      <!-- Left side: Pen icon indicator -->
+    <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-200">
       <div class="flex items-center gap-2 text-xs font-mono text-slate-500 no-print">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>Klik kotak mana pun untuk latihan menulis langsung di kanvas</span>
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Silakan tulis langsung menggunakan stylus, jari (HP), atau mouse di dalam kotak-kotak latihan di bawah</span>
       </div>
-      <!-- Right side: Authentic MLC Logo -->
       <div class="ml-auto flex items-center gap-1.5">
         <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-gradient-to-r from-red-500 via-amber-400 to-sky-500 text-white font-black text-xs tracking-tighter">MLC</span>
         <span class="text-blue-600 font-extrabold text-sm tracking-tight font-sans">Meguro Language Center</span>
       </div>
     </div>
 
-    <!-- MAIN WORKSHEET CONTAINER -->
+    <!-- MAIN WORKSHEET CONTAINER (TABLE & CANVAS) -->
     <div id="worksheet-content" class="space-y-6">
-      <!-- Injected by JavaScript to perfectly match the PDF -->
+      <!-- Injected by JavaScript -->
     </div>
 
     <!-- BOTTOM PAGE NUMBER (PERSIS SEPERTI DI PDF) -->
-    <div class="mt-8 pt-4 text-center font-sans font-bold text-emerald-600 text-sm" id="page-footer-num">
+    <div class="mt-8 pt-3 text-center font-sans font-bold text-emerald-600 text-sm" id="page-footer-num">
       3
     </div>
 
@@ -225,116 +196,62 @@
   <script>
     const PAGES_DATA = [{"page": 4, "title": "Halaman 4 · Hiragana Baris A & Ka", "script": "hiragana", "printed_page": 3, "sections": [{"title": "A-row (あ行)", "chars": [{"romaji": "a", "char": "あ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "i", "char": "い", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "u", "char": "う", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "e", "char": "え", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "o", "char": "お", "strokes": 3, "stroke_nums": ["①", "②", "③"]}]}, {"title": "Ka-row (か行)", "chars": [{"romaji": "ka", "char": "か", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "ki", "char": "き", "strokes": 4, "stroke_nums": ["①", "②", "③", "④"]}, {"romaji": "ku", "char": "く", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "ke", "char": "け", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "ko", "char": "こ", "strokes": 2, "stroke_nums": ["①", "②"]}]}], "quiz": [{"num": 1, "romaji": "aka", "arti": "red", "kana": "あか"}, {"num": 2, "romaji": "ao", "arti": "blue", "kana": "あお"}, {"num": 3, "romaji": "aki", "arti": "autumn", "kana": "あき"}, {"num": 4, "romaji": "eki", "arti": "station", "kana": "えき"}, {"num": 5, "romaji": "ie", "arti": "house", "kana": "いえ"}, {"num": 6, "romaji": "kaki", "arti": "oyster / persimmon", "kana": "かき"}, {"num": 7, "romaji": "okii", "arti": "big", "kana": "おおきい"}, {"num": 8, "romaji": "ue", "arti": "on top", "kana": "うえ"}]}, {"page": 5, "title": "Halaman 5 · Hiragana Baris Sa & Ta", "script": "hiragana", "printed_page": 4, "sections": [{"title": "Sa-row (さ行)", "note": "Similar Hiragana: → き", "chars": [{"romaji": "sa", "char": "さ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "shi", "char": "し", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "su", "char": "す", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "se", "char": "せ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "so", "char": "そ", "strokes": 1, "stroke_nums": ["①"]}], "quiz": [{"num": 1, "romaji": "asa", "arti": "morning", "kana": "あさ"}, {"num": 2, "romaji": "osushi", "arti": "o-sushi", "kana": "おすし"}, {"num": 3, "romaji": "shio", "arti": "salt", "kana": "しお"}, {"num": 4, "romaji": "osake", "arti": "sake", "kana": "おさけ"}]}, {"title": "Ta-row (た行)", "note": "Similar Hiragana: → さ", "chars": [{"romaji": "ta", "char": "た", "strokes": 4, "stroke_nums": ["①", "②", "③", "④"]}, {"romaji": "chi", "char": "ち", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "tsu", "char": "つ", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "te", "char": "て", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "to", "char": "と", "strokes": 2, "stroke_nums": ["①", "②"]}], "quiz": [{"num": 1, "romaji": "ashita", "arti": "tomorrow", "kana": "あした"}, {"num": 2, "romaji": "chikatetsu", "arti": "subway", "kana": "ちかてつ"}, {"num": 3, "romaji": "tokei", "arti": "watch", "kana": "とけい"}, {"num": 4, "romaji": "kutsu", "arti": "shoes", "kana": "くつ"}]}]}, {"page": 6, "title": "Halaman 6 · Hiragana Baris Na & Ha", "script": "hiragana", "printed_page": 5, "sections": [{"title": "Na-row (な行)", "chars": [{"romaji": "na", "char": "な", "strokes": 4, "stroke_nums": ["①", "②", "③", "④"]}, {"romaji": "ni", "char": "に", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "nu", "char": "ぬ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ne", "char": "ね", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "no", "char": "の", "strokes": 1, "stroke_nums": ["①"]}], "quiz": [{"num": 1, "romaji": "kono neko", "arti": "this cat", "kana": "このねこ"}, {"num": 2, "romaji": "nani", "arti": "what", "kana": "なに"}, {"num": 3, "romaji": "sono inu", "arti": "that dog", "kana": "そのいぬ"}, {"num": 4, "romaji": "niku", "arti": "meat", "kana": "にく"}]}, {"title": "Ha-row (は行)", "chars": [{"romaji": "ha", "char": "は", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "hi", "char": "ひ", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "fu", "char": "ふ", "strokes": 4, "stroke_nums": ["①", "②", "③", "④"]}, {"romaji": "he", "char": "へ", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "ho", "char": "ほ", "strokes": 4, "stroke_nums": ["①", "②", "③", "④"]}], "quiz": [{"num": 1, "romaji": "fune", "arti": "ship", "kana": "ふね"}, {"num": 2, "romaji": "hoshi", "arti": "star", "kana": "ほし"}, {"num": 3, "romaji": "hito", "arti": "people", "kana": "ひと"}, {"num": 4, "romaji": "hako", "arti": "box", "kana": "はこ"}]}]}, {"page": 7, "title": "Halaman 7 · Hiragana Baris Ma & Ya", "script": "hiragana", "printed_page": 6, "sections": [{"title": "Ma-row (ま行)", "chars": [{"romaji": "ma", "char": "ま", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "mi", "char": "み", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "mu", "char": "む", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "me", "char": "め", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "mo", "char": "も", "strokes": 3, "stroke_nums": ["①", "②", "③"]}], "quiz": [{"num": 1, "romaji": "ame", "arti": "rain", "kana": "あめ"}, {"num": 2, "romaji": "namae", "arti": "name", "kana": "なまえ"}, {"num": 3, "romaji": "mushi", "arti": "insect", "kana": "むし"}, {"num": 4, "romaji": "moshi moshi", "arti": "hello", "kana": "もしもし"}]}, {"title": "Ya-row (や行)", "chars": [{"romaji": "ya", "char": "や", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "yu", "char": "ゆ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "yo", "char": "よ", "strokes": 2, "stroke_nums": ["①", "②"]}], "quiz": [{"num": 1, "romaji": "yasumi", "arti": "day off", "kana": "やすみ"}, {"num": 2, "romaji": "yuki", "arti": "snow", "kana": "ゆき"}, {"num": 3, "romaji": "fuyu", "arti": "winter", "kana": "ふゆ"}, {"num": 4, "romaji": "yumei", "arti": "famous", "kana": "ゆうめい"}]}]}, {"page": 8, "title": "Halaman 8 · Hiragana Baris Ra, Wa, N", "script": "hiragana", "printed_page": 7, "sections": [{"title": "Ra-row, Wa & N (ら・わ・ん行)", "chars": [{"romaji": "ra", "char": "ら", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ri", "char": "り", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ru", "char": "る", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "re", "char": "れ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ro", "char": "ろ", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "wa", "char": "わ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "wo", "char": "を", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "n", "char": "ん", "strokes": 1, "stroke_nums": ["①"]}]}], "quiz": [{"num": 1, "romaji": "kore", "arti": "this", "kana": "これ"}, {"num": 2, "romaji": "sore", "arti": "that", "kana": "それ"}, {"num": 3, "romaji": "sayonara", "arti": "goodbye", "kana": "さようなら"}, {"num": 4, "romaji": "hon", "arti": "book", "kana": "ほん"}, {"num": 5, "romaji": "kuro", "arti": "black", "kana": "くろ"}, {"num": 6, "romaji": "kuruma", "arti": "car", "kana": "くるま"}, {"num": 7, "romaji": "watashi", "arti": "I", "kana": "わたし"}, {"num": 8, "romaji": "sumimasen", "arti": "sorry / excuse me", "kana": "すみません"}]}, {"page": 14, "title": "Halaman 14 · Katakana Baris A & Ka", "script": "katakana", "printed_page": 13, "sections": [{"title": "A-row Katakana (ア行)", "chars": [{"romaji": "a", "char": "ア", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "i", "char": "イ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "u", "char": "ウ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "e", "char": "エ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "o", "char": "オ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}]}, {"title": "Ka-row Katakana (カ行)", "chars": [{"romaji": "ka", "char": "カ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ki", "char": "キ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "ku", "char": "ク", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ke", "char": "ケ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "ko", "char": "コ", "strokes": 2, "stroke_nums": ["①", "②"]}]}], "quiz": [{"num": 1, "romaji": "kukkii", "arti": "cookie", "kana": "クッキー"}, {"num": 2, "romaji": "koku", "arti": "coke", "kana": "コーク"}, {"num": 3, "romaji": "kikku", "arti": "kick", "kana": "キック"}, {"num": 4, "romaji": "keki", "arti": "cake", "kana": "ケーキ"}]}, {"page": 15, "title": "Halaman 15 · Katakana Baris Sa (サ行)", "script": "katakana", "printed_page": 14, "sections": [{"title": "Sa-row Katakana (サ行)", "chars": [{"romaji": "sa", "char": "サ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "shi", "char": "シ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "su", "char": "ス", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "se", "char": "セ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "so", "char": "ソ", "strokes": 2, "stroke_nums": ["①", "②"]}]}], "quiz": [{"num": 1, "romaji": "sukii", "arti": "ski", "kana": "スキー"}, {"num": 2, "romaji": "gasu", "arti": "gas", "kana": "ガス"}, {"num": 3, "romaji": "soseji", "arti": "sausage", "kana": "ソーセージ"}, {"num": 4, "romaji": "sakka", "arti": "soccer", "kana": "サッカー"}, {"num": 5, "romaji": "sosu", "arti": "sauce", "kana": "ソース"}, {"num": 6, "romaji": "kuizu", "arti": "quiz", "kana": "クイズ"}]}];
     let currentPageNum = 4;
-    let currentModalChar = null;
 
-    // Canvas State
-    const modalCanvas = document.getElementById('modalCanvas');
-    const modalCtx = modalCanvas.getContext('2d');
-    let isDrawingModal = false;
-    let modalLastX = 0;
-    let modalLastY = 0;
-    let modalPenColor = '#ffffff';
-    let modalPenSize = 12;
-    let modalShowWatermark = true;
+    // Tool settings
+    let currentTool = 'pencil'; // 'pencil' | 'pen-blue' | 'pen-red' | 'eraser'
+    let currentColor = '#1e293b';
+    let currentSize = 3.5;
 
-    function initModalCanvas() {
-      const rect = modalCanvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 2;
-      modalCanvas.width = rect.width * dpr;
-      modalCanvas.height = rect.height * dpr;
-      modalCtx.scale(dpr, dpr);
-      modalCtx.lineCap = 'round';
-      modalCtx.lineJoin = 'round';
-    }
+    // Global registry of all row canvases
+    let activeCanvases = [];
+    let globalStrokeHistory = []; // Stack of { canvas, imageData }
 
-    function getModalCoordinates(e) {
-      const rect = modalCanvas.getBoundingClientRect();
-      let clientX, clientY;
-      if (e.touches && e.touches.length > 0) {
-        clientX = e.touches[0].clientX;
-        clientY = e.touches[0].clientY;
-      } else {
-        clientX = e.clientX;
-        clientY = e.clientY;
-      }
-      return [clientX - rect.left, clientY - rect.top];
-    }
+    function setTool(tool, color) {
+      currentTool = tool;
+      if (color) currentColor = color;
 
-    function startModalDraw(e) {
-      e.preventDefault();
-      isDrawingModal = true;
-      const [x, y] = getModalCoordinates(e);
-      modalLastX = x;
-      modalLastY = y;
-      modalCtx.beginPath();
-      modalCtx.arc(x, y, modalPenSize / 4, 0, Math.PI * 2);
-      modalCtx.fillStyle = modalPenColor;
-      modalCtx.fill();
-    }
+      document.querySelectorAll('.tool-btn').forEach(b => {
+        b.className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5';
+      });
 
-    function drawModal(e) {
-      if (!isDrawingModal) return;
-      e.preventDefault();
-      const [x, y] = getModalCoordinates(e);
-      modalCtx.beginPath();
-      modalCtx.moveTo(modalLastX, modalLastY);
-      modalCtx.lineTo(x, y);
-      modalCtx.strokeStyle = modalPenColor;
-      modalCtx.lineWidth = modalPenSize;
-      modalCtx.stroke();
-      modalLastX = x;
-      modalLastY = y;
-    }
-
-    function stopModalDraw() {
-      isDrawingModal = false;
-    }
-
-    modalCanvas.addEventListener('mousedown', startModalDraw);
-    modalCanvas.addEventListener('mousemove', drawModal);
-    window.addEventListener('mouseup', stopModalDraw);
-
-    modalCanvas.addEventListener('touchstart', startModalDraw, { passive: false });
-    modalCanvas.addEventListener('touchmove', drawModal, { passive: false });
-    window.addEventListener('touchend', stopModalDraw);
-
-    function clearModalCanvas() {
-      modalCtx.clearRect(0, 0, modalCanvas.width, modalCanvas.height);
-    }
-
-    function setModalPenColor(c) {
-      modalPenColor = c;
-    }
-
-    function toggleModalWatermark() {
-      modalShowWatermark = !modalShowWatermark;
-      const wm = document.getElementById('modal-watermark');
-      const btn = document.getElementById('btn-toggle-modal-wm');
-      if (modalShowWatermark) {
-        wm.style.opacity = '0.4';
-        btn.textContent = 'Bayangan: On';
-      } else {
-        wm.style.opacity = '0';
-        btn.textContent = 'Bayangan: Off';
+      if (tool === 'pencil') {
+        document.getElementById('btn-tool-pencil').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-sky-500 text-white shadow-sm';
+      } else if (tool === 'pen-blue') {
+        document.getElementById('btn-tool-blue').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm';
+      } else if (tool === 'pen-red') {
+        document.getElementById('btn-tool-red').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-red-600 text-white shadow-sm';
+      } else if (tool === 'eraser') {
+        document.getElementById('btn-tool-eraser').className = 'tool-btn px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-amber-600 text-white shadow-sm';
       }
     }
 
-    function openDrawingModal(romaji, char, strokes) {
-      currentModalChar = { romaji, char, strokes };
-      document.getElementById('modal-char-romaji').textContent = romaji;
-      document.getElementById('modal-char-title').textContent = `Latihan Goresan: ${char} (${romaji})`;
-      document.getElementById('modal-char-strokes').textContent = `${strokes} Goresan (Strokes)`;
-      document.getElementById('modal-watermark').textContent = char;
-      document.getElementById('drawing-modal').classList.remove('hidden');
-      document.getElementById('drawing-modal').classList.add('flex');
-      setTimeout(initModalCanvas, 50);
-      clearModalCanvas();
-      speakWord(char);
+    function setStrokeWidth(w) {
+      currentSize = w;
+      document.querySelectorAll('.width-btn').forEach(b => {
+        if (parseFloat(b.dataset.w) === w) {
+          b.className = 'width-btn px-2 py-0.5 rounded text-[11px] font-bold bg-sky-500 text-white';
+        } else {
+          b.className = 'width-btn px-2 py-0.5 rounded text-[11px] font-bold text-slate-400 hover:text-white';
+        }
+      });
     }
 
-    function closeDrawingModal() {
-      document.getElementById('drawing-modal').classList.add('hidden');
-      document.getElementById('drawing-modal').classList.remove('flex');
+    function undoLastStroke() {
+      if (globalStrokeHistory.length > 0) {
+        const last = globalStrokeHistory.pop();
+        const ctx = last.canvas.getContext('2d');
+        ctx.putImageData(last.imageData, 0, 0);
+      }
+    }
+
+    function clearAllCanvases() {
+      if (confirm('Bersihkan semua tulisan tangan di lembar kerja ini?')) {
+        activeCanvases.forEach(canvas => {
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+        globalStrokeHistory = [];
+      }
     }
 
     function speakWord(text) {
@@ -345,10 +262,6 @@
         u.rate = 0.85;
         window.speechSynthesis.speak(u);
       }
-    }
-
-    function speakCurrentModalChar() {
-      if (currentModalChar) speakWord(currentModalChar.char);
     }
 
     function playSuccessChime() {
@@ -369,24 +282,137 @@
     }
 
     // =========================================================================
-    // RENDER AUTHENTIC WORKSHEET (1:1 MIRIP ASLI MLC)
+    // ATTACH DIRECT DRAWING TO A ROW CANVAS
+    // =========================================================================
+    function attachDirectDrawing(canvas) {
+      const ctx = canvas.getContext('2d');
+      let isDrawing = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = window.devicePixelRatio || 2;
+        
+        // Backup existing drawing
+        let backup = null;
+        if (canvas.width > 0 && canvas.height > 0) {
+          backup = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        }
+
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (backup) {
+          ctx.putImageData(backup, 0, 0);
+        }
+      }
+
+      resizeCanvas();
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        let cx, cy;
+        if (e.touches && e.touches.length > 0) {
+          cx = e.touches[0].clientX;
+          cy = e.touches[0].clientY;
+        } else {
+          cx = e.clientX;
+          cy = e.clientY;
+        }
+        return [cx - rect.left, cy - rect.top];
+      }
+
+      function onStart(e) {
+        e.preventDefault();
+        isDrawing = true;
+
+        // Save state before stroke for Undo
+        if (globalStrokeHistory.length > 30) globalStrokeHistory.shift();
+        globalStrokeHistory.push({
+          canvas: canvas,
+          imageData: ctx.getImageData(0, 0, canvas.width, canvas.height)
+        });
+
+        const [x, y] = getCoords(e);
+        lastX = x;
+        lastY = y;
+
+        if (currentTool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 10, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.beginPath();
+          ctx.arc(x, y, currentSize / 2, 0, Math.PI * 2);
+          ctx.fillStyle = currentColor;
+          ctx.fill();
+        }
+      }
+
+      function onMove(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const [x, y] = getCoords(e);
+
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+
+        if (currentTool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 20;
+          ctx.stroke();
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = currentColor;
+          ctx.lineWidth = currentSize;
+          ctx.stroke();
+        }
+
+        lastX = x;
+        lastY = y;
+      }
+
+      function onEnd() {
+        isDrawing = false;
+      }
+
+      canvas.addEventListener('mousedown', onStart);
+      canvas.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+
+      canvas.addEventListener('touchstart', onStart, { passive: false });
+      canvas.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onEnd);
+    }
+
+    // =========================================================================
+    // RENDER AUTHENTIC WORKSHEET WITH 1 TRACE BOX + DIRECT DRAWING
     // =========================================================================
     function renderWorksheet(pageNum) {
       currentPageNum = pageNum;
       document.getElementById('select-page').value = pageNum;
       const pageData = PAGES_DATA.find(p => p.page === pageNum) || PAGES_DATA[0];
 
-      // Update footer page number (match MLC printed page)
       document.getElementById('page-footer-num').textContent = pageData.printed_page || pageNum;
 
       const container = document.getElementById('worksheet-content');
       let html = '';
+      activeCanvases = [];
+      globalStrokeHistory = [];
 
       pageData.sections.forEach((sec, secIdx) => {
         html += `
           <div class="mb-6">
-            <!-- Table Header Indicators (Pulpen & Printing Arrow) -->
-            <div class="flex items-end mb-1 text-[11px] font-sans font-semibold text-slate-700">
+            <!-- Header Kolom MLC (Ikon Pulpen ✍️ & Printing Arrow) -->
+            <div class="flex items-end mb-1 text-[11px] font-sans font-semibold text-slate-700 select-none">
               <div class="w-10 sm:w-14"></div>
               <div class="w-14 sm:w-16 text-center text-sm" title="Handwriting style">✍️</div>
               <div class="w-16 sm:w-20 text-center flex items-center justify-center gap-1" title="Printing font style">
@@ -394,28 +420,32 @@
                 <span>↳</span>
               </div>
               <div class="flex-1 text-right text-[11px] text-slate-500 pr-2">
-                ${sec.note ? `<span class="font-bold text-slate-800">${sec.note}</span>` : ''}
+                ${sec.note ? `<span class="font-bold text-slate-800">${sec.note}</span>` : '<span class="text-slate-400">Tulis langsung pada kotak di bawah ➔</span>'}
               </div>
             </div>
 
-            <!-- Authentic MLC Grid Table -->
-            <table class="table-mlc">
+            <!-- Tabel Kotak Latihan MLC -->
+            <table class="table-mlc bg-white">
               <tbody>
         `;
 
-        sec.chars.forEach(c => {
+        sec.chars.forEach((c, cIdx) => {
+          const canvasId = `direct-canvas-${secIdx}-${cIdx}`;
+
           html += `
-            <tr class="h-16 sm:h-20">
+            <tr class="h-20 sm:h-24">
               <!-- Col 1: Romaji -->
-              <td class="w-10 sm:w-14 font-mono font-bold text-base sm:text-lg bg-white">${c.romaji}</td>
+              <td class="w-10 sm:w-14 font-mono font-bold text-base sm:text-lg text-center bg-white border-r border-black select-none cursor-pointer hover:text-sky-600 transition" onclick="speakWord('${c.char}')" title="Dengar lafal ${c.romaji}">
+                ${c.romaji}
+              </td>
               
-              <!-- Col 2: Natural Handwriting Font (Klee One) -->
-              <td class="w-14 sm:w-16 font-klee text-3xl sm:text-4xl hover:bg-sky-50 transition cursor-pointer" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})" title="Klik untuk latihan goresan">
+              <!-- Col 2: Contoh Tulisan Tangan (CUKUP 1 CONTOH ALAMI) -->
+              <td class="w-14 sm:w-16 font-klee text-3xl sm:text-4xl text-center border-r border-black select-none cursor-pointer hover:bg-sky-50 transition" onclick="speakWord('${c.char}')" title="Contoh tulisan tangan asli">
                 ${c.char}
               </td>
 
-              <!-- Col 3: Printing Font with Stroke Numbers -->
-              <td class="w-16 sm:w-20 font-jp font-bold text-3xl sm:text-4xl relative hover:bg-sky-50 transition cursor-pointer" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})" title="Klik untuk latihan goresan">
+              <!-- Col 3: Huruf Cetak dengan Nomor Urut Goresan (CUKUP 1 CONTOH) -->
+              <td class="w-16 sm:w-20 font-jp font-bold text-3xl sm:text-4xl text-center border-r-2 border-black relative select-none cursor-pointer hover:bg-sky-50 transition" onclick="speakWord('${c.char}')" title="Contoh huruf cetak">
                 <div class="relative inline-block">
                   <span>${c.char}</span>
                   <div class="absolute -top-1 -right-1 text-[9px] font-bold text-slate-500 font-sans leading-none">
@@ -424,37 +454,39 @@
                 </div>
               </td>
 
-              <!-- Col 4: Dual Sub-Row Practice Cells (5 Atas + 5 Bawah) -->
-              <td class="p-0">
-                <div class="grid grid-rows-2 h-full">
-                  <!-- Sub-row 1: 5 Tracing Boxes + 5 Blank Practice Boxes -->
-                  <div class="grid grid-cols-10 border-b border-black h-8 sm:h-10">
-                    <div class="quadrant-box border-r border-black font-jp text-slate-300 text-xl sm:text-2xl flex items-center justify-center cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})">${c.char}</div>
-                    <div class="quadrant-box border-r border-black font-jp text-slate-300 text-xl sm:text-2xl flex items-center justify-center cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})">${c.char}</div>
-                    <div class="quadrant-box border-r border-black font-jp text-slate-300 text-xl sm:text-2xl flex items-center justify-center cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})">${c.char}</div>
-                    <div class="quadrant-box border-r border-black font-jp text-slate-300 text-xl sm:text-2xl flex items-center justify-center cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})">${c.char}</div>
-                    <div class="quadrant-box border-r border-black font-jp text-slate-300 text-xl sm:text-2xl flex items-center justify-center cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})">${c.char}</div>
-                    <div class="quadrant-box border-r border-black cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
-                    <div class="quadrant-box border-r border-black cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
-                    <div class="quadrant-box border-r border-black cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
-                    <div class="quadrant-box border-r border-black cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
-                    <div class="quadrant-box cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
+              <!-- Col 4: Area Kotak Menulis Langsung (1 CONTOH JIPLAK + 9 KOTAK KOSONG BERSIH) -->
+              <td class="p-0 relative overflow-hidden bg-white">
+                
+                <!-- Layer 1: Background Grid Kotak (2 sub-baris x 5 kolom = 10 kotak kuadran) -->
+                <div class="absolute inset-0 grid grid-rows-2 pointer-events-none select-none">
+                  
+                  <!-- Sub-baris 1 (Atas: 5 Kotak) -->
+                  <div class="grid grid-cols-5 border-b border-black">
+                    <!-- KOTAK 1: HANYA KOTAK INI YANG BERISI 1 TEKS CONTOH BAYANGAN (TRACING) -->
+                    <div class="quadrant-box border-r border-black flex items-center justify-center font-jp text-slate-300 text-3xl sm:text-4xl font-light">
+                      ${c.char}
+                    </div>
+                    <!-- KOTAK 2-5: KOSONG BERSIH DENGAN GARIS SILANG PUTUS-PUTUS KUADRAN -->
+                    <div class="quadrant-box border-r border-black"></div>
+                    <div class="quadrant-box border-r border-black"></div>
+                    <div class="quadrant-box border-r border-black"></div>
+                    <div class="quadrant-box"></div>
                   </div>
 
-                  <!-- Sub-row 2: 3 Tracing Boxes + 7 Blank Practice Boxes -->
-                  <div class="grid grid-cols-10 h-8 sm:h-10">
-                    <div class="quadrant-box border-r border-black font-jp text-slate-300 text-xl sm:text-2xl flex items-center justify-center cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})">${c.char}</div>
-                    <div class="quadrant-box border-r border-black font-jp text-slate-300 text-xl sm:text-2xl flex items-center justify-center cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})">${c.char}</div>
-                    <div class="quadrant-box border-r border-black font-jp text-slate-300 text-xl sm:text-2xl flex items-center justify-center cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})">${c.char}</div>
-                    <div class="quadrant-box border-r border-black cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
-                    <div class="quadrant-box border-r border-black cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
-                    <div class="quadrant-box border-r border-black cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
-                    <div class="quadrant-box border-r border-black cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
-                    <div class="quadrant-box border-r border-black cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
-                    <div class="quadrant-box border-r border-black cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
-                    <div class="quadrant-box cursor-pointer hover:bg-sky-50" onclick="openDrawingModal('${c.romaji}', '${c.char}', ${c.strokes})"></div>
+                  <!-- Sub-baris 2 (Bawah: 5 Kotak KOSONG BERSIH SEMUA) -->
+                  <div class="grid grid-cols-5">
+                    <div class="quadrant-box border-r border-black"></div>
+                    <div class="quadrant-box border-r border-black"></div>
+                    <div class="quadrant-box border-r border-black"></div>
+                    <div class="quadrant-box border-r border-black"></div>
+                    <div class="quadrant-box"></div>
                   </div>
+
                 </div>
+
+                <!-- Layer 2: Canvas Interaktif Langsung di Kotak (Direct-Drawing Canvas) -->
+                <canvas id="${canvasId}" class="row-canvas relative z-10 w-full h-full block cursor-crosshair"></canvas>
+
               </td>
             </tr>
           `;
@@ -466,18 +498,30 @@
           </div>
         `;
 
-        // Mid-section quiz if exists (e.g. Page 5)
         if (sec.quiz) {
           html += renderQuizBlock(sec.quiz, `${secIdx}_mid`);
         }
       });
 
-      // Main Page Quiz (e.g. Page 4, 8)
       if (pageData.quiz) {
         html += renderQuizBlock(pageData.quiz, 'main');
       }
 
       container.innerHTML = html;
+
+      // Initialize all row canvases for direct writing
+      setTimeout(() => {
+        pageData.sections.forEach((sec, secIdx) => {
+          sec.chars.forEach((c, cIdx) => {
+            const canvasId = `direct-canvas-${secIdx}-${cIdx}`;
+            const canvasEl = document.getElementById(canvasId);
+            if (canvasEl) {
+              activeCanvases.push(canvasEl);
+              attachDirectDrawing(canvasEl);
+            }
+          });
+        });
+      }, 50);
     }
 
     function renderQuizBlock(quizList, prefix) {
@@ -486,15 +530,16 @@
       
       let out = `
         <div class="mt-6 pt-2">
-          <div class="font-sans font-bold text-sm tracking-tight text-black mb-3">
-            [QUIZ] &nbsp; Write the following words in ${targetScript}.
+          <div class="font-sans font-bold text-sm tracking-tight text-black mb-3 select-none flex items-center justify-between">
+            <span>[QUIZ] &nbsp; Write the following words in ${targetScript}.</span>
+            <span class="text-xs font-normal text-slate-500 no-print">Ketik pada garis bawah ➔</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5">
       `;
 
       quizList.forEach((q, idx) => {
         out += `
-          <div class="flex items-center justify-between gap-2 border-b border-black pb-1 group" id="quiz-row-${prefix}-${idx}">
+          <div class="flex items-center justify-between gap-2 border-b-2 border-black pb-1 group" id="quiz-row-${prefix}-${idx}">
             <div class="text-sm font-sans font-bold text-black shrink-0 whitespace-nowrap">
               ${q.num}. ${q.romaji} <span class="font-normal text-slate-600">(${q.arti})</span>
             </div>
@@ -506,7 +551,7 @@
                      autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                      oninput="checkQuizInput('${prefix}', ${idx}, '${q.romaji}', '${q.kana}')"
                      class="w-full text-right font-jp font-bold text-base text-black bg-transparent outline-none border-none placeholder-slate-300">
-              <span id="quiz-check-${prefix}-${idx}" class="text-xs hidden text-emerald-600">✓</span>
+              <span id="quiz-check-${prefix}-${idx}" class="text-xs hidden text-emerald-600 font-bold">✓</span>
               <button onclick="speakWord('${q.kana}')" class="no-print text-xs text-slate-400 hover:text-sky-600 p-0.5" title="Dengar Suara">🔊</button>
             </div>
           </div>
@@ -528,14 +573,13 @@
       const targetK = kana.trim();
 
       if (val === targetR || inputEl.value.trim() === targetK) {
-        inputEl.value = targetK; // Replace with clean kana
+        inputEl.value = targetK;
         inputEl.disabled = true;
         inputEl.classList.add('text-emerald-700');
         checkEl.classList.remove('hidden');
         playSuccessChime();
         speakWord(targetK);
 
-        // Auto Advance to next question
         setTimeout(() => {
           const nextInput = document.getElementById(`quiz-input-${prefix}-${idx + 1}`);
           if (nextInput) nextInput.focus();
@@ -545,6 +589,10 @@
 
     window.addEventListener('load', () => {
       renderWorksheet(4);
+    });
+
+    window.addEventListener('resize', () => {
+      // Keep canvas drawings during window resizing
     });
   </script>
 </body>
