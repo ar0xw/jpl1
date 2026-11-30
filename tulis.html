@@ -204,20 +204,29 @@
             </button>
           </div>
 
-          <!-- Baris Aksi: Undo, Clear, Download -->
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="undoStroke()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 flex items-center justify-center gap-1.5 transition active:scale-95">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
-              <span>Undo</span>
+          <!-- Tombol Utama: Benar / Sudah Tepat Auto-Lanjut -->
+          <div class="space-y-2">
+            <button onclick="handleCorrectAdvanceChar()" id="btn-advance-char" class="w-full py-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm rounded-xl shadow-lg shadow-emerald-600/25 active:scale-98 transition flex items-center justify-center gap-2 border border-emerald-400/40 group">
+              <span class="text-base group-hover:scale-110 transition">✅</span>
+              <span>Sudah Tepat! Lanjut Huruf Berikutnya</span>
+              <span class="hidden sm:inline-block text-[10px] bg-black/25 px-2 py-0.5 rounded-full font-mono text-emerald-200">Space ↵</span>
             </button>
-            <button onclick="clearCanvas()" class="px-3 py-2 bg-red-950/40 hover:bg-red-900/50 text-red-300 text-xs font-semibold rounded-xl border border-red-800/50 flex items-center justify-center gap-1.5 transition active:scale-95">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-              <span>Hapus</span>
-            </button>
-            <button onclick="downloadWriting()" class="px-3 py-2 bg-emerald-950/50 hover:bg-emerald-900/60 text-emerald-300 text-xs font-semibold rounded-xl border border-emerald-700/50 flex items-center justify-center gap-1.5 transition active:scale-95">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              <span>Simpan</span>
-            </button>
+
+            <!-- Baris Aksi Pendukung: Undo, Hapus, Simpan -->
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="undoStroke()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 flex items-center justify-center gap-1.5 transition active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+                <span>Undo</span>
+              </button>
+              <button onclick="clearCanvas()" class="px-3 py-2 bg-red-950/40 hover:bg-red-900/50 text-red-300 text-xs font-semibold rounded-xl border border-red-800/50 flex items-center justify-center gap-1.5 transition active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                <span>Hapus</span>
+              </button>
+              <button onclick="downloadWriting()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl border border-slate-700 flex items-center justify-center gap-1.5 transition active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Simpan</span>
+              </button>
+            </div>
           </div>
 
         </div>
@@ -281,9 +290,15 @@
           </h3>
           <p class="text-xs text-slate-400 mt-0.5">Gabungkan huruf-huruf yang sudah dipelajari menjadi kata utuh seperti pada lembar kerja MLC.</p>
         </div>
-        <button onclick="toggleAllQuizAnswers()" id="btn-toggle-all-quiz" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-400 text-xs font-bold rounded-xl border border-slate-700 transition">
-          Buka Semua Kunci Jawaban
-        </button>
+        <div class="flex items-center gap-2.5">
+          <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-emerald-400 bg-emerald-950/40 border border-emerald-800/40 px-3 py-1.5 rounded-xl hover:bg-emerald-900/30 transition select-none">
+            <input type="checkbox" id="toggleAutoAdvanceQuiz" checked class="w-3.5 h-3.5 accent-emerald-500 rounded">
+            <span>⚡ Auto-Lanjut saat Benar</span>
+          </label>
+          <button onclick="toggleAllQuizAnswers()" id="btn-toggle-all-quiz" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-400 text-xs font-bold rounded-xl border border-slate-700 transition">
+            Buka Jawaban
+          </button>
+        </div>
       </div>
 
       <div id="quiz-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
@@ -602,7 +617,66 @@
       `).join('');
     }
 
-    // Render Quiz Section
+    // Audio synthesized feedback
+    function playCorrectChime() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.08); // A5
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    // Auto Advance for character handwriting
+    function handleCorrectAdvanceChar() {
+      const row = getCurrentRow();
+      playCorrectChime();
+      speakCurrentChar();
+
+      const btn = document.getElementById('btn-advance-char');
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = '<span class="text-base animate-bounce">🎉</span><span>Bagus Sekali! Lanjut...</span>';
+      btn.classList.add('ring-4', 'ring-emerald-400/50');
+
+      setTimeout(() => {
+        btn.innerHTML = origHtml;
+        btn.classList.remove('ring-4', 'ring-emerald-400/50');
+        if (currentCharIndex < row.chars.length - 1) {
+          selectCharacter(currentCharIndex + 1);
+        } else {
+          // At the end of the row, move to quiz or alert
+          const nextRowIdx = getActiveDataset().findIndex(r => r.id === currentRowId) + 1;
+          if (nextRowIdx < getActiveDataset().length) {
+            const nextRow = getActiveDataset()[nextRowIdx];
+            if (confirm(`Selamat! Semua huruf ${row.name} selesai.
+Lanjut ke baris berikutnya (${nextRow.name})?`)) {
+              switchRow(nextRow.id);
+            }
+          } else {
+            alert(`Luar biasa! Semua huruf ${currentScript.toUpperCase()} telah Anda selesaikan! 🎉`);
+          }
+        }
+      }, 500);
+    }
+
+    // Keyboard shortcut (Space / Enter) to advance char
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        handleCorrectAdvanceChar();
+      }
+    });
+
+    // Render Quiz Section with Live Interactive Typing & Auto-Advance
     function renderQuizSection() {
       const row = getCurrentRow();
       const grid = document.getElementById('quiz-cards-grid');
@@ -611,25 +685,91 @@
         return;
       }
       grid.innerHTML = row.quiz.map((q, idx) => `
-        <div class="bg-slate-950/80 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between">
+        <div id="quiz-card-${idx}" class="bg-slate-950/80 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between transition-all duration-300">
           <div>
             <div class="flex items-center justify-between">
               <span class="text-xs font-mono font-bold text-sky-400 bg-sky-950/50 border border-sky-800/50 px-2 py-0.5 rounded">${q.romaji}</span>
-              <span class="text-[10px] text-slate-500">Soal #${idx + 1}</span>
+              <span id="quiz-badge-${idx}" class="text-[10px] font-bold text-slate-500">Soal #${idx + 1}</span>
             </div>
             <div class="text-sm font-semibold text-slate-200 mt-2">${q.arti}</div>
+
+            <!-- Input Jawaban Langsung -->
+            <div class="mt-3 relative">
+              <input type="text" id="quiz-input-${idx}" 
+                     placeholder="Ketik romaji (${q.romaji}) / kana..." 
+                     autocomplete="off" 
+                     autocorrect="off" 
+                     autocapitalize="off"
+                     spellcheck="false"
+                     oninput="handleQuizInput(${idx})" 
+                     onkeydown="if(event.key==='Enter') handleQuizInput(${idx}, true)"
+                     class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 font-mono transition" />
+              <span id="quiz-check-${idx}" class="absolute right-2.5 top-1.5 text-xs hidden">✅</span>
+            </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <div id="quiz-ans-${idx}" class="font-jp text-xl font-black text-emerald-400 hidden">${q.kana}</div>
-            <button onclick="toggleQuizAnswer(${idx})" id="quiz-btn-${idx}" class="text-xs font-bold text-slate-400 hover:text-white bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700 transition">
-              Buka Jawaban
-            </button>
-            <button onclick="speakWord('${q.kana}')" class="text-xs text-slate-400 hover:text-sky-400 p-1 rounded" title="Dengar Suara">
-              🔊
-            </button>
+
+          <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between">
+            <div id="quiz-ans-${idx}" class="font-jp text-lg font-black text-emerald-400 hidden">${q.kana}</div>
+            <div class="flex items-center gap-1.5 ml-auto">
+              <button onclick="toggleQuizAnswer(${idx})" id="quiz-btn-${idx}" class="text-[11px] font-bold text-slate-400 hover:text-white bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700 transition">
+                Buka
+              </button>
+              <button onclick="speakWord('${q.kana}')" class="text-xs text-slate-400 hover:text-sky-400 p-1 rounded" title="Dengar Suara">
+                🔊
+              </button>
+            </div>
           </div>
         </div>
       `).join('');
+    }
+
+    function handleQuizInput(idx, forceCheck = false) {
+      const row = getCurrentRow();
+      const q = row.quiz[idx];
+      const inputEl = document.getElementById(`quiz-input-${idx}`);
+      const cardEl = document.getElementById(`quiz-card-${idx}`);
+      const checkEl = document.getElementById(`quiz-check-${idx}`);
+      const badgeEl = document.getElementById(`quiz-badge-${idx}`);
+      const ansEl = document.getElementById(`quiz-ans-${idx}`);
+      
+      const val = inputEl.value.trim().toLowerCase();
+      const targetRomaji = q.romaji.toLowerCase().replace(/[- ]/g, '');
+      const targetKana = q.kana.trim();
+      const cleanVal = val.replace(/[- ]/g, '');
+
+      // Check match
+      const isCorrect = cleanVal === targetRomaji || val === targetKana || (cleanVal.length > 0 && targetRomaji.startsWith(cleanVal) && cleanVal === targetRomaji);
+
+      if (isCorrect) {
+        inputEl.disabled = true;
+        inputEl.className = 'w-full bg-emerald-950/50 border border-emerald-500 rounded-lg px-3 py-1.5 text-xs text-emerald-200 font-mono font-bold';
+        checkEl.classList.remove('hidden');
+        cardEl.classList.add('border-emerald-500/60', 'bg-emerald-950/20');
+        badgeEl.textContent = 'Benar! ✓';
+        badgeEl.className = 'text-[10px] font-bold text-emerald-400';
+        ansEl.classList.remove('hidden');
+
+        playCorrectChime();
+        speakWord(q.kana);
+
+        // Auto Advance to next quiz input if enabled
+        const autoAdvance = document.getElementById('toggleAutoAdvanceQuiz').checked;
+        if (autoAdvance) {
+          setTimeout(() => {
+            const nextInput = document.getElementById(`quiz-input-${idx + 1}`);
+            if (nextInput) {
+              nextInput.focus();
+              nextInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+              // Check if all correct
+              const allInputs = row.quiz.map((_, i) => document.getElementById(`quiz-input-${i}`));
+              if (allInputs.every(inp => inp && inp.disabled)) {
+                alert(`Selamat! Semua kuis kosakata baris ${row.name} terjawab dengan benar! 🎉`);
+              }
+            }
+          }, 600);
+        }
+      }
     }
 
     function toggleQuizAnswer(idx) {
@@ -641,7 +781,7 @@
         btnEl.classList.add('text-emerald-400');
       } else {
         ansEl.classList.add('hidden');
-        btnEl.textContent = 'Buka Jawaban';
+        btnEl.textContent = 'Buka';
         btnEl.classList.remove('text-emerald-400');
       }
     }
