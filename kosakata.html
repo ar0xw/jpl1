@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Flashcard Kosakata Bergambar - Minna no Nihongo</title>
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -226,6 +232,66 @@
       background: rgba(82, 82, 91, 0.45);
       border-radius: 3px;
     }
+
+    /* Tabel Kotoba Tanpa Gambar */
+    .nb-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .nb-table thead th {
+      background-color: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      border-bottom: 2px solid var(--nb-border);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.75rem 0.875rem;
+      white-space: nowrap;
+    }
+
+    .nb-table tbody tr {
+      border-bottom: 1.5px solid var(--nb-border);
+      transition: background-color 0.1s ease;
+    }
+
+    .nb-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .nb-table tbody tr:hover {
+      background-color: var(--nb-surface-alt);
+    }
+
+    .nb-table tbody td {
+      padding: 0.75rem 0.875rem;
+      vertical-align: middle;
+    }
+
+    .flip-cell-btn {
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      padding: 0.5rem 0.75rem;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .flip-cell-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .flip-cell-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 0 0 0 var(--nb-shadow);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -233,49 +299,49 @@
   <!-- =========================================================================
        HEADER UTAMA
        ========================================================================= -->
-  <header class="sticky top-0 z-40 border-b-2 px-4 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
-    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-40 border-b-2 px-3 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
       
       <!-- Logo & Judul -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <a href="index.html" class="nb-btn p-2 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Beranda N5/N4">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="index.html" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Beranda N5/N4">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         </a>
-        <div class="w-10 h-10 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-xl shrink-0" style="background-color: var(--nb-yellow); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-yellow-ink);">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base sm:text-xl shrink-0" style="background-color: var(--nb-yellow); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-yellow-ink);">
           絵
         </div>
-        <div>
-          <h1 class="text-lg md:text-2xl leading-tight tracking-tight flex items-center gap-2">
-            <span>Kosakata Bergambar</span>
-            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">452 Kata</span>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight flex items-center gap-2 whitespace-nowrap">
+            <span>Kosakata <span class="hidden sm:inline">Bergambar</span></span>
+            <span class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">452 Kata</span>
           </h1>
           <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Minna no Nihongo &middot; Kata Sifat, Kata Kerja, Kata Benda</p>
         </div>
       </div>
 
       <!-- Aksi Atas -->
-      <div class="flex items-center gap-2 flex-wrap justify-end">
-        <a href="kana.html" class="nb-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);" title="Flashcard Kana Interaktif (Hiragana & Katakana)">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="kana.html" class="nb-btn w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 flex items-center justify-center gap-1.5 text-xs font-bold" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);" title="Flashcard Kana Interaktif (Hiragana & Katakana)">
           <span class="font-jp font-black">あ</span>
           <span class="hidden sm:inline">Kana</span>
         </a>
 
-        <a href="tulis.html" class="nb-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);" title="Latihan Menulis Huruf Jepang (Meguro Method)">
+        <a href="tulis.html" class="nb-btn w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 flex items-center justify-center gap-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);" title="Latihan Menulis Huruf Jepang (Meguro Method)">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
           <span class="hidden sm:inline">Latihan Tulis</span>
         </a>
 
-        <a href="canva.html" class="nb-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);" title="Buka Studio Canva AI untuk Prompt & Checklist Ilustrasi">
+        <a href="canva.html" class="nb-btn w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 flex items-center justify-center gap-1.5 text-xs font-bold" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);" title="Buka Studio Canva AI untuk Prompt & Checklist Ilustrasi">
           <span class="font-jp font-black">画</span>
           <span class="hidden md:inline">Studio Canva</span>
         </a>
 
-        <a href="print.html" class="nb-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Buka Halaman Cetak Siap Print A4">
+        <a href="print.html" class="nb-btn w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 flex items-center justify-center gap-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Buka Halaman Cetak Siap Print A4">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
           <span class="hidden md:inline">Cetak A4</span>
         </a>
 
-        <button id="themeToggle" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
+        <button id="themeToggle" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
           <svg id="themeIconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg id="themeIconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
@@ -310,12 +376,15 @@
       </div>
 
       <!-- Mode Tampilan Switcher (Segmented Flat Control) -->
-      <div class="flex items-center gap-1.5">
+      <div class="flex items-center gap-1.5 flex-wrap">
         <button onclick="setViewMode('flashcard')" id="btnViewFlashcard" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: #18181B;">
           Flashcard
         </button>
         <button onclick="setViewMode('grid')" id="btnViewGrid" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Galeri Grid
+        </button>
+        <button onclick="setViewMode('table')" id="btnViewTable" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+          Tabel
         </button>
         <button onclick="setViewMode('quiz')" id="btnViewQuiz" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Kuis
@@ -487,6 +556,66 @@
     </section>
 
     <!-- =======================================================================
+         3. MODE TABEL KOSAKATA (TANPA GAMBAR: FULL & ARTI DIBALIK)
+         ======================================================================= -->
+    <section id="viewTable" class="w-full hidden flex-col gap-4">
+
+      <!-- Toolbar Tab Tabel & Pencarian -->
+      <div class="nb-card flex flex-col gap-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <!-- Dua Tab Tabel -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnTableTabFull" onclick="setTableTab('full')" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">
+              Full Kotoba
+            </button>
+            <button type="button" id="btnTableTabFlip" onclick="setTableTab('flip')" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+              Tabel Arti Dibalik (Klik Jika Lupa)
+            </button>
+          </div>
+
+          <!-- Pencarian & Kontrol Buka/Tutup -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">
+              Menampilkan <span id="tableResultCount" style="color: var(--nb-accent-text);">452</span> kata
+            </span>
+            <div id="flipToolbarControls" class="hidden flex-wrap items-center gap-2">
+              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">
+                Terbuka: <span id="flipOpenCount">0</span>
+              </span>
+              <button type="button" onclick="revealAllTableRows()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+                Buka Semua
+              </button>
+              <button type="button" onclick="hideAllTableRows()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
+                Tutup Semua
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="relative w-full sm:w-96">
+            <input type="text" id="tableSearchInput" oninput="handleTableSearch()" placeholder="Cari kata Jepang, kana, romaji, atau arti..." class="w-full pl-10 pr-4 py-2 rounded-lg border-[1.5px] text-sm font-medium focus:outline-none" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-ink);" />
+            <svg class="w-4 h-4 absolute left-3.5 top-2.5" style="color: var(--nb-muted);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <p id="tableModeHint" class="text-xs font-medium" style="color: var(--nb-muted);">
+            Daftar lengkap seluruh kosakata tanpa gambar untuk belajar cepat.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tabel Data Kosakata -->
+      <div class="nb-card" style="padding: 0; overflow: hidden;">
+        <div class="overflow-x-auto">
+          <table class="nb-table">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =======================================================================
          3. MODE KUIS / LATIHAN INTERAKTIF
          ======================================================================= -->
     <section id="viewQuiz" class="w-full hidden flex-col items-center max-w-lg">
@@ -633,13 +762,14 @@
     let currentQuizIndex = 0;
     let quizScore = 0;
 
-    // Dark Mode (Light mode default)
+    // Dark Mode (Light mode default, mendukung ?theme=dark)
     const themeToggleBtn = document.getElementById('themeToggle');
     themeToggleBtn.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
     });
-    if (localStorage.getItem('theme') === 'dark') {
+    const initUrlTheme = new URLSearchParams(location.search).get('theme');
+    if (initUrlTheme === 'dark' || (!initUrlTheme && localStorage.getItem('theme') === 'dark')) {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
@@ -679,6 +809,8 @@
         renderCurrentCard();
       } else if (currentView === 'grid') {
         renderGrid();
+      } else if (currentView === 'table') {
+        renderTable();
       } else if (currentView === 'quiz') {
         startQuiz();
       }
@@ -689,6 +821,7 @@
       currentView = mode;
       document.getElementById('viewFlashcard').classList.toggle('hidden', mode !== 'flashcard');
       document.getElementById('viewGrid').classList.toggle('hidden', mode !== 'grid');
+      document.getElementById('viewTable').classList.toggle('hidden', mode !== 'table');
       document.getElementById('viewQuiz').classList.toggle('hidden', mode !== 'quiz');
 
       document.querySelectorAll('.view-btn').forEach(btn => {
@@ -706,6 +839,11 @@
         b.style.backgroundColor = 'var(--nb-yellow)';
         b.style.color = 'var(--nb-yellow-ink)';
         renderGrid();
+      } else if (mode === 'table') {
+        const b = document.getElementById('btnViewTable');
+        b.style.backgroundColor = 'var(--nb-yellow)';
+        b.style.color = 'var(--nb-yellow-ink)';
+        renderTable();
       } else if (mode === 'quiz') {
         const b = document.getElementById('btnViewQuiz');
         b.style.backgroundColor = 'var(--nb-yellow)';
@@ -1061,11 +1199,258 @@
       }
     });
 
+    // =========================================================================
+    // LOGIKA MODE TABEL KOSAKATA (FULL & ARTI DIBALIK)
+    // =========================================================================
+    let tableSubTab = 'full'; // 'full' | 'flip'
+    const revealedTableIds = new Set();
+
+    function escapeHtmlTable(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getTableFilteredItems() {
+      const q = (document.getElementById('tableSearchInput')?.value || '').trim().toLowerCase();
+      if (!q) return filteredList;
+      return filteredList.filter(card => {
+        return (
+          card.indonesian.toLowerCase().includes(q) ||
+          card.kanji.toLowerCase().includes(q) ||
+          card.kana.toLowerCase().includes(q) ||
+          card.romaji.toLowerCase().includes(q) ||
+          (card.example && card.example.toLowerCase().includes(q)) ||
+          (card.example_id && card.example_id.toLowerCase().includes(q))
+        );
+      });
+    }
+
+    function setTableTab(tab) {
+      tableSubTab = tab === 'flip' ? 'flip' : 'full';
+      const btnFull = document.getElementById('btnTableTabFull');
+      const btnFlip = document.getElementById('btnTableTabFlip');
+      const flipControls = document.getElementById('flipToolbarControls');
+      const hint = document.getElementById('tableModeHint');
+
+      if (tableSubTab === 'full') {
+        btnFull.style.backgroundColor = 'var(--nb-blue)';
+        btnFull.style.color = '#FFFFFF';
+        btnFlip.style.backgroundColor = 'var(--nb-surface)';
+        btnFlip.style.color = 'var(--nb-ink)';
+        flipControls.classList.add('hidden');
+        flipControls.classList.remove('flex');
+        hint.textContent = 'Daftar lengkap seluruh kosakata tanpa gambar untuk belajar cepat.';
+      } else {
+        btnFlip.style.backgroundColor = 'var(--nb-blue)';
+        btnFlip.style.color = '#FFFFFF';
+        btnFull.style.backgroundColor = 'var(--nb-surface)';
+        btnFull.style.color = 'var(--nb-ink)';
+        flipControls.classList.remove('hidden');
+        flipControls.classList.add('flex');
+        hint.textContent = 'Arti di kolom kanan ditutup agar bisa kamu tebak dulu, klik saat lupa untuk membuka.';
+      }
+      renderTable();
+    }
+
+    function handleTableSearch() {
+      renderTable();
+    }
+
+    function updateFlipCounter(items) {
+      const openCount = items.filter(c => revealedTableIds.has(c.id)).length;
+      const el = document.getElementById('flipOpenCount');
+      if (el) el.textContent = `${openCount} / ${items.length}`;
+    }
+
+    function toggleFlipRow(cardId) {
+      if (revealedTableIds.has(cardId)) {
+        revealedTableIds.delete(cardId);
+      } else {
+        revealedTableIds.add(cardId);
+      }
+      const btn = document.querySelector(`[data-flip-id="${cardId}"]`);
+      const items = getTableFilteredItems();
+      const card = items.find(c => c.id === cardId);
+      if (btn && card) {
+        const isOpen = revealedTableIds.has(cardId);
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.style.backgroundColor = isOpen ? 'var(--nb-mint)' : 'var(--nb-yellow)';
+        btn.style.color = isOpen ? 'var(--nb-mint-ink)' : 'var(--nb-yellow-ink)';
+        btn.innerHTML = renderFlipButtonInner(card, isOpen);
+        updateFlipCounter(items);
+      } else {
+        renderTable();
+      }
+    }
+
+    function revealAllTableRows() {
+      getTableFilteredItems().forEach(c => revealedTableIds.add(c.id));
+      renderTable();
+    }
+
+    function hideAllTableRows() {
+      getTableFilteredItems().forEach(c => revealedTableIds.delete(c.id));
+      renderTable();
+    }
+
+    function renderFlipButtonInner(card, isOpen) {
+      if (isOpen) {
+        const exText = card.example_id
+          ? `<span class="block text-xs font-medium mt-0.5 opacity-90"><span class="font-jp">${escapeHtmlTable(card.example || '')}</span> &mdash; ${escapeHtmlTable(card.example_id)}</span>`
+          : '';
+        return `
+          <span class="min-w-0">
+            <span class="block text-xs sm:text-sm font-extrabold leading-snug">${escapeHtmlTable(card.indonesian)}</span>
+            ${exText}
+          </span>
+          <span class="hidden sm:inline text-xs font-mono font-bold shrink-0 px-2 py-0.5 rounded border border-current opacity-80">Tutup</span>
+        `;
+      }
+      return `
+        <span class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-extrabold">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          <span>Klik untuk lihat arti</span>
+        </span>
+        <span class="hidden sm:inline text-xs font-mono font-bold opacity-75 shrink-0">Dibalik</span>
+      `;
+    }
+
+    function renderTable() {
+      const items = getTableFilteredItems();
+      const thead = document.getElementById('tableHead');
+      const tbody = document.getElementById('tableBody');
+      const countEl = document.getElementById('tableResultCount');
+      if (countEl) countEl.textContent = items.length;
+      if (tableSubTab === 'flip') updateFlipCounter(items);
+
+      if (tableSubTab === 'full') {
+        thead.innerHTML = `
+          <tr>
+            <th class="hidden sm:table-cell w-14">No.</th>
+            <th class="hidden md:table-cell w-24">Kategori</th>
+            <th>Kosakata Jepang</th>
+            <th class="hidden sm:table-cell">Romaji</th>
+            <th>Arti Indonesia</th>
+            <th class="hidden lg:table-cell">Contoh Kalimat</th>
+            <th class="w-14 text-center">Audio</th>
+          </tr>
+        `;
+      } else {
+        thead.innerHTML = `
+          <tr>
+            <th class="hidden sm:table-cell w-14">No.</th>
+            <th class="hidden md:table-cell w-24">Kategori</th>
+            <th>Kosakata Jepang</th>
+            <th class="hidden sm:table-cell">Romaji</th>
+            <th class="hidden sm:table-cell w-14 text-center">Audio</th>
+            <th class="sm:min-w-[260px]">Arti Indonesia (Dibalik)</th>
+          </tr>
+        `;
+      }
+
+      if (items.length === 0) {
+        const colSpan = tableSubTab === 'full' ? 7 : 6;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${colSpan}" class="text-center py-12">
+              <p class="text-sm font-bold">Tidak ada kosakata yang cocok.</p>
+              <p class="text-xs mt-1" style="color: var(--nb-muted);">Coba ubah kategori atau kata kunci pencarian.</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const rows = items.map(card => {
+        let catBg = 'var(--nb-mint)';
+        let catInk = 'var(--nb-mint-ink)';
+        let catLabel = 'Sifat';
+        if (card.category === 'kerja') {
+          catBg = 'var(--nb-yellow)';
+          catInk = 'var(--nb-yellow-ink)';
+          catLabel = 'Kerja';
+        } else if (card.category === 'benda') {
+          catBg = 'var(--nb-blue-soft)';
+          catInk = 'var(--nb-blue-ink)';
+          catLabel = 'Benda';
+        }
+
+        const audioBtn = `
+          <button type="button" onclick="playAudioText('${escapeHtmlTable(card.kana || card.kanji)}')" class="nb-btn w-8 h-8 inline-flex items-center justify-center" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" title="Dengarkan Suara">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          </button>
+        `;
+
+        const jpCell = `
+          <div class="font-jp text-base sm:text-lg font-black leading-snug">${formatRuby(card)}</div>
+          ${card.kanji && card.kanji !== card.kana ? `<div class="font-jp text-xs font-medium" style="color: var(--nb-muted);">${escapeHtmlTable(card.kana)}</div>` : ''}
+          <div class="sm:hidden flex items-center gap-1.5 mt-1 flex-wrap">
+            <span class="font-mono text-[11px] font-bold" style="color: var(--nb-muted);">#${card.num}</span>
+            <span class="font-mono text-xs font-bold" style="color: var(--nb-accent-text);">${escapeHtmlTable(card.romaji)}</span>
+          </div>
+        `;
+
+        if (tableSubTab === 'full') {
+          const exHtml = card.example
+            ? `<div class="font-jp text-xs font-bold">${escapeHtmlTable(card.example)}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.example_id || '')}</div>`
+            : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`;
+          return `
+            <tr>
+              <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
+              <td class="hidden md:table-cell"><span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px] inline-block" style="background-color: ${catBg}; color: ${catInk}; border-color: var(--nb-border);">${catLabel}</span></td>
+              <td>${jpCell}</td>
+              <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-accent-text);">${escapeHtmlTable(card.romaji)}</td>
+              <td class="text-sm font-extrabold">${escapeHtmlTable(card.indonesian)}</td>
+              <td class="hidden lg:table-cell">${exHtml}</td>
+              <td class="text-center">${audioBtn}</td>
+            </tr>
+          `;
+        }
+
+        const isOpen = revealedTableIds.has(card.id);
+        return `
+          <tr>
+            <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
+            <td class="hidden md:table-cell"><span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px] inline-block" style="background-color: ${catBg}; color: ${catInk}; border-color: var(--nb-border);">${catLabel}</span></td>
+            <td>${jpCell}</td>
+            <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-accent-text);">${escapeHtmlTable(card.romaji)}</td>
+            <td class="hidden sm:table-cell text-center">${audioBtn}</td>
+            <td>
+              <button
+                type="button"
+                data-flip-id="${escapeHtmlTable(card.id)}"
+                aria-expanded="${isOpen}"
+                onclick="toggleFlipRow('${escapeHtmlTable(card.id)}')"
+                class="flip-cell-btn"
+                style="background-color: ${isOpen ? 'var(--nb-mint)' : 'var(--nb-yellow)'}; color: ${isOpen ? 'var(--nb-mint-ink)' : 'var(--nb-yellow-ink)'};">
+                ${renderFlipButtonInner(card, isOpen)}
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rows.join('');
+    }
+
     // Inisialisasi awal
     document.addEventListener('DOMContentLoaded', () => {
       updateStyleToggleUI();
       updateFilteredList();
       renderCurrentCard();
+
+      const params = new URLSearchParams(location.search);
+      const urlMode = params.get('mode');
+      const urlTab = params.get('tab');
+      if (urlMode === 'table' || urlMode === 'grid' || urlMode === 'quiz') {
+        if (urlMode === 'table' && (urlTab === 'flip' || urlTab === 'full')) {
+          setTableTab(urlTab);
+        }
+        setViewMode(urlMode);
+      }
     });
   </script>
 </body>
