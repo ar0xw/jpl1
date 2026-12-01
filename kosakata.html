@@ -299,7 +299,7 @@
   <!-- =========================================================================
        HEADER UTAMA
        ========================================================================= -->
-  <header class="sticky top-0 z-40 border-b-2 px-3 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+  <header class="border-b-2 px-3 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
     <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
       
       <!-- Logo & Judul -->
@@ -353,7 +353,7 @@
   <!-- =========================================================================
        TAB NAVIGASI KATEGORI & MODE
        ========================================================================= -->
-  <nav class="border-b-2 px-4 sm:px-6 lg:px-10 py-2.5 sticky top-[66px] z-30" style="background-color: var(--nb-bg); border-color: var(--nb-border);">
+  <nav class="border-b-2 px-4 sm:px-6 lg:px-10 py-2.5" style="background-color: var(--nb-bg); border-color: var(--nb-border);">
     <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
       
       <!-- Kategori Filter -->
@@ -560,46 +560,37 @@
          ======================================================================= -->
     <section id="viewTable" class="w-full hidden flex-col gap-4">
 
-      <!-- Toolbar Tab Tabel & Pencarian -->
-      <div class="nb-card flex flex-col gap-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <!-- Dua Tab Tabel -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btnTableTabFull" onclick="setTableTab('full')" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">
-              Full Kotoba
-            </button>
-            <button type="button" id="btnTableTabFlip" onclick="setTableTab('flip')" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
-              Tabel Arti Dibalik (Klik Jika Lupa)
-            </button>
-          </div>
+      <!-- Toolbar Ringkas Tab Tabel & Pencarian -->
+      <div class="nb-card-sm flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <!-- Kiri: Dua Tab Tabel + Kontrol Flip -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnTableTabFull" onclick="setTableTab('full')" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">
+            Full Kotoba
+          </button>
+          <button type="button" id="btnTableTabFlip" onclick="setTableTab('flip')" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+            Tabel Arti Dibalik (Klik Jika Lupa)
+          </button>
 
-          <!-- Pencarian & Kontrol Buka/Tutup -->
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">
-              Menampilkan <span id="tableResultCount" style="color: var(--nb-accent-text);">452</span> kata
-            </span>
-            <div id="flipToolbarControls" class="hidden flex-wrap items-center gap-2">
-              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">
-                Terbuka: <span id="flipOpenCount">0</span>
-              </span>
-              <button type="button" onclick="revealAllTableRows()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
-                Buka Semua
-              </button>
-              <button type="button" onclick="hideAllTableRows()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
-                Tutup Semua
-              </button>
-            </div>
+          <div id="flipToolbarControls" class="hidden flex-wrap items-center gap-1.5">
+            <span id="flipOpenCount" class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">0 / 452</span>
+            <button type="button" onclick="revealAllTableRows()" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+              Buka Semua
+            </button>
+            <button type="button" onclick="hideAllTableRows()" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
+              Tutup Semua
+            </button>
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div class="relative w-full sm:w-96">
-            <input type="text" id="tableSearchInput" oninput="handleTableSearch()" placeholder="Cari kata Jepang, kana, romaji, atau arti..." class="w-full pl-10 pr-4 py-2 rounded-lg border-[1.5px] text-sm font-medium focus:outline-none" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-ink);" />
-            <svg class="w-4 h-4 absolute left-3.5 top-2.5" style="color: var(--nb-muted);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <!-- Kanan: Pencarian Ringkas + Jumlah Kata -->
+        <div class="flex items-center gap-2 w-full lg:w-auto justify-end">
+          <div class="relative flex-1 sm:flex-initial sm:w-60">
+            <input type="text" id="tableSearchInput" oninput="handleTableSearch()" placeholder="Cari kata..." class="w-full pl-8 pr-3 py-1.5 rounded-lg border-[1.5px] text-xs font-medium focus:outline-none" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-ink);" />
+            <svg class="w-3.5 h-3.5 absolute left-2.5 top-2" style="color: var(--nb-muted);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </div>
-          <p id="tableModeHint" class="text-xs font-medium" style="color: var(--nb-muted);">
-            Daftar lengkap seluruh kosakata tanpa gambar untuk belajar cepat.
-          </p>
+          <span class="text-xs font-mono font-bold whitespace-nowrap" style="color: var(--nb-muted);">
+            <span id="tableResultCount" style="color: var(--nb-accent-text);">452</span> kata
+          </span>
         </div>
       </div>
 
@@ -1233,7 +1224,6 @@
       const btnFull = document.getElementById('btnTableTabFull');
       const btnFlip = document.getElementById('btnTableTabFlip');
       const flipControls = document.getElementById('flipToolbarControls');
-      const hint = document.getElementById('tableModeHint');
 
       if (tableSubTab === 'full') {
         btnFull.style.backgroundColor = 'var(--nb-blue)';
@@ -1242,7 +1232,6 @@
         btnFlip.style.color = 'var(--nb-ink)';
         flipControls.classList.add('hidden');
         flipControls.classList.remove('flex');
-        hint.textContent = 'Daftar lengkap seluruh kosakata tanpa gambar untuk belajar cepat.';
       } else {
         btnFlip.style.backgroundColor = 'var(--nb-blue)';
         btnFlip.style.color = '#FFFFFF';
@@ -1250,7 +1239,6 @@
         btnFull.style.color = 'var(--nb-ink)';
         flipControls.classList.remove('hidden');
         flipControls.classList.add('flex');
-        hint.textContent = 'Arti di kolom kanan ditutup agar bisa kamu tebak dulu, klik saat lupa untuk membuka.';
       }
       renderTable();
     }
