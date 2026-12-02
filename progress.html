@@ -242,9 +242,10 @@
       animation: cpPulse 1.9s infinite;
     }
 
-    .cp-target-flash {
+    .cp-node-selected {
+      transform: translateY(-2px);
       outline: 3px solid var(--nb-blue);
-      outline-offset: 2px;
+      outline-offset: 3px;
     }
   </style>
 </head>
@@ -357,6 +358,12 @@
           <button type="button" onclick="toggleRestoreArea()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">
             Muat Kode Backup
           </button>
+          <button type="button" onclick="toggleExtraPanel('babSection')" id="btnToggleBabPanel" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">
+            Bab 1–25
+          </button>
+          <button type="button" onclick="toggleExtraPanel('customSection')" id="btnToggleCustomPanel" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">
+            Target Sendiri
+          </button>
           <button type="button" onclick="resetCurrentProfile()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-muted);">
             Reset ke Posisi Awal
           </button>
@@ -383,9 +390,14 @@
               Klik setiap checkpoint di peta untuk lompat ke misinya dan centang progres sampai Peti Harta Karun terbuka.
             </p>
           </div>
-          <span id="treasureChestBadge" class="text-xs font-mono font-extrabold px-3 py-1.5 rounded border-[1.5px] shrink-0 self-start sm:self-center" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">
-            0 / 6 Checkpoint
-          </span>
+          <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+            <span id="treasureChestBadge" class="text-xs font-mono font-extrabold px-3 py-1.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">
+              0 / 6 Checkpoint
+            </span>
+            <button type="button" onclick="openStartingCheckpoint()" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">
+              Buka Misi Sekarang
+            </button>
+          </div>
         </div>
 
         <div id="treasureMapTrack" class="relative pt-2 pb-1"></div>
@@ -409,12 +421,16 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-baseline justify-between gap-2 pt-1">
-        <h2>Daftar Misi Tiap Checkpoint</h2>
-        <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Klik langkah atau tombol status untuk klaim checkpoint</span>
-      </div>
+      <div id="missionPanelWrap" class="hidden space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <h2 id="missionPanelTitle">Detail Misi Checkpoint</h2>
+          <button type="button" onclick="closeMissionPanel()" class="nb-btn px-3 py-1 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-muted);">
+            Tutup Misi
+          </button>
+        </div>
 
-      <div id="stagesList" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        <div id="stagesList" class="grid grid-cols-1 gap-5"></div>
+      </div>
     </section>
 
     <!-- CHECKLIST PER BAB IM JAPAN (BAB 1 - 25) -->
@@ -594,6 +610,9 @@
     let activeUsername = localStorage.getItem(ACTIVE_USER_KEY) || '';
     let activeDigest = localStorage.getItem(AUTH_DIGEST_KEY) || '';
     let activeData = null;
+    let selectedStageId = null;
+    let showBabPanel = false;
+    let showCustomPanel = false;
 
     async function sha256Hex(str) {
       if (window.crypto && window.crypto.subtle) {
@@ -712,6 +731,9 @@
       activeUsername = '';
       activeDigest = '';
       activeData = null;
+      selectedStageId = null;
+      showBabPanel = false;
+      showCustomPanel = false;
       localStorage.removeItem(ACTIVE_USER_KEY);
       localStorage.removeItem(AUTH_DIGEST_KEY);
       renderAll();
@@ -861,11 +883,26 @@
       document.getElementById('loginPanel').classList.toggle('hidden', isLogged);
       document.getElementById('profileBar').classList.toggle('hidden', !isLogged);
       document.getElementById('stagesSection').classList.toggle('hidden', !isLogged);
-      document.getElementById('babSection').classList.toggle('hidden', !isLogged);
-      document.getElementById('customSection').classList.toggle('hidden', !isLogged);
+      document.getElementById('babSection').classList.toggle('hidden', !(isLogged && showBabPanel));
+      document.getElementById('customSection').classList.toggle('hidden', !(isLogged && showCustomPanel));
+
+      const babBtn = document.getElementById('btnToggleBabPanel');
+      if (babBtn) {
+        babBtn.style.backgroundColor = showBabPanel ? 'var(--nb-mint)' : 'var(--nb-surface-alt)';
+        babBtn.style.color = showBabPanel ? 'var(--nb-mint-ink)' : 'var(--nb-ink)';
+      }
+      const customBtn = document.getElementById('btnToggleCustomPanel');
+      if (customBtn) {
+        customBtn.style.backgroundColor = showCustomPanel ? 'var(--nb-yellow)' : 'var(--nb-surface-alt)';
+        customBtn.style.color = showCustomPanel ? 'var(--nb-yellow-ink)' : 'var(--nb-ink)';
+      }
 
       if (!isLogged) return;
       const data = activeData;
+      if (selectedStageId && !data.stages.some(s => s.id === selectedStageId)) {
+        selectedStageId = null;
+      }
+      document.getElementById('missionPanelWrap').classList.toggle('hidden', !selectedStageId);
 
       document.getElementById('profileBadgeName').textContent = `Profil: ${data.name}`;
       const activeStages = data.stages.filter(s => s.status === 'active').map(s => `Tahap ${s.num}`);
@@ -920,11 +957,39 @@
     }
 
     function jumpToCheckpointCard(stageId) {
-      const card = document.getElementById(`stageCard_${stageId}`);
-      if (!card) return;
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      card.classList.add('cp-target-flash');
-      setTimeout(() => card.classList.remove('cp-target-flash'), 1100);
+      selectedStageId = selectedStageId === stageId ? null : stageId;
+      renderAll();
+      if (selectedStageId) {
+        const panel = document.getElementById('missionPanelWrap');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function openStartingCheckpoint() {
+      if (!activeData || !activeData.stages || !activeData.stages.length) return;
+      const startStage = activeData.stages.find(s => s.status === 'active')
+        || activeData.stages.find(s => s.status === 'pending')
+        || activeData.stages[0];
+      selectedStageId = startStage.id;
+      renderAll();
+      const panel = document.getElementById('missionPanelWrap');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeMissionPanel() {
+      selectedStageId = null;
+      renderAll();
+    }
+
+    function toggleExtraPanel(panelId) {
+      if (panelId === 'babSection') showBabPanel = !showBabPanel;
+      else if (panelId === 'customSection') showCustomPanel = !showCustomPanel;
+      renderAll();
+      const openNow = (panelId === 'babSection' && showBabPanel) || (panelId === 'customSection' && showCustomPanel);
+      if (openNow) {
+        const el = document.getElementById(panelId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     function renderTreasureMap(data) {
@@ -1001,10 +1066,11 @@
           pillInk = 'var(--nb-yellow-ink)';
         }
 
+        const isSelected = st.id === selectedStageId;
         const shortTitle = CHECKPOINT_SHORT_NAMES[i] || st.title;
         return `
           <div class="flex flex-col items-center text-center ${offsetClass}">
-            <button type="button" onclick="jumpToCheckpointCard('${st.id}')" class="cp-node-btn ${isActive ? 'cp-node-active' : ''}" style="background-color: ${bg}; color: ${ink};" title="Checkpoint ${st.num}: ${escapeHtml(st.title)}">
+            <button type="button" onclick="jumpToCheckpointCard('${st.id}')" class="cp-node-btn ${isActive ? 'cp-node-active' : ''} ${isSelected ? 'cp-node-selected' : ''}" style="background-color: ${bg}; color: ${ink};" title="Checkpoint ${st.num}: ${escapeHtml(st.title)}">
               ${getCheckpointIconSvg(i, st.status, isLast)}
             </button>
             <span class="mt-2 text-[10px] font-mono font-extrabold px-2 py-0.5 rounded border" style="background-color: ${pillBg}; color: ${pillInk}; border-color: var(--nb-border);">
@@ -1027,7 +1093,21 @@
 
     function renderStages(data) {
       const container = document.getElementById('stagesList');
-      container.innerHTML = data.stages.map((st, idx) => {
+      const titleEl = document.getElementById('missionPanelTitle');
+      if (!selectedStageId) {
+        container.innerHTML = '';
+        return;
+      }
+      const idx = data.stages.findIndex(s => s.id === selectedStageId);
+      if (idx === -1) {
+        container.innerHTML = '';
+        return;
+      }
+      const st = data.stages[idx];
+      if (titleEl) {
+        titleEl.textContent = `Misi Checkpoint ${st.num}: ${st.title}`;
+      }
+      container.innerHTML = [st].map(() => {
         const isLast = idx === data.stages.length - 1;
         let statusLabel = 'Checkpoint Berikutnya';
         let statusBg = 'var(--nb-surface-alt)';
