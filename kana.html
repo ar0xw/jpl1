@@ -47,6 +47,8 @@
       --nb-blue-ink: #1E3A8A;
       --nb-mint: #BBF7D0;
       --nb-mint-ink: #14532D;
+      --nb-lilac: #E9D5FF;
+      --nb-lilac-ink: #581C87;
       --nb-coral: #FECACA;
       --nb-coral-ink: #991B1B;
     }
@@ -67,6 +69,8 @@
       --nb-blue-ink: #93C5FD;
       --nb-mint: #123222;
       --nb-mint-ink: #86EFAC;
+      --nb-lilac: #2E1065;
+      --nb-lilac-ink: #D8B4FE;
       --nb-coral: #450A0A;
       --nb-coral-ink: #FCA5A5;
     }
@@ -223,24 +227,8 @@
       <a href="index.html" class="nb-btn px-2.5 py-1.5 text-xs font-bold flex items-center gap-1" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Beranda N5/N4">
         <span>Beranda</span>
       </a>
-      <div class="relative" id="flashcardNavWrap">
-        <button type="button" id="btnNavFlashcard" onclick="toggleNavFlashcardMenu()" aria-expanded="false" class="nb-btn px-2.5 py-1.5 text-xs font-bold flex items-center gap-1" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
-          <span>Flashcard</span>
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-
-        <div id="navFlashcardMenu" class="nb-card-sm hidden absolute left-0 top-full mt-2 w-64 z-50 flex flex-col gap-1" style="padding: 0.75rem;">
-          <div class="px-2.5 py-1.5 text-xs font-mono font-bold" style="color: var(--nb-muted);">Kategori Flashcard</div>
-          <a href="kana.html" class="block px-3 py-2 rounded text-xs font-extrabold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Hiragana &amp; Katakana &middot; Aktif</a>
-          <a href="kosakata.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Kosakata Bergambar (452)</a>
-          <a href="imjapan.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">IM Japan Bab 1–25 (441)</a>
-          <div class="px-2.5 py-1.5 mt-1 border-t text-xs font-mono font-bold" style="border-color: var(--nb-border); color: var(--nb-muted);">Flashcard A4 Siap Cetak</div>
-          <a href="print-kana.html" target="_blank" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Cetak Kana A4</a>
-          <a href="print.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Cetak Kosakata A4</a>
-          <a href="print-imjapan.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Cetak IM Japan A4</a>
-          <a href="flashcard.html" class="block px-3 py-2 mt-1 rounded text-xs font-extrabold text-center" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Pusat Flashcard &rarr;</a>
-        </div>
-      </div>
+      <span data-nav-slot="flashcard" data-active-page="kana"></span>
+      <span data-nav-slot="kotoba" data-active-page="kana"></span>
 
       <button id="systemToggleBtn" class="nb-btn px-2.5 py-1.5 text-xs font-bold" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">
         <span id="systemToggleLabel">カタカナ Katakana</span>
@@ -258,6 +246,7 @@
       </button>
     </div>
   </header>
+  <script src="data/nav-menu.js"></script>
 
   <!-- BAR AKUN GOOGLE & CLOUD PROGRESS -->
   <div class="w-full max-w-lg mx-auto px-4 pb-1.5">
@@ -1776,22 +1765,6 @@
         }
       } catch {}
     }
-
-    function toggleNavFlashcardMenu(forceState) {
-      const menu = document.getElementById('navFlashcardMenu');
-      const btn = document.getElementById('btnNavFlashcard');
-      if (!menu || !btn) return;
-      const willOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
-      menu.classList.toggle('hidden', !willOpen);
-      btn.setAttribute('aria-expanded', String(willOpen));
-    }
-
-    document.addEventListener('click', (e) => {
-      const wrap = document.getElementById('flashcardNavWrap');
-      if (wrap && !wrap.contains(e.target)) {
-        toggleNavFlashcardMenu(false);
-      }
-    });
 
     // Inisialisasi awal
     saveMastered(true);
