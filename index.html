@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Belajar Bahasa Jepang N5 &amp; N4</title>
+  <title>Belajar Bahasa Jepang</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,7 +134,7 @@
         <div class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base shrink-0" style="background-color: var(--nb-yellow); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-yellow-ink);">
           日
         </div>
-        <span class="text-base sm:text-lg font-extrabold tracking-tight truncate">Belajar Nihongo N5 &amp; N4</span>
+        <span class="text-base sm:text-lg font-extrabold tracking-tight truncate">Belajar Bahasa Jepang</span>
       </div>
 
       <nav class="flex items-center gap-2 shrink-0">
@@ -149,44 +149,44 @@
   <script src="data/nav-menu.js"></script>
 
   <!-- MAIN WORKSPACE -->
-  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 flex flex-col justify-center gap-7">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 flex flex-col justify-center">
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <a href="mengenal-kana.html" class="nb-card flex flex-col justify-between gap-6 transition-transform hover:-translate-y-0.5">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-border);">Hiragana &amp; Katakana</span>
+            <span class="font-jp font-black text-3xl">あ</span>
+          </div>
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Belajar Kana</h1>
+            <p class="text-sm mt-2 leading-relaxed" style="color: var(--nb-muted);">
+              Pelajari tabel lengkap Hiragana, Katakana beserta huruf turunannya, tips menghafal, dan latihan menulis.
+            </p>
+          </div>
+        </div>
+        <span class="nb-btn inline-flex items-center justify-center px-4 py-2.5 text-sm font-extrabold self-start" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
+          Buka Belajar Kana &rarr;
+        </span>
+      </a>
 
-    <!-- HERO -->
-    <section class="nb-card flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-      <div class="max-w-2xl">
-        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
-          Latihan Bahasa Jepang Level N5 &amp; N4
-        </h1>
-        <p class="text-sm sm:text-base mt-3 leading-relaxed" style="color: var(--nb-muted);">
-          Pelajari tabel lengkap Hiragana, Katakana beserta turunannya &amp; tips menghafal, lalu kuasai hafalan kosakata lewat Flashcard dan cetak A4 melalui tab menu di atas.
-        </p>
-        <div class="flex flex-wrap items-center gap-3 mt-6">
-          <a href="flashcard.html" class="nb-btn px-5 py-3 text-sm font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">
-            Buka Flashcard
-          </a>
-          <a href="mengenal-kana.html" class="nb-btn px-5 py-3 text-sm font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
-            Mengenal Hiragana &amp; Katakana
-          </a>
+      <a href="flashcard.html" class="nb-card flex flex-col justify-between gap-6 transition-transform hover:-translate-y-0.5">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink); border-color: var(--nb-border);">Kana &middot; Kotoba &middot; Cetak A4</span>
+            <span class="font-jp font-black text-3xl">語</span>
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Flashcard</h2>
+            <p class="text-sm mt-2 leading-relaxed" style="color: var(--nb-muted);">
+              Kartu hafalan interaktif, galeri gambar, tabel arti dibalik, kuis otomatis, dan lembar cetak A4.
+            </p>
+          </div>
         </div>
-      </div>
-
-      <!-- Progress Ringkas -->
-      <div class="flex items-center gap-6 lg:border-l-2 lg:pl-8 pt-4 lg:pt-0 border-t-2 lg:border-t-0 shrink-0" style="border-color: var(--nb-border);">
-        <div>
-          <div class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Hiragana</div>
-          <div class="text-2xl font-extrabold font-mono mt-0.5" id="statHiragana">0 / 71</div>
-        </div>
-        <div>
-          <div class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Katakana</div>
-          <div class="text-2xl font-extrabold font-mono mt-0.5" id="statKatakana">0 / 71</div>
-        </div>
-        <div>
-          <div class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Favorit</div>
-          <div class="text-2xl font-extrabold font-mono mt-0.5" id="statFav">0</div>
-        </div>
-      </div>
+        <span class="nb-btn inline-flex items-center justify-center px-4 py-2.5 text-sm font-extrabold self-start" style="background-color: var(--nb-blue); color: #FFFFFF;">
+          Buka Flashcard &rarr;
+        </span>
+      </a>
     </section>
-
   </main>
 
   <script>
@@ -200,15 +200,6 @@
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     }
-
-    try {
-      const h = JSON.parse(localStorage.getItem('hiragana_mastered_v2') || '[]');
-      const k = JSON.parse(localStorage.getItem('katakana_mastered_v2') || '[]');
-      const f = JSON.parse(localStorage.getItem('nihongo_favs') || '[]');
-      document.getElementById('statHiragana').textContent = `${h.length} / 71`;
-      document.getElementById('statKatakana').textContent = `${k.length} / 71`;
-      document.getElementById('statFav').textContent = `${f.length}`;
-    } catch (e) {}
   </script>
   <script src="data/fullscreen-fab.js"></script>
 </body>
