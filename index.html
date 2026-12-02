@@ -147,7 +147,7 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
 
-          <div id="navFlashcardMenu" class="hidden absolute right-0 sm:left-0 sm:right-auto top-full mt-2 w-72 rounded-lg border-2 z-50 overflow-hidden" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 3px 3px 0 var(--nb-shadow);">
+          <div id="navFlashcardMenu" class="hidden absolute left-0 top-full mt-2 w-72 rounded-lg border-2 z-50 overflow-hidden" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 3px 3px 0 var(--nb-shadow);">
             <div class="px-3.5 py-2 text-xs font-mono font-bold border-b" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-muted);">Kategori Belajar</div>
             <a href="kana.html" class="block px-3.5 py-2.5 text-xs font-bold border-b hover:opacity-80" style="border-color: var(--nb-border); color: var(--nb-ink);">
               Hiragana &amp; Katakana <span class="font-mono font-normal opacity-75">(142 huruf)</span>
@@ -159,7 +159,7 @@
               IM Japan Bab 1–25 <span class="font-mono font-normal opacity-75">(441 kata)</span>
             </a>
             <div class="px-3.5 py-2 text-xs font-mono font-bold border-b" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-muted);">Flashcard A4 Siap Cetak</div>
-            <a href="print-kana.html" target="_blank" class="block px-3.5 py-2 text-xs font-bold border-b hover:opacity-80" style="border-color: var(--nb-border); color: var(--nb-ink);">Cetak Kana A4</a>
+            <a href="print-kana.html" target="_blank" rel="noopener" class="block px-3.5 py-2 text-xs font-bold border-b hover:opacity-80" style="border-color: var(--nb-border); color: var(--nb-ink);">Cetak Kana A4</a>
             <a href="print.html" class="block px-3.5 py-2 text-xs font-bold border-b hover:opacity-80" style="border-color: var(--nb-border); color: var(--nb-ink);">Cetak Kosakata Bergambar A4</a>
             <a href="print-imjapan.html" class="block px-3.5 py-2 text-xs font-bold border-b hover:opacity-80" style="border-color: var(--nb-border); color: var(--nb-ink);">Cetak IM Japan Bab 1–25 A4</a>
             <a href="flashcard.html" class="block px-3.5 py-2.5 text-xs font-extrabold text-center" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Buka Semua Opsi Flashcard &rarr;</a>
@@ -189,7 +189,7 @@
   </header>
 
   <!-- MAIN WORKSPACE -->
-  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 flex flex-col gap-7">
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 flex flex-col justify-center gap-7">
 
     <!-- HERO -->
     <section class="nb-card flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -198,13 +198,12 @@
           Latihan Bahasa Jepang Level N5 &amp; N4
         </h1>
         <p class="text-sm sm:text-base mt-3 leading-relaxed" style="color: var(--nb-muted);">
-          Pelajari tabel lengkap Hiragana, Katakana beserta turunannya &amp; tips menghafal, lalu kuasai hafalan kosakata lewat Flashcard dan cetak A4.
+          Pelajari tabel lengkap Hiragana, Katakana beserta turunannya &amp; tips menghafal, lalu kuasai hafalan kosakata lewat Flashcard dan cetak A4 melalui tab menu di atas.
         </p>
         <div class="flex flex-wrap items-center gap-3 mt-6">
-          <button type="button" onclick="toggleFlashcardOptions(true)" class="nb-btn px-5 py-3 text-sm font-extrabold flex items-center gap-2 cursor-pointer" style="background-color: var(--nb-blue); color: #FFFFFF;">
-            <span>Buka Flashcard</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </button>
+          <a href="flashcard.html" class="nb-btn px-5 py-3 text-sm font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">
+            Buka Flashcard
+          </a>
           <a href="mengenal-kana.html" class="nb-btn px-5 py-3 text-sm font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
             Mengenal Hiragana &amp; Katakana
           </a>
@@ -228,178 +227,10 @@
       </div>
     </section>
 
-    <!-- 3 MENU UTAMA: FLASHCARD, MENGENAL KANA & TRACK PROGRESS -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-      <button type="button" id="cardFlashcardToggle" onclick="toggleFlashcardOptions()" aria-expanded="false" class="nb-card-sm text-left flex flex-col justify-between gap-6 cursor-pointer w-full">
-        <div class="w-full">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink); border-color: var(--nb-border);">Kana &middot; Kotoba &middot; Cetak A4</span>
-            <span class="font-jp font-black text-2xl">語</span>
-          </div>
-          <h2 class="mt-4">Flashcard</h2>
-          <p class="text-sm mt-2 leading-relaxed" style="color: var(--nb-muted);">
-            Gabungan semua kategori hafalan: Hiragana &amp; Katakana (142), Kosakata Bergambar (452), IM Japan Bab 1–25 (441), serta Flashcard A4 siap cetak.
-          </p>
-        </div>
-        <span id="cardFlashcardActionLabel" class="text-xs font-extrabold flex items-center gap-1.5" style="color: var(--nb-accent-text);">
-          <span>Pilih Kategori Flashcard</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-        </span>
-      </button>
-
-      <button type="button" id="cardKanaToggle" onclick="toggleKanaOptions()" aria-expanded="false" class="nb-card-sm text-left flex flex-col justify-between gap-6 cursor-pointer w-full">
-        <div class="w-full">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-border);">Dasar &middot; Turunan &middot; Menulis</span>
-            <span class="font-jp font-black text-2xl">あ</span>
-          </div>
-          <h2 class="mt-4">Mengenal Hiragana &amp; Katakana</h2>
-          <p class="text-sm mt-2 leading-relaxed" style="color: var(--nb-muted);">
-            Tabel lengkap Gojūon, Dakuten, Handakuon, Yōon, tips cepat menghafal, serta sub-menu latihan menulis MLC.
-          </p>
-        </div>
-        <span id="cardKanaActionLabel" class="text-xs font-extrabold flex items-center gap-1.5" style="color: var(--nb-accent-text);">
-          <span>Pilih Menu Kana &amp; Menulis</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-        </span>
-      </button>
-
-      <a href="progress.html" class="nb-card-sm flex flex-col justify-between gap-6">
-        <div>
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink); border-color: var(--nb-border);">Login &amp; Tahapan</span>
-            <span class="font-jp font-black text-2xl">進</span>
-          </div>
-          <h2 class="mt-4">Track Progress</h2>
-          <p class="text-sm mt-2 leading-relaxed" style="color: var(--nb-muted);">
-            Login profil belajar, pantau checklist tahapan (5 hari Kana, tes, 2 lembar Kerja &amp; Benda, IM Japan Bab 1–25), dan backup progres.
-          </p>
-        </div>
-        <span id="cardProgressCta" class="text-xs font-extrabold" style="color: var(--nb-accent-text);">Buka Login &amp; Progress &rarr;</span>
-      </a>
-
-    </section>
-
-    <!-- PANEL SUB-MENU MENGENAL HIRAGANA & KATAKANA -->
-    <section id="kanaOptionsSection" class="hidden space-y-5 pt-2">
-      <div class="flex items-center justify-between gap-3">
-        <h2>Menu Mengenal Hiragana &amp; Katakana</h2>
-        <a href="mengenal-kana.html" class="text-xs font-extrabold underline hover:opacity-75" style="color: var(--nb-accent-text);">Buka Panduan Lengkap &rarr;</a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <a href="mengenal-kana.html" class="nb-card-sm flex flex-col justify-between gap-5">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-border);">Tabel Lengkap</span>
-              <span class="font-jp font-black text-xl">あ・ア</span>
-            </div>
-            <h2 class="mt-3">Tabel Kana &amp; Turunannya</h2>
-            <p class="text-sm mt-1.5 leading-relaxed" style="color: var(--nb-muted);">
-              46 Gojūon, 25 Dakuten/Handakuon, 33 huruf gabungan Yōon, Sokuon, dan Chōonpu dengan audio klik.
-            </p>
-          </div>
-          <span class="text-xs font-extrabold" style="color: var(--nb-accent-text);">Lihat Tabel Lengkap &rarr;</span>
-        </a>
-
-        <a href="mengenal-kana.html#tips" class="nb-card-sm flex flex-col justify-between gap-5">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink); border-color: var(--nb-border);">Panduan</span>
-              <span class="font-jp font-black text-xl">覚</span>
-            </div>
-            <h2 class="mt-3">Tips &amp; Trik Menghafal</h2>
-            <p class="text-sm mt-1.5 leading-relaxed" style="color: var(--nb-muted);">
-              Strategi urutan belajar, asosiasi bentuk mnemonik, dan pembedaan pasangan huruf yang mirip.
-            </p>
-          </div>
-          <span class="text-xs font-extrabold" style="color: var(--nb-accent-text);">Baca Tips Menghafal &rarr;</span>
-        </a>
-
-        <a href="tulis.html" class="nb-card-sm flex flex-col justify-between gap-5">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink); border-color: var(--nb-border);">Sub-Menu Menulis</span>
-              <span class="font-jp font-black text-xl">書</span>
-            </div>
-            <h2 class="mt-3">Latihan Menulis MLC</h2>
-            <p class="text-sm mt-1.5 leading-relaxed" style="color: var(--nb-muted);">
-              Kanvas menulis grid standar 10 kolom, kuis deteksi tulisan tangan otomatis, dan siap cetak A4.
-            </p>
-          </div>
-          <span class="text-xs font-extrabold" style="color: var(--nb-accent-text);">Buka Latihan Menulis MLC &rarr;</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- PANEL OPSI KATEGORI LANJUTAN FLASHCARD (MUNCUL SAAT FLASHCARD DIKLIK) -->
-    <section id="flashcardOptionsSection" class="hidden space-y-5 pt-2">
-      <div class="flex items-center justify-between gap-3">
-        <h2>Kategori Lanjutan Flashcard</h2>
-        <a href="flashcard.html" class="text-xs font-extrabold underline hover:opacity-75" style="color: var(--nb-accent-text);">Buka Halaman Pusat Flashcard &rarr;</a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <article class="nb-card-sm flex flex-col justify-between gap-5">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink); border-color: var(--nb-border);">Dasar</span>
-              <span class="font-jp font-black text-xl">あ・ア</span>
-            </div>
-            <h2 class="mt-3">Hiragana &amp; Katakana</h2>
-            <p class="text-sm mt-1.5 leading-relaxed" style="color: var(--nb-muted);">
-              71 Hiragana dan 71 Katakana lengkap dengan audio pelafalan dan tes acak.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <a href="kana.html" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Buka Kana</a>
-            <a href="print-kana.html" target="_blank" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Cetak A4</a>
-          </div>
-        </article>
-
-        <article class="nb-card-sm flex flex-col justify-between gap-5">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink); border-color: var(--nb-border);">Minna no Nihongo</span>
-              <span class="font-jp font-black text-xl">絵</span>
-            </div>
-            <h2 class="mt-3">452 Kosakata Bergambar</h2>
-            <p class="text-sm mt-1.5 leading-relaxed" style="color: var(--nb-muted);">
-              Flashcard 3D flip, galeri gambar, tabel penuh &amp; arti dibalik, serta kuis.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <a href="kosakata.html" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Buka Kosakata</a>
-            <a href="kosakata.html?mode=table&tab=flip" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Tabel Balik</a>
-            <a href="print.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Cetak A4</a>
-          </div>
-        </article>
-
-        <article class="nb-card-sm flex flex-col justify-between gap-5">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-border);">Bab 1–25</span>
-              <span class="font-jp font-black text-xl">本</span>
-            </div>
-            <h2 class="mt-3">IM Japan Tekisuto</h2>
-            <p class="text-sm mt-1.5 leading-relaxed" style="color: var(--nb-muted);">
-              441 kotoba Bab 1 hingga Bab 25 dengan flashcard, tabel arti dibalik, dan kuis.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <a href="imjapan.html" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Buka IM Japan</a>
-            <a href="imjapan.html?mode=table&tab=flip" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Tabel Balik</a>
-            <a href="print-imjapan.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Cetak A4</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
   </main>
 
   <!-- FOOTER -->
-  <footer class="mt-auto border-t-2 py-4 px-4 sm:px-6 lg:px-10 text-xs" style="border-color: var(--nb-border); background-color: var(--nb-surface); color: var(--nb-muted);">
+  <footer class="mt-auto border-t-2 py-4 pl-4 pr-20 sm:pl-6 sm:pr-24 lg:pl-10 lg:pr-24 text-xs" style="border-color: var(--nb-border); background-color: var(--nb-surface); color: var(--nb-muted);">
     <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <div>Belajar Bahasa Jepang N5 &amp; N4 &middot; Minna no Nihongo &amp; IM Japan Tekisuto</div>
       <div class="flex items-center gap-4 font-bold flex-wrap justify-center" style="color: var(--nb-ink);">
@@ -443,58 +274,12 @@
       btn.setAttribute('aria-expanded', String(willOpen));
     }
 
-    function toggleFlashcardOptions(forceOpen) {
-      const panel = document.getElementById('flashcardOptionsSection');
-      const cardBtn = document.getElementById('cardFlashcardToggle');
-      const label = document.getElementById('cardFlashcardActionLabel').querySelector('span');
-      const willOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
-      if (willOpen) toggleKanaOptions(false);
-      panel.classList.toggle('hidden', !willOpen);
-      cardBtn.setAttribute('aria-expanded', String(willOpen));
-      label.textContent = willOpen ? 'Tutup Kategori Flashcard' : 'Pilih Kategori Flashcard';
-      if (willOpen) {
-        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-
-    function toggleKanaOptions(forceOpen) {
-      const panel = document.getElementById('kanaOptionsSection');
-      const cardBtn = document.getElementById('cardKanaToggle');
-      const label = document.getElementById('cardKanaActionLabel').querySelector('span');
-      if (!panel || !cardBtn) return;
-      const willOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
-      if (willOpen) toggleFlashcardOptions(false);
-      panel.classList.toggle('hidden', !willOpen);
-      cardBtn.setAttribute('aria-expanded', String(willOpen));
-      label.textContent = willOpen ? 'Tutup Menu Kana' : 'Pilih Menu Kana & Menulis';
-      if (willOpen) {
-        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-
     document.addEventListener('click', (e) => {
       const wrap1 = document.getElementById('flashcardNavWrap');
       const wrap2 = document.getElementById('kanaNavWrap');
       if (wrap1 && !wrap1.contains(e.target)) toggleNavFlashcardMenu(false);
       if (wrap2 && !wrap2.contains(e.target)) toggleNavKanaMenu(false);
     });
-
-    const openParam = new URLSearchParams(location.search).get('open');
-    if (openParam === 'flashcard') {
-      const panel = document.getElementById('flashcardOptionsSection');
-      const cardBtn = document.getElementById('cardFlashcardToggle');
-      const label = document.getElementById('cardFlashcardActionLabel').querySelector('span');
-      panel.classList.remove('hidden');
-      cardBtn.setAttribute('aria-expanded', 'true');
-      label.textContent = 'Tutup Kategori Flashcard';
-    } else if (openParam === 'kana') {
-      const panel = document.getElementById('kanaOptionsSection');
-      const cardBtn = document.getElementById('cardKanaToggle');
-      const label = document.getElementById('cardKanaActionLabel').querySelector('span');
-      panel.classList.remove('hidden');
-      cardBtn.setAttribute('aria-expanded', 'true');
-      label.textContent = 'Tutup Menu Kana';
-    }
 
     try {
       const h = JSON.parse(localStorage.getItem('hiragana_mastered_v2') || '[]');
@@ -506,9 +291,7 @@
       const activeProf = localStorage.getItem('nihongo_active_profile_v1');
       if (activeProf) {
         const navLink = document.getElementById('navProgressLink');
-        const cardCta = document.getElementById('cardProgressCta');
         if (navLink) navLink.textContent = `Progress (${activeProf})`;
-        if (cardCta) cardCta.textContent = `Lanjutkan Progres (${activeProf}) →`;
       }
     } catch (e) {}
   </script>
