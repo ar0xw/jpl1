@@ -610,8 +610,11 @@
       localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
     }
 
-    let activeUsername = localStorage.getItem(ACTIVE_USER_KEY) || '';
-    let activeDigest = localStorage.getItem(AUTH_DIGEST_KEY) || '';
+    // Bersihkan sesi login lama di localStorage agar profil selalu terkunci per sesi tab/browser
+    localStorage.removeItem(ACTIVE_USER_KEY);
+    localStorage.removeItem(AUTH_DIGEST_KEY);
+    let activeUsername = sessionStorage.getItem(ACTIVE_USER_KEY) || '';
+    let activeDigest = sessionStorage.getItem(AUTH_DIGEST_KEY) || '';
     let activeData = null;
     let selectedStageId = null;
     let showBabPanel = false;
@@ -682,8 +685,8 @@
         activeUsername = '';
         activeDigest = '';
         activeData = null;
-        localStorage.removeItem(ACTIVE_USER_KEY);
-        localStorage.removeItem(AUTH_DIGEST_KEY);
+        sessionStorage.removeItem(ACTIVE_USER_KEY);
+        sessionStorage.removeItem(AUTH_DIGEST_KEY);
       }
       renderAll();
     }
@@ -724,8 +727,8 @@
       activeUsername = 'wan';
       activeDigest = OWNER_HASH;
       activeData = profiles.wan;
-      localStorage.setItem(ACTIVE_USER_KEY, 'wan');
-      localStorage.setItem(AUTH_DIGEST_KEY, OWNER_HASH);
+      sessionStorage.setItem(ACTIVE_USER_KEY, 'wan');
+      sessionStorage.setItem(AUTH_DIGEST_KEY, OWNER_HASH);
       document.getElementById('loginPassInput').value = '';
       renderAll();
     }
@@ -737,6 +740,8 @@
       selectedStageId = null;
       showBabPanel = false;
       showCustomPanel = false;
+      sessionStorage.removeItem(ACTIVE_USER_KEY);
+      sessionStorage.removeItem(AUTH_DIGEST_KEY);
       localStorage.removeItem(ACTIVE_USER_KEY);
       localStorage.removeItem(AUTH_DIGEST_KEY);
       renderAll();
