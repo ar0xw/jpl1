@@ -762,6 +762,15 @@
     let quizQuestions = [];
     let currentQuizIndex = 0;
     let quizScore = 0;
+    let quizAnswered = false;
+    let quizAutoNextTimer = null;
+
+    function clearQuizAutoNext() {
+      if (quizAutoNextTimer) {
+        clearTimeout(quizAutoNextTimer);
+        quizAutoNextTimer = null;
+      }
+    }
 
     // Dark Mode (Light mode default, mendukung ?theme=dark)
     const themeToggleBtn = document.getElementById('themeToggle');
@@ -819,6 +828,7 @@
 
     // Ganti View Mode
     function setViewMode(mode) {
+      clearQuizAutoNext();
       currentView = mode;
       document.getElementById('viewFlashcard').classList.toggle('hidden', mode !== 'flashcard');
       document.getElementById('viewGrid').classList.toggle('hidden', mode !== 'grid');
@@ -1068,6 +1078,7 @@
     // LOGIKA MODE KUIS
     // =========================================================================
     function startQuiz() {
+      clearQuizAutoNext();
       if (filteredList.length < 4) {
         alert("Pilih kategori dengan minimal 4 kosakata untuk memulai kuis.");
         return;
@@ -1082,6 +1093,8 @@
     }
 
     function renderQuizQuestion() {
+      clearQuizAutoNext();
+      quizAnswered = false;
       const q = quizQuestions[currentQuizIndex];
       document.getElementById('quizQuestionNum').textContent = `${currentQuizIndex + 1} / ${quizQuestions.length}`;
       const quizImgEl = document.getElementById('quizImg');
@@ -1122,11 +1135,20 @@
     }
 
     function checkQuizAnswer(btn, isCorrect, correctCard) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      clearQuizAutoNext();
+
       // Nonaktifkan semua tombol
       const allBtns = document.getElementById('quizOptions').querySelectorAll('button');
       allBtns.forEach(b => b.disabled = true);
 
+      if (typeof window.playQuizSfx === 'function') {
+        window.playQuizSfx(isCorrect);
+      }
+
       const feedback = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('btnNextQuiz');
       feedback.classList.remove('hidden');
 
       if (isCorrect) {
@@ -1137,7 +1159,12 @@
         feedback.className = 'w-full mt-4 p-4 nb-card-sm text-center font-bold text-sm';
         feedback.style.backgroundColor = 'var(--nb-mint)';
         feedback.style.color = 'var(--nb-mint-ink)';
-        feedback.textContent = 'Benar! Jawaban Anda tepat.';
+        feedback.textContent = 'Benar! Lanjut ke soal berikutnya...';
+        nextBtn.classList.add('hidden');
+        quizAutoNextTimer = setTimeout(() => {
+          quizAutoNextTimer = null;
+          if (currentView === 'quiz') nextQuizQuestion();
+        }, 750);
       } else {
         btn.classList.add('anim-shake');
         btn.style.backgroundColor = 'var(--nb-coral)';
@@ -1154,12 +1181,12 @@
             b.style.color = 'var(--nb-mint-ink)';
           }
         });
+        nextBtn.classList.remove('hidden');
       }
-
-      document.getElementById('btnNextQuiz').classList.remove('hidden');
     }
 
     function nextQuizQuestion() {
+      clearQuizAutoNext();
       currentQuizIndex++;
       if (currentQuizIndex < quizQuestions.length) {
         renderQuizQuestion();
@@ -1473,6 +1500,7 @@
       }
     });
   </script>
+  <script src="data/quiz-sfx.js"></script>
   <script src="data/fullscreen-fab.js"></script>
 </body>
 </html>
