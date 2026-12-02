@@ -29,12 +29,19 @@
     ],
   };
 
-  function getActiveProgressLabel() {
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getActiveProfileName() {
     try {
-      const prof = localStorage.getItem('nihongo_active_profile_v1');
-      return prof ? `Progress (${prof})` : 'Progress';
+      return localStorage.getItem('nihongo_active_profile_v1') || '';
     } catch (e) {
-      return 'Progress';
+      return '';
     }
   }
 
@@ -85,6 +92,13 @@
   function buildBurgerGroupsHtml(activePage) {
     const groups = [
       {
+        key: 'kana',
+        label: 'Mengenal Kana',
+        bg: 'var(--nb-mint)',
+        ink: 'var(--nb-mint-ink)',
+        defaultOpen: activePage === 'mengenal-kana' || activePage === 'tulis',
+      },
+      {
         key: 'flashcard',
         label: 'Flashcard',
         bg: 'var(--nb-yellow)',
@@ -97,13 +111,6 @@
         bg: 'var(--nb-lilac, #E9D5FF)',
         ink: 'var(--nb-lilac-ink, #581C87)',
         defaultOpen: activePage === 'kosakata' || activePage === 'imjapan' || activePage === 'canva',
-      },
-      {
-        key: 'kana',
-        label: 'Mengenal Kana',
-        bg: 'var(--nb-mint)',
-        ink: 'var(--nb-mint-ink)',
-        defaultOpen: activePage === 'mengenal-kana' || activePage === 'tulis',
       },
     ];
 
@@ -119,14 +126,18 @@
       </div>
     `).join('');
 
-    const progressLabel = getActiveProgressLabel();
+    const profName = getActiveProfileName();
+    const profileLabel = profName ? escapeHtml(profName) : 'Profil';
     const isProgress = activePage === 'progress';
     const progBg = isProgress ? 'var(--nb-yellow)' : 'var(--nb-blue-soft)';
     const progInk = isProgress ? 'var(--nb-yellow-ink)' : 'var(--nb-blue-ink)';
+    const rightBadge = profName
+      ? `<span class="text-[11px] font-mono opacity-80">${isProgress ? 'Profil &middot; Aktif' : 'Profil &rarr;'}</span>`
+      : `<span>${isProgress ? 'Aktif' : '&rarr;'}</span>`;
     const progressMarkup = `
       <a href="progress.html" id="navProgressLink" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: ${progBg}; color: ${progInk};">
-        <span>${progressLabel}</span>
-        <span>${isProgress ? 'Aktif' : '&rarr;'}</span>
+        <span>${profileLabel}</span>
+        ${rightBadge}
       </a>
     `;
 
@@ -215,5 +226,6 @@
     });
   }
 
+  window.mountSiteNav = mountSiteNav;
   mountSiteNav();
 })();
