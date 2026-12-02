@@ -38,12 +38,20 @@
       .replace(/"/g, '&quot;');
   }
 
+  const OWNER_HASH = '42688dbdd5477e781427cdaa849c8abfdf7b0c4732237a3c07de8bcd96c6b52a';
+
   function getActiveProfileName() {
     try {
-      return localStorage.getItem('nihongo_active_profile_v1') || '';
+      const user = sessionStorage.getItem('nihongo_active_profile_v1') || '';
+      const digest = sessionStorage.getItem('nihongo_auth_digest_v1') || '';
+      return user === 'wan' && digest === OWNER_HASH ? user : '';
     } catch (e) {
       return '';
     }
+  }
+
+  function lockSvg() {
+    return '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>';
   }
 
   function burgerSvg(isOpen) {
@@ -130,14 +138,17 @@
     const profName = getActiveProfileName();
     const profileLabel = profName ? escapeHtml(profName) : 'Profil';
     const isProgress = activePage === 'progress';
-    const progBg = isProgress ? 'var(--nb-yellow)' : 'var(--nb-blue-soft)';
-    const progInk = isProgress ? 'var(--nb-yellow-ink)' : 'var(--nb-blue-ink)';
+    const progBg = isProgress ? 'var(--nb-yellow)' : (profName ? 'var(--nb-blue-soft)' : 'var(--nb-surface-alt)');
+    const progInk = isProgress ? 'var(--nb-yellow-ink)' : (profName ? 'var(--nb-blue-ink)' : 'var(--nb-ink)');
+    const leftContent = profName
+      ? `<span>${profileLabel}</span>`
+      : `<span class="inline-flex items-center gap-1.5">${lockSvg()}<span>Profil</span></span>`;
     const rightBadge = profName
       ? `<span class="text-[11px] font-mono opacity-80">${isProgress ? 'Profil &middot; Aktif' : 'Profil &rarr;'}</span>`
-      : `<span>${isProgress ? 'Aktif' : '&rarr;'}</span>`;
+      : `<span class="text-[11px] font-mono opacity-80">${isProgress ? 'Terkunci' : 'Terkunci &rarr;'}</span>`;
     const progressMarkup = `
       <a href="progress.html" id="navProgressLink" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: ${progBg}; color: ${progInk};">
-        <span>${profileLabel}</span>
+        ${leftContent}
         ${rightBadge}
       </a>
     `;
