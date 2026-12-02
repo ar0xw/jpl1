@@ -16,6 +16,7 @@
       { label: 'Cetak Kotoba A4', href: 'print.html', key: 'print' },
       { label: 'Studio Canva Prompt (452)', href: 'canva.html', key: 'canva', accent: 'lilac' },
       { heading: 'IM Japan Tekisuto (441)' },
+      { label: 'Roadmap Bab 1–25 (JFT-Basic)', href: 'roadmap.html', key: 'roadmap' },
       { label: 'Kotoba IM Japan Bab 1–25', href: 'imjapan.html', key: 'imjapan' },
       { label: 'Tabel Arti Dibalik Bab 1–25', href: 'imjapan.html?mode=table&tab=flip' },
       { label: 'Mode Kuis IM Japan', href: 'imjapan.html?mode=quiz' },
@@ -110,7 +111,7 @@
         label: 'Kotoba',
         bg: 'var(--nb-lilac, #E9D5FF)',
         ink: 'var(--nb-lilac-ink, #581C87)',
-        defaultOpen: activePage === 'kosakata' || activePage === 'imjapan' || activePage === 'canva',
+        defaultOpen: activePage === 'kosakata' || activePage === 'imjapan' || activePage === 'canva' || activePage === 'roadmap',
       },
     ];
 

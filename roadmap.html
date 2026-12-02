@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap Bab 1–25 Menuju Tes JFT-Basic</title>
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Archivo"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --nb-bg: #F0F2F5;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #E4E7EC;
+      --nb-ink: #18181B;
+      --nb-border: #18181B;
+      --nb-muted: #52525B;
+      --nb-shadow: #18181B;
+      --nb-yellow: #FEF08A;
+      --nb-yellow-ink: #18181B;
+      --nb-blue: #2563EB;
+      --nb-accent-text: #1D4ED8;
+      --nb-blue-soft: #DBEAFE;
+      --nb-blue-ink: #1E3A8A;
+      --nb-mint: #BBF7D0;
+      --nb-mint-ink: #14532D;
+      --nb-lilac: #E9D5FF;
+      --nb-lilac-ink: #581C87;
+      --nb-coral: #FECACA;
+      --nb-coral-ink: #991B1B;
+    }
+
+    html.dark {
+      --nb-bg: #111215;
+      --nb-surface: #1B1D22;
+      --nb-surface-alt: #262930;
+      --nb-ink: #F1F2F4;
+      --nb-border: #3B404A;
+      --nb-muted: #9CA3AF;
+      --nb-shadow: #060709;
+      --nb-yellow: #3B3010;
+      --nb-yellow-ink: #FDE047;
+      --nb-blue: #2563EB;
+      --nb-accent-text: #93C5FD;
+      --nb-blue-soft: #172554;
+      --nb-blue-ink: #93C5FD;
+      --nb-mint: #123222;
+      --nb-mint-ink: #86EFAC;
+      --nb-lilac: #2E1065;
+      --nb-lilac-ink: #D8B4FE;
+      --nb-coral: #450A0A;
+      --nb-coral-ink: #FCA5A5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Archivo', sans-serif;
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
+    }
+
+    h1 { font-size: 1.5rem; line-height: 1.2; font-weight: 800; }
+    h2 { font-size: 1.25rem; line-height: 1.3; font-weight: 800; }
+
+    .nb-card {
+      background-color: var(--nb-surface);
+      border: 2px solid var(--nb-border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-card-sm {
+      background-color: var(--nb-surface);
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+    }
+
+    .nb-btn {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    .nb-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--nb-shadow);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="border-b-2 px-3 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="index.html" onclick="if (history.length > 1) { event.preventDefault(); history.back(); }" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="index.html" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Beranda (Home)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></svg>
+        </a>
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base sm:text-xl shrink-0" style="background-color: var(--nb-lilac); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-lilac-ink);">
+          道
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight truncate">Roadmap Bab 1 – 25 Menuju Tes JFT-Basic</h1>
+          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Panduan 4 Fase Minna no Nihongo I &middot; Target Level A2 JFT-Basic</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap max-w-full">
+        <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <div data-nav-root="roadmap" class="flex items-center gap-1.5 sm:gap-2 flex-wrap max-w-full"></div>
+      </nav>
+    </div>
+  </header>
+  <script src="data/nav-menu.js"></script>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 space-y-6">
+
+    <!-- RINGKASAN ROADMAP -->
+    <section class="nb-card space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-lilac); border-color: var(--nb-border); color: var(--nb-lilac-ink);">Roadmap 25 Bab &middot; JFT-Basic (A2)</span>
+        <span class="text-xs font-mono font-bold" style="color: var(--nb-accent-text);">Minna no Nihongo I (Bab 1–25)</span>
+      </div>
+      <div class="space-y-2">
+        <h2 class="text-xl sm:text-2xl">Roadmap Bab 1 – 25 Menuju Tes JFT-Basic</h2>
+        <p class="text-sm leading-relaxed" style="color: var(--nb-muted);">
+          Target sampai <strong>Bab 25</strong> merujuk pada <strong>Minna no Nihongo I (Bab 1–25)</strong>, yang setara dengan fondasi JLPT N5. Untuk lulus <strong>JFT-Basic (level A2)</strong>, penguasaan Bab 1–25 adalah syarat fondasi tata bahasa (<em>bunpou</em>) paling krusial sebelum masuk ke pola kalimat lanjutan.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 pt-1">
+        <a href="imjapan.html" class="nb-btn px-4 py-2 text-xs sm:text-sm font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">
+          Latihan Kotoba Bab 1–25 &rarr;
+        </a>
+        <a href="kosakata.html" class="nb-btn px-4 py-2 text-xs sm:text-sm font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
+          Kosakata Minna no Nihongo
+        </a>
+        <a href="progress.html" class="nb-btn px-4 py-2 text-xs sm:text-sm font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
+          Track Progress Pribadi
+        </a>
+      </div>
+    </section>
+
+    <!-- 4 FASE ROADMAP -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2>Pembagian 4 Fase Belajar</h2>
+        <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Bab 1 sampai Bab 25</span>
+      </div>
+
+      <!-- Tabel Desktop -->
+      <div class="nb-card hidden md:block p-0 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b-2 text-xs font-mono uppercase" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">
+                <th class="py-3.5 px-4 font-extrabold w-56">Fase</th>
+                <th class="py-3.5 px-4 font-extrabold w-36">Cakupan Bab</th>
+                <th class="py-3.5 px-4 font-extrabold">Fokus Materi Utama</th>
+                <th class="py-3.5 px-4 font-extrabold w-72">Milestone Kemampuan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b-[1.5px]" style="border-color: var(--nb-border);">
+                <td class="py-4 px-4 align-top font-extrabold">1. Pondasi &amp; Kalimat Dasar</td>
+                <td class="py-4 px-4 align-top font-mono font-bold">
+                  <span class="px-2 py-0.5 rounded border text-xs inline-block" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Bab 1 – 5</span>
+                </td>
+                <td class="py-4 px-4 align-top leading-relaxed" style="color: var(--nb-muted);">
+                  Perkenalan, kata tunjuk (<em>kore/sore/are</em>), angka, harga, jam, tanggal, dan perpindahan tempat (<em>ikimasu/kimasu</em>).
+                </td>
+                <td class="py-4 px-4 align-top font-semibold leading-relaxed">
+                  Bisa memperkenalkan diri, menanyakan harga, waktu, dan jadwal dasar.
+                </td>
+              </tr>
+              <tr class="border-b-[1.5px]" style="border-color: var(--nb-border);">
+                <td class="py-4 px-4 align-top font-extrabold">2. Kata Kerja &amp; Sifat</td>
+                <td class="py-4 px-4 align-top font-mono font-bold">
+                  <span class="px-2 py-0.5 rounded border text-xs inline-block" style="background-color: var(--nb-blue-soft); border-color: var(--nb-border); color: var(--nb-blue-ink);">Bab 6 – 13</span>
+                </td>
+                <td class="py-4 px-4 align-top leading-relaxed" style="color: var(--nb-muted);">
+                  Partikel dasar (<em>wo, de, ni, e</em>), kata sifat-i dan kata sifat-na, perbandingan, serta kalimat keinginan (<em>~tai desu</em>).
+                </td>
+                <td class="py-4 px-4 align-top font-semibold leading-relaxed">
+                  Bisa mendeskripsikan benda/tempat, aktivitas harian, dan keinginan.
+                </td>
+              </tr>
+              <tr class="border-b-[1.5px]" style="border-color: var(--nb-border);">
+                <td class="py-4 px-4 align-top font-extrabold">3. Perubahan Bentuk Kata Kerja</td>
+                <td class="py-4 px-4 align-top font-mono font-bold">
+                  <span class="px-2 py-0.5 rounded border text-xs inline-block" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Bab 14 – 20</span>
+                </td>
+                <td class="py-4 px-4 align-top leading-relaxed" style="color: var(--nb-muted);">
+                  Bentuk-Te (perintah halus, izin, larangan, sedang melakukan), Bentuk-Nai (negatif), Bentuk Kamus, dan Bentuk-Ta (lampau/pengalaman).
+                </td>
+                <td class="py-4 px-4 align-top font-semibold leading-relaxed">
+                  <strong>Fase paling krusial.</strong> Hampir semua tata bahasa lanjutan bertumpu pada konjugasi di fase ini.
+                </td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 align-top font-extrabold">4. Kalimat Kompleks &amp; Kasual</td>
+                <td class="py-4 px-4 align-top font-mono font-bold">
+                  <span class="px-2 py-0.5 rounded border text-xs inline-block" style="background-color: var(--nb-lilac); border-color: var(--nb-border); color: var(--nb-lilac-ink);">Bab 21 – 25</span>
+                </td>
+                <td class="py-4 px-4 align-top leading-relaxed" style="color: var(--nb-muted);">
+                  Bentuk biasa (<em>futsuukei</em> / bahasa kasual), kalimat pengandaian (<em>~tara</em>), alasan, dan kutipan pendapat (<em>~to omoimasu</em>).
+                </td>
+                <td class="py-4 px-4 align-top font-semibold leading-relaxed">
+                  Siap secara tata bahasa dasar untuk mulai drilling soal JFT-Basic.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Kartu Mobile -->
+      <div class="grid grid-cols-1 gap-4 md:hidden">
+        <article class="nb-card-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold">1. Pondasi &amp; Kalimat Dasar</h3>
+            <span class="px-2 py-0.5 rounded border text-xs font-mono font-bold shrink-0" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Bab 1 – 5</span>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
+            <strong>Fokus:</strong> Perkenalan, kata tunjuk (<em>kore/sore/are</em>), angka, harga, jam, tanggal, dan perpindahan tempat (<em>ikimasu/kimasu</em>).
+          </p>
+          <p class="text-xs font-semibold pt-1 border-t" style="border-color: var(--nb-border);">
+            <strong>Milestone:</strong> Bisa memperkenalkan diri, menanyakan harga, waktu, dan jadwal dasar.
+          </p>
+        </article>
+
+        <article class="nb-card-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold">2. Kata Kerja &amp; Sifat</h3>
+            <span class="px-2 py-0.5 rounded border text-xs font-mono font-bold shrink-0" style="background-color: var(--nb-blue-soft); border-color: var(--nb-border); color: var(--nb-blue-ink);">Bab 6 – 13</span>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
+            <strong>Fokus:</strong> Partikel dasar (<em>wo, de, ni, e</em>), kata sifat-i dan kata sifat-na, perbandingan, serta kalimat keinginan (<em>~tai desu</em>).
+          </p>
+          <p class="text-xs font-semibold pt-1 border-t" style="border-color: var(--nb-border);">
+            <strong>Milestone:</strong> Bisa mendeskripsikan benda/tempat, aktivitas harian, dan keinginan.
+          </p>
+        </article>
+
+        <article class="nb-card-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold">3. Perubahan Bentuk Kata Kerja</h3>
+            <span class="px-2 py-0.5 rounded border text-xs font-mono font-bold shrink-0" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Bab 14 – 20</span>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
+            <strong>Fokus:</strong> Bentuk-Te (perintah halus, izin, larangan, sedang melakukan), Bentuk-Nai (negatif), Bentuk Kamus, dan Bentuk-Ta (lampau/pengalaman).
+          </p>
+          <p class="text-xs font-semibold pt-1 border-t" style="border-color: var(--nb-border);">
+            <strong>Milestone:</strong> Fase paling krusial. Hampir semua tata bahasa lanjutan bertumpu pada konjugasi di fase ini.
+          </p>
+        </article>
+
+        <article class="nb-card-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold">4. Kalimat Kompleks &amp; Kasual</h3>
+            <span class="px-2 py-0.5 rounded border text-xs font-mono font-bold shrink-0" style="background-color: var(--nb-lilac); border-color: var(--nb-border); color: var(--nb-lilac-ink);">Bab 21 – 25</span>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
+            <strong>Fokus:</strong> Bentuk biasa (<em>futsuukei</em> / bahasa kasual), kalimat pengandaian (<em>~tara</em>), alasan, dan kutipan pendapat (<em>~to omoimasu</em>).
+          </p>
+          <p class="text-xs font-semibold pt-1 border-t" style="border-color: var(--nb-border);">
+            <strong>Milestone:</strong> Siap secara tata bahasa dasar untuk mulai drilling soal JFT-Basic.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CATATAN REALISTIS TARGET 1 BULAN -->
+    <section class="nb-card space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Catatan Penting</span>
+        <h2>Catatan Realistis untuk Target 1 Bulan</h2>
+      </div>
+      <p class="text-sm leading-relaxed" style="color: var(--nb-muted);">
+        Menyelesaikan <strong>25 bab dalam sebulan</strong> artinya kamu harus menuntaskan sekitar <strong>1 bab per hari</strong>. Itu sangat intensif (setara jadwal kelas akselerasi), jadi pastikan ritmenya tidak bikin <em>burnout</em>—terutama saat masuk <strong>Bab 14–18</strong> di mana konjugasi kata kerja mulai padat.
+      </p>
+      <p class="text-sm leading-relaxed" style="color: var(--nb-muted);">
+        Selain itu, karakter soal <strong>JFT-Basic</strong> berbeda dari JLPT tradisional: JFT lebih fokus pada komunikasi sehari-hari dan dunia kerja di Jepang (mengacu pada buku <strong>Irodori</strong> dari Japan Foundation), dengan porsi <strong>Listening (Choukai)</strong> yang cukup dominan. Jadi, setelah menyentuh <strong>Bab 15 ke atas</strong>, biasakan juga melatih pendengaran selain menghafal pola kalimat.
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    function toggleSiteTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+  </script>
+  <script src="data/fullscreen-fab.js"></script>
+</body>
+</html>
