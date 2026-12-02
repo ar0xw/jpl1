@@ -497,6 +497,10 @@
       <label class="control-label">Pilih Bagian yang Dicetak</label>
       <select id="categoryFilter" onchange="renderPrintPages()">
         <option value="all">Semua Kosakata (20 Lembar A4 / 452 Kata)</option>
+        <optgroup label="Tahap Awal (2 Lembar Pertama)">
+          <option value="kerja_1-2">Kata Kerja: Hal 1-2 (48 Kata • #1-#48)</option>
+          <option value="benda_1-2">Kata Benda: Hal 1-2 (48 Kata • #1-#48)</option>
+        </optgroup>
         <optgroup label="Batch per 3 Halaman (Batas Aman Canva)">
           <option value="sifat_1-3">1. Kata Sifat: Hal 1-3 (71 Kata • #1-#71)</option>
           <option value="kerja_1-3">2. Kata Kerja: Hal 1-3 (72 Kata • #1-#72)</option>
@@ -885,13 +889,28 @@
 
     // Jalankan render awal
     document.addEventListener('DOMContentLoaded', () => {
-      const orient = new URLSearchParams(location.search).get('orientation');
+      const params = new URLSearchParams(location.search);
+      const orient = params.get('orientation');
+      const filterParam = params.get('filter');
       if (orient === 'landscape') {
         const om = document.getElementById('orientationMode');
         if (om) om.value = 'landscape';
       }
+      if (filterParam) {
+        const cf = document.getElementById('categoryFilter');
+        if (cf && [...cf.options].some(o => o.value === filterParam)) {
+          cf.value = filterParam;
+        }
+      }
       toggleOrientation();
       renderPrintPages();
+      if (filterParam && filterParam.includes('_')) {
+        const parts = filterParam.split('_');
+        const [sP, eP] = parts[1].split('-').map(Number);
+        const catCount = VOCAB_DATA.filter(i => i.category === parts[0]).slice((sP - 1) * CARDS_PER_PAGE, eP * CARDS_PER_PAGE).length;
+        document.getElementById('infoCardCount').textContent = catCount;
+        document.getElementById('infoPageCount').textContent = Math.ceil(catCount / CARDS_PER_PAGE);
+      }
     });
   </script>
   <script src="data/fullscreen-fab.js"></script>
