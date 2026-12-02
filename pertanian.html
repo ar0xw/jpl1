@@ -145,8 +145,11 @@
   <header class="sticky top-0 z-40 border-b-2" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <a href="index.html" class="nb-btn p-2 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Beranda N5/N4">
+        <a href="index.html" onclick="if (history.length > 1) { event.preventDefault(); history.back(); }" class="nb-btn p-2 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="index.html" class="nb-btn p-2 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Beranda (Home)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></svg>
         </a>
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base shrink-0" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow);">
