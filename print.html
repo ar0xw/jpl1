@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+  <style id="dynamicPageStyle">@page { size: A4 portrait; margin: 8mm 10mm; }</style>
   <style>
     * {
       box-sizing: border-box;
@@ -166,6 +167,8 @@
       flex-direction: column;
       gap: 32px;
       align-items: center;
+      overflow-x: auto;
+      padding-bottom: 12px;
     }
 
     .a4-sheet {
@@ -180,8 +183,16 @@
       flex-direction: column;
       position: relative;
       overflow: hidden;
+      flex-shrink: 0;
       page-break-after: always;
       break-after: page;
+    }
+
+    body.is-landscape .a4-sheet {
+      width: 297mm;
+      min-height: 210mm;
+      height: 210mm;
+      padding: 9mm 11mm;
     }
 
     /* HEADER HALAMAN */
@@ -209,7 +220,7 @@
       color: #64748b;
     }
 
-    /* GRID TABEL ASLI (4 KOLOM x 6 BARIS = 24 KARTU) */
+    /* GRID TABEL ASLI (4 KOLOM x 6 BARIS POTRET / 6 KOLOM x 4 BARIS LANSKAP = 24 KARTU) */
     .grid-container {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -219,6 +230,11 @@
       background: #0f172a;
       gap: 1.5px; /* Garis pemisah antar sel */
       min-height: 0;
+    }
+
+    body.is-landscape .grid-container {
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(4, minmax(0, 1fr));
     }
 
     .card-cell {
@@ -445,6 +461,11 @@
         box-sizing: border-box !important;
       }
 
+      body.is-landscape .a4-sheet {
+        height: 194mm !important;
+        max-height: 194mm !important;
+      }
+
       .a4-sheet:last-child {
         page-break-after: auto !important;
         break-after: auto !important;
@@ -499,6 +520,15 @@
       <select id="layoutMode" onchange="toggleLayout()">
         <option value="sheet">Format Lembar Dokumen Asli (Grid Tabel 24)</option>
         <option value="flashcard">Format Kartu Potong (Gunting & Lubang Ring)</option>
+      </select>
+    </div>
+
+    <!-- Pilihan Orientasi Kertas -->
+    <div class="control-group">
+      <label class="control-label">Orientasi Kertas A4</label>
+      <select id="orientationMode" onchange="toggleOrientation()">
+        <option value="portrait" selected>Potret (4 Kolom &times; 6 Baris)</option>
+        <option value="landscape">Lanskap (6 Kolom &times; 4 Baris)</option>
       </select>
     </div>
 
@@ -593,6 +623,14 @@
       } else {
         container.classList.remove('layout-flashcard');
       }
+    }
+
+    function toggleOrientation() {
+      const isLandscape = document.getElementById('orientationMode')?.value === 'landscape';
+      document.body.classList.toggle('is-landscape', isLandscape);
+      document.getElementById('dynamicPageStyle').textContent = isLandscape
+        ? '@page { size: A4 landscape; margin: 8mm 10mm; }'
+        : '@page { size: A4 portrait; margin: 8mm 10mm; }';
     }
 
     function toggleRomaji() {
@@ -861,6 +899,12 @@
 
     // Jalankan render awal
     document.addEventListener('DOMContentLoaded', () => {
+      const orient = new URLSearchParams(location.search).get('orientation');
+      if (orient === 'landscape') {
+        const om = document.getElementById('orientationMode');
+        if (om) om.value = 'landscape';
+      }
+      toggleOrientation();
       renderPrintPages();
     });
   </script>

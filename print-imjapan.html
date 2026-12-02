@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+  <style id="dynamicPageStyle">@page { size: A4 portrait; margin: 8mm 10mm; }</style>
   <style>
     * {
       box-sizing: border-box;
@@ -18,7 +19,7 @@
       font-family: 'Archivo', sans-serif;
       background-color: #F0F2F5;
       color: #18181B;
-      padding: 24px 24px 24px 344px;
+      padding: 24px 24px 24px 312px;
       transition: padding-left 0.25s ease;
     }
 
@@ -32,22 +33,22 @@
       top: 16px;
       left: 16px;
       bottom: 16px;
-      width: 304px;
+      width: 276px;
       background: #FFFFFF;
       border: 2px solid #18181B;
       border-radius: 10px;
       box-shadow: 3px 3px 0 #18181B;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding: 18px;
+      gap: 12px;
+      padding: 16px;
       z-index: 999;
       overflow-y: auto;
       transition: transform 0.25s ease;
     }
 
     body.sidebar-collapsed .print-controls {
-      transform: translateX(-330px);
+      transform: translateX(-306px);
     }
 
     .toggle-sidebar-btn {
@@ -192,6 +193,8 @@
       flex-direction: column;
       gap: 28px;
       align-items: center;
+      overflow-x: auto;
+      padding-bottom: 12px;
     }
 
     .a4-sheet {
@@ -206,8 +209,15 @@
       flex-direction: column;
       position: relative;
       overflow: hidden;
+      flex-shrink: 0;
       page-break-after: always;
       break-after: page;
+    }
+
+    body.is-landscape .a4-sheet {
+      width: 297mm;
+      height: 210mm;
+      padding: 9mm 11mm;
     }
 
     .sheet-header {
@@ -244,7 +254,7 @@
       font-weight: 600;
     }
 
-    /* GRID FLASHCARD 4 x 6 (24 KARTU PER A4) */
+    /* GRID FLASHCARD 4x6 (POTRET) & 6x4 (LANSKAP) = 24 KARTU PER A4 */
     .flash-grid {
       flex: 1;
       display: grid;
@@ -252,6 +262,12 @@
       grid-template-rows: repeat(6, 1fr);
       gap: 6px;
       min-height: 0;
+    }
+
+    body.is-landscape .flash-grid {
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 6px;
     }
 
     .flash-card {
@@ -388,11 +404,34 @@
     }
 
     /* TABEL CETAK RINGKAS A4 */
-    .print-table-wrap {
+    .print-table-grid {
       flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    body.is-landscape .print-table-grid.is-two-col {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .print-table-wrap {
       border: 1.5px solid #18181B;
       border-radius: 4px;
       overflow: hidden;
+      align-self: start;
+    }
+
+    body.is-landscape .print-table td {
+      padding: 4px 6px;
+      font-size: 9.8px;
+    }
+
+    body.is-landscape .print-table th {
+      padding: 4.5px 6px;
+      font-size: 9.5px;
     }
 
     .print-table {
@@ -471,6 +510,12 @@
         overflow: hidden !important;
       }
 
+      body.is-landscape .a4-sheet {
+        width: 100% !important;
+        height: 194mm !important;
+        max-height: 194mm !important;
+      }
+
       .a4-sheet:last-child {
         page-break-after: auto !important;
         break-after: auto !important;
@@ -507,7 +552,15 @@
       <select id="layoutMode" onchange="renderPrintPages()">
         <option value="flashcard_1side" selected>Kartu Potong 1 Sisi (24 Kartu / Lembar)</option>
         <option value="flashcard_2side">Kartu Bolak-Balik 2 Sisi (Mirror Otomatis)</option>
-        <option value="sheet_table">Tabel Daftar Kotoba (30 Baris / Lembar)</option>
+        <option value="sheet_table">Tabel Daftar Kotoba</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label" for="orientationMode">Orientasi Kertas A4</label>
+      <select id="orientationMode" onchange="renderPrintPages()">
+        <option value="portrait" selected>Potret (4 Kolom &times; 6 Baris)</option>
+        <option value="landscape">Lanskap (6 Kolom &times; 4 Baris)</option>
       </select>
     </div>
 
@@ -559,7 +612,8 @@
   <script src="data/imjapan.js"></script>
   <script>
     const CARDS_PER_PAGE = 24;
-    const ROWS_PER_TABLE_PAGE = 30;
+    const ROWS_PER_TABLE_PORTRAIT = 30;
+    const ROWS_PER_TABLE_LANDSCAPE = 32; // 16 kiri + 16 kanan
 
     function toggleSidebar() {
       document.body.classList.toggle('sidebar-collapsed');
@@ -638,13 +692,15 @@
       return first === last ? `Bab ${first}: ${chunk[0].babTitle}` : `Bab ${first} – Bab ${last}`;
     }
 
-    function mirrorChunkForDuplex(chunk) {
-      // Grid 4 kolom x 6 baris = 24 sel; mirror setiap baris [0,1,2,3] -> [3,2,1,0]
+    function mirrorChunkForDuplex(chunk, isLandscape) {
+      // Potret: 4 kolom x 6 baris; Lanskap: 6 kolom x 4 baris -> balik urutan kolom setiap baris
+      const cols = isLandscape ? 6 : 4;
+      const rows = isLandscape ? 4 : 6;
       const padded = new Array(CARDS_PER_PAGE).fill(null);
       chunk.forEach((item, idx) => { padded[idx] = item; });
       const mirrored = [];
-      for (let r = 0; r < 6; r++) {
-        const row = padded.slice(r * 4, r * 4 + 4).reverse();
+      for (let r = 0; r < rows; r++) {
+        const row = padded.slice(r * cols, r * cols + cols).reverse();
         mirrored.push(...row);
       }
       return mirrored;
@@ -705,12 +761,46 @@
       `;
     }
 
+    function buildTablePanelHtml(rows, showRomaji) {
+      const rowsHtml = rows.map(card => `
+        <tr>
+          <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; width: 48px;">B${card.bab}.${card.babNum}</td>
+          <td style="font-family: 'Noto Sans JP', sans-serif; font-weight: 800; font-size: 11.5px;">${escapeHtml(card.jp)}</td>
+          ${showRomaji ? `<td style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #1D4ED8; font-weight: 700;">${escapeHtml(card.romaji)}</td>` : ''}
+          <td style="font-weight: 700;">${escapeHtml(card.arti)}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="print-table-wrap">
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Kosakata</th>
+                ${showRomaji ? '<th>Romaji</th>' : ''}
+                <th>Arti</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
     function renderPrintPages() {
       const items = getSelectedItems();
       const layout = document.getElementById('layoutMode').value;
+      const orientation = document.getElementById('orientationMode').value;
+      const isLandscape = orientation === 'landscape';
       const showRomaji = document.getElementById('showRomaji').checked;
       const showCutGuides = document.getElementById('showCutGuides').checked;
       const splitByBab = document.getElementById('splitByBab').checked;
+
+      document.body.classList.toggle('is-landscape', isLandscape);
+      document.getElementById('dynamicPageStyle').textContent = isLandscape
+        ? '@page { size: A4 landscape; margin: 8mm 10mm; }'
+        : '@page { size: A4 portrait; margin: 8mm 10mm; }';
 
       const container = document.getElementById('pagesContainer');
       container.classList.toggle('hide-cut', !showCutGuides);
@@ -720,17 +810,27 @@
       const parts = [];
 
       if (layout === 'sheet_table') {
-        const chunks = buildChunks(items, ROWS_PER_TABLE_PAGE, splitByBab);
+        const perPage = isLandscape ? ROWS_PER_TABLE_LANDSCAPE : ROWS_PER_TABLE_PORTRAIT;
+        const chunks = buildChunks(items, perPage, splitByBab);
         sheetCount = chunks.length;
         chunks.forEach((chunk, pIdx) => {
-          const rowsHtml = chunk.map(card => `
-            <tr>
-              <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; width: 52px;">B${card.bab}.${card.babNum}</td>
-              <td style="font-family: 'Noto Sans JP', sans-serif; font-weight: 800; font-size: 12px;">${escapeHtml(card.jp)}</td>
-              ${showRomaji ? `<td style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #1D4ED8; font-weight: 700;">${escapeHtml(card.romaji)}</td>` : ''}
-              <td style="font-weight: 700;">${escapeHtml(card.arti)}</td>
-            </tr>
-          `).join('');
+          let bodyGridHtml = '';
+          if (isLandscape && chunk.length > 16) {
+            const left = chunk.slice(0, 16);
+            const right = chunk.slice(16);
+            bodyGridHtml = `
+              <div class="print-table-grid is-two-col">
+                ${buildTablePanelHtml(left, showRomaji)}
+                ${buildTablePanelHtml(right, showRomaji)}
+              </div>
+            `;
+          } else {
+            bodyGridHtml = `
+              <div class="print-table-grid">
+                ${buildTablePanelHtml(chunk, showRomaji)}
+              </div>
+            `;
+          }
 
           parts.push(`
             <section class="a4-sheet">
@@ -738,21 +838,9 @@
                 <span class="sheet-title">DAFTAR KOTOBA IM JAPAN BAB 1–25</span>
                 <span class="sheet-sub">${escapeHtml(getChunkLabel(chunk))} &middot; Hal. ${pIdx + 1}/${chunks.length}</span>
               </header>
-              <div class="print-table-wrap">
-                <table class="print-table">
-                  <thead>
-                    <tr>
-                      <th>Kode</th>
-                      <th>Kosakata Jepang</th>
-                      ${showRomaji ? '<th>Romaji</th>' : ''}
-                      <th>Arti Indonesia</th>
-                    </tr>
-                  </thead>
-                  <tbody>${rowsHtml}</tbody>
-                </table>
-              </div>
+              ${bodyGridHtml}
               <footer class="sheet-footer">
-                <span>IM Japan Tekisuto (アイムジャパンテキスト) &middot; Siap Cetak A4</span>
+                <span>IM Japan Tekisuto (アイムジャパンテキスト) &middot; Siap Cetak A4 ${isLandscape ? 'Lanskap' : 'Potret'}</span>
                 <span>Lembar ${pIdx + 1} / ${chunks.length}</span>
               </footer>
             </section>
@@ -766,9 +854,10 @@
           for (let i = 0; i < CARDS_PER_PAGE; i++) {
             frontCells.push(renderFlashcardFrontCell(chunk[i], showRomaji));
           }
-          const mirrored = mirrorChunkForDuplex(chunk);
+          const mirrored = mirrorChunkForDuplex(chunk, isLandscape);
           const backCells = mirrored.map(card => renderFlashcardBackCell(card, showRomaji));
           const label = escapeHtml(getChunkLabel(chunk));
+          const flipEdge = isLandscape ? 'Flip Short Edge' : 'Flip Long Edge';
 
           parts.push(`
             <section class="a4-sheet">
@@ -778,7 +867,7 @@
               </header>
               <div class="flash-grid">${frontCells.join('')}</div>
               <footer class="sheet-footer">
-                <span>Cetak Bolak-Balik A4 (Flip Long Edge) &middot; Sisi Depan</span>
+                <span>Cetak Bolak-Balik A4 ${isLandscape ? 'Lanskap' : 'Potret'} (${flipEdge}) &middot; Sisi Depan</span>
                 <span>Lembar ${pIdx * 2 + 1} / ${sheetCount}</span>
               </footer>
             </section>
@@ -789,7 +878,7 @@
               </header>
               <div class="flash-grid">${backCells.join('')}</div>
               <footer class="sheet-footer">
-                <span>Cetak Bolak-Balik A4 (Mirror Otomatis) &middot; Sisi Belakang</span>
+                <span>Cetak Bolak-Balik A4 ${isLandscape ? 'Lanskap' : 'Potret'} (Mirror ${isLandscape ? '6×4' : '4×6'}) &middot; Sisi Belakang</span>
                 <span>Lembar ${pIdx * 2 + 2} / ${sheetCount}</span>
               </footer>
             </section>
@@ -811,7 +900,7 @@
               </header>
               <div class="flash-grid">${cells.join('')}</div>
               <footer class="sheet-footer">
-                <span>IM Japan Tekisuto (アイムジャパンテキスト) &middot; 24 Kartu / Lembar A4</span>
+                <span>IM Japan Tekisuto (アイムジャパンテキスト) &middot; 24 Kartu / Lembar A4 ${isLandscape ? 'Lanskap (6×4)' : 'Potret (4×6)'}</span>
                 <span>Hal. ${pIdx + 1} / ${chunks.length}</span>
               </footer>
             </section>
@@ -829,6 +918,7 @@
       const params = new URLSearchParams(location.search);
       const bab = params.get('bab');
       const mode = params.get('mode');
+      const orientation = params.get('orientation');
       if (bab) {
         const sel = document.getElementById('babFilter');
         if ([...sel.options].some(o => o.value === bab)) sel.value = bab;
@@ -836,6 +926,10 @@
       if (mode) {
         const lm = document.getElementById('layoutMode');
         if ([...lm.options].some(o => o.value === mode)) lm.value = mode;
+      }
+      if (orientation) {
+        const om = document.getElementById('orientationMode');
+        if ([...om.options].some(o => o.value === orientation)) om.value = orientation;
       }
       renderPrintPages();
     });
