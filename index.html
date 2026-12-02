@@ -144,6 +144,7 @@
         <a href="kana.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">Kana</a>
         <a href="tulis.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">Latihan Tulis</a>
         <a href="kosakata.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">Kosakata (452)</a>
+        <a href="imjapan.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">IM Japan (1–25)</a>
         <a href="print.html" class="nb-btn hidden md:inline-flex px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">Cetak A4</a>
         <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-9 h-9 hidden sm:flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
           <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -193,8 +194,8 @@
       </div>
     </section>
 
-    <!-- 3 MODUL INTI N5/N4 -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <!-- 4 MODUL INTI N5/N4 & IM JAPAN -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
       <a href="kana.html" class="nb-card-sm flex flex-col justify-between gap-6">
         <div>
@@ -232,10 +233,24 @@
           </div>
           <h2 class="mt-4">452 Kosakata Bergambar</h2>
           <p class="text-sm mt-2 leading-relaxed" style="color: var(--nb-muted);">
-            Kata Sifat, Kata Kerja, dan Kata Benda Minna no Nihongo dalam mode flashcard flip, galeri cari, dan kuis.
+            Kata Sifat, Kata Kerja, dan Kata Benda Minna no Nihongo dalam mode flashcard flip, tabel, dan kuis.
           </p>
         </div>
         <span class="text-xs font-extrabold" style="color: var(--nb-accent-text);">Buka Flashcard Kosakata &rarr;</span>
+      </a>
+
+      <a href="imjapan.html" class="nb-card-sm flex flex-col justify-between gap-6">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-border);">Bab 1–25</span>
+            <span class="font-jp font-black text-2xl">本</span>
+          </div>
+          <h2 class="mt-4">IM Japan Tekisuto</h2>
+          <p class="text-sm mt-2 leading-relaxed" style="color: var(--nb-muted);">
+            441 kotoba Bab 1 hingga Bab 25 dengan mode flashcard, tabel arti dibalik, kuis, dan cetak A4.
+          </p>
+        </div>
+        <span class="text-xs font-extrabold" style="color: var(--nb-accent-text);">Buka Kotoba IM Japan &rarr;</span>
       </a>
 
     </section>
@@ -245,9 +260,10 @@
   <!-- FOOTER -->
   <footer class="mt-auto border-t-2 py-4 px-4 sm:px-6 lg:px-10 text-xs" style="border-color: var(--nb-border); background-color: var(--nb-surface); color: var(--nb-muted);">
     <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div>Belajar Bahasa Jepang N5 &amp; N4 &middot; Minna no Nihongo &amp; MLC Method</div>
-      <div class="flex items-center gap-4 font-bold" style="color: var(--nb-ink);">
+      <div>Belajar Bahasa Jepang N5 &amp; N4 &middot; Minna no Nihongo &amp; IM Japan Tekisuto</div>
+      <div class="flex items-center gap-4 font-bold flex-wrap justify-center" style="color: var(--nb-ink);">
         <a href="print.html" class="underline hover:opacity-75">Cetak Kosakata A4</a>
+        <a href="print-imjapan.html" class="underline hover:opacity-75">Cetak IM Japan A4</a>
         <a href="print-kana.html" target="_blank" class="underline hover:opacity-75">Cetak Kana A4</a>
       </div>
     </div>

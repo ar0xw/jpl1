@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcard A4 Siap Cetak - IM Japan Bab 1–25</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Archivo', sans-serif;
+      background-color: #F0F2F5;
+      color: #18181B;
+      padding: 24px 24px 24px 344px;
+      transition: padding-left 0.25s ease;
+    }
+
+    body.sidebar-collapsed {
+      padding-left: 28px;
+    }
+
+    /* SIDEBAR KONTROL */
+    .print-controls {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      bottom: 16px;
+      width: 304px;
+      background: #FFFFFF;
+      border: 2px solid #18181B;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 #18181B;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px;
+      z-index: 999;
+      overflow-y: auto;
+      transition: transform 0.25s ease;
+    }
+
+    body.sidebar-collapsed .print-controls {
+      transform: translateX(-330px);
+    }
+
+    .toggle-sidebar-btn {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 1000;
+      background: #2563EB;
+      color: #FFFFFF;
+      border: 1.5px solid #18181B;
+      border-radius: 7px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #18181B;
+      display: none;
+    }
+
+    body.sidebar-collapsed .toggle-sidebar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #52525B;
+    }
+
+    select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1.5px solid #18181B;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 700;
+      color: #18181B;
+      outline: none;
+      background: #F4F4F5;
+      cursor: pointer;
+    }
+
+    select:focus {
+      background: #FFFFFF;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #18181B;
+      cursor: pointer;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      accent-color: #2563EB;
+      flex-shrink: 0;
+    }
+
+    .info-box {
+      background: #F4F4F5;
+      border: 1.5px solid #18181B;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      color: #52525B;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid #18181B;
+      box-shadow: 2px 2px 0 #18181B;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 #18181B;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 #18181B;
+    }
+
+    .btn-primary {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+
+    .btn-yellow {
+      background: #FEF08A;
+      color: #18181B;
+    }
+
+    .btn-surface {
+      background: #FFFFFF;
+      color: #18181B;
+    }
+
+    /* LEMBAR A4 CETAK */
+    .pages-container {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      padding: 10mm 11mm;
+      background: #FFFFFF;
+      border: 1px solid #D4D4D8;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid #18181B;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+
+    .sheet-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #18181B;
+    }
+
+    .sheet-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #52525B;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      font-size: 9.5px;
+      color: #52525B;
+      font-weight: 600;
+    }
+
+    /* GRID FLASHCARD 4 x 6 (24 KARTU PER A4) */
+    .flash-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: 6px;
+      min-height: 0;
+    }
+
+    .flash-card {
+      border: 1.5px dashed #71717A;
+      border-radius: 8px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: #FFFFFF;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .flash-card.is-empty {
+      border-color: transparent;
+    }
+
+    .flash-card.is-back {
+      background: #FAFAFA;
+    }
+
+    .hide-cut .flash-card {
+      border-style: solid;
+      border-color: #18181B;
+      border-radius: 4px;
+    }
+
+    .hide-cut .ring-guide {
+      display: none;
+    }
+
+    .ring-guide {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 9px;
+      height: 9px;
+      border: 1.5px solid #A1A1AA;
+      border-radius: 50%;
+      background: #F4F4F5;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #52525B;
+    }
+
+    .hide-cut .card-meta {
+      padding-left: 0;
+    }
+
+    .card-bab-pill {
+      background: #FEF08A;
+      color: #18181B;
+      border: 1px solid #18181B;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .card-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
+      padding: 2px 0;
+      min-height: 0;
+    }
+
+    .card-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 900;
+      color: #18181B;
+      line-height: 1.2;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .card-jp.size-lg { font-size: 16px; }
+    .card-jp.size-md { font-size: 13px; }
+    .card-jp.size-sm { font-size: 11px; }
+
+    .card-romaji {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #1D4ED8;
+      line-height: 1.15;
+    }
+
+    .card-arti-box {
+      border-top: 1px solid #D4D4D8;
+      padding-top: 3px;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #18181B;
+      line-height: 1.15;
+    }
+
+    .card-arti-box.is-long {
+      font-size: 7.5px;
+      line-height: 1.1;
+    }
+
+    .card-back-arti {
+      font-size: 12px;
+      font-weight: 800;
+      color: #18181B;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .card-back-ref {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #52525B;
+      text-align: center;
+      border-top: 1px solid #E4E4E7;
+      padding-top: 3px;
+    }
+
+    /* TABEL CETAK RINGKAS A4 */
+    .print-table-wrap {
+      flex: 1;
+      border: 1.5px solid #18181B;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .print-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+    }
+
+    .print-table th {
+      background: #E4E7EC;
+      border-bottom: 1.5px solid #18181B;
+      padding: 5px 8px;
+      text-align: left;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .print-table td {
+      border-bottom: 1px solid #D4D4D8;
+      padding: 4.5px 8px;
+      vertical-align: middle;
+    }
+
+    .print-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px;
+      }
+      .print-controls {
+        position: static;
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      .a4-sheet {
+        width: 100%;
+        height: auto;
+        min-height: 297mm;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm 10mm;
+      }
+
+      body {
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .no-print, .print-controls, .toggle-sidebar-btn {
+        display: none !important;
+      }
+
+      .pages-container {
+        gap: 0 !important;
+      }
+
+      .a4-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: 281mm !important;
+        min-height: 0 !important;
+        max-height: 281mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        overflow: hidden !important;
+      }
+
+      .a4-sheet:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .flash-card, .card-bab-pill, .print-table th {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR KONTROL CETAK -->
+  <aside class="print-controls no-print">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #18181B; padding-bottom: 10px;">
+      <div>
+        <h2>Cetak Flashcard A4</h2>
+        <div style="font-size: 11px; color: #52525B; font-weight: 600;">IM Japan Bab 1–25</div>
+      </div>
+      <button type="button" onclick="toggleSidebar()" class="btn btn-surface" style="padding: 6px 10px; font-size: 12px;" title="Sembunyikan Sidebar">
+        Tutup
+      </button>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label" for="babFilter">Pilih Bab yang Dicetak</label>
+      <select id="babFilter" onchange="renderPrintPages()"></select>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label" for="layoutMode">Format Flashcard A4</label>
+      <select id="layoutMode" onchange="renderPrintPages()">
+        <option value="flashcard_1side" selected>Kartu Potong 1 Sisi (24 Kartu / Lembar)</option>
+        <option value="flashcard_2side">Kartu Bolak-Balik 2 Sisi (Mirror Otomatis)</option>
+        <option value="sheet_table">Tabel Daftar Kotoba (30 Baris / Lembar)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Opsi Tampilan</label>
+      <label class="toggle-row">
+        <span>Sertakan Romaji</span>
+        <input type="checkbox" id="showRomaji" checked onchange="renderPrintPages()">
+      </label>
+      <label class="toggle-row">
+        <span>Garis Gunting &amp; Lubang Ring</span>
+        <input type="checkbox" id="showCutGuides" checked onchange="renderPrintPages()">
+      </label>
+      <label class="toggle-row">
+        <span>Pisahkan Lembar per Bab</span>
+        <input type="checkbox" id="splitByBab" onchange="renderPrintPages()">
+      </label>
+    </div>
+
+    <div class="info-box">
+      <div style="font-weight: 800; color: #18181B; margin-bottom: 4px;">Ringkasan Cetak</div>
+      <div>Total Kosakata: <strong id="infoCardCount">441</strong> kata</div>
+      <div>Total Lembar A4: <strong id="infoPageCount">19</strong> lembar</div>
+      <div id="duplexHint" style="margin-top: 6px; font-size: 11px; display: none; color: #1E3A8A;">
+        Mode 2 Sisi mencetak halaman Depan lalu Belakang (cermin kanan-kiri) secara bergantian agar pas saat dibalik.
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+        <span>Cetak / Simpan PDF A4</span>
+      </button>
+      <a href="imjapan.html" class="btn btn-yellow">
+        <span>Buka Web App IM Japan</span>
+      </a>
+      <a href="print.html" class="btn btn-surface">
+        <span>Cetak Kosakata Bergambar</span>
+      </a>
+    </div>
+  </aside>
+
+  <button type="button" class="toggle-sidebar-btn no-print" onclick="toggleSidebar()">
+    <span>Atur Cetak</span>
+  </button>
+
+  <main class="pages-container" id="pagesContainer"></main>
+
+  <script src="data/imjapan.js"></script>
+  <script>
+    const CARDS_PER_PAGE = 24;
+    const ROWS_PER_TABLE_PAGE = 30;
+
+    function toggleSidebar() {
+      document.body.classList.toggle('sidebar-collapsed');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function populateBabSelect() {
+      const sel = document.getElementById('babFilter');
+      let html = `<option value="all">Semua Bab 1–25 (${IMJAPAN_VOCAB.length} Kata)</option>`;
+      html += `<optgroup label="Kelompok 5 Bab">
+        <option value="range_1_5">Bab 1 – 5</option>
+        <option value="range_6_10">Bab 6 – 10</option>
+        <option value="range_11_15">Bab 11 – 15</option>
+        <option value="range_16_20">Bab 16 – 20</option>
+        <option value="range_21_25">Bab 21 – 25</option>
+      </optgroup>`;
+      html += `<optgroup label="Satuan per Bab">`;
+      for (const ch of IMJAPAN_CHAPTERS) {
+        html += `<option value="bab_${ch.bab}">Bab ${ch.bab}: ${escapeHtml(ch.title)} (${ch.count})</option>`;
+      }
+      html += `</optgroup>`;
+      sel.innerHTML = html;
+    }
+
+    function getSelectedItems() {
+      const val = document.getElementById('babFilter').value;
+      if (val === 'all') return [...IMJAPAN_VOCAB];
+      if (val.startsWith('range_')) {
+        const [, s, e] = val.split('_').map(Number);
+        return IMJAPAN_VOCAB.filter(c => c.bab >= s && c.bab <= e);
+      }
+      if (val.startsWith('bab_')) {
+        const b = Number(val.split('_')[1]);
+        return IMJAPAN_VOCAB.filter(c => c.bab === b);
+      }
+      return [...IMJAPAN_VOCAB];
+    }
+
+    function getJpSizeClass(jp) {
+      const len = String(jp || '').length;
+      if (len >= 18) return 'size-sm';
+      if (len >= 11) return 'size-md';
+      return 'size-lg';
+    }
+
+    function buildChunks(items, perPage, splitByBab) {
+      if (!splitByBab) {
+        const chunks = [];
+        for (let i = 0; i < items.length; i += perPage) {
+          chunks.push(items.slice(i, i + perPage));
+        }
+        return chunks;
+      }
+      const chunks = [];
+      const babs = [...new Set(items.map(c => c.bab))];
+      for (const bab of babs) {
+        const babItems = items.filter(c => c.bab === bab);
+        for (let i = 0; i < babItems.length; i += perPage) {
+          chunks.push(babItems.slice(i, i + perPage));
+        }
+      }
+      return chunks;
+    }
+
+    function getChunkLabel(chunk) {
+      if (!chunk.length) return '';
+      const first = chunk[0].bab;
+      const last = chunk[chunk.length - 1].bab;
+      return first === last ? `Bab ${first}: ${chunk[0].babTitle}` : `Bab ${first} – Bab ${last}`;
+    }
+
+    function mirrorChunkForDuplex(chunk) {
+      // Grid 4 kolom x 6 baris = 24 sel; mirror setiap baris [0,1,2,3] -> [3,2,1,0]
+      const padded = new Array(CARDS_PER_PAGE).fill(null);
+      chunk.forEach((item, idx) => { padded[idx] = item; });
+      const mirrored = [];
+      for (let r = 0; r < 6; r++) {
+        const row = padded.slice(r * 4, r * 4 + 4).reverse();
+        mirrored.push(...row);
+      }
+      return mirrored;
+    }
+
+    function renderFlashcardOneSideCell(card, showRomaji) {
+      if (!card) return `<div class="flash-card is-empty"></div>`;
+      return `
+        <div class="flash-card">
+          <div class="ring-guide"></div>
+          <div class="card-meta">
+            <span class="card-bab-pill">Bab ${card.bab}</span>
+            <span>#${card.babNum}</span>
+          </div>
+          <div class="card-center">
+            <div class="card-jp ${getJpSizeClass(card.jp)}">${escapeHtml(card.jp)}</div>
+            ${showRomaji ? `<div class="card-romaji">${escapeHtml(card.romaji)}</div>` : ''}
+          </div>
+          <div class="card-arti-box ${card.arti.length > 36 ? 'is-long' : ''}">${escapeHtml(card.arti)}</div>
+        </div>
+      `;
+    }
+
+    function renderFlashcardFrontCell(card, showRomaji) {
+      if (!card) return `<div class="flash-card is-empty"></div>`;
+      return `
+        <div class="flash-card">
+          <div class="ring-guide"></div>
+          <div class="card-meta">
+            <span class="card-bab-pill">Bab ${card.bab}</span>
+            <span>#${card.babNum}</span>
+          </div>
+          <div class="card-center">
+            <div class="card-jp ${getJpSizeClass(card.jp)}">${escapeHtml(card.jp)}</div>
+            ${showRomaji ? `<div class="card-romaji" style="margin-top:4px;">${escapeHtml(card.romaji)}</div>` : ''}
+          </div>
+          <div style="font-size: 8px; text-align: center; color: #71717A; font-weight: 700;">DEPAN</div>
+        </div>
+      `;
+    }
+
+    function renderFlashcardBackCell(card, showRomaji) {
+      if (!card) return `<div class="flash-card is-empty"></div>`;
+      return `
+        <div class="flash-card is-back">
+          <div class="ring-guide"></div>
+          <div class="card-meta">
+            <span class="card-bab-pill">Bab ${card.bab}</span>
+            <span>#${card.babNum}</span>
+          </div>
+          <div class="card-center">
+            <div class="card-back-arti">${escapeHtml(card.arti)}</div>
+          </div>
+          <div class="card-back-ref">
+            ${escapeHtml(card.jp)}${showRomaji ? ` &middot; ${escapeHtml(card.romaji)}` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPrintPages() {
+      const items = getSelectedItems();
+      const layout = document.getElementById('layoutMode').value;
+      const showRomaji = document.getElementById('showRomaji').checked;
+      const showCutGuides = document.getElementById('showCutGuides').checked;
+      const splitByBab = document.getElementById('splitByBab').checked;
+
+      const container = document.getElementById('pagesContainer');
+      container.classList.toggle('hide-cut', !showCutGuides);
+      document.getElementById('duplexHint').style.display = layout === 'flashcard_2side' ? 'block' : 'none';
+
+      let sheetCount = 0;
+      const parts = [];
+
+      if (layout === 'sheet_table') {
+        const chunks = buildChunks(items, ROWS_PER_TABLE_PAGE, splitByBab);
+        sheetCount = chunks.length;
+        chunks.forEach((chunk, pIdx) => {
+          const rowsHtml = chunk.map(card => `
+            <tr>
+              <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; width: 52px;">B${card.bab}.${card.babNum}</td>
+              <td style="font-family: 'Noto Sans JP', sans-serif; font-weight: 800; font-size: 12px;">${escapeHtml(card.jp)}</td>
+              ${showRomaji ? `<td style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #1D4ED8; font-weight: 700;">${escapeHtml(card.romaji)}</td>` : ''}
+              <td style="font-weight: 700;">${escapeHtml(card.arti)}</td>
+            </tr>
+          `).join('');
+
+          parts.push(`
+            <section class="a4-sheet">
+              <header class="sheet-header">
+                <span class="sheet-title">DAFTAR KOTOBA IM JAPAN BAB 1–25</span>
+                <span class="sheet-sub">${escapeHtml(getChunkLabel(chunk))} &middot; Hal. ${pIdx + 1}/${chunks.length}</span>
+              </header>
+              <div class="print-table-wrap">
+                <table class="print-table">
+                  <thead>
+                    <tr>
+                      <th>Kode</th>
+                      <th>Kosakata Jepang</th>
+                      ${showRomaji ? '<th>Romaji</th>' : ''}
+                      <th>Arti Indonesia</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+              <footer class="sheet-footer">
+                <span>IM Japan Tekisuto (アイムジャパンテキスト) &middot; Siap Cetak A4</span>
+                <span>Lembar ${pIdx + 1} / ${chunks.length}</span>
+              </footer>
+            </section>
+          `);
+        });
+      } else if (layout === 'flashcard_2side') {
+        const chunks = buildChunks(items, CARDS_PER_PAGE, splitByBab);
+        sheetCount = chunks.length * 2;
+        chunks.forEach((chunk, pIdx) => {
+          const frontCells = [];
+          for (let i = 0; i < CARDS_PER_PAGE; i++) {
+            frontCells.push(renderFlashcardFrontCell(chunk[i], showRomaji));
+          }
+          const mirrored = mirrorChunkForDuplex(chunk);
+          const backCells = mirrored.map(card => renderFlashcardBackCell(card, showRomaji));
+          const label = escapeHtml(getChunkLabel(chunk));
+
+          parts.push(`
+            <section class="a4-sheet">
+              <header class="sheet-header">
+                <span class="sheet-title">FLASHCARD IM JAPAN &middot; SISI DEPAN (JEPANG)</span>
+                <span class="sheet-sub">${label} &middot; Set ${pIdx + 1}/${chunks.length}</span>
+              </header>
+              <div class="flash-grid">${frontCells.join('')}</div>
+              <footer class="sheet-footer">
+                <span>Cetak Bolak-Balik A4 (Flip Long Edge) &middot; Sisi Depan</span>
+                <span>Lembar ${pIdx * 2 + 1} / ${sheetCount}</span>
+              </footer>
+            </section>
+            <section class="a4-sheet">
+              <header class="sheet-header">
+                <span class="sheet-title">FLASHCARD IM JAPAN &middot; SISI BELAKANG (ARTI MIRROR)</span>
+                <span class="sheet-sub">${label} &middot; Set ${pIdx + 1}/${chunks.length}</span>
+              </header>
+              <div class="flash-grid">${backCells.join('')}</div>
+              <footer class="sheet-footer">
+                <span>Cetak Bolak-Balik A4 (Mirror Otomatis) &middot; Sisi Belakang</span>
+                <span>Lembar ${pIdx * 2 + 2} / ${sheetCount}</span>
+              </footer>
+            </section>
+          `);
+        });
+      } else {
+        const chunks = buildChunks(items, CARDS_PER_PAGE, splitByBab);
+        sheetCount = chunks.length;
+        chunks.forEach((chunk, pIdx) => {
+          const cells = [];
+          for (let i = 0; i < CARDS_PER_PAGE; i++) {
+            cells.push(renderFlashcardOneSideCell(chunk[i], showRomaji));
+          }
+          parts.push(`
+            <section class="a4-sheet">
+              <header class="sheet-header">
+                <span class="sheet-title">FLASHCARD KOTOBA IM JAPAN BAB 1–25</span>
+                <span class="sheet-sub">${escapeHtml(getChunkLabel(chunk))} &middot; Hal. ${pIdx + 1}/${chunks.length}</span>
+              </header>
+              <div class="flash-grid">${cells.join('')}</div>
+              <footer class="sheet-footer">
+                <span>IM Japan Tekisuto (アイムジャパンテキスト) &middot; 24 Kartu / Lembar A4</span>
+                <span>Hal. ${pIdx + 1} / ${chunks.length}</span>
+              </footer>
+            </section>
+          `);
+        });
+      }
+
+      container.innerHTML = parts.join('');
+      document.getElementById('infoCardCount').textContent = items.length;
+      document.getElementById('infoPageCount').textContent = sheetCount;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateBabSelect();
+      const params = new URLSearchParams(location.search);
+      const bab = params.get('bab');
+      const mode = params.get('mode');
+      if (bab) {
+        const sel = document.getElementById('babFilter');
+        if ([...sel.options].some(o => o.value === bab)) sel.value = bab;
+      }
+      if (mode) {
+        const lm = document.getElementById('layoutMode');
+        if ([...lm.options].some(o => o.value === mode)) lm.value = mode;
+      }
+      renderPrintPages();
+    });
+  </script>
+</body>
+</html>
