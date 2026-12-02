@@ -274,22 +274,43 @@
   <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 space-y-6">
 
-    <!-- PANEL LOGIN / PROFIL AKTIF -->
-    <section id="loginPanel" class="nb-card hidden space-y-4">
-      <div class="space-y-1">
-        <h2>Login Profil Belajar</h2>
-        <p class="text-sm" style="color: var(--nb-muted);">
-          Masuk dengan nama profil untuk menyimpan progres tahapan belajarmu di browser atau memindahkan progres antar perangkat lewat kode backup.
-        </p>
+    <!-- PANEL LOGIN (TERKUNCI) / PROFIL AKTIF -->
+    <section id="loginPanel" class="nb-card hidden max-w-lg mx-auto w-full space-y-5 my-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px] inline-block" style="background-color: var(--nb-coral); border-color: var(--nb-border); color: var(--nb-coral-ink);">Akses Terkunci</span>
+          <h2 class="pt-1">Login Track Progress</h2>
+          <p class="text-sm" style="color: var(--nb-muted);">
+            Masukkan username dan kata sandi untuk membuka progres dan tahapan belajar.
+          </p>
+        </div>
+        <div class="w-10 h-10 rounded-lg border-[1.5px] flex items-center justify-center shrink-0" style="background-color: var(--nb-yellow); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-yellow-ink);">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
       </div>
 
-      <form onsubmit="handleProfileLogin(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-        <input id="loginNameInput" type="text" required maxlength="32" class="nb-input flex-1 text-sm font-bold" placeholder="Masukkan nama profil (misal: one)" />
-        <button type="submit" class="nb-btn px-5 py-2.5 text-sm font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">
-          Masuk / Buat Profil
-        </button>
-        <button type="button" onclick="quickLoginDefault()" class="nb-btn px-4 py-2.5 text-xs sm:text-sm font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
-          Pakai Profil Preset (Posisi Awal)
+      <form onsubmit="handleProfileLogin(event)" class="space-y-3.5">
+        <div class="space-y-1">
+          <label for="loginNameInput" class="block text-xs font-bold" style="color: var(--nb-muted);">Username</label>
+          <input id="loginNameInput" type="text" required autocomplete="username" maxlength="32" class="nb-input w-full text-sm font-bold" placeholder="Masukkan username..." />
+        </div>
+
+        <div class="space-y-1">
+          <label for="loginPassInput" class="block text-xs font-bold" style="color: var(--nb-muted);">Kata Sandi</label>
+          <div class="relative">
+            <input id="loginPassInput" type="password" required autocomplete="current-password" maxlength="64" class="nb-input w-full text-sm font-bold pr-16" placeholder="Masukkan kata sandi..." />
+            <button type="button" onclick="togglePassVisibility()" id="btnTogglePass" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xs font-bold rounded cursor-pointer" style="color: var(--nb-accent-text);">
+              Lihat
+            </button>
+          </div>
+        </div>
+
+        <p id="loginError" role="alert" class="hidden text-xs font-bold py-1 text-red-600 dark:text-red-400">
+          Username atau kata sandi salah.
+        </p>
+
+        <button type="submit" class="nb-btn w-full py-2.5 text-sm font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">
+          Buka Progress
         </button>
       </form>
     </section>
@@ -335,7 +356,7 @@
           </button>
         </div>
         <button type="button" onclick="logoutProfile()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">
-          Ganti Profil / Keluar
+          Kunci / Keluar
         </button>
       </div>
 
@@ -346,7 +367,7 @@
     </section>
 
     <!-- TAHAPAN BELAJAR (ROADMAP) -->
-    <section class="space-y-4">
+    <section id="stagesSection" class="hidden space-y-4">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2>Tahapan Belajar</h2>
         <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Klik langkah atau tombol status untuk update progres</span>
@@ -356,7 +377,7 @@
     </section>
 
     <!-- CHECKLIST PER BAB IM JAPAN (BAB 1 - 25) -->
-    <section class="nb-card space-y-4">
+    <section id="babSection" class="nb-card hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2>Checklist Hafalan IM Japan (Bab 1–25)</h2>
@@ -371,7 +392,7 @@
     </section>
 
     <!-- TARGET TAMBAHAN / CATATAN PRIBADI -->
-    <section class="nb-card space-y-4">
+    <section id="customSection" class="nb-card hidden space-y-4">
       <div class="space-y-1">
         <h2>Target Tambahan Sendiri</h2>
         <p class="text-xs sm:text-sm" style="color: var(--nb-muted);">
@@ -407,6 +428,8 @@
   <script>
     const PROFILES_KEY = 'nihongo_progress_profiles_v1';
     const ACTIVE_USER_KEY = 'nihongo_active_profile_v1';
+    const AUTH_DIGEST_KEY = 'nihongo_auth_digest_v1';
+    const OWNER_HASH = '42688dbdd5477e781427cdaa849c8abfdf7b0c4732237a3c07de8bcd96c6b52a';
 
     const DEFAULT_STAGES = [
       {
@@ -539,80 +562,148 @@
     }
 
     let activeUsername = localStorage.getItem(ACTIVE_USER_KEY) || '';
+    let activeDigest = localStorage.getItem(AUTH_DIGEST_KEY) || '';
     let activeData = null;
 
+    async function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const bytes = new TextEncoder().encode(str);
+        const buf = await window.crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Compact pure-JS SHA-256 fallback jika dibuka tanpa secure context
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const bytes = Array.from(new TextEncoder().encode(str));
+      const bitLen = bytes.length * 8;
+      bytes.push(0x80);
+      while ((bytes.length % 64) !== 56) bytes.push(0);
+      for (let i = 7; i >= 0; i--) bytes.push((bitLen / Math.pow(2, i * 8)) & 0xff);
+      let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const rrot = (x, n) => (x >>> n) | (x << (32 - n));
+      for (let i = 0; i < bytes.length; i += 64) {
+        const w = new Array(64);
+        for (let t = 0; t < 16; t++) {
+          w[t] = (bytes[i + t * 4] << 24) | (bytes[i + t * 4 + 1] << 16) | (bytes[i + t * 4 + 2] << 8) | bytes[i + t * 4 + 3];
+        }
+        for (let t = 16; t < 64; t++) {
+          const s0 = rrot(w[t - 15], 7) ^ rrot(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+          const s1 = rrot(w[t - 2], 17) ^ rrot(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+          w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25);
+          const ch = (e & f) ^ ((~e) & g);
+          const t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+          const S0 = rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) | 0;
+          h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H = H.map((v, idx) => (v + [a, b, c, d, e, f, g, h][idx]) | 0);
+      }
+      return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+    }
+
+    function isSessionAuthorized() {
+      return activeUsername === 'wan' && activeDigest === OWNER_HASH;
+    }
+
     function initProfileState() {
-      const profiles = loadAllProfiles();
-      if (activeUsername && profiles[activeUsername]) {
-        activeData = profiles[activeUsername];
-      } else if (!activeUsername && Object.keys(profiles).length === 0) {
-        // Belum ada profil: tampilkan panel login, namun data tampilan preview tetap pakai preset agar langsung jelas
-        activeData = null;
-      } else if (activeUsername && !profiles[activeUsername]) {
+      if (isSessionAuthorized()) {
+        const profiles = loadAllProfiles();
+        if (!profiles.wan) {
+          profiles.wan = profiles.one ? { ...profiles.one, name: 'wan' } : createPresetProfile('wan');
+          saveAllProfiles(profiles);
+        }
+        activeData = profiles.wan;
+      } else {
         activeUsername = '';
-        localStorage.removeItem(ACTIVE_USER_KEY);
+        activeDigest = '';
         activeData = null;
+        localStorage.removeItem(ACTIVE_USER_KEY);
+        localStorage.removeItem(AUTH_DIGEST_KEY);
       }
       renderAll();
     }
 
     function persistActiveProfile() {
-      if (!activeUsername || !activeData) return;
+      if (!isSessionAuthorized() || !activeData) return;
       const profiles = loadAllProfiles();
       profiles[activeUsername] = activeData;
       saveAllProfiles(profiles);
     }
 
-    function handleProfileLogin(e) {
+    function togglePassVisibility() {
+      const inp = document.getElementById('loginPassInput');
+      const btn = document.getElementById('btnTogglePass');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Sembunyi' : 'Lihat';
+    }
+
+    async function handleProfileLogin(e) {
       e.preventDefault();
-      const raw = document.getElementById('loginNameInput').value.trim();
-      if (!raw) return;
-      loginAs(raw);
-    }
+      const user = document.getElementById('loginNameInput').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPassInput').value;
+      const errEl = document.getElementById('loginError');
+      errEl.classList.add('hidden');
 
-    function quickLoginDefault() {
-      loginAs('one');
-    }
+      const digest = await sha256Hex(`${user}:${pass}:nihongo-v1`);
+      if (user !== 'wan' || digest !== OWNER_HASH) {
+        errEl.classList.remove('hidden');
+        return;
+      }
 
-    function loginAs(username) {
-      const clean = username.trim();
       const profiles = loadAllProfiles();
-      if (!profiles[clean]) {
-        profiles[clean] = createPresetProfile(clean);
+      if (!profiles.wan) {
+        profiles.wan = profiles.one ? { ...profiles.one, name: 'wan' } : createPresetProfile('wan');
         saveAllProfiles(profiles);
       }
-      activeUsername = clean;
-      activeData = profiles[clean];
-      localStorage.setItem(ACTIVE_USER_KEY, clean);
+      activeUsername = 'wan';
+      activeDigest = OWNER_HASH;
+      activeData = profiles.wan;
+      localStorage.setItem(ACTIVE_USER_KEY, 'wan');
+      localStorage.setItem(AUTH_DIGEST_KEY, OWNER_HASH);
+      document.getElementById('loginPassInput').value = '';
       renderAll();
     }
 
     function logoutProfile() {
       activeUsername = '';
+      activeDigest = '';
       activeData = null;
       localStorage.removeItem(ACTIVE_USER_KEY);
+      localStorage.removeItem(AUTH_DIGEST_KEY);
       renderAll();
     }
 
     function resetCurrentProfile() {
-      if (!activeUsername) return;
+      if (!isSessionAuthorized()) return;
       activeData = createPresetProfile(activeUsername);
       persistActiveProfile();
       renderAll();
     }
 
     function getWorkingData() {
-      return activeData || createPresetProfile('Tamu');
+      return activeData;
     }
 
     function ensureLoggedInForWrite() {
-      if (!activeUsername) {
-        loginAs('one');
-      }
+      return isSessionAuthorized() && Boolean(activeData);
     }
 
     function cycleStageStatus(stageId) {
-      ensureLoggedInForWrite();
+      if (!ensureLoggedInForWrite()) return;
       const st = activeData.stages.find(s => s.id === stageId);
       if (!st) return;
       const order = ['pending', 'active', 'done'];
@@ -622,7 +713,7 @@
     }
 
     function toggleSubtask(stageId, taskId) {
-      ensureLoggedInForWrite();
+      if (!ensureLoggedInForWrite()) return;
       const st = activeData.stages.find(s => s.id === stageId);
       if (!st) return;
       const task = st.tasks.find(t => t.id === taskId);
@@ -636,7 +727,7 @@
     }
 
     function toggleImJapanBab(babNum) {
-      ensureLoggedInForWrite();
+      if (!ensureLoggedInForWrite()) return;
       const idx = activeData.completedBabs.indexOf(babNum);
       if (idx > -1) activeData.completedBabs.splice(idx, 1);
       else activeData.completedBabs.push(babNum);
@@ -647,7 +738,7 @@
 
     function addCustomTarget(e) {
       e.preventDefault();
-      ensureLoggedInForWrite();
+      if (!ensureLoggedInForWrite()) return;
       const titleEl = document.getElementById('customTitleInput');
       const noteEl = document.getElementById('customNoteInput');
       const title = titleEl.value.trim();
@@ -666,7 +757,7 @@
     }
 
     function toggleCustomTarget(id) {
-      ensureLoggedInForWrite();
+      if (!ensureLoggedInForWrite()) return;
       const item = activeData.customTargets.find(t => t.id === id);
       if (!item) return;
       item.done = !item.done;
@@ -675,14 +766,15 @@
     }
 
     function deleteCustomTarget(id) {
-      ensureLoggedInForWrite();
+      if (!ensureLoggedInForWrite()) return;
       activeData.customTargets = activeData.customTargets.filter(t => t.id !== id);
       persistActiveProfile();
       renderAll();
     }
 
     function exportBackupCode() {
-      const payload = activeData || getWorkingData();
+      if (!ensureLoggedInForWrite()) return;
+      const payload = activeData;
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
       navigator.clipboard.writeText(encoded).then(() => {
         const btn = document.getElementById('btnCopyBackup');
@@ -697,6 +789,7 @@
     }
 
     function importBackupCode() {
+      if (!ensureLoggedInForWrite()) return;
       const raw = document.getElementById('restoreCodeInput').value.trim();
       if (!raw) return;
       try {
@@ -706,10 +799,7 @@
         }
         const parsed = JSON.parse(jsonStr);
         if (!Array.isArray(parsed.stages)) throw new Error('Invalid format');
-        const name = (parsed.name || activeUsername || 'one').trim();
-        activeUsername = name;
-        activeData = parsed;
-        localStorage.setItem(ACTIVE_USER_KEY, name);
+        activeData = { ...parsed, name: 'wan' };
         persistActiveProfile();
         document.getElementById('restoreCodeInput').value = '';
         document.getElementById('restoreBox').classList.add('hidden');
@@ -728,20 +818,22 @@
     }
 
     function renderAll() {
-      const isLogged = Boolean(activeUsername && activeData);
+      const isLogged = isSessionAuthorized() && Boolean(activeData);
       document.getElementById('loginPanel').classList.toggle('hidden', isLogged);
       document.getElementById('profileBar').classList.toggle('hidden', !isLogged);
+      document.getElementById('stagesSection').classList.toggle('hidden', !isLogged);
+      document.getElementById('babSection').classList.toggle('hidden', !isLogged);
+      document.getElementById('customSection').classList.toggle('hidden', !isLogged);
 
-      const data = getWorkingData();
+      if (!isLogged) return;
+      const data = activeData;
 
-      if (isLogged) {
-        document.getElementById('profileBadgeName').textContent = `Profil: ${data.name}`;
-        const activeStages = data.stages.filter(s => s.status === 'active').map(s => `Tahap ${s.num}`);
-        const doneStages = data.stages.filter(s => s.status === 'done').length;
-        document.getElementById('currentPositionBadge').textContent = activeStages.length
-          ? `Sedang Jalan: ${activeStages.join(' & ')}`
-          : `Tahap Tuntas: ${doneStages} / ${data.stages.length}`;
-      }
+      document.getElementById('profileBadgeName').textContent = `Profil: ${data.name}`;
+      const activeStages = data.stages.filter(s => s.status === 'active').map(s => `Tahap ${s.num}`);
+      const doneStages = data.stages.filter(s => s.status === 'done').length;
+      document.getElementById('currentPositionBadge').textContent = activeStages.length
+        ? `Sedang Jalan: ${activeStages.join(' & ')}`
+        : `Tahap Tuntas: ${doneStages} / ${data.stages.length}`;
 
       // Hitung progres total subtasks
       const allTasks = data.stages.flatMap(s => s.tasks);
