@@ -556,10 +556,6 @@
     <div class="control-group">
       <label class="control-label">Elemen Teks Kartu</label>
       <label class="toggle-row">
-        <span>Sertakan Romaji</span>
-        <input type="checkbox" id="showRomaji" checked onchange="toggleRomaji()">
-      </label>
-      <label class="toggle-row">
         <span>Sertakan Contoh Frasa</span>
         <input type="checkbox" id="showExample" checked onchange="toggleExample()">
       </label>
@@ -631,13 +627,6 @@
       document.getElementById('dynamicPageStyle').textContent = isLandscape
         ? '@page { size: A4 landscape; margin: 8mm 10mm; }'
         : '@page { size: A4 portrait; margin: 8mm 10mm; }';
-    }
-
-    function toggleRomaji() {
-      const show = document.getElementById('showRomaji').checked;
-      document.querySelectorAll('.cell-romaji').forEach(el => {
-        el.style.display = show ? 'block' : 'none';
-      });
     }
 
     function toggleExample() {
@@ -768,7 +757,6 @@
                 ${mediaHtml}
                 <div class="cell-bottom">
                   <div class="cell-jp">${formatRuby(card)}</div>
-                  <div class="cell-romaji">${card.romaji}</div>
                   ${card.example ? `<div class="cell-example" title="${card.example_id}">${card.example}</div>` : ''}
                 </div>
               `;
@@ -873,7 +861,6 @@
                 ${mediaHtml}
                 <div class="cell-bottom">
                   <div class="cell-jp">${formatRuby(card)}</div>
-                  <div class="cell-romaji">${card.romaji}</div>
                   ${card.example ? `<div class="cell-example" title="${card.example_id}">${card.example}</div>` : ''}
                 </div>
               `;
@@ -891,7 +878,6 @@
       document.getElementById('infoCardCount').textContent = totalCardsCount;
       document.getElementById('infoPageCount').textContent = totalSheetsCount;
 
-      toggleRomaji();
       toggleExample();
       toggleFurigana();
       toggleLayout();

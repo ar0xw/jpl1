@@ -567,10 +567,6 @@
     <div class="control-group">
       <label class="control-label">Opsi Tampilan</label>
       <label class="toggle-row">
-        <span>Sertakan Romaji</span>
-        <input type="checkbox" id="showRomaji" checked onchange="renderPrintPages()">
-      </label>
-      <label class="toggle-row">
         <span>Garis Gunting &amp; Lubang Ring</span>
         <input type="checkbox" id="showCutGuides" checked onchange="renderPrintPages()">
       </label>
@@ -706,7 +702,7 @@
       return mirrored;
     }
 
-    function renderFlashcardOneSideCell(card, showRomaji) {
+    function renderFlashcardOneSideCell(card) {
       if (!card) return `<div class="flash-card is-empty"></div>`;
       return `
         <div class="flash-card">
@@ -717,14 +713,13 @@
           </div>
           <div class="card-center">
             <div class="card-jp ${getJpSizeClass(card.jp)}">${escapeHtml(card.jp)}</div>
-            ${showRomaji ? `<div class="card-romaji">${escapeHtml(card.romaji)}</div>` : ''}
           </div>
           <div class="card-arti-box ${card.arti.length > 36 ? 'is-long' : ''}">${escapeHtml(card.arti)}</div>
         </div>
       `;
     }
 
-    function renderFlashcardFrontCell(card, showRomaji) {
+    function renderFlashcardFrontCell(card) {
       if (!card) return `<div class="flash-card is-empty"></div>`;
       return `
         <div class="flash-card">
@@ -735,14 +730,13 @@
           </div>
           <div class="card-center">
             <div class="card-jp ${getJpSizeClass(card.jp)}">${escapeHtml(card.jp)}</div>
-            ${showRomaji ? `<div class="card-romaji" style="margin-top:4px;">${escapeHtml(card.romaji)}</div>` : ''}
           </div>
           <div style="font-size: 8px; text-align: center; color: #71717A; font-weight: 700;">DEPAN</div>
         </div>
       `;
     }
 
-    function renderFlashcardBackCell(card, showRomaji) {
+    function renderFlashcardBackCell(card) {
       if (!card) return `<div class="flash-card is-empty"></div>`;
       return `
         <div class="flash-card is-back">
@@ -755,18 +749,17 @@
             <div class="card-back-arti">${escapeHtml(card.arti)}</div>
           </div>
           <div class="card-back-ref">
-            ${escapeHtml(card.jp)}${showRomaji ? ` &middot; ${escapeHtml(card.romaji)}` : ''}
+            ${escapeHtml(card.jp)}
           </div>
         </div>
       `;
     }
 
-    function buildTablePanelHtml(rows, showRomaji) {
+    function buildTablePanelHtml(rows) {
       const rowsHtml = rows.map(card => `
         <tr>
           <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; width: 48px;">B${card.bab}.${card.babNum}</td>
           <td style="font-family: 'Noto Sans JP', sans-serif; font-weight: 800; font-size: 11.5px;">${escapeHtml(card.jp)}</td>
-          ${showRomaji ? `<td style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #1D4ED8; font-weight: 700;">${escapeHtml(card.romaji)}</td>` : ''}
           <td style="font-weight: 700;">${escapeHtml(card.arti)}</td>
         </tr>
       `).join('');
@@ -778,7 +771,6 @@
               <tr>
                 <th>Kode</th>
                 <th>Kosakata</th>
-                ${showRomaji ? '<th>Romaji</th>' : ''}
                 <th>Arti</th>
               </tr>
             </thead>
@@ -793,7 +785,6 @@
       const layout = document.getElementById('layoutMode').value;
       const orientation = document.getElementById('orientationMode').value;
       const isLandscape = orientation === 'landscape';
-      const showRomaji = document.getElementById('showRomaji').checked;
       const showCutGuides = document.getElementById('showCutGuides').checked;
       const splitByBab = document.getElementById('splitByBab').checked;
 
@@ -820,14 +811,14 @@
             const right = chunk.slice(16);
             bodyGridHtml = `
               <div class="print-table-grid is-two-col">
-                ${buildTablePanelHtml(left, showRomaji)}
-                ${buildTablePanelHtml(right, showRomaji)}
+                ${buildTablePanelHtml(left)}
+                ${buildTablePanelHtml(right)}
               </div>
             `;
           } else {
             bodyGridHtml = `
               <div class="print-table-grid">
-                ${buildTablePanelHtml(chunk, showRomaji)}
+                ${buildTablePanelHtml(chunk)}
               </div>
             `;
           }
@@ -852,10 +843,10 @@
         chunks.forEach((chunk, pIdx) => {
           const frontCells = [];
           for (let i = 0; i < CARDS_PER_PAGE; i++) {
-            frontCells.push(renderFlashcardFrontCell(chunk[i], showRomaji));
+            frontCells.push(renderFlashcardFrontCell(chunk[i]));
           }
           const mirrored = mirrorChunkForDuplex(chunk, isLandscape);
-          const backCells = mirrored.map(card => renderFlashcardBackCell(card, showRomaji));
+          const backCells = mirrored.map(card => renderFlashcardBackCell(card));
           const label = escapeHtml(getChunkLabel(chunk));
           const flipEdge = isLandscape ? 'Flip Short Edge' : 'Flip Long Edge';
 
@@ -890,7 +881,7 @@
         chunks.forEach((chunk, pIdx) => {
           const cells = [];
           for (let i = 0; i < CARDS_PER_PAGE; i++) {
-            cells.push(renderFlashcardOneSideCell(chunk[i], showRomaji));
+            cells.push(renderFlashcardOneSideCell(chunk[i]));
           }
           parts.push(`
             <section class="a4-sheet">

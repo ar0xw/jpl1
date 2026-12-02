@@ -286,10 +286,19 @@
           </div>
         </div>
 
-        <a href="tulis.html" class="nb-btn hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Latihan Tulis">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-          <span>Latihan Tulis</span>
-        </a>
+        <div class="relative hidden sm:block" id="kanaNavWrap">
+          <button type="button" id="btnNavKana" onclick="toggleNavKanaMenu()" aria-expanded="false" class="nb-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Mengenal Hiragana & Katakana + Sub-menu Menulis">
+            <span>Mengenal Kana</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="navKanaMenu" class="nb-card-sm hidden absolute right-0 top-full mt-2 w-64 z-50 flex flex-col gap-1" style="padding: 0.75rem;">
+            <a href="mengenal-kana.html" class="block px-3 py-2 rounded text-xs font-extrabold hover:opacity-80" style="color: var(--nb-ink);">Tabel Hiragana &amp; Katakana + Turunan</a>
+            <a href="mengenal-kana.html#tips" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Tips &amp; Trik Menghafal</a>
+            <div class="px-2.5 py-1 mt-1 border-t text-xs font-mono font-bold" style="border-color: var(--nb-border); color: var(--nb-muted);">Praktik Menulis</div>
+            <a href="tulis.html" class="block px-3 py-2 rounded text-xs font-extrabold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Latihan Menulis MLC (Kuis OCR)</a>
+          </div>
+        </div>
 
         <button id="themeToggle" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
           <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -364,7 +373,6 @@
 
             <div class="text-center my-auto px-2">
               <div class="font-jp text-3xl sm:text-4xl font-black tracking-tight leading-snug break-words" id="cardFrontJp">わたし</div>
-              <div class="font-mono text-sm sm:text-base font-bold mt-3" style="color: var(--nb-accent-text);" id="cardFrontRomaji">watashi</div>
             </div>
 
             <div class="text-center text-xs font-semibold flex items-center justify-center gap-1.5" style="color: var(--nb-muted);">
@@ -384,7 +392,7 @@
 
             <div class="text-center my-auto px-2 py-4">
               <h2 class="text-2xl sm:text-3xl font-extrabold text-[#FEF08A] leading-snug" id="cardBackIndo">saya</h2>
-              <p class="font-jp text-sm font-bold text-zinc-300 mt-3" id="cardBackJpRef">わたし &middot; watashi</p>
+              <p class="font-jp text-sm font-bold text-zinc-300 mt-3" id="cardBackJpRef">わたし</p>
               <span class="mt-3 inline-block px-3 py-1 rounded border border-zinc-600 text-xs font-mono font-bold bg-zinc-800 text-zinc-200" id="cardBackChapterTitle">
                 Bab 1: Perkenalan &amp; Profesi
               </span>
@@ -479,7 +487,6 @@
         <span class="text-xs font-bold px-2.5 py-0.5 rounded border-[1.5px]" id="quizBabBadge" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Bab 1</span>
         <span class="text-xs font-bold" style="color: var(--nb-muted);">Tebak Arti Kata Bahasa Jepang:</span>
         <div class="font-jp text-2xl sm:text-3xl font-black leading-snug" id="quizJpWord">わたし</div>
-        <div class="font-mono text-sm font-bold" style="color: var(--nb-muted);" id="quizRomajiWord">watashi</div>
         <button type="button" onclick="playQuizAudio()" class="nb-btn mt-1 px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
           <span>Dengarkan Suara</span>
@@ -650,7 +657,6 @@
         document.getElementById('cardProgress').textContent = '0 dari 0';
         document.getElementById('cardBadgeBab').textContent = 'Kosong';
         document.getElementById('cardFrontJp').textContent = 'Belum Ada Kartu';
-        document.getElementById('cardFrontRomaji').textContent = 'Pilih Bab lain atau tandai favorit.';
         document.getElementById('cardBackIndo').textContent = 'Kosong';
         return;
       }
@@ -672,9 +678,8 @@
         ? 'font-jp text-2xl sm:text-3xl font-black tracking-tight leading-snug break-words'
         : 'font-jp text-3xl sm:text-4xl font-black tracking-tight leading-snug break-words';
 
-      document.getElementById('cardFrontRomaji').textContent = card.romaji;
       document.getElementById('cardBackIndo').textContent = card.arti;
-      document.getElementById('cardBackJpRef').textContent = `${card.jp} · ${card.romaji}`;
+      document.getElementById('cardBackJpRef').textContent = card.jp;
       document.getElementById('cardBackChapterTitle').textContent = `Bab ${card.bab}: ${card.babTitle}`;
 
       const isFav = favorites.includes(card.id);
@@ -822,7 +827,6 @@
             <th class="hidden sm:table-cell w-14">No.</th>
             <th class="hidden md:table-cell w-24">Bab</th>
             <th>Kosakata Jepang</th>
-            <th class="hidden sm:table-cell">Romaji</th>
             <th>Arti Indonesia</th>
             <th class="w-14 text-center">Audio</th>
           </tr>
@@ -833,7 +837,6 @@
             <th class="hidden sm:table-cell w-14">No.</th>
             <th class="hidden md:table-cell w-24">Bab</th>
             <th>Kosakata Jepang</th>
-            <th class="hidden sm:table-cell">Romaji</th>
             <th class="hidden sm:table-cell w-14 text-center">Audio</th>
             <th class="sm:min-w-[260px]">Arti Indonesia (Dibalik)</th>
           </tr>
@@ -843,7 +846,7 @@
       if (items.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="6" class="text-center py-12">
+            <td colspan="5" class="text-center py-12">
               <p class="text-sm font-bold">Tidak ada kosakata yang cocok.</p>
               <p class="text-xs mt-1" style="color: var(--nb-muted);">Coba ubah Bab atau kata kunci pencarian.</p>
             </td>
@@ -863,7 +866,6 @@
           <div class="font-jp text-base sm:text-lg font-black leading-snug">${escapeHtml(card.jp)}</div>
           <div class="sm:hidden flex items-center gap-1.5 mt-1 flex-wrap">
             <span class="font-mono text-[11px] font-bold" style="color: var(--nb-muted);">Bab ${card.bab} #${card.babNum}</span>
-            <span class="font-mono text-xs font-bold" style="color: var(--nb-accent-text);">${escapeHtml(card.romaji)}</span>
           </div>
         `;
 
@@ -873,7 +875,6 @@
               <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
               <td class="hidden md:table-cell">${babBadge}</td>
               <td>${jpCell}</td>
-              <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-accent-text);">${escapeHtml(card.romaji)}</td>
               <td class="text-sm font-extrabold">${escapeHtml(card.arti)}</td>
               <td class="text-center">${audioBtn}</td>
             </tr>
@@ -886,7 +887,6 @@
             <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
             <td class="hidden md:table-cell">${babBadge}</td>
             <td>${jpCell}</td>
-            <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-accent-text);">${escapeHtml(card.romaji)}</td>
             <td class="hidden sm:table-cell text-center">${audioBtn}</td>
             <td>
               <button
@@ -920,7 +920,6 @@
       document.getElementById('quizQuestionNum').textContent = `${currentQuizIndex + 1} / ${quizQuestions.length}`;
       document.getElementById('quizBabBadge').textContent = `Bab ${q.bab}: ${q.babTitle}`;
       document.getElementById('quizJpWord').textContent = q.jp;
-      document.getElementById('quizRomajiWord').textContent = q.romaji;
 
       const wrongPool = IMJAPAN_VOCAB.filter(item => item.id !== q.id);
       const shuffledWrong = wrongPool.sort(() => 0.5 - Math.random()).slice(0, 3);
@@ -991,15 +990,26 @@
       const btn = document.getElementById('btnNavFlashcard');
       if (!menu || !btn) return;
       const willOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      if (willOpen) toggleNavKanaMenu(false);
+      menu.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    function toggleNavKanaMenu(forceState) {
+      const menu = document.getElementById('navKanaMenu');
+      const btn = document.getElementById('btnNavKana');
+      if (!menu || !btn) return;
+      const willOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      if (willOpen) toggleNavFlashcardMenu(false);
       menu.classList.toggle('hidden', !willOpen);
       btn.setAttribute('aria-expanded', String(willOpen));
     }
 
     document.addEventListener('click', (e) => {
       const wrap = document.getElementById('flashcardNavWrap');
-      if (wrap && !wrap.contains(e.target)) {
-        toggleNavFlashcardMenu(false);
-      }
+      const wrap2 = document.getElementById('kanaNavWrap');
+      if (wrap && !wrap.contains(e.target)) toggleNavFlashcardMenu(false);
+      if (wrap2 && !wrap2.contains(e.target)) toggleNavKanaMenu(false);
     });
 
     // Theme & Keyboard
