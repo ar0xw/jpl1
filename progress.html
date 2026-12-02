@@ -207,6 +207,45 @@
       transform: translate(-1px, -1px);
       box-shadow: 3px 3px 0 var(--nb-shadow);
     }
+
+    .treasure-map-canvas {
+      background-image: radial-gradient(color-mix(in srgb, var(--nb-border) 22%, transparent) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    @keyframes cpPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45), 2px 2px 0 var(--nb-shadow); }
+      50% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0), 2px 2px 0 var(--nb-shadow); }
+    }
+
+    .cp-node-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      border: 2px solid var(--nb-border);
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .cp-node-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 3px 4px 0 var(--nb-shadow);
+    }
+
+    .cp-node-active {
+      animation: cpPulse 1.9s infinite;
+    }
+
+    .cp-target-flash {
+      outline: 3px solid var(--nb-blue);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -227,8 +266,8 @@
         </div>
       </div>
 
-      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap shrink-0">
-        <div data-nav-root="progress" class="flex items-center gap-1.5 sm:gap-2 flex-wrap"></div>
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap max-w-full">
+        <div data-nav-root="progress" class="flex items-center gap-1.5 sm:gap-2 flex-wrap max-w-full"></div>
         <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
           <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -333,11 +372,46 @@
       </div>
     </section>
 
-    <!-- TAHAPAN BELAJAR (ROADMAP) -->
-    <section id="stagesSection" class="hidden space-y-4">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h2>Tahapan Belajar</h2>
-        <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Klik langkah atau tombol status untuk update progres</span>
+    <!-- PETA BERBURU HARTA KARUN & CHECKPOINT -->
+    <section id="stagesSection" class="hidden space-y-5">
+      <div class="nb-card treasure-map-canvas space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px] inline-block" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Peta Berburu Harta Karun</span>
+            <h2 class="pt-0.5">Jalur Checkpoint Belajar N5 &amp; N4</h2>
+            <p class="text-xs sm:text-sm" style="color: var(--nb-muted);">
+              Klik setiap checkpoint di peta untuk lompat ke misinya dan centang progres sampai Peti Harta Karun terbuka.
+            </p>
+          </div>
+          <span id="treasureChestBadge" class="text-xs font-mono font-extrabold px-3 py-1.5 rounded border-[1.5px] shrink-0 self-start sm:self-center" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">
+            0 / 6 Checkpoint
+          </span>
+        </div>
+
+        <div id="treasureMapTrack" class="relative pt-2 pb-1"></div>
+
+        <div class="pt-3 border-t-[1.5px] flex flex-wrap items-center justify-between gap-2 text-xs font-bold" style="border-color: var(--nb-border); color: var(--nb-muted);">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full border inline-block" style="background-color: var(--nb-mint); border-color: var(--nb-border);"></span>
+              Checkpoint Selesai
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full border inline-block" style="background-color: var(--nb-yellow); border-color: var(--nb-border);"></span>
+              Posisi Kamu Sekarang
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full border inline-block" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border);"></span>
+              Checkpoint Berikutnya
+            </span>
+          </div>
+          <span id="treasureRewardNote" class="font-mono">Target Akhir: Harta Karun IM Japan Bab 25</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-baseline justify-between gap-2 pt-1">
+        <h2>Daftar Misi Tiap Checkpoint</h2>
+        <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Klik langkah atau tombol status untuk klaim checkpoint</span>
       </div>
 
       <div id="stagesList" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
@@ -380,7 +454,7 @@
 
   </main>
 
-  <footer class="mt-auto border-t-2 py-4 px-4 sm:px-6 lg:px-10 text-xs" style="border-color: var(--nb-border); background-color: var(--nb-surface); color: var(--nb-muted);">
+  <footer class="mt-auto border-t-2 py-4 pl-4 pr-20 sm:pl-6 sm:pr-24 lg:pl-10 lg:pr-24 text-xs" style="border-color: var(--nb-border); background-color: var(--nb-surface); color: var(--nb-muted);">
     <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <div>Track Progress Belajar Bahasa Jepang N5 &amp; N4</div>
       <div class="flex items-center gap-4 font-bold" style="color: var(--nb-ink);">
@@ -675,6 +749,9 @@
       if (!st) return;
       const order = ['pending', 'active', 'done'];
       st.status = order[(order.indexOf(st.status) + 1) % order.length];
+      if (st.status === 'done' && typeof window.playQuizCorrectSfx === 'function') {
+        window.playQuizCorrectSfx();
+      }
       persistActiveProfile();
       renderAll();
     }
@@ -685,10 +762,15 @@
       if (!st) return;
       const task = st.tasks.find(t => t.id === taskId);
       if (!task) return;
+      const prevStatus = st.status;
       task.done = !task.done;
       const doneCount = st.tasks.filter(t => t.done).length;
       if (doneCount === st.tasks.length) st.status = 'done';
       else if (doneCount > 0 && st.status === 'pending') st.status = 'active';
+      else if (doneCount < st.tasks.length && st.status === 'done') st.status = 'active';
+      if (st.status === 'done' && prevStatus !== 'done' && typeof window.playQuizCorrectSfx === 'function') {
+        window.playQuizCorrectSfx();
+      }
       persistActiveProfile();
       renderAll();
     }
@@ -818,30 +900,166 @@
       document.getElementById('babLiveStat').textContent = `IM Japan: ${data.completedBabs.length}/25 Bab`;
       document.getElementById('imjapanBabBadge').textContent = `${data.completedBabs.length} / 25 Bab`;
 
+      renderTreasureMap(data);
       renderStages(data);
       renderBabGrid(data);
       renderCustomTargets(data);
     }
 
+    const CHECKPOINT_SHORT_NAMES = [
+      'Kana 5 Hari',
+      'Tes Kana',
+      '2 Lbr Kerja & Benda',
+      'IM Japan Bab 1',
+      'Kotoba Lanjutan',
+      'Harta Karun Bab 25',
+    ];
+
+    function getCheckpointIconSvg(idx, status, isChest) {
+      if (isChest) {
+        return `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8zM4 10l2-4h12l2 4M12 10v4m-2 0h4"/></svg>`;
+      }
+      if (status === 'done') {
+        return `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+      }
+      if (status === 'active') {
+        return `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z"/></svg>`;
+      }
+      const labels = ['あ', '検', '詞', '本', '語', '宝'];
+      return `<span class="font-jp font-black text-lg">${labels[idx] || (idx + 1)}</span>`;
+    }
+
+    function jumpToCheckpointCard(stageId) {
+      const card = document.getElementById(`stageCard_${stageId}`);
+      if (!card) return;
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('cp-target-flash');
+      setTimeout(() => card.classList.remove('cp-target-flash'), 1100);
+    }
+
+    function renderTreasureMap(data) {
+      const stages = data.stages || [];
+      const doneCount = stages.filter(s => s.status === 'done').length;
+      const allCleared = stages.length > 0 && doneCount === stages.length;
+
+      const badge = document.getElementById('treasureChestBadge');
+      if (badge) {
+        badge.textContent = allCleared ? `Harta Karun Terbuka! (${doneCount}/${stages.length})` : `${doneCount} / ${stages.length} Checkpoint`;
+        badge.style.backgroundColor = allCleared ? 'var(--nb-mint)' : 'var(--nb-yellow)';
+        badge.style.color = allCleared ? 'var(--nb-mint-ink)' : 'var(--nb-yellow-ink)';
+      }
+
+      const rewardNote = document.getElementById('treasureRewardNote');
+      if (rewardNote) {
+        rewardNote.textContent = allCleared
+          ? 'Semua Checkpoint Lulus — Harta Karun N5 & N4 Dikuasai!'
+          : `${stages.length - doneCount} Checkpoint Lagi Menuju Peti Harta Karun`;
+      }
+
+      const track = document.getElementById('treasureMapTrack');
+      if (!track || !stages.length) return;
+
+      const segmentsSvg = stages.slice(0, -1).map((st, i) => {
+        const x1 = 100 + i * 200;
+        const y1 = i % 2 === 0 ? 28 : 54;
+        const x2 = 100 + (i + 1) * 200;
+        const y2 = (i + 1) % 2 === 0 ? 28 : 54;
+        let stroke = 'var(--nb-border)';
+        let opacity = '0.3';
+        let dash = '8 7';
+        if (st.status === 'done') {
+          stroke = '#22C55E';
+          opacity = '1';
+          dash = 'none';
+        } else if (st.status === 'active') {
+          stroke = 'var(--nb-blue)';
+          opacity = '0.9';
+          dash = '9 6';
+        }
+        return `<path d="M ${x1} ${y1} C ${x1 + 80} ${y1}, ${x2 - 80} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="4" stroke-linecap="round" ${dash !== 'none' ? `stroke-dasharray="${dash}"` : ''} />`;
+      }).join('');
+
+      const nodesHtml = stages.map((st, i) => {
+        const isLast = i === stages.length - 1;
+        const isActive = st.status === 'active';
+        const isDone = st.status === 'done';
+        const offsetClass = i % 2 === 1 ? 'lg:mt-[26px]' : 'lg:mt-0';
+
+        let bg = 'var(--nb-surface-alt)';
+        let ink = 'var(--nb-muted)';
+        let statePill = `CP ${st.num}`;
+        let pillBg = 'var(--nb-surface-alt)';
+        let pillInk = 'var(--nb-muted)';
+
+        if (isDone) {
+          bg = 'var(--nb-mint)';
+          ink = 'var(--nb-mint-ink)';
+          statePill = `CP ${st.num} ✓`;
+          pillBg = 'var(--nb-mint)';
+          pillInk = 'var(--nb-mint-ink)';
+        } else if (isActive) {
+          bg = 'var(--nb-yellow)';
+          ink = 'var(--nb-yellow-ink)';
+          statePill = 'POSISI KAMU';
+          pillBg = 'var(--nb-blue)';
+          pillInk = '#FFFFFF';
+        } else if (isLast) {
+          bg = 'var(--nb-yellow)';
+          ink = 'var(--nb-yellow-ink)';
+          statePill = 'HARTA KARUN';
+          pillBg = 'var(--nb-yellow)';
+          pillInk = 'var(--nb-yellow-ink)';
+        }
+
+        const shortTitle = CHECKPOINT_SHORT_NAMES[i] || st.title;
+        return `
+          <div class="flex flex-col items-center text-center ${offsetClass}">
+            <button type="button" onclick="jumpToCheckpointCard('${st.id}')" class="cp-node-btn ${isActive ? 'cp-node-active' : ''}" style="background-color: ${bg}; color: ${ink};" title="Checkpoint ${st.num}: ${escapeHtml(st.title)}">
+              ${getCheckpointIconSvg(i, st.status, isLast)}
+            </button>
+            <span class="mt-2 text-[10px] font-mono font-extrabold px-2 py-0.5 rounded border" style="background-color: ${pillBg}; color: ${pillInk}; border-color: var(--nb-border);">
+              ${statePill}
+            </span>
+            <span class="mt-1 text-xs font-extrabold leading-tight max-w-[130px]">${escapeHtml(shortTitle)}</span>
+          </div>
+        `;
+      }).join('');
+
+      track.innerHTML = `
+        <svg viewBox="0 0 ${stages.length * 200} 96" preserveAspectRatio="none" class="hidden lg:block absolute inset-x-0 top-2 w-full h-[96px] pointer-events-none" aria-hidden="true">
+          ${segmentsSvg}
+        </svg>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-5 gap-x-3 relative">
+          ${nodesHtml}
+        </div>
+      `;
+    }
+
     function renderStages(data) {
       const container = document.getElementById('stagesList');
-      container.innerHTML = data.stages.map(st => {
-        let statusLabel = 'Belum Mulai';
+      container.innerHTML = data.stages.map((st, idx) => {
+        const isLast = idx === data.stages.length - 1;
+        let statusLabel = 'Checkpoint Berikutnya';
         let statusBg = 'var(--nb-surface-alt)';
         let statusInk = 'var(--nb-muted)';
         let cardBorder = 'var(--nb-border)';
 
         if (st.status === 'done') {
-          statusLabel = 'Selesai';
+          statusLabel = 'Checkpoint Lulus ✓';
           statusBg = 'var(--nb-mint)';
           statusInk = 'var(--nb-mint-ink)';
         } else if (st.status === 'active') {
-          statusLabel = 'Sedang Dipelajari';
+          statusLabel = 'Sedang Berburu ★';
           statusBg = 'var(--nb-yellow)';
           statusInk = 'var(--nb-yellow-ink)';
           cardBorder = 'var(--nb-blue)';
+        } else if (isLast) {
+          statusLabel = 'Peti Harta Karun';
+          statusBg = 'var(--nb-yellow)';
+          statusInk = 'var(--nb-yellow-ink)';
         }
 
+        const doneSub = st.tasks.filter(t => t.done).length;
         const tasksHtml = st.tasks.map(t => {
           const checkSvg = t.done
             ? `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
@@ -855,23 +1073,24 @@
         }).join('');
 
         const linksHtml = st.links.map(l => {
+          const safeHref = /^(javascript|data):/i.test(l.href || '') ? '#' : l.href;
           let bg = 'var(--nb-surface)';
           let ink = 'var(--nb-ink)';
           if (l.style === 'blue') { bg = 'var(--nb-blue)'; ink = '#FFFFFF'; }
           else if (l.style === 'yellow') { bg = 'var(--nb-yellow)'; ink = 'var(--nb-yellow-ink)'; }
           else if (l.style === 'mint') { bg = 'var(--nb-mint)'; ink = 'var(--nb-mint-ink)'; }
-          return `<a href="${l.href}" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: ${bg}; color: ${ink};">${escapeHtml(l.label)}</a>`;
+          return `<a href="${escapeHtml(safeHref)}" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: ${bg}; color: ${ink};">${escapeHtml(l.label)}</a>`;
         }).join('');
 
         return `
-          <article class="nb-card-sm flex flex-col justify-between gap-4" style="border-color: ${cardBorder};">
+          <article id="stageCard_${escapeHtml(st.id)}" class="nb-card-sm flex flex-col justify-between gap-4 transition-all" style="border-color: ${cardBorder};">
             <div class="space-y-3">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Tahap ${st.num}</span>
+                  <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Checkpoint ${st.num} (${doneSub}/${st.tasks.length})</span>
                   <span class="text-xs font-mono font-bold" style="color: var(--nb-accent-text);">${escapeHtml(st.target)}</span>
                 </div>
-                <button type="button" onclick="cycleStageStatus('${st.id}')" class="nb-btn px-2.5 py-1 text-xs font-extrabold shrink-0" style="background-color: ${statusBg}; color: ${statusInk};" title="Klik untuk ganti status tahap">
+                <button type="button" onclick="cycleStageStatus('${st.id}')" class="nb-btn px-2.5 py-1 text-xs font-extrabold shrink-0" style="background-color: ${statusBg}; color: ${statusInk};" title="Klik untuk ganti status checkpoint">
                   ${statusLabel}
                 </button>
               </div>
@@ -939,6 +1158,7 @@
 
     initProfileState();
   </script>
+  <script src="data/quiz-sfx.js"></script>
   <script src="data/fullscreen-fab.js"></script>
 </body>
 </html>
