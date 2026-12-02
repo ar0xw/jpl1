@@ -616,7 +616,6 @@
                   <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                     <span class="font-jp font-black text-xl leading-snug">${escapeHtml(item.kanji || item.kana)}</span>
                     ${item.kanji && item.kanji !== item.kana ? `<span class="font-jp text-xs font-medium" style="color: var(--nb-muted);">${escapeHtml(item.kana)}</span>` : ''}
-                    <span class="text-xs font-mono font-bold" style="color: var(--nb-accent-text);">${escapeHtml(item.romaji)}</span>
                   </div>
                   <p class="text-sm font-bold leading-snug">${escapeHtml(item.id_text)}</p>
                   <p class="text-xs mt-0.5 truncate" style="color: var(--nb-muted);">

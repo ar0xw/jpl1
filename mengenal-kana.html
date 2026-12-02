@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mengenal Hiragana &amp; Katakana - Tabel Lengkap, Turunan &amp; Tips Menghafal</title>
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Archivo"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --nb-bg: #F0F2F5;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #E4E7EC;
+      --nb-ink: #18181B;
+      --nb-border: #18181B;
+      --nb-muted: #52525B;
+      --nb-shadow: #18181B;
+      --nb-yellow: #FEF08A;
+      --nb-yellow-ink: #18181B;
+      --nb-blue: #2563EB;
+      --nb-accent-text: #1D4ED8;
+      --nb-blue-soft: #DBEAFE;
+      --nb-blue-ink: #1E3A8A;
+      --nb-mint: #BBF7D0;
+      --nb-mint-ink: #14532D;
+      --nb-lilac: #E9D5FF;
+      --nb-lilac-ink: #581C87;
+      --nb-coral: #FECACA;
+      --nb-coral-ink: #991B1B;
+    }
+
+    html.dark {
+      --nb-bg: #111215;
+      --nb-surface: #1B1D22;
+      --nb-surface-alt: #262930;
+      --nb-ink: #F1F2F4;
+      --nb-border: #3B404A;
+      --nb-muted: #9CA3AF;
+      --nb-shadow: #060709;
+      --nb-yellow: #3B3010;
+      --nb-yellow-ink: #FDE047;
+      --nb-blue: #2563EB;
+      --nb-accent-text: #93C5FD;
+      --nb-blue-soft: #172554;
+      --nb-blue-ink: #93C5FD;
+      --nb-mint: #123222;
+      --nb-mint-ink: #86EFAC;
+      --nb-lilac: #2E1065;
+      --nb-lilac-ink: #D8B4FE;
+      --nb-coral: #450A0A;
+      --nb-coral-ink: #FCA5A5;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Archivo', sans-serif;
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
+    }
+
+    h1 {
+      font-size: 1.625rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+
+    .nb-card {
+      background-color: var(--nb-surface);
+      border: 2px solid var(--nb-border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-card-sm {
+      background-color: var(--nb-surface);
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+    }
+
+    .nb-btn {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    .nb-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--nb-shadow);
+    }
+
+    /* Tabel Matriks Kana */
+    .kana-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .kana-table th {
+      background-color: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      border: 1.5px solid var(--nb-border);
+      padding: 0.55rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      text-align: center;
+    }
+
+    .kana-table td {
+      border: 1.5px solid var(--nb-border);
+      padding: 0.25rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .kana-table td.row-head {
+      background-color: var(--nb-surface-alt);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--nb-muted);
+      width: 44px;
+    }
+
+    .kana-cell-btn {
+      width: 100%;
+      min-height: 64px;
+      padding: 0.45rem 0.35rem;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--nb-ink);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .kana-cell-btn:hover {
+      background-color: var(--nb-yellow);
+      color: var(--nb-yellow-ink);
+      border-color: var(--nb-border);
+    }
+
+    .kana-cell-btn.is-playing {
+      background-color: var(--nb-mint);
+      color: var(--nb-mint-ink);
+      border-color: var(--nb-border);
+    }
+
+    .kana-char-pair {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      line-height: 1.2;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .kana-char-kata {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--nb-accent-text);
+    }
+
+    .kana-cell-btn:hover .kana-char-kata {
+      color: inherit;
+    }
+
+    .kana-rom {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--nb-muted);
+    }
+
+    .kana-cell-btn:hover .kana-rom {
+      color: inherit;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="border-b-2 px-3 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="index.html" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Beranda">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base sm:text-xl shrink-0" style="background-color: var(--nb-mint); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-mint-ink);">
+          あ
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight truncate">Mengenal Hiragana &amp; Katakana</h1>
+          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Tabel Lengkap, Huruf Turunan, dan Tips Menghafal</p>
+        </div>
+      </div>
+
+      <!-- NAVIGASI 2 MENU UTAMA -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="relative" id="flashcardNavWrap">
+          <button type="button" id="btnNavFlashcard" onclick="toggleNavDropdown('navFlashcardMenu', 'btnNavFlashcard')" aria-expanded="false" class="nb-btn px-2.5 sm:px-3 py-1.5 text-xs font-bold flex items-center gap-1" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+            <span>Flashcard</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="navFlashcardMenu" class="nb-card-sm hidden absolute right-0 top-full mt-2 w-64 z-50 flex flex-col gap-1" style="padding: 0.75rem;">
+            <div class="px-2.5 py-1 text-xs font-mono font-bold" style="color: var(--nb-muted);">Kategori Flashcard</div>
+            <a href="kana.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Hiragana &amp; Katakana (142)</a>
+            <a href="kosakata.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Kosakata Bergambar (452)</a>
+            <a href="imjapan.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">IM Japan Bab 1–25 (441)</a>
+            <div class="px-2.5 py-1 mt-1 border-t text-xs font-mono font-bold" style="border-color: var(--nb-border); color: var(--nb-muted);">Flashcard A4 Siap Cetak</div>
+            <a href="print-kana.html" target="_blank" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Cetak Kana A4</a>
+            <a href="print.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Cetak Kosakata A4</a>
+            <a href="print-imjapan.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Cetak IM Japan A4</a>
+            <a href="flashcard.html" class="block px-3 py-2 mt-1 rounded text-xs font-extrabold text-center" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Pusat Flashcard &rarr;</a>
+          </div>
+        </div>
+
+        <div class="relative" id="kanaNavWrap">
+          <button type="button" id="btnNavKana" onclick="toggleNavDropdown('navKanaMenu', 'btnNavKana')" aria-expanded="false" class="nb-btn px-2.5 sm:px-3 py-1.5 text-xs font-bold flex items-center gap-1" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
+            <span>Mengenal Kana</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="navKanaMenu" class="nb-card-sm hidden absolute right-0 top-full mt-2 w-64 z-50 flex flex-col gap-1" style="padding: 0.75rem;">
+            <a href="mengenal-kana.html" class="block px-3 py-2 rounded text-xs font-extrabold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Tabel Lengkap &amp; Turunan &middot; Aktif</a>
+            <a href="#tips" onclick="toggleNavDropdown('navKanaMenu', 'btnNavKana', false)" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Tips &amp; Trik Menghafal</a>
+            <div class="px-2.5 py-1 mt-1 border-t text-xs font-mono font-bold" style="border-color: var(--nb-border); color: var(--nb-muted);">Praktik Menulis</div>
+            <a href="tulis.html" class="block px-3 py-2 rounded text-xs font-extrabold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Latihan Menulis MLC (Kuis OCR)</a>
+          </div>
+        </div>
+
+        <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 space-y-8">
+
+    <!-- INTRO & SWITCHER -->
+    <section class="nb-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div class="space-y-2 max-w-2xl">
+        <h2>Panduan Huruf Jepang Dasar hingga Turunan</h2>
+        <p class="text-sm leading-relaxed" style="color: var(--nb-muted);">
+          Hiragana dipakai untuk kata asli Jepang &amp; tata bahasa, sedangkan Katakana dipakai untuk kata serapan asing. Klik huruf mana saja di tabel bawah untuk mendengar pelafalannya.
+        </p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <a href="#tips" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Lihat Tips Menghafal</a>
+          <a href="tulis.html" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Latihan Menulis MLC &rarr;</a>
+          <a href="kana.html" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Uji Hafalan di Flashcard Kana</a>
+        </div>
+      </div>
+
+      <!-- Mode Tampilan Huruf -->
+      <div class="flex flex-col gap-2 shrink-0">
+        <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Tampilan Tabel:</span>
+        <div class="flex flex-wrap items-center gap-2" id="scriptFilterGroup">
+          <button type="button" data-script="both" onclick="setScriptMode('both')" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Hiragana + Katakana</button>
+          <button type="button" data-script="hira" onclick="setScriptMode('hira')" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">Hiragana Saja</button>
+          <button type="button" data-script="kata" onclick="setScriptMode('kata')" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">Katakana Saja</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. TABEL HURUF DASAR (GOJUON - 46 HURUF) -->
+    <section class="nb-card space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2>1. Huruf Dasar / Gojūon (46 Huruf)</h2>
+        <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Klik kotak huruf untuk audio</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="kana-table" id="tableGojuon"></table>
+      </div>
+    </section>
+
+    <!-- 2. TABEL TURUNAN DAKUTEN & HANDAKUTEN (25 HURUF) -->
+    <section class="nb-card space-y-4">
+      <div class="space-y-1">
+        <h2>2. Huruf Turunan Dakuten (&Prime;) &amp; Handakuten (&deg;) &mdash; 25 Huruf</h2>
+        <p class="text-xs sm:text-sm" style="color: var(--nb-muted);">
+          Tambahkan tanda kutip kecil (<strong>&#12443; ten-ten</strong>) pada baris K, S, T, H untuk menghasilkan bunyi G, Z, D, B. Tambahkan lingkaran kecil (<strong>&#12444; maru</strong>) pada baris H untuk bunyi P.
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="kana-table" id="tableDakuten"></table>
+      </div>
+    </section>
+
+    <!-- 3. TABEL TURUNAN YOON / HURUF GABUNGAN (33 HURUF) -->
+    <section class="nb-card space-y-4">
+      <div class="space-y-1">
+        <h2>3. Huruf Gabungan / Yōon (33 Kombinasi)</h2>
+        <p class="text-xs sm:text-sm" style="color: var(--nb-muted);">
+          Huruf berakhiran vokal <strong>-i</strong> (ki, shi, chi, ni, hi, mi, ri, gi, ji, bi, pi) digabung dengan <strong>ゃ/ャ (ya), ゅ/ュ (yu), ょ/ョ (yo)</strong> berukuran kecil.
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="kana-table" id="tableYoon"></table>
+      </div>
+    </section>
+
+    <!-- 4. ATURAN BUNYI TURUNAN KHUSUS -->
+    <section class="space-y-4">
+      <h2>4. Turunan Bunyi Khusus (Konsonan Ganda &amp; Vokal Panjang)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="nb-card-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Sokuon</span>
+            <span class="font-jp font-black text-2xl">っ / ッ</span>
+          </div>
+          <h3 class="font-extrabold text-base">Konsonan Ganda (Tsu Kecil)</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
+            Huruf <strong>っ / ッ</strong> kecil sebelum konsonan menahan bunyi sejenak (menggandakan konsonan berikutnya).
+          </p>
+          <p class="font-jp text-xs font-bold pt-1">きって (kitte = perangko) &middot; カップ (kappu = cangkir)</p>
+        </article>
+
+        <article class="nb-card-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-blue-soft); border-color: var(--nb-border); color: var(--nb-blue-ink);">Chōonpu</span>
+            <span class="font-jp font-black text-2xl">ー</span>
+          </div>
+          <h3 class="font-extrabold text-base">Vokal Panjang Katakana</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
+            Tanda garis panjang <strong>ー</strong> di Katakana memanjangkan bunyi vokal suku kata sebelumnya menjadi 2 ketukan.
+          </p>
+          <p class="font-jp text-xs font-bold pt-1">コーヒー (koohii = kopi) &middot; カード (kaado = kartu)</p>
+        </article>
+
+        <article class="nb-card-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Chōon</span>
+            <span class="font-jp font-black text-2xl">おう / えい</span>
+          </div>
+          <h3 class="font-extrabold text-base">Vokal Panjang Hiragana</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
+            Di Hiragana, vokal panjang ditulis menambah huruf vokal: <strong>-o</strong> ditambah <strong>う (u)</strong> dan <strong>-e</strong> ditambah <strong>い (i)</strong>.
+          </p>
+          <p class="font-jp text-xs font-bold pt-1">とうきょう (Tōkyō) &middot; せんせい (Sensē)</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. TIPS & TRIK MENGHAFAL -->
+    <section id="tips" class="space-y-5 pt-2">
+      <div class="space-y-1">
+        <h2>5. Tips &amp; Trik Cepat Menghafal Hiragana &amp; Katakana</h2>
+        <p class="text-sm" style="color: var(--nb-muted);">
+          Terapkan metode bertahap agar hafal permanen tanpa menghafal semua tabel sekaligus.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="nb-card-sm space-y-2">
+          <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-blue-soft); border-color: var(--nb-border); color: var(--nb-blue-ink);">Strategi 1</span>
+          <h3 class="font-extrabold text-base">Fokus 10 Huruf per Hari (46 Dasar Dulu)</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+            Selesaikan 46 huruf dasar Hiragana dulu dalam 4–5 hari (baris A–Ka, Sa–Ta, Na–Ha, Ma–Ya, Ra–Wa–N). Jangan menghafal 25 Dakuten &amp; 33 Yōon dari nol—cukup ingat rumusnya: <strong>K→G, S→Z, T→D, H→B/P</strong>.
+          </p>
+        </article>
+
+        <article class="nb-card-sm space-y-2">
+          <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Strategi 2</span>
+          <h3 class="font-extrabold text-base">Pakai Mnemonik (Asosiasi Bentuk)</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+            Hubungkan bentuk huruf dengan gambar: <strong>く (ku)</strong> mirip paruh <em>ku</em>cica/burung, <strong>つ (tsu)</strong> seperti gelombang <em>tsu</em>nami, <strong>し (shi)</strong> seperti kail pancing, <strong>ア (a)</strong> mirip kapak, dan <strong>ム (mu)</strong> mirip tanduk sapi <em>muu</em>.
+          </p>
+        </article>
+
+        <article class="nb-card-sm space-y-2">
+          <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Strategi 3</span>
+          <h3 class="font-extrabold text-base">Tulis Sambil Ucapkan dengan Suara</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+            Membaca saja cepat lupa. Tulis berulang di <strong>Latihan Menulis MLC</strong> sambil melafalkan bunyinya keras-keras agar memori otot tangan dan pendengaran bekerja bersamaan.
+          </p>
+        </article>
+
+        <article class="nb-card-sm space-y-2">
+          <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-coral); border-color: var(--nb-border); color: var(--nb-coral-ink);">Strategi 4</span>
+          <h3 class="font-extrabold text-base">Waspadai Pasangan Huruf yang Mirip</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+            <strong>Hiragana:</strong> あ vs お, ぬ vs め, れ vs ね vs わ, さ vs き, は vs ほ.<br>
+            <strong>Katakana:</strong> <strong>シ (shi)</strong> coretan mendatar dari bawah ke atas; <strong>ツ (tsu)</strong> coretan tegak turun. <strong>ン (n)</strong> naik dari bawah; <strong>ソ (so)</strong> turun dari atas.
+          </p>
+        </article>
+      </div>
+
+      <div class="pt-2 flex flex-wrap items-center gap-3">
+        <a href="tulis.html" class="nb-btn px-4 py-2.5 text-xs sm:text-sm font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">
+          Mulai Latihan Menulis MLC &rarr;
+        </a>
+        <a href="kana.html" class="nb-btn px-4 py-2.5 text-xs sm:text-sm font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
+          Tes Hafalan di Flashcard Kana
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto border-t-2 py-4 px-4 sm:px-6 lg:px-10 text-xs" style="border-color: var(--nb-border); background-color: var(--nb-surface); color: var(--nb-muted);">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>Mengenal Hiragana &amp; Katakana &middot; Bahasa Jepang N5 &amp; N4</div>
+      <div class="flex items-center gap-4 font-bold" style="color: var(--nb-ink);">
+        <a href="tulis.html" class="underline hover:opacity-75">Latihan Menulis MLC</a>
+        <a href="kana.html" class="underline hover:opacity-75">Flashcard Kana</a>
+        <a href="print-kana.html" target="_blank" class="underline hover:opacity-75">Cetak Kana A4</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const GOJUON_ROWS = [
+      { label: 'A', cells: [['あ','ア','a'],['い','イ','i'],['う','ウ','u'],['え','エ','e'],['お','オ','o']] },
+      { label: 'K', cells: [['か','カ','ka'],['き','キ','ki'],['く','ク','ku'],['け','ケ','ke'],['こ','コ','ko']] },
+      { label: 'S', cells: [['さ','サ','sa'],['し','シ','shi'],['す','ス','su'],['せ','セ','se'],['そ','ソ','so']] },
+      { label: 'T', cells: [['た','タ','ta'],['ち','チ','chi'],['つ','ツ','tsu'],['て','テ','te'],['と','ト','to']] },
+      { label: 'N', cells: [['な','ナ','na'],['に','ニ','ni'],['ぬ','ヌ','nu'],['ね','ネ','ne'],['の','ノ','no']] },
+      { label: 'H', cells: [['は','ハ','ha'],['ひ','ヒ','hi'],['ふ','フ','fu'],['へ','ヘ','he'],['ほ','ホ','ho']] },
+      { label: 'M', cells: [['ま','マ','ma'],['み','ミ','mi'],['む','ム','mu'],['め','メ','me'],['も','モ','mo']] },
+      { label: 'Y', cells: [['や','ヤ','ya'],null,['ゆ','ユ','yu'],null,['よ','ヨ','yo']] },
+      { label: 'R', cells: [['ら','ラ','ra'],['り','リ','ri'],['る','ル','ru'],['れ','レ','re'],['ろ','ロ','ro']] },
+      { label: 'W/N', cells: [['わ','ワ','wa'],null,['ん','ン','n'],null,['を','ヲ','wo']] },
+    ];
+
+    const DAKUTEN_ROWS = [
+      { label: 'G', cells: [['が','ガ','ga'],['ぎ','ギ','gi'],['ぐ','グ','gu'],['げ','ゲ','ge'],['ご','ゴ','go']] },
+      { label: 'Z', cells: [['ざ','ザ','za'],['じ','ジ','ji'],['ず','ズ','zu'],['ぜ','ゼ','ze'],['ぞ','ゾ','zo']] },
+      { label: 'D', cells: [['だ','ダ','da'],['ぢ','ヂ','ji (di)'],['づ','ヅ','zu (du)'],['で','デ','de'],['ど','ド','do']] },
+      { label: 'B', cells: [['ば','バ','ba'],['び','ビ','bi'],['ぶ','ブ','bu'],['べ','ベ','be'],['ぼ','ボ','bo']] },
+      { label: 'P', cells: [['ぱ','パ','pa'],['ぴ','ピ','pi'],['ぷ','プ','pu'],['ぺ','ペ','pe'],['ぽ','ポ','po']] },
+    ];
+
+    const YOON_ROWS = [
+      { label: 'KY', cells: [['きゃ','キャ','kya'],['きゅ','キュ','kyu'],['きょ','キョ','kyo']] },
+      { label: 'SH', cells: [['しゃ','シャ','sha'],['しゅ','シュ','shu'],['しょ','ショ','sho']] },
+      { label: 'CH', cells: [['ちゃ','チャ','cha'],['ちゅ','チュ','chu'],['ちょ','チョ','cho']] },
+      { label: 'NY', cells: [['にゃ','ニャ','nya'],['にゅ','ニュ','nyu'],['にょ','ニョ','nyo']] },
+      { label: 'HY', cells: [['ひゃ','ヒャ','hya'],['ひゅ','ヒュ','hyu'],['ひょ','ヒョ','hyo']] },
+      { label: 'MY', cells: [['みゃ','ミャ','mya'],['みゅ','ミュ','myu'],['みょ','ミョ','myo']] },
+      { label: 'RY', cells: [['りゃ','リャ','rya'],['りゅ','リュ','ryu'],['りょ','リョ','ryo']] },
+      { label: 'GY', cells: [['ぎゃ','ギャ','gya'],['ぎゅ','ギュ','gyu'],['ぎょ','ギョ','gyo']] },
+      { label: 'J',  cells: [['じゃ','ジャ','ja'],['じゅ','ジュ','ju'],['じょ','ジョ','jo']] },
+      { label: 'BY', cells: [['びゃ','ビャ','bya'],['びゅ','ビュ','byu'],['びょ','ビョ','byo']] },
+      { label: 'PY', cells: [['ぴゃ','ピャ','pya'],['ぴゅ','ピュ','pyu'],['ぴょ','ピョ','pyo']] },
+    ];
+
+    let scriptMode = 'both';
+
+    function speakKana(text, btn) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ja-JP';
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+      if (btn) {
+        btn.classList.add('is-playing');
+        setTimeout(() => btn.classList.remove('is-playing'), 500);
+      }
+    }
+
+    function renderMatrixTable(tableId, headers, rows) {
+      const table = document.getElementById(tableId);
+      const thead = `<thead><tr><th>Baris</th>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>`;
+      const tbody = rows.map(row => {
+        const tds = row.cells.map(cell => {
+          if (!cell) return `<td style="background-color: var(--nb-bg);"></td>`;
+          const [hira, kata, rom] = cell;
+          let charsHtml = '';
+          if (scriptMode === 'hira') {
+            charsHtml = `<span>${hira}</span>`;
+          } else if (scriptMode === 'kata') {
+            charsHtml = `<span class="kana-char-kata" style="font-size: 1.15rem; font-weight: 900; color: var(--nb-ink);">${kata}</span>`;
+          } else {
+            charsHtml = `<span>${hira}</span><span class="kana-char-kata">${kata}</span>`;
+          }
+          return `
+            <td>
+              <button type="button" class="kana-cell-btn" onclick="speakKana('${hira}', this)" title="Dengarkan ${rom}">
+                <span class="kana-char-pair">${charsHtml}</span>
+                <span class="kana-rom">${rom}</span>
+              </button>
+            </td>
+          `;
+        }).join('');
+        return `<tr><td class="row-head">${row.label}</td>${tds}</tr>`;
+      }).join('');
+      table.innerHTML = thead + `<tbody>${tbody}</tbody>`;
+    }
+
+    function renderAllTables() {
+      renderMatrixTable('tableGojuon', ['A', 'I', 'U', 'E', 'O'], GOJUON_ROWS);
+      renderMatrixTable('tableDakuten', ['A', 'I', 'U', 'E', 'O'], DAKUTEN_ROWS);
+      renderMatrixTable('tableYoon', ['YA', 'YU', 'YO'], YOON_ROWS);
+    }
+
+    function setScriptMode(mode) {
+      scriptMode = mode;
+      document.querySelectorAll('#scriptFilterGroup button').forEach(btn => {
+        const active = btn.dataset.script === mode;
+        btn.style.backgroundColor = active ? 'var(--nb-blue)' : 'var(--nb-surface)';
+        btn.style.color = active ? '#FFFFFF' : 'var(--nb-ink)';
+      });
+      renderAllTables();
+    }
+
+    function toggleSiteTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    function toggleNavDropdown(menuId, btnId, forceState) {
+      const menu = document.getElementById(menuId);
+      const btn = document.getElementById(btnId);
+      if (!menu || !btn) return;
+      const otherMenuId = menuId === 'navFlashcardMenu' ? 'navKanaMenu' : 'navFlashcardMenu';
+      const otherBtnId = btnId === 'btnNavFlashcard' ? 'btnNavKana' : 'btnNavFlashcard';
+      const willOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      if (willOpen) {
+        const om = document.getElementById(otherMenuId);
+        const ob = document.getElementById(otherBtnId);
+        if (om && ob) {
+          om.classList.add('hidden');
+          ob.setAttribute('aria-expanded', 'false');
+        }
+      }
+      menu.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    document.addEventListener('click', (e) => {
+      const w1 = document.getElementById('flashcardNavWrap');
+      const w2 = document.getElementById('kanaNavWrap');
+      if (w1 && !w1.contains(e.target)) toggleNavDropdown('navFlashcardMenu', 'btnNavFlashcard', false);
+      if (w2 && !w2.contains(e.target)) toggleNavDropdown('navKanaMenu', 'btnNavKana', false);
+    });
+
+    renderAllTables();
+  </script>
+  <script src="data/fullscreen-fab.js"></script>
+</body>
+</html>
