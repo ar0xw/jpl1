@@ -320,30 +320,30 @@
       </div>
 
       <!-- Aksi Atas -->
-      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-        <a href="imjapan.html" class="nb-btn w-7 h-7 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 flex items-center justify-center gap-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);" title="Kotoba Bab 1–25 IM Japan Tekisuto">
-          <span class="font-jp font-black">本</span>
-          <span class="hidden lg:inline">IM Japan</span>
-        </a>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="relative" id="flashcardNavWrap">
+          <button type="button" id="btnNavFlashcard" onclick="toggleNavFlashcardMenu()" aria-expanded="false" class="nb-btn px-2.5 sm:px-3 py-1.5 text-xs font-bold flex items-center gap-1.5" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
+            <span>Flashcard</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
 
-        <a href="kana.html" class="nb-btn w-7 h-7 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 flex items-center justify-center gap-1.5 text-xs font-bold" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);" title="Flashcard Kana Interaktif (Hiragana & Katakana)">
-          <span class="font-jp font-black">あ</span>
-          <span class="hidden sm:inline">Kana</span>
-        </a>
+          <div id="navFlashcardMenu" class="hidden absolute right-0 top-full mt-2 w-64 rounded-lg border-2 z-50 overflow-hidden" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 3px 3px 0 var(--nb-shadow);">
+            <div class="px-3.5 py-2 text-xs font-mono font-bold border-b" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-muted);">Kategori Flashcard</div>
+            <a href="kana.html" class="block px-3.5 py-2 text-xs font-bold border-b hover:opacity-80" style="border-color: var(--nb-border); color: var(--nb-ink);">Hiragana &amp; Katakana (142)</a>
+            <a href="kosakata.html" class="block px-3.5 py-2 text-xs font-extrabold border-b" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Kosakata Bergambar (452) &middot; Aktif</a>
+            <a href="imjapan.html" class="block px-3.5 py-2 text-xs font-bold border-b hover:opacity-80" style="border-color: var(--nb-border); color: var(--nb-ink);">IM Japan Bab 1–25 (441)</a>
+            <div class="px-3.5 py-2 text-xs font-mono font-bold border-b" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-muted);">Flashcard A4 &amp; Studio</div>
+            <a href="print-kana.html" target="_blank" class="block px-3.5 py-2 text-xs font-bold border-b hover:opacity-80" style="border-color: var(--nb-border); color: var(--nb-ink);">Cetak Kana A4</a>
+            <a href="print.html" class="block px-3.5 py-2 text-xs font-bold border-b hover:opacity-80" style="border-color: var(--nb-border); color: var(--nb-ink);">Cetak Kosakata Bergambar A4</a>
+            <a href="print-imjapan.html" class="block px-3.5 py-2 text-xs font-bold border-b hover:opacity-80" style="border-color: var(--nb-border); color: var(--nb-ink);">Cetak IM Japan Bab 1–25 A4</a>
+            <a href="canva.html" class="block px-3.5 py-2 text-xs font-bold border-b hover:opacity-80" style="border-color: var(--nb-border); color: var(--nb-lilac-ink); background-color: var(--nb-lilac);">Studio Canva Prompt (452)</a>
+            <a href="flashcard.html" class="block px-3.5 py-2 text-xs font-extrabold text-center" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Pusat Flashcard &rarr;</a>
+          </div>
+        </div>
 
-        <a href="tulis.html" class="nb-btn w-7 h-7 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 flex items-center justify-center gap-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Latihan Menulis Huruf Jepang (Meguro Method)">
+        <a href="tulis.html" class="nb-btn hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);" title="Latihan Menulis Huruf Jepang (Meguro Method)">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-          <span class="hidden xl:inline">Latihan Tulis</span>
-        </a>
-
-        <a href="canva.html" class="nb-btn w-7 h-7 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 flex items-center justify-center gap-1.5 text-xs font-bold" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);" title="Buka Studio Canva AI untuk Prompt & Checklist Ilustrasi">
-          <span class="font-jp font-black">画</span>
-          <span class="hidden lg:inline">Studio Canva</span>
-        </a>
-
-        <a href="print.html" class="nb-btn w-7 h-7 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 flex items-center justify-center gap-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Buka Halaman Cetak Siap Print A4">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-          <span class="hidden lg:inline">Cetak A4</span>
+          <span>Latihan Tulis</span>
         </a>
 
         <button id="themeToggle" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
@@ -1428,6 +1428,22 @@
 
       tbody.innerHTML = rows.join('');
     }
+
+    function toggleNavFlashcardMenu(forceState) {
+      const menu = document.getElementById('navFlashcardMenu');
+      const btn = document.getElementById('btnNavFlashcard');
+      if (!menu || !btn) return;
+      const willOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('flashcardNavWrap');
+      if (wrap && !wrap.contains(e.target)) {
+        toggleNavFlashcardMenu(false);
+      }
+    });
 
     // Inisialisasi awal
     document.addEventListener('DOMContentLoaded', () => {
