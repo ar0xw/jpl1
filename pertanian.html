@@ -621,6 +621,10 @@
       const isCorrect = selectedOpt === q.correct;
       otaffScores[qIdx] = isCorrect ? 1 : 0;
 
+      if (typeof window.playQuizSfx === 'function') {
+        window.playQuizSfx(isCorrect);
+      }
+
       // Update options styling
       q.options.forEach((_, optIdx) => {
         const btn = document.getElementById(`opt-btn-${qIdx}-${optIdx}`);
@@ -677,6 +681,7 @@
       renderOtaffQuestions();
     });
   </script>
+  <script src="data/quiz-sfx.js"></script>
   <script src="data/fullscreen-fab.js"></script>
 </body>
 </html>

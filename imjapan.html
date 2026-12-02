@@ -535,6 +535,15 @@
     let quizQuestions = [];
     let currentQuizIndex = 0;
     let quizScore = 0;
+    let quizAnswered = false;
+    let quizAutoNextTimer = null;
+
+    function clearQuizAutoNext() {
+      if (quizAutoNextTimer) {
+        clearTimeout(quizAutoNextTimer);
+        quizAutoNextTimer = null;
+      }
+    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -601,6 +610,7 @@
     }
 
     function setViewMode(mode) {
+      clearQuizAutoNext();
       currentView = mode;
       document.getElementById('viewFlashcard').classList.toggle('hidden', mode !== 'flashcard');
       document.getElementById('viewTable').classList.toggle('hidden', mode !== 'table');
@@ -908,6 +918,7 @@
 
     // Kuis
     function startQuiz() {
+      clearQuizAutoNext();
       const pool = filteredList.length >= 4 ? filteredList : IMJAPAN_VOCAB;
       const shuffled = [...pool].sort(() => 0.5 - Math.random());
       quizQuestions = shuffled.slice(0, Math.min(10, shuffled.length));
@@ -918,6 +929,8 @@
     }
 
     function renderQuizQuestion() {
+      clearQuizAutoNext();
+      quizAnswered = false;
       const q = quizQuestions[currentQuizIndex];
       document.getElementById('quizQuestionNum').textContent = `${currentQuizIndex + 1} / ${quizQuestions.length}`;
       document.getElementById('quizBabBadge').textContent = `Bab ${q.bab}: ${q.babTitle}`;
@@ -945,10 +958,19 @@
     }
 
     function checkQuizAnswer(btn, isCorrect, correctCard) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      clearQuizAutoNext();
+
       const allBtns = document.getElementById('quizOptions').querySelectorAll('button');
       allBtns.forEach(b => (b.disabled = true));
 
+      if (typeof window.playQuizSfx === 'function') {
+        window.playQuizSfx(isCorrect);
+      }
+
       const feedback = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('btnNextQuiz');
       feedback.classList.remove('hidden');
 
       if (isCorrect) {
@@ -958,7 +980,12 @@
         document.getElementById('quizScore').textContent = `${quizScore} Poin`;
         feedback.style.backgroundColor = 'var(--nb-mint)';
         feedback.style.color = 'var(--nb-mint-ink)';
-        feedback.textContent = 'Benar! Jawaban Anda tepat.';
+        feedback.textContent = 'Benar! Lanjut ke soal berikutnya...';
+        nextBtn.classList.add('hidden');
+        quizAutoNextTimer = setTimeout(() => {
+          quizAutoNextTimer = null;
+          if (currentView === 'quiz') nextQuizQuestion();
+        }, 750);
       } else {
         btn.classList.add('anim-shake');
         btn.style.backgroundColor = 'var(--nb-coral)';
@@ -972,14 +999,18 @@
             b.style.color = 'var(--nb-mint-ink)';
           }
         });
+        nextBtn.classList.remove('hidden');
       }
-      document.getElementById('btnNextQuiz').classList.remove('hidden');
     }
 
     function nextQuizQuestion() {
+      clearQuizAutoNext();
       currentQuizIndex++;
       if (currentQuizIndex < quizQuestions.length) renderQuizQuestion();
-      else startQuiz();
+      else {
+        alert(`🏁 Kuis IM Japan Selesai! Skor akhir Anda: ${quizScore} / ${quizQuestions.length * 10} Poin.`);
+        startQuiz();
+      }
     }
 
     function playQuizAudio() {
@@ -1050,6 +1081,7 @@
       }
     });
   </script>
+  <script src="data/quiz-sfx.js"></script>
   <script src="data/fullscreen-fab.js"></script>
 </body>
 </html>
