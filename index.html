@@ -179,6 +179,7 @@
             <a href="tulis.html" class="block px-3 py-2 rounded text-xs font-extrabold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Latihan Menulis MLC (Kuis OCR)</a>
           </div>
         </div>
+        <a href="progress.html" id="navProgressLink" class="nb-btn px-3.5 py-1.5 text-xs font-bold" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Progress</a>
         <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-9 h-9 hidden sm:flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
           <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -227,8 +228,8 @@
       </div>
     </section>
 
-    <!-- 2 MENU UTAMA: FLASHCARD & LATIHAN TULIS -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <!-- 3 MENU UTAMA: FLASHCARD, MENGENAL KANA & TRACK PROGRESS -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
 
       <button type="button" id="cardFlashcardToggle" onclick="toggleFlashcardOptions()" aria-expanded="false" class="nb-card-sm text-left flex flex-col justify-between gap-6 cursor-pointer w-full">
         <div class="w-full">
@@ -263,6 +264,20 @@
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
         </span>
       </button>
+
+      <a href="progress.html" class="nb-card-sm flex flex-col justify-between gap-6">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink); border-color: var(--nb-border);">Login &amp; Tahapan</span>
+            <span class="font-jp font-black text-2xl">進</span>
+          </div>
+          <h2 class="mt-4">Track Progress</h2>
+          <p class="text-sm mt-2 leading-relaxed" style="color: var(--nb-muted);">
+            Login profil belajar, pantau checklist tahapan (5 hari Kana, tes, 2 lembar Kerja &amp; Benda, IM Japan Bab 1–25), dan backup progres.
+          </p>
+        </div>
+        <span id="cardProgressCta" class="text-xs font-extrabold" style="color: var(--nb-accent-text);">Buka Login &amp; Progress &rarr;</span>
+      </a>
 
     </section>
 
@@ -390,6 +405,7 @@
       <div class="flex items-center gap-4 font-bold flex-wrap justify-center" style="color: var(--nb-ink);">
         <a href="flashcard.html" class="underline hover:opacity-75">Pusat Flashcard</a>
         <a href="mengenal-kana.html" class="underline hover:opacity-75">Mengenal Kana</a>
+        <a href="progress.html" class="underline hover:opacity-75">Track Progress</a>
         <a href="tulis.html" class="underline hover:opacity-75">Latihan Menulis MLC</a>
         <a href="canva.html" class="underline hover:opacity-75">Studio Canva</a>
       </div>
@@ -487,6 +503,13 @@
       document.getElementById('statHiragana').textContent = `${h.length} / 71`;
       document.getElementById('statKatakana').textContent = `${k.length} / 71`;
       document.getElementById('statFav').textContent = `${f.length}`;
+      const activeProf = localStorage.getItem('nihongo_active_profile_v1');
+      if (activeProf) {
+        const navLink = document.getElementById('navProgressLink');
+        const cardCta = document.getElementById('cardProgressCta');
+        if (navLink) navLink.textContent = `Progress (${activeProf})`;
+        if (cardCta) cardCta.textContent = `Lanjutkan Progres (${activeProf}) →`;
+      }
     } catch (e) {}
   </script>
   <script src="data/fullscreen-fab.js"></script>

@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Progress &amp; Tahapan Belajar - Nihongo N5 &amp; N4</title>
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Archivo"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --nb-bg: #F0F2F5;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #E4E7EC;
+      --nb-ink: #18181B;
+      --nb-border: #18181B;
+      --nb-muted: #52525B;
+      --nb-shadow: #18181B;
+      --nb-yellow: #FEF08A;
+      --nb-yellow-ink: #18181B;
+      --nb-blue: #2563EB;
+      --nb-accent-text: #1D4ED8;
+      --nb-blue-soft: #DBEAFE;
+      --nb-blue-ink: #1E3A8A;
+      --nb-mint: #BBF7D0;
+      --nb-mint-ink: #14532D;
+      --nb-lilac: #E9D5FF;
+      --nb-lilac-ink: #581C87;
+      --nb-coral: #FECACA;
+      --nb-coral-ink: #991B1B;
+    }
+
+    html.dark {
+      --nb-bg: #111215;
+      --nb-surface: #1B1D22;
+      --nb-surface-alt: #262930;
+      --nb-ink: #F1F2F4;
+      --nb-border: #3B404A;
+      --nb-muted: #9CA3AF;
+      --nb-shadow: #060709;
+      --nb-yellow: #3B3010;
+      --nb-yellow-ink: #FDE047;
+      --nb-blue: #2563EB;
+      --nb-accent-text: #93C5FD;
+      --nb-blue-soft: #172554;
+      --nb-blue-ink: #93C5FD;
+      --nb-mint: #123222;
+      --nb-mint-ink: #86EFAC;
+      --nb-lilac: #2E1065;
+      --nb-lilac-ink: #D8B4FE;
+      --nb-coral: #450A0A;
+      --nb-coral-ink: #FCA5A5;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Archivo', sans-serif;
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+
+    .nb-card {
+      background-color: var(--nb-surface);
+      border: 2px solid var(--nb-border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-card-sm {
+      background-color: var(--nb-surface);
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+    }
+
+    .nb-btn {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    .nb-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--nb-shadow);
+    }
+
+    .nb-input {
+      background-color: var(--nb-surface);
+      color: var(--nb-ink);
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      padding: 0.55rem 0.875rem;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      outline: none;
+    }
+
+    .nb-input:focus {
+      border-color: var(--nb-blue);
+    }
+
+    .nb-progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--nb-surface-alt);
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .nb-progress-fill {
+      height: 100%;
+      background-color: #22C55E;
+      transition: width 0.25s ease;
+    }
+
+    .subtask-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+
+    .subtask-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bab-pill-btn {
+      padding: 0.55rem 0.5rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .bab-pill-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="border-b-2 px-3 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="index.html" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Beranda">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base sm:text-xl shrink-0" style="background-color: var(--nb-blue-soft); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-blue-ink);">
+          進
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight truncate">Progress &amp; Tahapan Belajar</h1>
+          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Login Profil &middot; Checklist Tahapan Kana hingga IM Japan Bab 1–25</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="relative hidden sm:block" id="flashcardNavWrap">
+          <button type="button" id="btnNavFlashcard" onclick="toggleNavDropdown('navFlashcardMenu', 'btnNavFlashcard')" aria-expanded="false" class="nb-btn px-3 py-1.5 text-xs font-bold flex items-center gap-1" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+            <span>Flashcard</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="navFlashcardMenu" class="nb-card-sm hidden absolute right-0 top-full mt-2 w-64 z-50 flex flex-col gap-1" style="padding: 0.75rem;">
+            <div class="px-2.5 py-1 text-xs font-mono font-bold" style="color: var(--nb-muted);">Kategori Flashcard</div>
+            <a href="kana.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Hiragana &amp; Katakana (142)</a>
+            <a href="kosakata.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Kosakata Bergambar (452)</a>
+            <a href="imjapan.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">IM Japan Bab 1–25 (441)</a>
+            <div class="px-2.5 py-1 mt-1 border-t text-xs font-mono font-bold" style="border-color: var(--nb-border); color: var(--nb-muted);">Flashcard A4 Siap Cetak</div>
+            <a href="print-kana.html" target="_blank" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Cetak Kana A4</a>
+            <a href="print.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Cetak Kosakata A4</a>
+            <a href="print-imjapan.html" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Cetak IM Japan A4</a>
+            <a href="flashcard.html" class="block px-3 py-2 mt-1 rounded text-xs font-extrabold text-center" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Pusat Flashcard &rarr;</a>
+          </div>
+        </div>
+
+        <div class="relative hidden sm:block" id="kanaNavWrap">
+          <button type="button" id="btnNavKana" onclick="toggleNavDropdown('navKanaMenu', 'btnNavKana')" aria-expanded="false" class="nb-btn px-3 py-1.5 text-xs font-bold flex items-center gap-1" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+            <span>Mengenal Kana</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="navKanaMenu" class="nb-card-sm hidden absolute right-0 top-full mt-2 w-64 z-50 flex flex-col gap-1" style="padding: 0.75rem;">
+            <a href="mengenal-kana.html" class="block px-3 py-2 rounded text-xs font-extrabold hover:opacity-80" style="color: var(--nb-ink);">Tabel Hiragana &amp; Katakana + Turunan</a>
+            <a href="mengenal-kana.html#tips" class="block px-3 py-2 rounded text-xs font-bold hover:opacity-80" style="color: var(--nb-ink);">Tips &amp; Trik Menghafal</a>
+            <div class="px-2.5 py-1 mt-1 border-t text-xs font-mono font-bold" style="border-color: var(--nb-border); color: var(--nb-muted);">Praktik Menulis</div>
+            <a href="tulis.html" class="block px-3 py-2 rounded text-xs font-extrabold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Latihan Menulis MLC (Kuis OCR)</a>
+          </div>
+        </div>
+
+        <span class="nb-btn px-2.5 sm:px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Progress</span>
+
+        <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 space-y-6">
+
+    <!-- PANEL LOGIN / PROFIL AKTIF -->
+    <section id="loginPanel" class="nb-card hidden space-y-4">
+      <div class="space-y-1">
+        <h2>Login Profil Belajar</h2>
+        <p class="text-sm" style="color: var(--nb-muted);">
+          Masuk dengan nama profil untuk menyimpan progres tahapan belajarmu di browser atau memindahkan progres antar perangkat lewat kode backup.
+        </p>
+      </div>
+
+      <form onsubmit="handleProfileLogin(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <input id="loginNameInput" type="text" required maxlength="32" class="nb-input flex-1 text-sm font-bold" placeholder="Masukkan nama profil (misal: one)" />
+        <button type="submit" class="nb-btn px-5 py-2.5 text-sm font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">
+          Masuk / Buat Profil
+        </button>
+        <button type="button" onclick="quickLoginDefault()" class="nb-btn px-4 py-2.5 text-xs sm:text-sm font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
+          Pakai Profil Preset (Posisi Awal)
+        </button>
+      </form>
+    </section>
+
+    <section id="profileBar" class="nb-card hidden space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="profileBadgeName" class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Profil: one</span>
+            <span id="currentPositionBadge" class="text-xs font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Posisi: Kotoba Kerja &amp; Benda (2 Lembar) + IM Japan Bab 1</span>
+          </div>
+          <h2>Ringkasan Track Progress</h2>
+          <p class="text-xs sm:text-sm" style="color: var(--nb-muted);">
+            Tandai setiap tahapan yang sudah tuntas. Data juga membaca progres Kana &amp; Favorit dari browser ini.
+          </p>
+        </div>
+
+        <div class="w-full lg:w-[360px] shrink-0 space-y-2 lg:border-l-2 lg:pl-6" style="border-color: var(--nb-border);">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="text-xs font-bold" style="color: var(--nb-muted);">Progres Checklist</span>
+            <span id="overallSummaryText" class="font-mono text-lg font-extrabold">0 / 0 (0%)</span>
+          </div>
+          <span class="nb-progress-track block">
+            <span id="overallProgressFill" class="nb-progress-fill block" style="width: 0%;"></span>
+          </span>
+          <div class="flex items-center justify-between text-xs font-mono font-bold pt-0.5" style="color: var(--nb-muted);">
+            <span id="kanaLiveStat">Kana: 0/142</span>
+            <span id="babLiveStat">IM Japan: 1/25 Bab</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t-[1.5px] flex flex-wrap items-center justify-between gap-2.5" style="border-color: var(--nb-border);">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportBackupCode()" id="btnCopyBackup" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">
+            Salin Kode Backup
+          </button>
+          <button type="button" onclick="toggleRestoreArea()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">
+            Muat Kode Backup
+          </button>
+          <button type="button" onclick="resetCurrentProfile()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-muted);">
+            Reset ke Posisi Awal
+          </button>
+        </div>
+        <button type="button" onclick="logoutProfile()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">
+          Ganti Profil / Keluar
+        </button>
+      </div>
+
+      <div id="restoreBox" class="hidden pt-3 border-t-[1.5px] flex flex-col sm:flex-row gap-2" style="border-color: var(--nb-border);">
+        <input id="restoreCodeInput" type="text" class="nb-input flex-1 font-mono text-xs" placeholder="Tempel kode backup JSON/Base64 di sini..." />
+        <button type="button" onclick="importBackupCode()" class="nb-btn px-4 py-2 text-xs font-extrabold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Terapkan Backup</button>
+      </div>
+    </section>
+
+    <!-- TAHAPAN BELAJAR (ROADMAP) -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2>Tahapan Belajar</h2>
+        <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Klik langkah atau tombol status untuk update progres</span>
+      </div>
+
+      <div id="stagesList" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- CHECKLIST PER BAB IM JAPAN (BAB 1 - 25) -->
+    <section class="nb-card space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2>Checklist Hafalan IM Japan (Bab 1–25)</h2>
+          <p class="text-xs sm:text-sm mt-0.5" style="color: var(--nb-muted);">
+            Centang tiap Bab yang sudah dihafalkan (441 kata total). Klik tombol buka untuk langsung latihan Bab tersebut.
+          </p>
+        </div>
+        <span id="imjapanBabBadge" class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px] shrink-0" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">1 / 25 Bab</span>
+      </div>
+
+      <div id="imjapanBabGrid" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-5 gap-2.5"></div>
+    </section>
+
+    <!-- TARGET TAMBAHAN / CATATAN PRIBADI -->
+    <section class="nb-card space-y-4">
+      <div class="space-y-1">
+        <h2>Target Tambahan Sendiri</h2>
+        <p class="text-xs sm:text-sm" style="color: var(--nb-muted);">
+          Catat target hafalan baru atau jadwal evaluasi berikutnya.
+        </p>
+      </div>
+
+      <form onsubmit="addCustomTarget(event)" class="flex flex-col sm:flex-row gap-2.5">
+        <input id="customTitleInput" type="text" required maxlength="90" class="nb-input flex-1 text-sm font-medium" placeholder="Misal: Review Kata Kerja Hal 2 & tes Bab 1 IM Japan..." />
+        <input id="customNoteInput" type="text" maxlength="40" class="nb-input sm:w-44 text-sm font-medium" placeholder="Target hari / catatan" />
+        <button type="submit" class="nb-btn px-4 py-2 text-xs sm:text-sm font-extrabold whitespace-nowrap" style="background-color: var(--nb-blue); color: #FFFFFF;">
+          + Tambah Target
+        </button>
+      </form>
+
+      <div id="customTargetsList" class="space-y-2"></div>
+    </section>
+
+  </main>
+
+  <footer class="mt-auto border-t-2 py-4 px-4 sm:px-6 lg:px-10 text-xs" style="border-color: var(--nb-border); background-color: var(--nb-surface); color: var(--nb-muted);">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>Track Progress Belajar Bahasa Jepang N5 &amp; N4</div>
+      <div class="flex items-center gap-4 font-bold" style="color: var(--nb-ink);">
+        <a href="index.html" class="underline hover:opacity-75">Beranda</a>
+        <a href="flashcard.html" class="underline hover:opacity-75">Pusat Flashcard</a>
+        <a href="mengenal-kana.html" class="underline hover:opacity-75">Mengenal Kana</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/imjapan.js"></script>
+  <script>
+    const PROFILES_KEY = 'nihongo_progress_profiles_v1';
+    const ACTIVE_USER_KEY = 'nihongo_active_profile_v1';
+
+    const DEFAULT_STAGES = [
+      {
+        id: 'stage_kana',
+        num: 1,
+        title: 'Kuasai Hiragana & Katakana',
+        target: 'Maks 5 hari (kondisi fresh)',
+        desc: 'Pahami huruf dasar Gojūon, huruf turunan (Dakuten, Handakuon, Yōon), dan hafalkan 71 Hiragana + 71 Katakana.',
+        status: 'done', // 'done' | 'active' | 'pending'
+        tasks: [
+          { id: 't_kana_tabel', label: 'Baca tabel lengkap & tips di Mengenal Kana', done: true },
+          { id: 't_kana_tulis', label: 'Latihan menulis huruf di Kanvas MLC', done: true },
+          { id: 't_kana_hafal', label: 'Hafal Hiragana & Katakana (Flashcard Kana)', done: true },
+        ],
+        links: [
+          { label: 'Mengenal Kana', href: 'mengenal-kana.html', style: 'mint' },
+          { label: 'Flashcard Kana', href: 'kana.html', style: 'blue' },
+          { label: 'Latihan Tulis MLC', href: 'tulis.html', style: 'surface' },
+        ]
+      },
+      {
+        id: 'stage_tes_kana',
+        num: 2,
+        title: 'Tes Singkat Kana',
+        target: 'Evaluasi setelah 5 hari',
+        desc: 'Uji kecepatan baca & penulisan Kana lewat tes acak agar siap masuk materi kotoba tanpa bergantung romaji.',
+        status: 'done',
+        tasks: [
+          { id: 't_tes_acak', label: 'Tes acak & cek baca Hiragana/Katakana', done: true },
+          { id: 't_tes_ocr', label: 'Kuis tulis huruf otomatis MLC', done: true },
+        ],
+        links: [
+          { label: 'Mode Tes Kana', href: 'kana.html', style: 'blue' },
+          { label: 'Kuis Tulis MLC', href: 'tulis.html', style: 'surface' },
+        ]
+      },
+      {
+        id: 'stage_kotoba_awal',
+        num: 3,
+        title: 'Kotoba Awal: Kata Kerja & Benda (Masing-Masing 2 Lembar)',
+        target: 'Posisi aktif saat ini (48 Kerja + 48 Benda)',
+        desc: 'Hafalkan masing-masing 2 lembar pertama (24 kata/lembar): Kata Kerja #1–#48 dan Kata Benda #1–#48 tanpa romaji.',
+        status: 'active',
+        tasks: [
+          { id: 't_kerja_1', label: 'Kata Kerja — Lembar 1 (#1–#24)', done: false },
+          { id: 't_kerja_2', label: 'Kata Kerja — Lembar 2 (#25–#48)', done: false },
+          { id: 't_benda_1', label: 'Kata Benda — Lembar 1 (#1–#24)', done: false },
+          { id: 't_benda_2', label: 'Kata Benda — Lembar 2 (#25–#48)', done: false },
+        ],
+        links: [
+          { label: 'Latihan Kata Kerja', href: 'kosakata.html?cat=kerja', style: 'yellow' },
+          { label: 'Cetak Kerja (2 Lembar)', href: 'print.html?filter=kerja_1-2', style: 'surface' },
+          { label: 'Latihan Kata Benda', href: 'kosakata.html?cat=benda', style: 'blue' },
+          { label: 'Cetak Benda (2 Lembar)', href: 'print.html?filter=benda_1-2', style: 'surface' },
+        ]
+      },
+      {
+        id: 'stage_imj_1',
+        num: 4,
+        title: 'Kotoba IM Japan: Bab 1 Dulu',
+        target: 'Posisi aktif saat ini (24 kata)',
+        desc: 'Fokus hafalkan Bab 1: Perkenalan & Profesi dari IM Japan Tekisuto beserta uji ingat lewat Tabel Arti Dibalik.',
+        status: 'active',
+        tasks: [
+          { id: 't_imj_b1_flash', label: 'Hafal 24 kata Bab 1 via Flashcard / Tabel', done: false },
+          { id: 't_imj_b1_flip', label: 'Uji ingat lewat Tabel Arti Dibalik Bab 1', done: false },
+          { id: 't_imj_b1_kuis', label: 'Selesaikan Kuis Bab 1', done: false },
+        ],
+        links: [
+          { label: 'IM Japan Bab 1', href: 'imjapan.html?bab=bab_1', style: 'mint' },
+          { label: 'Tabel Balik Bab 1', href: 'imjapan.html?bab=bab_1&mode=table&tab=flip', style: 'yellow' },
+          { label: 'Cetak A4 Bab 1', href: 'print-imjapan.html?bab=bab_1', style: 'surface' },
+        ]
+      },
+      {
+        id: 'stage_kotoba_lanjut',
+        num: 5,
+        title: 'Lanjutan Kotoba Minna no Nihongo',
+        target: 'Setelah tahap awal tuntas',
+        desc: 'Lanjutkan sisa halaman Kata Kerja (#49–#137), Kata Benda (#49–#244), dan Kata Sifat (71 kata / 3 lembar).',
+        status: 'pending',
+        tasks: [
+          { id: 't_sifat_all', label: 'Kata Sifat Hal 1–3 (71 kata)', done: false },
+          { id: 't_kerja_rest', label: 'Kata Kerja Hal 3–6 (#49–#137)', done: false },
+          { id: 't_benda_rest', label: 'Kata Benda Hal 3–11 (#49–#244)', done: false },
+        ],
+        links: [
+          { label: 'Semua Kosakata', href: 'kosakata.html', style: 'surface' },
+          { label: 'Cetak A4 Lengkap', href: 'print.html', style: 'surface' },
+        ]
+      },
+      {
+        id: 'stage_imj_lanjut',
+        num: 6,
+        title: 'Lanjutan IM Japan Bab 2–25',
+        target: 'Bertahap per Bab (417 kata tersisa)',
+        desc: 'Gunakan checklist 25 Bab di bawah untuk melacak hafalan dari Bab 2 hingga Bab 25 sampai selesai.',
+        status: 'pending',
+        tasks: [
+          { id: 't_imj_2_5', label: 'Selesaikan Bab 2 – 5', done: false },
+          { id: 't_imj_6_15', label: 'Selesaikan Bab 6 – 15', done: false },
+          { id: 't_imj_16_25', label: 'Selesaikan Bab 16 – 25', done: false },
+        ],
+        links: [
+          { label: 'Buka IM Japan 1–25', href: 'imjapan.html', style: 'mint' },
+          { label: 'Cetak Flashcard A4', href: 'print-imjapan.html', style: 'surface' },
+        ]
+      }
+    ];
+
+    function createPresetProfile(name) {
+      return {
+        name,
+        stages: JSON.parse(JSON.stringify(DEFAULT_STAGES)),
+        completedBabs: [1], // Bab 1 sedang/sudah dipelajari sebagai titik progres awal
+        customTargets: []
+      };
+    }
+
+    function loadAllProfiles() {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILES_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAllProfiles(profiles) {
+      localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+    }
+
+    let activeUsername = localStorage.getItem(ACTIVE_USER_KEY) || '';
+    let activeData = null;
+
+    function initProfileState() {
+      const profiles = loadAllProfiles();
+      if (activeUsername && profiles[activeUsername]) {
+        activeData = profiles[activeUsername];
+      } else if (!activeUsername && Object.keys(profiles).length === 0) {
+        // Belum ada profil: tampilkan panel login, namun data tampilan preview tetap pakai preset agar langsung jelas
+        activeData = null;
+      } else if (activeUsername && !profiles[activeUsername]) {
+        activeUsername = '';
+        localStorage.removeItem(ACTIVE_USER_KEY);
+        activeData = null;
+      }
+      renderAll();
+    }
+
+    function persistActiveProfile() {
+      if (!activeUsername || !activeData) return;
+      const profiles = loadAllProfiles();
+      profiles[activeUsername] = activeData;
+      saveAllProfiles(profiles);
+    }
+
+    function handleProfileLogin(e) {
+      e.preventDefault();
+      const raw = document.getElementById('loginNameInput').value.trim();
+      if (!raw) return;
+      loginAs(raw);
+    }
+
+    function quickLoginDefault() {
+      loginAs('one');
+    }
+
+    function loginAs(username) {
+      const clean = username.trim();
+      const profiles = loadAllProfiles();
+      if (!profiles[clean]) {
+        profiles[clean] = createPresetProfile(clean);
+        saveAllProfiles(profiles);
+      }
+      activeUsername = clean;
+      activeData = profiles[clean];
+      localStorage.setItem(ACTIVE_USER_KEY, clean);
+      renderAll();
+    }
+
+    function logoutProfile() {
+      activeUsername = '';
+      activeData = null;
+      localStorage.removeItem(ACTIVE_USER_KEY);
+      renderAll();
+    }
+
+    function resetCurrentProfile() {
+      if (!activeUsername) return;
+      activeData = createPresetProfile(activeUsername);
+      persistActiveProfile();
+      renderAll();
+    }
+
+    function getWorkingData() {
+      return activeData || createPresetProfile('Tamu');
+    }
+
+    function ensureLoggedInForWrite() {
+      if (!activeUsername) {
+        loginAs('one');
+      }
+    }
+
+    function cycleStageStatus(stageId) {
+      ensureLoggedInForWrite();
+      const st = activeData.stages.find(s => s.id === stageId);
+      if (!st) return;
+      const order = ['pending', 'active', 'done'];
+      st.status = order[(order.indexOf(st.status) + 1) % order.length];
+      persistActiveProfile();
+      renderAll();
+    }
+
+    function toggleSubtask(stageId, taskId) {
+      ensureLoggedInForWrite();
+      const st = activeData.stages.find(s => s.id === stageId);
+      if (!st) return;
+      const task = st.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.done = !task.done;
+      const doneCount = st.tasks.filter(t => t.done).length;
+      if (doneCount === st.tasks.length) st.status = 'done';
+      else if (doneCount > 0 && st.status === 'pending') st.status = 'active';
+      persistActiveProfile();
+      renderAll();
+    }
+
+    function toggleImJapanBab(babNum) {
+      ensureLoggedInForWrite();
+      const idx = activeData.completedBabs.indexOf(babNum);
+      if (idx > -1) activeData.completedBabs.splice(idx, 1);
+      else activeData.completedBabs.push(babNum);
+      activeData.completedBabs.sort((a, b) => a - b);
+      persistActiveProfile();
+      renderAll();
+    }
+
+    function addCustomTarget(e) {
+      e.preventDefault();
+      ensureLoggedInForWrite();
+      const titleEl = document.getElementById('customTitleInput');
+      const noteEl = document.getElementById('customNoteInput');
+      const title = titleEl.value.trim();
+      const note = noteEl.value.trim();
+      if (!title) return;
+      activeData.customTargets.unshift({
+        id: 'ct_' + Date.now(),
+        title,
+        note,
+        done: false
+      });
+      titleEl.value = '';
+      noteEl.value = '';
+      persistActiveProfile();
+      renderAll();
+    }
+
+    function toggleCustomTarget(id) {
+      ensureLoggedInForWrite();
+      const item = activeData.customTargets.find(t => t.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      persistActiveProfile();
+      renderAll();
+    }
+
+    function deleteCustomTarget(id) {
+      ensureLoggedInForWrite();
+      activeData.customTargets = activeData.customTargets.filter(t => t.id !== id);
+      persistActiveProfile();
+      renderAll();
+    }
+
+    function exportBackupCode() {
+      const payload = activeData || getWorkingData();
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      navigator.clipboard.writeText(encoded).then(() => {
+        const btn = document.getElementById('btnCopyBackup');
+        const orig = btn.textContent;
+        btn.textContent = 'Kode Tersalin!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    }
+
+    function toggleRestoreArea() {
+      document.getElementById('restoreBox').classList.toggle('hidden');
+    }
+
+    function importBackupCode() {
+      const raw = document.getElementById('restoreCodeInput').value.trim();
+      if (!raw) return;
+      try {
+        let jsonStr = raw;
+        if (!raw.startsWith('{')) {
+          jsonStr = decodeURIComponent(escape(atob(raw)));
+        }
+        const parsed = JSON.parse(jsonStr);
+        if (!Array.isArray(parsed.stages)) throw new Error('Invalid format');
+        const name = (parsed.name || activeUsername || 'one').trim();
+        activeUsername = name;
+        activeData = parsed;
+        localStorage.setItem(ACTIVE_USER_KEY, name);
+        persistActiveProfile();
+        document.getElementById('restoreCodeInput').value = '';
+        document.getElementById('restoreBox').classList.add('hidden');
+        renderAll();
+      } catch (err) {
+        alert('Kode backup tidak valid. Pastikan seluruh teks kode tersalin utuh.');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      const isLogged = Boolean(activeUsername && activeData);
+      document.getElementById('loginPanel').classList.toggle('hidden', isLogged);
+      document.getElementById('profileBar').classList.toggle('hidden', !isLogged);
+
+      const data = getWorkingData();
+
+      if (isLogged) {
+        document.getElementById('profileBadgeName').textContent = `Profil: ${data.name}`;
+        const activeStages = data.stages.filter(s => s.status === 'active').map(s => `Tahap ${s.num}`);
+        const doneStages = data.stages.filter(s => s.status === 'done').length;
+        document.getElementById('currentPositionBadge').textContent = activeStages.length
+          ? `Sedang Jalan: ${activeStages.join(' & ')}`
+          : `Tahap Tuntas: ${doneStages} / ${data.stages.length}`;
+      }
+
+      // Hitung progres total subtasks
+      const allTasks = data.stages.flatMap(s => s.tasks);
+      const doneTasks = allTasks.filter(t => t.done).length;
+      const pct = allTasks.length ? Math.round((doneTasks / allTasks.length) * 100) : 0;
+      document.getElementById('overallSummaryText').textContent = `${doneTasks} / ${allTasks.length} (${pct}%)`;
+      document.getElementById('overallProgressFill').style.width = `${pct}%`;
+
+      // Live storage read dari Kana & IM Japan
+      try {
+        const h = JSON.parse(localStorage.getItem('hiragana_mastered_v2') || '[]');
+        const k = JSON.parse(localStorage.getItem('katakana_mastered_v2') || '[]');
+        document.getElementById('kanaLiveStat').textContent = `Kana: ${h.length + k.length}/142`;
+      } catch (e) {}
+      document.getElementById('babLiveStat').textContent = `IM Japan: ${data.completedBabs.length}/25 Bab`;
+      document.getElementById('imjapanBabBadge').textContent = `${data.completedBabs.length} / 25 Bab`;
+
+      renderStages(data);
+      renderBabGrid(data);
+      renderCustomTargets(data);
+    }
+
+    function renderStages(data) {
+      const container = document.getElementById('stagesList');
+      container.innerHTML = data.stages.map(st => {
+        let statusLabel = 'Belum Mulai';
+        let statusBg = 'var(--nb-surface-alt)';
+        let statusInk = 'var(--nb-muted)';
+        let cardBorder = 'var(--nb-border)';
+
+        if (st.status === 'done') {
+          statusLabel = 'Selesai';
+          statusBg = 'var(--nb-mint)';
+          statusInk = 'var(--nb-mint-ink)';
+        } else if (st.status === 'active') {
+          statusLabel = 'Sedang Dipelajari';
+          statusBg = 'var(--nb-yellow)';
+          statusInk = 'var(--nb-yellow-ink)';
+          cardBorder = 'var(--nb-blue)';
+        }
+
+        const tasksHtml = st.tasks.map(t => {
+          const checkSvg = t.done
+            ? `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
+            : '';
+          return `
+            <button type="button" onclick="toggleSubtask('${st.id}', '${t.id}')" class="subtask-btn" style="background-color: ${t.done ? 'var(--nb-mint)' : 'var(--nb-surface-alt)'}; color: ${t.done ? 'var(--nb-mint-ink)' : 'var(--nb-ink)'};">
+              <span class="check-box">${checkSvg}</span>
+              <span class="text-xs sm:text-sm font-bold ${t.done ? 'line-through opacity-85' : ''}">${escapeHtml(t.label)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const linksHtml = st.links.map(l => {
+          let bg = 'var(--nb-surface)';
+          let ink = 'var(--nb-ink)';
+          if (l.style === 'blue') { bg = 'var(--nb-blue)'; ink = '#FFFFFF'; }
+          else if (l.style === 'yellow') { bg = 'var(--nb-yellow)'; ink = 'var(--nb-yellow-ink)'; }
+          else if (l.style === 'mint') { bg = 'var(--nb-mint)'; ink = 'var(--nb-mint-ink)'; }
+          return `<a href="${l.href}" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: ${bg}; color: ${ink};">${escapeHtml(l.label)}</a>`;
+        }).join('');
+
+        return `
+          <article class="nb-card-sm flex flex-col justify-between gap-4" style="border-color: ${cardBorder};">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Tahap ${st.num}</span>
+                  <span class="text-xs font-mono font-bold" style="color: var(--nb-accent-text);">${escapeHtml(st.target)}</span>
+                </div>
+                <button type="button" onclick="cycleStageStatus('${st.id}')" class="nb-btn px-2.5 py-1 text-xs font-extrabold shrink-0" style="background-color: ${statusBg}; color: ${statusInk};" title="Klik untuk ganti status tahap">
+                  ${statusLabel}
+                </button>
+              </div>
+
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold leading-snug">${escapeHtml(st.title)}</h3>
+                <p class="text-xs sm:text-sm mt-1 leading-relaxed" style="color: var(--nb-muted);">${escapeHtml(st.desc)}</p>
+              </div>
+
+              <div class="space-y-2 pt-1">${tasksHtml}</div>
+            </div>
+
+            <div class="pt-3 border-t-[1.5px] flex flex-wrap items-center gap-2" style="border-color: var(--nb-border);">
+              ${linksHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderBabGrid(data) {
+      const grid = document.getElementById('imjapanBabGrid');
+      const chapters = typeof IMJAPAN_CHAPTERS !== 'undefined' ? IMJAPAN_CHAPTERS : [];
+      grid.innerHTML = chapters.map(ch => {
+        const done = data.completedBabs.includes(ch.bab);
+        const icon = done
+          ? `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
+          : `<span class="text-[11px] opacity-70">${ch.count}</span>`;
+        return `
+          <button type="button" onclick="toggleImJapanBab(${ch.bab})" class="bab-pill-btn" style="background-color: ${done ? 'var(--nb-mint)' : 'var(--nb-surface-alt)'}; color: ${done ? 'var(--nb-mint-ink)' : 'var(--nb-ink)'};" title="Bab ${ch.bab}: ${escapeHtml(ch.title)} (${ch.count} kata) — Klik untuk centang">
+            <span>Bab ${ch.bab}</span>
+            ${icon}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCustomTargets(data) {
+      const box = document.getElementById('customTargetsList');
+      if (!data.customTargets.length) {
+        box.innerHTML = `<p class="text-xs" style="color: var(--nb-muted);">Belum ada target tambahan. Tambahkan target pribadimu di atas jika diperlukan.</p>`;
+        return;
+      }
+      box.innerHTML = data.customTargets.map(item => {
+        const checkSvg = item.done
+          ? `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
+          : '';
+        return `
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="toggleCustomTarget('${item.id}')" class="subtask-btn flex-1" style="background-color: ${item.done ? 'var(--nb-mint)' : 'var(--nb-surface-alt)'}; color: ${item.done ? 'var(--nb-mint-ink)' : 'var(--nb-ink)'};">
+              <span class="check-box">${checkSvg}</span>
+              <span class="text-xs sm:text-sm font-bold flex-1 ${item.done ? 'line-through opacity-80' : ''}">${escapeHtml(item.title)}</span>
+              ${item.note ? `<span class="text-xs font-mono opacity-80 shrink-0">${escapeHtml(item.note)}</span>` : ''}
+            </button>
+            <button type="button" onclick="deleteCustomTarget('${item.id}')" class="nb-btn px-2.5 py-2 text-xs font-bold shrink-0" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);" title="Hapus target">Hapus</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSiteTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    function toggleNavDropdown(menuId, btnId, forceState) {
+      const menu = document.getElementById(menuId);
+      const btn = document.getElementById(btnId);
+      if (!menu || !btn) return;
+      const otherMenuId = menuId === 'navFlashcardMenu' ? 'navKanaMenu' : 'navFlashcardMenu';
+      const otherBtnId = btnId === 'btnNavFlashcard' ? 'btnNavKana' : 'btnNavFlashcard';
+      const willOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      if (willOpen) {
+        const om = document.getElementById(otherMenuId);
+        const ob = document.getElementById(otherBtnId);
+        if (om && ob) {
+          om.classList.add('hidden');
+          ob.setAttribute('aria-expanded', 'false');
+        }
+      }
+      menu.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    document.addEventListener('click', (e) => {
+      const w1 = document.getElementById('flashcardNavWrap');
+      const w2 = document.getElementById('kanaNavWrap');
+      if (w1 && !w1.contains(e.target)) toggleNavDropdown('navFlashcardMenu', 'btnNavFlashcard', false);
+      if (w2 && !w2.contains(e.target)) toggleNavDropdown('navKanaMenu', 'btnNavKana', false);
+    });
+
+    initProfileState();
+  </script>
+  <script src="data/fullscreen-fab.js"></script>
+</body>
+</html>
