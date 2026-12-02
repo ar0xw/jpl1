@@ -857,6 +857,7 @@
 
     function renderAll() {
       const isLogged = isSessionAuthorized() && Boolean(activeData);
+      if (typeof window.mountSiteNav === 'function') window.mountSiteNav();
       document.getElementById('loginPanel').classList.toggle('hidden', isLogged);
       document.getElementById('profileBar').classList.toggle('hidden', !isLogged);
       document.getElementById('stagesSection').classList.toggle('hidden', !isLogged);
