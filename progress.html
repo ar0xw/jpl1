@@ -1149,6 +1149,217 @@
       `;
     }
 
+    let activeAngkaTab = 'angka_dasar';
+    let showAngkaMateri = true;
+
+    function speakJpMateri(text) {
+      if (!text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ja-JP';
+        utter.rate = 0.88;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function setAngkaMateriTab(tabId) {
+      activeAngkaTab = tabId;
+      if (activeData) renderStages(activeData);
+    }
+
+    function toggleAngkaMateri() {
+      showAngkaMateri = !showAngkaMateri;
+      if (activeData) renderStages(activeData);
+    }
+
+    function renderAngkaCardGrid(items) {
+      return `
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+          ${items.map(it => {
+            const hlStyle = it.warn
+              ? 'background-color: var(--nb-yellow); color: var(--nb-yellow-ink);'
+              : 'background-color: var(--nb-surface); color: var(--nb-ink);';
+            return `
+              <button type="button" data-speak="${escapeHtml(it.speak || it.kana)}" onclick="speakJpMateri(this.dataset.speak)" class="text-left p-2.5 rounded-lg border-[1.5px] transition-transform active:translate-y-0.5 cursor-pointer" style="${hlStyle} border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow);" title="Klik untuk dengarkan pelafalan">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs font-mono font-extrabold px-1.5 py-0.5 rounded border" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">${escapeHtml(it.num)}</span>
+                  <span class="font-jp text-sm font-black">${escapeHtml(it.kanji || '')}</span>
+                </div>
+                <div class="mt-1.5 font-jp text-sm font-extrabold leading-tight">${escapeHtml(it.kana)}</div>
+                <div class="text-[11px] font-mono font-bold mt-0.5 opacity-80">${escapeHtml(it.romaji)}</div>
+                ${it.note ? `<div class="text-[11px] mt-1 font-semibold leading-snug opacity-85">${escapeHtml(it.note)}</div>` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderStageMateri(st) {
+      if (st.id !== 'stage_angka_menulis') return '';
+
+      const tabs = [
+        { id: 'angka_dasar', label: '1. Angka 0–99' },
+        { id: 'ratusan_man', label: '2. Ratusan–Man' },
+        { id: 'kata_bilangan', label: '3. Kata Bilangan' },
+        { id: 'tata_menulis', label: '4. Tata Cara Menulis' },
+      ];
+
+      let bodyHtml = '';
+      if (showAngkaMateri) {
+        if (activeAngkaTab === 'angka_dasar') {
+          const baseNums = [
+            { num: '0', kanji: '零 / ゼロ', kana: 'ゼロ / れい', romaji: 'zero / rei', speak: 'ゼロ' },
+            { num: '1', kanji: '一', kana: 'いち', romaji: 'ichi', speak: 'いち' },
+            { num: '2', kanji: '二', kana: 'に', romaji: 'ni', speak: 'に' },
+            { num: '3', kanji: '三', kana: 'さん', romaji: 'san', speak: 'さん' },
+            { num: '4', kanji: '四', kana: 'よん / し', romaji: 'yon / shi', speak: 'よん', note: 'Umum pakai "yon"', warn: true },
+            { num: '5', kanji: '五', kana: 'ご', romaji: 'go', speak: 'ご' },
+            { num: '6', kanji: '六', kana: 'ろく', romaji: 'roku', speak: 'ろく' },
+            { num: '7', kanji: '七', kana: 'なな / しち', romaji: 'nana / shichi', speak: 'なな', note: 'Umum pakai "nana"', warn: true },
+            { num: '8', kanji: '八', kana: 'はち', romaji: 'hachi', speak: 'はち' },
+            { num: '9', kanji: '九', kana: 'きゅう / く', romaji: 'kyuu / ku', speak: 'きゅう', note: 'Umum pakai "kyuu"', warn: true },
+            { num: '10', kanji: '十', kana: 'じゅう', romaji: 'juu', speak: 'じゅう' },
+          ];
+          const tensExamples = [
+            { num: '11', kanji: '十一', kana: 'じゅういち', romaji: 'juu-ichi', note: '10 + 1' },
+            { num: '14', kanji: '十四', kana: 'じゅうよん', romaji: 'juu-yon', note: '10 + 4' },
+            { num: '25', kanji: '二十五', kana: 'にじゅうご', romaji: 'ni-juu-go', note: '2×10 + 5' },
+            { num: '47', kanji: '四十七', kana: 'よんじゅうなな', romaji: 'yon-juu-nana', note: '4×10 + 7' },
+            { num: '89', kanji: '八十九', kana: 'はちじゅうきゅう', romaji: 'hachi-juu-kyuu', note: '8×10 + 9' },
+            { num: '99', kanji: '九十九', kana: 'きゅうじゅうきゅう', romaji: 'kyuu-juu-kyuu', note: '9×10 + 9' },
+          ];
+          bodyHtml = `
+            <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Klik kartu angka mana saja untuk mendengar pelafalan Jepangnya. Angka bertanda kuning punya bacaan khusus yang sering dipakai.</p>
+            ${renderAngkaCardGrid(baseNums)}
+            <div class="p-3 rounded-lg border-[1.5px] space-y-2" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+              <div class="text-xs font-extrabold">Rumus Belasan &amp; Puluhan (11–99): <span class="font-mono font-bold" style="color: var(--nb-accent-text);">[angka] + じゅう (juu) + [satuan]</span></div>
+              ${renderAngkaCardGrid(tensExamples)}
+            </div>
+          `;
+        } else if (activeAngkaTab === 'ratusan_man') {
+          const hundreds = [
+            { num: '100', kanji: '百', kana: 'ひゃく', romaji: 'hyaku' },
+            { num: '200', kanji: '二百', kana: 'にひゃく', romaji: 'nihyaku' },
+            { num: '300', kanji: '三百', kana: 'さんびゃく', romaji: 'sanbyaku', note: 'Perubahan bunyi!', warn: true },
+            { num: '600', kanji: '六百', kana: 'ろっぴゃく', romaji: 'roppyaku', note: 'Perubahan bunyi!', warn: true },
+            { num: '800', kanji: '八百', kana: 'はっぴゃく', romaji: 'happyaku', note: 'Perubahan bunyi!', warn: true },
+            { num: '900', kanji: '九百', kana: 'きゅうひゃく', romaji: 'kyuuhyaku' },
+          ];
+          const thousandsMan = [
+            { num: '1.000', kanji: '千', kana: 'せん', romaji: 'sen' },
+            { num: '3.000', kanji: '三千', kana: 'さんぜん', romaji: 'sanzen', note: 'Perubahan bunyi!', warn: true },
+            { num: '8.000', kanji: '八千', kana: 'はっせん', romaji: 'hassen', note: 'Perubahan bunyi!', warn: true },
+            { num: '10.000', kanji: '一万', kana: 'いちまん', romaji: 'ichiman', note: 'Wajib pakai "ichi"' },
+            { num: '25.000', kanji: '二万五千', kana: 'にまんごせん', romaji: 'niman-gosen', note: '2 | 5000 (per 4 digit)' },
+            { num: '100.000', kanji: '十万', kana: 'じゅうまん', romaji: 'juuman', note: '10 × 10.000' },
+          ];
+          bodyHtml = `
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold">Ratusan (<span class="font-jp">百 · ひゃく</span>) — Perhatikan 300, 600, 800:</div>
+              ${renderAngkaCardGrid(hundreds)}
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold">Ribuan (<span class="font-jp">千 · せん</span>) &amp; Puluh Ribu (<span class="font-jp">万 · まん</span>) — Sistem 4 Digit:</div>
+              ${renderAngkaCardGrid(thousandsMan)}
+            </div>
+            <div class="p-2.5 rounded-lg border-[1.5px] text-xs leading-relaxed" style="background-color: var(--nb-blue-soft); border-color: var(--nb-border); color: var(--nb-blue-ink);">
+              <strong>Tips Cepat:</strong> Bahasa Jepang mengelompokkan angka besar per <strong>4 digit dari belakang</strong> (bukan 3 digit). Contoh: <span class="font-mono font-bold">1|5000</span> = <span class="font-jp font-bold">いちまん ごせん</span> (15.000).
+            </div>
+          `;
+        } else if (activeAngkaTab === 'kata_bilangan') {
+          const counters = [
+            { title: 'Benda Umum (〜つ / ~tsu)', rows: '1 ひとつ · 2 ふたつ · 3 みっつ · 4 よっつ · 5 いつつ · 6 むっつ · 7 ななつ · 8 やっつ · 9 ここのつ · 10 とお · ? いくつ', speak: 'ひとつ、ふたつ、みっつ、よっつ、いつつ' },
+            { title: 'Jumlah Orang (〜人 / ~nin)', rows: '★ 1 ひとり (hitori) · ★ 2 ふたり (futari) · 3 さんにん · ★ 4 よにん · 5 ごにん · ? なんにん', speak: 'ひとり、ふたり、さんにん、よにん' },
+            { title: 'Benda Panjang (〜本 / ~hon · pulpen, botol)', rows: '★ 1 いっぽん · 2 にほん · ★ 3 さんぼん · 4 よんほん · ★ 6 ろっぽん · ★ 8 はっぽん · ★ 10 じゅっぽん · ? なんぼん', speak: 'いっぽん、にほん、さんぼん' },
+            { title: 'Benda Tipis (〜枚 / ~mai · kertas, baju)', rows: '1 いちまい · 2 にまい · 3 さんまい · 4 よんまい · 10 じゅうまい · ? なんまい (Reguler, tidak berubah bunyi)', speak: 'いちまい、にまい、さんまい' },
+            { title: 'Jam & Menit (〜時 · 〜分) & Usia (〜歳)', rows: 'Jam spesial: ★ 4時 よじ · ★ 7時 しちじ · ★ 9時 くじ | Menit: ★ 1分 いっぷん · 3分 さんぷん · 6分 ろっぷん | Usia: ★ 20歳 はたち (hatachi)', speak: 'よじ、しちじ、くじ、はたち' },
+            { title: 'Harga Uang (〜円 / ~en)', rows: '100円 ひゃくえん · 300円 さんびゃくえん · ★ 4円 よえん · 1.000円 せんえん · 10.000円 いちまんえん · ? いくら', speak: 'ひゃくえん、せんえん' },
+          ];
+          bodyHtml = `
+            <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Tanda ★ menandakan pelafalan spesial/berubah bunyi yang sering keluar di soal listening JFT-Basic. Klik kartu untuk dengar contoh suara.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${counters.map(c => `
+                <button type="button" data-speak="${escapeHtml(c.speak)}" onclick="speakJpMateri(this.dataset.speak)" class="text-left p-3 rounded-lg border-[1.5px] space-y-1 cursor-pointer" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-ink);">
+                  <div class="text-xs font-extrabold" style="color: var(--nb-accent-text);">${escapeHtml(c.title)}</div>
+                  <div class="text-xs leading-relaxed font-jp">${escapeHtml(c.rows)}</div>
+                </button>
+              `).join('')}
+            </div>
+          `;
+        } else if (activeAngkaTab === 'tata_menulis') {
+          const rules = [
+            { no: '1', title: 'Atas ke Bawah (上から下へ)', ex: '三・あ・え', desc: 'Garis bagian atas ditulis lebih dulu sebelum bagian bawah.' },
+            { no: '2', title: 'Kiri ke Kanan (左から右へ)', ex: '川・い・り', desc: 'Elemen di sebelah kiri selalu ditulis lebih dulu daripada kanan.' },
+            { no: '3', title: 'Mendatar sebelum Tegak (横が先)', ex: '十・七・木', desc: 'Saat garis mendatar & tegak bersilang (+), tarik garis mendatar dulu.' },
+            { no: '4', title: 'Tengah dulu jika Simetris', ex: '小・水・山', desc: 'Garis tengah ditulis lebih dulu, baru bagian kiri lalu kanan.' },
+            { no: '5', title: 'Bingkai Luar dulu, Tutup Terakhir', ex: '日・口・国', desc: 'Tulis sisi kiri & atas-kanan, isi bagian dalam, lalu garis bawah sebagai penutup.' },
+            { no: '6', title: 'Miring Kiri sebelum Miring Kanan', ex: '人・大・文', desc: 'Garis miring ke kiri (ノ) ditarik sebelum garis miring ke kanan (ヽ).' },
+          ];
+          bodyHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${rules.map(r => `
+                <div class="p-2.5 rounded-lg border-[1.5px] space-y-1" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold">${escapeHtml(r.no)}. ${escapeHtml(r.title)}</span>
+                    <span class="font-jp text-sm font-black px-1.5 py-0.5 rounded border" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink); border-color: var(--nb-border);">${escapeHtml(r.ex)}</span>
+                  </div>
+                  <p class="text-xs leading-snug" style="color: var(--nb-muted);">${escapeHtml(r.desc)}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="p-2.5 rounded-lg border-[1.5px]" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-border);">
+                <div class="text-xs font-extrabold">Tome (とめ · Berhenti)</div>
+                <p class="text-xs mt-0.5">Ujung garis ditahan berhenti mantap (contoh ujung <span class="font-jp font-bold">一, 十</span>).</p>
+              </div>
+              <div class="p-2.5 rounded-lg border-[1.5px]" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink); border-color: var(--nb-border);">
+                <div class="text-xs font-extrabold">Hane (はね · Kait)</div>
+                <p class="text-xs mt-0.5">Ujung garis mencuat/berkait kecil sebelum pena diangkat (contoh <span class="font-jp font-bold">い, か, き</span>).</p>
+              </div>
+              <div class="p-2.5 rounded-lg border-[1.5px]" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink); border-color: var(--nb-border);">
+                <div class="text-xs font-extrabold">Harai (はらい · Sapuan)</div>
+                <p class="text-xs mt-0.5">Tekanan dilepas perlahan hingga ujung garis meruncing (contoh <span class="font-jp font-bold">の, あ, 人</span>).</p>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-lg border-[1.5px] text-xs space-y-1 leading-relaxed" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+              <div><strong>Aturan Khusus Kana:</strong></div>
+              <div>&bull; <strong>Huruf Kecil (<span class="font-jp">っ・ゃ・ゅ・ょ</span>):</strong> Ukurannya setengah huruf normal; posisikan di kiri bawah saat menulis mendatar (horizontal).</div>
+              <div>&bull; <strong>Vokal Panjang:</strong> Hiragana memanjangkan pakai vokal (<span class="font-jp">おかあさん, せんせい</span>), Katakana pakai tanda garis <strong><span class="font-jp">ー</span></strong> (<span class="font-jp">コーヒー</span>).</div>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="p-3 sm:p-4 rounded-xl border-2 space-y-3" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-extrabold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-lilac); border-color: var(--nb-border); color: var(--nb-lilac-ink);">Materi Pelajaran</span>
+              <span class="text-xs sm:text-sm font-extrabold">Ringkasan Angka, Bilangan &amp; Kakijun</span>
+            </div>
+            <button type="button" onclick="toggleAngkaMateri()" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+              ${showAngkaMateri ? 'Sembunyikan Materi' : 'Buka Materi'}
+            </button>
+          </div>
+          ${showAngkaMateri ? `
+            <div class="flex flex-wrap gap-1.5">
+              ${tabs.map(t => {
+                const active = activeAngkaTab === t.id;
+                return `
+                  <button type="button" onclick="setAngkaMateriTab('${t.id}')" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: ${active ? 'var(--nb-blue)' : 'var(--nb-surface)'}; color: ${active ? '#FFFFFF' : 'var(--nb-ink)'};">
+                    ${escapeHtml(t.label)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="space-y-3 pt-1">${bodyHtml}</div>
+          ` : ''}
+        </div>
+      `;
+    }
+
     function renderStages(data) {
       const container = document.getElementById('stagesList');
       const titleEl = document.getElementById('missionPanelTitle');
@@ -1229,6 +1440,7 @@
               </div>
 
               <div class="space-y-2 pt-1">${tasksHtml}</div>
+              ${renderStageMateri(st)}
             </div>
 
             <div class="pt-3 border-t-[1.5px] flex flex-wrap items-center gap-2" style="border-color: var(--nb-border);">
