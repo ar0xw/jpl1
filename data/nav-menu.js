@@ -26,7 +26,7 @@
       { label: 'Tabel Hiragana & Katakana + Turunan', href: 'mengenal-kana.html', key: 'mengenal-kana' },
       { label: 'Tips & Trik Menghafal', href: 'mengenal-kana.html#tips', localHashOn: 'mengenal-kana' },
       { heading: 'Praktik Menulis' },
-      { label: 'Latihan Menulis MLC (Kuis OCR)', href: 'tulis.html', key: 'tulis', accent: 'yellow' },
+      { label: 'Lembar Kerja Menulis MLC (Cetak A4)', href: 'tulis.html', key: 'tulis', accent: 'yellow' },
     ],
   };
 
