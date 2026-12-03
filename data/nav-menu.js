@@ -4,8 +4,6 @@
       { label: 'Hiragana & Katakana (142)', href: 'kana.html', key: 'kana' },
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
       { label: 'IM Japan Bab 1–25 (441)', href: 'imjapan.html', key: 'imjapan' },
-      { heading: 'Flashcard A4' },
-      { label: 'Cetak Kana A4', href: 'print-kana.html', external: true },
       { label: 'Pusat Flashcard →', href: 'flashcard.html', key: 'flashcard', footerCta: true },
     ],
     kotoba: [
@@ -13,20 +11,24 @@
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
       { label: 'Tabel Full & Arti Dibalik', href: 'kosakata.html?mode=table&tab=flip' },
       { label: 'Mode Kuis Kotoba', href: 'kosakata.html?mode=quiz' },
-      { label: 'Cetak Kotoba A4', href: 'print.html', key: 'print' },
       { label: 'Studio Canva Prompt (452)', href: 'canva.html', key: 'canva', accent: 'lilac' },
       { heading: 'IM Japan Tekisuto (441)' },
       { label: 'Roadmap Bab 1–25 (JFT-Basic)', href: 'roadmap.html', key: 'roadmap' },
       { label: 'Kotoba IM Japan Bab 1–25', href: 'imjapan.html', key: 'imjapan' },
       { label: 'Tabel Arti Dibalik Bab 1–25', href: 'imjapan.html?mode=table&tab=flip' },
       { label: 'Mode Kuis IM Japan', href: 'imjapan.html?mode=quiz' },
-      { label: 'Cetak IM Japan A4', href: 'print-imjapan.html', key: 'print-imjapan' },
     ],
     kana: [
       { label: 'Tabel Hiragana & Katakana + Turunan', href: 'mengenal-kana.html', key: 'mengenal-kana' },
       { label: 'Tips & Trik Menghafal', href: 'mengenal-kana.html#tips', localHashOn: 'mengenal-kana' },
-      { heading: 'Praktik Menulis' },
+    ],
+    cetak: [
+      { heading: 'Flashcard & Menulis A4' },
+      { label: 'Cetak Kana A4 (208 Kartu)', href: 'print-kana.html', key: 'print-kana', external: true },
       { label: 'Lembar Kerja Menulis MLC (Cetak A4)', href: 'tulis.html', key: 'tulis', accent: 'yellow' },
+      { heading: 'Kosakata A4' },
+      { label: 'Cetak Kotoba A4 (452 Kata)', href: 'print.html', key: 'print' },
+      { label: 'Cetak IM Japan A4 (Bab 1–25)', href: 'print-imjapan.html', key: 'print-imjapan' },
     ],
   };
 
@@ -105,7 +107,7 @@
         label: 'Mengenal Kana',
         bg: 'var(--nb-mint)',
         ink: 'var(--nb-mint-ink)',
-        defaultOpen: activePage === 'mengenal-kana' || activePage === 'tulis',
+        defaultOpen: activePage === 'mengenal-kana',
       },
       {
         key: 'flashcard',
@@ -120,6 +122,13 @@
         bg: 'var(--nb-lilac, #E9D5FF)',
         ink: 'var(--nb-lilac-ink, #581C87)',
         defaultOpen: activePage === 'kosakata' || activePage === 'imjapan' || activePage === 'canva' || activePage === 'roadmap',
+      },
+      {
+        key: 'cetak',
+        label: 'Cetak',
+        bg: 'var(--nb-blue-soft, #DBEAFE)',
+        ink: 'var(--nb-blue-ink, #1E3A8A)',
+        defaultOpen: activePage === 'print' || activePage === 'print-kana' || activePage === 'print-imjapan' || activePage === 'tulis',
       },
     ];
 
