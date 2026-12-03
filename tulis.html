@@ -222,10 +222,10 @@
   <main class="sheet-paper max-w-4xl w-full p-4 sm:p-7 relative select-none">
     
     <!-- HEADER ASLI MLC MEGURO LANGUAGE CENTER -->
-    <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-[#18181B]">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-[#18181B]">
       <div class="flex items-center gap-2 text-xs font-mono text-[#52525B] no-print">
         <span class="inline-block w-2 h-2 rounded-sm bg-[#16A34A] border border-[#18181B]"></span>
-        <span>Tulis langsung menggunakan mouse, stylus, atau jari di kotak latihan</span>
+        <span>Tulis langsung di kotak · Titik biru (<strong class="text-[#2563EB]">1,2</strong>) = mulai · Panah merah (<strong class="text-[#DC2626]">&#9654;</strong>) = arah selesai · Klik kolom Urutan untuk animasi</span>
       </div>
       <div class="ml-auto flex items-center gap-2">
         <span class="inline-flex items-center justify-center px-2 py-0.5 rounded border-[1.5px] border-[#18181B] bg-[#FEF08A] text-[#18181B] font-mono font-extrabold text-xs">MLC</span>
@@ -308,6 +308,7 @@
   </div>
 
   <!-- ================= JAVASCRIPT ================= -->
+  <script src="data/kana-strokes.js"></script>
   <script>
     const PAGES_DATA = [{"page": 4, "title": "Halaman 4 · Hiragana Baris A & Ka", "script": "hiragana", "printed_page": 3, "sections": [{"title": "A-row (あ行)", "chars": [{"romaji": "a", "char": "あ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "i", "char": "い", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "u", "char": "う", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "e", "char": "え", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "o", "char": "お", "strokes": 3, "stroke_nums": ["①", "②", "③"]}]}, {"title": "Ka-row (か行)", "chars": [{"romaji": "ka", "char": "か", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "ki", "char": "き", "strokes": 4, "stroke_nums": ["①", "②", "③", "④"]}, {"romaji": "ku", "char": "く", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "ke", "char": "け", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "ko", "char": "こ", "strokes": 2, "stroke_nums": ["①", "②"]}]}], "quiz": [{"num": 1, "romaji": "aka", "arti": "red", "kana": "あか"}, {"num": 2, "romaji": "ao", "arti": "blue", "kana": "あお"}, {"num": 3, "romaji": "aki", "arti": "autumn", "kana": "あき"}, {"num": 4, "romaji": "eki", "arti": "station", "kana": "えき"}, {"num": 5, "romaji": "ie", "arti": "house", "kana": "いえ"}, {"num": 6, "romaji": "kaki", "arti": "oyster / persimmon", "kana": "かき"}, {"num": 7, "romaji": "okii", "arti": "big", "kana": "おおきい"}, {"num": 8, "romaji": "ue", "arti": "on top", "kana": "うえ"}]}, {"page": 5, "title": "Halaman 5 · Hiragana Baris Sa & Ta", "script": "hiragana", "printed_page": 4, "sections": [{"title": "Sa-row (さ行)", "note": "Similar Hiragana: → き", "chars": [{"romaji": "sa", "char": "さ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "shi", "char": "し", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "su", "char": "す", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "se", "char": "せ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "so", "char": "そ", "strokes": 1, "stroke_nums": ["①"]}], "quiz": [{"num": 1, "romaji": "asa", "arti": "morning", "kana": "あさ"}, {"num": 2, "romaji": "osushi", "arti": "o-sushi", "kana": "おすし"}, {"num": 3, "romaji": "shio", "arti": "salt", "kana": "しお"}, {"num": 4, "romaji": "osake", "arti": "sake", "kana": "おさけ"}]}, {"title": "Ta-row (た行)", "note": "Similar Hiragana: → さ", "chars": [{"romaji": "ta", "char": "た", "strokes": 4, "stroke_nums": ["①", "②", "③", "④"]}, {"romaji": "chi", "char": "ち", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "tsu", "char": "つ", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "te", "char": "て", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "to", "char": "と", "strokes": 2, "stroke_nums": ["①", "②"]}], "quiz": [{"num": 1, "romaji": "ashita", "arti": "tomorrow", "kana": "あした"}, {"num": 2, "romaji": "chikatetsu", "arti": "subway", "kana": "ちかてつ"}, {"num": 3, "romaji": "tokei", "arti": "watch", "kana": "とけい"}, {"num": 4, "romaji": "kutsu", "arti": "shoes", "kana": "くつ"}]}]}, {"page": 6, "title": "Halaman 6 · Hiragana Baris Na & Ha", "script": "hiragana", "printed_page": 5, "sections": [{"title": "Na-row (な行)", "chars": [{"romaji": "na", "char": "な", "strokes": 4, "stroke_nums": ["①", "②", "③", "④"]}, {"romaji": "ni", "char": "に", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "nu", "char": "ぬ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ne", "char": "ね", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "no", "char": "の", "strokes": 1, "stroke_nums": ["①"]}], "quiz": [{"num": 1, "romaji": "kono neko", "arti": "this cat", "kana": "このねこ"}, {"num": 2, "romaji": "nani", "arti": "what", "kana": "なに"}, {"num": 3, "romaji": "sono inu", "arti": "that dog", "kana": "そのいぬ"}, {"num": 4, "romaji": "niku", "arti": "meat", "kana": "にく"}]}, {"title": "Ha-row (は行)", "chars": [{"romaji": "ha", "char": "は", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "hi", "char": "ひ", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "fu", "char": "ふ", "strokes": 4, "stroke_nums": ["①", "②", "③", "④"]}, {"romaji": "he", "char": "へ", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "ho", "char": "ほ", "strokes": 4, "stroke_nums": ["①", "②", "③", "④"]}], "quiz": [{"num": 1, "romaji": "fune", "arti": "ship", "kana": "ふね"}, {"num": 2, "romaji": "hoshi", "arti": "star", "kana": "ほし"}, {"num": 3, "romaji": "hito", "arti": "people", "kana": "ひと"}, {"num": 4, "romaji": "hako", "arti": "box", "kana": "はこ"}]}]}, {"page": 7, "title": "Halaman 7 · Hiragana Baris Ma & Ya", "script": "hiragana", "printed_page": 6, "sections": [{"title": "Ma-row (ま行)", "chars": [{"romaji": "ma", "char": "ま", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "mi", "char": "み", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "mu", "char": "む", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "me", "char": "め", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "mo", "char": "も", "strokes": 3, "stroke_nums": ["①", "②", "③"]}], "quiz": [{"num": 1, "romaji": "ame", "arti": "rain", "kana": "あめ"}, {"num": 2, "romaji": "namae", "arti": "name", "kana": "なまえ"}, {"num": 3, "romaji": "mushi", "arti": "insect", "kana": "むし"}, {"num": 4, "romaji": "moshi moshi", "arti": "hello", "kana": "もしもし"}]}, {"title": "Ya-row (や行)", "chars": [{"romaji": "ya", "char": "や", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "yu", "char": "ゆ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "yo", "char": "よ", "strokes": 2, "stroke_nums": ["①", "②"]}], "quiz": [{"num": 1, "romaji": "yasumi", "arti": "day off", "kana": "やすみ"}, {"num": 2, "romaji": "yuki", "arti": "snow", "kana": "ゆき"}, {"num": 3, "romaji": "fuyu", "arti": "winter", "kana": "ふゆ"}, {"num": 4, "romaji": "yumei", "arti": "famous", "kana": "ゆうめい"}]}]}, {"page": 8, "title": "Halaman 8 · Hiragana Baris Ra, Wa, N", "script": "hiragana", "printed_page": 7, "sections": [{"title": "Ra-row, Wa & N (ら・わ・ん行)", "chars": [{"romaji": "ra", "char": "ら", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ri", "char": "り", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ru", "char": "る", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "re", "char": "れ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ro", "char": "ろ", "strokes": 1, "stroke_nums": ["①"]}, {"romaji": "wa", "char": "わ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "wo", "char": "を", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "n", "char": "ん", "strokes": 1, "stroke_nums": ["①"]}]}], "quiz": [{"num": 1, "romaji": "kore", "arti": "this", "kana": "これ"}, {"num": 2, "romaji": "sore", "arti": "that", "kana": "それ"}, {"num": 3, "romaji": "sayonara", "arti": "goodbye", "kana": "さようなら"}, {"num": 4, "romaji": "hon", "arti": "book", "kana": "ほん"}, {"num": 5, "romaji": "kuro", "arti": "black", "kana": "くろ"}, {"num": 6, "romaji": "kuruma", "arti": "car", "kana": "くるま"}, {"num": 7, "romaji": "watashi", "arti": "I", "kana": "わたし"}, {"num": 8, "romaji": "sumimasen", "arti": "sorry / excuse me", "kana": "すみません"}]}, {"page": 14, "title": "Halaman 14 · Katakana Baris A & Ka", "script": "katakana", "printed_page": 13, "sections": [{"title": "A-row Katakana (ア行)", "chars": [{"romaji": "a", "char": "ア", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "i", "char": "イ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "u", "char": "ウ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "e", "char": "エ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "o", "char": "オ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}]}, {"title": "Ka-row Katakana (カ行)", "chars": [{"romaji": "ka", "char": "カ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ki", "char": "キ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "ku", "char": "ク", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "ke", "char": "ケ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "ko", "char": "コ", "strokes": 2, "stroke_nums": ["①", "②"]}]}], "quiz": [{"num": 1, "romaji": "kukkii", "arti": "cookie", "kana": "クッキー"}, {"num": 2, "romaji": "koku", "arti": "coke", "kana": "コーク"}, {"num": 3, "romaji": "kikku", "arti": "kick", "kana": "キック"}, {"num": 4, "romaji": "keki", "arti": "cake", "kana": "ケーキ"}]}, {"page": 15, "title": "Halaman 15 · Katakana Baris Sa (サ行)", "script": "katakana", "printed_page": 14, "sections": [{"title": "Sa-row Katakana (サ行)", "chars": [{"romaji": "sa", "char": "サ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "shi", "char": "シ", "strokes": 3, "stroke_nums": ["①", "②", "③"]}, {"romaji": "su", "char": "ス", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "se", "char": "セ", "strokes": 2, "stroke_nums": ["①", "②"]}, {"romaji": "so", "char": "ソ", "strokes": 2, "stroke_nums": ["①", "②"]}]}], "quiz": [{"num": 1, "romaji": "sukii", "arti": "ski", "kana": "スキー"}, {"num": 2, "romaji": "gasu", "arti": "gas", "kana": "ガス"}, {"num": 3, "romaji": "soseji", "arti": "sausage", "kana": "ソーセージ"}, {"num": 4, "romaji": "sakka", "arti": "soccer", "kana": "サッカー"}, {"num": 5, "romaji": "sosu", "arti": "sauce", "kana": "ソース"}, {"num": 6, "romaji": "kuizu", "arti": "quiz", "kana": "クイズ"}]}];
     let currentPageNum = 4;
@@ -795,9 +796,9 @@
           <div class="mb-6">
             <div class="flex items-end mb-1 text-xs font-sans font-bold text-[#18181B] select-none">
               <div class="w-10 sm:w-14"></div>
-              <div class="w-12 sm:w-16 text-center" title="Handwriting style">Tulis</div>
-              <div class="w-14 sm:w-20 text-center flex items-center justify-center gap-1" title="Printing font style">
-                <span>Cetak</span>
+              <div class="w-12 sm:w-16 text-center" title="Contoh tulisan tangan">Tulis</div>
+              <div class="w-16 sm:w-20 text-center flex items-center justify-center gap-1" title="Urutan dan arah penulisan (klik untuk animasi)">
+                <span>Urutan</span>
               </div>
               <div class="flex-1 text-right text-xs text-[#52525B] pr-2">
                 ${sec.note ? `<span class="font-bold text-[#18181B]">${sec.note}</span>` : '<span>Tulis langsung pada kotak di bawah &rarr;</span>'}
@@ -823,14 +824,9 @@
                 ${c.char}
               </td>
 
-              <!-- Col 3: Huruf Cetak dengan Stroke Order (1 CONTOH) -->
-              <td class="w-14 sm:w-20 font-jp font-bold text-2xl sm:text-3xl text-center border-r-2 border-black relative select-none cursor-pointer hover:bg-sky-50 transition" onclick="speakWord('${c.char}')" title="Contoh huruf cetak">
-                <div class="relative inline-block">
-                  <span>${c.char}</span>
-                  <div class="absolute -top-1 -right-1 text-[9px] font-bold text-slate-500 font-sans leading-none">
-                    ${c.stroke_nums.join('')}
-                  </div>
-                </div>
+              <!-- Col 3: Panduan Urutan & Arah Panah Penulisan -->
+              <td class="w-16 sm:w-20 p-1 text-center border-r-2 border-black relative select-none cursor-pointer hover:bg-sky-50 transition" onclick="playStrokeGuide('stroke-guide-${secIdx}-${cIdx}', '${c.char}')" title="Klik untuk animasi urutan penulisan &amp; suara (${c.romaji})">
+                <div id="stroke-guide-${secIdx}-${cIdx}" class="w-14 h-14 sm:w-[70px] sm:h-[70px] mx-auto flex items-center justify-center"></div>
               </td>
 
               <!-- Col 4: Area Kotak Menulis Langsung (1 CONTOH JIPLAK + 19 KOTAK KOSONG BERSIH) -->
@@ -889,6 +885,14 @@
       }
 
       container.innerHTML = html;
+
+      // Render panduan panah & urutan coretan vector secara langsung setelah mount
+      pageData.sections.forEach((sec, secIdx) => {
+        sec.chars.forEach((c, cIdx) => {
+          const guideEl = document.getElementById(`stroke-guide-${secIdx}-${cIdx}`);
+          if (guideEl) renderStrokeGuideSvg(guideEl, c.char);
+        });
+      });
 
       setTimeout(() => {
         pageData.sections.forEach((sec, secIdx) => {
@@ -975,6 +979,154 @@
           if (nextInput) nextInput.focus();
         }, 500);
       }
+    }
+
+    const strokeGuideAnimations = new Map();
+
+    function renderStrokeGuideSvg(containerEl, ch) {
+      const data = window.KANA_STROKES_DATA && window.KANA_STROKES_DATA[ch];
+      if (!data || !data.paths || !data.paths.length) {
+        containerEl.innerHTML = `<span class="font-jp font-bold text-2xl sm:text-3xl text-[#18181B]">${ch}</span>`;
+        return;
+      }
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 109 109');
+      svg.setAttribute('class', 'w-full h-full overflow-visible');
+
+      const guide = document.createElementNS(ns, 'path');
+      guide.setAttribute('d', 'M54.5 6V103 M6 54.5H103');
+      guide.setAttribute('stroke', '#E4E4E7');
+      guide.setAttribute('stroke-width', '1.4');
+      guide.setAttribute('stroke-dasharray', '3 3');
+      svg.appendChild(guide);
+
+      const strokePaths = data.paths.map((d) => {
+        const p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke', '#27272A');
+        p.setAttribute('stroke-width', '5.6');
+        p.setAttribute('stroke-linecap', 'round');
+        p.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(p);
+        return p;
+      });
+
+      containerEl.innerHTML = '';
+      containerEl.appendChild(svg);
+
+      strokePaths.forEach((p, idx) => {
+        const len = p.getTotalLength();
+        if (len < 2) return;
+        p.dataset.strokeLen = String(len);
+
+        // Panah aliran awal untuk coretan panjang/melengkung
+        if (len > 48) {
+          const d1 = Math.min(len * 0.22, 16);
+          const pm = p.getPointAtLength(d1);
+          const pmPrev = p.getPointAtLength(Math.max(0, d1 - 4));
+          const angM = Math.atan2(pm.y - pmPrev.y, pm.x - pmPrev.x) * 180 / Math.PI;
+          const chev = document.createElementNS(ns, 'path');
+          chev.setAttribute('d', 'M -3,-3 L 2,0 L -3,3');
+          chev.setAttribute('fill', 'none');
+          chev.setAttribute('stroke', '#FFFFFF');
+          chev.setAttribute('stroke-width', '1.9');
+          chev.setAttribute('stroke-linecap', 'round');
+          chev.setAttribute('stroke-linejoin', 'round');
+          chev.setAttribute('transform', `translate(${pm.x.toFixed(1)},${pm.y.toFixed(1)}) rotate(${angM.toFixed(1)})`);
+          svg.appendChild(chev);
+        }
+
+        // Panah ujung merah penanda arah selesai coretan
+        const pEnd = p.getPointAtLength(len);
+        const pPrev = p.getPointAtLength(Math.max(0, len - Math.min(7, len * 0.35)));
+        const angle = Math.atan2(pEnd.y - pPrev.y, pEnd.x - pPrev.x) * 180 / Math.PI;
+        const arrow = document.createElementNS(ns, 'polygon');
+        arrow.setAttribute('points', '4.8,0 -5.5,-4.3 -3.3,0 -5.5,4.3');
+        arrow.setAttribute('fill', '#DC2626');
+        arrow.setAttribute('stroke', '#FFFFFF');
+        arrow.setAttribute('stroke-width', '1.2');
+        arrow.setAttribute('stroke-linejoin', 'round');
+        arrow.setAttribute('transform', `translate(${pEnd.x.toFixed(1)},${pEnd.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+        svg.appendChild(arrow);
+
+        // Titik biru penanda titik mulai coretan
+        const p0 = p.getPointAtLength(0);
+        const dot = document.createElementNS(ns, 'circle');
+        dot.setAttribute('cx', p0.x.toFixed(1));
+        dot.setAttribute('cy', p0.y.toFixed(1));
+        dot.setAttribute('r', '3.1');
+        dot.setAttribute('fill', '#2563EB');
+        dot.setAttribute('stroke', '#FFFFFF');
+        dot.setAttribute('stroke-width', '1.1');
+        svg.appendChild(dot);
+
+        const numInfo = data.nums && data.nums[idx];
+        if (numInfo) {
+          const txt = document.createElementNS(ns, 'text');
+          txt.setAttribute('x', numInfo[0]);
+          txt.setAttribute('y', numInfo[1]);
+          txt.setAttribute('font-size', '13');
+          txt.setAttribute('font-weight', '900');
+          txt.setAttribute('font-family', 'system-ui, sans-serif');
+          txt.setAttribute('fill', '#2563EB');
+          txt.setAttribute('stroke', '#FFFFFF');
+          txt.setAttribute('stroke-width', '3');
+          txt.setAttribute('paint-order', 'stroke');
+          txt.textContent = numInfo[2];
+          svg.appendChild(txt);
+        }
+      });
+    }
+
+    function playStrokeGuide(guideId, ch) {
+      speakWord(ch);
+      const containerEl = document.getElementById(guideId);
+      if (!containerEl) return;
+      const svg = containerEl.querySelector('svg');
+      if (!svg) return;
+
+      const prevTimers = strokeGuideAnimations.get(guideId);
+      if (prevTimers) prevTimers.forEach(t => clearTimeout(t));
+
+      const paths = Array.from(svg.querySelectorAll('path[data-stroke-len]'));
+      if (!paths.length) return;
+
+      paths.forEach(p => {
+        const len = parseFloat(p.dataset.strokeLen || '0');
+        p.style.transition = 'none';
+        p.style.strokeDasharray = `${len} ${len}`;
+        p.style.strokeDashoffset = `${len}`;
+        p.setAttribute('stroke', '#E4E4E7');
+      });
+
+      const timers = [];
+      let delay = 40;
+      paths.forEach((p, idx) => {
+        const len = parseFloat(p.dataset.strokeLen || '0');
+        const dur = Math.max(280, Math.min(620, Math.round(len * 4.5)));
+        const t1 = setTimeout(() => {
+          p.setAttribute('stroke', '#2563EB');
+          void p.getBoundingClientRect();
+          p.style.transition = `stroke-dashoffset ${dur}ms ease-out`;
+          p.style.strokeDashoffset = '0';
+        }, delay);
+        const t2 = setTimeout(() => {
+          p.setAttribute('stroke', '#27272A');
+          if (idx === paths.length - 1) {
+            paths.forEach(sp => {
+              sp.style.transition = '';
+              sp.style.strokeDasharray = '';
+              sp.style.strokeDashoffset = '';
+            });
+          }
+        }, delay + dur + 80);
+        timers.push(t1, t2);
+        delay += dur + 120;
+      });
+      strokeGuideAnimations.set(guideId, timers);
     }
 
     window.addEventListener('load', () => {
