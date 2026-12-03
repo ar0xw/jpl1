@@ -5,11 +5,15 @@
   style.textContent = `
     #nbFullscreenFab {
       position: fixed;
+      top: auto;
+      left: auto;
       right: 18px;
       bottom: 18px;
       z-index: 950;
       width: 44px;
       height: 44px;
+      padding: 0;
+      margin: 0;
       border-radius: 9px;
       border: 2px solid var(--nb-border, #18181B);
       background-color: var(--nb-surface, #FFFFFF);
@@ -55,7 +59,6 @@
   const fab = document.createElement('button');
   fab.id = 'nbFullscreenFab';
   fab.type = 'button';
-  fab.className = 'no-print';
   fab.setAttribute('aria-label', 'Mode Layar Penuh');
   fab.setAttribute('aria-pressed', 'false');
   fab.title = 'Layar Penuh (Fullscreen)';
