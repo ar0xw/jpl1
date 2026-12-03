@@ -360,6 +360,9 @@
         <button onclick="setCategory('benda')" id="tab_benda" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Kata Benda (244)
         </button>
+        <button onclick="setCategory('benda_1_2')" id="tab_benda_1_2" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+          Kata Benda Hal 1–2 (48)
+        </button>
         <button onclick="setCategory('fav')" id="tab_fav" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Favorit (<span id="favCount">0</span>)
         </button>
@@ -748,8 +751,9 @@
         filteredList = [...publicVocab];
       } else if (currentCategory === 'fav') {
         filteredList = publicVocab.filter(item => favorites.includes(item.id));
-      } else if (currentCategory === 'kerja_1_2') {
-        filteredList = publicVocab.filter(item => item.category === 'kerja').slice(0, 48);
+      } else if (currentCategory === 'kerja_1_2' || currentCategory === 'benda_1_2') {
+        const baseCat = currentCategory === 'kerja_1_2' ? 'kerja' : 'benda';
+        filteredList = publicVocab.filter(item => item.category === baseCat).slice(0, 48);
       } else {
         filteredList = publicVocab.filter(item => item.category === currentCategory);
       }
@@ -1418,10 +1422,11 @@
 
       const params = new URLSearchParams(location.search);
       const rawCat = params.get('cat');
-      const urlCat = rawCat === 'kerja_1-2' ? 'kerja_1_2' : rawCat;
+      const catAlias = { 'kerja_1-2': 'kerja_1_2', 'benda_1-2': 'benda_1_2' };
+      const urlCat = catAlias[rawCat] || rawCat;
       const urlMode = params.get('mode');
       const urlTab = params.get('tab');
-      if (urlCat && ['all', 'sifat', 'kerja', 'kerja_1_2', 'benda', 'fav'].includes(urlCat)) {
+      if (urlCat && ['all', 'sifat', 'kerja', 'kerja_1_2', 'benda', 'benda_1_2', 'fav'].includes(urlCat)) {
         setCategory(urlCat);
       }
       if (urlMode === 'table' || urlMode === 'grid' || urlMode === 'quiz') {
