@@ -396,7 +396,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
             <span id="treasureChestBadge" class="text-xs font-mono font-extrabold px-3 py-1.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">
-              0 / 6 Checkpoint
+              0 / 7 Checkpoint
             </span>
             <button type="button" onclick="openStartingCheckpoint()" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">
               Buka Misi Sekarang
@@ -517,10 +517,29 @@
         ]
       },
       {
-        id: 'stage_kotoba_awal',
+        id: 'stage_angka_menulis',
         num: 3,
+        title: 'Angka, Bilangan & Tata Cara Menulis',
+        target: 'Update 2 Des malam · Posisi aktif',
+        desc: 'Mempelajari angka dasar & kata bilangan bahasa Jepang serta aturan dan urutan penulisan huruf (kakijun).',
+        status: 'active',
+        tasks: [
+          { id: 't_angka_dasar', label: 'Angka dasar 0–10, puluhan, ratusan, ribuan & man', done: true },
+          { id: 't_tata_tulis', label: 'Tata cara & urutan penulisan huruf (kakijun)', done: true },
+          { id: 't_bilangan_satuan', label: 'Kata bilangan & satuan dasar (orang, benda, waktu)', done: false },
+          { id: 't_praktik_tulis', label: 'Latihan tulis & review angka bilangan tanpa romaji', done: false },
+        ],
+        links: [
+          { label: 'Latihan Tulis MLC', href: 'tulis.html', style: 'blue' },
+          { label: 'Kotoba Bilangan (Bab 11)', href: 'imjapan.html?bab=bab_11', style: 'mint' },
+          { label: 'Mengenal Kana', href: 'mengenal-kana.html', style: 'surface' },
+        ]
+      },
+      {
+        id: 'stage_kotoba_awal',
+        num: 4,
         title: 'Kotoba Awal: Kata Kerja & Benda (Masing-Masing 2 Lembar)',
-        target: 'Posisi aktif saat ini (48 Kerja + 48 Benda)',
+        target: '48 Kerja + 48 Benda',
         desc: 'Hafalkan masing-masing 2 lembar pertama (24 kata/lembar): Kata Kerja #1–#48 dan Kata Benda #1–#48 tanpa romaji.',
         status: 'active',
         tasks: [
@@ -538,9 +557,9 @@
       },
       {
         id: 'stage_imj_1',
-        num: 4,
+        num: 5,
         title: 'Kotoba IM Japan: Bab 1 Dulu',
-        target: 'Posisi aktif saat ini (24 kata)',
+        target: '24 kata awal',
         desc: 'Fokus hafalkan Bab 1: Perkenalan & Profesi dari IM Japan Tekisuto beserta uji ingat lewat Tabel Arti Dibalik.',
         status: 'active',
         tasks: [
@@ -556,7 +575,7 @@
       },
       {
         id: 'stage_kotoba_lanjut',
-        num: 5,
+        num: 6,
         title: 'Lanjutan Kotoba Minna no Nihongo',
         target: 'Setelah tahap awal tuntas',
         desc: 'Lanjutkan sisa halaman Kata Kerja (#49–#137), Kata Benda (#49–#244), dan Kata Sifat (71 kata / 3 lembar).',
@@ -573,7 +592,7 @@
       },
       {
         id: 'stage_imj_lanjut',
-        num: 6,
+        num: 7,
         title: 'Lanjutan IM Japan Bab 2–25',
         target: 'Bertahap per Bab (417 kata tersisa)',
         desc: 'Gunakan checklist 25 Bab di bawah untuk melacak hafalan dari Bab 2 hingga Bab 25 sampai selesai.',
@@ -674,11 +693,28 @@
       return activeUsername === 'wan' && activeDigest === OWNER_HASH;
     }
 
+    function syncMissingPresetStages(profile) {
+      if (!profile || !Array.isArray(profile.stages)) return false;
+      let changed = false;
+      if (!profile.stages.some(s => s.id === 'stage_angka_menulis')) {
+        const presetStage = JSON.parse(JSON.stringify(DEFAULT_STAGES.find(s => s.id === 'stage_angka_menulis')));
+        const tesIdx = profile.stages.findIndex(s => s.id === 'stage_tes_kana');
+        const insertAt = tesIdx >= 0 ? tesIdx + 1 : 2;
+        profile.stages.splice(insertAt, 0, presetStage);
+        profile.stages.forEach((st, idx) => { st.num = idx + 1; });
+        changed = true;
+      }
+      return changed;
+    }
+
     function initProfileState() {
       if (isSessionAuthorized()) {
         const profiles = loadAllProfiles();
         if (!profiles.wan) {
           profiles.wan = profiles.one ? { ...profiles.one, name: 'wan' } : createPresetProfile('wan');
+          saveAllProfiles(profiles);
+        }
+        if (syncMissingPresetStages(profiles.wan)) {
           saveAllProfiles(profiles);
         }
         activeData = profiles.wan;
@@ -723,6 +759,9 @@
       const profiles = loadAllProfiles();
       if (!profiles.wan) {
         profiles.wan = profiles.one ? { ...profiles.one, name: 'wan' } : createPresetProfile('wan');
+        saveAllProfiles(profiles);
+      }
+      if (syncMissingPresetStages(profiles.wan)) {
         saveAllProfiles(profiles);
       }
       activeUsername = 'wan';
@@ -942,16 +981,17 @@
       renderCustomTargets(data);
     }
 
-    const CHECKPOINT_SHORT_NAMES = [
-      'Kana 5 Hari',
-      'Tes Kana',
-      '2 Lbr Kerja & Benda',
-      'IM Japan Bab 1',
-      'Kotoba Lanjutan',
-      'Harta Karun Bab 25',
-    ];
+    const CHECKPOINT_SHORT_BY_ID = {
+      stage_kana: 'Kana 5 Hari',
+      stage_tes_kana: 'Tes Kana',
+      stage_angka_menulis: 'Angka & Menulis',
+      stage_kotoba_awal: '2 Lbr Kerja & Benda',
+      stage_imj_1: 'IM Japan Bab 1',
+      stage_kotoba_lanjut: 'Kotoba Lanjutan',
+      stage_imj_lanjut: 'Harta Karun Bab 25',
+    };
 
-    function getCheckpointIconSvg(idx, status, isChest) {
+    function getCheckpointIconSvg(idx, status, isChest, stageId) {
       if (isChest) {
         return `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8zM4 10l2-4h12l2 4M12 10v4m-2 0h4"/></svg>`;
       }
@@ -961,8 +1001,16 @@
       if (status === 'active') {
         return `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z"/></svg>`;
       }
-      const labels = ['あ', '検', '詞', '本', '語', '宝'];
-      return `<span class="font-jp font-black text-lg">${labels[idx] || (idx + 1)}</span>`;
+      const labelsById = {
+        stage_kana: 'あ',
+        stage_tes_kana: '検',
+        stage_angka_menulis: '数',
+        stage_kotoba_awal: '詞',
+        stage_imj_1: '本',
+        stage_kotoba_lanjut: '語',
+        stage_imj_lanjut: '宝',
+      };
+      return `<span class="font-jp font-black text-lg">${labelsById[stageId] || (idx + 1)}</span>`;
     }
 
     function jumpToCheckpointCard(stageId) {
@@ -1076,11 +1124,11 @@
         }
 
         const isSelected = st.id === selectedStageId;
-        const shortTitle = CHECKPOINT_SHORT_NAMES[i] || st.title;
+        const shortTitle = CHECKPOINT_SHORT_BY_ID[st.id] || st.title;
         return `
           <div class="flex flex-col items-center text-center ${offsetClass}">
             <button type="button" onclick="jumpToCheckpointCard('${st.id}')" class="cp-node-btn ${isActive ? 'cp-node-active' : ''} ${isSelected ? 'cp-node-selected' : ''}" style="background-color: ${bg}; color: ${ink};" title="Checkpoint ${st.num}: ${escapeHtml(st.title)}">
-              ${getCheckpointIconSvg(i, st.status, isLast)}
+              ${getCheckpointIconSvg(i, st.status, isLast, st.id)}
             </button>
             <span class="mt-2 text-[10px] font-mono font-extrabold px-2 py-0.5 rounded border" style="background-color: ${pillBg}; color: ${pillInk}; border-color: var(--nb-border);">
               ${statePill}
@@ -1090,11 +1138,12 @@
         `;
       }).join('');
 
+      const lgColsClass = stages.length >= 7 ? 'lg:grid-cols-7' : 'lg:grid-cols-6';
       track.innerHTML = `
         <svg viewBox="0 0 ${stages.length * 200} 96" preserveAspectRatio="none" class="hidden lg:block absolute inset-x-0 top-2 w-full h-[96px] pointer-events-none" aria-hidden="true">
           ${segmentsSvg}
         </svg>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-5 gap-x-3 relative">
+        <div class="grid grid-cols-2 sm:grid-cols-3 ${lgColsClass} gap-y-5 gap-x-3 relative">
           ${nodesHtml}
         </div>
       `;
