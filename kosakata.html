@@ -613,22 +613,17 @@
         </div>
       </div>
 
-      <!-- Kartu Soal Kuis -->
-      <div id="quizCardBox" class="w-full nb-card p-6 flex flex-col items-center text-center">
-        <span class="text-xs font-bold mb-2" style="color: var(--nb-muted);">Tebak Arti Kata Bahasa Jepang:</span>
-        
-        <!-- Gambar Ilustrasi Soal / Space Kosong -->
-        <div class="w-full flex items-center justify-center my-3 min-h-[120px]" id="quizMediaContainer">
-          <img id="quizImg" src="assets/images/sifat/1.webp" alt="Soal" class="max-h-36 max-w-full object-contain rounded bg-white p-1 hidden" />
-          <div id="quizBlankSpace" class="w-full flex flex-col items-center justify-center text-xs font-semibold gap-1 select-none min-h-[120px]"></div>
+      <!-- Kartu Soal Kuis (Tanpa Gambar, Fokus pada Kana) -->
+      <div id="quizCardBox" class="w-full nb-card p-6 sm:p-8 flex flex-col items-center text-center gap-3">
+        <span id="quizCatBadge" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Kata Kerja</span>
+        <span class="text-xs font-bold" style="color: var(--nb-muted);">Tebak Arti Kata Bahasa Jepang:</span>
+
+        <!-- Teks Kana Utama -->
+        <div class="font-jp text-4xl sm:text-5xl font-black tracking-tight py-2" id="quizJpWord">
+          <!-- Kana -->
         </div>
 
-        <!-- Teks Jepang -->
-        <div class="font-jp text-3xl font-black" id="quizJpWord">
-          <!-- Kanji/Kana -->
-        </div>
-
-        <button onclick="playQuizAudio()" class="nb-btn mt-4 px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5" style="background-color: var(--nb-yellow); color: #18181B;">
+        <button onclick="playQuizAudio()" class="nb-btn mt-1 px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5" style="background-color: var(--nb-yellow); color: #18181B;">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
           <span>Dengarkan Suara</span>
         </button>
@@ -703,8 +698,6 @@
         renderCurrentCard();
       } else if (currentView === 'grid') {
         renderGrid();
-      } else if (currentView === 'quiz') {
-        renderQuizQuestion();
       }
     }
 
@@ -1059,20 +1052,12 @@
       quizAnswered = false;
       const q = quizQuestions[currentQuizIndex];
       document.getElementById('quizQuestionNum').textContent = `${currentQuizIndex + 1} / ${quizQuestions.length}`;
-      const quizImgEl = document.getElementById('quizImg');
-      const quizBlankEl = document.getElementById('quizBlankSpace');
-      if (illustrationStyle === 'blank') {
-        if (quizImgEl) quizImgEl.classList.add('hidden');
-        if (quizBlankEl) quizBlankEl.classList.remove('hidden');
-      } else {
-        if (quizImgEl) {
-          quizImgEl.classList.remove('hidden');
-          quizImgEl.onerror = () => { quizImgEl.onerror = null; quizImgEl.src = q.ai_image || q.image; };
-          quizImgEl.src = getActiveImage(q);
-        }
-        if (quizBlankEl) quizBlankEl.classList.add('hidden');
+      const badgeEl = document.getElementById('quizCatBadge');
+      if (badgeEl) {
+        const catLabel = q.category === 'kerja' ? 'Kata Kerja' : (q.category === 'benda' ? 'Kata Benda' : 'Kata Sifat');
+        badgeEl.textContent = `${catLabel} #${q.num || ''}`;
       }
-      document.getElementById('quizJpWord').innerHTML = formatRuby(q);
+      document.getElementById('quizJpWord').textContent = q.kana || q.kanji;
 
       // Buat 4 opsi jawaban (1 benar, 3 salah)
       const wrongPool = VOCAB_DATA.filter(item => item.id !== q.id && item.category !== 'pertanian');
