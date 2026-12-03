@@ -3,6 +3,7 @@
     flashcard: [
       { label: 'Hiragana & Katakana (142)', href: 'kana.html', key: 'kana' },
       { label: 'Kata Kerja Hal 1–2 (48)', href: 'kosakata.html?cat=kerja_1_2' },
+      { label: 'Kata Benda Hal 1–2 (48)', href: 'kosakata.html?cat=benda_1_2' },
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
       { label: 'IM Japan Bab 1–25 (441)', href: 'imjapan.html', key: 'imjapan' },
       { label: 'Pusat Flashcard →', href: 'flashcard.html', key: 'flashcard', footerCta: true },
