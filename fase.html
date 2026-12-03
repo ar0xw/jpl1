@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Materi Fase Belajar · Roadmap JFT-Basic</title>
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Archivo"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --nb-bg: #F0F2F5;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #E4E7EC;
+      --nb-ink: #18181B;
+      --nb-border: #18181B;
+      --nb-muted: #52525B;
+      --nb-shadow: #18181B;
+      --nb-yellow: #FEF08A;
+      --nb-yellow-ink: #18181B;
+      --nb-blue: #2563EB;
+      --nb-accent-text: #1D4ED8;
+      --nb-blue-soft: #DBEAFE;
+      --nb-blue-ink: #1E3A8A;
+      --nb-mint: #BBF7D0;
+      --nb-mint-ink: #14532D;
+      --nb-lilac: #E9D5FF;
+      --nb-lilac-ink: #581C87;
+      --nb-coral: #FECACA;
+      --nb-coral-ink: #991B1B;
+    }
+
+    html.dark {
+      --nb-bg: #111215;
+      --nb-surface: #1B1D22;
+      --nb-surface-alt: #262930;
+      --nb-ink: #F1F2F4;
+      --nb-border: #3B404A;
+      --nb-muted: #9CA3AF;
+      --nb-shadow: #060709;
+      --nb-yellow: #3B3010;
+      --nb-yellow-ink: #FDE047;
+      --nb-blue: #2563EB;
+      --nb-accent-text: #93C5FD;
+      --nb-blue-soft: #172554;
+      --nb-blue-ink: #93C5FD;
+      --nb-mint: #123222;
+      --nb-mint-ink: #86EFAC;
+      --nb-lilac: #2E1065;
+      --nb-lilac-ink: #D8B4FE;
+      --nb-coral: #450A0A;
+      --nb-coral-ink: #FCA5A5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Archivo', sans-serif;
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
+    }
+
+    h1 { font-size: 1.5rem; line-height: 1.2; font-weight: 800; }
+    h2 { font-size: 1.25rem; line-height: 1.3; font-weight: 800; }
+
+    .nb-card {
+      background-color: var(--nb-surface);
+      border: 2px solid var(--nb-border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-card-sm {
+      background-color: var(--nb-surface);
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+    }
+
+    .nb-btn {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    .nb-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--nb-shadow);
+    }
+
+    .fase-row {
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .fase-row:hover {
+      background-color: var(--nb-surface-alt);
+    }
+
+    .fase-row.is-selected {
+      background-color: var(--nb-blue-soft);
+    }
+
+    .fase-card {
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.14s ease;
+    }
+
+    .fase-card:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .fase-card.is-selected {
+      border-color: var(--nb-blue);
+      box-shadow: 3px 3px 0 var(--nb-blue);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="border-b-2 px-3 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="roadmap.html" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Roadmap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="index.html" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Beranda (Home)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></svg>
+        </a>
+        <div id="faseHeaderIcon" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg border-[1.5px] flex items-center justify-center font-mono font-black text-sm sm:text-base shrink-0" style="background-color: var(--nb-mint); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-mint-ink);">
+          F1
+        </div>
+        <div class="min-w-0">
+          <h1 id="faseHeaderTitle" class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight truncate">Materi Fase Belajar</h1>
+          <p id="faseHeaderSub" class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Roadmap 25 Bab &middot; JFT-Basic (A2)</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap max-w-full">
+        <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <div data-nav-root="roadmap" class="flex items-center gap-1.5 sm:gap-2 flex-wrap max-w-full"></div>
+      </nav>
+    </div>
+  </header>
+  <script src="data/nav-menu.js"></script>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 space-y-6">
+
+    <!-- NAVIGASI ANTAR FASE -->
+    <section class="flex flex-wrap items-center justify-between gap-3">
+      <div id="faseTabStrip" class="flex flex-wrap items-center gap-2"></div>
+      <a href="roadmap.html" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+        &larr; Daftar 4 Fase
+      </a>
+    </section>
+
+    <!-- KONTEN MATERI FASE -->
+    <section id="faseDetailPanel" class="nb-card space-y-5"></section>
+
+    <!-- NAVIGASI PREV / NEXT FASE -->
+    <section id="faseBottomNav" class="flex flex-wrap items-center justify-between gap-3"></section>
+
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const parsedFase = parseInt(params.get('fase') || '1', 10);
+    let activeFase = [1, 2, 3, 4].includes(parsedFase) ? parsedFase : 1;
+    let fase1SubTab = 'angka';
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function speakJp(text) {
+      if (!text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ja-JP';
+        u.rate = 0.88;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    const FASE_DATA = {
+      1: {
+        num: 1,
+        title: 'Fase 1: Pondasi & Kalimat Dasar',
+        babRange: 'Fondasi + Bab 1 – 5',
+        badgeBg: 'var(--nb-mint)',
+        badgeInk: 'var(--nb-mint-ink)',
+        summary: 'Mencakup materi dasar yang sudah kamu lewati (Kana, Angka & Bilangan, Tata Cara Menulis) serta tata bahasa inti Bab 1–5 Minna no Nihongo I.',
+        hasFoundation: true,
+        babs: [
+          {
+            bab: 1,
+            title: 'Perkenalan, Profesi & Asal',
+            pattern: '[A] は [B] です / じゃありません / ～か',
+            points: 'Partikel は (topik), も (juga), の (kepemilikan/asal instansi), ～さん (panggilan hormat).',
+            exampleJp: 'わたしは エンジニアです。カリナさんは がくせいじゃありません。',
+            exampleId: 'Saya insinyur. Karina bukan pelajar.',
+            speak: 'わたしはエンジニアです。カリナさんはがくせいじゃありません。'
+          },
+          {
+            bab: 2,
+            title: 'Kata Tunjuk Benda (Kore / Sore / Are)',
+            pattern: 'これ・それ・あれ は ～です / この・その・あの + [KB]',
+            points: 'これ (dekat pembicara), それ (dekat lawan bicara), あれ (jauh dari keduanya). そうです / ちがいます.',
+            exampleJp: 'これは にほんごの ほんです。その かばんは わたしのです。',
+            exampleId: 'Ini buku bahasa Jepang. Tas itu milik saya.',
+            speak: 'これはにほんごのほんです。そのかばんはわたしのです。'
+          },
+          {
+            bab: 3,
+            title: 'Kata Tunjuk Tempat & Menanyakan Harga',
+            pattern: 'ここ・そこ・あそこ / いくらですか',
+            points: 'Menunjuk lokasi & arah sopan (こちら/そちら/あちら), menanyakan asal negara/perusahaan, dan harga barang.',
+            exampleJp: 'トイレは あそこです。この とけいは いくらですか。',
+            exampleId: 'Toilet ada di sana. Jam tangan ini harganya berapa?',
+            speak: 'トイレはあそこです。このとけいはいくらですか。'
+          },
+          {
+            bab: 4,
+            title: 'Jam, Hari & Perubahan Masa Kata Kerja',
+            pattern: 'いま ～じ ～ふんです / ～ます・～ません・～ました',
+            points: 'Waktu ～時・～分, hari ～曜日, rentang waktu ～から ～まで, dan bentuk positif/negatif/lampau kata kerja.',
+            exampleJp: 'まいあさ 6じに おきます。きのう べんきょうしました。',
+            exampleId: 'Setiap pagi bangun jam 6. Kemarin sudah belajar.',
+            speak: 'まいあさろくじにおきます。きのうべんきょうしました。'
+          },
+          {
+            bab: 5,
+            title: 'Perpindahan Tempat, Transportasi & Kalender',
+            pattern: '[Tempat] へ いきます・きます・かえります',
+            points: 'Partikel へ (arah tujuan), で (naik kendaraan), と (bersama orang), serta tanggal & bulan (～月 ～日).',
+            exampleJp: 'でんしゃで とうきょうへ いきます。ともだちと かえります。',
+            exampleId: 'Pergi ke Tokyo naik kereta. Pulang bersama teman.',
+            speak: 'でんしゃでとうきょうへいきます。ともだちとかえります。'
+          }
+        ],
+        links: [
+          { label: 'Mengenal Kana', href: 'mengenal-kana.html', style: 'mint' },
+          { label: 'Cetak Tulis MLC (Panah)', href: 'tulis.html', style: 'surface' },
+          { label: 'Kotoba Bab 1–5', href: 'imjapan.html?bab=bab_1', style: 'blue' }
+        ]
+      },
+      2: {
+        num: 2,
+        title: 'Fase 2: Kata Kerja & Kata Sifat',
+        babRange: 'Bab 6 – 13',
+        badgeBg: 'var(--nb-blue-soft)',
+        badgeInk: 'var(--nb-blue-ink)',
+        summary: 'Memperluas struktur kalimat dengan partikel objek & tempat, kata sifat-i / sifat-na, keberadaan benda/orang, kata bilangan, perbandingan, dan keinginan.',
+        babs: [
+          {
+            bab: 6,
+            title: 'Objek Kata Kerja & Ajakan',
+            pattern: '[Objek] を [KK] / [Tempat] で [KK] / ～ませんか・～ましょう',
+            points: 'Partikel を menandai objek langsung, で menandai tempat dilakukannya aksi. Mengajak dengan ～ませんか / ～ましょう.',
+            exampleJp: 'しょくどうで ひるごはんを たべます。いっしょに いきませんか。',
+            exampleId: 'Makan siang di kantin. Mau pergi bersama?',
+            speak: 'しょくどうでひるごはんをたべます。いっしょにいきませんか。'
+          },
+          {
+            bab: 7,
+            title: 'Alat, Memberi & Menerima',
+            pattern: '[Alat/Bahasa] で ～ます / あげます・もらいます・くれます',
+            points: 'Partikel で untuk alat atau bahasa. Arah pemberian: に (dari/kepada) + あげます (memberi) vs もらいます (menerima).',
+            exampleJp: 'はしで ごはんを たべます。たなかさんに ほんを もらいました。',
+            exampleId: 'Makan nasi pakai sumpit. Saya menerima buku dari Tanaka.',
+            speak: 'はしでごはんをたべます。たなかさんにほんをもらいました。'
+          },
+          {
+            bab: 8,
+            title: 'Kata Sifat-i & Kata Sifat-na',
+            pattern: '[KS-i] い → くないです / [KS-na] → じゃありません',
+            points: 'Kata sifat-i berakhiran ～い (kecuali きれい, ゆうめい yang sifat-na!). Saat menerangkan benda: KS-na + な + KB.',
+            exampleJp: 'ふじさんは とても きれいで、ゆうめいな やまです。',
+            exampleId: 'Gunung Fuji adalah gunung yang sangat indah dan terkenal.',
+            speak: 'ふじさんはとてもきれいで、ゆうめいなやまです。'
+          },
+          {
+            bab: 9,
+            title: 'Kesukaan, Kemampuan & Alasan',
+            pattern: '～が すき・じょうず・わかります・あります / ～から',
+            points: 'Kata sifat suka/bisa/mahir dan kata kerja mengerti/punya memakai partikel が. Menyatakan alasan pakai ～から.',
+            exampleJp: 'じかんが ありませんから、タクシーで いきます。',
+            exampleId: 'Karena tidak ada waktu, saya naik taksi.',
+            speak: 'じかんがありませんから、タクシーでいきます。'
+          },
+          {
+            bab: 10,
+            title: 'Keberadaan & Posisi Benda',
+            pattern: '[Makhluk] が います / [Benda] が あります / うえ・した・なか',
+            points: 'います untuk manusia & hewan, あります untuk benda mati & tumbuhan. Menyatakan posisi relatif di tempat.',
+            exampleJp: 'つくえの うえに かぎが あります。にわに いぬが います。',
+            exampleId: 'Di atas meja ada kunci. Di halaman ada anjing.',
+            speak: 'つくえのうえにかぎがあります。にわにいぬがいます。'
+          },
+          {
+            bab: 11,
+            title: 'Kata Bilangan, Satuan & Durasi Waktu',
+            pattern: '～つ・～にん・～まい・～ほん / ～じかん・～しゅうかん',
+            points: 'Menggunakan kata bilangan tanpa partikel langsung sebelum kata kerja. Durasi waktu dan frekuensi (1週間に 2回).',
+            exampleJp: 'りんごを みっつ 買いました。にほんごを 1かげつ べんきょうしました。',
+            exampleId: 'Membeli 3 buah apel. Belajar bahasa Jepang selama 1 bulan.',
+            speak: 'りんごをみっつかいました。にほんごをいっかげつべんきょうしました。'
+          },
+          {
+            bab: 12,
+            title: 'Lampau Kata Sifat & Perbandingan',
+            pattern: '～かったです / A は B より ～です / いちばん ～',
+            points: 'Konjugasi lampau kata sifat-i (～かった), sifat-na (～でした). Membandingkan 2 hal (より, どちらが) & superlatif (いちばん).',
+            exampleJp: 'きのうは あつかったです。ひこうきは でんしゃより はやいです。',
+            exampleId: 'Kemarin panas. Pesawat lebih cepat daripada kereta.',
+            speak: 'きのうはあつかったです。ひこうきはでんしゃよりはやいです。'
+          },
+          {
+            bab: 13,
+            title: 'Kalimat Keinginan & Tujuan Pergi',
+            pattern: '～が ほしいです / ～たいです / [KK-masu] に いきます',
+            points: 'ほしい untuk menginginkan benda, [KK-masu tanpa masu] + たい untuk ingin melakukan aksi. ～に いきます untuk tujuan.',
+            exampleJp: 'あたらしい くつが ほしいです。スーパーへ かいものに いきます。',
+            exampleId: 'Saya ingin sepatu baru. Saya pergi ke supermarket untuk belanja.',
+            speak: 'あたらしいくつがほしいです。スーパーへかいものにいきます。'
+          }
+        ],
+        links: [
+          { label: 'Latihan Kata Sifat', href: 'kosakata.html?cat=sifat', style: 'yellow' },
+          { label: 'Kotoba Bilangan (Bab 11)', href: 'imjapan.html?bab=bab_11', style: 'mint' },
+          { label: 'Kotoba Bab 6–13', href: 'imjapan.html?bab=bab_6', style: 'blue' }
+        ]
+      },
+      3: {
+        num: 3,
+        title: 'Fase 3: Perubahan Bentuk Kata Kerja',
+        babRange: 'Bab 14 – 20',
+        badgeBg: 'var(--nb-yellow)',
+        badgeInk: 'var(--nb-yellow-ink)',
+        summary: 'Fase paling krusial untuk lulus JFT-Basic: menguasai pengelompokan kata kerja (Golongan I, II, III) serta perubahan ke Bentuk-Te, Bentuk-Nai, Bentuk Kamus, Bentuk-Ta, dan Kasual.',
+        hasVerbTable: true,
+        babs: [
+          {
+            bab: 14,
+            title: 'Bentuk-Te (1): Perintah Halus & Sedang Terjadi',
+            pattern: '～てください / ～ています / ～ましょうか',
+            points: 'Meminta tolong dengan sopan (～てください), aktivitas yang sedang berlangsung (～ています), dan menawarkan bantuan (～ましょうか).',
+            exampleJp: 'ここに なまえを かいてください。いま あめが ふっています。',
+            exampleId: 'Tolong tulis nama di sini. Sekarang sedang turun hujan.',
+            speak: 'ここになまえをかいてください。いまあめがふっています。'
+          },
+          {
+            bab: 15,
+            title: 'Bentuk-Te (2): Izin, Larangan & Status',
+            pattern: '～ても いいですか / ～ては いけません / ～ています',
+            points: 'Meminta izin (～てもいいですか), menyatakan larangan/aturan (～てはいけません), serta kondisi menetap (tinggal/bekerja/menikah).',
+            exampleJp: 'ここで しゃしんを とっても いいですか。いいえ、とっては いけません。',
+            exampleId: 'Bolehkah foto di sini? Tidak, dilarang memfoto.',
+            speak: 'ここでしゃしんをとってもいいですか。いいえ、とってはいけません。'
+          },
+          {
+            bab: 16,
+            title: 'Bentuk-Te (3): Urutan Aksi & Menghubungkan Kalimat',
+            pattern: '～て、～て、～ます / ～てから / KS-i ～くて・KS-na ～で',
+            points: 'Menyambung beberapa kata kerja berurutan, menyatakan "setelah" (～てから), dan menyambung kata sifat.',
+            exampleJp: 'あさ おきて、かおを あらってから、あさごはんを たべます。',
+            exampleId: 'Pagi bangun, setelah cuci muka, lalu makan sarapan.',
+            speak: 'あさおきて、かおをあらってから、あさごはんをたべます。'
+          },
+          {
+            bab: 17,
+            title: 'Bentuk-Nai: Larangan, Kewajiban & Tidak Perlu',
+            pattern: '～ないでください / ～なければなりません / ～なくてもいいです',
+            points: 'Bentuk negatif kasual (～ない) dipakai untuk meminta "jangan lakukan", "harus melakukan", dan "tidak harus".',
+            exampleJp: 'しゃしんを とらないでください。くすりを のまなければなりません。',
+            exampleId: 'Tolong jangan memfoto. Harus minum obat.',
+            speak: 'しゃしんをとらないでください。くすりをのまなければなりません。'
+          },
+          {
+            bab: 18,
+            title: 'Bentuk Kamus (Jishokei): Bisa, Hobi & Sebelum',
+            pattern: '～ことが できます / しゅみは ～ことです / ～まえに',
+            points: 'Mengubah kata kerja ke bentuk dasar kamus (う-ending) untuk menyatakan kemampuan, hobi, dan urutan "sebelum".',
+            exampleJp: 'にほんごを はなすことが できます。ねる まえに はを みがきます。',
+            exampleId: 'Bisa berbicara bahasa Jepang. Menggosok gigi sebelum tidur.',
+            speak: 'にほんごをはなすことができます。ねるまえにはをみがきます。'
+          },
+          {
+            bab: 19,
+            title: 'Bentuk-Ta: Pengalaman & Aktivitas Acak',
+            pattern: '～たことが あります / ～たり ～たりします / ～くなります',
+            points: 'Bentuk lampau kasual (aturan sama seperti Bentuk-Te, ganti て→た, で→だ) untuk pengalaman "pernah" & contoh aktivitas.',
+            exampleJp: 'にほんへ いったことが あります。にちようびは ほんを よんだり します。',
+            exampleId: 'Pernah pergi ke Jepang. Hari Minggu baca buku dan sebagainya.',
+            speak: 'にほんへいったことがあります。にちようびはほんをよんだりします。'
+          },
+          {
+            bab: 20,
+            title: 'Bentuk Biasa / Kasual (Futsuukei)',
+            pattern: '～ます → Kamus / ～ました → た / ～です → だ',
+            points: 'Mengubah bentuk sopan (teineikei) menjadi bahasa santai untuk bicara dengan teman dekat dan fondasi kalimat kompleks Bab 21+.',
+            exampleJp: 'あした とうきょうへ いく？ うん、いくよ。ひま？ ううん、ひまじゃない。',
+            exampleId: 'Besok pergi ke Tokyo? Ya, pergi. Senggang? Enggak, lagi sibuk.',
+            speak: 'あしたとうきょうへいく？うん、いくよ。'
+          }
+        ],
+        links: [
+          { label: 'Kotoba Bab 14 (Bentuk-Te)', href: 'imjapan.html?bab=bab_14', style: 'yellow' },
+          { label: 'Kotoba Bab 17 (Bentuk-Nai)', href: 'imjapan.html?bab=bab_17', style: 'surface' },
+          { label: 'Kotoba Bab 20 (Kasual)', href: 'imjapan.html?bab=bab_20', style: 'blue' }
+        ]
+      },
+      4: {
+        num: 4,
+        title: 'Fase 4: Kalimat Kompleks & Kasual',
+        babRange: 'Bab 21 – 25',
+        badgeBg: 'var(--nb-lilac)',
+        badgeInk: 'var(--nb-lilac-ink)',
+        summary: 'Menggabungkan bentuk biasa (futsuukei) dan bentuk-Te/Ta ke dalam kalimat pendapat, kutipan, modifikasi kata benda, kondisi, bantuan, dan pengandaian siap uji JFT-Basic.',
+        babs: [
+          {
+            bab: 21,
+            title: 'Menyatakan Pendapat, Kutipan & Dugaan',
+            pattern: '[Kalimat Biasa] と おもいます / と いいました / ～でしょう？',
+            points: 'Menyampaikan opini ("saya rasa..."), mengutip ucapan orang ("dia bilang..."), dan meminta persetujuan ("kan?").',
+            exampleJp: 'あした あめが ふると おもいます。ミラーさんは 来ないと いいました。',
+            exampleId: 'Saya rasa besok akan turun hujan. Tuan Miller bilang tidak datang.',
+            speak: 'あしたあめがふるとおもいます。'
+          },
+          {
+            bab: 22,
+            title: 'Modifikasi Kata Benda dengan Anak Kalimat',
+            pattern: '[Kalimat Biasa] + [Kata Benda]',
+            points: 'Menerangkan benda dengan kalimat utuh di depannya (tanpa kata sambung "yang"). Subjek anak kalimat memakai partikel が.',
+            exampleJp: 'きのう わたしが かった ほんは これです。あそこに いる ひとは だれですか。',
+            exampleId: 'Buku yang saya beli kemarin adalah ini. Orang yang ada di sana siapa?',
+            speak: 'きのうわたしがかったほんはこれです。'
+          },
+          {
+            bab: 23,
+            title: 'Waktu (~Toki) & Kondisi Otomatis (~To)',
+            pattern: '～とき / [KK-kamus / KK-nai] と、[Hasil Otomatis]',
+            points: '～とき ("ketika/saat", bedakan kamus vs -ta sebelum とき). ～と dipakai untuk petunjuk arah, tombol mesin, & hukum alam.',
+            exampleJp: 'この ボタンを おすと、おつりが でます。ひまな とき、アニメを みます。',
+            exampleId: 'Kalau menekan tombol ini, uang kembalian keluar. Saat senggang, nonton anime.',
+            speak: 'このボタンをおすと、おつりがでます。'
+          },
+          {
+            bab: 24,
+            title: 'Memberi & Menerima Bantuan (~Te Kuremasu)',
+            pattern: '～てあげます / ～てもらいます / ～てくれます',
+            points: 'Sangat sering muncul di listening JFT-Basic! くれます khusus saat orang lain melakukan kebaikan untuk saya/keluarga saya.',
+            exampleJp: 'せんせいが にほんごを おしえて くれました。ともだちに てつだって もらいました。',
+            exampleId: 'Guru mengajari bahasa Jepang (kepada saya). Saya dibantu oleh teman.',
+            speak: 'せんせいがにほんごをおしえてくれました。'
+          },
+          {
+            bab: 25,
+            title: 'Pengandaian (~Tara) & Walaupun (~Temo)',
+            pattern: '[Bentuk-Ta] ら (Kalau/Setelah) / [Bentuk-Te] も (Meskipun)',
+            points: '～たら untuk syarat/kalau/sesudah terjadi. ～ても untuk konsesi ("meskipun/walaupun hujan tetap pergi").',
+            exampleJp: 'じかんが あったら、えいがを みに いきます。あめが ふっても、いきます。',
+            exampleId: 'Kalau ada waktu, saya pergi nonton film. Meskipun turun hujan, tetap pergi.',
+            speak: 'じかんがあったら、えいがをみにいきます。あめがふっても、いきます。'
+          }
+        ],
+        links: [
+          { label: 'Kotoba Bab 21–25', href: 'imjapan.html?bab=bab_21', style: 'blue' },
+          { label: 'Kotoba Bab 24', href: 'imjapan.html?bab=bab_24', style: 'mint' },
+          { label: 'Buka Progress & Profil', href: 'progress.html', style: 'yellow' }
+        ]
+      }
+    };
+
+    function renderFaseFoundationHtml() {
+      const tabs = [
+        { id: 'angka', label: 'Angka 0–99 & Ratusan–Man' },
+        { id: 'bilangan', label: 'Kata Bilangan & Satuan' },
+        { id: 'kakijun', label: 'Tata Cara Menulis (Kakijun)' }
+      ];
+
+      let tabContent = '';
+      if (fase1SubTab === 'angka') {
+        const nums = [
+          ['0', 'れい / ゼロ', 'ゼロ'], ['1', 'いち', 'いち'], ['2', 'に', 'に'], ['3', 'さん', 'さん'],
+          ['4', 'よん / し ★', 'よん'], ['5', 'ご', 'ご'], ['6', 'ろく', 'ろく'], ['7', 'なな / しち ★', 'なな'],
+          ['8', 'はち', 'はち'], ['9', 'きゅう / く ★', 'きゅう'], ['10', 'じゅう', 'じゅう'],
+          ['100', 'ひゃく', 'ひゃく'], ['300 ★', 'さんびゃく', 'さんびゃく'], ['600 ★', 'ろっぴゃく', 'ろっぴゃく'],
+          ['800 ★', 'はっぴゃく', 'はっぴゃく'], ['1.000', 'せん', 'せん'], ['3.000 ★', 'さんぜん', 'さんぜん'],
+          ['8.000 ★', 'はっせん', 'はっせん'], ['10.000 ★', 'いちまん', 'いちまん'], ['25.000', 'にまんごせん', 'にまんごせん']
+        ];
+        tabContent = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2">
+            ${nums.map(([n, k, sp]) => `
+              <button type="button" data-speak="${escapeHtml(sp)}" onclick="speakJp(this.dataset.speak)" class="text-left p-2 rounded-lg border-[1.5px] cursor-pointer" style="background-color: ${n.includes('★') ? 'var(--nb-yellow)' : 'var(--nb-surface)'}; border-color: var(--nb-border); color: ${n.includes('★') ? 'var(--nb-yellow-ink)' : 'var(--nb-ink)'};" title="Klik dengar suara">
+                <div class="text-[11px] font-mono font-extrabold opacity-80">${escapeHtml(n)}</div>
+                <div class="font-jp text-sm font-black mt-0.5">${escapeHtml(k)}</div>
+              </button>
+            `).join('')}
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Tanda ★ adalah bacaan khusus/perubahan bunyi. Bahasa Jepang mengelompokkan angka besar per <strong>4 digit</strong> (<span class="font-jp">万 / man</span> = 10.000).</p>
+        `;
+      } else if (fase1SubTab === 'bilangan') {
+        const counters = [
+          ['Benda Umum (〜つ)', '1 ひとつ · 2 ふたつ · 3 みっつ · 4 よっつ · 5 いつつ · 6 むっつ · 7 ななつ · 8 やっつ · 9 ここのつ · 10 とお', 'ひとつ、ふたつ、みっつ'],
+          ['Orang (〜人)', '★ 1 ひとり · ★ 2 ふたり · 3 さんにん · ★ 4 よにん · 5 ごにん · ? なんにん', 'ひとり、ふたり、さんにん、よにん'],
+          ['Benda Panjang (〜本)', '★ 1 いっぽん · 2 にほん · ★ 3 さんぼん · 4 よんほん · ★ 6 ろっぽん · ★ 8 はっぽん · ★ 10 じゅっぽん', 'いっぽん、にほん、さんぼん'],
+          ['Jam & Menit (〜時・〜分)', 'Jam ★ 4時 よじ · 7時 しちじ · 9時 くじ | Menit ★ 1分 いっぷん · 3分 さんぷん · 6分 ろっぷん · 10分 じゅっぷん', 'よじ、しちじ、くじ'],
+          ['Benda Tipis (〜枚) & Usia (〜歳)', '1 いちまい, 2 にまい (reguler) | Usia: ★ 1 いっさい, ★ 8 はっさい, ★ 20 はたち (hatachi)', 'いちまい、にまい、はたち'],
+          ['Harga (〜円)', '100円 ひゃくえん · 300円 さんびゃくえん · ★ 4円 よえん · 1.000円 せんえん · ? いくら', 'ひゃくえん、せんえん']
+        ];
+        tabContent = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${counters.map(([t, desc, sp]) => `
+              <button type="button" data-speak="${escapeHtml(sp)}" onclick="speakJp(this.dataset.speak)" class="text-left p-2.5 rounded-lg border-[1.5px] cursor-pointer space-y-1" style="background-color: var(--nb-surface); border-color: var(--nb-border); color: var(--nb-ink);">
+                <div class="text-xs font-extrabold" style="color: var(--nb-accent-text);">${escapeHtml(t)}</div>
+                <div class="text-xs font-jp leading-relaxed">${escapeHtml(desc)}</div>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        const rules = [
+          ['1. Atas ke Bawah (上から下へ)', '三・あ・え', 'Garis bagian atas ditulis lebih dulu sebelum bagian bawah.'],
+          ['2. Kiri ke Kanan (左から右へ)', '川・い・り', 'Elemen di kiri ditulis lebih dulu daripada kanan.'],
+          ['3. Mendatar sebelum Tegak (横が先)', '十・七・木', 'Pada persilangan (+), garis horizontal ditarik dulu lalu vertikal.'],
+          ['4. Tengah dulu jika Simetris', '小・水・山', 'Garis tengah ditulis lebih dulu sebelum sisi kiri dan kanan.'],
+          ['5. Bingkai Luar dulu, Tutup Terakhir', '日・口・国', 'Tulis sisi kiri & atas-kanan, isi tengahnya, baru tutup garis bawah.'],
+          ['6. Miring Kiri sebelum Miring Kanan', '人・大・文', 'Coretan miring ke kiri (ノ) ditarik sebelum miring ke kanan (ヽ).']
+        ];
+        tabContent = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${rules.map(([t, ex, d]) => `
+              <div class="p-2.5 rounded-lg border-[1.5px] space-y-1" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold">${escapeHtml(t)}</span>
+                  <span class="font-jp text-xs font-black px-1.5 py-0.5 rounded border" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink); border-color: var(--nb-border);">${escapeHtml(ex)}</span>
+                </div>
+                <p class="text-xs" style="color: var(--nb-muted);">${escapeHtml(d)}</p>
+              </div>
+            `).join('')}
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);"><strong>3 Ujung Coretan:</strong> <strong>Tome</strong> (とめ · berhenti mantap), <strong>Hane</strong> (はね · kait kecil), dan <strong>Harai</strong> (はらい · sapuan meruncing). Cek arah panah vektor langsung di <a href="tulis.html" class="underline font-bold" style="color: var(--nb-accent-text);">Lembar Kerja Menulis</a>.</p>
+        `;
+      }
+
+      return `
+        <div class="p-3.5 sm:p-4 rounded-xl border-2 space-y-3" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono font-extrabold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Sudah Dipelajari ✓</span>
+              <h3 class="text-sm sm:text-base font-extrabold">Materi Dasar: Kana, Angka/Bilangan &amp; Tata Cara Menulis</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <a href="mengenal-kana.html" class="nb-btn px-2.5 py-1 text-[11px] font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">Tabel Kana</a>
+              <a href="kana.html" class="nb-btn px-2.5 py-1 text-[11px] font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">Flashcard Kana</a>
+              <a href="tulis.html" class="nb-btn px-2.5 py-1 text-[11px] font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Panah Tulis A4</a>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${tabs.map(t => `
+              <button type="button" onclick="setFase1SubTab('${t.id}')" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: ${fase1SubTab === t.id ? 'var(--nb-blue)' : 'var(--nb-surface)'}; color: ${fase1SubTab === t.id ? '#FFFFFF' : 'var(--nb-ink)'};">
+                ${escapeHtml(t.label)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-2.5">${tabContent}</div>
+        </div>
+      `;
+    }
+
+    function renderVerbConjugationBox() {
+      return `
+        <div class="p-3.5 rounded-xl border-2 space-y-2.5" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono font-extrabold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Ringkasan Konjugasi Inti</span>
+            <span class="text-xs font-bold" style="color: var(--nb-muted);">Pola dasar perubahan 3 golongan kata kerja</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-lg border-[1.5px] space-y-1" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+              <div class="font-extrabold" style="color: var(--nb-accent-text);">Golongan I (Godan · bunyi -i + ます)</div>
+              <div class="font-jp leading-relaxed">
+                &bull; い・ち・り &rarr; って (<span class="opacity-80">かいます → かって</span>)<br/>
+                &bull; み・び・に &rarr; んで (<span class="opacity-80">のみます → のんで</span>)<br/>
+                &bull; き &rarr; いて / ぎ &rarr; いで / し &rarr; して<br/>
+                &bull; Pengecualian: <span class="font-bold">いきます &rarr; いって</span>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-lg border-[1.5px] space-y-1" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+              <div class="font-extrabold" style="color: var(--nb-accent-text);">Golongan II (Ichidan · bunyi -e + ます)</div>
+              <div class="font-jp leading-relaxed">
+                &bull; Coret ます langsung ganti akhiran:<br/>
+                &bull; たべます &rarr; たべて / たべない / たべる / たべた<br/>
+                &bull; Khusus -i di Gol II: みます, おきます, います, あびます, かります, できます
+              </div>
+            </div>
+            <div class="p-2.5 rounded-lg border-[1.5px] space-y-1" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+              <div class="font-extrabold" style="color: var(--nb-accent-text);">Golongan III (Tidak Beraturan)</div>
+              <div class="font-jp leading-relaxed">
+                &bull; します &rarr; して / しない / する / した<br/>
+                &bull; きます &rarr; きて / こない / くる / きた<br/>
+                &bull; Termasuk KK kata benda + します (べんきょうします, かいものします)
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setFase1SubTab(tabId) {
+      fase1SubTab = tabId;
+      renderFasePage();
+    }
+
+    function switchFase(num) {
+      if (!FASE_DATA[num]) return;
+      activeFase = num;
+      const nextUrl = `${location.pathname}?fase=${num}`;
+      history.replaceState(null, '', nextUrl);
+      renderFasePage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderFasePage() {
+      const d = FASE_DATA[activeFase] || FASE_DATA[1];
+      document.title = `${d.title} · Roadmap JFT-Basic`;
+
+      const iconEl = document.getElementById('faseHeaderIcon');
+      if (iconEl) {
+        iconEl.textContent = `F${d.num}`;
+        iconEl.style.backgroundColor = d.badgeBg;
+        iconEl.style.color = d.badgeInk;
+      }
+      const titleEl = document.getElementById('faseHeaderTitle');
+      if (titleEl) titleEl.textContent = d.title;
+      const subEl = document.getElementById('faseHeaderSub');
+      if (subEl) subEl.textContent = `${d.babRange} · Panduan Belajar JFT-Basic`;
+
+      const strip = document.getElementById('faseTabStrip');
+      if (strip) {
+        strip.innerHTML = [1, 2, 3, 4].map(n => {
+          const item = FASE_DATA[n];
+          const isSel = n === activeFase;
+          return `
+            <button type="button" onclick="switchFase(${n})" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: ${isSel ? 'var(--nb-blue)' : 'var(--nb-surface)'}; color: ${isSel ? '#FFFFFF' : 'var(--nb-ink)'};">
+              Fase ${n} (${escapeHtml(item.babRange.replace('Fondasi + ', ''))})
+            </button>
+          `;
+        }).join('');
+      }
+
+      const babsHtml = d.babs.map(item => `
+        <article class="p-3.5 rounded-xl border-[1.5px] space-y-2" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono font-extrabold px-2 py-0.5 rounded border" style="background-color: ${d.badgeBg}; color: ${d.badgeInk}; border-color: var(--nb-border);">Bab ${item.bab}</span>
+              <h4 class="text-sm sm:text-base font-extrabold">${escapeHtml(item.title)}</h4>
+            </div>
+            <a href="imjapan.html?bab=bab_${item.bab}" class="nb-btn px-2.5 py-1 text-[11px] font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">Latihan Kotoba Bab ${item.bab} &rarr;</a>
+          </div>
+
+          <div class="px-2.5 py-1.5 rounded border text-xs font-jp font-bold" style="background-color: var(--nb-surface); border-color: var(--nb-border); color: var(--nb-accent-text);">
+            Pola: ${escapeHtml(item.pattern)}
+          </div>
+
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">${escapeHtml(item.points)}</p>
+
+          <button type="button" data-speak="${escapeHtml(item.speak)}" onclick="speakJp(this.dataset.speak)" class="w-full text-left p-2.5 rounded-lg border flex items-center justify-between gap-2 cursor-pointer" style="background-color: var(--nb-surface); border-color: var(--nb-border);" title="Klik untuk dengarkan contoh kalimat">
+            <div>
+              <div class="font-jp text-xs sm:text-sm font-bold">${escapeHtml(item.exampleJp)}</div>
+              <div class="text-xs mt-0.5" style="color: var(--nb-muted);">${escapeHtml(item.exampleId)}</div>
+            </div>
+            <span class="nb-btn w-7 h-7 flex items-center justify-center shrink-0" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+            </span>
+          </button>
+        </article>
+      `).join('');
+
+      const linksHtml = d.links.map(l => {
+        let bg = 'var(--nb-surface)';
+        let ink = 'var(--nb-ink)';
+        if (l.style === 'blue') { bg = 'var(--nb-blue)'; ink = '#FFFFFF'; }
+        else if (l.style === 'yellow') { bg = 'var(--nb-yellow)'; ink = 'var(--nb-yellow-ink)'; }
+        else if (l.style === 'mint') { bg = 'var(--nb-mint)'; ink = 'var(--nb-mint-ink)'; }
+        return `<a href="${escapeHtml(l.href)}" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: ${bg}; color: ${ink};">${escapeHtml(l.label)}</a>`;
+      }).join('');
+
+      const panel = document.getElementById('faseDetailPanel');
+      panel.innerHTML = `
+        <div class="space-y-1 pb-3 border-b-[1.5px]" style="border-color: var(--nb-border);">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: ${d.badgeBg}; color: ${d.badgeInk}; border-color: var(--nb-border);">${escapeHtml(d.babRange)}</span>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Materi Fase ${d.num}</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold">${escapeHtml(d.title)}</h2>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">${escapeHtml(d.summary)}</p>
+        </div>
+
+        ${d.hasFoundation ? renderFaseFoundationHtml() : ''}
+        ${d.hasVerbTable ? renderVerbConjugationBox() : ''}
+
+        <div class="space-y-3">
+          <div class="text-xs font-mono font-extrabold uppercase tracking-wider" style="color: var(--nb-muted);">Ringkasan Pola Kalimat &amp; Materi per Bab</div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">${babsHtml}</div>
+        </div>
+
+        <div class="pt-3 border-t-[1.5px] flex flex-wrap items-center gap-2" style="border-color: var(--nb-border);">
+          ${linksHtml}
+        </div>
+      `;
+
+      const bottomNav = document.getElementById('faseBottomNav');
+      if (bottomNav) {
+        const prev = activeFase > 1 ? activeFase - 1 : null;
+        const next = activeFase < 4 ? activeFase + 1 : null;
+        bottomNav.innerHTML = `
+          <div>
+            ${prev ? `<button type="button" onclick="switchFase(${prev})" class="nb-btn px-4 py-2 text-xs font-extrabold" style="background-color: var(--nb-surface); color: var(--nb-ink);">&larr; Fase ${prev}: ${escapeHtml(FASE_DATA[prev].babRange)}</button>` : ''}
+          </div>
+          <div>
+            ${next ? `<button type="button" onclick="switchFase(${next})" class="nb-btn px-4 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Fase ${next}: ${escapeHtml(FASE_DATA[next].babRange)} &rarr;</button>` : `<a href="roadmap.html" class="nb-btn px-4 py-2 text-xs font-extrabold inline-block" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Selesai · Kembali ke Roadmap</a>`}
+          </div>
+        `;
+      }
+    }
+
+    function toggleSiteTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    renderFasePage();
+  </script>
+  <script src="data/fullscreen-fab.js"></script>
+</body>
+</html>
