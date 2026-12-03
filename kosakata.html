@@ -316,10 +316,10 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight flex items-center gap-2 whitespace-nowrap">
-            <span>Kosakata <span class="hidden sm:inline">Bergambar</span></span>
-            <span class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">452 Kata</span>
+            <span id="headerMainTitle">Kosakata <span class="hidden sm:inline">Bergambar</span></span>
+            <span id="headerCountBadge" class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">452 Kata</span>
           </h1>
-          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Minna no Nihongo &middot; Kata Sifat, Kata Kerja, Kata Benda</p>
+          <p id="headerSubtitle" class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Minna no Nihongo &middot; Kata Sifat, Kata Kerja, Kata Benda</p>
         </div>
       </div>
 
@@ -344,7 +344,7 @@
     <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
       
       <!-- Kategori Filter -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 pr-1">
+      <div id="categoryTabBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 pr-1">
         <button onclick="setCategory('all')" id="tab_all" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-blue); color: #FFFFFF;">
           Semua (452)
         </button>
@@ -354,14 +354,8 @@
         <button onclick="setCategory('kerja')" id="tab_kerja" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Kata Kerja (137)
         </button>
-        <button onclick="setCategory('kerja_1_2')" id="tab_kerja_1_2" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
-          Kata Kerja Hal 1–2 (48)
-        </button>
         <button onclick="setCategory('benda')" id="tab_benda" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Kata Benda (244)
-        </button>
-        <button onclick="setCategory('benda_1_2')" id="tab_benda_1_2" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
-          Kata Benda Hal 1–2 (48)
         </button>
         <button onclick="setCategory('fav')" id="tab_fav" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Favorit (<span id="favCount">0</span>)
@@ -737,21 +731,67 @@
       document.documentElement.classList.remove('dark');
     }
 
+    let focusedScope = null;
+
+    function getScopePool() {
+      const publicVocab = VOCAB_DATA.filter(item => item.category !== 'pertanian');
+      if (focusedScope === 'kerja_1_2') {
+        return publicVocab.filter(item => item.category === 'kerja').slice(0, 48);
+      }
+      if (focusedScope === 'benda_1_2') {
+        return publicVocab.filter(item => item.category === 'benda').slice(0, 48);
+      }
+      return publicVocab;
+    }
+
+    function applyFocusedScope(scope) {
+      if (scope !== 'kerja_1_2' && scope !== 'benda_1_2') return;
+      focusedScope = scope;
+      const isKerja = scope === 'kerja_1_2';
+      const titleText = isKerja ? 'Kata Kerja Hal 1–2' : 'Kata Benda Hal 1–2';
+      document.title = `${titleText} (48 Kata) · Flashcard Bahasa Jepang`;
+      const hTitle = document.getElementById('headerMainTitle');
+      const hBadge = document.getElementById('headerCountBadge');
+      const hSub = document.getElementById('headerSubtitle');
+      if (hTitle) hTitle.textContent = titleText;
+      if (hBadge) hBadge.textContent = '48 Kata';
+      if (hSub) hSub.textContent = 'Minna no Nihongo · 2 Lembar Pertama (#1–#48)';
+
+      const bar = document.getElementById('categoryTabBar');
+      if (bar) {
+        bar.innerHTML = `
+          <button onclick="setCategory('${scope}')" id="tab_${scope}" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-blue); color: #FFFFFF;">
+            ${titleText} (48)
+          </button>
+          <button onclick="setCategory('fav')" id="tab_fav" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+            Favorit (<span id="favCount">0</span>)
+          </button>
+          <a href="kosakata.html" class="nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">
+            Lihat Semua (452)
+          </a>
+        `;
+      }
+    }
+
     // Inisialisasi Filter List
     function updateFilteredList() {
-      const publicVocab = VOCAB_DATA.filter(item => item.category !== 'pertanian');
+      const pool = getScopePool();
       if (currentCategory === 'all') {
-        filteredList = [...publicVocab];
+        filteredList = [...pool];
       } else if (currentCategory === 'fav') {
-        filteredList = publicVocab.filter(item => favorites.includes(item.id));
+        filteredList = pool.filter(item => favorites.includes(item.id));
       } else if (currentCategory === 'kerja_1_2' || currentCategory === 'benda_1_2') {
         const baseCat = currentCategory === 'kerja_1_2' ? 'kerja' : 'benda';
-        filteredList = publicVocab.filter(item => item.category === baseCat).slice(0, 48);
+        filteredList = VOCAB_DATA.filter(item => item.category === baseCat).slice(0, 48);
       } else {
-        filteredList = publicVocab.filter(item => item.category === currentCategory);
+        filteredList = pool.filter(item => item.category === currentCategory);
       }
-      
-      document.getElementById('favCount').textContent = favorites.length;
+
+      const favCountEl = document.getElementById('favCount');
+      if (favCountEl) {
+        const favPoolCount = pool.filter(item => favorites.includes(item.id)).length;
+        favCountEl.textContent = favPoolCount;
+      }
     }
 
     // Ganti Kategori
@@ -1059,9 +1099,11 @@
       }
       document.getElementById('quizJpWord').textContent = q.kana || q.kanji;
 
-      // Buat 4 opsi jawaban (1 benar, 3 salah)
-      const wrongPool = VOCAB_DATA.filter(item => item.id !== q.id && item.category !== 'pertanian');
-      const shuffledWrong = wrongPool.sort(() => 0.5 - Math.random()).slice(0, 3);
+      // Buat 4 opsi jawaban (1 benar, 3 salah) dari cakupan tab yang aktif
+      const pool = filteredList.length >= 4
+        ? filteredList.filter(item => item.id !== q.id)
+        : VOCAB_DATA.filter(item => item.id !== q.id && item.category !== 'pertanian');
+      const shuffledWrong = [...pool].sort(() => 0.5 - Math.random()).slice(0, 3);
       const options = [q, ...shuffledWrong].sort(() => 0.5 - Math.random());
 
       const optionsBox = document.getElementById('quizOptions');
@@ -1411,7 +1453,10 @@
       const urlCat = catAlias[rawCat] || rawCat;
       const urlMode = params.get('mode');
       const urlTab = params.get('tab');
-      if (urlCat && ['all', 'sifat', 'kerja', 'kerja_1_2', 'benda', 'benda_1_2', 'fav'].includes(urlCat)) {
+      if (urlCat === 'kerja_1_2' || urlCat === 'benda_1_2') {
+        applyFocusedScope(urlCat);
+        setCategory(urlCat);
+      } else if (urlCat && ['all', 'sifat', 'kerja', 'benda', 'fav'].includes(urlCat)) {
         setCategory(urlCat);
       }
       if (urlMode === 'table' || urlMode === 'grid' || urlMode === 'quiz') {
