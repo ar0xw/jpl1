@@ -1,34 +1,24 @@
 (() => {
   const SITE_ITEMS = {
+    kana: [
+      { label: 'Tabel Hiragana & Katakana', href: 'mengenal-kana.html', key: 'mengenal-kana' },
+      { label: 'Tips & Trik Menghafal', href: 'mengenal-kana.html#tips', localHashOn: 'mengenal-kana' },
+    ],
     flashcard: [
       { label: 'Hiragana & Katakana (142)', href: 'kana.html', key: 'kana' },
       { label: 'Kata Kerja Hal 1–2 (48)', href: 'kosakata.html?cat=kerja_1_2' },
       { label: 'Kata Benda Hal 1–2 (48)', href: 'kosakata.html?cat=benda_1_2' },
-      { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
-      { label: 'IM Japan Bab 1–25 (441)', href: 'imjapan.html', key: 'imjapan' },
       { label: 'Pusat Flashcard →', href: 'flashcard.html', key: 'flashcard', footerCta: true },
     ],
     kotoba: [
-      { heading: 'Minna no Nihongo (452)' },
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
-      { label: 'Tabel Full & Arti Dibalik', href: 'kosakata.html?mode=table&tab=flip' },
-      { label: 'Mode Kuis Kotoba', href: 'kosakata.html?mode=quiz' },
-      { label: 'Studio Canva Prompt (452)', href: 'canva.html', key: 'canva', accent: 'lilac' },
-      { heading: 'IM Japan Tekisuto (441)' },
+      { label: 'IM Japan Bab 1–25 (441)', href: 'imjapan.html', key: 'imjapan' },
       { label: 'Roadmap Bab 1–25 (JFT-Basic)', href: 'roadmap.html', key: 'roadmap' },
-      { label: 'Kotoba IM Japan Bab 1–25', href: 'imjapan.html', key: 'imjapan' },
-      { label: 'Tabel Arti Dibalik Bab 1–25', href: 'imjapan.html?mode=table&tab=flip' },
-      { label: 'Mode Kuis IM Japan', href: 'imjapan.html?mode=quiz' },
-    ],
-    kana: [
-      { label: 'Tabel Hiragana & Katakana + Turunan', href: 'mengenal-kana.html', key: 'mengenal-kana' },
-      { label: 'Tips & Trik Menghafal', href: 'mengenal-kana.html#tips', localHashOn: 'mengenal-kana' },
+      { label: 'Studio Canva Prompt (452)', href: 'canva.html', key: 'canva' },
     ],
     cetak: [
-      { heading: 'Flashcard & Menulis A4' },
       { label: 'Cetak Kana A4 (208 Kartu)', href: 'print-kana.html', key: 'print-kana', external: true },
-      { label: 'Lembar Kerja Menulis MLC (Cetak A4)', href: 'tulis.html', key: 'tulis', accent: 'yellow' },
-      { heading: 'Kosakata A4' },
+      { label: 'Lembar Menulis MLC (A4)', href: 'tulis.html', key: 'tulis' },
       { label: 'Cetak Kotoba A4 (452 Kata)', href: 'print.html', key: 'print' },
       { label: 'Cetak IM Japan A4 (Bab 1–25)', href: 'print-imjapan.html', key: 'print-imjapan' },
     ],
