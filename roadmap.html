@@ -1109,7 +1109,11 @@
       if (!canEdit) return;
       const key = userStoreKey(currentUser);
       if (!key) return;
-      try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
+      try {
+        localStorage.setItem(key, JSON.stringify(state));
+        // Pemilik juga menyimpan salinan lokal agar tampilan saat logout tidak basi.
+        if (isOwner(currentUser)) localStorage.setItem(LEGACY_STORE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
     function setSyncBadge(text) {
