@@ -289,10 +289,10 @@
     <section id="loginPanel" class="nb-card hidden max-w-lg mx-auto w-full space-y-5 my-4">
       <div class="flex items-start justify-between gap-3">
         <div class="space-y-1">
-          <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px] inline-block" style="background-color: var(--nb-coral); border-color: var(--nb-border); color: var(--nb-coral-ink);">Akses Terkunci</span>
+          <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px] inline-block" style="background-color: var(--nb-coral); border-color: var(--nb-border); color: var(--nb-coral-ink);">Login Diperlukan</span>
           <h2 class="pt-1">Login Track Progress</h2>
           <p class="text-sm" style="color: var(--nb-muted);">
-            Masukkan username dan kata sandi untuk membuka progres dan tahapan belajar.
+            Masuk dengan akun Google untuk membuka progres dan menyinkronkannya antar perangkat.
           </p>
         </div>
         <div class="w-10 h-10 rounded-lg border-[1.5px] flex items-center justify-center shrink-0" style="background-color: var(--nb-yellow); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-yellow-ink);">
@@ -300,30 +300,13 @@
         </div>
       </div>
 
-      <form onsubmit="handleProfileLogin(event)" class="space-y-3.5">
-        <div class="space-y-1">
-          <label for="loginNameInput" class="block text-xs font-bold" style="color: var(--nb-muted);">Username</label>
-          <input id="loginNameInput" type="text" required autocomplete="username" maxlength="32" class="nb-input w-full text-sm font-bold" placeholder="Masukkan username..." />
-        </div>
+      <div id="googleLoginBtn" class="flex justify-center"></div>
 
-        <div class="space-y-1">
-          <label for="loginPassInput" class="block text-xs font-bold" style="color: var(--nb-muted);">Kata Sandi</label>
-          <div class="relative">
-            <input id="loginPassInput" type="password" required autocomplete="current-password" maxlength="64" class="nb-input w-full text-sm font-bold pr-16" placeholder="Masukkan kata sandi..." />
-            <button type="button" onclick="togglePassVisibility()" id="btnTogglePass" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xs font-bold rounded cursor-pointer" style="color: var(--nb-accent-text);">
-              Lihat
-            </button>
-          </div>
-        </div>
+      <p id="loginError" role="alert" class="hidden text-xs font-bold py-1 text-red-600 dark:text-red-400"></p>
 
-        <p id="loginError" role="alert" class="hidden text-xs font-bold py-1 text-red-600 dark:text-red-400">
-          Username atau kata sandi salah.
-        </p>
-
-        <button type="submit" class="nb-btn w-full py-2.5 text-sm font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">
-          Buka Progress
-        </button>
-      </form>
+      <p class="text-xs" style="color: var(--nb-muted);">
+        Progres disimpan di akun Google kamu (Cloudflare), jadi tetap ada saat ganti perangkat.
+      </p>
     </section>
 
     <section id="profileBar" class="nb-card hidden space-y-5">
@@ -475,6 +458,7 @@
   </main>
 
   <script src="data/imjapan.js"></script>
+  <script src="data/nihongo-auth.js"></script>
   <script>
     const PROFILES_KEY = 'nihongo_progress_profiles_v1';
     const ACTIVE_USER_KEY = 'nihongo_active_profile_v1';
@@ -689,8 +673,10 @@
       return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
     }
 
+    const OWNER_EMAIL = 'aridlwan1@gmail.com';
+
     function isSessionAuthorized() {
-      return activeUsername === 'wan' && activeDigest === OWNER_HASH;
+      return Boolean(window.NihongoAuth && window.NihongoAuth.getUser()) && Boolean(activeData);
     }
 
     function syncMissingPresetStages(profile) {
@@ -733,6 +719,7 @@
       const profiles = loadAllProfiles();
       profiles[activeUsername] = activeData;
       saveAllProfiles(profiles);
+      if (window.NihongoAuth) window.NihongoAuth.saveProgress(activeData);
     }
 
     function togglePassVisibility() {
@@ -743,37 +730,54 @@
       btn.textContent = show ? 'Sembunyi' : 'Lihat';
     }
 
-    async function handleProfileLogin(e) {
-      e.preventDefault();
-      const user = document.getElementById('loginNameInput').value.trim().toLowerCase();
-      const pass = document.getElementById('loginPassInput').value;
+    function mountLoginButton() {
+      const el = document.getElementById('googleLoginBtn');
       const errEl = document.getElementById('loginError');
-      errEl.classList.add('hidden');
+      if (!el || !window.NihongoAuth) return;
+      if (errEl) errEl.classList.add('hidden');
+      window.NihongoAuth.mountButton(el, { errorEl: errEl });
+    }
 
-      const digest = await sha256Hex(`${user}:${pass}:nihongo-v1`);
-      if (user !== 'wan' || digest !== OWNER_HASH) {
-        errEl.classList.remove('hidden');
+    function applyGoogleUser(user) {
+      if (!user) {
+        activeUsername = '';
+        activeDigest = '';
+        activeData = null;
+        selectedStageId = null;
+        showBabPanel = false;
+        showCustomPanel = false;
+        sessionStorage.removeItem(ACTIVE_USER_KEY);
+        sessionStorage.removeItem(AUTH_DIGEST_KEY);
+        renderAll();
+        mountLoginButton();
         return;
       }
 
+      const isOwner = (user.email || '').toLowerCase() === OWNER_EMAIL;
+      const key = isOwner ? 'wan' : 'google-' + (user.sub || user.email || 'user');
       const profiles = loadAllProfiles();
-      if (!profiles.wan) {
-        profiles.wan = profiles.one ? { ...profiles.one, name: 'wan' } : createPresetProfile('wan');
-        saveAllProfiles(profiles);
+      if (!profiles[key]) {
+        profiles[key] = createPresetProfile(isOwner ? 'wan' : (user.name || 'Pengguna'));
       }
-      if (syncMissingPresetStages(profiles.wan)) {
-        saveAllProfiles(profiles);
+      if (user.progress && Array.isArray(user.progress.stages)) {
+        profiles[key] = user.progress;
       }
-      activeUsername = 'wan';
-      activeDigest = OWNER_HASH;
-      activeData = profiles.wan;
-      sessionStorage.setItem(ACTIVE_USER_KEY, 'wan');
-      sessionStorage.setItem(AUTH_DIGEST_KEY, OWNER_HASH);
-      document.getElementById('loginPassInput').value = '';
+      profiles[key].name = user.name || profiles[key].name;
+      syncMissingPresetStages(profiles[key]);
+      saveAllProfiles(profiles);
+
+      activeUsername = key;
+      activeDigest = 'google';
+      activeData = profiles[key];
+      sessionStorage.setItem(ACTIVE_USER_KEY, activeUsername);
+      sessionStorage.setItem(AUTH_DIGEST_KEY, activeDigest);
+
+      if (!user.progress && window.NihongoAuth) window.NihongoAuth.saveProgress(activeData);
       renderAll();
     }
 
     function logoutProfile() {
+      if (window.NihongoAuth) window.NihongoAuth.logout();
       activeUsername = '';
       activeDigest = '';
       activeData = null;
@@ -785,6 +789,7 @@
       localStorage.removeItem(ACTIVE_USER_KEY);
       localStorage.removeItem(AUTH_DIGEST_KEY);
       renderAll();
+      mountLoginButton();
     }
 
     function resetCurrentProfile() {
@@ -1497,6 +1502,11 @@
     }
 
     initProfileState();
+    if (window.NihongoAuth) {
+      window.NihongoAuth.init().then((user) => applyGoogleUser(user));
+    } else {
+      mountLoginButton();
+    }
   </script>
   <script src="data/quiz-sfx.js"></script>
   <script src="data/fullscreen-fab.js"></script>

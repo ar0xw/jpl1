@@ -1,0 +1,345 @@
+// Cloudflare Worker API for jpl1 — Google login + progress sync (D1).
+// Static files are still served from the assets binding; this Worker only
+// handles /api/* (see run_worker_first in wrangler.json).
+
+const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 hari
+const MAX_BODY_BYTES = 256 * 1024;
+const SESSION_COOKIE = 'nb_session';
+
+const ALLOWED_HOSTS = new Set([
+  'ar0xw.github.io',
+  'jpl1.aridlwan1.workers.dev',
+  'localhost',
+  '127.0.0.1',
+]);
+
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function corsHeaders(origin) {
+  const headers = {
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
+  };
+  if (origin) headers['Access-Control-Allow-Origin'] = origin;
+  return headers;
+}
+
+function allowedOrigin(request) {
+  const origin = request.headers.get('Origin') || '';
+  if (!origin) return '';
+  try {
+    const url = new URL(origin);
+    return ALLOWED_HOSTS.has(url.hostname) ? origin : '';
+  } catch {
+    return '';
+  }
+}
+
+function json(data, status = 200, origin = '') {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...corsHeaders(origin),
+    },
+  });
+}
+
+function bytesToB64url(bytes) {
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function b64urlToBytes(str) {
+  const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
+  const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/') + pad);
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+
+async function hmacKey(secret) {
+  return crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign', 'verify']
+  );
+}
+
+async function hmacSign(secret, data) {
+  const key = await hmacKey(secret);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data));
+  return bytesToB64url(new Uint8Array(sig));
+}
+
+async function hmacVerify(secret, data, sigB64) {
+  try {
+    const key = await hmacKey(secret);
+    return await crypto.subtle.verify(
+      'HMAC',
+      key,
+      b64urlToBytes(sigB64),
+      new TextEncoder().encode(data)
+    );
+  } catch {
+    return false;
+  }
+}
+
+async function createSessionToken(env, user) {
+  const payload = {
+    sub: user.sub,
+    email: user.email,
+    name: user.name,
+    picture: user.picture,
+    exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
+  };
+  const body = bytesToB64url(new TextEncoder().encode(JSON.stringify(payload)));
+  const sig = await hmacSign(env.SESSION_SECRET, body);
+  return `${body}.${sig}`;
+}
+
+async function readSession(env, token) {
+  if (!token || !env.SESSION_SECRET) return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const ok = await hmacVerify(env.SESSION_SECRET, parts[0], parts[1]);
+  if (!ok) return null;
+  try {
+    const payload = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[0])));
+    if (!payload.sub || !payload.exp || payload.exp * 1000 < Date.now()) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+function sessionFromRequest(request) {
+  const header = request.headers.get('Authorization') || '';
+  const match = header.match(/^Bearer\s+(.+)$/i);
+  if (match) return match[1];
+  const cookie = request.headers.get('Cookie') || '';
+  for (const part of cookie.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    if (part.slice(0, idx).trim() === SESSION_COOKIE) {
+      return decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  }
+  return '';
+}
+
+function sessionCookie(token, maxAge = SESSION_TTL_SECONDS) {
+  return `${SESSION_COOKIE}=${encodeURIComponent(token)}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${maxAge}`;
+}
+
+async function readJson(request) {
+  const declared = Number(request.headers.get('Content-Length') || 0);
+  if (declared > MAX_BODY_BYTES) throw new HttpError(413, 'Data terlalu besar.');
+  const text = await request.text();
+  if (text.length > MAX_BODY_BYTES) throw new HttpError(413, 'Data terlalu besar.');
+  try {
+    return text ? JSON.parse(text) : {};
+  } catch {
+    throw new HttpError(400, 'JSON tidak valid.');
+  }
+}
+
+async function loadUser(env, sub) {
+  const row = await env.DB.prepare(
+    'SELECT sub, email, name, picture, data, updated_at FROM users WHERE sub = ?'
+  )
+    .bind(sub)
+    .first();
+  if (!row) return null;
+  let data = {};
+  try {
+    data = JSON.parse(row.data || '{}');
+  } catch {
+    data = {};
+  }
+  return { ...row, data };
+}
+
+function publicUser(row) {
+  const data = row.data || {};
+  return {
+    sub: row.sub,
+    email: row.email,
+    name: row.name || row.email,
+    picture: row.picture || '',
+    hiraganaMastered: Array.isArray(data.hiraganaMastered) ? data.hiraganaMastered : [],
+    katakanaMastered: Array.isArray(data.katakanaMastered) ? data.katakanaMastered : [],
+    progress: data.progress || null,
+    updated_at: row.updated_at || 0,
+  };
+}
+
+async function saveUser(env, row) {
+  await env.DB.prepare(
+    `INSERT INTO users (sub, email, name, picture, data, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT(sub) DO UPDATE SET
+       email = excluded.email,
+       name = excluded.name,
+       picture = excluded.picture,
+       data = excluded.data,
+       updated_at = excluded.updated_at`
+  )
+    .bind(
+      row.sub,
+      row.email,
+      row.name || '',
+      row.picture || '',
+      JSON.stringify(row.data || {}),
+      Date.now()
+    )
+    .run();
+}
+
+async function verifyGoogleCredential(env, credential) {
+  if (!env.GOOGLE_CLIENT_ID) {
+    throw new HttpError(500, 'Login Google belum dikonfigurasi di server.');
+  }
+  if (!credential) throw new HttpError(400, 'Credential Google kosong.');
+
+  const res = await fetch(
+    'https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(credential),
+    { headers: { Accept: 'application/json' } }
+  );
+  if (!res.ok) throw new HttpError(401, 'Token Google tidak valid atau kedaluwarsa.');
+
+  const info = await res.json();
+  if (info.aud !== env.GOOGLE_CLIENT_ID) {
+    throw new HttpError(401, 'Client ID Google tidak cocok.');
+  }
+  if (info.email_verified !== 'true' && info.email_verified !== true) {
+    throw new HttpError(403, 'Email Google belum diverifikasi.');
+  }
+  if (!(Number(info.exp) * 1000 > Date.now())) {
+    throw new HttpError(401, 'Token Google sudah kedaluwarsa.');
+  }
+  if (info.iss !== 'accounts.google.com' && info.iss !== 'https://accounts.google.com') {
+    throw new HttpError(401, 'Penerbit token tidak valid.');
+  }
+
+  return {
+    sub: String(info.sub || ''),
+    email: String(info.email || ''),
+    name: String(info.name || info.email || ''),
+    picture: String(info.picture || ''),
+  };
+}
+
+async function requireUser(env, request) {
+  const payload = await readSession(env, sessionFromRequest(request));
+  if (!payload) throw new HttpError(401, 'Silakan login dengan Google.');
+  return payload;
+}
+
+async function mergeUserData(env, sub, patch) {
+  const row = await loadUser(env, sub);
+  if (!row) throw new HttpError(401, 'Akun tidak ditemukan, silakan login ulang.');
+  if (Array.isArray(patch.hiraganaMastered)) row.data.hiraganaMastered = patch.hiraganaMastered;
+  if (Array.isArray(patch.katakanaMastered)) row.data.katakanaMastered = patch.katakanaMastered;
+  if (patch.progress && typeof patch.progress === 'object') row.data.progress = patch.progress;
+  await saveUser(env, row);
+  return row;
+}
+
+async function handleApi(request, env, url, origin) {
+  const path = url.pathname;
+  const method = request.method.toUpperCase();
+
+  if (method === 'GET' && path === '/api/health') {
+    return json({ ok: true, db: Boolean(env.DB), auth: Boolean(env.GOOGLE_CLIENT_ID) }, 200, origin);
+  }
+
+  if (method === 'GET' && path === '/api/auth/config') {
+    return json({ googleClientId: env.GOOGLE_CLIENT_ID || '' }, 200, origin);
+  }
+
+  if (method === 'POST' && path === '/api/auth/google') {
+    const body = await readJson(request);
+    const profile = await verifyGoogleCredential(env, body.credential);
+
+    let row = await loadUser(env, profile.sub);
+    if (!row) {
+      row = {
+        sub: profile.sub,
+        email: profile.email,
+        name: profile.name,
+        picture: profile.picture,
+        data: {},
+      };
+    } else {
+      row.email = profile.email;
+      row.name = profile.name;
+      row.picture = profile.picture;
+    }
+    if (Array.isArray(body.hiraganaMastered)) row.data.hiraganaMastered = body.hiraganaMastered;
+    if (Array.isArray(body.katakanaMastered)) row.data.katakanaMastered = body.katakanaMastered;
+    if (body.progress && typeof body.progress === 'object') row.data.progress = body.progress;
+
+    await saveUser(env, row);
+    const token = await createSessionToken(env, row);
+    const response = json({ user: publicUser(row), token }, 200, origin);
+    response.headers.append('Set-Cookie', sessionCookie(token));
+    return response;
+  }
+
+  if (method === 'GET' && path === '/api/auth/me') {
+    const session = await readSession(env, sessionFromRequest(request));
+    if (!session) return json({ user: null }, 200, origin);
+    const row = await loadUser(env, session.sub);
+    return json({ user: row ? publicUser(row) : null }, 200, origin);
+  }
+
+  if (method === 'POST' && path === '/api/auth/logout') {
+    const response = json({ ok: true }, 200, origin);
+    response.headers.append('Set-Cookie', sessionCookie('', 0));
+    return response;
+  }
+
+  if (method === 'POST' && (path === '/api/progress' || path === '/api/sync')) {
+    const session = await requireUser(env, request);
+    const body = await readJson(request);
+    const row = await mergeUserData(env, session.sub, body);
+    return json({ ok: true, updated_at: row.updated_at || Date.now() }, 200, origin);
+  }
+
+  throw new HttpError(404, 'Endpoint tidak ditemukan.');
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = allowedOrigin(request);
+
+    if (!url.pathname.startsWith('/api/')) {
+      if (env.ASSETS) return env.ASSETS.fetch(request);
+      return new Response('Not found', { status: 404 });
+    }
+
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: corsHeaders(origin) });
+    }
+
+    try {
+      return await handleApi(request, env, url, origin);
+    } catch (err) {
+      const status = err instanceof HttpError ? err.status : 500;
+      const message = err instanceof HttpError ? err.message : 'Terjadi kesalahan di server.';
+      return json({ error: message }, status, origin);
+    }
+  },
+};

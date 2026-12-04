@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS users (
+  sub TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  name TEXT,
+  picture TEXT,
+  data TEXT NOT NULL DEFAULT '{}',
+  updated_at INTEGER NOT NULL DEFAULT 0
+);

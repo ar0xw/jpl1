@@ -1,8 +1,21 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jpl1",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jpl1-progress",
+      "database_id": "dbcd9886-51a7-4bc4-bb26-596459e1d043"
+    }
+  ],
+  "vars": {
+    "GOOGLE_CLIENT_ID": "534697167111-a05tckfmjq7ii52aam4gq81pnos38cg.apps.googleusercontent.com"
   }
 }
