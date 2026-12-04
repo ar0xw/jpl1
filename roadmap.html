@@ -316,6 +316,7 @@
       grid-template-columns: 44px minmax(0, 1fr);
       gap: .8rem;
       align-items: start;
+      scroll-margin-top: 16px;
       opacity: 0;
       transform: translateY(18px);
       transition: opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1);
@@ -590,6 +591,12 @@
         transition-duration: .001ms !important;
       }
       .tl-item { opacity: 1; transform: none; }
+    }
+
+    @media print {
+      .tl-item { opacity: 1 !important; transform: none !important; }
+      .hero-orb { display: none; }
+      .chip, .start-date, button { display: none !important; }
     }
   </style>
 </head>
@@ -885,7 +892,7 @@
       {
         d: 7, phase: 'kotoba',
         title: 'Kata Benda Hal 1–2 + Tambahan 2 Lembar',
-        focus: 'Hafal 2 lembar kata benda (#1–#48), lalu tambah 2 lembar masing-masing untuk kata kerja dan kata benda.',
+        focus: 'Hafal 2 lembar kata benda (#1–#48), lalu tambah 2 lembar masing-masing untuk kata kerja dan kata benda. Kalau berat, cicil tambahannya ke hari 8–9.',
         tasks: [
           { id: 'd7a', label: 'Hafal Kata Benda Hal 1–2 (48 kata)' },
           { id: 'd7b', label: 'Tambah 2 lembar Kata Kerja (lanjutan)' },
@@ -1170,7 +1177,6 @@
         }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
       }
       items.forEach(el => observer.observe(el));
-    }
 
     /* ================= INIT ================= */
     function init() {
