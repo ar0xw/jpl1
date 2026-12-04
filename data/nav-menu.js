@@ -208,7 +208,15 @@
   };
 
   function buildBurgerHtml(activePage) {
+    const aboutActive = activePage === 'about';
+    const contactActive = activePage === 'contact';
+    const topLinkClass = (isActive) => `nb-btn px-2.5 py-1.5 text-[11px] sm:text-xs ${isActive ? 'font-extrabold' : 'font-bold'} whitespace-nowrap`;
+    const topLinkStyle = (isActive) => isActive
+      ? 'background-color: var(--nb-yellow); color: var(--nb-yellow-ink);'
+      : 'background-color: var(--nb-surface-alt); color: var(--nb-ink);';
     return `
+      <a href="about.html" class="${topLinkClass(aboutActive)}" style="${topLinkStyle(aboutActive)}"${aboutActive ? ' aria-current="page"' : ''}>About</a>
+      <a href="contact.html" class="${topLinkClass(contactActive)}" style="${topLinkStyle(contactActive)}"${contactActive ? ' aria-current="page"' : ''}>Contact</a>
       <div class="relative" id="burgerNavWrap" data-nav-wrap>
         <button type="button" id="btnNavBurger" onclick="window.toggleNavBurger()" aria-expanded="false" aria-controls="navBurgerPanel" class="nb-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Buka Menu Navigasi">
           <span id="burgerBtnIcon">${burgerSvg(false)}</span>
