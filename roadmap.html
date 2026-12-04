@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <title>Roadmap Bab 1–25 Menuju Tes JFT-Basic</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Timeline Belajar 9 Hari — Kana, Kotoba, Angka</title>
   <script>
     const urlTheme = new URLSearchParams(location.search).get('theme');
     if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
@@ -76,7 +76,7 @@
       --nb-coral-ink: #FCA5A5;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Archivo', sans-serif;
@@ -121,32 +121,474 @@
       box-shadow: 0 0 0 var(--nb-shadow);
     }
 
-    .fase-row {
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(42px);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .hero-orb.a { width: 220px; height: 220px; background: var(--nb-mint); top: -90px; right: -40px; }
+    .hero-orb.b { width: 180px; height: 180px; background: var(--nb-lilac); bottom: -110px; left: 30%; }
+    html.dark .hero-orb { opacity: 0.35; }
+
+    .start-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--nb-muted);
+    }
+
+    .start-date input {
+      background: var(--nb-surface);
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--nb-ink);
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg { width: 84px; height: 84px; transform: rotate(-90deg); }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+    }
+
+    .bar {
+      height: 12px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 999px;
+      background: var(--nb-surface-alt);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--nb-blue), #7C3AED, #DB2777);
+      background-size: 200% 100%;
+      transition: width 0.6s cubic-bezier(.22,1,.36,1);
+      animation: barShift 6s linear infinite;
+    }
+
+    @keyframes barShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* ===== CHIPS ===== */
+    .chip {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      background: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+      transition: transform .12s ease, box-shadow .12s ease;
       cursor: pointer;
-      transition: background-color 0.14s ease;
     }
 
-    .fase-row:hover {
-      background-color: var(--nb-surface-alt);
+    .chip:hover { transform: translate(-1px, -1px); box-shadow: 2.5px 2.5px 0 var(--nb-shadow); }
+    .chip:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--nb-shadow); }
+
+    .chip[data-phase="kana"].is-done { background: var(--nb-mint); color: var(--nb-mint-ink); }
+    .chip[data-phase="kotoba"].is-done { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
+    .chip[data-phase="angka"].is-done { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
+    .chip.is-today { outline: 2px solid var(--nb-blue); outline-offset: 2px; }
+    .chip.is-today::after {
+      content: '';
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 999px;
+      background: var(--nb-blue);
+      transform: translate(12px, -12px);
+      animation: dotPulse 1.8s ease-in-out infinite;
     }
 
-    .fase-row.is-selected {
-      background-color: var(--nb-blue-soft);
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: translate(12px, -12px) scale(1); }
+      50% { opacity: .35; transform: translate(12px, -12px) scale(.6); }
     }
 
-    .fase-card {
+    /* ===== TIMELINE ===== */
+    .tl-wrap { position: relative; --fill: 0%; }
+
+    .tl-line {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 21px;
+      width: 3px;
+      border-radius: 999px;
+      background: var(--nb-surface-alt);
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .tl-line-fill {
+      width: 100%;
+      height: var(--fill, 0%);
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--nb-mint-ink), var(--nb-blue), #7C3AED);
+      transition: height .18s linear;
+    }
+
+    .tl-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tl-phase {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding-left: 44px;
+      margin: .25rem 0;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--nb-muted);
+    }
+
+    .tl-phase-pill {
+      padding: 3px 9px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      color: var(--nb-ink);
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+      font-size: 11px;
+    }
+
+    .tl-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: .8rem;
+      align-items: start;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1);
+    }
+
+    .tl-item.in { opacity: 1; transform: none; }
+
+    .tl-node {
+      grid-column: 1;
+      grid-row: 1;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 2px solid var(--nb-border);
+      background: var(--nb-surface);
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      position: relative;
+      z-index: 2;
+      transition: background .25s ease, color .25s ease, transform .25s ease;
+    }
+
+    .tl-check {
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--nb-border);
+      background: var(--nb-mint);
+      color: var(--nb-mint-ink);
+      font-size: 10px;
+      line-height: 1;
+      display: none;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .tl-item.is-complete .tl-node { background: var(--nb-mint); color: var(--nb-mint-ink); }
+    .tl-item.is-complete .tl-check { display: grid; }
+
+    .tl-item.is-today .tl-node {
+      background: var(--nb-blue);
+      color: #fff;
+      animation: nodePulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes nodePulse {
+      0%, 100% { box-shadow: 2px 2px 0 var(--nb-shadow), 0 0 0 0 rgba(37,99,235,.45); }
+      50% { box-shadow: 2px 2px 0 var(--nb-shadow), 0 0 0 10px rgba(37,99,235,0); }
+    }
+
+    .tl-item.just-complete .tl-node { animation: nodePop .5s cubic-bezier(.34,1.56,.64,1); }
+
+    @keyframes nodePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    .tl-card {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+      padding-left: 1.4rem;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .2s ease;
+    }
+
+    .tl-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--accent, var(--nb-surface-alt));
+    }
+
+    .tl-card[data-phase="kana"] { --accent: var(--nb-mint); }
+    .tl-card[data-phase="kotoba"] { --accent: var(--nb-yellow); }
+    .tl-card[data-phase="angka"] { --accent: var(--nb-lilac); }
+
+    .tl-card:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--nb-shadow); }
+
+    .tl-item.is-complete .tl-card { border-color: var(--nb-mint-ink); }
+
+    .tl-head {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-bottom: .35rem;
+    }
+
+    .tl-daytag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--nb-muted);
+    }
+
+    .tl-today-badge {
+      display: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--nb-blue);
+      color: #fff;
+      animation: todayBlink 1.6s ease-in-out infinite;
+    }
+
+    .tl-item.is-today .tl-today-badge { display: inline-block; }
+
+    @keyframes todayBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .55; }
+    }
+
+    .tl-card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .tl-focus {
+      font-size: .8rem;
+      line-height: 1.55;
+      color: var(--nb-muted);
+      margin: .3rem 0 .7rem;
+    }
+
+    .tl-tasks { display: flex; flex-direction: column; gap: .1rem; }
+
+    .task {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      padding: .38rem .45rem;
+      border-radius: 6px;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.14s ease;
+      transition: background .15s ease;
+      position: relative;
     }
 
-    .fase-card:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--nb-shadow);
+    .task:hover { background: var(--nb-surface-alt); }
+
+    .task input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
     }
 
-    .fase-card.is-selected {
-      border-color: var(--nb-blue);
-      box-shadow: 3px 3px 0 var(--nb-blue);
+    .task .box {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border: 2px solid var(--nb-border);
+      border-radius: 5px;
+      background: var(--nb-surface);
+      display: grid;
+      place-items: center;
+      transition: background .15s ease, border-color .15s ease, transform .12s ease;
+    }
+
+    .task .box svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: var(--nb-mint-ink);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 22;
+      stroke-dashoffset: 22;
+      transition: stroke-dashoffset .28s ease .04s;
+    }
+
+    .task input:checked + .box {
+      background: var(--nb-mint);
+      border-color: var(--nb-mint-ink);
+    }
+
+    .task input:checked + .box svg { stroke-dashoffset: 0; }
+
+    .task input:focus-visible + .box {
+      outline: 2px solid var(--nb-blue);
+      outline-offset: 2px;
+    }
+
+    .task .txt {
+      font-size: .8rem;
+      line-height: 1.45;
+      transition: color .2s ease, opacity .2s ease;
+    }
+
+    .task input:checked ~ .txt {
+      color: var(--nb-muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .tl-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: .75rem;
+      padding-top: .7rem;
+      border-top: 1.5px dashed var(--nb-border);
+    }
+
+    .tl-link {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      text-decoration: none;
+      transition: transform .1s ease, box-shadow .1s ease;
+    }
+
+    .tl-link:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--nb-shadow); }
+
+    /* ===== MODULE / PR ===== */
+    .mstep {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: .5rem .65rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      background: var(--nb-surface-alt);
+      font-size: .78rem;
+    }
+
+    .mstep b { font-family: 'JetBrains Mono', monospace; font-size: .78rem; }
+
+    .mstep.is-done { background: var(--nb-mint); color: var(--nb-mint-ink); }
+    .mstep.is-next { background: var(--nb-blue-soft); color: var(--nb-blue-ink); }
+
+    @media (min-width: 1024px) {
+      .tl-line { left: 50%; transform: translateX(-50%); }
+      .tl-phase { padding-left: 0; justify-content: center; }
+      .tl-item { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); gap: 0; }
+      .tl-node { grid-column: 2; justify-self: center; }
+      .tl-item.side-left .tl-card { grid-column: 1; margin-right: 1.1rem; }
+      .tl-item.side-right .tl-card { grid-column: 3; margin-left: 1.1rem; }
+    }
+
+    @media (max-width: 380px) {
+      .chip { width: 30px; height: 30px; font-size: 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+      .tl-item { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -166,8 +608,8 @@
           道
         </div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight truncate">Roadmap Bab 1 – 25 Menuju Tes JFT-Basic</h1>
-          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Panduan 4 Fase Minna no Nihongo I &middot; Target Level A2 JFT-Basic</p>
+          <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight truncate">Timeline Belajar 9 Hari</h1>
+          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Kana &rarr; Kotoba &rarr; Angka &middot; Modul Buku Bahasa Jepang Tekisuto</p>
         </div>
       </div>
 
@@ -182,218 +624,571 @@
   </header>
   <script src="data/nav-menu.js"></script>
 
-  <!-- MAIN CONTENT -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 space-y-6">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-    <!-- RINGKASAN ROADMAP -->
-    <section class="nb-card space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-lilac); border-color: var(--nb-border); color: var(--nb-lilac-ink);">Roadmap 25 Bab &middot; JFT-Basic (A2)</span>
-        <span class="text-xs font-mono font-bold" style="color: var(--nb-accent-text);">Minna no Nihongo I (Bab 1–25)</span>
-      </div>
-      <div class="space-y-2">
-        <h2 class="text-xl sm:text-2xl">Roadmap Bab 1 – 25 Menuju Tes JFT-Basic</h2>
-        <p class="text-sm leading-relaxed" style="color: var(--nb-muted);">
-          Target sampai <strong>Bab 25</strong> merujuk pada <strong>Minna no Nihongo I (Bab 1–25)</strong>, yang setara dengan fondasi JLPT N5. Untuk lulus <strong>JFT-Basic (level A2)</strong>, penguasaan Bab 1–25 adalah syarat fondasi tata bahasa (<em>bunpou</em>) paling krusial sebelum masuk ke pola kalimat lanjutan.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2.5 pt-1">
-        <a href="modul.html" class="nb-btn px-4 py-2 text-xs sm:text-sm font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">
-          Buku Bahasa Jepang Tekisuto (Bab 1–25) &rarr;
-        </a>
-        <a href="tekisuto.html" class="nb-btn px-4 py-2 text-xs sm:text-sm font-extrabold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
-          Tekisuto no Kotoba (878) &rarr;
-        </a>
-        <a href="imjapan.html" class="nb-btn px-4 py-2 text-xs sm:text-sm font-bold" style="background-color: var(--nb-surface-alt);">
-          Kotoba IM Japan (441)
-        </a>
-        <a href="kosakata.html" class="nb-btn px-4 py-2 text-xs sm:text-sm font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
-          Kosakata Minna no Nihongo
-        </a>
-        <a href="progress.html" class="nb-btn px-4 py-2 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          <span>Profil &amp; Progress (Terkunci)</span>
-        </a>
+    <!-- HERO / PROGRESS -->
+    <section class="nb-card hero">
+      <div class="hero-orb a"></div>
+      <div class="hero-orb b"></div>
+
+      <div class="relative space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Timeline 9 Hari &middot; Panduan Umum</span>
+          <label class="start-date" for="startDate">
+            Mulai
+            <input type="date" id="startDate" aria-label="Tanggal mulai belajar">
+          </label>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Kana &rarr; Kotoba &rarr; Angka</h2>
+          <p class="text-sm leading-relaxed" style="color: var(--nb-muted);">
+            Rencana 9 hari: <strong>5 hari kana</strong> (termasuk menulis ulang &amp; review huruf turunan),
+            <strong>2 hari hafalan</strong> 2 lembar kata kerja + 2 lembar kata benda, lalu
+            <strong>2 hari angka &amp; golongan kata benda</strong>. Modul utamanya
+            <a href="modul.html" class="font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">Buku Bahasa Jepang Tekisuto</a>.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+          <div class="ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 84 84">
+              <circle cx="42" cy="42" r="34" fill="none" stroke="var(--nb-surface-alt)" stroke-width="9"/>
+              <circle id="ringFill" cx="42" cy="42" r="34" fill="none" stroke="url(#ringGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition: stroke-dashoffset .7s cubic-bezier(.22,1,.36,1);"/>
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2563EB"/>
+                  <stop offset="60%" stop-color="#7C3AED"/>
+                  <stop offset="100%" stop-color="#DB2777"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="ring-label"><span id="ringText">0%</span></div>
+          </div>
+
+          <div class="flex-1 space-y-2.5 min-w-0">
+            <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+            <p id="progressText" class="text-xs font-mono font-bold" style="color: var(--nb-muted);" aria-live="polite">0 / 0 tugas selesai</p>
+            <div id="dayChips" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <a href="modul.html" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Buku Tekisuto &rarr;</a>
+          <a href="print.html?filter=kerja_1-2" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak Kata Kerja Hal 1–2</a>
+          <a href="print.html?filter=benda_1-2" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Cetak Kata Benda Hal 1–2</a>
+          <button onclick="resetTimeline()" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Reset centang</button>
+        </div>
       </div>
     </section>
 
-    <!-- 4 FASE ROADMAP -->
+    <!-- MODUL + TUGAS -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+      <!-- MODUL UTAMA -->
+      <article class="nb-card space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Modul Utama</span>
+          <a href="modul.html" class="text-xs font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">Buka modul &rarr;</a>
+        </div>
+        <div class="space-y-1">
+          <h2>Buku Bahasa Jepang Tekisuto</h2>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Bab 1 selesai hari ini. Lanjutkan bertahap, dan hafalkan kotoba sampai Bab 3 sebelum menambah bab baru.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <div class="mstep is-done"><b>Bab 1</b><span>Selesai</span></div>
+          <div class="mstep is-next"><b>Bab 2</b><span>Berikutnya</span></div>
+          <div class="mstep"><b>Bab 3</b><span>Target</span></div>
+        </div>
+
+        <div id="moduleTasks" class="tl-tasks"></div>
+
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <a href="modul.html" class="tl-link">Modul Bab 1–25</a>
+          <a href="tekisuto.html" class="tl-link">Tekisuto no Kotoba</a>
+          <a href="kosakata.html" class="tl-link">Kosakata Bergambar</a>
+        </div>
+      </article>
+
+      <!-- TUGAS AKTIF -->
+      <article class="nb-card space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Tugas Aktif</span>
+          <span id="prCount" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 / 5</span>
+        </div>
+        <div class="space-y-1">
+          <h2>PR Saat Ini</h2>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Tugas yang berjalan sekarang, di luar hitungan timeline harian.</p>
+        </div>
+
+        <div id="prTasks" class="tl-tasks"></div>
+
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <a href="print.html?filter=kerja_1-2" class="tl-link">Kerja Hal 1–2</a>
+          <a href="kosakata.html?cat=kerja_1_2" class="tl-link">Flashcard Kerja</a>
+          <a href="kosakata.html?cat=benda_1_2" class="tl-link">Flashcard Benda</a>
+          <a href="tekisuto.html" class="tl-link">Kotoba Bab 1–3</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- TIMELINE -->
     <section class="space-y-4">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2>Pembagian 4 Fase Belajar</h2>
-          <p class="text-xs mt-0.5" style="color: var(--nb-muted);">Klik <strong>Fase 1, 2, 3, atau 4</strong> untuk membuka ringkasan materi, contoh kalimat, &amp; materi dasar yang sudah dipelajari.</p>
+          <h2>Timeline 9 Hari</h2>
+          <p class="text-xs mt-0.5" style="color: var(--nb-muted);">Centang tugas yang sudah selesai. Progres tersimpan otomatis di browser ini.</p>
         </div>
-        <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Bab 1 sampai Bab 25</span>
+        <span class="badge" style="background-color: var(--nb-surface-alt);">5 hari kana &middot; 2 hari hafalan &middot; 2 hari angka</span>
       </div>
 
-      <!-- Tabel Desktop -->
-      <div class="nb-card hidden md:block p-0 overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b-2 text-xs font-mono uppercase" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">
-                <th class="py-3.5 px-4 font-extrabold w-56">Fase</th>
-                <th class="py-3.5 px-4 font-extrabold w-36">Cakupan Bab</th>
-                <th class="py-3.5 px-4 font-extrabold">Fokus Materi Utama</th>
-                <th class="py-3.5 px-4 font-extrabold w-72">Milestone Kemampuan</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-fase-row="1" onclick="selectFase(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFase(1);}" tabindex="0" role="button" class="fase-row border-b-[1.5px]" style="border-color: var(--nb-border);" title="Klik untuk lihat materi Fase 1 + materi dasar">
-                <td class="py-4 px-4 align-top font-extrabold space-y-1.5">
-                  <div>1. Pondasi &amp; Kalimat Dasar</div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border inline-block" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Fondasi Lewat ✓</span>
-                    <span data-fase-pill="1" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border inline-block" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Buka Materi &rarr;</span>
-                  </div>
-                </td>
-                <td class="py-4 px-4 align-top font-mono font-bold">
-                  <span class="px-2 py-0.5 rounded border text-xs inline-block" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Bab 1 – 5</span>
-                </td>
-                <td class="py-4 px-4 align-top leading-relaxed" style="color: var(--nb-muted);">
-                  Kana, angka &amp; bilangan, kakijun, perkenalan, kata tunjuk (<em>kore/sore/are</em>), harga, jam, tanggal, dan perpindahan tempat (<em>ikimasu/kimasu</em>).
-                </td>
-                <td class="py-4 px-4 align-top font-semibold leading-relaxed">
-                  Bisa memperkenalkan diri, membaca/menulis angka &amp; kana, menanyakan harga, waktu, dan jadwal dasar.
-                </td>
-              </tr>
-              <tr data-fase-row="2" onclick="selectFase(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFase(2);}" tabindex="0" role="button" class="fase-row border-b-[1.5px]" style="border-color: var(--nb-border);" title="Klik untuk lihat materi Fase 2">
-                <td class="py-4 px-4 align-top font-extrabold space-y-1.5">
-                  <div>2. Kata Kerja &amp; Sifat</div>
-                  <span data-fase-pill="2" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border inline-block" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Buka Materi &rarr;</span>
-                </td>
-                <td class="py-4 px-4 align-top font-mono font-bold">
-                  <span class="px-2 py-0.5 rounded border text-xs inline-block" style="background-color: var(--nb-blue-soft); border-color: var(--nb-border); color: var(--nb-blue-ink);">Bab 6 – 13</span>
-                </td>
-                <td class="py-4 px-4 align-top leading-relaxed" style="color: var(--nb-muted);">
-                  Partikel dasar (<em>wo, de, ni, e</em>), kata sifat-i dan kata sifat-na, perbandingan, serta kalimat keinginan (<em>~tai desu</em>).
-                </td>
-                <td class="py-4 px-4 align-top font-semibold leading-relaxed">
-                  Bisa mendeskripsikan benda/tempat, aktivitas harian, dan keinginan.
-                </td>
-              </tr>
-              <tr data-fase-row="3" onclick="selectFase(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFase(3);}" tabindex="0" role="button" class="fase-row border-b-[1.5px]" style="border-color: var(--nb-border);" title="Klik untuk lihat materi Fase 3">
-                <td class="py-4 px-4 align-top font-extrabold space-y-1.5">
-                  <div>3. Perubahan Bentuk Kata Kerja</div>
-                  <span data-fase-pill="3" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border inline-block" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Buka Materi &rarr;</span>
-                </td>
-                <td class="py-4 px-4 align-top font-mono font-bold">
-                  <span class="px-2 py-0.5 rounded border text-xs inline-block" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Bab 14 – 20</span>
-                </td>
-                <td class="py-4 px-4 align-top leading-relaxed" style="color: var(--nb-muted);">
-                  Bentuk-Te (perintah halus, izin, larangan, sedang melakukan), Bentuk-Nai (negatif), Bentuk Kamus, dan Bentuk-Ta (lampau/pengalaman).
-                </td>
-                <td class="py-4 px-4 align-top font-semibold leading-relaxed">
-                  <strong>Fase paling krusial.</strong> Hampir semua tata bahasa lanjutan bertumpu pada konjugasi di fase ini.
-                </td>
-              </tr>
-              <tr data-fase-row="4" onclick="selectFase(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFase(4);}" tabindex="0" role="button" class="fase-row" title="Klik untuk lihat materi Fase 4">
-                <td class="py-4 px-4 align-top font-extrabold space-y-1.5">
-                  <div>4. Kalimat Kompleks &amp; Kasual</div>
-                  <span data-fase-pill="4" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border inline-block" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Buka Materi &rarr;</span>
-                </td>
-                <td class="py-4 px-4 align-top font-mono font-bold">
-                  <span class="px-2 py-0.5 rounded border text-xs inline-block" style="background-color: var(--nb-lilac); border-color: var(--nb-border); color: var(--nb-lilac-ink);">Bab 21 – 25</span>
-                </td>
-                <td class="py-4 px-4 align-top leading-relaxed" style="color: var(--nb-muted);">
-                  Bentuk biasa (<em>futsuukei</em> / bahasa kasual), kalimat pengandaian (<em>~tara</em>), alasan, dan kutipan pendapat (<em>~to omoimasu</em>).
-                </td>
-                <td class="py-4 px-4 align-top font-semibold leading-relaxed">
-                  Siap secara tata bahasa dasar untuk mulai drilling soal JFT-Basic.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="tl-wrap" id="tlWrap">
+        <div class="tl-line"><div class="tl-line-fill" id="lineFill"></div></div>
+        <div class="tl-items" id="timeline"></div>
       </div>
-
-      <!-- Kartu Mobile -->
-      <div class="grid grid-cols-1 gap-4 md:hidden">
-        <article data-fase-card="1" onclick="selectFase(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFase(1);}" tabindex="0" role="button" class="fase-card nb-card-sm space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-base font-extrabold">1. Pondasi &amp; Kalimat Dasar</h3>
-            <span class="px-2 py-0.5 rounded border text-xs font-mono font-bold shrink-0" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Bab 1 – 5</span>
-          </div>
-          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-            <strong>Fokus:</strong> Kana, angka &amp; bilangan, kakijun, perkenalan, kata tunjuk (<em>kore/sore/are</em>), harga, jam, tanggal, dan perpindahan tempat (<em>ikimasu/kimasu</em>).
-          </p>
-          <div class="flex items-center justify-between gap-2 pt-1 border-t" style="border-color: var(--nb-border);">
-            <span class="text-xs font-semibold">Bisa perkenalan, angka, harga &amp; waktu.</span>
-            <span data-fase-pill="1" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border shrink-0" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Buka Materi &rarr;</span>
-          </div>
-        </article>
-
-        <article data-fase-card="2" onclick="selectFase(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFase(2);}" tabindex="0" role="button" class="fase-card nb-card-sm space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-base font-extrabold">2. Kata Kerja &amp; Sifat</h3>
-            <span class="px-2 py-0.5 rounded border text-xs font-mono font-bold shrink-0" style="background-color: var(--nb-blue-soft); border-color: var(--nb-border); color: var(--nb-blue-ink);">Bab 6 – 13</span>
-          </div>
-          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-            <strong>Fokus:</strong> Partikel dasar (<em>wo, de, ni, e</em>), kata sifat-i dan kata sifat-na, perbandingan, serta kalimat keinginan (<em>~tai desu</em>).
-          </p>
-          <div class="flex items-center justify-between gap-2 pt-1 border-t" style="border-color: var(--nb-border);">
-            <span class="text-xs font-semibold">Deskripsikan benda, aktivitas &amp; keinginan.</span>
-            <span data-fase-pill="2" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border shrink-0" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Buka Materi &rarr;</span>
-          </div>
-        </article>
-
-        <article data-fase-card="3" onclick="selectFase(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFase(3);}" tabindex="0" role="button" class="fase-card nb-card-sm space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-base font-extrabold">3. Perubahan Bentuk Kata Kerja</h3>
-            <span class="px-2 py-0.5 rounded border text-xs font-mono font-bold shrink-0" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Bab 14 – 20</span>
-          </div>
-          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-            <strong>Fokus:</strong> Bentuk-Te (perintah halus, izin, larangan, sedang melakukan), Bentuk-Nai (negatif), Bentuk Kamus, dan Bentuk-Ta (lampau/pengalaman).
-          </p>
-          <div class="flex items-center justify-between gap-2 pt-1 border-t" style="border-color: var(--nb-border);">
-            <span class="text-xs font-semibold">Fase paling krusial untuk tata bahasa lanjutan.</span>
-            <span data-fase-pill="3" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border shrink-0" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Buka Materi &rarr;</span>
-          </div>
-        </article>
-
-        <article data-fase-card="4" onclick="selectFase(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFase(4);}" tabindex="0" role="button" class="fase-card nb-card-sm space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-base font-extrabold">4. Kalimat Kompleks &amp; Kasual</h3>
-            <span class="px-2 py-0.5 rounded border text-xs font-mono font-bold shrink-0" style="background-color: var(--nb-lilac); border-color: var(--nb-border); color: var(--nb-lilac-ink);">Bab 21 – 25</span>
-          </div>
-          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-            <strong>Fokus:</strong> Bentuk biasa (<em>futsuukei</em> / bahasa kasual), kalimat pengandaian (<em>~tara</em>), alasan, dan kutipan pendapat (<em>~to omoimasu</em>).
-          </p>
-          <div class="flex items-center justify-between gap-2 pt-1 border-t" style="border-color: var(--nb-border);">
-            <span class="text-xs font-semibold">Siap mulai drilling soal JFT-Basic.</span>
-            <span data-fase-pill="4" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border shrink-0" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Buka Materi &rarr;</span>
-          </div>
-        </article>
-      </div>
-
+      <noscript>
+        <p class="text-sm" style="color: var(--nb-muted);">Aktifkan JavaScript untuk melihat timeline interaktif.</p>
+      </noscript>
     </section>
 
-    <!-- CATATAN REALISTIS TARGET 1 BULAN -->
+    <!-- CARA PAKAI -->
     <section class="nb-card space-y-3">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Catatan Penting</span>
-        <h2>Catatan Realistis untuk Target 1 Bulan</h2>
+        <span class="badge" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Panduan Umum</span>
+        <h2>Cara Pakai Timeline Ini</h2>
       </div>
-      <p class="text-sm leading-relaxed" style="color: var(--nb-muted);">
-        Menyelesaikan <strong>25 bab dalam sebulan</strong> artinya kamu harus menuntaskan sekitar <strong>1 bab per hari</strong>. Itu sangat intensif (setara jadwal kelas akselerasi), jadi pastikan ritmenya tidak bikin <em>burnout</em>—terutama saat masuk <strong>Bab 14–18</strong> di mana konjugasi kata kerja mulai padat.
-      </p>
-      <p class="text-sm leading-relaxed" style="color: var(--nb-muted);">
-        Selain itu, karakter soal <strong>JFT-Basic</strong> berbeda dari JLPT tradisional: JFT lebih fokus pada komunikasi sehari-hari dan dunia kerja di Jepang (mengacu pada buku <strong>Irodori</strong> dari Japan Foundation), dengan porsi <strong>Listening (Choukai)</strong> yang cukup dominan. Jadi, setelah menyentuh <strong>Bab 15 ke atas</strong>, biasakan juga melatih pendengaran selain menghafal pola kalimat.
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs leading-relaxed" style="color: var(--nb-muted);">
+        <div class="nb-card-sm">
+          <p class="font-extrabold mb-1" style="color: var(--nb-ink);">1. Ikuti urutannya</p>
+          Kana dulu supaya bisa membaca tanpa romaji, baru hafalan kotoba, lalu angka &amp; golongan kata benda.
+        </div>
+        <div class="nb-card-sm">
+          <p class="font-extrabold mb-1" style="color: var(--nb-ink);">2. Centang realistis</p>
+          Satu tugas boleh diulang beberapa hari. Kalau kana masih goyah, ulangi hari 1–5 sebelum lanjut.
+        </div>
+        <div class="nb-card-sm">
+          <p class="font-extrabold mb-1" style="color: var(--nb-ink);">3. Sesuaikan tanggal</p>
+          Ubah tanggal mulai di atas untuk melihat hari ini ada di hari ke berapa. Progres tetap tersimpan.
+        </div>
+      </div>
+      <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
+        Timeline ini dibuat sebagai panduan umum — siapa pun boleh mengikuti ritme 9 hari yang sama.
+        Modul utama: <strong>Buku Bahasa Jepang Tekisuto</strong>, dengan lembar hafalan dari
+        <a href="print.html" class="font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">halaman cetak</a>
+        (Kata Kerja Hal 1–2 dan Kata Benda Hal 1–2).
       </p>
     </section>
 
   </main>
 
   <script>
-    function selectFase(num) {
-      window.location.href = `fase.html?fase=${encodeURIComponent(num)}`;
+    /* ================= DATA ================= */
+    const PHASE_META = {
+      kana:   { label: 'Fase 1 · Kana',              range: 'Hari 1–5', bg: 'var(--nb-mint)',   ink: 'var(--nb-mint-ink)' },
+      kotoba: { label: 'Fase 2 · Hafalan Kotoba',    range: 'Hari 6–7', bg: 'var(--nb-yellow)', ink: 'var(--nb-yellow-ink)' },
+      angka:  { label: 'Fase 3 · Angka & Golongan',  range: 'Hari 8–9', bg: 'var(--nb-lilac)',  ink: 'var(--nb-lilac-ink)' }
+    };
+
+    const DAYS = [
+      {
+        d: 1, phase: 'kana',
+        title: 'Hiragana Dasar (あ–な行)',
+        focus: 'Bentuk dan bunyi あ か さ た な. Fokus ke akurasi baca & tulis, bukan kecepatan.',
+        tasks: [
+          { id: 'd1a', label: 'Baca tabel Hiragana あ–な行 di Mengenal Kana' },
+          { id: 'd1b', label: 'Tulis ulang tiap huruf 3× di lembar MLC' },
+          { id: 'd1c', label: 'Tes acak 20 huruf Hiragana tanpa romaji' }
+        ],
+        links: [
+          { label: 'Mengenal Kana', href: 'mengenal-kana.html' },
+          { label: 'Latihan Tulis', href: 'tulis.html' },
+          { label: 'Flashcard Kana', href: 'kana.html' }
+        ]
+      },
+      {
+        d: 2, phase: 'kana',
+        title: 'Hiragana Lanjutan + Dakuten / Handakuon',
+        focus: 'は–ん, lalu が/ざ/だ/ば (dakuten) dan ぱ (handakuon). Tandai huruf yang masih sering tertukar.',
+        tasks: [
+          { id: 'd2a', label: 'Baca tabel Hiragana は–ん' },
+          { id: 'd2b', label: 'Tulis 1 halaman dakuten & handakuon' },
+          { id: 'd2c', label: 'Review 15 huruf yang paling sering lupa' }
+        ],
+        links: [
+          { label: 'Mengenal Kana', href: 'mengenal-kana.html' },
+          { label: 'Latihan Tulis', href: 'tulis.html' },
+          { label: 'Flashcard Kana', href: 'kana.html' }
+        ]
+      },
+      {
+        d: 3, phase: 'kana',
+        title: 'Katakana Dasar (ア–ナ行)',
+        focus: '46 katakana dasar. Latih pasangan yang mudah tertukar: シ/ツ, ソ/ン, ク/ワ.',
+        tasks: [
+          { id: 'd3a', label: 'Baca tabel Katakana ア–ナ行' },
+          { id: 'd3b', label: 'Tulis 1 halaman Katakana dasar' },
+          { id: 'd3c', label: 'Tes acak 20 Katakana' }
+        ],
+        links: [
+          { label: 'Mengenal Kana', href: 'mengenal-kana.html' },
+          { label: 'Latihan Tulis', href: 'tulis.html' },
+          { label: 'Flashcard Kana', href: 'kana.html' }
+        ]
+      },
+      {
+        d: 4, phase: 'kana',
+        title: 'Katakana Turunan + Yōon',
+        focus: 'ガ/ザ/ダ/バ/パ dan gabungan きゃ・しゅ・ちょ (Hiragana & Katakana).',
+        tasks: [
+          { id: 'd4a', label: 'Baca tabel Katakana turunan' },
+          { id: 'd4b', label: 'Tulis 1 halaman Yōon (きゃ, しゅ, ちょ, dst.)' },
+          { id: 'd4c', label: 'Review huruf turunan yang masih goyah' }
+        ],
+        links: [
+          { label: 'Mengenal Kana', href: 'mengenal-kana.html' },
+          { label: 'Latihan Tulis', href: 'tulis.html' },
+          { label: 'Flashcard Kana', href: 'kana.html' }
+        ]
+      },
+      {
+        d: 5, phase: 'kana',
+        title: 'Tes Campuran & Review Kana',
+        focus: 'Evaluasi: baca tanpa romaji, lalu tulis ulang huruf yang salah. Ulangi hari 1–5 kalau perlu.',
+        tasks: [
+          { id: 'd5a', label: 'Tes acak 50 huruf Hiragana + Katakana' },
+          { id: 'd5b', label: 'Tulis 20 huruf yang paling sering salah' },
+          { id: 'd5c', label: 'Review tabel turunan (dakuten, handakuon, yōon)' }
+        ],
+        links: [
+          { label: 'Mode Tes Kana', href: 'kana.html' },
+          { label: 'Kuis Tulis MLC', href: 'tulis.html' },
+          { label: 'Mengenal Kana', href: 'mengenal-kana.html' }
+        ]
+      },
+      {
+        d: 6, phase: 'kotoba',
+        title: 'Kata Kerja Hal 1–2 (48 Kata)',
+        focus: 'Hafal 2 lembar pertama kata kerja (#1–#48) beserta arti dan kana. Tanpa romaji.',
+        tasks: [
+          { id: 'd6a', label: 'Baca 2 lembar cetak Kata Kerja Hal 1–2' },
+          { id: 'd6b', label: 'Hafal 24 kata lembar 1 lewat flashcard' },
+          { id: 'd6c', label: 'Hafal 24 kata lembar 2 + uji ingat' }
+        ],
+        links: [
+          { label: 'Cetak Kerja 1–2', href: 'print.html?filter=kerja_1-2' },
+          { label: 'Flashcard Kerja', href: 'kosakata.html?cat=kerja_1_2' },
+          { label: 'Kosakata', href: 'kosakata.html' }
+        ]
+      },
+      {
+        d: 7, phase: 'kotoba',
+        title: 'Kata Benda Hal 1–2 + Tambahan 2 Lembar',
+        focus: 'Hafal 2 lembar kata benda (#1–#48), lalu tambah 2 lembar masing-masing untuk kata kerja dan kata benda.',
+        tasks: [
+          { id: 'd7a', label: 'Hafal Kata Benda Hal 1–2 (48 kata)' },
+          { id: 'd7b', label: 'Tambah 2 lembar Kata Kerja (lanjutan)' },
+          { id: 'd7c', label: 'Tambah 2 lembar Kata Benda (lanjutan)' },
+          { id: 'd7d', label: 'Ulang 20 kata acak dari hari 6' }
+        ],
+        links: [
+          { label: 'Cetak Benda 1–2', href: 'print.html?filter=benda_1-2' },
+          { label: 'Flashcard Benda', href: 'kosakata.html?cat=benda_1_2' },
+          { label: 'Cetak Semua', href: 'print.html' }
+        ]
+      },
+      {
+        d: 8, phase: 'angka',
+        title: 'Angka & Bilangan',
+        focus: '0–10, puluhan/ratusan/ribuan, 万, dan kata bantu bilangan dasar (人, 枚, 本, 台).',
+        tasks: [
+          { id: 'd8a', label: 'Hafal angka 0–100 tanpa melihat' },
+          { id: 'd8b', label: 'Latih bilangan besar (ratusan & ribuan)' },
+          { id: 'd8c', label: 'Latih 5 kata bantu bilangan dasar' }
+        ],
+        links: [
+          { label: 'Kotoba Bilangan', href: 'imjapan.html?bab=bab_11' },
+          { label: 'Latihan Tulis', href: 'tulis.html' },
+          { label: 'Kosakata', href: 'kosakata.html' }
+        ]
+      },
+      {
+        d: 9, phase: 'angka',
+        title: 'Golongan Kata Benda + Review Total',
+        focus: 'Kelompokkan kata benda (orang, tempat, benda, waktu) dari 2 lembar benda, lalu review seluruh hafalan.',
+        tasks: [
+          { id: 'd9a', label: 'Kelompokkan 48 kata benda Hal 1–2 per jenis' },
+          { id: 'd9b', label: 'Review Kata Kerja & Kata Benda Hal 1–2' },
+          { id: 'd9c', label: 'Tes campuran 30 kata (kerja + benda + angka)' }
+        ],
+        links: [
+          { label: 'Cetak Benda 1–2', href: 'print.html?filter=benda_1-2' },
+          { label: 'Flashcard Benda', href: 'kosakata.html?cat=benda_1_2' },
+          { label: 'Cetak Kerja 1–2', href: 'print.html?filter=kerja_1-2' }
+        ]
+      }
+    ];
+
+    const MODULE_TASKS = [
+      { id: 'm1', label: 'Bab 1 Buku Tekisuto — selesai hari ini' },
+      { id: 'm2', label: 'Hafal kotoba Bab 1–3' },
+      { id: 'm3', label: 'Baca ulang Bab 1 sebelum masuk Bab 2' }
+    ];
+
+    const PR_TASKS = [
+      { id: 'p1', label: 'Ubah kata kerja sesuai golongannya — 2 lembar awal' },
+      { id: 'p2', label: 'Latihan mengubah kata kerja (godan / ichidan / fukisoku)' },
+      { id: 'p3', label: 'Hafal tambahan 2 lembar kata kerja' },
+      { id: 'p4', label: 'Hafal tambahan 2 lembar kata benda' },
+      { id: 'p5', label: 'Kotoba: tambah hafalan sampai Bab 3' }
+    ];
+
+    /* ================= STATE ================= */
+    const STORE_KEY = 'jpl1_timeline_v1';
+    const RING_LEN = 2 * Math.PI * 34;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function todayISO() {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+    }
+
+    function loadState() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { saved = {}; }
+      const done = saved.done && typeof saved.done === 'object' ? saved.done : {};
+      if (!('m1' in done)) done.m1 = true; // Bab 1 selesai hari ini
+      return {
+        start: saved.start || todayISO(),
+        done
+      };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    /* ================= RENDER ================= */
+    function checkboxHtml(t) {
+      const checked = Boolean(state.done[t.id]);
+      return `<label class="task">
+        <input type="checkbox" data-task="${t.id}" ${checked ? 'checked' : ''}>
+        <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+        <span class="txt">${t.label}</span>
+      </label>`;
+    }
+
+    function renderTimeline() {
+      const wrap = document.getElementById('timeline');
+      let html = '';
+      let lastPhase = null;
+
+      DAYS.forEach((day, i) => {
+        if (day.phase !== lastPhase) {
+          lastPhase = day.phase;
+          const meta = PHASE_META[day.phase];
+          html += `<div class="tl-phase">
+            <span class="tl-phase-pill" style="background-color:${meta.bg}; color:${meta.ink};">${meta.label}</span>
+            <span>${meta.range}</span>
+          </div>`;
+        }
+
+        const allDone = day.tasks.every(t => state.done[t.id]);
+        const side = i % 2 === 0 ? 'side-left' : 'side-right';
+        html += `<article class="tl-item ${side}${allDone ? ' is-complete' : ''}" data-day="${day.d}" data-phase="${day.phase}">
+          <div class="tl-node">
+            <span class="tl-num">${day.d}</span>
+            <span class="tl-check" aria-hidden="true">✓</span>
+          </div>
+          <div class="tl-card nb-card-sm" data-phase="${day.phase}">
+            <div class="tl-head">
+              <span class="tl-daytag">Hari ${day.d}</span>
+              <span class="tl-today-badge">HARI INI</span>
+            </div>
+            <h3>${day.title}</h3>
+            <p class="tl-focus">${day.focus}</p>
+            <div class="tl-tasks">${day.tasks.map(checkboxHtml).join('')}</div>
+            <div class="tl-links">${day.links.map(l => `<a class="tl-link" href="${l.href}">${l.label}</a>`).join('')}</div>
+          </div>
+        </article>`;
+      });
+
+      wrap.innerHTML = html;
+    }
+
+    function renderModule() {
+      document.getElementById('moduleTasks').innerHTML = MODULE_TASKS.map(checkboxHtml).join('');
+    }
+
+    function renderPR() {
+      document.getElementById('prTasks').innerHTML = PR_TASKS.map(checkboxHtml).join('');
+    }
+
+    function renderChips() {
+      const wrap = document.getElementById('dayChips');
+      wrap.innerHTML = DAYS.map(day => {
+        const allDone = day.tasks.every(t => state.done[t.id]);
+        return `<button type="button" class="chip${allDone ? ' is-done' : ''}" data-phase="${day.phase}" data-chip-day="${day.d}" title="Hari ${day.d}" aria-label="Lompat ke Hari ${day.d}">${day.d}</button>`;
+      }).join('');
+    }
+
+    /* ================= TODAY ================= */
+    function currentDayNumber() {
+      const start = new Date(state.start + 'T00:00:00');
+      if (isNaN(start.getTime())) return 0;
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      return Math.floor((now - start) / 86400000) + 1;
+    }
+
+    function markToday() {
+      const n = currentDayNumber();
+      document.querySelectorAll('.tl-item').forEach(el => {
+        el.classList.toggle('is-today', Number(el.dataset.day) === n);
+      });
+      document.querySelectorAll('.chip').forEach(el => {
+        el.classList.toggle('is-today', Number(el.dataset.chipDay) === n);
+      });
+    }
+
+    /* ================= PROGRESS ================= */
+    function refreshProgress() {
+      const ids = DAYS.flatMap(d => d.tasks.map(t => t.id));
+      const doneCount = ids.filter(id => state.done[id]).length;
+      const pct = ids.length ? Math.round((doneCount / ids.length) * 100) : 0;
+
+      document.getElementById('barFill').style.width = pct + '%';
+      document.getElementById('ringFill').style.strokeDashoffset = String(RING_LEN * (1 - pct / 100));
+      document.getElementById('ringText').textContent = pct + '%';
+      document.getElementById('progressText').textContent = `${doneCount} / ${ids.length} tugas timeline selesai`;
+
+      const prDone = PR_TASKS.filter(t => state.done[t.id]).length;
+      document.getElementById('prCount').textContent = `${prDone} / ${PR_TASKS.length}`;
+
+      document.querySelectorAll('.chip').forEach(chip => {
+        const day = DAYS.find(d => d.d === Number(chip.dataset.chipDay));
+        if (day) chip.classList.toggle('is-done', day.tasks.every(t => state.done[t.id]));
+      });
+    }
+
+    function updateDayCompletion(input) {
+      const item = input.closest('.tl-item');
+      if (!item) return;
+      const boxes = Array.from(item.querySelectorAll('input[data-task]'));
+      const complete = boxes.length > 0 && boxes.every(b => b.checked);
+      const wasComplete = item.classList.contains('is-complete');
+      item.classList.toggle('is-complete', complete);
+      if (complete && !wasComplete && !reducedMotion) {
+        item.classList.add('just-complete');
+        setTimeout(() => item.classList.remove('just-complete'), 600);
+      }
+    }
+
+    /* ================= EVENTS ================= */
+    document.addEventListener('change', (e) => {
+      const input = e.target.closest('input[data-task]');
+      if (!input) return;
+      if (input.checked) state.done[input.dataset.task] = true;
+      else delete state.done[input.dataset.task];
+      saveState();
+      refreshProgress();
+      updateDayCompletion(input);
+    });
+
+    document.getElementById('dayChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-chip-day]');
+      if (!chip) return;
+      const target = document.querySelector(`.tl-item[data-day="${chip.dataset.chipDay}"]`);
+      if (target) target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    });
+
+    document.getElementById('startDate').addEventListener('change', (e) => {
+      state.start = e.target.value || todayISO();
+      saveState();
+      markToday();
+    });
+
+    function resetTimeline() {
+      if (!confirm('Hapus semua centang timeline? Tanggal mulai tetap disimpan.')) return;
+      state.done = { m1: true };
+      saveState();
+      renderTimeline();
+      renderModule();
+      renderPR();
+      bindReveal();
+      refreshProgress();
+      markToday();
+      updateLineFill();
+    }
+
+    /* ================= SCROLL LINE ================= */
+    let rafPending = false;
+
+    function updateLineFill() {
+      const wrap = document.getElementById('tlWrap');
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const anchor = window.innerHeight * 0.58;
+      const passed = Math.min(Math.max(anchor - rect.top, 0), rect.height);
+      const pct = rect.height > 0 ? (passed / rect.height) * 100 : 0;
+      wrap.style.setProperty('--fill', pct.toFixed(2) + '%');
+    }
+
+    function onScroll() {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        updateLineFill();
+        rafPending = false;
+      });
+    }
+
+    /* ================= REVEAL ================= */
+    let observer = null;
+
+    function bindReveal() {
+      const items = document.querySelectorAll('.tl-item');
+      if (reducedMotion) {
+        items.forEach(el => el.classList.add('in'));
+        return;
+      }
+      if (!observer) {
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      }
+      items.forEach(el => observer.observe(el));
+    }
+
+    /* ================= INIT ================= */
+    function init() {
+      document.getElementById('startDate').value = state.start;
+      renderTimeline();
+      renderModule();
+      renderPR();
+      renderChips();
+      bindReveal();
+      refreshProgress();
+      markToday();
+      updateLineFill();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
     }
 
     function toggleSiteTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     }
+
+    init();
   </script>
   <script src="data/fullscreen-fab.js"></script>
 </body>
