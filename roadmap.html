@@ -1045,10 +1045,17 @@
       { id: 'p5', label: 'Kotoba: tambah hafalan sampai Bab 3' }
     ];
 
-    /* ================= STATE ================= */
-    const STORE_KEY = 'jpl1_timeline_v1';
+    /* ================= STATE & AUTH ================= */
+    const LEGACY_STORE_KEY = 'jpl1_timeline_v1';
+    const USER_STORE_PREFIX = 'jpl1_timeline_v2:';
+    const OWNER_EMAIL = 'aridlwan1@gmail.com';
     const RING_LEN = 2 * Math.PI * 34;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let currentUser = null;
+    let canEdit = false;
+    let cloudSaveTimer = null;
+    let toastTimer = null;
 
     function todayISO() {
       const d = new Date();
@@ -1056,30 +1063,93 @@
       return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
     }
 
-    function loadState() {
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { saved = {}; }
-      const done = saved.done && typeof saved.done === 'object' ? saved.done : {};
+    function normalizeState(raw) {
+      const saved = raw && typeof raw === 'object' ? raw : {};
+      const done = saved.done && typeof saved.done === 'object' ? Object.assign({}, saved.done) : {};
       let seeded = Boolean(saved.seeded);
       if (!seeded) { done.m1 = true; seeded = true; } // Bab 1 selesai hari ini
       return {
-        start: saved.start || todayISO(),
+        start: typeof saved.start === 'string' && saved.start ? saved.start : todayISO(),
         done,
         seeded
       };
     }
 
-    let state = loadState();
+    function readStore(key) {
+      try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+    }
+
+    function loadLegacyState() {
+      return normalizeState(readStore(LEGACY_STORE_KEY));
+    }
+
+    function userStoreKey(user) {
+      if (!user) return '';
+      return USER_STORE_PREFIX + (user.sub || user.email || 'user');
+    }
+
+    function loadUserState(user) {
+      const key = userStoreKey(user);
+      if (!key) return null;
+      const raw = readStore(key);
+      return raw ? normalizeState(raw) : null;
+    }
+
+    function freshState() {
+      return normalizeState({ seeded: false });
+    }
+
+    function isOwner(user) {
+      return Boolean(user && String(user.email || '').toLowerCase() === OWNER_EMAIL);
+    }
+
+    let state = loadLegacyState();
+
+    function saveLocalState() {
+      if (!canEdit) return;
+      const key = userStoreKey(currentUser);
+      if (!key) return;
+      try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function setSyncBadge(text) {
+      const el = document.getElementById('syncBadge');
+      if (el) el.textContent = text || '';
+    }
+
+    function scheduleCloudSave() {
+      if (!canEdit || !currentUser || !window.NihongoAuth) return;
+      clearTimeout(cloudSaveTimer);
+      setSyncBadge('Menyimpan…');
+      cloudSaveTimer = setTimeout(async () => {
+        const ok = window.NihongoAuth
+          ? await window.NihongoAuth.saveSync({ timeline: state })
+          : false;
+        setSyncBadge(ok ? 'Tersimpan' : 'Gagal simpan');
+      }, 450);
+    }
 
     function saveState() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (!canEdit) return;
+      saveLocalState();
+      scheduleCloudSave();
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     /* ================= RENDER ================= */
     function checkboxHtml(t) {
       const checked = Boolean(state.done[t.id]);
+      const disabled = canEdit ? '' : ' disabled';
       return `<label class="task">
-        <input type="checkbox" data-task="${t.id}" ${checked ? 'checked' : ''}>
+        <input type="checkbox" data-task="${t.id}" ${checked ? 'checked' : ''}${disabled}>
         <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
         <span class="txt">${t.label}</span>
       </label>`;
