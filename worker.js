@@ -180,6 +180,7 @@ function publicUser(row) {
     hiraganaMastered: Array.isArray(data.hiraganaMastered) ? data.hiraganaMastered : [],
     katakanaMastered: Array.isArray(data.katakanaMastered) ? data.katakanaMastered : [],
     progress: data.progress || null,
+    timeline: data.timeline || null,
     updated_at: row.updated_at || 0,
   };
 }
@@ -252,6 +253,7 @@ async function mergeUserData(env, sub, patch) {
   if (Array.isArray(patch.hiraganaMastered)) row.data.hiraganaMastered = patch.hiraganaMastered;
   if (Array.isArray(patch.katakanaMastered)) row.data.katakanaMastered = patch.katakanaMastered;
   if (patch.progress && typeof patch.progress === 'object') row.data.progress = patch.progress;
+  if (patch.timeline && typeof patch.timeline === 'object') row.data.timeline = patch.timeline;
   await saveUser(env, row);
   return row;
 }
@@ -298,6 +300,7 @@ async function handleApi(request, env, url, origin) {
     if (Array.isArray(body.hiraganaMastered)) row.data.hiraganaMastered = body.hiraganaMastered;
     if (Array.isArray(body.katakanaMastered)) row.data.katakanaMastered = body.katakanaMastered;
     if (body.progress && typeof body.progress === 'object') row.data.progress = body.progress;
+    if (body.timeline && typeof body.timeline === 'object') row.data.timeline = body.timeline;
 
     await saveUser(env, row);
     const token = await createSessionToken(env, row);

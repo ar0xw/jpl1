@@ -571,6 +571,69 @@
     .mstep.is-done { background: var(--nb-mint); color: var(--nb-mint-ink); }
     .mstep.is-next { background: var(--nb-blue-soft); color: var(--nb-blue-ink); }
 
+    /* ===== ACCESS / AUTH ===== */
+    .access-bar { padding: 1rem 1.15rem; }
+    .access-main {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      flex-wrap: wrap;
+    }
+    .access-main > p {
+      flex: 1 1 280px;
+      margin: 0;
+      font-size: .78rem;
+      line-height: 1.5;
+      color: var(--nb-muted);
+    }
+    .access-actions {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .auth-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1.5px solid var(--nb-border);
+      object-fit: cover;
+      background: var(--nb-surface-alt);
+    }
+    .sync-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--nb-muted);
+    }
+    body.locked .task { cursor: pointer; }
+    body.locked .task .box { opacity: .55; }
+    body.locked .task .txt { opacity: .82; }
+    body.locked #resetBtn { opacity: .55; }
+    body.locked .start-date input { opacity: .65; }
+    body.locked .task:hover { background: var(--nb-surface-alt); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      z-index: 70;
+      max-width: calc(100vw - 32px);
+      padding: 10px 16px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-ink);
+      color: var(--nb-surface);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
     @media (min-width: 1024px) {
       .tl-line { left: 50%; transform: translateX(-50%); }
       .tl-phase { padding-left: 0; justify-content: center; }
@@ -597,6 +660,7 @@
       .tl-item { opacity: 1 !important; transform: none !important; }
       .hero-orb { display: none; }
       .chip, .start-date, button { display: none !important; }
+      .access-bar, .toast { display: none !important; }
     }
   </style>
 </head>
@@ -633,6 +697,15 @@
   <script src="data/nav-menu.js"></script>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- AKSES: PUBLIK vs LOGIN -->
+    <section id="accessBar" class="nb-card access-bar" aria-live="polite">
+      <div class="access-main">
+        <span id="accessBadge" class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Mode lihat saja</span>
+        <p id="accessText">Timeline dan semua materi bisa dilihat tanpa login. <strong>Login Google</strong> untuk menyalin metode ini dan mencentang progres pribadimu.</p>
+        <div id="authArea" class="access-actions"></div>
+      </div>
+    </section>
 
     <!-- HERO / PROGRESS -->
     <section class="nb-card hero">
@@ -685,7 +758,8 @@
           <a href="modul.html" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Buku Tekisuto &rarr;</a>
           <a href="print.html?filter=kerja_1-2" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak Kata Kerja Hal 1–2</a>
           <a href="print.html?filter=benda_1-2" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Cetak Kata Benda Hal 1–2</a>
-          <button onclick="resetTimeline()" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Reset centang</button>
+          <button id="copyBtn" onclick="copyMethod()" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Salin metode</button>
+          <button id="resetBtn" onclick="resetTimeline()" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Reset centang</button>
         </div>
       </div>
     </section>
@@ -746,7 +820,7 @@
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2>Timeline 9 Hari</h2>
-          <p class="text-xs mt-0.5" style="color: var(--nb-muted);">Centang tugas yang sudah selesai. Progres tersimpan otomatis di browser ini.</p>
+          <p id="timelineHint" class="text-xs mt-0.5" style="color: var(--nb-muted);">Mode lihat saja — login Google untuk mencentang dan menyimpan progres.</p>
         </div>
         <span class="badge" style="background-color: var(--nb-surface-alt);">5 hari kana &middot; 2 hari hafalan &middot; 2 hari angka</span>
       </div>
@@ -772,8 +846,8 @@
           Kana dulu supaya bisa membaca tanpa romaji, baru hafalan kotoba, lalu angka &amp; golongan kata benda.
         </div>
         <div class="nb-card-sm">
-          <p class="font-extrabold mb-1" style="color: var(--nb-ink);">2. Centang realistis</p>
-          Satu tugas boleh diulang beberapa hari. Kalau kana masih goyah, ulangi hari 1–5 sebelum lanjut.
+          <p class="font-extrabold mb-1" style="color: var(--nb-ink);">2. Login untuk mencentang</p>
+          Materi bebas dicek tanpa login. Untuk mencentang tugas dan menyimpan progres pribadi, login dengan Google.
         </div>
         <div class="nb-card-sm">
           <p class="font-extrabold mb-1" style="color: var(--nb-ink);">3. Sesuaikan tanggal</p>
@@ -781,7 +855,8 @@
         </div>
       </div>
       <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-        Timeline ini dibuat sebagai panduan umum — siapa pun boleh mengikuti ritme 9 hari yang sama.
+        Timeline ini dibuat sebagai panduan umum — siapa pun boleh melihat dan mengikuti ritme 9 hari yang sama.
+        Materi belajar bisa dibuka tanpa login; untuk menyalin metode dan mencentang progres pribadi, login dengan Google.
         Modul utama: <strong>Buku Bahasa Jepang Tekisuto</strong>, dengan lembar hafalan dari
         <a href="print.html" class="font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">halaman cetak</a>
         (Kata Kerja Hal 1–2 dan Kata Benda Hal 1–2).
