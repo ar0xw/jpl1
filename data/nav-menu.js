@@ -1,4 +1,31 @@
 (() => {
+  if (!document.getElementById('nbNavResponsiveStyle')) {
+    const responsiveStyle = document.createElement('style');
+    responsiveStyle.id = 'nbNavResponsiveStyle';
+    responsiveStyle.textContent = `
+      @media screen {
+        header > div[class*="max-w-[1440px]"] { flex-wrap: nowrap !important; }
+        header > div[class*="max-w-[1440px]"] > div:first-child { min-width: 0; }
+        header > div[class*="max-w-[1440px]"] h1,
+        header > div[class*="max-w-[1440px]"] > div:first-child > span:last-child {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        header > div[class*="max-w-[1440px]"] h1 > span:first-child {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+      @media screen and (max-width: 639px) {
+        header a[title="Beranda (Home)"] { display: none !important; }
+      }
+    `;
+    document.head.appendChild(responsiveStyle);
+  }
+
   const SITE_ITEMS = {
     kana: [
       { label: 'Tabel Hiragana & Katakana', href: 'mengenal-kana.html', key: 'mengenal-kana' },
@@ -249,7 +276,7 @@
   function mountSiteNav() {
     document.querySelectorAll('[data-nav-root]').forEach((root) => {
       const activePage = root.dataset.navRoot || '';
-      const compact = root.dataset.navCompact === 'true';
+      const compact = root.dataset.navCompact !== 'false';
       root.innerHTML = buildBurgerHtml(activePage, compact);
     });
   }
