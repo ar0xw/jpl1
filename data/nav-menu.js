@@ -97,7 +97,7 @@
     }).join('');
   }
 
-  function buildBurgerGroupsHtml(activePage) {
+  function buildBurgerGroupsHtml(activePage, compact) {
     const groups = [
       {
         key: 'kana',
@@ -127,14 +127,16 @@
         ink: 'var(--nb-blue-ink, #1E3A8A)',
         defaultOpen: activePage === 'print' || activePage === 'print-kana' || activePage === 'print-imjapan' || activePage === 'tulis',
       },
-      {
+    ];
+    if (compact) {
+      groups.push({
         key: 'lainnya',
         label: 'Lainnya',
         bg: 'var(--nb-surface-alt)',
         ink: 'var(--nb-ink)',
         defaultOpen: activePage === 'about' || activePage === 'contact',
-      },
-    ];
+      });
+    }
 
     const groupsMarkup = groups.map((g) => `
       <div>
