@@ -1147,9 +1147,9 @@
     /* ================= RENDER ================= */
     function checkboxHtml(t) {
       const checked = Boolean(state.done[t.id]);
-      const disabled = canEdit ? '' : ' disabled';
+      const lockAttr = canEdit ? '' : ' aria-disabled="true" tabindex="-1"';
       return `<label class="task">
-        <input type="checkbox" data-task="${t.id}" ${checked ? 'checked' : ''}${disabled}>
+        <input type="checkbox" data-task="${t.id}" ${checked ? 'checked' : ''}${lockAttr}>
         <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
         <span class="txt">${t.label}</span>
       </label>`;
@@ -1293,10 +1293,13 @@
 
     function syncLockUI() {
       document.body.classList.toggle('locked', !canEdit);
-      document.querySelectorAll('input[data-task]').forEach(input => { input.disabled = !canEdit; });
+      document.querySelectorAll('input[data-task]').forEach(input => {
+        input.setAttribute('aria-disabled', String(!canEdit));
+        input.tabIndex = canEdit ? 0 : -1;
+      });
       const date = document.getElementById('startDate');
       if (date) {
-        date.disabled = !canEdit;
+        date.setAttribute('aria-disabled', String(!canEdit));
         date.title = canEdit ? '' : 'Login Google untuk mengubah tanggal mulai';
       }
       const reset = document.getElementById('resetBtn');
@@ -1477,9 +1480,10 @@
       const dateLabel = e.target.closest('.start-date');
       if (task || dateLabel) {
         e.preventDefault();
+        e.stopPropagation();
         openLoginModal('Login Google dulu untuk mengubah timeline.');
       }
-    });
+    }, true);
 
     document.getElementById('dayChips').addEventListener('click', (e) => {
       const chip = e.target.closest('[data-chip-day]');
