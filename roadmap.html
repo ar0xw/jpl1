@@ -865,6 +865,25 @@
 
   </main>
 
+  <!-- MODAL LOGIN GOOGLE -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="w-full max-w-sm nb-card p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="loginTitle" class="text-base font-extrabold">Login Google</h2>
+        <button type="button" onclick="closeLoginModal()" class="nb-btn w-8 h-8 flex items-center justify-center text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" aria-label="Tutup">✕</button>
+      </div>
+      <p id="loginReason" class="text-xs mb-4" style="color: var(--nb-muted);">Login Google untuk menyalin metode ini dan mencentang progres pribadimu.</p>
+      <div id="googleLoginBtn" class="flex justify-center py-2"></div>
+      <p id="loginError" role="alert" class="hidden text-xs font-bold py-1 text-red-600 dark:text-red-400"></p>
+      <p class="text-[11px] mt-3 pt-3 border-t-2 leading-relaxed" style="border-color: var(--nb-border); color: var(--nb-muted);">
+        Materi belajar tetap bisa dibuka tanpa login. Login hanya diperlukan untuk mengubah timeline dan menyalin metode.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/nihongo-auth.js"></script>
   <script>
     /* ================= DATA ================= */
     const PHASE_META = {
