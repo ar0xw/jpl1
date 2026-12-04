@@ -1162,7 +1162,7 @@
 
     function bindReveal() {
       const items = document.querySelectorAll('.tl-item');
-      if (reducedMotion) {
+      if (reducedMotion || !('IntersectionObserver' in window)) {
         items.forEach(el => el.classList.add('in'));
         return;
       }
@@ -1177,6 +1177,7 @@
         }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
       }
       items.forEach(el => observer.observe(el));
+    }
 
     /* ================= INIT ================= */
     function init() {
@@ -1191,6 +1192,9 @@
       updateLineFill();
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
+      window.addEventListener('beforeprint', () => {
+        document.querySelectorAll('.tl-item').forEach(el => el.classList.add('in'));
+      });
     }
 
     function toggleSiteTheme() {
