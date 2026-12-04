@@ -6,6 +6,13 @@
       @media screen {
         header > div[class*="max-w-[1440px]"] { flex-wrap: nowrap !important; }
         header > div[class*="max-w-[1440px]"] > div:first-child { min-width: 0; }
+        header > div[class*="max-w-[1440px]"] > :last-child {
+          flex-wrap: nowrap !important;
+          flex-shrink: 0;
+        }
+        header > div[class*="max-w-[1440px]"] > :last-child > [data-nav-root] {
+          flex-wrap: nowrap !important;
+        }
         header > div[class*="max-w-[1440px]"] h1,
         header > div[class*="max-w-[1440px]"] > div:first-child > span:last-child {
           min-width: 0;
