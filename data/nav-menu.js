@@ -139,7 +139,7 @@
     }
 
     const groupsMarkup = groups.map((g) => `
-      <div>
+      <div${g.key === 'lainnya' ? ' class="sm:hidden"' : ''}>
         <button type="button" id="btnBurgerGroup_${g.key}" onclick="window.toggleBurgerGroup('${g.key}')" aria-expanded="${g.defaultOpen}" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: ${g.bg}; color: ${g.ink};">
           <span>${g.label}</span>
           ${chevronSvg(g.defaultOpen)}
