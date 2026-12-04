@@ -12,6 +12,8 @@
     ],
     kotoba: [
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
+      { label: 'Buku Bahasa Jepang Tekisuto (Bab 1–25)', href: 'modul.html', key: 'modul' },
+      { label: 'PDF Buku Tekisuto (HD)', href: 'assets/buku-bahasa-jepang-tekisuto-hd.pdf', external: true },
       { label: 'IM Japan Bab 1–25 (441)', href: 'imjapan.html', key: 'imjapan' },
       { label: 'Tekisuto no Kotoba (878)', href: 'tekisuto.html', key: 'tekisuto' },
       { label: 'Roadmap Bab 1–25 (JFT-Basic)', href: 'roadmap.html', key: 'roadmap' },
@@ -113,7 +115,7 @@
         label: 'Kotoba',
         bg: 'var(--nb-lilac, #E9D5FF)',
         ink: 'var(--nb-lilac-ink, #581C87)',
-        defaultOpen: activePage === 'kosakata' || activePage === 'imjapan' || activePage === 'canva' || activePage === 'roadmap',
+        defaultOpen: activePage === 'kosakata' || activePage === 'imjapan' || activePage === 'canva' || activePage === 'roadmap' || activePage === 'modul',
       },
       {
         key: 'cetak',
