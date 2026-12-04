@@ -510,6 +510,7 @@
     Notifikasi
   </div>
 
+  <script src="data/nihongo-auth.js"></script>
   <script>
     // =========================================================================
     // DATABASE HIRAGANA (71 KARAKTER)
@@ -804,19 +805,13 @@
       if (badge) badge.textContent = '⏳ Menyimpan...';
       clearTimeout(syncTimer);
       syncTimer = setTimeout(async () => {
-        try {
-          const res = await fetch('/api/progress', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
+        const ok = window.NihongoAuth
+          ? await window.NihongoAuth.saveSync({
               hiraganaMastered: [...hiraganaMastered],
               katakanaMastered: [...katakanaMastered]
             })
-          });
-          if (res.ok && badge) badge.textContent = '☁️ Tersimpan';
-        } catch {
-          if (badge) badge.textContent = '⚠️ Offline';
-        }
+          : false;
+        if (badge) badge.textContent = ok ? '☁️ Tersimpan' : '⚠️ Offline';
       }, 300);
     }
 
@@ -1679,54 +1674,25 @@
       updateAuthUI();
     }
 
-    window.handleGoogleCredential = async (response) => {
-      try {
-        const res = await fetch('/api/auth/google', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            credential: response.credential,
-            hiraganaMastered: [...hiraganaMastered],
-            katakanaMastered: [...katakanaMastered]
-          })
-        });
-        const rawText = await res.text();
-        let data = {};
-        try {
-          data = JSON.parse(rawText);
-        } catch {
-          throw new Error(`Koneksi terputus / URL tunnel kedaluwarsa (HTTP ${res.status}). Silakan buka URL terbaru dari Localify.`);
-        }
-        if (!res.ok) throw new Error(data.error || 'Login gagal');
-        loginModal.classList.add('hidden');
-        applyCloudUser(data.user);
-        showToast(`Selamat datang, ${data.user.name}! Progress disinkronkan ☁️`);
-      } catch (err) {
-        showToast(err.message);
-      }
-    };
-
-    function renderGoogleButton() {
+    async function renderGoogleButton() {
       const container = document.getElementById('googleBtnContainer');
       const notCfg = document.getElementById('googleNotConfiguredBox');
-      if (!googleClientId) {
+      try {
+        await window.NihongoAuth.mountButton(container, {
+          extra: () => ({
+            hiraganaMastered: [...hiraganaMastered],
+            katakanaMastered: [...katakanaMastered]
+          }),
+          onSuccess: (user) => {
+            loginModal.classList.add('hidden');
+            applyCloudUser(user);
+            showToast(`Selamat datang, ${user.name || user.email}! Progress disinkronkan ☁️`);
+          }
+        });
+        notCfg.classList.add('hidden');
+      } catch (err) {
         container.innerHTML = '';
         notCfg.classList.remove('hidden');
-        return;
-      }
-      notCfg.classList.add('hidden');
-      if (window.google && window.google.accounts && window.google.accounts.id) {
-        window.google.accounts.id.initialize({
-          client_id: googleClientId,
-          callback: window.handleGoogleCredential
-        });
-        container.innerHTML = '';
-        window.google.accounts.id.renderButton(container, {
-          theme: document.documentElement.classList.contains('dark') ? 'filled_black' : 'outline',
-          size: 'large',
-          shape: 'pill',
-          text: 'signin_with'
-        });
       }
     }
 
@@ -1740,7 +1706,7 @@
     });
 
     document.getElementById('userLogoutBtn').addEventListener('click', async () => {
-      await fetch('/api/auth/logout', { method: 'POST' });
+      if (window.NihongoAuth) await window.NihongoAuth.logout();
       currentUser = null;
       updateAuthUI();
       showToast('Berhasil keluar dari akun Google');
@@ -1748,17 +1714,15 @@
 
     async function initAuth() {
       try {
-        const [cfgRes, meRes] = await Promise.all([
-          fetch('/api/auth/config').then(r => r.json()),
-          fetch('/api/auth/me').then(r => r.json())
-        ]);
-        googleClientId = cfgRes.googleClientId || null;
-        if (meRes.user) {
-          applyCloudUser(meRes.user);
+        const user = window.NihongoAuth ? await window.NihongoAuth.init() : null;
+        if (user) {
+          applyCloudUser(user);
         } else {
           updateAuthUI();
         }
-      } catch {}
+      } catch {
+        updateAuthUI();
+      }
     }
 
     // Inisialisasi awal

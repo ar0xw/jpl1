@@ -37,9 +37,8 @@
 
   function getActiveProfileName() {
     try {
-      const user = sessionStorage.getItem('nihongo_active_profile_v1') || '';
-      const digest = sessionStorage.getItem('nihongo_auth_digest_v1') || '';
-      return user === 'wan' && digest === OWNER_HASH ? user : '';
+      const user = JSON.parse(localStorage.getItem('nihongo_user_v1') || 'null');
+      return user && user.name ? String(user.name) : '';
     } catch (e) {
       return '';
     }
