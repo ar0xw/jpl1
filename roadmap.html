@@ -660,7 +660,7 @@
       .tl-item { opacity: 1 !important; transform: none !important; }
       .hero-orb { display: none; }
       .chip, .start-date, button { display: none !important; }
-      .access-bar, .toast { display: none !important; }
+      .access-bar, .toast, #loginModal { display: none !important; }
     }
   </style>
 </head>
@@ -1300,6 +1300,7 @@
       const date = document.getElementById('startDate');
       if (date) {
         date.setAttribute('aria-disabled', String(!canEdit));
+        date.tabIndex = canEdit ? 0 : -1;
         date.title = canEdit ? '' : 'Login Google untuk mengubah tanggal mulai';
       }
       const reset = document.getElementById('resetBtn');
@@ -1382,8 +1383,8 @@
       if (currentUser) {
         saveLocalState();
         if (!cloud) scheduleCloudSave();
-        if (window.mountSiteNav) window.mountSiteNav();
       }
+      if (window.mountSiteNav) window.mountSiteNav();
     }
 
     /* ================= SALIN METODE ================= */
@@ -1494,6 +1495,7 @@
 
     document.getElementById('startDate').addEventListener('change', (e) => {
       if (!canEdit) {
+        e.target.value = state.start;
         openLoginModal('Login Google dulu untuk mengubah tanggal mulai.');
         return;
       }
