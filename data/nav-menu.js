@@ -210,11 +210,12 @@
   function buildBurgerHtml(activePage) {
     const aboutActive = activePage === 'about';
     const contactActive = activePage === 'contact';
-    const topLinkClass = (isActive) => `nb-btn px-2.5 py-1.5 text-[11px] sm:text-xs ${isActive ? 'font-extrabold' : 'font-bold'} whitespace-nowrap`;
+    const topLinkClass = (isActive) => `nb-btn px-3 py-1.5 text-[11px] sm:text-xs ${isActive ? 'font-extrabold' : 'font-bold'} whitespace-nowrap`;
     const topLinkStyle = (isActive) => isActive
       ? 'background-color: var(--nb-yellow); color: var(--nb-yellow-ink);'
       : 'background-color: var(--nb-surface-alt); color: var(--nb-ink);';
     return `
+      <div class="inline-flex items-center gap-2.5">
       <a href="about.html" class="${topLinkClass(aboutActive)}" style="${topLinkStyle(aboutActive)}"${aboutActive ? ' aria-current="page"' : ''}>About</a>
       <a href="contact.html" class="${topLinkClass(contactActive)}" style="${topLinkStyle(contactActive)}"${contactActive ? ' aria-current="page"' : ''}>Contact</a>
       <div class="relative" id="burgerNavWrap" data-nav-wrap>
@@ -225,6 +226,7 @@
         <div id="navBurgerPanel" class="hidden absolute right-0 top-full mt-2 w-72 sm:w-80 max-h-[78vh] overflow-y-auto rounded-lg border-2 z-50 p-3 space-y-2.5" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 3px 3px 0 var(--nb-shadow);">
           ${buildBurgerGroupsHtml(activePage)}
         </div>
+      </div>
       </div>
     `;
   }
