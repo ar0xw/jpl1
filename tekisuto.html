@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Tekisuto no Kotoba (IMM CEVEST BEKASI) — 878 Kata</title>
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Archivo"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --nb-bg: #F0F2F5;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #E4E7EC;
+      --nb-ink: #18181B;
+      --nb-border: #18181B;
+      --nb-muted: #52525B;
+      --nb-shadow: #18181B;
+      --nb-yellow: #FEF08A;
+      --nb-yellow-ink: #18181B;
+      --nb-blue: #2563EB;
+      --nb-accent-text: #1D4ED8;
+      --nb-blue-soft: #DBEAFE;
+      --nb-blue-ink: #1E3A8A;
+      --nb-mint: #BBF7D0;
+      --nb-mint-ink: #14532D;
+      --nb-lilac: #E9D5FF;
+      --nb-lilac-ink: #581C87;
+      --nb-coral: #FECACA;
+      --nb-coral-ink: #991B1B;
+    }
+
+    html.dark {
+      --nb-bg: #111215;
+      --nb-surface: #1B1D22;
+      --nb-surface-alt: #262930;
+      --nb-ink: #F1F2F4;
+      --nb-border: #3B404A;
+      --nb-muted: #9CA3AF;
+      --nb-shadow: #060709;
+      --nb-yellow: #3B3010;
+      --nb-yellow-ink: #FDE047;
+      --nb-blue: #2563EB;
+      --nb-accent-text: #93C5FD;
+      --nb-blue-soft: #172554;
+      --nb-blue-ink: #93C5FD;
+      --nb-mint: #123222;
+      --nb-mint-ink: #86EFAC;
+      --nb-lilac: #2E1065;
+      --nb-lilac-ink: #D8B4FE;
+      --nb-coral: #450A0A;
+      --nb-coral-ink: #FCA5A5;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Archivo', sans-serif;
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
+      overscroll-behavior-y: contain;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 1.375rem;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .nb-card {
+      background-color: var(--nb-surface);
+      border: 2px solid var(--nb-border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-card-sm {
+      background-color: var(--nb-surface);
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+    }
+
+    .nb-btn {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    .nb-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--nb-shadow);
+    }
+
+    .nb-kbd {
+      background-color: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      border: 1.5px solid var(--nb-border);
+      border-radius: 5px;
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-stage {
+      perspective: 1200px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .anim-shake {
+      animation: shakeWrong 0.3s ease-in-out;
+    }
+
+    /* Tabel Kotoba */
+    .nb-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .nb-table thead th {
+      background-color: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      border-bottom: 2px solid var(--nb-border);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.75rem 0.875rem;
+      white-space: nowrap;
+    }
+
+    .nb-table tbody tr {
+      border-bottom: 1.5px solid var(--nb-border);
+      transition: background-color 0.1s ease;
+    }
+
+    .nb-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .nb-table tbody tr:hover {
+      background-color: var(--nb-surface-alt);
+    }
+
+    .nb-table tbody td {
+      padding: 0.75rem 0.875rem;
+      vertical-align: middle;
+    }
+
+    .flip-cell-btn {
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      padding: 0.5rem 0.75rem;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .flip-cell-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .flip-cell-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 0 0 0 var(--nb-shadow);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="border-b-2 px-3 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="index.html" onclick="if (history.length > 1) { event.preventDefault(); history.back(); }" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="index.html" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Beranda (Home)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></svg>
+        </a>
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base sm:text-xl shrink-0" style="background-color: var(--nb-mint); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-mint-ink);">
+          本
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight flex items-center gap-2 whitespace-nowrap">
+            <span>IM Japan <span class="hidden sm:inline">Bab 1–25</span></span>
+            <span class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">441 Kata</span>
+          </h1>
+          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Daftar Kotoba IM Japan Tekisuto &middot; Bab 1 s/d Bab 25</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap max-w-full">
+        <button id="themeToggle" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+
+        <div data-nav-root="imjapan" class="flex items-center gap-1.5 sm:gap-2 flex-wrap max-w-full"></div>
+      </div>
+    </div>
+  </header>
+  <script src="data/nav-menu.js"></script>
+
+  <!-- FILTER BAB & MODE SWITCHER -->
+  <nav class="border-b-2 px-4 sm:px-6 lg:px-10 py-2.5" style="background-color: var(--nb-bg); border-color: var(--nb-border);">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Pilih Bab / Favorit -->
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="babFilterSelect" onchange="setBabFilter(this.value)" class="nb-btn px-3 py-1.5 text-xs font-bold cursor-pointer max-w-[260px] sm:max-w-xs" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+          <option value="all">Semua Bab 1–25 (441 Kata)</option>
+        </select>
+
+        <button type="button" onclick="setBabFilter('fav')" id="btnFavFilter" class="nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+          Favorit (<span id="favCount">0</span>)
+        </button>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button type="button" onclick="setViewMode('flashcard')" id="btnViewFlashcard" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
+          Flashcard
+        </button>
+        <button type="button" onclick="setViewMode('table')" id="btnViewTable" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+          Tabel
+        </button>
+        <button type="button" onclick="setViewMode('quiz')" id="btnViewQuiz" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+          Kuis
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-col items-center">
+
+    <!-- 1. MODE FLASHCARD -->
+    <section id="viewFlashcard" class="w-full flex flex-col items-center max-w-lg">
+      <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs mb-3 px-0.5">
+        <div class="flex items-center gap-2">
+          <span class="font-mono font-bold whitespace-nowrap" id="cardProgress">Kartu 1 dari 441</span>
+          <span id="cardBadgeBab" class="px-2 py-0.5 rounded border-[1.5px] font-bold text-xs whitespace-nowrap" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Bab 1</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <label class="flex items-center gap-1.5 cursor-pointer select-none font-bold">
+            <input type="checkbox" id="slowAudio" class="w-3.5 h-3.5 accent-blue-600 rounded">
+            <span>Lambat</span>
+          </label>
+          <button type="button" onclick="toggleFavCurrent()" id="btnFavCurrent" class="text-lg font-bold leading-none px-1 cursor-pointer" title="Tandai Favorit">
+            ☆
+          </button>
+        </div>
+      </div>
+
+      <div class="perspective-stage w-full h-[360px] sm:h-[400px] cursor-pointer" onclick="flipCurrentCard()">
+        <div class="card-inner" id="cardInner">
+          <!-- Depan -->
+          <div class="card-face card-front nb-card flex flex-col justify-between relative overflow-hidden select-none">
+            <span class="absolute top-5 left-5 w-5 h-5 rounded-full border-[1.5px] inline-block" style="background-color: var(--nb-bg); border-color: var(--nb-border);"></span>
+
+            <div class="flex justify-between items-center pl-8">
+              <span class="font-mono text-xs font-bold" style="color: var(--nb-muted);" id="cardFrontNum">BAB 1 &middot; NO. 1</span>
+              <button type="button" onclick="event.stopPropagation(); playCurrentAudio()" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Dengarkan Suara">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+
+            <div class="text-center my-auto px-2">
+              <div class="font-jp text-3xl sm:text-4xl font-black tracking-tight leading-snug break-words" id="cardFrontJp">わたし</div>
+            </div>
+
+            <div class="text-center text-xs font-semibold flex items-center justify-center gap-1.5" style="color: var(--nb-muted);">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>Ketuk kartu untuk balik</span>
+            </div>
+          </div>
+
+          <!-- Belakang -->
+          <div class="card-face card-back nb-card flex flex-col justify-between select-none" style="background-color: #18181B; color: #FFFFFF;">
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-xs font-bold text-zinc-400" id="cardBackNum">BAB 1 &middot; NO. 1</span>
+              <button type="button" onclick="event.stopPropagation(); playCurrentAudio()" class="w-9 h-9 rounded-md border-[1.5px] border-white bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+
+            <div class="text-center my-auto px-2 py-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#FEF08A] leading-snug" id="cardBackIndo">saya</h2>
+              <p class="font-jp text-sm font-bold text-zinc-300 mt-3" id="cardBackJpRef">わたし</p>
+              <span class="mt-3 inline-block px-3 py-1 rounded border border-zinc-600 text-xs font-mono font-bold bg-zinc-800 text-zinc-200" id="cardBackChapterTitle">
+                Bab 1: Perkenalan &amp; Profesi
+              </span>
+            </div>
+
+            <div class="text-center text-xs font-semibold text-zinc-400 flex items-center justify-center gap-1 mt-2">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>Ketuk untuk kembali ke depan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full flex items-center justify-between gap-3 mt-5">
+        <button type="button" onclick="prevCard()" class="nb-btn flex-1 py-3 px-4 font-bold text-sm flex items-center justify-center gap-2" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span>Sebelumnya</span>
+        </button>
+
+        <button type="button" onclick="shuffleCards()" class="nb-btn p-3 font-bold text-sm" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Acak Urutan Kartu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+
+        <button type="button" onclick="nextCard()" class="nb-btn flex-1 py-3 px-4 font-bold text-sm flex items-center justify-center gap-2" style="background-color: var(--nb-blue); color: #FFFFFF;">
+          <span>Selanjutnya</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 text-center text-xs hidden sm:block" style="color: var(--nb-muted);">
+        Shortcut: <kbd class="nb-kbd">Spasi</kbd> Balik &middot; <kbd class="nb-kbd">&larr; / &rarr;</kbd> Ganti Kartu &middot; <kbd class="nb-kbd">A</kbd> Audio
+      </div>
+    </section>
+
+    <!-- 2. MODE TABEL (FULL KOTOBA & ARTI DIBALIK) -->
+    <section id="viewTable" class="w-full hidden flex-col gap-4">
+      <div class="nb-card-sm flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnTableTabFull" onclick="setTableTab('full')" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">
+            Full Kotoba
+          </button>
+          <button type="button" id="btnTableTabFlip" onclick="setTableTab('flip')" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+            Tabel Arti Dibalik (Klik Jika Lupa)
+          </button>
+
+          <div id="flipToolbarControls" class="hidden flex-wrap items-center gap-1.5">
+            <span id="flipOpenCount" class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">0 / 441</span>
+            <button type="button" onclick="revealAllTableRows()" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+              Buka Semua
+            </button>
+            <button type="button" onclick="hideAllTableRows()" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
+              Tutup Semua
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 w-full lg:w-auto justify-end">
+          <div class="relative flex-1 sm:flex-initial sm:w-60">
+            <input type="text" id="tableSearchInput" oninput="renderTable()" placeholder="Cari kata..." class="w-full pl-8 pr-3 py-1.5 rounded-lg border-[1.5px] text-xs font-medium focus:outline-none" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-ink);" />
+            <svg class="w-3.5 h-3.5 absolute left-2.5 top-2" style="color: var(--nb-muted);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <span class="text-xs font-mono font-bold whitespace-nowrap" style="color: var(--nb-muted);">
+            <span id="tableResultCount" style="color: var(--nb-accent-text);">441</span> kata
+          </span>
+        </div>
+      </div>
+
+      <div class="nb-card" style="padding: 0; overflow: hidden;">
+        <div class="overflow-x-auto">
+          <table class="nb-table">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MODE KUIS -->
+    <section id="viewQuiz" class="w-full hidden flex-col items-center max-w-lg">
+      <div class="w-full nb-card-sm mb-4 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold" style="color: var(--nb-muted);">Pertanyaan</span>
+          <div class="text-lg font-extrabold font-mono" id="quizQuestionNum">1 / 10</div>
+        </div>
+        <div class="text-right">
+          <span class="text-xs font-bold" style="color: var(--nb-muted);">Skor Saat Ini</span>
+          <div class="text-lg font-extrabold font-mono" style="color: var(--nb-accent-text);" id="quizScore">0 Poin</div>
+        </div>
+      </div>
+
+      <div class="w-full nb-card flex flex-col items-center text-center gap-3">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded border-[1.5px]" id="quizBabBadge" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Bab 1</span>
+        <span class="text-xs font-bold" style="color: var(--nb-muted);">Tebak Arti Kata Bahasa Jepang:</span>
+        <div class="font-jp text-2xl sm:text-3xl font-black leading-snug" id="quizJpWord">わたし</div>
+        <button type="button" onclick="playQuizAudio()" class="nb-btn mt-1 px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          <span>Dengarkan Suara</span>
+        </button>
+      </div>
+
+      <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4" id="quizOptions"></div>
+      <div id="quizFeedback" class="w-full mt-4 nb-card-sm hidden text-center font-bold text-sm"></div>
+      <button type="button" id="btnNextQuiz" onclick="nextQuizQuestion()" class="w-full mt-4 py-3 nb-btn font-bold text-sm hidden" style="background-color: var(--nb-blue); color: #FFFFFF;">
+        Lanjut ke Pertanyaan Berikutnya &rarr;
+      </button>
+    </section>
+
+  </main>
+
+  <script src="data/tekisuto.js"></script>
+  <script>
+    const FAV_KEY = 'tekisuto_favs_v1';
+    let currentBab = 'all';
+    let currentView = 'flashcard';
+    let tableSubTab = 'full';
+    let filteredList = [...TEKISUTO_VOCAB];
+    let currentIndex = 0;
+    let favorites = [];
+    try {
+      favorites = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    } catch (e) {}
+    const revealedTableIds = new Set();
+
+    let quizQuestions = [];
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let quizAutoNextTimer = null;
+
+    function clearQuizAutoNext() {
+      if (quizAutoNextTimer) {
+        clearTimeout(quizAutoNextTimer);
+        quizAutoNextTimer = null;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function populateBabSelect() {
+      const sel = document.getElementById('babFilterSelect');
+      let html = `<option value="all">Semua Bab 1–25 (${TEKISUTO_VOCAB.length} Kata)</option>`;
+      html += `<optgroup label="Kelompok 5 Bab">
+        <option value="range_1_5">Bab 1 – 5</option>
+        <option value="range_6_10">Bab 6 – 10</option>
+        <option value="range_11_15">Bab 11 – 15</option>
+        <option value="range_16_20">Bab 16 – 20</option>
+        <option value="range_21_25">Bab 21 – 25</option>
+      </optgroup>`;
+      html += `<optgroup label="Per Bab (IM Japan Tekisuto)">`;
+      for (const ch of TEKISUTO_CHAPTERS) {
+        html += `<option value="bab_${ch.bab}">Bab ${ch.bab}: ${escapeHtml(ch.title)} (${ch.count})</option>`;
+      }
+      html += `</optgroup>`;
+      sel.innerHTML = html;
+    }
+
+    function updateFilteredList() {
+      if (currentBab === 'all') {
+        filteredList = [...TEKISUTO_VOCAB];
+      } else if (currentBab === 'fav') {
+        filteredList = TEKISUTO_VOCAB.filter(item => favorites.includes(item.id));
+      } else if (currentBab.startsWith('range_')) {
+        const [, s, e] = currentBab.split('_').map(Number);
+        filteredList = TEKISUTO_VOCAB.filter(item => item.bab >= s && item.bab <= e);
+      } else if (currentBab.startsWith('bab_')) {
+        const b = Number(currentBab.split('_')[1]);
+        filteredList = TEKISUTO_VOCAB.filter(item => item.bab === b);
+      } else {
+        filteredList = [...TEKISUTO_VOCAB];
+      }
+      document.getElementById('favCount').textContent = favorites.length;
+    }
+
+    function setBabFilter(val) {
+      currentBab = val;
+      const sel = document.getElementById('babFilterSelect');
+      const favBtn = document.getElementById('btnFavFilter');
+      if (val === 'fav') {
+        favBtn.style.backgroundColor = 'var(--nb-blue)';
+        favBtn.style.color = '#FFFFFF';
+      } else {
+        favBtn.style.backgroundColor = 'var(--nb-surface)';
+        favBtn.style.color = 'var(--nb-ink)';
+        if (sel.value !== val) sel.value = val;
+      }
+
+      updateFilteredList();
+      currentIndex = 0;
+
+      if (currentView === 'flashcard') renderCurrentCard();
+      else if (currentView === 'table') renderTable();
+      else if (currentView === 'quiz') startQuiz();
+    }
+
+    function setViewMode(mode) {
+      clearQuizAutoNext();
+      currentView = mode;
+      document.getElementById('viewFlashcard').classList.toggle('hidden', mode !== 'flashcard');
+      document.getElementById('viewTable').classList.toggle('hidden', mode !== 'table');
+      document.getElementById('viewQuiz').classList.toggle('hidden', mode !== 'quiz');
+
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.style.backgroundColor = 'var(--nb-surface)';
+        btn.style.color = 'var(--nb-ink)';
+      });
+
+      const activeMap = {
+        flashcard: 'btnViewFlashcard',
+        table: 'btnViewTable',
+        quiz: 'btnViewQuiz',
+      };
+      const activeBtn = document.getElementById(activeMap[mode]);
+      if (activeBtn) {
+        activeBtn.style.backgroundColor = 'var(--nb-yellow)';
+        activeBtn.style.color = 'var(--nb-yellow-ink)';
+      }
+
+      if (mode === 'flashcard') renderCurrentCard();
+      else if (mode === 'table') renderTable();
+      else if (mode === 'quiz') startQuiz();
+    }
+
+    // Audio TTS Jepang
+    function cleanTtsText(jp) {
+      return String(jp || '')
+        .split('/')[0]
+        .replace(/\(.*?\)|（.*?）/g, '')
+        .replace(/[～~]/g, '')
+        .trim();
+    }
+
+    function playAudioText(jpText) {
+      if (!('speechSynthesis' in window)) return;
+      const text = cleanTtsText(jpText);
+      if (!text) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ja-JP';
+      const isSlow = document.getElementById('slowAudio')?.checked;
+      utterance.rate = isSlow ? 0.72 : 1.0;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playCurrentAudio() {
+      if (filteredList.length === 0) return;
+      playAudioText(filteredList[currentIndex].jp);
+    }
+
+    // Flashcard
+    function renderCurrentCard() {
+      if (filteredList.length === 0) {
+        document.getElementById('cardProgress').textContent = '0 dari 0';
+        document.getElementById('cardBadgeBab').textContent = 'Kosong';
+        document.getElementById('cardFrontJp').textContent = 'Belum Ada Kartu';
+        document.getElementById('cardBackIndo').textContent = 'Kosong';
+        return;
+      }
+
+      if (currentIndex >= filteredList.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = filteredList.length - 1;
+
+      const card = filteredList[currentIndex];
+      document.getElementById('cardInner').classList.remove('is-flipped');
+
+      document.getElementById('cardProgress').textContent = `Kartu ${currentIndex + 1} dari ${filteredList.length}`;
+      document.getElementById('cardBadgeBab').textContent = `Bab ${card.bab}`;
+      document.getElementById('cardFrontNum').textContent = `BAB ${card.bab} · NO. ${card.babNum}`;
+      document.getElementById('cardBackNum').textContent = `BAB ${card.bab} · NO. ${card.babNum}`;
+
+      const jpEl = document.getElementById('cardFrontJp');
+      jpEl.textContent = card.jp;
+      jpEl.className = card.jp.length > 14
+        ? 'font-jp text-2xl sm:text-3xl font-black tracking-tight leading-snug break-words'
+        : 'font-jp text-3xl sm:text-4xl font-black tracking-tight leading-snug break-words';
+
+      document.getElementById('cardBackIndo').textContent = card.arti;
+      document.getElementById('cardBackJpRef').textContent = card.jp;
+      document.getElementById('cardBackChapterTitle').textContent = `Bab ${card.bab}: ${card.babTitle}`;
+
+      const isFav = favorites.includes(card.id);
+      const favBtn = document.getElementById('btnFavCurrent');
+      favBtn.textContent = isFav ? '★' : '☆';
+      favBtn.style.color = isFav ? '#F59E0B' : 'var(--nb-muted)';
+    }
+
+    function flipCurrentCard() {
+      document.getElementById('cardInner').classList.toggle('is-flipped');
+    }
+
+    function nextCard() {
+      if (filteredList.length === 0) return;
+      currentIndex = (currentIndex + 1) % filteredList.length;
+      renderCurrentCard();
+    }
+
+    function prevCard() {
+      if (filteredList.length === 0) return;
+      currentIndex = (currentIndex - 1 + filteredList.length) % filteredList.length;
+      renderCurrentCard();
+    }
+
+    function shuffleCards() {
+      if (filteredList.length <= 1) return;
+      for (let i = filteredList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredList[i], filteredList[j]] = [filteredList[j], filteredList[i]];
+      }
+      currentIndex = 0;
+      renderCurrentCard();
+    }
+
+    function toggleFavCurrent() {
+      if (filteredList.length === 0) return;
+      const card = filteredList[currentIndex];
+      const idx = favorites.indexOf(card.id);
+      if (idx > -1) favorites.splice(idx, 1);
+      else favorites.push(card.id);
+      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+      document.getElementById('favCount').textContent = favorites.length;
+      renderCurrentCard();
+    }
+
+    // Tabel Tanpa Gambar (Full & Arti Dibalik)
+    function getTableFilteredItems() {
+      const q = (document.getElementById('tableSearchInput')?.value || '').trim().toLowerCase();
+      if (!q) return filteredList;
+      return filteredList.filter(c =>
+        c.jp.toLowerCase().includes(q) ||
+        c.romaji.toLowerCase().includes(q) ||
+        c.arti.toLowerCase().includes(q) ||
+        `bab ${c.bab}`.includes(q)
+      );
+    }
+
+    function setTableTab(tab) {
+      tableSubTab = tab === 'flip' ? 'flip' : 'full';
+      const btnFull = document.getElementById('btnTableTabFull');
+      const btnFlip = document.getElementById('btnTableTabFlip');
+      const flipControls = document.getElementById('flipToolbarControls');
+
+      if (tableSubTab === 'full') {
+        btnFull.style.backgroundColor = 'var(--nb-blue)';
+        btnFull.style.color = '#FFFFFF';
+        btnFlip.style.backgroundColor = 'var(--nb-surface)';
+        btnFlip.style.color = 'var(--nb-ink)';
+        flipControls.classList.add('hidden');
+        flipControls.classList.remove('flex');
+      } else {
+        btnFlip.style.backgroundColor = 'var(--nb-blue)';
+        btnFlip.style.color = '#FFFFFF';
+        btnFull.style.backgroundColor = 'var(--nb-surface)';
+        btnFull.style.color = 'var(--nb-ink)';
+        flipControls.classList.remove('hidden');
+        flipControls.classList.add('flex');
+      }
+      renderTable();
+    }
+
+    function updateFlipCounter(items) {
+      const openCount = items.filter(c => revealedTableIds.has(c.id)).length;
+      const el = document.getElementById('flipOpenCount');
+      if (el) el.textContent = `${openCount} / ${items.length}`;
+    }
+
+    function renderFlipButtonInner(card, isOpen) {
+      if (isOpen) {
+        return `
+          <span class="min-w-0">
+            <span class="block text-xs sm:text-sm font-extrabold leading-snug">${escapeHtml(card.arti)}</span>
+            <span class="block text-xs font-medium mt-0.5 opacity-80">Bab ${card.bab} &middot; ${escapeHtml(card.babTitle)}</span>
+          </span>
+          <span class="hidden sm:inline text-xs font-mono font-bold shrink-0 px-2 py-0.5 rounded border border-current opacity-80">Tutup</span>
+        `;
+      }
+      return `
+        <span class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-extrabold">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          <span>Klik untuk lihat arti</span>
+        </span>
+        <span class="hidden sm:inline text-xs font-mono font-bold opacity-75 shrink-0">Dibalik</span>
+      `;
+    }
+
+    function toggleFlipRow(cardId) {
+      if (revealedTableIds.has(cardId)) revealedTableIds.delete(cardId);
+      else revealedTableIds.add(cardId);
+      const btn = document.querySelector(`[data-flip-id="${cardId}"]`);
+      const items = getTableFilteredItems();
+      const card = items.find(c => c.id === cardId);
+      if (btn && card) {
+        const isOpen = revealedTableIds.has(cardId);
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.style.backgroundColor = isOpen ? 'var(--nb-mint)' : 'var(--nb-yellow)';
+        btn.style.color = isOpen ? 'var(--nb-mint-ink)' : 'var(--nb-yellow-ink)';
+        btn.innerHTML = renderFlipButtonInner(card, isOpen);
+        updateFlipCounter(items);
+      } else {
+        renderTable();
+      }
+    }
+
+    function revealAllTableRows() {
+      getTableFilteredItems().forEach(c => revealedTableIds.add(c.id));
+      renderTable();
+    }
+
+    function hideAllTableRows() {
+      getTableFilteredItems().forEach(c => revealedTableIds.delete(c.id));
+      renderTable();
+    }
+
+    function renderTable() {
+      const items = getTableFilteredItems();
+      const thead = document.getElementById('tableHead');
+      const tbody = document.getElementById('tableBody');
+      document.getElementById('tableResultCount').textContent = items.length;
+      if (tableSubTab === 'flip') updateFlipCounter(items);
+
+      if (tableSubTab === 'full') {
+        thead.innerHTML = `
+          <tr>
+            <th class="hidden sm:table-cell w-14">No.</th>
+            <th class="hidden md:table-cell w-24">Bab</th>
+            <th>Kosakata Jepang</th>
+            <th>Arti Indonesia</th>
+            <th class="w-14 text-center">Audio</th>
+          </tr>
+        `;
+      } else {
+        thead.innerHTML = `
+          <tr>
+            <th class="hidden sm:table-cell w-14">No.</th>
+            <th class="hidden md:table-cell w-24">Bab</th>
+            <th>Kosakata Jepang</th>
+            <th class="hidden sm:table-cell w-14 text-center">Audio</th>
+            <th class="sm:min-w-[260px]">Arti Indonesia (Dibalik)</th>
+          </tr>
+        `;
+      }
+
+      if (items.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="text-center py-12">
+              <p class="text-sm font-bold">Tidak ada kosakata yang cocok.</p>
+              <p class="text-xs mt-1" style="color: var(--nb-muted);">Coba ubah Bab atau kata kunci pencarian.</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = items.map(card => {
+        const babBadge = `<span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px] inline-block" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-border);">Bab ${card.bab}</span>`;
+        const audioBtn = `
+          <button type="button" onclick="playAudioText('${escapeHtml(card.jp).replace(/'/g, "\\'")}')" class="nb-btn w-8 h-8 inline-flex items-center justify-center" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" title="Dengarkan Suara">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          </button>
+        `;
+        const jpCell = `
+          <div class="font-jp text-base sm:text-lg font-black leading-snug">${escapeHtml(card.jp)}</div>
+          <div class="sm:hidden flex items-center gap-1.5 mt-1 flex-wrap">
+            <span class="font-mono text-[11px] font-bold" style="color: var(--nb-muted);">Bab ${card.bab} #${card.babNum}</span>
+          </div>
+        `;
+
+        if (tableSubTab === 'full') {
+          return `
+            <tr>
+              <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
+              <td class="hidden md:table-cell">${babBadge}</td>
+              <td>${jpCell}</td>
+              <td class="text-sm font-extrabold">${escapeHtml(card.arti)}</td>
+              <td class="text-center">${audioBtn}</td>
+            </tr>
+          `;
+        }
+
+        const isOpen = revealedTableIds.has(card.id);
+        return `
+          <tr>
+            <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
+            <td class="hidden md:table-cell">${babBadge}</td>
+            <td>${jpCell}</td>
+            <td class="hidden sm:table-cell text-center">${audioBtn}</td>
+            <td>
+              <button
+                type="button"
+                data-flip-id="${escapeHtml(card.id)}"
+                aria-expanded="${isOpen}"
+                onclick="toggleFlipRow('${escapeHtml(card.id)}')"
+                class="flip-cell-btn"
+                style="background-color: ${isOpen ? 'var(--nb-mint)' : 'var(--nb-yellow)'}; color: ${isOpen ? 'var(--nb-mint-ink)' : 'var(--nb-yellow-ink)'};">
+                ${renderFlipButtonInner(card, isOpen)}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Kuis
+    function startQuiz() {
+      clearQuizAutoNext();
+      const pool = filteredList.length >= 4 ? filteredList : TEKISUTO_VOCAB;
+      const shuffled = [...pool].sort(() => 0.5 - Math.random());
+      quizQuestions = shuffled.slice(0, Math.min(10, shuffled.length));
+      currentQuizIndex = 0;
+      quizScore = 0;
+      document.getElementById('quizScore').textContent = '0 Poin';
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      clearQuizAutoNext();
+      quizAnswered = false;
+      const q = quizQuestions[currentQuizIndex];
+      document.getElementById('quizQuestionNum').textContent = `${currentQuizIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizBabBadge').textContent = `Bab ${q.bab}: ${q.babTitle}`;
+      document.getElementById('quizJpWord').textContent = q.jp;
+
+      const wrongPool = TEKISUTO_VOCAB.filter(item => item.id !== q.id);
+      const shuffledWrong = wrongPool.sort(() => 0.5 - Math.random()).slice(0, 3);
+      const options = [q, ...shuffledWrong].sort(() => 0.5 - Math.random());
+
+      const optionsBox = document.getElementById('quizOptions');
+      optionsBox.innerHTML = '';
+      document.getElementById('quizFeedback').classList.add('hidden');
+      document.getElementById('btnNextQuiz').classList.add('hidden');
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full p-4 nb-btn font-bold text-sm text-left';
+        btn.style.backgroundColor = 'var(--nb-surface)';
+        btn.style.color = 'var(--nb-ink)';
+        btn.textContent = opt.arti;
+        btn.onclick = () => checkQuizAnswer(btn, opt.id === q.id, q);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function checkQuizAnswer(btn, isCorrect, correctCard) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      clearQuizAutoNext();
+
+      const allBtns = document.getElementById('quizOptions').querySelectorAll('button');
+      allBtns.forEach(b => (b.disabled = true));
+
+      if (typeof window.playQuizSfx === 'function') {
+        window.playQuizSfx(isCorrect);
+      }
+
+      const feedback = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('btnNextQuiz');
+      feedback.classList.remove('hidden');
+
+      if (isCorrect) {
+        btn.style.backgroundColor = 'var(--nb-mint)';
+        btn.style.color = 'var(--nb-mint-ink)';
+        quizScore += 10;
+        document.getElementById('quizScore').textContent = `${quizScore} Poin`;
+        feedback.style.backgroundColor = 'var(--nb-mint)';
+        feedback.style.color = 'var(--nb-mint-ink)';
+        feedback.textContent = 'Benar! Lanjut ke soal berikutnya...';
+        nextBtn.classList.add('hidden');
+        quizAutoNextTimer = setTimeout(() => {
+          quizAutoNextTimer = null;
+          if (currentView === 'quiz') nextQuizQuestion();
+        }, 750);
+      } else {
+        btn.classList.add('anim-shake');
+        btn.style.backgroundColor = 'var(--nb-coral)';
+        btn.style.color = 'var(--nb-coral-ink)';
+        feedback.style.backgroundColor = 'var(--nb-coral)';
+        feedback.style.color = 'var(--nb-coral-ink)';
+        feedback.textContent = `Belum tepat. Jawaban benar: "${correctCard.arti}"`;
+        allBtns.forEach(b => {
+          if (b.textContent === correctCard.arti) {
+            b.style.backgroundColor = 'var(--nb-mint)';
+            b.style.color = 'var(--nb-mint-ink)';
+          }
+        });
+        nextBtn.classList.remove('hidden');
+      }
+    }
+
+    function nextQuizQuestion() {
+      clearQuizAutoNext();
+      currentQuizIndex++;
+      if (currentQuizIndex < quizQuestions.length) renderQuizQuestion();
+      else {
+        alert(`🏁 Kuis IM Japan Selesai! Skor akhir Anda: ${quizScore} / ${quizQuestions.length * 10} Poin.`);
+        startQuiz();
+      }
+    }
+
+    function playQuizAudio() {
+      if (quizQuestions.length === 0) return;
+      playAudioText(quizQuestions[currentQuizIndex].jp);
+    }
+
+    // Theme & Keyboard
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (currentView !== 'flashcard') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.code === 'Space') { e.preventDefault(); flipCurrentCard(); }
+      else if (e.code === 'ArrowRight') { e.preventDefault(); nextCard(); }
+      else if (e.code === 'ArrowLeft') { e.preventDefault(); prevCard(); }
+      else if (e.code === 'KeyA') { e.preventDefault(); playCurrentAudio(); }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateBabSelect();
+      updateFilteredList();
+      renderCurrentCard();
+
+      const params = new URLSearchParams(location.search);
+      const urlBab = params.get('bab');
+      const urlMode = params.get('mode');
+      const urlTab = params.get('tab');
+
+      if (urlBab) {
+        setBabFilter(urlBab);
+      }
+      if (urlMode === 'table' || urlMode === 'quiz') {
+        if (urlMode === 'table' && (urlTab === 'flip' || urlTab === 'full')) {
+          setTableTab(urlTab);
+        }
+        setViewMode(urlMode);
+      }
+    });
+  </script>
+  <script src="data/quiz-sfx.js"></script>
+  <script src="data/fullscreen-fab.js"></script>
+</body>
+</html>
