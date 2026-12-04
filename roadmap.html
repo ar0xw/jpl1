@@ -219,6 +219,7 @@
 
     /* ===== CHIPS ===== */
     .chip {
+      position: relative;
       width: 34px;
       height: 34px;
       display: grid;
@@ -958,10 +959,12 @@
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { saved = {}; }
       const done = saved.done && typeof saved.done === 'object' ? saved.done : {};
-      if (!('m1' in done)) done.m1 = true; // Bab 1 selesai hari ini
+      let seeded = Boolean(saved.seeded);
+      if (!seeded) { done.m1 = true; seeded = true; } // Bab 1 selesai hari ini
       return {
         start: saved.start || todayISO(),
-        done
+        done,
+        seeded
       };
     }
 
@@ -1114,6 +1117,7 @@
     function resetTimeline() {
       if (!confirm('Hapus semua centang timeline? Tanggal mulai tetap disimpan.')) return;
       state.done = { m1: true };
+      state.seeded = true;
       saveState();
       renderTimeline();
       renderModule();
