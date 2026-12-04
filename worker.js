@@ -261,7 +261,16 @@ async function handleApi(request, env, url, origin) {
   const method = request.method.toUpperCase();
 
   if (method === 'GET' && path === '/api/health') {
-    return json({ ok: true, db: Boolean(env.DB), auth: Boolean(env.GOOGLE_CLIENT_ID) }, 200, origin);
+    return json(
+      {
+        ok: true,
+        db: Boolean(env.DB),
+        auth: Boolean(env.GOOGLE_CLIENT_ID),
+        session: Boolean(env.SESSION_SECRET),
+      },
+      200,
+      origin
+    );
   }
 
   if (method === 'GET' && path === '/api/auth/config') {
