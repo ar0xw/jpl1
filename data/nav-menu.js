@@ -173,7 +173,7 @@
     }
 
     const groupsMarkup = groups.map((g) => `
-      <div${g.key === 'lainnya' ? ' class="sm:hidden"' : ''}>
+      <div${g.key === 'lainnya' ? ' class="md:hidden"' : ''}>
         <button type="button" id="btnBurgerGroup_${g.key}" onclick="window.toggleBurgerGroup('${g.key}')" aria-expanded="${g.defaultOpen}" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: ${g.bg}; color: ${g.ink};">
           <span>${g.label}</span>
           ${chevronSvg(g.defaultOpen)}
@@ -266,7 +266,7 @@
         <a href="contact.html" class="${topLinkClass(contactActive)}" style="${topLinkStyle(contactActive)}"${contactActive ? ' aria-current="page"' : ''}>Contact</a>`;
     return `
       <div class="inline-flex items-center gap-2.5">
-      ${compact ? `<span class="hidden sm:inline-flex items-center gap-2.5">${topLinks}</span>` : topLinks}
+      ${compact ? `<span class="hidden md:inline-flex items-center gap-2.5">${topLinks}</span>` : topLinks}
       <div class="relative" id="burgerNavWrap" data-nav-wrap>
         <button type="button" id="btnNavBurger" onclick="window.toggleNavBurger()" aria-expanded="false" aria-controls="navBurgerPanel" class="nb-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Buka Menu Navigasi">
           <span id="burgerBtnIcon">${burgerSvg(false)}</span>
