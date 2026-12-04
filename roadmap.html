@@ -1261,15 +1261,224 @@
       }
     }
 
+    /* ================= AUTH UI ================= */
+    function updateAuthUI() {
+      const badge = document.getElementById('accessBadge');
+      const text = document.getElementById('accessText');
+      const area = document.getElementById('authArea');
+      const hint = document.getElementById('timelineHint');
+      if (!badge || !text || !area) return;
+
+      if (currentUser) {
+        badge.textContent = 'Mode edit';
+        badge.style.backgroundColor = 'var(--nb-mint)';
+        badge.style.color = 'var(--nb-mint-ink)';
+        text.innerHTML = `Login sebagai <strong>${escapeHtml(currentUser.name || currentUser.email)}</strong>. Progres pribadimu tersimpan ke akun Google.`;
+        area.innerHTML = `
+          ${currentUser.picture ? `<img src="${escapeHtml(currentUser.picture)}" alt="" class="auth-avatar">` : ''}
+          <span id="syncBadge" class="sync-badge">Tersimpan</span>
+          <button type="button" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" onclick="logoutUser()">Keluar</button>
+        `;
+        if (hint) hint.textContent = 'Centang tugas yang sudah selesai. Progres tersimpan ke akun Google kamu.';
+      } else {
+        badge.textContent = 'Mode lihat saja';
+        badge.style.backgroundColor = 'var(--nb-coral)';
+        badge.style.color = 'var(--nb-coral-ink)';
+        text.innerHTML = 'Timeline dan semua materi bisa dilihat tanpa login. <strong>Login Google</strong> untuk menyalin metode ini dan mencentang progres pribadimu.';
+        area.innerHTML = `<button type="button" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;" onclick="openLoginModal()">Login Google</button>`;
+        if (hint) hint.textContent = 'Mode lihat saja — login Google untuk mencentang dan menyimpan progres.';
+      }
+      syncLockUI();
+    }
+
+    function syncLockUI() {
+      document.body.classList.toggle('locked', !canEdit);
+      document.querySelectorAll('input[data-task]').forEach(input => { input.disabled = !canEdit; });
+      const date = document.getElementById('startDate');
+      if (date) {
+        date.disabled = !canEdit;
+        date.title = canEdit ? '' : 'Login Google untuk mengubah tanggal mulai';
+      }
+      const reset = document.getElementById('resetBtn');
+      if (reset) reset.setAttribute('aria-disabled', String(!canEdit));
+      const copy = document.getElementById('copyBtn');
+      if (copy) copy.title = canEdit ? 'Salin rencana 9 hari sebagai teks' : 'Login Google untuk menyalin metode';
+    }
+
+    function openLoginModal(message) {
+      const modal = document.getElementById('loginModal');
+      if (!modal) return;
+      const reason = document.getElementById('loginReason');
+      if (reason) reason.textContent = message || 'Login Google untuk menyalin metode ini dan mencentang progres pribadimu.';
+      modal.classList.remove('hidden');
+      mountGoogleButton();
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('loginModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function mountGoogleButton() {
+      const el = document.getElementById('googleLoginBtn');
+      const err = document.getElementById('loginError');
+      if (!el) return;
+      if (!window.NihongoAuth) {
+        if (err) {
+          err.textContent = 'Login Google belum tersedia. Coba muat ulang halaman.';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+      if (err) err.classList.add('hidden');
+      try {
+        await window.NihongoAuth.mountButton(el, {
+          errorEl: err,
+          onSuccess: async (user) => {
+            closeLoginModal();
+            await applyUser(user);
+            showToast('Login berhasil. Kamu bisa mencentang & menyalin metode.');
+          }
+        });
+      } catch (e) {
+        if (err) {
+          err.textContent = e.message || 'Gagal memuat tombol Google.';
+          err.classList.remove('hidden');
+        }
+      }
+    }
+
+    async function logoutUser() {
+      if (window.NihongoAuth) await window.NihongoAuth.logout();
+      await applyUser(null);
+      showToast('Kamu sudah keluar. Timeline kembali mode lihat saja.');
+    }
+
+    async function applyUser(user) {
+      currentUser = user || null;
+      canEdit = Boolean(currentUser);
+      let cloud = null;
+
+      if (currentUser) {
+        cloud = currentUser.timeline ? normalizeState(currentUser.timeline) : null;
+        const local = loadUserState(currentUser);
+        if (cloud) {
+          state = cloud;
+        } else if (local) {
+          state = local;
+        } else if (isOwner(currentUser)) {
+          state = loadLegacyState();
+        } else {
+          state = freshState();
+        }
+      }
+
+      renderAll();
+      updateAuthUI();
+
+      if (currentUser) {
+        saveLocalState();
+        if (!cloud) scheduleCloudSave();
+        if (window.mountSiteNav) window.mountSiteNav();
+      }
+    }
+
+    /* ================= SALIN METODE ================= */
+    function absoluteUrl(href) {
+      try { return new URL(href, location.href).href; } catch (e) { return href; }
+    }
+
+    function buildPlanText() {
+      const lines = [];
+      lines.push('TIMELINE BELAJAR BAHASA JEPANG — 9 HARI');
+      lines.push('Kana → Kotoba → Angka · Modul: Buku Bahasa Jepang Tekisuto');
+      lines.push('Tanggal mulai: ' + state.start);
+      lines.push('');
+
+      DAYS.forEach(day => {
+        lines.push(`HARI ${day.d} — ${day.title} [${PHASE_META[day.phase].label}]`);
+        lines.push(day.focus);
+        day.tasks.forEach(t => lines.push(`- [${state.done[t.id] ? 'x' : ' '}] ${t.label}`));
+        if (day.links.length) {
+          lines.push('  Materi: ' + day.links.map(l => `${l.label} (${absoluteUrl(l.href)})`).join(' · '));
+        }
+        lines.push('');
+      });
+
+      lines.push('MODUL UTAMA — Buku Bahasa Jepang Tekisuto');
+      MODULE_TASKS.forEach(t => lines.push(`- [${state.done[t.id] ? 'x' : ' '}] ${t.label}`));
+      lines.push('');
+      lines.push('TUGAS AKTIF / PR');
+      PR_TASKS.forEach(t => lines.push(`- [${state.done[t.id] ? 'x' : ' '}] ${t.label}`));
+      lines.push('');
+      lines.push('Sumber: ' + absoluteUrl('roadmap.html'));
+      return lines.join('\n');
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      if (!ok) throw new Error('copy failed');
+    }
+
+    async function copyMethod() {
+      if (!canEdit) {
+        openLoginModal('Login Google dulu untuk menyalin metode belajar.');
+        return;
+      }
+      try {
+        await copyText(buildPlanText());
+        showToast('Metode 9 hari disalin ke clipboard.');
+      } catch (e) {
+        showToast('Gagal menyalin. Coba lagi.');
+      }
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+    }
+
     /* ================= EVENTS ================= */
     document.addEventListener('change', (e) => {
       const input = e.target.closest('input[data-task]');
       if (!input) return;
+      if (!canEdit) {
+        input.checked = Boolean(state.done[input.dataset.task]);
+        openLoginModal('Login Google dulu untuk mencentang tugas.');
+        return;
+      }
       if (input.checked) state.done[input.dataset.task] = true;
       else delete state.done[input.dataset.task];
       saveState();
       refreshProgress();
       updateDayCompletion(input);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (canEdit) return;
+      const task = e.target.closest('.task');
+      const dateLabel = e.target.closest('.start-date');
+      if (task || dateLabel) {
+        e.preventDefault();
+        openLoginModal('Login Google dulu untuk mengubah timeline.');
+      }
     });
 
     document.getElementById('dayChips').addEventListener('click', (e) => {
@@ -1280,23 +1489,25 @@
     });
 
     document.getElementById('startDate').addEventListener('change', (e) => {
+      if (!canEdit) {
+        openLoginModal('Login Google dulu untuk mengubah tanggal mulai.');
+        return;
+      }
       state.start = e.target.value || todayISO();
       saveState();
       markToday();
     });
 
     function resetTimeline() {
+      if (!canEdit) {
+        openLoginModal('Login Google dulu untuk mengubah timeline.');
+        return;
+      }
       if (!confirm('Hapus semua centang timeline? Tanggal mulai tetap disimpan.')) return;
       state.done = { m1: true };
       state.seeded = true;
       saveState();
-      renderTimeline();
-      renderModule();
-      renderPR();
-      bindReveal();
-      refreshProgress();
-      markToday();
-      updateLineFill();
+      renderAll();
     }
 
     /* ================= SCROLL LINE ================= */
@@ -1344,8 +1555,9 @@
     }
 
     /* ================= INIT ================= */
-    function init() {
-      document.getElementById('startDate').value = state.start;
+    function renderAll() {
+      const dateInput = document.getElementById('startDate');
+      if (dateInput) dateInput.value = state.start;
       renderTimeline();
       renderModule();
       renderPR();
@@ -1354,11 +1566,34 @@
       refreshProgress();
       markToday();
       updateLineFill();
+      syncLockUI();
+    }
+
+    function init() {
+      renderAll();
+      updateAuthUI();
+
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
       window.addEventListener('beforeprint', () => {
         document.querySelectorAll('.tl-item').forEach(el => el.classList.add('in'));
       });
+
+      const modal = document.getElementById('loginModal');
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeLoginModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLoginModal();
+      });
+
+      if (window.NihongoAuth) {
+        window.NihongoAuth.init()
+          .then((user) => applyUser(user))
+          .catch(() => applyUser(null));
+      }
     }
 
     function toggleSiteTheme() {
