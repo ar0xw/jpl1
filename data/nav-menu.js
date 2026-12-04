@@ -13,6 +13,7 @@
     kotoba: [
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
       { label: 'IM Japan Bab 1–25 (441)', href: 'imjapan.html', key: 'imjapan' },
+      { label: 'Tekisuto no Kotoba (878)', href: 'tekisuto.html', key: 'tekisuto' },
       { label: 'Roadmap Bab 1–25 (JFT-Basic)', href: 'roadmap.html', key: 'roadmap' },
       { label: 'Studio Canva Prompt (452)', href: 'canva.html', key: 'canva' },
     ],
