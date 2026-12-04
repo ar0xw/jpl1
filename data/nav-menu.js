@@ -220,26 +220,26 @@
     });
   };
 
-  function buildBurgerHtml(activePage) {
+  function buildBurgerHtml(activePage, compact) {
     const aboutActive = activePage === 'about';
     const contactActive = activePage === 'contact';
     const topLinkClass = (isActive) => `nb-btn px-3 py-1.5 text-[11px] sm:text-xs ${isActive ? 'font-extrabold' : 'font-bold'} whitespace-nowrap`;
     const topLinkStyle = (isActive) => isActive
       ? 'background-color: var(--nb-yellow); color: var(--nb-yellow-ink);'
       : 'background-color: var(--nb-surface-alt); color: var(--nb-ink);';
+    const topLinks = `
+        <a href="about.html" class="${topLinkClass(aboutActive)}" style="${topLinkStyle(aboutActive)}"${aboutActive ? ' aria-current="page"' : ''}>About</a>
+        <a href="contact.html" class="${topLinkClass(contactActive)}" style="${topLinkStyle(contactActive)}"${contactActive ? ' aria-current="page"' : ''}>Contact</a>`;
     return `
       <div class="inline-flex items-center gap-2.5">
-      <span class="hidden sm:inline-flex items-center gap-2.5">
-        <a href="about.html" class="${topLinkClass(aboutActive)}" style="${topLinkStyle(aboutActive)}"${aboutActive ? ' aria-current="page"' : ''}>About</a>
-        <a href="contact.html" class="${topLinkClass(contactActive)}" style="${topLinkStyle(contactActive)}"${contactActive ? ' aria-current="page"' : ''}>Contact</a>
-      </span>
+      ${compact ? `<span class="hidden sm:inline-flex items-center gap-2.5">${topLinks}</span>` : topLinks}
       <div class="relative" id="burgerNavWrap" data-nav-wrap>
         <button type="button" id="btnNavBurger" onclick="window.toggleNavBurger()" aria-expanded="false" aria-controls="navBurgerPanel" class="nb-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Buka Menu Navigasi">
           <span id="burgerBtnIcon">${burgerSvg(false)}</span>
           <span>Menu</span>
         </button>
         <div id="navBurgerPanel" class="hidden absolute right-0 top-full mt-2 w-72 sm:w-80 max-h-[78vh] overflow-y-auto rounded-lg border-2 z-50 p-3 space-y-2.5" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 3px 3px 0 var(--nb-shadow);">
-          ${buildBurgerGroupsHtml(activePage)}
+          ${buildBurgerGroupsHtml(activePage, compact)}
         </div>
       </div>
       </div>
@@ -249,7 +249,8 @@
   function mountSiteNav() {
     document.querySelectorAll('[data-nav-root]').forEach((root) => {
       const activePage = root.dataset.navRoot || '';
-      root.innerHTML = buildBurgerHtml(activePage);
+      const compact = root.dataset.navCompact === 'true';
+      root.innerHTML = buildBurgerHtml(activePage, compact);
     });
   }
 
