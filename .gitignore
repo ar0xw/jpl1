@@ -8,3 +8,4 @@
 
 .wrangler/
 exports/
+.claude/
