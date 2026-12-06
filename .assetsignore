@@ -1,3 +1,17 @@
 worker.js
 schema.sql
 .assetsignore
+.git/
+.gitignore
+.wrangler/
+.claude/
+.impeccable/
+exports/
+scripts/
+.env
+.env.*
+*.log
+*.pem
+*.key
+wrangler.json
+sync.sh
