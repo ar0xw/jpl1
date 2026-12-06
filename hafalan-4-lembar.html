@@ -657,6 +657,22 @@
     </section>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div class="audio-player" id="audioPlayer" hidden aria-live="polite">
+      <div class="ap-inner">
+        <div class="ap-now">
+          <span class="ap-kicker" id="apSheet">Audio</span>
+          <b class="ap-word" id="apWord">—</b>
+          <span class="ap-arti" id="apArti">—</span>
+        </div>
+        <span class="ap-progress" id="apProgress">0 / 0</span>
+        <div class="ap-actions">
+          <label class="ap-toggle"><input type="checkbox" id="apLoop" checked> Loop</label>
+          <label class="ap-toggle"><input type="checkbox" id="apArtiToggle" checked> Arti</label>
+          <button type="button" class="ap-stop" id="apStop">Stop</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <script src="data/vocab.js"></script>
@@ -746,10 +762,13 @@
                 <b>Lembar ${s + 1}</b>
                 <small>${rangeLabel}</small>
               </div>
-              <label class="sheet-check">
-                <input type="checkbox" data-deck="${key}" data-sheet="${s}">
-                <span>Sudah dibaca</span>
-              </label>
+              <div class="sheet-tools">
+                <button type="button" class="sheet-play" data-deck="${key}" data-sheet="${s}" aria-label="Putar audio Lembar ${s + 1}" title="Putar audio Lembar ${s + 1}">&#9654;</button>
+                <label class="sheet-check">
+                  <input type="checkbox" data-deck="${key}" data-sheet="${s}">
+                  <span>Sudah dibaca</span>
+                </label>
+              </div>
             </header>
             <table>
               <thead><tr><th style="width:30px;">No</th><th style="width:34%;">Kata</th><th>Arti</th></tr></thead>
