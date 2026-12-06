@@ -609,7 +609,7 @@
       </button>
     </div>
 
-    <p class="audio-hint">Tekan <b>▶</b> di tiap lembar untuk memutar <b>audio Jepang + arti</b>. Loop menyala terus sampai di-Stop.</p>
+    <p class="audio-hint">Tekan <b>▶</b> di tiap lembar untuk memutar <b>audio Jepang + arti</b>. Loop menyala terus sampai di-Stop. Audio memakai voice TTS browser/HP.</p>
 
     <section class="deck-panel kerja" id="panel-kerja" data-deck-panel="kerja" aria-labelledby="title-kerja">
       <div class="counter-badge" aria-live="polite">
@@ -779,7 +779,10 @@
           };
           const timer = setTimeout(finish, Math.max(3000, String(text).length * 320));
           try {
-            const u = new SpeechSynthesisUtterance(text);
+            const spoken = String(lang).toLowerCase().startsWith('id')
+              ? String(text).replace(/\s*\/\s*/g, ', ').replace(/[()]/g, ' ')
+              : String(text);
+            const u = new SpeechSynthesisUtterance(spoken);
             u.lang = lang;
             const voice = pickVoice(lang);
             if (voice) u.voice = voice;
