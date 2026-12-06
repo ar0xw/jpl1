@@ -1592,7 +1592,13 @@
         openLoginModal('Login Google dulu untuk mengubah tanggal mulai.');
         return;
       }
-      state.start = e.target.value || todayISO();
+      const picked = e.target.value || todayISO();
+      const normalized = normalizeStartISO(picked);
+      state.start = normalized;
+      e.target.value = normalized;
+      if (normalized !== picked) {
+        showToast('Sabtu–Minggu libur. Tanggal mulai digeser ke Senin.');
+      }
       saveState();
       markToday();
     });
