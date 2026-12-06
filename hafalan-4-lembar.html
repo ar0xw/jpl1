@@ -1023,6 +1023,7 @@
 
       function showDeck(key, scroll) {
         activeDeck = key;
+        stopAudio(true);
         Object.entries(panels).forEach(([k, el]) => {
           if (el) el.hidden = k !== key;
         });
@@ -1041,6 +1042,31 @@
         btn.addEventListener('click', () => showDeck(btn.dataset.panelTab, true));
       });
       showDeck(activeDeck, false);
+
+      document.addEventListener('click', (e) => {
+        const sheetBtn = e.target.closest('.sheet-play');
+        if (sheetBtn) {
+          const key = sheetBtn.dataset.deck;
+          const idx = Number(sheetBtn.dataset.sheet);
+          if (player.active && player.deck === key && player.sheet === idx) stopAudio(true);
+          else startPlaylist(key, idx);
+          return;
+        }
+        const allBtn = e.target.closest('.play-all');
+        if (allBtn) {
+          const key = allBtn.dataset.deck;
+          if (player.active && player.deck === key && player.sheet === null) stopAudio(true);
+          else startPlaylist(key, null);
+        }
+      });
+
+      document.getElementById('apStop').addEventListener('click', () => stopAudio(true));
+      document.getElementById('apLoop').addEventListener('change', (e) => {
+        player.loop = e.target.checked;
+      });
+      document.getElementById('apArtiToggle').addEventListener('change', (e) => {
+        player.speakArti = e.target.checked;
+      });
 
       document.addEventListener('change', (e) => {
         const cb = e.target.closest('input[data-deck][data-sheet]');
