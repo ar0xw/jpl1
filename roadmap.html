@@ -1087,13 +1087,58 @@
       return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
     }
 
+    function parseISODate(iso) {
+      if (!iso || typeof iso !== 'string') return null;
+      const d = new Date(iso + 'T00:00:00');
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function isWeekendDate(d) {
+      const day = d.getDay();
+      return day === 0 || day === 6;
+    }
+
+    function nextWorkday(d) {
+      const x = new Date(d);
+      x.setHours(0, 0, 0, 0);
+      while (isWeekendDate(x)) x.setDate(x.getDate() + 1);
+      return x;
+    }
+
+    function toISODate(d) {
+      const off = d.getTimezoneOffset();
+      return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+    }
+
+    function normalizeStartISO(iso) {
+      const d = parseISODate(iso) || new Date();
+      return toISODate(nextWorkday(d));
+    }
+
+    function workdayNumber(startISO, nowDate) {
+      const start = parseISODate(startISO);
+      if (!start) return 0;
+      const s = new Date(start);
+      s.setHours(0, 0, 0, 0);
+      const n = new Date(nowDate);
+      n.setHours(0, 0, 0, 0);
+      if (n < s) return 0;
+      let count = 0;
+      const cur = new Date(s);
+      while (cur <= n) {
+        if (!isWeekendDate(cur)) count += 1;
+        cur.setDate(cur.getDate() + 1);
+      }
+      return count;
+    }
+
     function normalizeState(raw) {
       const saved = raw && typeof raw === 'object' ? raw : {};
       const done = saved.done && typeof saved.done === 'object' ? Object.assign({}, saved.done) : {};
       let seeded = Boolean(saved.seeded);
       if (!seeded) { done.m1 = true; seeded = true; } // Bab 1 selesai hari ini
       return {
-        start: typeof saved.start === 'string' && saved.start ? saved.start : todayISO(),
+        start: normalizeStartISO(typeof saved.start === 'string' && saved.start ? saved.start : todayISO()),
         done,
         seeded
       };
