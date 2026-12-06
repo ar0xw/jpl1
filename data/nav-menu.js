@@ -39,6 +39,11 @@
       { label: 'Tips & Trik Menghafal', href: 'mengenal-kana.html#tips', localHashOn: 'mengenal-kana' },
     ],
     flashcard: [
+      { heading: 'Fokus 3 Deck' },
+      { label: 'Kata Kerja (137) · Konjugasi', href: 'flashcard-deck.html?deck=kerja' },
+      { label: 'Kata Benda (244)', href: 'flashcard-deck.html?deck=benda' },
+      { label: 'Kata Sifat (71) · Contoh Frasa', href: 'flashcard-deck.html?deck=sifat' },
+      { heading: 'Lainnya' },
       { label: 'Hiragana & Katakana (142)', href: 'kana.html', key: 'kana' },
       { label: 'Kata Kerja Hal 1–2 (48)', href: 'kosakata.html?cat=kerja_1_2' },
       { label: 'Kata Benda Hal 1–2 (48)', href: 'kosakata.html?cat=benda_1_2' },
