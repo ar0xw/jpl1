@@ -645,57 +645,9 @@
       const prevBtn2 = document.getElementById('prevBtn2');
       const nextBtn2 = document.getElementById('nextBtn2');
       const flipAllBtn = document.getElementById('flipAllBtn');
-      const targetSummary = document.getElementById('targetSummary');
-      const progKerja = document.getElementById('progKerja');
-      const progBenda = document.getElementById('progBenda');
-      const barKerja = document.getElementById('barKerja');
-      const barBenda = document.getElementById('barBenda');
-      const targetModeBtn = document.getElementById('targetModeBtn');
-      const targetResetBtn = document.getElementById('targetResetBtn');
-      const targetPanel = document.getElementById('targetPanel');
-
-      function targetDone(key) {
-        return [...memorized[key]].filter((n) => n <= TARGETS[key].max).length;
-      }
-
-      function updateTargetUI() {
-        const kd = targetDone('kerja');
-        const bd = targetDone('benda');
-        targetSummary.textContent = `Kerja ${kd}/27 · Benda ${bd}/31`;
-        progKerja.textContent = `${kd} / 27`;
-        progBenda.textContent = `${bd} / 31`;
-        barKerja.style.width = `${(kd / 27) * 100}%`;
-        barBenda.style.width = `${(bd / 31) * 100}%`;
-        targetModeBtn.textContent = `Mode target: ${targetMode ? 'On' : 'Off'}`;
-        targetModeBtn.classList.toggle('on', targetMode);
-        targetModeBtn.disabled = !TARGETS[deckKey];
-      }
-
-      function toggleMemorized(num) {
-        const key = deckKey;
-        if (!TARGETS[key]) return;
-        if (memorized[key].has(num)) memorized[key].delete(num);
-        else memorized[key].add(num);
-        try {
-          localStorage.setItem(TARGET_STORE, JSON.stringify({
-            kerja: [...memorized.kerja],
-            benda: [...memorized.benda],
-          }));
-        } catch (e) {}
-        updateTargetUI();
-      }
-
-      if (window.matchMedia('(min-width: 721px)').matches) targetPanel.open = true;
-
-      function currentItems() {
-        const items = DECK_META[deckKey].items;
-        const target = TARGETS[deckKey];
-        if (targetMode && target) return items.filter((v) => v.num <= target.max);
-        return items;
-      }
 
       function totalPages() {
-        return Math.max(1, Math.ceil(currentItems().length / size));
+        return Math.max(1, Math.ceil(DECK_META[deckKey].items.length / size));
       }
 
       function clampPage() {
