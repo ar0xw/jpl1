@@ -578,7 +578,7 @@
           ];
           const kanji = v.kanji && v.kanji !== v.kana ? `<small>${esc(v.kanji)}</small>` : '';
           return `
-            <article class="vcard">
+            <article class="vcard ${g.cls}">
               <div class="vc-head">
                 <span class="vc-no">#${v.num}</span>
                 ${showImages ? `<img class="vc-thumb" src="${esc(v.image)}" alt="" loading="eager">` : ''}
@@ -587,7 +587,7 @@
               </div>
               <div class="vc-arti">${esc(v.indonesian)}</div>
               <div class="vc-grid">
-                ${forms.map(([label, value]) => `<div><span>${label}</span><b>${esc(value)}</b></div>`).join('')}
+                ${forms.map(([label, value]) => `<div class="vc-form"><span>${label}</span><b>${esc(value)}</b></div>`).join('')}
               </div>
             </article>`;
         }).join('');
