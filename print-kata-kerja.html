@@ -75,12 +75,14 @@
   .toolbar a { background: transparent; color: #fff; }
 
   .sheet {
-    width: 297mm;
-    min-height: 210mm;
-    margin: 12mm auto;
-    padding: 0;
+    width: calc(100% - 32px);
+    max-width: 1500px;
+    margin: 20px auto;
+    padding: 24px 26px 28px;
     background: #fff;
-    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    border: 1px solid #d4d4d8;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
   }
 
   .page-head {
