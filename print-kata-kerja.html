@@ -294,7 +294,7 @@
         .filter((v) => v.category === 'kerja')
         .sort((a, b) => a.num - b.num);
 
-      let showImages = false;
+      let showImages = new URLSearchParams(location.search).get('gambar') === '1';
 
       const GROUP = {
         godan: { label: '1', cls: 'g1' },
