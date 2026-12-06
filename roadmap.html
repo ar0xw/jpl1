@@ -174,6 +174,24 @@
       box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
     }
 
+    .today-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 999px;
+      background: var(--nb-mint);
+      color: var(--nb-mint-ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .today-status.is-off {
+      background: var(--nb-surface-alt);
+      color: var(--nb-muted);
+    }
+
     .ring-wrap {
       position: relative;
       width: 84px;
@@ -717,17 +735,20 @@
 
       <div class="relative space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Timeline 9 Hari &middot; Panduan Umum</span>
-          <label class="start-date" for="startDate">
-            Mulai
-            <input type="date" id="startDate" aria-label="Tanggal mulai belajar">
-          </label>
+          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">9 Hari Belajar &middot; Senin–Jumat</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="todayStatus" class="today-status">Hari ini</span>
+            <label class="start-date" for="startDate">
+              Mulai
+              <input type="date" id="startDate" aria-label="Tanggal mulai belajar">
+            </label>
+          </div>
         </div>
 
         <div class="space-y-2">
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Kana &rarr; Kotoba &rarr; Angka</h2>
           <p class="text-sm leading-relaxed" style="color: var(--nb-muted);">
-            Rencana 9 hari: <strong>5 hari kana</strong> (termasuk menulis ulang &amp; review huruf turunan),
+            Rencana 9 hari belajar (Senin–Jumat, <strong>Sabtu–Minggu libur</strong>): <strong>5 hari kana</strong> (termasuk menulis ulang &amp; review huruf turunan),
             <strong>2 hari hafalan</strong> 2 lembar kata kerja + 2 lembar kata benda, lalu
             <strong>2 hari angka &amp; golongan kata benda</strong>. Modul utamanya
             <a href="modul.html" class="font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">Buku Bahasa Jepang Tekisuto</a>.
