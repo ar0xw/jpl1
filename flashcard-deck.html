@@ -972,7 +972,7 @@
       function render() {
         clampPage();
         const meta = DECK_META[deckKey];
-        const items = meta.items;
+        const items = currentItems();
         const start = page * size;
         const slice = items.slice(start, start + size);
         const end = start + slice.length;
