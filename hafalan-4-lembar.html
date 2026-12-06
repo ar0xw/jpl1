@@ -383,7 +383,18 @@
 
     <h1 class="sr-only">Hafalan 4 Lembar — Baca Berulang</h1>
 
-    <section class="deck-panel kerja" id="panel-kerja" aria-labelledby="title-kerja">
+    <div class="deck-switch" role="tablist" aria-label="Pilih lembar hafalan">
+      <button type="button" class="deck-switch-btn active" data-panel-tab="kerja" role="tab" aria-selected="true">
+        <span class="ds-icon" aria-hidden="true">動</span>
+        <span><b>Kata Kerja</b><small>#1–96</small></span>
+      </button>
+      <button type="button" class="deck-switch-btn" data-panel-tab="benda" role="tab" aria-selected="false">
+        <span class="ds-icon" aria-hidden="true">名</span>
+        <span><b>Kata Benda</b><small>#1–96</small></span>
+      </button>
+    </div>
+
+    <section class="deck-panel kerja" id="panel-kerja" data-deck-panel="kerja" aria-labelledby="title-kerja">
       <div class="counter-badge" aria-live="polite">
         <span class="num" id="count-kerja">0</span>
         <span class="lbl">putaran</span>
@@ -405,7 +416,7 @@
       </div>
     </section>
 
-    <section class="deck-panel benda" id="panel-benda" aria-labelledby="title-benda">
+    <section class="deck-panel benda" id="panel-benda" data-deck-panel="benda" aria-labelledby="title-benda" hidden>
       <div class="counter-badge" aria-live="polite">
         <span class="num" id="count-benda">0</span>
         <span class="lbl">putaran</span>
