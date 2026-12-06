@@ -1284,11 +1284,10 @@
 
     /* ================= TODAY ================= */
     function currentDayNumber() {
-      const start = new Date(state.start + 'T00:00:00');
-      if (isNaN(start.getTime())) return 0;
       const now = new Date();
       now.setHours(0, 0, 0, 0);
-      return Math.floor((now - start) / 86400000) + 1;
+      if (isWeekendDate(now)) return 0;
+      return workdayNumber(state.start, now);
     }
 
     function markToday() {
@@ -1299,6 +1298,27 @@
       document.querySelectorAll('.chip').forEach(el => {
         el.classList.toggle('is-today', Number(el.dataset.chipDay) === n);
       });
+
+      const statusEl = document.getElementById('todayStatus');
+      if (statusEl) {
+        const now = new Date();
+        let text = '';
+        let off = false;
+        if (isWeekendDate(now)) {
+          text = 'Libur · Sabtu/Minggu';
+          off = true;
+        } else if (n < 1) {
+          text = 'Belum mulai';
+          off = true;
+        } else if (n > 9) {
+          text = 'Timeline selesai';
+          off = true;
+        } else {
+          text = `Hari ini: Hari ${n}`;
+        }
+        statusEl.textContent = text;
+        statusEl.classList.toggle('is-off', off);
+      }
     }
 
     /* ================= PROGRESS ================= */
