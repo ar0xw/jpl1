@@ -238,6 +238,24 @@
       font-weight: 700;
     }
     .deck-status .status-text b { font-size: 14px; }
+    .deck-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .play-all {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      padding: 7px 11px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .play-all.playing { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
     .finish-btn {
       border: 1.5px solid var(--nb-border);
       border-radius: 7px;
@@ -286,6 +304,30 @@
       font-size: 9.5px;
       color: var(--nb-muted);
     }
+    .sheet-tools {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .sheet-play {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 50%;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .sheet-play:hover { background: var(--nb-surface-alt); }
+    .sheet-play.playing { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
     .sheet-check {
       display: inline-flex;
       align-items: center;
