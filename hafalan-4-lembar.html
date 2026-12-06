@@ -428,6 +428,125 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+    .audio-hint {
+      margin: 0 0 10px;
+      padding: 7px 10px;
+      border: 1px dashed #a1a1aa;
+      border-radius: 7px;
+      font-size: 11px;
+      color: var(--nb-muted);
+      background: var(--nb-surface);
+    }
+    .audio-hint b { color: var(--nb-ink); }
+
+    body.has-player { padding-bottom: 88px; }
+
+    .audio-player {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      border-top: 2px solid var(--nb-border);
+      background: var(--nb-surface);
+      box-shadow: 0 -2px 0 var(--nb-shadow);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+    .audio-player[hidden] { display: none; }
+    .ap-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ap-now {
+      flex: 1 1 220px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .ap-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--nb-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ap-word {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ap-arti {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--nb-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ap-progress {
+      flex: 0 0 auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--nb-muted);
+      padding: 4px 8px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface-alt);
+      white-space: nowrap;
+    }
+    .ap-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ap-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .ap-toggle input { width: 15px; height: 15px; accent-color: #16a34a; cursor: pointer; }
+    .ap-stop {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-coral);
+      color: var(--nb-coral-ink);
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      padding: 6px 11px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      body.has-player { padding-bottom: 126px; }
+      .ap-inner { gap: 6px; }
+      .ap-now { flex-basis: 100%; }
+      .ap-progress { order: 3; }
+      .ap-actions { order: 2; margin-left: auto; }
+    }
+
     @media (min-width: 900px) {
       .sheets-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -484,6 +603,8 @@
         <span><b>Kata Benda</b><small>#1–96</small></span>
       </button>
     </div>
+
+    <p class="audio-hint">Tekan <b>▶</b> di tiap lembar untuk memutar <b>audio Jepang + arti</b>. Loop menyala terus sampai di-Stop.</p>
 
     <section class="deck-panel kerja" id="panel-kerja" data-deck-panel="kerja" aria-labelledby="title-kerja">
       <div class="counter-badge" aria-live="polite">
