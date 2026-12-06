@@ -515,8 +515,8 @@
 
       function render() {
         const cols = showImages
-          ? ['6mm', '15mm', '36mm', '16mm', '41mm', '8mm', '24mm', '26mm', '21mm', '21mm', '24mm', '29mm']
-          : ['6mm', '38mm', '18mm', '46mm', '8mm', '25mm', '27mm', '22mm', '22mm', '25mm', '30mm'];
+          ? ['2.6%', '5%', '14%', '20%', '3%', '9%', '10%', '8%', '8%', '9%', '11.4%']
+          : ['3%', '15%', '22%', '3.4%', '9.2%', '10.2%', '8.4%', '8.4%', '9.2%', '11.2%'];
 
         document.getElementById('cols').innerHTML = cols
           .map((w) => `<col style="width:${w}">`)
@@ -527,7 +527,6 @@
             <th>No</th>
             ${showImages ? '<th>Gambar</th>' : ''}
             <th>Kata Kerja<span class="sub">辞書形</span></th>
-            <th>Romaji</th>
             <th>Arti</th>
             <th>Gol.</th>
             <th>ます<span class="sub">sopan</span></th>
@@ -549,7 +548,6 @@
               <td class="num">${v.num}</td>
               ${showImages ? `<td class="thumb-cell"><img class="thumb" src="${esc(v.image)}" alt="" loading="eager"></td>` : ''}
               <td class="kotoba"><span class="kana">${esc(v.kana)}</span>${kanji}</td>
-              <td class="romaji">${esc(v.romaji)}</td>
               <td class="arti">${esc(v.indonesian)}</td>
               <td class="gol ${g.cls}">${g.label}</td>
               <td class="form">${esc(c.masu)}</td>
@@ -559,6 +557,33 @@
               <td class="form">${esc(c.nai)}</td>
               <td class="form">${esc(c.nakatta)}</td>
             </tr>`;
+        }).join('');
+
+        document.getElementById('cards').innerHTML = VERBS.map((v) => {
+          const c = conjugate(v);
+          const g = GROUP[v.type] || GROUP.godan;
+          const forms = [
+            ['ます', c.masu],
+            ['ません', c.masen],
+            ['て', c.te],
+            ['た', c.ta],
+            ['ない', c.nai],
+            ['なかった', c.nakatta],
+          ];
+          const kanji = v.kanji && v.kanji !== v.kana ? `<small>${esc(v.kanji)}</small>` : '';
+          return `
+            <article class="vcard">
+              <div class="vc-head">
+                <span class="vc-no">#${v.num}</span>
+                ${showImages ? `<img class="vc-thumb" src="${esc(v.image)}" alt="" loading="eager">` : ''}
+                <span class="vc-kotoba">${esc(v.kana)}${kanji}</span>
+                <span class="vc-gol ${g.cls}">Gol ${g.label}</span>
+              </div>
+              <div class="vc-arti">${esc(v.indonesian)}</div>
+              <div class="vc-grid">
+                ${forms.map(([label, value]) => `<div><span>${label}</span><b>${esc(value)}</b></div>`).join('')}
+              </div>
+            </article>`;
         }).join('');
       }
 
