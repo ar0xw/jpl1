@@ -1050,6 +1050,25 @@
       document.querySelectorAll('.deck-tab').forEach((tab) => {
         tab.addEventListener('click', () => setDeck(tab.dataset.deck));
       });
+      document.querySelectorAll('.target-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          setDeck(row.dataset.targetDeck);
+          if (window.matchMedia('(max-width: 720px)').matches) targetPanel.open = false;
+        });
+      });
+      targetModeBtn.addEventListener('click', () => {
+        targetMode = !targetMode;
+        page = 0;
+        flipped = new Set();
+        updateTargetUI();
+        render();
+      });
+      targetResetBtn.addEventListener('click', () => {
+        if (!window.confirm('Reset progres hafalan target?')) return;
+        memorized = { kerja: new Set(), benda: new Set() };
+        try { localStorage.removeItem(TARGET_STORE); } catch (e) {}
+        render();
+      });
       prevBtn.addEventListener('click', () => go(-1));
       prevBtn2.addEventListener('click', () => go(-1));
       nextBtn.addEventListener('click', () => go(1));
