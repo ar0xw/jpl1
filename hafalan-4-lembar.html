@@ -428,6 +428,7 @@
       transition: opacity .2s ease, transform .2s ease;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    body.has-player .toast { bottom: 96px; }
 
     .audio-hint {
       margin: 0 0 10px;
@@ -542,6 +543,7 @@
 
     @media (max-width: 640px) {
       body.has-player { padding-bottom: 126px; }
+      body.has-player .toast { bottom: 136px; }
       .ap-inner { gap: 6px; }
       .ap-now { flex-basis: 100%; }
       .ap-progress { order: 3; }
