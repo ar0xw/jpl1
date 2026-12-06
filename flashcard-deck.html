@@ -746,7 +746,7 @@
       function render() {
         clampPage();
         const meta = DECK_META[deckKey];
-        const items = currentItems();
+        const items = meta.items;
         const start = page * size;
         const slice = items.slice(start, start + size);
         const end = start + slice.length;
@@ -759,19 +759,14 @@
         nextBtn.disabled = nextBtn2.disabled = page >= totalPages() - 1;
         flipAllBtn.textContent = slice.length && slice.every((v) => flipped.has(v.num)) ? 'Tutup semua' : 'Balik semua';
 
-        grid.innerHTML = slice.map((v, i) => {
-          const metaBadge = meta.badge(v);
-          const groupCls = meta.kind === 'verbs' ? (GROUP_CLASS[v.type] || 'g1') : '';
+        grid.innerHTML = slice.map((v) => {
           const isFlipped = flipped.has(v.num);
-          const canMark = Boolean(TARGETS[deckKey]);
-          const isMem = canMark && memorized[deckKey].has(v.num);
           return `
-            <article class="fc-card is-${meta.kind} ${isFlipped ? 'flipped' : ''} ${isMem ? 'memorized' : ''}" data-num="${v.num}">
+            <article class="fc-card is-${meta.kind} ${isFlipped ? 'flipped' : ''}" data-num="${v.num}">
               <button type="button" class="fc-inner" aria-pressed="${isFlipped}" aria-label="Kartu ${v.num}: ${esc(v.kana)}. Ketuk untuk membalik.">
                 <div class="fc-face fc-front">${frontHtml(v, meta)}</div>
                 <div class="fc-face fc-back">${backHtml(v, meta)}</div>
               </button>
-              ${canMark ? `<button type="button" class="fc-check ${isMem ? 'on' : ''}" aria-pressed="${isMem}" aria-label="Tandai kartu ${v.num} sudah hafal" title="Tandai sudah hafal">&#10003;</button>` : ''}
             </article>`;
         }).join('');
 
@@ -784,20 +779,8 @@
             btn.setAttribute('aria-pressed', String(card.classList.contains('flipped')));
             flipAllBtn.textContent = slice.every((v) => flipped.has(v.num)) ? 'Tutup semua' : 'Balik semua';
           });
-          const check = card.querySelector('.fc-check');
-          if (check) {
-            check.addEventListener('click', (e) => {
-              e.stopPropagation();
-              const num = Number(card.dataset.num);
-              toggleMemorized(num);
-              card.classList.toggle('memorized');
-              check.classList.toggle('on');
-              check.setAttribute('aria-pressed', String(check.classList.contains('on')));
-            });
-          }
         });
 
-        updateTargetUI();
         syncUrl();
       }
 
