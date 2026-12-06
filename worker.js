@@ -9,6 +9,8 @@ const SESSION_COOKIE = 'nb_session';
 const ALLOWED_HOSTS = new Set([
   'ar0xw.github.io',
   'jpl1.aridlwan1.workers.dev',
+  'jpl1.my.id',
+  'www.jpl1.my.id',
   'localhost',
   '127.0.0.1',
 ]);
