@@ -395,7 +395,8 @@
       .deck-icon { width: 36px; height: 36px; font-size: 17px; }
       .counter-badge { width: 54px; height: 58px; top: 10px; right: 10px; }
       .counter-badge .num { font-size: 23px; }
-      .sheet td.jp { width: 44%; }
+      .sheet td.jp { width: 34%; }
+      .sheet table { font-size: 12.5px; }
     }
   </style>
 </head>
@@ -645,6 +646,34 @@
       renderSheets('benda');
       updateDeck('kerja');
       updateDeck('benda');
+
+      const panels = {
+        kerja: document.getElementById('panel-kerja'),
+        benda: document.getElementById('panel-benda'),
+      };
+      const switchBtns = [...document.querySelectorAll('[data-panel-tab]')];
+      let activeDeck = new URLSearchParams(location.search).get('deck') === 'benda' ? 'benda' : 'kerja';
+
+      function showDeck(key, scroll) {
+        activeDeck = key;
+        Object.entries(panels).forEach(([k, el]) => {
+          if (el) el.hidden = k !== key;
+        });
+        switchBtns.forEach((btn) => {
+          const on = btn.dataset.panelTab === key;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', String(on));
+        });
+        const url = new URL(location.href);
+        url.searchParams.set('deck', key);
+        history.replaceState(null, '', url);
+        if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      switchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => showDeck(btn.dataset.panelTab, true));
+      });
+      showDeck(activeDeck, false);
 
       document.addEventListener('change', (e) => {
         const cb = e.target.closest('input[data-deck][data-sheet]');
