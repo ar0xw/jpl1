@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Auto-sync jpl1: commit + push setiap ada perubahan, supaya
 # https://ar0xw.github.io/jpl1 selalu ikut ter-update (GitHub Pages build otomatis).
+# Catatan: situs Cloudflare Workers (jpl1.aridlwan1.workers.dev) tidak ikut
+# ter-deploy oleh push ini; worker perlu `wrangler deploy` terpisah.
 #
 # Dijalankan oleh systemd user service: jpl1-autosync.service
 # Log: ~/.local/state/jpl1-autosync.log
