@@ -739,6 +739,185 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
       }
 
+      /* ================= AUDIO (TTS) ================= */
+      const supportsAudio = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+      let voices = [];
+
+      function refreshVoices() {
+        if (!supportsAudio) return;
+        try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
+      }
+
+      if (supportsAudio) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      function pickVoice(lang) {
+        refreshVoices();
+        const lower = String(lang).toLowerCase();
+        const exact = voices.find((v) => String(v.lang || '').toLowerCase() === lower);
+        if (exact) return exact;
+        const prefix = lower.slice(0, 2);
+        return voices.find((v) => String(v.lang || '').toLowerCase().startsWith(prefix)) || null;
+      }
+
+      function speakText(text, lang) {
+        return new Promise((resolve) => {
+          if (!supportsAudio) { resolve(); return; }
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            resolve();
+          };
+          const timer = setTimeout(finish, Math.max(2500, String(text).length * 220));
+          try {
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = lang;
+            const voice = pickVoice(lang);
+            if (voice) u.voice = voice;
+            u.rate = String(lang).toLowerCase().startsWith('ja') ? 0.9 : 0.95;
+            u.onend = finish;
+            u.onerror = finish;
+            window.speechSynthesis.speak(u);
+          } catch (e) {
+            finish();
+          }
+        });
+      }
+
+      function wait(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      const player = {
+        active: false,
+        items: [],
+        index: 0,
+        deck: '',
+        sheet: null,
+        loop: true,
+        speakArti: true,
+        token: 0,
+      };
+
+      function showPlayer() {
+        const el = document.getElementById('audioPlayer');
+        if (el) el.hidden = false;
+        document.body.classList.add('has-player');
+      }
+
+      function hidePlayer() {
+        const el = document.getElementById('audioPlayer');
+        if (el) el.hidden = true;
+        document.body.classList.remove('has-player');
+      }
+
+      function updatePlayerUI() {
+        const item = player.items[player.index];
+        if (!item) return;
+        const deckLabel = DECKS[player.deck] ? DECKS[player.deck].label : '';
+        const sheetLabel = player.sheet === null ? 'Semua' : `Lembar ${player.sheet + 1}`;
+        const kanji = item.kanji && item.kanji !== item.kana ? `  ${item.kanji}` : '';
+        document.getElementById('apSheet').textContent = `${deckLabel} · ${sheetLabel}`;
+        document.getElementById('apWord').textContent = `${item.kana}${kanji}`;
+        document.getElementById('apArti').textContent = item.indonesian;
+        document.getElementById('apProgress').textContent = `${player.index + 1} / ${player.items.length}`;
+      }
+
+      function updatePlayButtons() {
+        document.querySelectorAll('.sheet-play').forEach((btn) => {
+          const on = player.active && btn.dataset.deck === player.deck && player.sheet !== null && Number(btn.dataset.sheet) === player.sheet;
+          btn.classList.toggle('playing', on);
+          btn.textContent = on ? '■' : '▶';
+          btn.title = on ? 'Stop audio' : `Putar audio Lembar ${Number(btn.dataset.sheet) + 1}`;
+        });
+        document.querySelectorAll('.play-all').forEach((btn) => {
+          const on = player.active && btn.dataset.deck === player.deck && player.sheet === null;
+          btn.classList.toggle('playing', on);
+          btn.textContent = on ? '■ Stop semua' : '▶ Putar semua';
+        });
+      }
+
+      function stopAudio(hide) {
+        player.active = false;
+        player.token += 1;
+        if (supportsAudio) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        if (hide) hidePlayer();
+        updatePlayButtons();
+      }
+
+      function startPlaylist(deckKey, sheetIndex) {
+        if (!supportsAudio) {
+          showToast('Browser ini tidak mendukung audio TTS.');
+          return;
+        }
+        const deck = DECKS[deckKey];
+        if (!deck) return;
+        const start = sheetIndex === null ? 0 : sheetIndex * SHEET_SIZE + 1;
+        const end = sheetIndex === null ? 9999 : start + SHEET_SIZE - 1;
+        const items = deck.items.filter((v) => v.num >= start && v.num <= end);
+        if (!items.length) return;
+
+        stopAudio(true);
+        player.items = items;
+        player.index = 0;
+        player.deck = deckKey;
+        player.sheet = sheetIndex;
+        player.active = true;
+        player.token += 1;
+        showPlayer();
+        updatePlayButtons();
+        updatePlayerUI();
+        runPlaylist(player.token);
+      }
+
+      async function runPlaylist(token) {
+        while (player.active && token === player.token) {
+          const item = player.items[player.index];
+          if (!item) break;
+          updatePlayerUI();
+
+          await speakText(item.kana, 'ja-JP');
+          if (!player.active || token !== player.token) return;
+          await wait(320);
+          if (!player.active || token !== player.token) return;
+
+          if (player.speakArti) {
+            await speakText(item.indonesian, 'id-ID');
+            if (!player.active || token !== player.token) return;
+            await wait(450);
+          } else {
+            await wait(200);
+          }
+          if (!player.active || token !== player.token) return;
+
+          player.index += 1;
+          if (player.index >= player.items.length) {
+            if (player.loop) {
+              player.index = 0;
+              await wait(700);
+            } else {
+              stopAudio(true);
+              return;
+            }
+          }
+        }
+      }
+
+      if (!supportsAudio) {
+        document.querySelectorAll('.sheet-play, .play-all').forEach((btn) => {
+          btn.disabled = true;
+          btn.title = 'Audio TTS tidak didukung browser ini';
+        });
+        const hint = document.querySelector('.audio-hint');
+        if (hint) hint.textContent = 'Browser ini tidak mendukung audio TTS.';
+      }
+
       function sheetStart(index) { return index * SHEET_SIZE + 1; }
 
       function renderSheets(key) {
