@@ -579,27 +579,6 @@
 
       const GROUP_CLASS = { godan: 'g1', ichidan: 'g2', suru: 'g3', kuru: 'g3' };
 
-      const TARGETS = {
-        kerja: { max: 27, label: 'Kata Kerja' },
-        benda: { max: 31, label: 'Kata Benda' },
-      };
-      const TARGET_STORE = 'nihongo_fc_target_v1';
-
-      function loadMemorized() {
-        try {
-          const raw = JSON.parse(localStorage.getItem(TARGET_STORE) || '{}');
-          return {
-            kerja: new Set(Array.isArray(raw.kerja) ? raw.kerja : []),
-            benda: new Set(Array.isArray(raw.benda) ? raw.benda : []),
-          };
-        } catch (e) {
-          return { kerja: new Set(), benda: new Set() };
-        }
-      }
-
-      let memorized = loadMemorized();
-      let targetMode = false;
-
       function esc(str) {
         return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
