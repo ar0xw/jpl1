@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tabel Lengkap Kata Kerja &amp; Konjugasi — A4 Lanskap</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 landscape; margin: 7mm 7mm 6mm; }
+
+  :root {
+    --ink: #18181b;
+    --muted: #52525b;
+    --line: #52525b;
+    --soft: #f4f4f5;
+    --g1: #dcfce7;
+    --g2: #ede9fe;
+    --g3: #fef9c3;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #e4e7ec;
+    color: var(--ink);
+    font-family: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 10px 18px;
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 2px 0 rgba(0,0,0,.25);
+  }
+  .toolbar strong { font-size: 14px; letter-spacing: -.01em; }
+  .toolbar strong span { font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: .7; margin-left: 8px; }
+  .toolbar .spacer { flex: 1; }
+  .toolbar label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toolbar input[type="checkbox"] { width: 16px; height: 16px; accent-color: #fde047; }
+  .toolbar button,
+  .toolbar a {
+    border: 1.5px solid #fff;
+    border-radius: 6px;
+    padding: 7px 12px;
+    background: #fde047;
+    color: #18181b;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .toolbar a { background: transparent; color: #fff; }
+
+  .sheet {
+    width: 297mm;
+    min-height: 210mm;
+    margin: 12mm auto;
+    padding: 0;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  }
+
+  .page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8mm;
+    padding: 0 0 2.2mm;
+    border-bottom: 1.2pt solid var(--ink);
+  }
+  .page-head h1 {
+    margin: 0;
+    font-size: 15pt;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    font-weight: 800;
+  }
+  .page-head p {
+    margin: 1mm 0 0;
+    font-size: 8pt;
+    color: var(--muted);
+  }
+  .page-head .badge {
+    flex: 0 0 auto;
+    border: 1pt solid var(--ink);
+    border-radius: 4px;
+    padding: 1.4mm 2.4mm;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .legend {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1.1fr;
+    gap: 2.2mm;
+    margin: 2.4mm 0 2.6mm;
+  }
+  .legend .box {
+    border: .8pt solid #a1a1aa;
+    border-radius: 3px;
+    padding: 1.8mm 2.2mm;
+    font-size: 7.1pt;
+    line-height: 1.35;
+  }
+  .legend .box h2 {
+    margin: 0 0 .8mm;
+    font-size: 7.6pt;
+    font-weight: 800;
+  }
+  .legend .box p { margin: 0; }
+  .legend .box .jp { font-family: 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; font-weight: 700; }
+  .legend .g1 { background: var(--g1); }
+  .legend .g2 { background: var(--g2); }
+  .legend .g3 { background: var(--g3); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 8pt;
+  }
+  thead { display: table-header-group; }
+  th, td {
+    border: .55pt solid #71717a;
+    padding: .9mm 1mm;
+    vertical-align: middle;
+    line-height: 1.2;
+  }
+  th {
+    background: var(--soft);
+    font-size: 7.4pt;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+  }
+  th .sub {
+    display: block;
+    font-size: 6pt;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  tbody tr:nth-child(even) td { background: #fafafa; }
+  td.num {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    color: var(--muted);
+  }
+  td.kotoba { font-family: 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; }
+  td.kotoba .kana { font-size: 9pt; font-weight: 700; white-space: nowrap; }
+  td.kotoba .kanji {
+    display: block;
+    margin-top: .3mm;
+    font-size: 6.8pt;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  td.romaji {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.9pt;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  td.arti { font-size: 7.2pt; }
+  td.gol {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.6pt;
+    font-weight: 800;
+  }
+  td.gol.g1 { background: var(--g1); }
+  td.gol.g2 { background: var(--g2); }
+  td.gol.g3 { background: var(--g3); }
+  td.form {
+    font-family: 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+    font-size: 7.7pt;
+    white-space: nowrap;
+  }
+  td.thumb-cell { text-align: center; padding: .6mm; }
+  .thumb {
+    display: block;
+    width: 100%;
+    height: 10mm;
+    object-fit: contain;
+  }
+
+  .foot-note {
+    margin-top: 2mm;
+    font-size: 6.6pt;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 4mm;
+  }
+
+  @media print {
+    html, body { background: #fff !important; }
+    .toolbar { display: none !important; }
+    .sheet {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      box-shadow: none;
+    }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    .legend, .page-head { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <strong>Tabel Konjugasi Kata Kerja <span>137 · A4 LANSKAP</span></strong>
+    <div class="spacer"></div>
+    <label><input type="checkbox" id="imgToggle"> Tampilkan gambar</label>
+    <button type="button" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    <a href="flashcard.html">← Flashcard</a>
+  </div>
+
+  <main class="sheet">
+    <header class="page-head">
+      <div>
+        <h1>Tabel Lengkap Kata Kerja &amp; Perubahan Bentuk</h1>
+        <p>137 kata kerja &middot; bentuk kamus, sopan, netral, negatif &middot; perubahan mengikuti golongan</p>
+      </div>
+      <div class="badge">A4 LANSKAP · 137 KATA KERJA</div>
+    </header>
+
+    <section class="legend" aria-label="Aturan perubahan per golongan">
+      <div class="box g1">
+        <h2>Golongan 1 — Godan (五段)</h2>
+        <p><span class="jp">ます</span>: vokal u → i + ます &nbsp;|&nbsp; <span class="jp">ない</span>: u → a (う→わ) + ない.</p>
+        <p><span class="jp">て/た</span>: う・つ・る → って/った &middot; む・ぶ・ぬ → んで/んだ &middot; く → いて/いた &middot; ぐ → いで/いだ &middot; す → して/した.</p>
+        <p>Pengecualian: <span class="jp">いく</span> → いって/いった &middot; <span class="jp">ある</span> → ない/なかった.</p>
+      </div>
+      <div class="box g2">
+        <h2>Golongan 2 — Ichidan (一段)</h2>
+        <p>Buang <span class="jp">る</span>, lalu tambahkan:</p>
+        <p><span class="jp">ます・ません・て・た・ない・なかった</span>.</p>
+        <p>Contoh: <span class="jp">たべる</span> → たべます, たべて, たべた, たべない.</p>
+      </div>
+      <div class="box g3">
+        <h2>Golongan 3 — Fukisoku (不規則)</h2>
+        <p><span class="jp">する</span> → します・して・した・しない・しなかった.</p>
+        <p><span class="jp">くる</span> → きます・きて・きた・こない・こなかった.</p>
+        <p>Kata majemuk mengikuti aturan yang sama: <span class="jp">べんきょうする</span>, <span class="jp">もってくる</span>.</p>
+      </div>
+    </section>
+
+    <table id="tabel">
+      <colgroup id="cols"></colgroup>
+      <thead id="head"></thead>
+      <tbody id="body"></tbody>
+    </table>
+
+    <div class="foot-note">
+      <span>Sumber daftar: <strong>KATA KERJA DAN GAMBAR</strong> (137 kata kerja).</span>
+      <span>Gol. 1 = Godan &middot; Gol. 2 = Ichidan &middot; Gol. 3 = Fukisoku (する / くる).</span>
+    </div>
+  </main>
+
+  <script src="data/vocab.js"></script>
+  <script>
+    (function () {
+      const VERBS = VOCAB_DATA
+        .filter((v) => v.category === 'kerja')
+        .sort((a, b) => a.num - b.num);
+
+      let showImages = false;
+
+      const GROUP = {
+        godan: { label: '1', cls: 'g1' },
+        ichidan: { label: '2', cls: 'g2' },
+        suru: { label: '3', cls: 'g3' },
+        kuru: { label: '3', cls: 'g3' },
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function conjugate(v) {
+        const k = v.kana;
+        const t = v.type;
+        let masu, masen, te, ta, nai, nakatta;
+
+        if (t === 'ichidan') {
+          const s = k.slice(0, -1);
+          masu = s + 'ます';
+          masen = s + 'ません';
+          te = s + 'て';
+          ta = s + 'た';
+          nai = s + 'ない';
+          nakatta = s + 'なかった';
+        } else if (t === 'suru') {
+          const s = k.slice(0, -2);
+          masu = s + 'します';
+          masen = s + 'しません';
+          te = s + 'して';
+          ta = s + 'した';
+          nai = s + 'しない';
+          nakatta = s + 'しなかった';
+        } else if (t === 'kuru') {
+          const s = k.slice(0, -2);
+          masu = s + 'きます';
+          masen = s + 'きません';
+          te = s + 'きて';
+          ta = s + 'きた';
+          nai = s + 'こない';
+          nakatta = s + 'こなかった';
+        } else {
+          const last = k.slice(-1);
+          const s = k.slice(0, -1);
+          const iRow = { う: 'い', く: 'き', ぐ: 'ぎ', す: 'し', つ: 'ち', ぬ: 'に', ぶ: 'び', む: 'み', る: 'り' };
+          const aRow = { う: 'わ', く: 'か', ぐ: 'が', す: 'さ', つ: 'た', ぬ: 'な', ぶ: 'ば', む: 'ま', る: 'ら' };
+
+          if (k === 'ある') {
+            masu = 'あります';
+            masen = 'ありません';
+            te = 'あって';
+            ta = 'あった';
+            nai = 'ない';
+            nakatta = 'なかった';
+          } else {
+            masu = s + iRow[last] + 'ます';
+            masen = s + iRow[last] + 'ません';
+            nai = s + aRow[last] + 'ない';
+            nakatta = s + aRow[last] + 'なかった';
+
+            if (k.endsWith('いく')) {
+              te = s + 'って';
+              ta = s + 'った';
+            } else if (last === 'う' || last === 'つ' || last === 'る') {
+              te = s + 'って';
+              ta = s + 'った';
+            } else if (last === 'む' || last === 'ぶ' || last === 'ぬ') {
+              te = s + 'んで';
+              ta = s + 'んだ';
+            } else if (last === 'く') {
+              te = s + 'いて';
+              ta = s + 'いた';
+            } else if (last === 'ぐ') {
+              te = s + 'いで';
+              ta = s + 'いだ';
+            } else if (last === 'す') {
+              te = s + 'して';
+              ta = s + 'した';
+            }
+          }
+        }
+
+        return { masu, masen, te, ta, nai, nakatta };
+      }
+
+      function render() {
+        const cols = showImages
+          ? ['6mm', '15mm', '36mm', '16mm', '41mm', '8mm', '24mm', '26mm', '21mm', '21mm', '24mm', '29mm']
+          : ['6mm', '38mm', '18mm', '46mm', '8mm', '25mm', '27mm', '22mm', '22mm', '25mm', '30mm'];
+
+        document.getElementById('cols').innerHTML = cols
+          .map((w) => `<col style="width:${w}">`)
+          .join('');
+
+        document.getElementById('head').innerHTML = `
+          <tr>
+            <th>No</th>
+            ${showImages ? '<th>Gambar</th>' : ''}
+            <th>Kata Kerja<span class="sub">辞書形</span></th>
+            <th>Romaji</th>
+            <th>Arti</th>
+            <th>Gol.</th>
+            <th>ます<span class="sub">sopan</span></th>
+            <th>ません<span class="sub">sopan negatif</span></th>
+            <th>て<span class="sub">netral</span></th>
+            <th>た<span class="sub">lampau</span></th>
+            <th>ない<span class="sub">negatif</span></th>
+            <th>なかった<span class="sub">lampau negatif</span></th>
+          </tr>`;
+
+        document.getElementById('body').innerHTML = VERBS.map((v) => {
+          const c = conjugate(v);
+          const g = GROUP[v.type] || GROUP.godan;
+          const kanji = v.kanji && v.kanji !== v.kana
+            ? `<span class="kanji">${esc(v.kanji)}</span>`
+            : '';
+          return `
+            <tr>
+              <td class="num">${v.num}</td>
+              ${showImages ? `<td class="thumb-cell"><img class="thumb" src="${esc(v.image)}" alt="" loading="eager"></td>` : ''}
+              <td class="kotoba"><span class="kana">${esc(v.kana)}</span>${kanji}</td>
+              <td class="romaji">${esc(v.romaji)}</td>
+              <td class="arti">${esc(v.indonesian)}</td>
+              <td class="gol ${g.cls}">${g.label}</td>
+              <td class="form">${esc(c.masu)}</td>
+              <td class="form">${esc(c.masen)}</td>
+              <td class="form">${esc(c.te)}</td>
+              <td class="form">${esc(c.ta)}</td>
+              <td class="form">${esc(c.nai)}</td>
+              <td class="form">${esc(c.nakatta)}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      const toggle = document.getElementById('imgToggle');
+      toggle.addEventListener('change', () => {
+        showImages = toggle.checked;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
