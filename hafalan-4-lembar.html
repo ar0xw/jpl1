@@ -288,6 +288,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
       padding: 7px 9px;
       background: var(--nb-surface-alt);
       border-bottom: 1px solid var(--nb-border);
@@ -772,7 +773,7 @@
             clearTimeout(timer);
             resolve();
           };
-          const timer = setTimeout(finish, Math.max(2500, String(text).length * 220));
+          const timer = setTimeout(finish, Math.max(3000, String(text).length * 320));
           try {
             const u = new SpeechSynthesisUtterance(text);
             u.lang = lang;
