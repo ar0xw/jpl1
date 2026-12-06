@@ -97,6 +97,54 @@
     .nb-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--nb-shadow); }
     .nb-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--nb-shadow); }
 
+    .deck-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .deck-switch-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 9px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      cursor: pointer;
+      text-align: left;
+      min-width: 0;
+    }
+    .deck-switch-btn:hover { background: var(--nb-surface-alt); }
+    .deck-switch-btn.active { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
+    .ds-icon {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .deck-switch-btn[data-panel-tab="kerja"] .ds-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
+    .deck-switch-btn[data-panel-tab="benda"] .ds-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
+    .deck-switch-btn.active .ds-icon { background: var(--nb-surface); color: var(--nb-ink); }
+    .deck-switch-btn b { display: block; font-size: 12.5px; line-height: 1.15; white-space: nowrap; }
+    .deck-switch-btn small {
+      display: block;
+      margin-top: 1px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--nb-muted);
+    }
+    .deck-switch-btn.active small { color: var(--nb-yellow-ink); opacity: .75; }
+
     .deck-panel {
       position: relative;
       margin-top: 14px;
@@ -228,28 +276,28 @@
     }
     .sheet-head b {
       display: block;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.15;
     }
     .sheet-head small {
       display: block;
       margin-top: 1px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
+      font-size: 9.5px;
       color: var(--nb-muted);
     }
     .sheet-check {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
     }
     .sheet-check input {
-      width: 15px;
-      height: 15px;
+      width: 17px;
+      height: 17px;
       accent-color: #16a34a;
       cursor: pointer;
     }
@@ -257,20 +305,20 @@
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      font-size: 10.5px;
+      font-size: 13px;
     }
     .sheet th {
-      padding: 4px 6px;
+      padding: 5px 6px;
       border-bottom: 1px solid #d4d4d8;
       background: #fafafa;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 700;
       text-align: left;
       color: var(--nb-muted);
     }
     .sheet td {
-      padding: 4px 6px;
+      padding: 6px;
       border-bottom: 1px solid #ececef;
       vertical-align: top;
       line-height: 1.25;
@@ -280,22 +328,22 @@
       width: 30px;
       text-align: right;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
+      font-size: 10.5px;
       color: var(--nb-muted);
     }
     .sheet td.jp {
-      width: 47%;
+      width: 34%;
       font-family: 'Noto Sans JP', sans-serif;
       font-weight: 700;
     }
     .sheet td.jp .kj {
       display: block;
       margin-top: 1px;
-      font-size: 9px;
+      font-size: 10.5px;
       font-weight: 500;
       color: var(--nb-muted);
     }
-    .sheet td.arti { font-size: 9.5px; }
+    .sheet td.arti { font-size: 12px; }
     .sheet.is-done { border-color: #16a34a; }
     .sheet.is-done .sheet-head { background: var(--nb-mint); color: var(--nb-mint-ink); }
     .sheet.is-done .sheet-head small { color: var(--nb-mint-ink); opacity: .8; }
