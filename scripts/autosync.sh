@@ -7,7 +7,7 @@
 
 set -uo pipefail
 
-REPO="/home/one/jpl1"
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BRANCH="main"
 POLL=5          # detik antar cek
 DEBOUNCE=20     # tunggu sekian detik tanpa perubahan sebelum commit

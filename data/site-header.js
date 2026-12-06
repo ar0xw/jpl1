@@ -20,20 +20,8 @@
         { key: 'mengenal-kana', label: 'Mengenal Kana', href: 'mengenal-kana.html' },
         { key: 'flashcard', label: 'Flashcard', href: 'flashcard.html' },
         { key: 'kosakata', label: 'Kosakata Bergambar', href: 'kosakata.html' },
-        { key: 'roadmap', label: 'Roadmap 25 Bab', href: 'roadmap.html' },
         { key: 'modul', label: 'Modul Tekisuto', href: 'modul.html' },
-        { key: 'imjapan', label: 'IM Japan', href: 'imjapan.html' },
         { key: 'tekisuto', label: 'Tekisuto no Kotoba', href: 'tekisuto.html' },
-        { key: 'canva', label: 'Studio Canva', href: 'canva.html' },
-      ],
-    },
-    {
-      label: 'Cetak',
-      items: [
-        { key: 'print', label: 'Cetak Kotoba A4', href: 'print.html' },
-        { key: 'print-kana', label: 'Cetak Kana A4', href: 'print-kana.html' },
-        { key: 'print-imjapan', label: 'Cetak IM Japan A4', href: 'print-imjapan.html' },
-        { key: 'tulis', label: 'Lembar Menulis', href: 'tulis.html' },
       ],
     },
     {

@@ -96,6 +96,12 @@
       box-shadow: 3px 3px 0 var(--nb-shadow);
     }
 
+    @media (max-width: 639px) {
+      .nb-card {
+        padding: 1rem;
+      }
+    }
+
     .nb-card-sm {
       background-color: var(--nb-surface);
       border: 1.5px solid var(--nb-border);
@@ -152,59 +158,59 @@
   <script src="data/nav-menu.js"></script>
 
   <!-- MAIN WORKSPACE -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 flex flex-col justify-center">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-4 sm:py-12 flex flex-col justify-center">
     <h1 class="sr-only">Belajar JFT Basic</h1>
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <a href="mengenal-kana.html" class="nb-card flex flex-col justify-between gap-6 transition-transform hover:-translate-y-0.5">
-        <div class="space-y-4">
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6">
+      <a href="mengenal-kana.html" class="nb-card flex flex-col justify-between gap-3 sm:gap-6 transition-transform hover:-translate-y-0.5">
+        <div class="space-y-2 sm:space-y-4">
           <div class="flex items-center justify-between gap-3">
             <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-border);">Hiragana &amp; Katakana</span>
-            <span class="font-jp font-black text-3xl">あ</span>
+            <span class="font-jp font-black text-2xl sm:text-3xl">あ</span>
           </div>
           <div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Belajar Kana</h2>
-            <p class="text-sm mt-2 leading-relaxed" style="color: var(--nb-muted);">
+            <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight">Belajar Kana</h2>
+            <p class="text-[13px] mt-1 leading-snug line-clamp-2 sm:text-sm sm:mt-2 sm:leading-relaxed sm:line-clamp-none" style="color: var(--nb-muted);">
               Pelajari tabel lengkap Hiragana, Katakana beserta huruf turunannya, tips menghafal, dan latihan menulis.
             </p>
           </div>
         </div>
-        <span class="nb-btn inline-flex items-center justify-center px-4 py-2.5 text-sm font-extrabold self-start" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
+        <span class="nb-btn inline-flex items-center justify-center px-3 py-1.5 text-xs sm:px-4 sm:py-2.5 sm:text-sm font-extrabold self-start" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
           Buka Belajar Kana &rarr;
         </span>
       </a>
 
-      <a href="flashcard.html" class="nb-card flex flex-col justify-between gap-6 transition-transform hover:-translate-y-0.5">
-        <div class="space-y-4">
+      <a href="flashcard.html" class="nb-card flex flex-col justify-between gap-3 sm:gap-6 transition-transform hover:-translate-y-0.5">
+        <div class="space-y-2 sm:space-y-4">
           <div class="flex items-center justify-between gap-3">
             <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink); border-color: var(--nb-border);">Kana &middot; Kotoba &middot; Cetak A4</span>
-            <span class="font-jp font-black text-3xl">語</span>
+            <span class="font-jp font-black text-2xl sm:text-3xl">語</span>
           </div>
           <div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Flashcard</h2>
-            <p class="text-sm mt-2 leading-relaxed" style="color: var(--nb-muted);">
+            <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight">Flashcard</h2>
+            <p class="text-[13px] mt-1 leading-snug line-clamp-2 sm:text-sm sm:mt-2 sm:leading-relaxed sm:line-clamp-none" style="color: var(--nb-muted);">
               Kartu hafalan interaktif, galeri gambar, tabel arti dibalik, kuis otomatis, dan lembar cetak A4.
             </p>
           </div>
         </div>
-        <span class="nb-btn inline-flex items-center justify-center px-4 py-2.5 text-sm font-extrabold self-start" style="background-color: var(--nb-blue); color: #FFFFFF;">
+        <span class="nb-btn inline-flex items-center justify-center px-3 py-1.5 text-xs sm:px-4 sm:py-2.5 sm:text-sm font-extrabold self-start" style="background-color: var(--nb-blue); color: #FFFFFF;">
           Buka Flashcard &rarr;
         </span>
       </a>
 
-      <a href="roadmap.html" class="nb-card flex flex-col justify-between gap-6 transition-transform hover:-translate-y-0.5">
-        <div class="space-y-4">
+      <a href="roadmap.html" class="nb-card flex flex-col justify-between gap-3 sm:gap-6 transition-transform hover:-translate-y-0.5">
+        <div class="space-y-2 sm:space-y-4">
           <div class="flex items-center justify-between gap-3">
             <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink); border-color: var(--nb-border);">9 Hari &middot; Kana &rarr; Kotoba &rarr; Angka</span>
-            <span class="font-jp font-black text-3xl">道</span>
+            <span class="font-jp font-black text-2xl sm:text-3xl">道</span>
           </div>
           <div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Timeline 9 Hari</h2>
-            <p class="text-sm mt-2 leading-relaxed" style="color: var(--nb-muted);">
+            <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight">Timeline 9 Hari</h2>
+            <p class="text-[13px] mt-1 leading-snug line-clamp-2 sm:text-sm sm:mt-2 sm:leading-relaxed sm:line-clamp-none" style="color: var(--nb-muted);">
               5 hari kana, 2 hari hafalan 2 lembar kata kerja &amp; benda, lalu 2 hari angka &amp; golongan kata benda. Lihat gratis, login Google untuk mencentang progres.
             </p>
           </div>
         </div>
-        <span class="nb-btn inline-flex items-center justify-center px-4 py-2.5 text-sm font-extrabold self-start" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">
+        <span class="nb-btn inline-flex items-center justify-center px-3 py-1.5 text-xs sm:px-4 sm:py-2.5 sm:text-sm font-extrabold self-start" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">
           Buka Timeline 9 Hari &rarr;
         </span>
       </a>

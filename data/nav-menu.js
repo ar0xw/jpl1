@@ -47,16 +47,7 @@
     kotoba: [
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
       { label: 'Buku Bahasa Jepang Tekisuto (Bab 1–25)', href: 'modul.html', key: 'modul' },
-      { label: 'IM Japan Bab 1–25 (441)', href: 'imjapan.html', key: 'imjapan' },
       { label: 'Tekisuto no Kotoba (878)', href: 'tekisuto.html', key: 'tekisuto' },
-      { label: 'Timeline 9 Hari (Kana → Kotoba → Angka)', href: 'roadmap.html', key: 'roadmap' },
-      { label: 'Studio Canva Prompt (452)', href: 'canva.html', key: 'canva' },
-    ],
-    cetak: [
-      { label: 'Cetak Kana A4 (208 Kartu)', href: 'print-kana.html', key: 'print-kana', external: true },
-      { label: 'Lembar Menulis MLC (A4)', href: 'tulis.html', key: 'tulis' },
-      { label: 'Cetak Kotoba A4 (452 Kata)', href: 'print.html', key: 'print' },
-      { label: 'Cetak IM Japan A4 (Bab 1–25)', href: 'print-imjapan.html', key: 'print-imjapan' },
     ],
     lainnya: [
       { label: 'About', href: 'about.html', key: 'about' },
@@ -152,14 +143,7 @@
         label: 'Kotoba',
         bg: 'var(--nb-lilac, #E9D5FF)',
         ink: 'var(--nb-lilac-ink, #581C87)',
-        defaultOpen: activePage === 'kosakata' || activePage === 'imjapan' || activePage === 'canva' || activePage === 'roadmap' || activePage === 'modul',
-      },
-      {
-        key: 'cetak',
-        label: 'Cetak',
-        bg: 'var(--nb-blue-soft, #DBEAFE)',
-        ink: 'var(--nb-blue-ink, #1E3A8A)',
-        defaultOpen: activePage === 'print' || activePage === 'print-kana' || activePage === 'print-imjapan' || activePage === 'tulis',
+        defaultOpen: activePage === 'kosakata' || activePage === 'tekisuto' || activePage === 'modul',
       },
     ];
     if (compact) {
