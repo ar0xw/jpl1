@@ -827,8 +827,15 @@
         sheet: null,
         loop: true,
         speakArti: true,
+        rate: 0.9,
         token: 0,
       };
+
+      const RATE_KEY = 'nihongo_hafalan_rate_v1';
+      try {
+        const savedRate = Number(localStorage.getItem(RATE_KEY));
+        if (savedRate >= 0.5 && savedRate <= 2) player.rate = savedRate;
+      } catch (e) {}
 
       function showPlayer() {
         const el = document.getElementById('audioPlayer');
