@@ -45,6 +45,7 @@
     ],
     kotoba: [
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
+      { label: 'Tabel Konjugasi Kata Kerja (137)', href: 'print-kata-kerja.html', key: 'print-kata-kerja' },
       { label: 'Tekisuto no Kotoba (878)', href: 'tekisuto.html', key: 'tekisuto' },
     ],
     lainnya: [
@@ -141,7 +142,7 @@
         label: 'Kotoba',
         bg: 'var(--nb-lilac, #E9D5FF)',
         ink: 'var(--nb-lilac-ink, #581C87)',
-        defaultOpen: activePage === 'kosakata' || activePage === 'tekisuto',
+        defaultOpen: activePage === 'kosakata' || activePage === 'tekisuto' || activePage === 'print-kata-kerja',
       },
     ];
     if (compact) {
