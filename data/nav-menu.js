@@ -141,7 +141,7 @@
         label: 'Kotoba',
         bg: 'var(--nb-lilac, #E9D5FF)',
         ink: 'var(--nb-lilac-ink, #581C87)',
-        defaultOpen: activePage === 'kosakata' || activePage === 'tekisuto' || activePage === 'modul',
+        defaultOpen: activePage === 'kosakata' || activePage === 'tekisuto',
       },
     ];
     if (compact) {
