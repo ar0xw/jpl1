@@ -865,7 +865,7 @@
         document.querySelectorAll('.sheet-play').forEach((btn) => {
           const on = player.active && btn.dataset.deck === player.deck && player.sheet !== null && Number(btn.dataset.sheet) === player.sheet;
           btn.classList.toggle('playing', on);
-          btn.textContent = on ? '■' : '▶';
+          btn.textContent = on ? '■ Stop' : '▶ Putar';
           btn.title = on ? 'Stop audio' : `Putar audio Lembar ${Number(btn.dataset.sheet) + 1}`;
         });
         document.querySelectorAll('.play-all').forEach((btn) => {
