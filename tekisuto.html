@@ -741,6 +741,7 @@
 
     function setViewMode(mode) {
       clearQuizAutoNext();
+      stopAutoRead(true);
       currentView = mode;
       document.getElementById('viewFlashcard').classList.toggle('hidden', mode !== 'flashcard');
       document.getElementById('viewTable').classList.toggle('hidden', mode !== 'table');
@@ -1319,6 +1320,37 @@
     function playQuizAudio() {
       if (quizQuestions.length === 0) return;
       playAudioText(quizQuestions[currentQuizIndex].jp);
+    }
+
+    // Auto baca controls
+    const autoReadBtn = document.getElementById('autoReadBtn');
+    const autoRateSelect = document.getElementById('autoRate');
+    if (autoRateSelect) autoRateSelect.value = String(autoPlayer.rate);
+    if (autoReadBtn) {
+      autoReadBtn.addEventListener('click', () => {
+        if (autoPlayer.active) stopAutoRead(true);
+        else startAutoRead();
+      });
+      if (!supportsAutoAudio) {
+        autoReadBtn.disabled = true;
+        autoReadBtn.title = 'Audio TTS tidak didukung browser ini';
+      }
+    }
+    document.getElementById('autoStop').addEventListener('click', () => stopAutoRead(true));
+    document.getElementById('autoLoop').addEventListener('change', (e) => {
+      autoPlayer.loop = e.target.checked;
+    });
+    document.getElementById('autoArtiToggle').addEventListener('change', (e) => {
+      autoPlayer.speakArti = e.target.checked;
+    });
+    if (autoRateSelect) {
+      autoRateSelect.addEventListener('change', (e) => {
+        const rate = Number(e.target.value);
+        if (rate >= 0.5 && rate <= 2) {
+          autoPlayer.rate = rate;
+          try { localStorage.setItem(AUTO_RATE_KEY, String(rate)); } catch (err) {}
+        }
+      });
     }
 
     // Theme & Keyboard
