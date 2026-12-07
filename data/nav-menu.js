@@ -45,7 +45,6 @@
     ],
     kotoba: [
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
-      { label: 'Buku Bahasa Jepang Tekisuto (Bab 1–25)', href: 'modul.html', key: 'modul' },
       { label: 'Tekisuto no Kotoba (878)', href: 'tekisuto.html', key: 'tekisuto' },
     ],
     lainnya: [
