@@ -1100,6 +1100,18 @@
         player.speakArti = e.target.checked;
       });
 
+      const rateSelect = document.getElementById('apRate');
+      if (rateSelect) {
+        rateSelect.value = String(player.rate);
+        rateSelect.addEventListener('change', (e) => {
+          const rate = Number(e.target.value);
+          if (rate >= 0.5 && rate <= 2) {
+            player.rate = rate;
+            try { localStorage.setItem(RATE_KEY, String(rate)); } catch (err) {}
+          }
+        });
+      }
+
       ['kerja', 'benda'].forEach((key) => {
         document.getElementById(`finish-${key}`).addEventListener('click', () => finishRound(key));
         document.getElementById(`reset-${key}`).addEventListener('click', () => resetDeck(key));
