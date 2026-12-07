@@ -719,6 +719,7 @@
 
     function setBabFilter(val) {
       currentBab = val;
+      stopAutoRead(true);
       const sel = document.getElementById('babFilterSelect');
       const favBtn = document.getElementById('btnFavFilter');
       if (val === 'fav') {
@@ -775,8 +776,181 @@
         .trim();
     }
 
+    /* ===== Auto baca (TTS Jepang + arti, loop) ===== */
+    const AUTO_RATE_KEY = 'tekisuto_auto_rate_v1';
+    const supportsAutoAudio = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    const autoPlayer = {
+      active: false,
+      items: [],
+      index: 0,
+      loop: true,
+      speakArti: true,
+      rate: 0.9,
+      token: 0,
+    };
+    let autoToastTimer = null;
+    try {
+      const savedRate = Number(localStorage.getItem(AUTO_RATE_KEY));
+      if (savedRate >= 0.5 && savedRate <= 2) autoPlayer.rate = savedRate;
+    } catch (e) {}
+
+    function autoToast(message) {
+      const el = document.getElementById('autoToast');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(autoToastTimer);
+      autoToastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function autoVoice(lang) {
+      let voices = [];
+      try { voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+      const lower = String(lang).toLowerCase();
+      return voices.find((v) => String(v.lang || '').toLowerCase() === lower)
+        || voices.find((v) => String(v.lang || '').toLowerCase().startsWith(lower.slice(0, 2)))
+        || null;
+    }
+
+    function cleanArtiSpeech(text) {
+      return String(text || '')
+        .replace(/\s*\/\s*/g, ', ')
+        .replace(/[()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function speakAuto(text, lang) {
+      return new Promise((resolve) => {
+        if (!supportsAutoAudio || !text) { resolve(); return; }
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve();
+        };
+        const timer = setTimeout(finish, Math.max(3000, String(text).length * 320));
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = lang;
+          const voice = autoVoice(lang);
+          if (voice) u.voice = voice;
+          u.rate = autoPlayer.rate;
+          u.onend = finish;
+          u.onerror = finish;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          finish();
+        }
+      });
+    }
+
+    function waitAuto(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function showAutoBar() {
+      const bar = document.getElementById('autoBar');
+      if (bar) bar.hidden = false;
+      document.body.classList.add('has-auto-player');
+    }
+
+    function hideAutoBar() {
+      const bar = document.getElementById('autoBar');
+      if (bar) bar.hidden = true;
+      document.body.classList.remove('has-auto-player');
+    }
+
+    function updateAutoButton() {
+      const btn = document.getElementById('autoReadBtn');
+      if (!btn) return;
+      btn.classList.toggle('is-playing', autoPlayer.active);
+      btn.textContent = autoPlayer.active ? '■ Stop auto' : '▶ Auto baca';
+    }
+
+    function updateAutoUI() {
+      const item = autoPlayer.items[autoPlayer.index];
+      if (!item) return;
+      document.getElementById('autoKicker').textContent = `Auto baca · Bab ${item.bab}`;
+      document.getElementById('autoWord').textContent = item.jp;
+      document.getElementById('autoArti').textContent = item.arti;
+      document.getElementById('autoProgress').textContent = `${autoPlayer.index + 1} / ${autoPlayer.items.length}`;
+    }
+
+    function stopAutoRead(hide) {
+      autoPlayer.active = false;
+      autoPlayer.token += 1;
+      if (supportsAutoAudio) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      if (hide) hideAutoBar();
+      updateAutoButton();
+    }
+
+    function startAutoRead() {
+      if (!supportsAutoAudio) {
+        autoToast('Browser ini tidak mendukung audio TTS.');
+        return;
+      }
+      const items = filteredList.slice();
+      if (!items.length) {
+        autoToast('Tidak ada kata pada filter ini.');
+        return;
+      }
+      stopAutoRead(true);
+      autoPlayer.items = items;
+      autoPlayer.index = (currentView === 'flashcard' && currentIndex >= 0 && currentIndex < items.length) ? currentIndex : 0;
+      autoPlayer.active = true;
+      autoPlayer.token += 1;
+      showAutoBar();
+      updateAutoButton();
+      updateAutoUI();
+      runAutoRead(autoPlayer.token);
+    }
+
+    async function runAutoRead(token) {
+      while (autoPlayer.active && token === autoPlayer.token) {
+        const item = autoPlayer.items[autoPlayer.index];
+        if (!item) break;
+
+        const globalIndex = filteredList.indexOf(item);
+        if (globalIndex >= 0) {
+          currentIndex = globalIndex;
+          if (currentView === 'flashcard') renderCurrentCard();
+        }
+        updateAutoUI();
+
+        await speakAuto(cleanTtsText(item.jp), 'ja-JP');
+        if (!autoPlayer.active || token !== autoPlayer.token) return;
+        await waitAuto(300);
+        if (!autoPlayer.active || token !== autoPlayer.token) return;
+
+        if (autoPlayer.speakArti) {
+          await speakAuto(cleanArtiSpeech(item.arti), 'id-ID');
+          if (!autoPlayer.active || token !== autoPlayer.token) return;
+          await waitAuto(450);
+        } else {
+          await waitAuto(200);
+        }
+        if (!autoPlayer.active || token !== autoPlayer.token) return;
+
+        autoPlayer.index += 1;
+        if (autoPlayer.index >= autoPlayer.items.length) {
+          if (autoPlayer.loop) {
+            autoPlayer.index = 0;
+            await waitAuto(700);
+          } else {
+            stopAutoRead(true);
+            return;
+          }
+        }
+      }
+    }
+
     function playAudioText(jpText) {
       if (!('speechSynthesis' in window)) return;
+      stopAutoRead(true);
       const text = cleanTtsText(jpText);
       if (!text) return;
       window.speechSynthesis.cancel();
