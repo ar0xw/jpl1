@@ -666,9 +666,25 @@
         <div class="ap-actions">
           <label class="ap-toggle"><input type="checkbox" id="apLoop" checked> Loop &#8734;</label>
           <label class="ap-toggle"><input type="checkbox" id="apArtiToggle" checked> Arti</label>
+          <select id="apRate" class="ap-rate" aria-label="Kecepatan suara" title="Kecepatan suara">
+            <option value="0.6">0.6&times;</option>
+            <option value="0.75">0.75&times;</option>
+            <option value="0.9" selected>0.9&times;</option>
+            <option value="1">1&times;</option>
+            <option value="1.25">1.25&times;</option>
+            <option value="1.5">1.5&times;</option>
+          </select>
           <button type="button" class="ap-stop" id="apStop">Stop</button>
         </div>
       </div>
+    </div>
+
+    <div class="float-counter" id="floatCounter" aria-live="polite" title="Jumlah putaran hafalan">
+      <span class="fc-icon" id="fcIcon" aria-hidden="true">動</span>
+      <span class="fc-body">
+        <b id="fcNum">0</b>
+        <small id="fcLabel">Kata Kerja</small>
+      </span>
     </div>
   </main>
 
