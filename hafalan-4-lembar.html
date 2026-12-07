@@ -728,8 +728,8 @@
 
       function defaultState() {
         return {
-          kerja: { count: 0, sheets: Array(SHEET_COUNT).fill(false) },
-          benda: { count: 0, sheets: Array(SHEET_COUNT).fill(false) },
+          kerja: { count: 0 },
+          benda: { count: 0 },
         };
       }
 
@@ -741,7 +741,6 @@
             ['kerja', 'benda'].forEach((key) => {
               if (!raw[key]) return;
               state[key].count = Math.max(0, Number(raw[key].count) || 0);
-              state[key].sheets = Array.from({ length: SHEET_COUNT }, (_, i) => Boolean(raw[key].sheets && raw[key].sheets[i]));
             });
           }
         } catch (e) {}
