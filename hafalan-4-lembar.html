@@ -805,7 +805,7 @@
             u.lang = lang;
             const voice = pickVoice(lang);
             if (voice) u.voice = voice;
-            u.rate = String(lang).toLowerCase().startsWith('ja') ? 0.9 : 0.95;
+            u.rate = player.rate;
             u.onend = finish;
             u.onerror = finish;
             window.speechSynthesis.speak(u);
