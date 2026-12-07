@@ -244,6 +244,150 @@
       transform: translate(1px, 1px);
       box-shadow: 0 0 0 var(--nb-shadow);
     }
+    /* Auto baca (TTS) */
+    body.has-auto-player { padding-bottom: 96px; }
+
+    .auto-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      border-top: 2px solid var(--nb-border);
+      background: var(--nb-surface);
+      box-shadow: 0 -2px 0 var(--nb-shadow);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+    .auto-bar[hidden] { display: none; }
+    .auto-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .auto-now {
+      flex: 1 1 240px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .auto-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--nb-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .auto-word {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .auto-arti {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .auto-progress {
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface-alt);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--nb-muted);
+      white-space: nowrap;
+    }
+    .auto-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .auto-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .auto-toggle input { width: 15px; height: 15px; accent-color: #16a34a; cursor: pointer; }
+    .auto-rate {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      padding: 4px 5px;
+      font: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auto-stop {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-coral);
+      color: var(--nb-coral-ink);
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      padding: 6px 11px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .auto-read-btn.is-playing {
+      background-color: var(--nb-coral) !important;
+      color: var(--nb-coral-ink) !important;
+    }
+
+    .auto-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 20px);
+      z-index: 100;
+      padding: 10px 16px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-yellow);
+      color: var(--nb-yellow-ink);
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .auto-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    body.has-auto-player .auto-toast { bottom: 104px; }
+
+    @media (max-width: 640px) {
+      body.has-auto-player { padding-bottom: 150px; }
+      body.has-auto-player .auto-toast { bottom: 156px; }
+      .auto-inner { gap: 6px; }
+      .auto-now { flex-basis: 100%; }
+      .auto-progress { order: 3; }
+      .auto-actions { order: 2; margin-left: auto; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
