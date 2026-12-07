@@ -1059,6 +1059,7 @@
         const url = new URL(location.href);
         url.searchParams.set('deck', key);
         history.replaceState(null, '', url);
+        updateFloatingCounter();
         if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
