@@ -194,28 +194,29 @@
       z-index: 80;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 11px;
+      gap: 6px;
+      padding: 6px 9px;
       border: 2px solid var(--nb-border);
       border-radius: 12px;
       background: var(--nb-yellow);
       color: var(--nb-yellow-ink);
       box-shadow: 3px 3px 0 var(--nb-shadow);
       transition: bottom .2s ease;
+      pointer-events: none;
     }
     body.has-player .float-counter { bottom: 96px; }
     .fc-icon {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border: 1.5px solid var(--nb-border);
-      border-radius: 7px;
+      border-radius: 6px;
       background: var(--nb-surface);
       color: var(--nb-ink);
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 900;
     }
     .fc-body {
@@ -225,14 +226,14 @@
     }
     .fc-body b {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       line-height: 1;
     }
     .fc-body small {
-      margin-top: 3px;
+      margin-top: 2px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 7.5px;
+      font-size: 7px;
       font-weight: 700;
       letter-spacing: .05em;
       text-transform: uppercase;
