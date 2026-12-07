@@ -991,42 +991,43 @@
         wrap.innerHTML = html;
       }
 
+      function updateFloatingCounter() {
+        const key = activeDeck === 'benda' ? 'benda' : 'kerja';
+        const meta = key === 'benda'
+          ? { icon: '名', label: 'Kata Benda' }
+          : { icon: '動', label: 'Kata Kerja' };
+        const count = state[key] ? state[key].count : 0;
+        const iconEl = document.getElementById('fcIcon');
+        const labelEl = document.getElementById('fcLabel');
+        const numEl = document.getElementById('fcNum');
+        const wrap = document.getElementById('floatCounter');
+        if (iconEl) iconEl.textContent = meta.icon;
+        if (labelEl) labelEl.textContent = meta.label;
+        if (numEl) numEl.textContent = count;
+        if (wrap) wrap.setAttribute('aria-label', `${meta.label}: ${count} putaran`);
+      }
+
       function updateDeck(key) {
-        const s = state[key];
-        const done = s.sheets.filter(Boolean).length;
-        const countEl = document.getElementById(`count-${key}`);
-        const statusEl = document.getElementById(`status-${key}`);
         const finishBtn = document.getElementById(`finish-${key}`);
-        if (countEl) countEl.textContent = s.count;
-        if (statusEl) statusEl.textContent = `${done} / ${SHEET_COUNT}`;
         if (finishBtn) {
-          finishBtn.disabled = done < SHEET_COUNT;
-          finishBtn.textContent = done >= SHEET_COUNT ? 'Selesaikan 1 putaran ✓' : 'Selesaikan 1 putaran';
+          finishBtn.disabled = false;
+          finishBtn.textContent = '+1 Putaran';
         }
-        document.querySelectorAll(`#panel-${key} input[data-sheet]`).forEach((cb) => {
-          const idx = Number(cb.dataset.sheet);
-          cb.checked = Boolean(s.sheets[idx]);
-          const sheet = document.getElementById(`sheet-${key}-${idx}`);
-          if (sheet) sheet.classList.toggle('is-done', Boolean(s.sheets[idx]));
-        });
+        if (key === activeDeck) updateFloatingCounter();
       }
 
       function finishRound(key) {
         const s = state[key];
-        if (s.sheets.filter(Boolean).length < SHEET_COUNT) return;
         s.count += 1;
-        s.sheets = Array(SHEET_COUNT).fill(false);
         saveState();
         updateDeck(key);
-        showToast(`${DECKS[key].label}: putaran ${s.count} selesai. Lanjut putaran berikutnya.`);
-        const panel = document.getElementById(`panel-${key}`);
-        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`${DECKS[key].label}: putaran ${s.count}.`);
       }
 
       function resetDeck(key) {
         const label = DECKS[key].label;
-        if (!window.confirm(`Reset counter dan centang ${label}?`)) return;
-        state[key] = { count: 0, sheets: Array(SHEET_COUNT).fill(false) };
+        if (!window.confirm(`Reset counter ${label}?`)) return;
+        state[key] = { count: 0 };
         saveState();
         updateDeck(key);
         showToast(`${label}: counter direset.`);
