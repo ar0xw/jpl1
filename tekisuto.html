@@ -621,6 +621,32 @@
 
   </main>
 
+  <div class="auto-bar" id="autoBar" hidden aria-live="polite">
+    <div class="auto-inner">
+      <div class="auto-now">
+        <span class="auto-kicker" id="autoKicker">Auto baca</span>
+        <b class="auto-word" id="autoWord">—</b>
+        <span class="auto-arti" id="autoArti">—</span>
+      </div>
+      <span class="auto-progress" id="autoProgress">0 / 0</span>
+      <div class="auto-actions">
+        <label class="auto-toggle"><input type="checkbox" id="autoLoop" checked> Loop &#8734;</label>
+        <label class="auto-toggle"><input type="checkbox" id="autoArtiToggle" checked> Arti</label>
+        <select id="autoRate" class="auto-rate" aria-label="Kecepatan suara" title="Kecepatan suara">
+          <option value="0.6">0.6&times;</option>
+          <option value="0.75">0.75&times;</option>
+          <option value="0.9" selected>0.9&times;</option>
+          <option value="1">1&times;</option>
+          <option value="1.25">1.25&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+        <button type="button" class="auto-stop" id="autoStop">Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="autoToast" class="auto-toast" role="status" aria-live="polite"></div>
+
   <script src="data/tekisuto.js"></script>
   <script>
     const FAV_KEY = 'tekisuto_favs_v1';
