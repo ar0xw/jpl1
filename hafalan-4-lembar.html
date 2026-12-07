@@ -1093,17 +1093,6 @@
         player.speakArti = e.target.checked;
       });
 
-      document.addEventListener('change', (e) => {
-        const cb = e.target.closest('input[data-deck][data-sheet]');
-        if (!cb) return;
-        const key = cb.dataset.deck;
-        const idx = Number(cb.dataset.sheet);
-        if (!state[key] || Number.isNaN(idx)) return;
-        state[key].sheets[idx] = cb.checked;
-        saveState();
-        updateDeck(key);
-      });
-
       ['kerja', 'benda'].forEach((key) => {
         document.getElementById(`finish-${key}`).addEventListener('click', () => finishRound(key));
         document.getElementById(`reset-${key}`).addEventListener('click', () => resetDeck(key));
