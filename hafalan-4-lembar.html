@@ -1033,17 +1033,17 @@
         showToast(`${label}: counter direset.`);
       }
 
-      renderSheets('kerja');
-      renderSheets('benda');
-      updateDeck('kerja');
-      updateDeck('benda');
-
       const panels = {
         kerja: document.getElementById('panel-kerja'),
         benda: document.getElementById('panel-benda'),
       };
       const switchBtns = [...document.querySelectorAll('[data-panel-tab]')];
       let activeDeck = new URLSearchParams(location.search).get('deck') === 'benda' ? 'benda' : 'kerja';
+
+      renderSheets('kerja');
+      renderSheets('benda');
+      updateDeck('kerja');
+      updateDeck('benda');
 
       function showDeck(key, scroll) {
         activeDeck = key;
