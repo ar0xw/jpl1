@@ -381,23 +381,7 @@
       <span>Sumber: <b>jpl1.my.id/tekisuto</b></span>
     </div>
 
-    <div class="vocab-wrap">
-      <table class="vocab">
-        <colgroup>
-          <col class="c-no" />
-          <col class="c-jp" />
-          <col class="c-arti" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th class="no">No.</th>
-            <th>Kosakata Jepang</th>
-            <th>Arti Indonesia</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
+    <div id="chapters" class="chapters"></div>
 
     <footer class="doc-foot">
       <span id="footMeta">IM Japan Tekisuto no Kotoba &middot; 878 kata &middot; Bab 1&ndash;25</span>
@@ -422,7 +406,7 @@
       const els = {
         bab: $('#babSelect'),
         search: $('#searchInput'),
-        rows: $('#rows'),
+        chapters: $('#chapters'),
         meta: $('#tbMeta'),
         subtitle: $('#subtitle'),
         badge: $('#orientBadge'),
@@ -503,37 +487,56 @@
         els.bab.value = babFilter;
       }
 
-      function renderRows(items) {
+      function renderChapters(items) {
         if (!items.length) {
-          els.rows.innerHTML = '<tr class="empty-row"><td colspan="3">Tidak ada kosakata yang cocok dengan pilihan ini.</td></tr>';
+          els.chapters.innerHTML = '<p class="empty-row">Tidak ada kosakata yang cocok dengan pilihan ini.</p>';
           return;
         }
 
-        const counts = new Map();
-        items.forEach((item) => counts.set(item.bab, (counts.get(item.bab) || 0) + 1));
+        const byBab = new Map();
+        items.forEach((item) => {
+          if (!byBab.has(item.bab)) byBab.set(item.bab, []);
+          byBab.get(item.bab).push(item);
+        });
 
         let html = '';
-        let currentBab = null;
-
-        items.forEach((item) => {
-          if (item.bab !== currentBab) {
-            currentBab = item.bab;
-            const title = item.babTitle || TEKISUTO_CHAPTERS.find((c) => c.bab === currentBab)?.title || '';
-            html += `
-              <tr class="group">
-                <td colspan="3">Bab ${currentBab} &middot; ${esc(title)}<span class="count">${counts.get(currentBab)} kata</span></td>
-              </tr>`;
-          }
-
-          html += `
+        byBab.forEach((chapterItems, bab) => {
+          const first = chapterItems[0];
+          const title = first.babTitle || TEKISUTO_CHAPTERS.find((c) => c.bab === bab)?.title || '';
+          const rows = chapterItems.map((item) => `
             <tr>
               <td class="no">${item.num}</td>
               <td class="jp">${esc(item.jp)}</td>
               <td class="arti">${esc(item.arti)}</td>
-            </tr>`;
+            </tr>`).join('');
+
+          html += `
+            <section class="chapter">
+              <div class="chapter-title">
+                <span>Bab ${bab} &middot; ${esc(title)}</span>
+                <span class="count">${chapterItems.length} kata</span>
+              </div>
+              <div class="vocab-wrap">
+                <table class="vocab">
+                  <colgroup>
+                    <col class="c-no" />
+                    <col class="c-jp" />
+                    <col class="c-arti" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th class="no">No.</th>
+                      <th>Kosakata Jepang</th>
+                      <th>Arti Indonesia</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rows}</tbody>
+                </table>
+              </div>
+            </section>`;
         });
 
-        els.rows.innerHTML = html;
+        els.chapters.innerHTML = html;
       }
 
       function updateMeta(items) {
@@ -607,7 +610,7 @@
 
       function render() {
         const items = getItems();
-        renderRows(items);
+        renderChapters(items);
         updateMeta(items);
         syncUrl();
       }
