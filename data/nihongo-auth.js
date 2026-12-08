@@ -7,23 +7,29 @@
   // `wrangler dev` menangani /api sendiri, sedangkan static server
   // (python -m http.server) tidak — untuk itu fallback ke Worker produksi.
   let API_BASE = IS_GITHUB_PAGES ? REMOTE_API_BASE : '';
-  let apiBaseResolved = IS_GITHUB_PAGES;
+  let apiBaseProbe = null;
   const TOKEN_KEY = 'nihongo_session_token_v1';
   const USER_KEY = 'nihongo_user_v1';
 
-  async function resolveApiBase() {
-    if (apiBaseResolved) return API_BASE;
-    apiBaseResolved = true;
-    try {
-      const res = await fetch('/api/health', {
-        headers: { Accept: 'application/json' },
-        cache: 'no-store',
-      });
-      const data = await res.json();
-      if (res.ok && data && data.ok) return API_BASE;
-    } catch {}
-    API_BASE = REMOTE_API_BASE;
-    return API_BASE;
+  function resolveApiBase() {
+    if (IS_GITHUB_PAGES) return Promise.resolve(REMOTE_API_BASE);
+    if (!apiBaseProbe) {
+      apiBaseProbe = (async () => {
+        try {
+          const res = await fetch('/api/health', {
+            headers: { Accept: 'application/json' },
+            cache: 'no-store',
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok) return API_BASE;
+          }
+        } catch {}
+        API_BASE = REMOTE_API_BASE;
+        return API_BASE;
+      })();
+    }
+    return apiBaseProbe;
   }
 
   const listeners = new Set();
