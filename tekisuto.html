@@ -388,6 +388,95 @@
       .auto-progress { order: 3; }
       .auto-actions { order: 2; margin-left: auto; }
     }
+
+    /* Modal cetak / PDF */
+    .cetak-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(9, 9, 11, .55);
+    }
+    .cetak-overlay[hidden] { display: none; }
+    .cetak-card {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 16px;
+      background: var(--nb-surface);
+      border: 2px solid var(--nb-border);
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 var(--nb-shadow);
+    }
+    .cetak-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .cetak-head h2 { font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .cetak-head p { margin-top: 2px; font-size: .72rem; font-weight: 600; color: var(--nb-muted); }
+    .cetak-close {
+      flex: 0 0 auto;
+      width: 2rem;
+      height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+    }
+    .cetak-choice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      text-align: left;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform .1s ease, box-shadow .1s ease;
+    }
+    .cetak-choice:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--nb-shadow); background: var(--nb-yellow); color: var(--nb-yellow-ink); }
+    .cetak-choice:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--nb-shadow); }
+    .cetak-choice b { display: block; font-size: .82rem; font-weight: 800; }
+    .cetak-choice small { display: block; margin-top: 1px; font-size: .68rem; font-weight: 600; color: var(--nb-muted); }
+    .cetak-choice:hover small { color: inherit; opacity: .8; }
+    .cetak-ico {
+      flex: 0 0 auto;
+      width: 2.25rem;
+      height: 2.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+    }
+    .cetak-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--nb-border);
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--nb-muted);
+    }
+    .cetak-links a { font-weight: 800; text-decoration: underline; text-underline-offset: 2px; color: var(--nb-blue); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -408,7 +497,7 @@
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight flex items-center gap-2 whitespace-nowrap">
             <span>IM Japan <span class="hidden sm:inline">Bab 1–25</span></span>
-            <span class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">441 Kata</span>
+            <span id="vocabCountBadge" class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">878 Kata</span>
           </h1>
           <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Daftar Kotoba IM Japan Tekisuto &middot; Bab 1 s/d Bab 25</p>
         </div>
@@ -451,6 +540,10 @@
         </button>
         <button type="button" onclick="setViewMode('quiz')" id="btnViewQuiz" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Kuis
+        </button>
+        <button type="button" onclick="openCetakMenu()" id="btnCetak" class="nb-btn px-3 py-1.5 text-xs font-bold flex items-center gap-1.5" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);" title="Cetak / Simpan PDF A4">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+          Cetak
         </button>
       </div>
     </div>
