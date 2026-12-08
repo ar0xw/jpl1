@@ -379,9 +379,8 @@
       const FAV_KEY = 'tekisuto_favs_v1';
 
       let orient = params.get('orient') === 'landscape' ? 'landscape' : 'portrait';
-      let babFilter = params.get('bab') || 'all';
+      let babFilter = params.get('bab') || (params.get('fav') === '1' ? 'fav' : 'all');
       let query = (params.get('q') || '').trim();
-      let favOnly = params.get('fav') === '1';
 
       const $ = (sel) => document.querySelector(sel);
       const els = {
@@ -418,11 +417,14 @@
       function getItems() {
         let items = TEKISUTO_VOCAB;
 
-        if (favOnly) {
+        if (babFilter === 'fav') {
           const favs = new Set(getFavorites());
           items = items.filter((item) => favs.has(item.id));
-        } else if (babFilter !== 'all') {
-          const bab = Number(babFilter);
+        } else if (babFilter.startsWith('range_')) {
+          const [, from, to] = babFilter.split('_').map(Number);
+          items = items.filter((item) => item.bab >= from && item.bab <= to);
+        } else if (babFilter.startsWith('bab_')) {
+          const bab = Number(babFilter.slice(4));
           items = items.filter((item) => item.bab === bab);
         }
 
@@ -442,14 +444,23 @@
         const options = [
           '<option value="all">Semua bab 1&ndash;25</option>',
           '<option value="fav">Favorit</option>',
+          '<optgroup label="Kelompok 5 bab">',
+          '<option value="range_1_5">Bab 1 &ndash; 5</option>',
+          '<option value="range_6_10">Bab 6 &ndash; 10</option>',
+          '<option value="range_11_15">Bab 11 &ndash; 15</option>',
+          '<option value="range_16_20">Bab 16 &ndash; 20</option>',
+          '<option value="range_21_25">Bab 21 &ndash; 25</option>',
+          '</optgroup>',
+          '<optgroup label="Per bab">',
         ];
         TEKISUTO_CHAPTERS.forEach((chapter) => {
           options.push(
-            `<option value="${chapter.bab}">Bab ${chapter.bab} &middot; ${esc(chapter.title)} (${chapter.count})</option>`
+            `<option value="bab_${chapter.bab}">Bab ${chapter.bab} &middot; ${esc(chapter.title)} (${chapter.count})</option>`
           );
         });
+        options.push('</optgroup>');
         els.bab.innerHTML = options.join('');
-        els.bab.value = favOnly ? 'fav' : (babFilter === 'all' ? 'all' : String(babFilter));
+        els.bab.value = babFilter;
       }
 
       function renderRows(items) {
@@ -489,11 +500,17 @@
         const count = items.length;
 
         els.meta.textContent = `${count} kata`;
-        els.subtitle.innerHTML = favOnly
-          ? 'IM Japan Tekisuto &middot; daftar favorit'
-          : babFilter === 'all'
-            ? 'IM Japan Tekisuto &middot; Bab 1&ndash;25'
-            : `IM Japan Tekisuto &middot; Bab ${babFilter}`;
+
+        let scope = 'Bab 1&ndash;25';
+        if (babFilter === 'fav') {
+          scope = 'daftar favorit';
+        } else if (babFilter.startsWith('range_')) {
+          const [, from, to] = babFilter.split('_');
+          scope = `Bab ${from}&ndash;${to}`;
+        } else if (babFilter.startsWith('bab_')) {
+          scope = `Bab ${babFilter.slice(4)}`;
+        }
+        els.subtitle.innerHTML = `IM Japan Tekisuto &middot; ${scope}`;
         els.badge.textContent = `A4 ${orient.toUpperCase()} \u00b7 ${count} KATA`;
 
         const selected = els.bab.selectedOptions[0];
@@ -531,8 +548,7 @@
       function syncUrl() {
         const next = new URLSearchParams();
         if (orient !== 'portrait') next.set('orient', orient);
-        if (favOnly) next.set('fav', '1');
-        else if (babFilter !== 'all') next.set('bab', babFilter);
+        if (babFilter !== 'all') next.set('bab', babFilter);
         if (query) next.set('q', query);
         const qs = next.toString();
         history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
@@ -564,9 +580,7 @@
       });
 
       els.bab.addEventListener('change', () => {
-        const value = els.bab.value;
-        favOnly = value === 'fav';
-        babFilter = favOnly ? 'all' : value;
+        babFilter = els.bab.value || 'all';
         render();
       });
 
