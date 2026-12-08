@@ -400,6 +400,9 @@
     @media (max-width: 640px) {
       /* Tabel tetap terbaca: biarkan bisa digeser horizontal, jangan dipepetkan. */
       .rules { min-width: 560px; }
+      /* Peta pola cukup # + pola + contoh di layar sempit. */
+      .peta-table { min-width: 0; }
+      .peta-table th:nth-child(3), .peta-table td:nth-child(3) { display: none; }
     }
 
     @media (max-width: 480px) {
@@ -495,7 +498,7 @@
         Semua soal Bab 2 pada dasarnya adalah gabungan dari delapan pola ini. Klik nomor untuk melompat ke penjelasan lengkapnya.
       </p>
       <div class="table-wrap">
-        <table class="rules">
+        <table class="rules peta-table">
           <thead>
             <tr>
               <th>#</th>
