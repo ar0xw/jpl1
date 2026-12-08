@@ -213,6 +213,8 @@
       listeners.add(fn);
       return () => listeners.delete(fn);
     },
-    apiBase: API_BASE,
+    get apiBase() {
+      return API_BASE;
+    },
   };
 })();
