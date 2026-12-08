@@ -223,6 +223,68 @@
       text-align: center;
     }
 
+    .point-card { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .7rem; }
+    .point-head { display: flex; align-items: flex-start; gap: .65rem; }
+    .point-no {
+      flex: 0 0 auto;
+      width: 2rem;
+      height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-blue-soft);
+      color: var(--nb-blue-ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+    }
+    .point-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--nb-muted);
+    }
+    .point-title { font-size: .95rem; font-weight: 800; line-height: 1.35; }
+    .point-title .jp { font-family: 'Noto Sans JP', sans-serif; font-size: 1.02rem; }
+    .point-id { margin-top: 2px; font-size: .76rem; font-weight: 600; color: var(--nb-muted); }
+    .formula {
+      padding: .5rem .6rem;
+      border: 1.5px dashed var(--nb-border);
+      border-radius: 7px;
+      background: var(--nb-surface-alt);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      font-weight: 700;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .point-notes {
+      margin: 0;
+      padding-left: 1.05rem;
+      display: grid;
+      gap: .28rem;
+      font-size: .78rem;
+      line-height: 1.55;
+      color: var(--nb-muted);
+    }
+    .point-notes li { margin: 0; }
+    .point-notes b { color: var(--nb-ink); }
+    .ex-list { display: grid; gap: .45rem; }
+    .ex {
+      padding: .5rem .6rem;
+      border-left: 4px solid var(--nb-blue);
+      border-radius: 0 7px 7px 0;
+      background: var(--nb-surface-alt);
+    }
+    .ex-jp { font-family: 'Noto Sans JP', sans-serif; font-size: .9rem; font-weight: 700; line-height: 1.5; }
+    .ex-romaji { font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--nb-muted); line-height: 1.5; }
+    .ex-id { font-size: .76rem; font-weight: 600; line-height: 1.45; }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -245,6 +307,8 @@
     @media (max-width: 480px) {
       h1 { font-size: 1.3rem; }
       .soal-card { padding: .85rem .8rem; }
+      .point-card { padding: .85rem .8rem; }
+      .formula { font-size: .63rem; }
       .fix { padding-right: .75rem; padding-top: 2.1rem; }
       .copy-btn { top: .5rem; right: .5rem; }
       .rules { font-size: .72rem; }
@@ -253,7 +317,7 @@
     @media print {
       header, .no-print, .copy-btn, .toast { display: none !important; }
       body { background: #fff; padding: 0; }
-      .nb-card, .soal-card { box-shadow: none; break-inside: avoid; }
+      .nb-card, .soal-card, .point-card { box-shadow: none; break-inside: avoid; }
       .fix { background: #f4f4f5; }
     }
   </style>
