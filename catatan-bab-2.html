@@ -397,6 +397,11 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+    @media (max-width: 640px) {
+      /* Tabel tetap terbaca: biarkan bisa digeser horizontal, jangan dipepetkan. */
+      .rules { min-width: 560px; }
+    }
+
     @media (max-width: 480px) {
       h1 { font-size: 1.3rem; }
       .soal-card { padding: .85rem .8rem; }
