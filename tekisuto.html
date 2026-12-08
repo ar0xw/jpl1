@@ -740,6 +740,51 @@
 
   <div id="autoToast" class="auto-toast" role="status" aria-live="polite"></div>
 
+  <!-- MODAL CETAK / PDF -->
+  <div id="cetakOverlay" class="cetak-overlay" hidden>
+    <div class="cetak-card" role="dialog" aria-modal="true" aria-labelledby="cetakTitle">
+      <div class="cetak-head">
+        <div>
+          <h2 id="cetakTitle">Cetak / Simpan PDF</h2>
+          <p id="cetakInfo">878 kata &middot; Bab 1&ndash;25</p>
+        </div>
+        <button type="button" class="cetak-close" onclick="closeCetakMenu()" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="grid gap-2 mt-3">
+        <button type="button" class="cetak-choice" onclick="openCetak('portrait')">
+          <span class="cetak-ico">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="1.5"/></svg>
+          </span>
+          <span>
+            <b>A4 Portrait</b>
+            <small>Hemat halaman &middot; teks 10 pt</small>
+          </span>
+        </button>
+
+        <button type="button" class="cetak-choice" onclick="openCetak('landscape')">
+          <span class="cetak-ico">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="1.5"/></svg>
+          </span>
+          <span>
+            <b>A4 Lanskap</b>
+            <small>Kolom arti lebih lebar &middot; teks 11 pt</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="cetak-links">
+        <span>PDF semua bab:</span>
+        <a href="downloads/tekisuto-a4-portrait.pdf" download>Unduh Portrait</a>
+        <a href="downloads/tekisuto-a4-landscape.pdf" download>Unduh Lanskap</a>
+      </div>
+
+      <button type="button" class="nb-btn w-full mt-3 py-2 text-xs font-bold" onclick="openCetakPreview()" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+        Buka pratinjau &amp; atur bab
+      </button>
+    </div>
+  </div>
+
   <script src="data/tekisuto.js"></script>
   <script>
     const FAV_KEY = 'tekisuto_favs_v1';
@@ -1461,10 +1506,68 @@
       else if (e.code === 'KeyA') { e.preventDefault(); playCurrentAudio(); }
     });
 
+    // Cetak / PDF A4
+    function cetakScopeParams() {
+      const params = new URLSearchParams();
+      if (currentBab && currentBab !== 'all') params.set('bab', currentBab);
+      const q = document.getElementById('tableSearchInput')?.value.trim();
+      if (q) params.set('q', q);
+      return params;
+    }
+
+    function cetakScopeLabel() {
+      const count = getTableFilteredItems().length;
+      let scope = 'Bab 1–25';
+      if (currentBab === 'fav') {
+        scope = 'Favorit';
+      } else if (currentBab.startsWith('range_')) {
+        const [, from, to] = currentBab.split('_');
+        scope = `Bab ${from}–${to}`;
+      } else if (currentBab.startsWith('bab_')) {
+        scope = `Bab ${currentBab.slice(4)}`;
+      }
+      return `${scope} · ${count} kata`;
+    }
+
+    function openCetakMenu() {
+      const info = document.getElementById('cetakInfo');
+      if (info) info.textContent = cetakScopeLabel();
+      document.getElementById('cetakOverlay').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCetakMenu() {
+      document.getElementById('cetakOverlay').hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    function openCetak(orient) {
+      const params = cetakScopeParams();
+      params.set('orient', orient === 'landscape' ? 'landscape' : 'portrait');
+      params.set('auto', '1');
+      location.href = 'cetak-tekisuto.html?' + params.toString();
+    }
+
+    function openCetakPreview() {
+      const params = cetakScopeParams();
+      const qs = params.toString();
+      location.href = 'cetak-tekisuto.html' + (qs ? '?' + qs : '');
+    }
+
+    document.getElementById('cetakOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'cetakOverlay') closeCetakMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('cetakOverlay').hidden) closeCetakMenu();
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
       populateBabSelect();
       updateFilteredList();
       renderCurrentCard();
+
+      const countBadge = document.getElementById('vocabCountBadge');
+      if (countBadge) countBadge.textContent = `${TEKISUTO_VOCAB.length} Kata`;
 
       const params = new URLSearchParams(location.search);
       const urlBab = params.get('bab');
