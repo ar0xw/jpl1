@@ -197,11 +197,14 @@
   }
   .meta-line b { color: var(--ink); }
 
+  .vocab-wrap { display: block; }
+  body.orient-landscape .vocab-wrap { column-count: 2; column-gap: 8mm; }
+
   .vocab { width: 100%; border-collapse: collapse; }
   .vocab col.c-no { width: 13mm; }
   .vocab col.c-jp { width: 66mm; }
-  body.orient-landscape .vocab col.c-no { width: 15mm; }
-  body.orient-landscape .vocab col.c-jp { width: 88mm; }
+  body.orient-landscape .vocab col.c-no { width: 9mm; }
+  body.orient-landscape .vocab col.c-jp { width: 47mm; }
 
   .vocab thead th {
     padding: 1.8mm 2mm;
@@ -238,10 +241,12 @@
   }
   .vocab td.arti { font-size: 9.5pt; font-weight: 600; }
 
-  body.orient-landscape .vocab td { padding: 1.8mm 2.4mm; }
-  body.orient-landscape .vocab td.jp { font-size: 11.5pt; }
-  body.orient-landscape .vocab td.arti { font-size: 11pt; }
-  body.orient-landscape .vocab td.no { font-size: 9pt; }
+  body.orient-landscape .vocab td { padding: 1.3mm 1.8mm; }
+  body.orient-landscape .vocab td.jp { font-size: 10.5pt; }
+  body.orient-landscape .vocab td.arti { font-size: 10pt; }
+  body.orient-landscape .vocab td.no { font-size: 8.5pt; }
+  body.orient-landscape .vocab thead th { font-size: 7.4pt; padding: 1.6mm 1.8mm; }
+  body.orient-landscape .vocab tr.group td { font-size: 9pt; padding: 1.8mm 1.8mm 1.4mm; }
 
   .vocab tr.group td {
     padding: 2.2mm 2mm 1.6mm;
@@ -363,21 +368,23 @@
       <span>Sumber: <b>jpl1.my.id/tekisuto</b></span>
     </div>
 
-    <table class="vocab">
-      <colgroup>
-        <col class="c-no" />
-        <col class="c-jp" />
-        <col class="c-arti" />
-      </colgroup>
-      <thead>
-        <tr>
-          <th class="no">No.</th>
-          <th>Kosakata Jepang</th>
-          <th>Arti Indonesia</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <div class="vocab-wrap">
+      <table class="vocab">
+        <colgroup>
+          <col class="c-no" />
+          <col class="c-jp" />
+          <col class="c-arti" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="no">No.</th>
+            <th>Kosakata Jepang</th>
+            <th>Arti Indonesia</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
 
     <footer class="doc-foot">
       <span id="footMeta">IM Japan Tekisuto no Kotoba &middot; 878 kata &middot; Bab 1&ndash;25</span>
