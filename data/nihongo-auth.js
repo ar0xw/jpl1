@@ -134,10 +134,6 @@
 
   async function init() {
     setUser(readCachedUser());
-    const isLocalDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-    if (isLocalDev) {
-      document.querySelectorAll('[data-local-origin-hint]').forEach((el) => el.classList.remove('hidden'));
-    }
     try {
       const cfg = await api('/api/auth/config');
       clientId = cfg && cfg.googleClientId ? cfg.googleClientId : '';
