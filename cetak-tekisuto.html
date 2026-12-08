@@ -402,6 +402,7 @@
 
       let orient = params.get('orient') === 'landscape' ? 'landscape' : 'portrait';
       let babFilter = params.get('bab') || (params.get('fav') === '1' ? 'fav' : 'all');
+      if (/^\d+$/.test(babFilter)) babFilter = 'bab_' + babFilter;
       let query = (params.get('q') || '').trim();
 
       const $ = (sel) => document.querySelector(sel);
@@ -448,6 +449,9 @@
           items = items.filter((item) => item.bab >= from && item.bab <= to);
         } else if (babFilter.startsWith('bab_')) {
           const bab = Number(babFilter.slice(4));
+          items = items.filter((item) => item.bab === bab);
+        } else if (/^\d+$/.test(babFilter)) {
+          const bab = Number(babFilter);
           items = items.filter((item) => item.bab === bab);
         }
 
