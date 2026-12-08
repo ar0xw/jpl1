@@ -411,9 +411,10 @@
     @media print {
       header, .no-print, .copy-btn, .toast { display: none !important; }
       body { background: #fff; padding: 0; }
-      .nb-card, .soal-card, .point-card { box-shadow: none; break-inside: avoid; }
+      .nb-card, .soal-card, .point-card { box-shadow: none; }
+      .soal-card, .ex, .tip, .rules tr, details.qa { break-inside: avoid; }
+      h1, h2, h3, .sub-h { break-after: avoid; }
       .fix { background: #f4f4f5; }
-      details.qa { break-inside: avoid; }
       .vocab-grid { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
@@ -463,7 +464,7 @@
         </p>
       </div>
       <div class="toc-grid no-print">
-        <a class="toc-item" href="#peta"><span class="toc-num">8</span>Peta semua pola</a>
+        <a class="toc-item" href="#peta"><span class="toc-num">全</span>Peta semua pola</a>
         <a class="toc-item" href="#dasar"><span class="toc-num">基</span>Dasar &amp; partikel</a>
         <a class="toc-item" href="#pola-1"><span class="toc-num">1</span>Pola 1–4</a>
         <a class="toc-item" href="#pola-5"><span class="toc-num">5</span>Pola 5–8</a>
@@ -1137,7 +1138,7 @@
         <div class="vocab-item"><span class="vocab-jp">紙 <i>かみ</i></span><span class="vocab-arti">kertas</span></div>
         <div class="vocab-item"><span class="vocab-jp">カメラ</span><span class="vocab-arti">kamera</span></div>
         <div class="vocab-item"><span class="vocab-jp">車 <i>くるま</i></span><span class="vocab-arti">mobil</span></div>
-        <div class="vocab-item"><span class="vocab-jp">けいたい電話 <i>でんわ</i></span><span class="vocab-arti">ponsel</span></div>
+        <div class="vocab-item"><span class="vocab-jp">けいたい電話 <i>けいたいでんわ</i></span><span class="vocab-arti">ponsel</span></div>
         <div class="vocab-item"><span class="vocab-jp">ゴミばこ</span><span class="vocab-arti">tempat sampah</span></div>
         <div class="vocab-item"><span class="vocab-jp">コンベックス</span><span class="vocab-arti">meteran</span></div>
         <div class="vocab-item"><span class="vocab-jp">ざっし</span><span class="vocab-arti">majalah</span></div>
