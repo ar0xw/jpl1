@@ -1,0 +1,560 @@
+(() => {
+  "use strict";
+
+  const book = window.BOOK;
+  const $ = (selector) => document.querySelector(selector);
+
+  const KANA_MODES = ["auto", "hiragana", "katakana"];
+  const savedKanaMode = localStorage.getItem("tekisuto.kanaMode");
+
+  const state = {
+    id: 1,
+    query: "",
+    showRomaji: localStorage.getItem("tekisuto.romaji") === "1",
+    showKana: localStorage.getItem("tekisuto.kana") === "1",
+    showFurigana: localStorage.getItem("tekisuto.furigana") === "1",
+    showSource: localStorage.getItem("tekisuto.source") === "1",
+    sidebarHidden: localStorage.getItem("tekisuto.sidebarHidden") === "1",
+    scale: Number(localStorage.getItem("tekisuto.scale")) || 1,
+    kanaMode: KANA_MODES.includes(savedKanaMode) ? savedKanaMode : "auto",
+  };
+
+  const els = {
+    chapter: $("#chapter"),
+    chapterList: $("#chapterList"),
+    chapterNav: $("#chapterNav"),
+    search: $("#search"),
+    searchResults: $("#searchResults"),
+    sidebar: $("#sidebar"),
+    scrim: $("#scrim"),
+    toast: $("#toast"),
+    romajiToggle: $("#romajiToggle"),
+    kanaToggle: $("#kanaToggle"),
+    furiganaToggle: $("#furiganaToggle"),
+    sourceToggle: $("#sourceToggle"),
+    fontUp: $("#fontUp"),
+    fontDown: $("#fontDown"),
+    menuButton: $("#menuButton"),
+    wanakanaInput: $("#wanakanaInput"),
+    kanaOutput: $("#kanaOutput"),
+    romajiOutput: $("#romajiOutput"),
+    kanaModes: document.querySelectorAll("[data-kana-mode]"),
+  };
+
+  const escapeHtml = (value = "") =>
+    String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[char]));
+
+  const chapterById = (id) => book.chapters.find((chapter) => chapter.id === id);
+  const pad = (number) => String(number).padStart(2, "0");
+  const sourcePath = (page) => `assets/pages/page-${pad(page)}.jpg`;
+
+  function applyPreferences() {
+    document.body.classList.toggle("show-romaji", state.showRomaji);
+    document.body.classList.toggle("show-kana", state.showKana);
+    document.body.classList.toggle("show-furigana", state.showFurigana);
+    document.body.classList.toggle("show-source", state.showSource);
+    document.documentElement.style.setProperty("--reading-scale", state.scale.toFixed(2));
+    els.romajiToggle.checked = state.showRomaji;
+    els.kanaToggle.checked = state.showKana;
+    els.furiganaToggle.checked = state.showFurigana;
+    els.sourceToggle.checked = state.showSource;
+    document.body.classList.toggle("sidebar-hidden", state.sidebarHidden);
+    updateMenuButton();
+  }
+
+  function isMobile() {
+    return window.matchMedia("(max-width: 720px)").matches;
+  }
+
+  function updateMenuButton() {
+    const expanded = isMobile()
+      ? document.body.classList.contains("sidebar-open")
+      : !state.sidebarHidden;
+    els.menuButton.classList.toggle("is-active", expanded);
+    els.menuButton.setAttribute("aria-expanded", String(expanded));
+    els.menuButton.title = expanded
+      ? "Sembunyikan daftar bab"
+      : "Tampilkan daftar bab";
+    els.menuButton.setAttribute(
+      "aria-label",
+      expanded ? "Sembunyikan daftar bab" : "Tampilkan daftar bab"
+    );
+  }
+
+  function persist() {
+    localStorage.setItem("tekisuto.romaji", state.showRomaji ? "1" : "0");
+    localStorage.setItem("tekisuto.kana", state.showKana ? "1" : "0");
+    localStorage.setItem("tekisuto.furigana", state.showFurigana ? "1" : "0");
+    localStorage.setItem("tekisuto.source", state.showSource ? "1" : "0");
+    localStorage.setItem("tekisuto.sidebarHidden", state.sidebarHidden ? "1" : "0");
+    localStorage.setItem("tekisuto.scale", String(state.scale));
+  }
+
+  function subLines(block, className = "") {
+    const kana = block.kana
+      ? `<span class="kana">${escapeHtml(block.kana)}</span>`
+      : "";
+    const romaji = block.romaji
+      ? `<span class="romaji">${escapeHtml(block.romaji)}</span>`
+      : "";
+    return `${kana}${romaji}`;
+  }
+
+  function renderTable(block) {
+    const rows = block.rows || [];
+    if (!rows.length) return "";
+
+    const headerWords = /BENTUK|Barang|Orang|Kendaraan|Minuman|Binatang|Buku|Sepatu|Hari|Minggu|Bulan|Tahun|POSITIF|NEGATIF|Tinggi|Rendah|ふつう|ていねい|けいようし/i;
+    const first = rows[0];
+    const isHeader =
+      first.some((cell) => headerWords.test(cell || "")) ||
+      (first[0] === "" && first.slice(1).some((cell) => cell));
+
+    const buildRow = (row, rowIndex, tag = "td") =>
+      `<tr>${row.map((cell, columnIndex) => {
+        const kana = block.kana_rows?.[rowIndex]?.[columnIndex];
+        const romaji = block.romaji_rows?.[rowIndex]?.[columnIndex];
+        const ruby = block.ruby_rows?.[rowIndex]?.[columnIndex] || escapeHtml(cell);
+        return `<${tag}>
+          <span class="cell-jp">${ruby}</span>
+          ${kana ? `<span class="kana">${escapeHtml(kana)}</span>` : ""}
+          ${romaji ? `<span class="romaji">${escapeHtml(romaji)}</span>` : ""}
+        </${tag}>`;
+      }).join("")}</tr>`;
+
+    const head = isHeader ? `<thead>${buildRow(first, 0, "th")}</thead>` : "";
+    const bodyRows = isHeader ? rows.slice(1) : rows;
+    const offset = isHeader ? 1 : 0;
+    return `<div class="block block-table">
+      <div class="table-scroll"><table>${head}<tbody>${bodyRows
+        .map((row, index) => buildRow(row, index + offset))
+        .join("")}</tbody></table></div>
+    </div>`;
+  }
+
+  function renderBlock(block, index) {
+    const id = `block-${index}`;
+    const jp = block.ruby || escapeHtml(block.jp || "");
+    const extra = subLines(block);
+    const attrs = `id="${id}" data-block-index="${index}"`;
+
+    switch (block.type) {
+      case "heading":
+        return `<div class="block block-heading" ${attrs}>${jp}${extra}</div>`;
+      case "subtitle":
+        return `<div class="block block-subtitle" ${attrs}>${jp}${extra}</div>`;
+      case "section":
+        return `<h2 class="block block-section" ${attrs}>${jp}${extra}</h2>`;
+      case "pattern":
+        return `<div class="block block-pattern" ${attrs}>${jp}${extra}</div>`;
+      case "example":
+        return `<div class="block block-example" ${attrs}>${jp}${extra}</div>`;
+      case "question":
+        return `<div class="block block-question" ${attrs}>${jp}${extra}</div>`;
+      case "line":
+        return `<div class="block block-line" ${attrs}>${jp}${extra}</div>`;
+      case "note":
+        return `<div class="block block-note" ${attrs}>${jp}</div>`;
+      case "table":
+        return renderTable(block);
+      case "paragraph":
+      default:
+        return `<p class="block block-paragraph" ${attrs}>${jp}${extra}</p>`;
+    }
+  }
+
+  function titleRomaji(chapter) {
+    const subtitle = chapter.blocks.find((block) => block.type === "subtitle");
+    if (subtitle?.romaji) return subtitle.romaji;
+    if (chapter.title) return wanakana.toRomaji(chapter.title);
+    return "";
+  }
+
+  function renderChapter(id, options = {}) {
+    const chapter = chapterById(id);
+    if (!chapter) return;
+
+    state.id = id;
+    if (!options.keepQuery) {
+      state.query = "";
+      els.search.value = "";
+    }
+
+    const title = chapter.title || "ぶんけい";
+    const romaji = titleRomaji(chapter);
+    const kana = chapter.blocks.find((block) => block.type === "subtitle")?.kana || "";
+
+    const sourcePages = (chapter.pages || [])
+      .map(
+        (page) => `<a class="source-page" href="${sourcePath(page)}" target="_blank" rel="noopener">
+          <img src="${sourcePath(page)}" alt="Halaman ${page} PDF" loading="lazy" />
+          <span>Hal. ${page}</span>
+        </a>`
+      )
+      .join("");
+
+    let visibleBlocks = chapter.blocks;
+    if (visibleBlocks[0]?.type === "heading") visibleBlocks = visibleBlocks.slice(1);
+    if (visibleBlocks[0]?.type === "subtitle" && visibleBlocks[0].jp === title) {
+      visibleBlocks = visibleBlocks.slice(1);
+    }
+    if (visibleBlocks[0]?.type === "section" && visibleBlocks[0].jp === title) {
+      visibleBlocks = visibleBlocks.slice(1);
+    }
+    const blockOffset = chapter.blocks.length - visibleBlocks.length;
+    const blocks = visibleBlocks
+      .map((block, index) => renderBlock(block, index + blockOffset))
+      .join("");
+
+    els.chapter.innerHTML = `
+      <header class="chapter-header">
+        <div class="chapter-kicker">BAB ${chapter.id} · ${chapter.blocks.length} bagian</div>
+        <h1 class="chapter-title-jp">${escapeHtml(title)}${kana ? `<span class="kana">${escapeHtml(kana)}</span>` : ""}</h1>
+        ${romaji ? `<p class="chapter-title-romaji romaji">${escapeHtml(romaji)}</p>` : ""}
+        <div class="source-pages">${sourcePages}</div>
+      </header>
+      ${blocks}
+    `;
+
+    els.chapter.hidden = false;
+    els.searchResults.hidden = true;
+    els.chapterNav.hidden = false;
+    renderChapterNav(chapter);
+    setActiveChapter(id);
+    updateHash(id);
+
+    if (options.scroll !== false) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    if (options.blockIndex != null) {
+      requestAnimationFrame(() => {
+        const target = document.getElementById(`block-${options.blockIndex}`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.add("is-flash");
+          setTimeout(() => target.classList.remove("is-flash"), 1200);
+        }
+      });
+    }
+  }
+
+  function renderChapterNav(chapter) {
+    const index = book.chapters.findIndex((item) => item.id === chapter.id);
+    const previous = book.chapters[index - 1];
+    const next = book.chapters[index + 1];
+    els.chapterNav.innerHTML = `
+      <button type="button" data-go="${previous ? previous.id : ""}" ${previous ? "" : "disabled"}>
+        <span>← Sebelumnya</span>
+        <strong>${previous ? `BAB ${previous.id} · ${escapeHtml(previous.title || "ぶんけい")}` : "Awal"}</strong>
+      </button>
+      <button type="button" data-go="${next ? next.id : ""}" ${next ? "" : "disabled"}>
+        <span>Berikutnya →</span>
+        <strong>${next ? `BAB ${next.id} · ${escapeHtml(next.title || "ぶんけい")}` : "Akhir"}</strong>
+      </button>
+    `;
+    els.chapterNav.querySelectorAll("button[data-go]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = Number(button.dataset.go);
+        if (target) renderChapter(target);
+      });
+    });
+  }
+
+  function renderSidebar() {
+    els.chapterList.innerHTML = book.chapters
+      .map(
+        (chapter) => `<button class="chapter-link" type="button" data-chapter="${chapter.id}">
+          <span class="chapter-number">${chapter.id}</span>
+          <span class="chapter-meta">
+            <strong>${escapeHtml(chapter.label.startsWith("第") ? `BAB ${chapter.id}` : chapter.label)}</strong>
+            <small>${escapeHtml(chapter.title || "ぶんけい")}</small>
+          </span>
+        </button>`
+      )
+      .join("");
+
+    els.chapterList.querySelectorAll("[data-chapter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        renderChapter(Number(button.dataset.chapter));
+        closeSidebar();
+      });
+    });
+  }
+
+  function setActiveChapter(id) {
+    els.chapterList.querySelectorAll(".chapter-link").forEach((button) => {
+      button.classList.toggle("is-active", Number(button.dataset.chapter) === id);
+    });
+  }
+
+  function updateHash(id) {
+    try {
+      history.replaceState(null, "", `#bab-${id}`);
+    } catch {
+      /* file:// may not support replaceState */
+    }
+  }
+
+  function searchBook(query) {
+    const needle = query.trim().toLowerCase();
+    if (needle.length < 2) return [];
+    const results = [];
+    for (const chapter of book.chapters) {
+      for (let index = 0; index < chapter.blocks.length; index += 1) {
+        const block = chapter.blocks[index];
+        if (block.type === "table") {
+          const haystack = (block.rows || []).flat().join(" ").toLowerCase();
+          if (haystack.includes(needle)) {
+            results.push({ chapter, index, block, text: (block.rows || [])[0]?.join(" · ") || "" });
+          }
+        } else {
+          const haystack = `${block.jp || ""} ${block.kana || ""} ${block.romaji || ""}`.toLowerCase();
+          if (haystack.includes(needle)) {
+            results.push({ chapter, index, block, text: block.jp || "" });
+          }
+        }
+        if (results.length >= 60) return results;
+      }
+    }
+    return results;
+  }
+
+  function showSearchResults(query) {
+    const results = searchBook(query);
+    if (!query.trim() || query.trim().length < 2) {
+      els.searchResults.hidden = true;
+      els.chapter.hidden = false;
+      els.chapterNav.hidden = false;
+      return;
+    }
+
+    els.chapter.hidden = true;
+    els.chapterNav.hidden = true;
+    els.searchResults.hidden = false;
+
+    if (!results.length) {
+      els.searchResults.innerHTML = `<h2>Tidak ada hasil untuk “${escapeHtml(query)}”.</h2>
+        <p class="sidebar-note">Coba kata lain, misalnya <em>べんきょう</em>, <em>arimasu</em>, atau <em>partikel</em>.</p>`;
+      return;
+    }
+
+    els.searchResults.innerHTML = `<h2>${results.length} hasil untuk “${escapeHtml(query)}”</h2>
+      <div class="result-list">${results
+        .map(
+          (result) => `<button class="result-item" type="button" data-chapter="${result.chapter.id}" data-block="${result.index}">
+            <small>BAB ${result.chapter.id} · ${escapeHtml(result.chapter.title || "ぶんけい")}</small>
+            <strong>${escapeHtml(result.text).slice(0, 220)}</strong>
+            ${result.block.romaji ? `<em>${escapeHtml(result.block.romaji).slice(0, 220)}</em>` : ""}
+          </button>`
+        )
+        .join("")}</div>`;
+
+    els.searchResults.querySelectorAll(".result-item").forEach((button) => {
+      button.addEventListener("click", () => {
+        const chapter = Number(button.dataset.chapter);
+        const block = Number(button.dataset.block);
+        state.query = "";
+        els.search.value = "";
+        renderChapter(chapter, { blockIndex: block });
+        closeSidebar();
+      });
+    });
+  }
+
+  function openSidebar() {
+    document.body.classList.add("sidebar-open");
+    els.scrim.hidden = false;
+    updateMenuButton();
+  }
+
+  function closeSidebar() {
+    document.body.classList.remove("sidebar-open");
+    els.scrim.hidden = true;
+    updateMenuButton();
+  }
+
+  function toast(message) {
+    els.toast.textContent = message;
+    els.toast.hidden = false;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => {
+      els.toast.hidden = true;
+    }, 1600);
+  }
+
+  function convertKana(value) {
+    if (state.kanaMode === "hiragana") return wanakana.toHiragana(value);
+    if (state.kanaMode === "katakana") return wanakana.toKatakana(value);
+    // Mode auto: WanaKana sudah memetakan romaji huruf kecil ke hiragana
+    // dan romaji HURUF BESAR ke katakana.
+    return wanakana.toKana(value);
+  }
+
+  function updateKanaModeUI() {
+    els.kanaModes.forEach((button) => {
+      const active = button.dataset.kanaMode === state.kanaMode;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function setKanaMode(mode) {
+    if (!KANA_MODES.includes(mode)) return;
+
+    state.kanaMode = mode;
+    localStorage.setItem("tekisuto.kanaMode", mode);
+    updateKanaModeUI();
+
+    // Ubah teks yang sudah ada di kolom input, seperti tombol henkan di IME.
+    const value = els.wanakanaInput.value;
+    const converted = convertKana(value);
+    if (converted !== value) {
+      els.wanakanaInput.value = converted;
+      els.wanakanaInput.setSelectionRange(converted.length, converted.length);
+    }
+
+    updateConverter();
+  }
+
+  function updateConverter() {
+    const value = els.wanakanaInput.value;
+    if (!value.trim()) {
+      els.kanaOutput.textContent = "—";
+      els.romajiOutput.textContent = "—";
+      return;
+    }
+    const kana = convertKana(value);
+    els.kanaOutput.textContent = kana;
+    els.romajiOutput.textContent = wanakana.toRomaji(kana);
+  }
+
+  function bindEvents() {
+    els.romajiToggle.addEventListener("change", () => {
+      state.showRomaji = els.romajiToggle.checked;
+      applyPreferences();
+      persist();
+    });
+    els.kanaToggle.addEventListener("change", () => {
+      state.showKana = els.kanaToggle.checked;
+      applyPreferences();
+      persist();
+    });
+    els.furiganaToggle.addEventListener("change", () => {
+      state.showFurigana = els.furiganaToggle.checked;
+      applyPreferences();
+      persist();
+    });
+    els.sourceToggle.addEventListener("change", () => {
+      state.showSource = els.sourceToggle.checked;
+      applyPreferences();
+      persist();
+    });
+
+    els.fontUp.addEventListener("click", () => {
+      state.scale = Math.min(1.35, state.scale + 0.05);
+      applyPreferences();
+      persist();
+    });
+    els.fontDown.addEventListener("click", () => {
+      state.scale = Math.max(0.85, state.scale - 0.05);
+      applyPreferences();
+      persist();
+    });
+
+    els.menuButton.addEventListener("click", () => {
+      if (isMobile()) {
+        if (document.body.classList.contains("sidebar-open")) closeSidebar();
+        else openSidebar();
+        return;
+      }
+      state.sidebarHidden = !state.sidebarHidden;
+      applyPreferences();
+      persist();
+    });
+    els.scrim.addEventListener("click", closeSidebar);
+
+    const viewport = window.matchMedia("(max-width: 720px)");
+    const handleViewportChange = () => {
+      closeSidebar();
+      updateMenuButton();
+    };
+    if (viewport.addEventListener) viewport.addEventListener("change", handleViewportChange);
+    else viewport.addListener(handleViewportChange);
+
+    let searchTimer;
+    els.search.addEventListener("input", () => {
+      state.query = els.search.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => showSearchResults(state.query), 120);
+    });
+
+    els.wanakanaInput.addEventListener("input", updateConverter);
+    els.wanakanaInput.addEventListener("keydown", (event) => {
+      if (event.key === "F6") {
+        event.preventDefault();
+        setKanaMode("hiragana");
+      } else if (event.key === "F7") {
+        event.preventDefault();
+        setKanaMode("katakana");
+      }
+    });
+
+    els.kanaModes.forEach((button) => {
+      button.addEventListener("click", () => {
+        setKanaMode(button.dataset.kanaMode);
+        els.wanakanaInput.focus();
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const tag = document.activeElement?.tagName?.toLowerCase();
+      const typing = tag === "input" || tag === "textarea";
+
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        els.search.focus();
+        els.search.select();
+        return;
+      }
+      if (typing) return;
+
+      if (event.key === "ArrowLeft") {
+        const chapter = chapterById(state.id);
+        const index = book.chapters.findIndex((item) => item.id === chapter.id);
+        if (index > 0) renderChapter(book.chapters[index - 1].id);
+      }
+      if (event.key === "ArrowRight") {
+        const chapter = chapterById(state.id);
+        const index = book.chapters.findIndex((item) => item.id === chapter.id);
+        if (index < book.chapters.length - 1) renderChapter(book.chapters[index + 1].id);
+      }
+    });
+  }
+
+  function boot() {
+    if (!book || !Array.isArray(book.chapters)) {
+      els.chapter.innerHTML = `<p class="block block-paragraph">Data buku belum termuat. Jalankan <code>python3 scripts/build_book.py</code> lalu <code>python3 scripts/export_js.py</code>.</p>`;
+      return;
+    }
+
+    applyPreferences();
+    updateKanaModeUI();
+    renderSidebar();
+
+    const hashMatch = window.location.hash.match(/bab-(\d+)/);
+    const initial = hashMatch ? Number(hashMatch[1]) : 1;
+    renderChapter(chapterById(initial) ? initial : 1, { scroll: false });
+
+    bindEvents();
+    updateConverter();
+  }
+
+  boot();
+})();
