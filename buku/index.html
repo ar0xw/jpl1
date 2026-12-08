@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Bahasa Jepang Tekisuto — BAB 1–25</title>
+  <meta name="description" content="Buku Bahasa Jepang Tekisuto BAB 1–25, lengkap dengan furigana, kana, dan romaji." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-button menu-button" id="menuButton" aria-label="Buka daftar bab">☰</button>
+    <a class="icon-button back-link" href="../roadmap.html" title="Kembali ke Timeline" aria-label="Kembali ke Timeline">←</a>
+    <a class="brand" href="../index.html" title="Beranda">
+      <span class="brand-mark">テ</span>
+      <span class="brand-text">
+        <strong>Tekisuto</strong>
+        <small>Buku Bahasa Jepang · BAB 1–25</small>
+      </span>
+    </a>
+
+    <div class="top-actions">
+      <label class="toggle">
+        <input type="checkbox" id="romajiToggle" />
+        <span>Romaji</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="kanaToggle" />
+        <span>Kana</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="furiganaToggle" />
+        <span>Furigana</span>
+      </label>
+      <label class="toggle source-toggle">
+        <input type="checkbox" id="sourceToggle" />
+        <span>Sumber</span>
+      </label>
+      <div class="font-controls" aria-label="Ukuran teks">
+        <button class="icon-button" id="fontDown" aria-label="Perkecil teks">A−</button>
+        <button class="icon-button" id="fontUp" aria-label="Perbesar teks">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="search-box">
+        <input type="search" id="search" placeholder="Cari kata atau pola…" autocomplete="off" />
+        <span class="search-hint">⌘ / Ctrl + K</span>
+      </div>
+
+      <nav class="chapter-list" id="chapterList" aria-label="Daftar bab"></nav>
+
+      <section class="converter" aria-labelledby="converterTitle">
+        <div class="converter-head">
+          <h2 id="converterTitle">Coba WanaKana</h2>
+          <div class="kana-switch" role="group" aria-label="Jenis kana">
+            <button type="button" data-kana-mode="auto" aria-pressed="true" title="Deteksi otomatis">Auto</button>
+            <button type="button" data-kana-mode="hiragana" aria-pressed="false" aria-label="Hiragana" title="Hiragana (F6)" lang="ja">ひ</button>
+            <button type="button" data-kana-mode="katakana" aria-pressed="false" aria-label="Katakana" title="Katakana (F7)" lang="ja">カ</button>
+          </div>
+        </div>
+        <p class="converter-help">
+          Ketik romaji atau kana. Mode Auto: huruf kecil jadi hiragana, HURUF BESAR jadi katakana.
+        </p>
+        <input type="text" id="wanakanaInput" placeholder="contoh: watashi / TEREBI / わたし" autocomplete="off" />
+        <div class="converter-output">
+          <div>
+            <span class="output-label">Kana</span>
+            <output id="kanaOutput">—</output>
+          </div>
+          <div>
+            <span class="output-label">Romaji</span>
+            <output id="romajiOutput">—</output>
+          </div>
+        </div>
+        <p class="converter-hint">
+          Pintasan: <kbd>F6</kbd> hiragana · <kbd>F7</kbd> katakana
+        </p>
+      </section>
+
+      <p class="sidebar-note">
+        Sumber: <em>Buku Bahasa Jepang Tekisuto</em>, BAB 1–25.
+        Teks digital disusun ulang dari PDF; halaman asli tersedia lewat tombol <strong>Sumber</strong>.
+        <a href="data/tekisuto-lengkap.md" download>Unduh teks lengkap (Markdown)</a> ·
+        <a href="data/qa-report.md">Laporan QA</a> ·
+        <a href="../assets/buku-bahasa-jepang-tekisuto-hd.pdf" target="_blank" rel="noopener">PDF asli</a>.
+      </p>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="search-results" id="searchResults" hidden></div>
+      <article class="chapter" id="chapter" aria-live="polite"></article>
+      <nav class="chapter-nav" id="chapterNav" aria-label="Navigasi bab"></nav>
+    </main>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="vendor/wanakana.min.js"></script>
+  <script src="data/book.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

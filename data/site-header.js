@@ -20,6 +20,7 @@
         { key: 'mengenal-kana', label: 'Mengenal Kana', href: 'mengenal-kana.html' },
         { key: 'flashcard', label: 'Flashcard', href: 'flashcard.html' },
         { key: 'kosakata', label: 'Kosakata Bergambar', href: 'kosakata.html' },
+        { key: 'modul', label: 'Buku Bahasa Jepang Tekisuto', href: 'modul.html' },
         { key: 'print-kata-kerja', label: 'Tabel Konjugasi Kata Kerja', href: 'print-kata-kerja.html' },
         { key: 'tekisuto', label: 'Tekisuto no Kotoba', href: 'tekisuto.html' },
       ],
