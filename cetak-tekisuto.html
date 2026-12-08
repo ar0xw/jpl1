@@ -439,8 +439,10 @@
       }
 
       function populateBabSelect() {
-        const options = ['<option value="all">Semua bab 1&ndash;25</option>'];
-        if (getFavorites().length) options.push('<option value="fav">Favorit</option>');
+        const options = [
+          '<option value="all">Semua bab 1&ndash;25</option>',
+          '<option value="fav">Favorit</option>',
+        ];
         TEKISUTO_CHAPTERS.forEach((chapter) => {
           options.push(
             `<option value="${chapter.bab}">Bab ${chapter.bab} &middot; ${esc(chapter.title)} (${chapter.count})</option>`
@@ -456,21 +458,19 @@
           return;
         }
 
+        const counts = new Map();
+        items.forEach((item) => counts.set(item.bab, (counts.get(item.bab) || 0) + 1));
+
         let html = '';
         let currentBab = null;
-        let chapterCount = 0;
 
-        items.forEach((item, index) => {
+        items.forEach((item) => {
           if (item.bab !== currentBab) {
-            if (currentBab !== null) {
-              // tutup grup sebelumnya dengan jumlah yang sudah dihitung
-            }
             currentBab = item.bab;
-            chapterCount = TEKISUTO_CHAPTERS.find((c) => c.bab === currentBab)?.count || 0;
             const title = item.babTitle || TEKISUTO_CHAPTERS.find((c) => c.bab === currentBab)?.title || '';
             html += `
               <tr class="group">
-                <td colspan="3">Bab ${currentBab} &middot; ${esc(title)}<span class="count">${chapterCount} kata</span></td>
+                <td colspan="3">Bab ${currentBab} &middot; ${esc(title)}<span class="count">${counts.get(currentBab)} kata</span></td>
               </tr>`;
           }
 
