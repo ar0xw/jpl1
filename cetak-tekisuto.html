@@ -392,6 +392,7 @@
         badge: $('#orientBadge'),
         metaBab: $('#metaBab'),
         metaQuery: $('#metaQuery'),
+        footMeta: $('#footMeta'),
         footDate: $('#footDate'),
       };
 
@@ -518,10 +519,7 @@
           ? selected.textContent.replace(/\s*\(\d+\)$/, '').trim()
           : 'Semua bab';
         els.metaBab.innerHTML = `<b>${esc(label)}</b> &middot; ${count} kata`;
-        els.footMeta = els.footMeta || document.getElementById('footMeta');
-        if (els.footMeta) {
-          els.footMeta.innerHTML = `IM Japan Tekisuto no Kotoba &middot; ${count} kata &middot; ${esc(label)}`;
-        }
+        els.footMeta.innerHTML = `IM Japan Tekisuto no Kotoba &middot; ${count} kata &middot; ${esc(label)}`;
 
         els.metaQuery.innerHTML = query
           ? `Pencarian: <b>&ldquo;${esc(query)}&rdquo;</b>`
