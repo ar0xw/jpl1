@@ -487,11 +487,6 @@
 
       function updateMeta(items) {
         const count = items.length;
-        const babLabel = favOnly
-          ? 'Favorit'
-          : babFilter === 'all'
-            ? 'Bab 1&ndash;25 &middot; semua bab'
-            : `Bab ${babFilter} &middot; ${esc(TEKISUTO_CHAPTERS.find((c) => c.bab === Number(babFilter))?.title || '')}`;
 
         els.meta.textContent = `${count} kata`;
         els.subtitle.innerHTML = favOnly
@@ -500,13 +495,16 @@
             ? 'IM Japan Tekisuto &middot; Bab 1&ndash;25'
             : `IM Japan Tekisuto &middot; Bab ${babFilter}`;
         els.badge.textContent = `A4 ${orient.toUpperCase()} \u00b7 ${count} KATA`;
-        els.metaBab.innerHTML = `<b>${babLabel}</b> &middot; ${count} kata`;
+
+        const selected = els.bab.selectedOptions[0];
+        const label = selected
+          ? selected.textContent.replace(/\s*\(\d+\)$/, '').trim()
+          : 'Semua bab';
+        els.metaBab.innerHTML = `<b>${esc(label)}</b> &middot; ${count} kata`;
+
         els.metaQuery.innerHTML = query
           ? `Pencarian: <b>&ldquo;${esc(query)}&rdquo;</b>`
           : '';
-
-        const selected = els.bab.selectedOptions[0];
-        if (selected) els.metaBab.innerHTML = `<b>${esc(selected.textContent.replace(/\s*\(\d+\)$/, ''))}</b> &middot; ${count} kata`;
       }
 
       function applyOrientation() {
