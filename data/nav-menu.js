@@ -46,7 +46,7 @@
     kotoba: [
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
       { label: 'Buku Bahasa Jepang Tekisuto (Bab 1–25)', href: 'modul.html', key: 'modul' },
-      { label: 'Catatan Bab 2 (Kore/Kono)', href: 'catatan-bab-2.html', key: 'catatan-bab-2' },
+      { label: 'Pembahasan Bab 2 (Kore/Kono)', href: 'catatan-bab-2.html', key: 'catatan-bab-2' },
       { label: 'Tabel Konjugasi Kata Kerja (137)', href: 'print-kata-kerja.html', key: 'print-kata-kerja' },
       { label: 'Tekisuto no Kotoba (878)', href: 'tekisuto.html', key: 'tekisuto' },
     ],
