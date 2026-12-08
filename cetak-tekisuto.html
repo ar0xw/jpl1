@@ -285,6 +285,11 @@
     color: var(--muted);
   }
 
+  @media screen and (max-width: 900px) {
+    /* Pratinjau di ponsel: satu kolom agar tetap terbaca. Cetak tetap 2 kolom. */
+    body.orient-landscape .vocab-wrap { column-count: 1; }
+  }
+
   @media (max-width: 720px) {
     .toolbar { position: static; padding: 9px 12px; }
     .tb-title span { display: none; }
