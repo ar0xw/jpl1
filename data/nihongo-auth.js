@@ -3,34 +3,20 @@
 (() => {
   const IS_GITHUB_PAGES = location.hostname.endsWith('github.io');
   const REMOTE_API_BASE = 'https://jpl1.aridlwan1.workers.dev';
-  // GitHub Pages selalu memakai Worker produksi. Server lokal dicek dulu:
-  // `wrangler dev` menangani /api sendiri, sedangkan static server
-  // (python -m http.server) tidak — untuk itu fallback ke Worker produksi.
-  let API_BASE = IS_GITHUB_PAGES ? REMOTE_API_BASE : '';
-  let apiBaseProbe = null;
+  // Worker melayani /api pada domainnya sendiri (workers.dev / jpl1.my.id),
+  // termasuk `wrangler dev` di localhost:8787. Static server lokal
+  // (python -m http.server, Live Server, file://) tidak punya /api, jadi
+  // memakai Worker produksi.
+  const IS_LOCAL_DEV = location.hostname === 'localhost'
+    || location.hostname === '127.0.0.1'
+    || location.hostname === '[::1]';
+  const IS_WRANGLER_DEV = IS_LOCAL_DEV && location.port === '8787';
+  const USE_REMOTE_API = IS_GITHUB_PAGES
+    || location.protocol === 'file:'
+    || (IS_LOCAL_DEV && !IS_WRANGLER_DEV);
+  const API_BASE = USE_REMOTE_API ? REMOTE_API_BASE : '';
   const TOKEN_KEY = 'nihongo_session_token_v1';
   const USER_KEY = 'nihongo_user_v1';
-
-  function resolveApiBase() {
-    if (IS_GITHUB_PAGES) return Promise.resolve(REMOTE_API_BASE);
-    if (!apiBaseProbe) {
-      apiBaseProbe = (async () => {
-        try {
-          const res = await fetch('/api/health', {
-            headers: { Accept: 'application/json' },
-            cache: 'no-store',
-          });
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.ok) return API_BASE;
-          }
-        } catch {}
-        API_BASE = REMOTE_API_BASE;
-        return API_BASE;
-      })();
-    }
-    return apiBaseProbe;
-  }
 
   const listeners = new Set();
   let user = null;
@@ -64,8 +50,7 @@
     if (token) headers.Authorization = `Bearer ${token}`;
     if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
 
-    const base = await resolveApiBase();
-    const res = await fetch(base + path, Object.assign({}, options, { headers }));
+    const res = await fetch(API_BASE + path, Object.assign({}, options, { headers }));
     let data = {};
     try {
       data = await res.json();
@@ -223,8 +208,6 @@
       listeners.add(fn);
       return () => listeners.delete(fn);
     },
-    get apiBase() {
-      return API_BASE;
-    },
+    apiBase: API_BASE,
   };
 })();
