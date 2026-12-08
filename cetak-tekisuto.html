@@ -365,7 +365,7 @@
     </table>
 
     <footer class="doc-foot">
-      <span>IM Japan Tekisuto no Kotoba &middot; 878 kata &middot; Bab 1&ndash;25</span>
+      <span id="footMeta">IM Japan Tekisuto no Kotoba &middot; 878 kata &middot; Bab 1&ndash;25</span>
       <span id="footDate"></span>
     </footer>
   </main>
@@ -518,6 +518,10 @@
           ? selected.textContent.replace(/\s*\(\d+\)$/, '').trim()
           : 'Semua bab';
         els.metaBab.innerHTML = `<b>${esc(label)}</b> &middot; ${count} kata`;
+        els.footMeta = els.footMeta || document.getElementById('footMeta');
+        if (els.footMeta) {
+          els.footMeta.innerHTML = `IM Japan Tekisuto no Kotoba &middot; ${count} kata &middot; ${esc(label)}`;
+        }
 
         els.metaQuery.innerHTML = query
           ? `Pencarian: <b>&ldquo;${esc(query)}&rdquo;</b>`
