@@ -2,9 +2,29 @@
 // API berjalan di Worker (same-origin); dari GitHub Pages memakai URL absolut.
 (() => {
   const IS_GITHUB_PAGES = location.hostname.endsWith('github.io');
-  const API_BASE = IS_GITHUB_PAGES ? 'https://jpl1.aridlwan1.workers.dev' : '';
+  const REMOTE_API_BASE = 'https://jpl1.aridlwan1.workers.dev';
+  // GitHub Pages selalu memakai Worker produksi. Server lokal dicek dulu:
+  // `wrangler dev` menangani /api sendiri, sedangkan static server
+  // (python -m http.server) tidak — untuk itu fallback ke Worker produksi.
+  let API_BASE = IS_GITHUB_PAGES ? REMOTE_API_BASE : '';
+  let apiBaseResolved = IS_GITHUB_PAGES;
   const TOKEN_KEY = 'nihongo_session_token_v1';
   const USER_KEY = 'nihongo_user_v1';
+
+  async function resolveApiBase() {
+    if (apiBaseResolved) return API_BASE;
+    apiBaseResolved = true;
+    try {
+      const res = await fetch('/api/health', {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+      });
+      const data = await res.json();
+      if (res.ok && data && data.ok) return API_BASE;
+    } catch {}
+    API_BASE = REMOTE_API_BASE;
+    return API_BASE;
+  }
 
   const listeners = new Set();
   let user = null;
@@ -38,7 +58,8 @@
     if (token) headers.Authorization = `Bearer ${token}`;
     if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
 
-    const res = await fetch(API_BASE + path, Object.assign({}, options, { headers }));
+    const base = await resolveApiBase();
+    const res = await fetch(base + path, Object.assign({}, options, { headers }));
     let data = {};
     try {
       data = await res.json();
