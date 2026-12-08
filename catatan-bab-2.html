@@ -517,14 +517,33 @@
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const text = btn.dataset.copy || '';
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast('Tersalin ke clipboard');
-        } catch (e) {
-          showToast('Gagal menyalin');
-        }
+        const ok = await copyText(text);
+        showToast(ok ? 'Tersalin ke clipboard' : 'Gagal menyalin');
       });
     });
+
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
 
     let toastTimer = null;
     function showToast(message) {
