@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Catatan Bab 2 — Kore/Kono, Partikel no, dan wa</title>
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Archivo"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --nb-bg: #F0F2F5;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #E4E7EC;
+      --nb-ink: #18181B;
+      --nb-border: #18181B;
+      --nb-muted: #52525B;
+      --nb-shadow: #18181B;
+      --nb-yellow: #FEF08A;
+      --nb-yellow-ink: #18181B;
+      --nb-blue: #2563EB;
+      --nb-blue-soft: #DBEAFE;
+      --nb-blue-ink: #1E3A8A;
+      --nb-mint: #BBF7D0;
+      --nb-mint-ink: #14532D;
+      --nb-lilac: #E9D5FF;
+      --nb-lilac-ink: #581C87;
+      --nb-coral: #FECACA;
+      --nb-coral-ink: #991B1B;
+    }
+    html.dark {
+      --nb-bg: #111215;
+      --nb-surface: #1B1D22;
+      --nb-surface-alt: #262930;
+      --nb-ink: #F1F2F4;
+      --nb-border: #3B404A;
+      --nb-muted: #9CA3AF;
+      --nb-shadow: #060709;
+      --nb-yellow: #3B3010;
+      --nb-yellow-ink: #FDE047;
+      --nb-blue: #2563EB;
+      --nb-blue-soft: #172554;
+      --nb-blue-ink: #93C5FD;
+      --nb-mint: #123222;
+      --nb-mint-ink: #86EFAC;
+      --nb-lilac: #2E1065;
+      --nb-lilac-ink: #D8B4FE;
+      --nb-coral: #450A0A;
+      --nb-coral-ink: #FCA5A5;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Archivo', sans-serif;
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
+      padding-bottom: 56px;
+    }
+    h1 { font-size: 1.55rem; line-height: 1.18; font-weight: 800; }
+    .nb-card {
+      background-color: var(--nb-surface);
+      border: 2px solid var(--nb-border);
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+    .nb-btn {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform .1s ease, box-shadow .1s ease, background-color .12s ease;
+      cursor: pointer;
+    }
+    .nb-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--nb-shadow); }
+    .nb-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--nb-shadow); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .soal-card { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .75rem; }
+    .soal-top { display: flex; align-items: flex-start; gap: .65rem; }
+    .soal-num {
+      flex: 0 0 auto;
+      width: 2rem;
+      height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-lilac);
+      color: var(--nb-lilac-ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+    }
+    .soal-question { font-size: .9rem; font-weight: 800; line-height: 1.35; }
+    .soal-question span { display: block; margin-top: 2px; font-size: .72rem; font-weight: 600; color: var(--nb-muted); }
+
+    .answer-wrong,
+    .answer-ok {
+      padding: .55rem .65rem;
+      border: 1.5px dashed var(--nb-coral-ink);
+      border-radius: 7px;
+      background: var(--nb-coral);
+      color: var(--nb-coral-ink);
+      font-size: .78rem;
+      line-height: 1.45;
+    }
+    .answer-ok {
+      border-color: var(--nb-mint-ink);
+      background: var(--nb-mint);
+      color: var(--nb-mint-ink);
+    }
+    .answer-wrong b, .answer-ok b { display: block; font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 1px; }
+    .answer-wrong .jp, .answer-ok .jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 700; }
+
+    .mistakes { margin: 0; padding-left: 1.1rem; font-size: .78rem; line-height: 1.55; color: var(--nb-muted); }
+    .mistakes li { margin: .18rem 0; }
+    .mistakes b { color: var(--nb-ink); }
+
+    .fix {
+      position: relative;
+      padding: .7rem .75rem;
+      padding-right: 4.1rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface-alt);
+      display: grid;
+      gap: .35rem;
+    }
+    .fix-row { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+    .fix-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--nb-muted);
+    }
+    .fix-text { margin: 0; font-size: .82rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+    .fix-text.jp { font-family: 'Noto Sans JP', sans-serif; font-size: .9rem; }
+    .copy-btn {
+      position: absolute;
+      top: .6rem;
+      right: .6rem;
+      padding: .32rem .5rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font: inherit;
+      font-size: .64rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+    }
+    .copy-btn:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--nb-shadow); }
+
+    .rules { width: 100%; border-collapse: collapse; font-size: .78rem; }
+    .rules th, .rules td { border: 1.5px solid var(--nb-border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+    .rules th { background: var(--nb-yellow); color: var(--nb-yellow-ink); font-size: .66rem; text-transform: uppercase; letter-spacing: .04em; }
+    .rules td b { font-weight: 800; }
+    .rules .jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 700; white-space: nowrap; }
+    .table-wrap { overflow-x: auto; border-radius: 8px; }
+
+    .tip-list { display: grid; gap: .5rem; }
+    .tip {
+      display: flex;
+      align-items: flex-start;
+      gap: .55rem;
+      padding: .6rem .7rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface-alt);
+      font-size: .78rem;
+      line-height: 1.5;
+    }
+    .tip-k {
+      flex: 0 0 auto;
+      min-width: 2.9rem;
+      padding: 2px 6px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 5px;
+      background: var(--nb-surface);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: .95rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 14px);
+      z-index: 70;
+      padding: 8px 14px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      background: var(--nb-ink);
+      color: var(--nb-surface);
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.3rem; }
+      .soal-card { padding: .85rem .8rem; }
+      .fix { padding-right: .75rem; padding-top: 2.1rem; }
+      .copy-btn { top: .5rem; right: .5rem; }
+      .rules { font-size: .72rem; }
+    }
+
+    @media print {
+      header, .no-print, .copy-btn, .toast { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .nb-card, .soal-card { box-shadow: none; break-inside: avoid; }
+      .fix { background: #f4f4f5; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="border-b-2 px-4 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[1100px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="roadmap.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Timeline">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="index.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Beranda (Home)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></svg>
+        </a>
+        <div class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base shrink-0" style="background-color: var(--nb-lilac); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-lilac-ink);">
+          文
+        </div>
+        <span class="text-base sm:text-lg font-extrabold tracking-tight">Catatan Bab 2</span>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <div data-nav-root="catatan-bab-2" class="flex items-center gap-1.5 sm:gap-2 flex-wrap"></div>
+      </nav>
+    </div>
+  </header>
+  <script src="data/nav-menu.js"></script>
+
+  <main class="flex-1 w-full max-w-[1100px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7 space-y-4">
+
+    <section class="nb-card p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="badge" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Bab 2 · これ / この</span>
+        <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">4 soal · 1 sudah benar</span>
+      </div>
+      <div>
+        <h1>Kore / Kono, Partikel no, dan wa</h1>
+        <p class="mt-1 text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+          Catatan koreksi jawaban Bab 2. Fokusnya tiga hal: membedakan <b>kore/sore/are</b> (berdiri sendiri) dengan <b>kono/sono/ano</b> (harus diikuti kata benda), urutan <b>の</b>, dan partikel topik <b>は</b> yang sering terlewat.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-1.5 no-print">
+        <a href="modul.html#bab-2" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Buka Bab 2 &rarr;</a>
+        <a href="hafalan-4-lembar.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Hafalan 4 Lembar</a>
+        <button type="button" onclick="window.print()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak catatan</button>
+      </div>
+    </section>
+
+    <!-- SOAL 1 -->
+    <article class="nb-card soal-card">
+      <div class="soal-top">
+        <span class="soal-num">01</span>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Perlu koreksi</span>
+            <span class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-muted);">kono · no · -san</span>
+          </div>
+          <p class="soal-question mt-1">“Buku ini milik siapa? Milik saudara Uten.”</p>
+        </div>
+      </div>
+
+      <div class="answer-wrong">
+        <b>Jawabanmu</b>
+        <span class="jp">kore wa no dare desuka, uten no desu</span>
+      </div>
+
+      <ul class="mistakes">
+        <li><b>kore vs kono:</b> karena langsung diikuti kata benda (<span class="font-jp">ほん</span> / buku), pakai <b>kono</b>, bukan <b>kore</b>.</li>
+        <li><b>Urutan の:</b> pemilik diletakkan sebelum <b>の</b> → <b>dare no</b> (milik siapa), bukan <b>no dare</b>.</li>
+        <li><b>Panggilan nama:</b> tambahkan <b>-san</b> setelah nama orang → <b>Uten-san</b>.</li>
+      </ul>
+
+      <div class="fix">
+        <div class="fix-row">
+          <span class="fix-lbl">Romaji</span>
+          <p class="fix-text">Kono hon wa dare no desu ka. / Uten-san no desu.</p>
+        </div>
+        <div class="fix-row">
+          <span class="fix-lbl">Kana</span>
+          <p class="fix-text jp">この ほんは だれのですか。／ ウテンさんのです。</p>
+        </div>
+        <button type="button" class="copy-btn no-print" data-copy="Kono hon wa dare no desu ka. / Uten-san no desu.&#10;この ほんは だれのですか。／ ウテンさんのです。">Salin</button>
+      </div>
+    </article>
+
+    <!-- SOAL 2 -->
+    <article class="nb-card soal-card">
+      <div class="soal-top">
+        <span class="soal-num" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">02</span>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Sudah benar</span>
+            <span class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-muted);">sore · kore</span>
+          </div>
+          <p class="soal-question mt-1">“Itu apa? Ini meteran milik sdr. Mono.”</p>
+        </div>
+      </div>
+
+      <div class="answer-ok">
+        <b>Jawabanmu</b>
+        <span class="jp">sore wa nandesuka, kore wa mono san no konbekkusu desu</span>
+      </div>
+
+      <ul class="mistakes">
+        <li>Struktur sudah tepat: <b>sore wa</b> untuk “itu” yang berdiri sendiri, lalu <b>kore wa ... no ...</b> untuk “ini meteran milik ...”.</li>
+        <li>Catatan kecil: ejaan romaji cukup <b>konbekkusu</b> atau <b>konbekusu</b>; tulis <b>nan desu ka</b> dipisah agar mudah dibaca.</li>
+      </ul>
+
+      <div class="fix">
+        <div class="fix-row">
+          <span class="fix-lbl">Romaji</span>
+          <p class="fix-text">Sore wa nan desu ka. / Kore wa Mono-san no konbekkusu desu.</p>
+        </div>
+        <div class="fix-row">
+          <span class="fix-lbl">Kana</span>
+          <p class="fix-text jp">それは なんですか。／ これは モノさんの コンベックスです。</p>
+        </div>
+        <button type="button" class="copy-btn no-print" data-copy="Sore wa nan desu ka. / Kore wa Mono-san no konbekkusu desu.&#10;それは なんですか。／ これは モノさんの コンベックスです。">Salin</button>
+      </div>
+    </article>
+
+    <!-- SOAL 3 -->
+    <article class="nb-card soal-card">
+      <div class="soal-top">
+        <span class="soal-num">03</span>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Perlu koreksi</span>
+            <span class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-muted);">sono · wa · doko no</span>
+          </div>
+          <p class="soal-question mt-1">“Koran itu buatan mana? Koran ini buatan China.”</p>
+        </div>
+      </div>
+
+      <div class="answer-wrong">
+        <b>Jawabanmu</b>
+        <span class="jp">sore shinbun no doko desuka, kore shinbun no chugokku desu</span>
+      </div>
+
+      <ul class="mistakes">
+        <li><b>sore/kore + kata benda:</b> wajib diganti menjadi <b>sono shinbun</b> dan <b>kono shinbun</b>.</li>
+        <li><b>Partikel は hilang:</b> setelah topik (<b>sono shinbun</b> / <b>kono shinbun</b>) wajib ada <b>は</b>.</li>
+        <li><b>Urutan の:</b> negara/asal diletakkan sebelum <b>の</b> → <b>doko no</b> (buatan mana) dan <b>Chuugoku no</b> (buatan China).</li>
+        <li><b>Ejaan China:</b> vokal panjang di awal, pendek di akhir → <b>Chuugoku</b> (ちゅうごく), bukan <b>chugokku</b>.</li>
+      </ul>
+
+      <div class="fix">
+        <div class="fix-row">
+          <span class="fix-lbl">Romaji</span>
+          <p class="fix-text">Sono shinbun wa doko no desu ka. / Kono shinbun wa Chuugoku no desu.</p>
+        </div>
+        <div class="fix-row">
+          <span class="fix-lbl">Kana</span>
+          <p class="fix-text jp">その しんぶんは どこのですか。／ この しんぶんは ちゅうごくのです。</p>
+        </div>
+        <button type="button" class="copy-btn no-print" data-copy="Sono shinbun wa doko no desu ka. / Kono shinbun wa Chuugoku no desu.&#10;その しんぶんは どこのですか。／ この しんぶんは ちゅうごくのです。">Salin</button>
+      </div>
+    </article>
+
+    <!-- SOAL 4 -->
+    <article class="nb-card soal-card">
+      <div class="soal-top">
+        <span class="soal-num">04</span>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Perlu koreksi</span>
+            <span class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-muted);">sore wa · jisho · zasshi</span>
+          </div>
+          <p class="soal-question mt-1">“Itu apakah kamus, itu apakah majalah? Itu majalah milik saudara Rina buatan Amerika.”</p>
+        </div>
+      </div>
+
+      <div class="answer-wrong">
+        <b>Jawabanmu</b>
+        <span class="jp">sono jishou desuka, sono zashi desuka. sono zashi no Rina san Amerika desu</span>
+      </div>
+
+      <ul class="mistakes">
+        <li><b>sono tanpa kata benda:</b> pada kalimat tanya (“Itu apakah kamus...”)， “itu” berdiri sendiri sebagai subjek → pakai <b>sore wa</b>, bukan <b>sono</b>.</li>
+        <li><b>Ejaan kosakata:</b> kamus = <b>jisho</b> (o pendek, bukan jishou); majalah = <b>zasshi</b> (<b>ss</b> ganda, bukan zashi).</li>
+        <li><b>Partikel は hilang:</b> setelah <b>sono zasshi</b> di kalimat jawaban harus ada <b>は</b>.</li>
+        <li><b>Keterangan bertumpuk:</b> keterangan ditaruh di depan kata benda inti dan dihubungkan dengan <b>の</b> → <b>Amerika no Rina-san no zasshi</b>. Karena <b>zasshi</b> sudah disebut, cukup <b>Rina-san no desu</b>.</li>
+      </ul>
+
+      <div class="fix">
+        <div class="fix-row">
+          <span class="fix-lbl">Romaji</span>
+          <p class="fix-text">Sore wa jisho desu ka, zasshi desu ka. / Sono zasshi wa Amerika no Rina-san no desu. (lengkap: ... Amerika no Rina-san no zasshi desu.)</p>
+        </div>
+        <div class="fix-row">
+          <span class="fix-lbl">Kana</span>
+          <p class="fix-text jp">それは じしょですか、ざっしですか。／ その ざっしは アメリカの リナさんのです。</p>
+        </div>
+        <button type="button" class="copy-btn no-print" data-copy="Sore wa jisho desu ka, zasshi desu ka. / Sono zasshi wa Amerika no Rina-san no desu.&#10;それは じしょですか、ざっしですか。／ その ざっしは アメリカの リナさんのです。">Salin</button>
+      </div>
+    </article>
+
+    <!-- POLA INTI -->
+    <section class="nb-card p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Pola Inti Bab 2</span>
+        <h2 class="text-base font-extrabold">Yang perlu dikunci</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rules">
+          <thead>
+            <tr>
+              <th>Kesalahan umum</th>
+              <th>Aturan yang benar</th>
+              <th>Contoh</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>kore / sore + kata benda</b></td>
+              <td>Pakai <b>kono / sono / ano</b> jika langsung diikuti kata benda.</td>
+              <td><span class="jp">kono hon</span> (buku ini), <span class="jp">sono shinbun</span> (koran itu)</td>
+            </tr>
+            <tr>
+              <td><b>Kata benda + no + pemilik/asal</b></td>
+              <td>Pemilik/asal + <b>の</b> + kata benda (dibalik dari bahasa Indonesia).</td>
+              <td><span class="jp">dare no hon</span> (buku milik siapa), <span class="jp">Chuugoku no shinbun</span> (koran buatan China)</td>
+            </tr>
+            <tr>
+              <td><b>Lupa partikel topik</b></td>
+              <td>Topik di awal kalimat selalu ditutup dengan <b>は</b> sebelum masuk ke predikat.</td>
+              <td><span class="jp">Sono zasshi wa ...</span> (Majalah itu adalah ...)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tip-list">
+        <div class="tip"><span class="tip-k">これ</span><span><b>Kore / sore / are</b> berdiri sendiri: “ini / itu”. Tidak boleh langsung diikuti kata benda.</span></div>
+        <div class="tip"><span class="tip-k">この</span><span><b>Kono / sono / ano</b> selalu menempel ke kata benda: <b>kono hon</b>, <b>sono zasshi</b>.</span></div>
+        <div class="tip"><span class="tip-k">の</span><span>Urutannya <b>pemilik/asal → の → benda</b>: <b>Uten-san no hon</b>, <b>Amerika no zasshi</b>.</span></div>
+        <div class="tip"><span class="tip-k">は</span><span>Topik + <b>は</b> + predikat: <b>Sono shinbun wa Chuugoku no desu.</b></span></div>
+      </div>
+    </section>
+
+    <div class="flex flex-wrap gap-2 no-print">
+      <a href="modul.html#bab-2" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Latihan lagi di Bab 2 &rarr;</a>
+      <a href="roadmap.html" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">&larr; Kembali ke Timeline</a>
+    </div>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    function toggleSiteTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Tersalin ke clipboard');
+        } catch (e) {
+          showToast('Gagal menyalin');
+        }
+      });
+    });
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
