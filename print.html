@@ -794,8 +794,16 @@
       }
 
       let categoriesToRender = [];
+      let printFavIds = [];
       if (filter === 'all') {
         categoriesToRender = ['sifat', 'kerja', 'benda'];
+      } else if (filter === 'fav') {
+        categoriesToRender = ['fav'];
+        try {
+          printFavIds = JSON.parse(localStorage.getItem('nihongo_favs') || '[]');
+        } catch (e) {
+          printFavIds = [];
+        }
       } else {
         categoriesToRender = [filter];
       }
@@ -804,7 +812,9 @@
       let totalSheetsCount = 0;
 
       categoriesToRender.forEach(cat => {
-        const catItems = VOCAB_DATA.filter(item => item.category === cat);
+        const catItems = cat === 'fav'
+          ? VOCAB_DATA.filter(item => item.category !== 'pertanian' && printFavIds.includes(item.id))
+          : VOCAB_DATA.filter(item => item.category === cat);
         totalCardsCount += catItems.length;
         const catSheets = Math.ceil(catItems.length / CARDS_PER_PAGE);
         totalSheetsCount += catSheets;
@@ -819,6 +829,8 @@
             pageTitle = `DAFTAR KATA KERJA DAN GAMBAR ( ${p + 1} )`;
           } else if (cat === 'benda') {
             pageTitle = `DAFTAR KATA BENDA DAN GAMBAR ( ${p + 1} )`;
+          } else if (cat === 'fav') {
+            pageTitle = `DAFTAR KOSAKATA FAVORIT ( ${p + 1} )`;
           }
 
           const sheet = document.createElement('section');
@@ -895,6 +907,15 @@
           container.appendChild(sheet);
         }
       });
+
+      if (!totalCardsCount) {
+        container.innerHTML = `
+          <div class="print-empty">
+            <b>Tidak ada kartu untuk dicetak.</b>
+            <span>Pilih kategori lain, atau tambahkan kata ke Favorit terlebih dahulu di halaman Kosakata.</span>
+          </div>
+        `;
+      }
 
       document.getElementById('infoCardCount').textContent = totalCardsCount;
       document.getElementById('infoPageCount').textContent = totalSheetsCount;
