@@ -204,10 +204,12 @@
   body.orient-landscape .vocab-wrap { column-count: 2; column-gap: 8mm; }
 
   .vocab { width: 100%; border-collapse: collapse; }
-  .vocab col.c-no { width: 13mm; }
-  .vocab col.c-jp { width: 66mm; }
-  body.orient-landscape .vocab col.c-no { width: 9mm; }
-  body.orient-landscape .vocab col.c-jp { width: 47mm; }
+  .vocab col.c-no { width: 11mm; }
+  .vocab col.c-kanji { width: 55mm; }
+  .vocab col.c-kana { width: 48mm; }
+  body.orient-landscape .vocab col.c-no { width: 8mm; }
+  body.orient-landscape .vocab col.c-kanji { width: 38mm; }
+  body.orient-landscape .vocab col.c-kana { width: 34mm; }
 
   .vocab thead th {
     padding: 1.8mm 2mm;
@@ -236,17 +238,21 @@
     text-align: right;
     white-space: nowrap;
   }
-  .vocab td.jp {
+  .vocab td.kanji,
+  .vocab td.kana {
     font-family: 'Noto Sans JP', sans-serif;
-    font-size: 10pt;
     font-weight: 700;
     overflow-wrap: anywhere;
   }
+  .vocab td.kanji { font-size: 10pt; }
+  .vocab td.kana { font-size: 9.5pt; font-weight: 600; color: var(--muted); }
+  .vocab td.kana.empty { font-weight: 700; opacity: .55; }
   .vocab td.arti { font-size: 9.5pt; font-weight: 600; }
 
   body.orient-landscape .vocab td { padding: 1.3mm 1.8mm; }
-  body.orient-landscape .vocab td.jp { font-size: 10.5pt; }
-  body.orient-landscape .vocab td.arti { font-size: 10pt; }
+  body.orient-landscape .vocab td.kanji { font-size: 9.5pt; }
+  body.orient-landscape .vocab td.kana { font-size: 9pt; }
+  body.orient-landscape .vocab td.arti { font-size: 9.5pt; }
   body.orient-landscape .vocab td.no { font-size: 8.5pt; }
   body.orient-landscape .vocab thead th { font-size: 7.4pt; padding: 1.6mm 1.8mm; }
 
@@ -492,6 +498,15 @@
         els.bab.value = babFilter;
       }
 
+      // Pisahkan bentuk tulisan (kanji) dari cara bacanya:
+      // "あの人（ひと）" → kanji: "あの人", kana: "あのひと".
+      function splitWord(jp) {
+        const hasParen = /[（(]/.test(jp);
+        const kanji = jp.replace(/[（(][^）)]*[）)]/g, '').trim();
+        const kana = hasParen ? jp.replace(/[（(]([^）)]*)[）)]/g, '$1').trim() : '';
+        return { kanji: kanji || jp, kana };
+      }
+
       function renderChapters(items) {
         if (!items.length) {
           els.chapters.innerHTML = '<p class="empty-row">Tidak ada kosakata yang cocok dengan pilihan ini.</p>';
@@ -508,12 +523,16 @@
         byBab.forEach((chapterItems, bab) => {
           const first = chapterItems[0];
           const title = first.babTitle || TEKISUTO_CHAPTERS.find((c) => c.bab === bab)?.title || '';
-          const rows = chapterItems.map((item) => `
+          const rows = chapterItems.map((item) => {
+            const word = splitWord(item.jp);
+            return `
             <tr>
               <td class="no">${item.num}</td>
-              <td class="jp">${esc(item.jp)}</td>
+              <td class="kanji">${esc(word.kanji)}</td>
+              <td class="kana${word.kana ? '' : ' empty'}">${word.kana ? esc(word.kana) : '&mdash;'}</td>
               <td class="arti">${esc(item.arti)}</td>
-            </tr>`).join('');
+            </tr>`;
+          }).join('');
 
           html += `
             <section class="chapter">
@@ -525,13 +544,15 @@
                 <table class="vocab">
                   <colgroup>
                     <col class="c-no" />
-                    <col class="c-jp" />
+                    <col class="c-kanji" />
+                    <col class="c-kana" />
                     <col class="c-arti" />
                   </colgroup>
                   <thead>
                     <tr>
                       <th class="no">No.</th>
-                      <th>Kosakata Jepang</th>
+                      <th>Kanji</th>
+                      <th>Kana</th>
                       <th>Arti Indonesia</th>
                     </tr>
                   </thead>
