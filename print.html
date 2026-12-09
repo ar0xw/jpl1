@@ -930,6 +930,20 @@
       const params = new URLSearchParams(location.search);
       const orient = params.get('orientation');
       const filterParam = params.get('filter');
+
+      let favIds = [];
+      try {
+        favIds = JSON.parse(localStorage.getItem('nihongo_favs') || '[]');
+      } catch (e) {
+        favIds = [];
+      }
+      const favCount = VOCAB_DATA.filter(item => item.category !== 'pertanian' && favIds.includes(item.id)).length;
+      const favOpt = document.getElementById('printOptFav');
+      if (favOpt) {
+        favOpt.textContent = `Favorit (${favCount} Kata)`;
+        favOpt.disabled = favCount === 0;
+      }
+
       if (orient === 'landscape') {
         const om = document.getElementById('orientationMode');
         if (om) om.value = 'landscape';
