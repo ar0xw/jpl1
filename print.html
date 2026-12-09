@@ -172,6 +172,21 @@
       padding-bottom: 12px;
     }
 
+    .print-empty {
+      width: min(520px, calc(100vw - 48px));
+      margin: 48px auto;
+      padding: 24px;
+      background: #ffffff;
+      border: 2px solid #18181B;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 #18181B;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    .print-empty b { display: block; font-size: 15px; margin-bottom: 6px; }
+    .print-empty span { font-size: 13px; color: #475569; }
+
     .a4-sheet {
       width: 210mm;
       min-height: 297mm;
@@ -515,6 +530,7 @@
           <option value="sifat">Semua Kata Sifat (3 Lembar)</option>
           <option value="kerja">Semua Kata Kerja (6 Lembar)</option>
           <option value="benda">Semua Kata Benda (11 Lembar)</option>
+          <option value="fav" id="printOptFav">Favorit (0 Kata)</option>
         </optgroup>
       </select>
     </div>
