@@ -896,7 +896,10 @@
     function updatePrintModalCounts() {
       const counts = getPrintCounts();
       const allInfo = document.getElementById('printScopeAllInfo');
-      if (allInfo) allInfo.textContent = `${counts.all} kata · ${Math.ceil(counts.all / 24)} lembar`;
+      if (allInfo) {
+        const sheets = Math.ceil(counts.sifat / 24) + Math.ceil(counts.kerja / 24) + Math.ceil(counts.benda / 24);
+        allInfo.textContent = `${counts.all} kata · ${sheets} lembar`;
+      }
       const labels = { sifat: 'Kata Sifat', kerja: 'Kata Kerja', benda: 'Kata Benda', fav: 'Favorit' };
       Object.keys(labels).forEach(key => {
         const opt = document.getElementById(`printOpt${key.charAt(0).toUpperCase() + key.slice(1)}`);
