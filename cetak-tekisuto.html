@@ -502,9 +502,23 @@
       // Pisahkan bentuk tulisan (kanji) dari cara bacanya:
       // "あの人（ひと）" → kanji: "あの人", kana: "あのひと".
       function splitWord(jp) {
-        const hasParen = /[（(]/.test(jp);
         const kanji = jp.replace(/[（(][^）)]*[）)]/g, '').trim();
-        const kana = hasParen ? jp.replace(/[（(]([^）)]*)[）)]/g, '$1').trim() : '';
+        let kana = '';
+
+        if (/[（(]/.test(jp)) {
+          if (/[\u4e00-\u9fff]/.test(jp)) {
+            // Ganti tiap "kanji（baca）" dengan bacanya, sisakan kana di luar kurung.
+            kana = jp
+              .replace(/([\u4e00-\u9fff]+)[（(]([^）)]*)[）)]/g, '$2')
+              .replace(/[（(]([^）)]*)[）)]/g, '$1')
+              .trim();
+          } else {
+            // Kata kana/katakana dengan bentuk lain dalam kurung, mis. あそこ（あちら）.
+            const match = jp.match(/[（(]([^）)]*)[）)]/);
+            kana = match ? match[1].trim() : '';
+          }
+        }
+
         return { kanji: kanji || jp, kana };
       }
 
