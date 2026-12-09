@@ -329,8 +329,8 @@
     .vocab tr { break-inside: avoid; page-break-inside: avoid; }
     .vocab thead th { position: static; }
     .page-head { break-after: avoid; page-break-after: avoid; }
-    /* Tiap bab mulai di halaman baru; sisa halaman dibiarkan kosong. */
-    .chapter + .chapter { break-before: page; page-break-before: always; }
+    /* Tabel mengalir langsung tanpa jeda halaman; judul bab tetap tampil. */
+    .chapter + .chapter { break-before: auto; page-break-before: auto; }
     .chapter-title { break-after: avoid; page-break-after: avoid; }
   }
 </style>
