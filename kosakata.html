@@ -795,6 +795,65 @@
 
   </main>
 
+  <!-- MODAL PENGATURAN CETAK -->
+  <div id="printModal" class="print-modal" role="dialog" aria-modal="true" aria-labelledby="printModalTitle" hidden>
+    <div class="print-modal-backdrop" data-close-print></div>
+    <div class="print-modal-card" role="document">
+      <div class="print-modal-head">
+        <div>
+          <div class="print-modal-kicker">Cetak A4</div>
+          <h2 id="printModalTitle">Pengaturan Cetak</h2>
+        </div>
+        <button type="button" class="print-modal-x" data-close-print aria-label="Tutup pengaturan cetak">✕</button>
+      </div>
+
+      <div class="print-section">
+        <div class="print-label">Cakupan</div>
+        <label class="print-option">
+          <input type="radio" name="printScope" id="printScopeAll" value="all" checked>
+          <span>
+            <b>Semua kosakata</b>
+            <small id="printScopeAllInfo">452 kata · 20 lembar</small>
+          </span>
+        </label>
+        <label class="print-option">
+          <input type="radio" name="printScope" id="printScopeCategory" value="category">
+          <span>
+            <b>Sesuai kategori</b>
+            <small>Pilih satu kategori di bawah</small>
+          </span>
+        </label>
+        <div id="printCategoryWrap" class="print-cat-wrap" aria-disabled="true">
+          <select id="printCategory" disabled>
+            <option value="sifat" id="printOptSifat">Kata Sifat (71)</option>
+            <option value="kerja" id="printOptKerja">Kata Kerja (137)</option>
+            <option value="benda" id="printOptBenda">Kata Benda (244)</option>
+            <option value="fav" id="printOptFav">Favorit (0)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-label">Orientasi kertas</div>
+        <div class="print-orient">
+          <label class="print-orient-option">
+            <input type="radio" name="printOrientation" value="portrait" checked>
+            <span>Portrait<small>4 × 6</small></span>
+          </label>
+          <label class="print-orient-option">
+            <input type="radio" name="printOrientation" value="landscape">
+            <span>Landscape<small>6 × 4</small></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="print-modal-foot">
+        <button type="button" class="is-secondary" data-close-print>Batal</button>
+        <button type="button" class="is-primary" id="printGoBtn">Buka Halaman Cetak →</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Load Database Kosakata -->
   <script src="data/vocab.js"></script>
   <script>
@@ -807,6 +866,97 @@
     let currentIndex = 0;
     let favorites = JSON.parse(localStorage.getItem('nihongo_favs') || '[]');
     let illustrationStyle = localStorage.getItem('nihongo_img_style_v2') || 'ai';
+
+    // =========================================================================
+    // MODAL PENGATURAN CETAK
+    // =========================================================================
+    const printModal = document.getElementById('printModal');
+    const printCategorySelect = document.getElementById('printCategory');
+    let printModalLastFocus = null;
+
+    function getPrintFavIds() {
+      try {
+        return JSON.parse(localStorage.getItem('nihongo_favs') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function getPrintCounts() {
+      const publicVocab = VOCAB_DATA.filter(item => item.category !== 'pertanian');
+      const favIds = getPrintFavIds();
+      const counts = { all: publicVocab.length, sifat: 0, kerja: 0, benda: 0, fav: 0 };
+      publicVocab.forEach(item => {
+        if (counts[item.category] !== undefined) counts[item.category] += 1;
+        if (favIds.includes(item.id)) counts.fav += 1;
+      });
+      return counts;
+    }
+
+    function updatePrintModalCounts() {
+      const counts = getPrintCounts();
+      const allInfo = document.getElementById('printScopeAllInfo');
+      if (allInfo) allInfo.textContent = `${counts.all} kata · ${Math.ceil(counts.all / 24)} lembar`;
+      const labels = { sifat: 'Kata Sifat', kerja: 'Kata Kerja', benda: 'Kata Benda', fav: 'Favorit' };
+      Object.keys(labels).forEach(key => {
+        const opt = document.getElementById(`printOpt${key.charAt(0).toUpperCase() + key.slice(1)}`);
+        if (opt) {
+          opt.textContent = `${labels[key]} (${counts[key]})`;
+          if (key === 'fav') opt.disabled = counts.fav === 0;
+        }
+      });
+      return counts;
+    }
+
+    function syncPrintCategoryState() {
+      const byCategory = document.getElementById('printScopeCategory').checked;
+      printCategorySelect.disabled = !byCategory;
+      document.getElementById('printCategoryWrap').setAttribute('aria-disabled', String(!byCategory));
+    }
+
+    function openPrintModal() {
+      const counts = updatePrintModalCounts();
+      const catMap = { sifat: 'sifat', kerja: 'kerja', benda: 'benda', fav: 'fav' };
+      const selected = catMap[currentCategory];
+      if (selected && (selected !== 'fav' || counts.fav > 0)) {
+        document.getElementById('printScopeCategory').checked = true;
+        printCategorySelect.value = selected;
+      } else {
+        document.getElementById('printScopeAll').checked = true;
+      }
+      syncPrintCategoryState();
+      printModalLastFocus = document.activeElement;
+      printModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const first = document.querySelector('input[name="printScope"]:checked');
+      if (first) first.focus();
+    }
+
+    function closePrintModal() {
+      printModal.hidden = true;
+      document.body.style.overflow = '';
+      if (printModalLastFocus && typeof printModalLastFocus.focus === 'function') {
+        printModalLastFocus.focus();
+      }
+    }
+
+    document.getElementById('printBtn').addEventListener('click', openPrintModal);
+    document.querySelectorAll('input[name="printScope"]').forEach((radio) => {
+      radio.addEventListener('change', syncPrintCategoryState);
+    });
+    printModal.addEventListener('click', (event) => {
+      if (event.target.closest('[data-close-print]')) closePrintModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !printModal.hidden) closePrintModal();
+    });
+    document.getElementById('printGoBtn').addEventListener('click', () => {
+      const scope = document.querySelector('input[name="printScope"]:checked').value;
+      const filter = scope === 'all' ? 'all' : printCategorySelect.value;
+      const orientation = document.querySelector('input[name="printOrientation"]:checked').value;
+      const params = new URLSearchParams({ filter, orientation });
+      location.href = `print.html?${params.toString()}`;
+    });
 
     function updateStyleToggleUI() {
       const btnIcon = document.getElementById('styleToggleIcon');
