@@ -90,10 +90,11 @@
     return `<svg class="w-3.5 h-3.5 shrink-0 transition-transform ${rotated ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>`;
   }
 
-  function renderSubRows(items, activePage) {
-    return items.map((item) => {
+  function renderSubRows(items, activePage, groupKey) {
+    return items.map((item, index) => {
+      const navId = `item:${groupKey}:${index}`;
       if (item.heading) {
-        return `<div class="px-2 pt-2 pb-1 text-[11px] font-mono font-bold uppercase tracking-wide" style="color: var(--nb-muted);">${item.heading}</div>`;
+        return `<div class="px-2 pt-2 pb-1 text-[11px] font-mono font-bold uppercase tracking-wide" style="color: var(--nb-muted);"><span data-nav-text="heading:${groupKey}:${index}">${item.heading}</span></div>`;
       }
       const isCurrent = item.key && item.key === activePage;
       const href = item.localHashOn && item.localHashOn === activePage ? '#tips' : item.href;
@@ -103,7 +104,7 @@
         : '';
 
       if (item.footerCta) {
-        return `<a href="${href}" class="block px-3 py-2 rounded-md text-xs font-extrabold text-center mt-1 hover:opacity-90" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">${item.label}</a>`;
+        return `<a href="${href}" class="block px-3 py-2 rounded-md text-xs font-extrabold text-center mt-1 hover:opacity-90" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);"><span data-nav-text="${navId}">${item.label}</span></a>`;
       }
 
       let style = 'color: var(--nb-ink);';
@@ -119,7 +120,7 @@
       }
 
       const activeBadge = isCurrent ? ' &middot; Aktif' : '';
-      return `<a href="${href}"${targetAttr}${closeAttr} class="block px-3 py-1.5 rounded-md text-xs ${extraClass} hover:opacity-80" style="${style}">${item.label}${activeBadge}</a>`;
+      return `<a href="${href}"${targetAttr}${closeAttr} class="block px-3 py-1.5 rounded-md text-xs ${extraClass} hover:opacity-80" style="${style}"><span data-nav-text="${navId}">${item.label}</span>${activeBadge}</a>`;
     }).join('');
   }
 
@@ -160,11 +161,11 @@
     const groupsMarkup = groups.map((g) => `
       <div${g.key === 'lainnya' ? ' class="md:hidden"' : ''}>
         <button type="button" id="btnBurgerGroup_${g.key}" onclick="window.toggleBurgerGroup('${g.key}')" aria-expanded="${g.defaultOpen}" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: ${g.bg}; color: ${g.ink};">
-          <span>${g.label}</span>
+          <span data-nav-text="group:${g.key}">${g.label}</span>
           ${chevronSvg(g.defaultOpen)}
         </button>
         <div id="burgerGroup_${g.key}" data-burger-group="${g.key}" class="${g.defaultOpen ? '' : 'hidden '}mt-1.5 pl-2.5 ml-1.5 border-l-2 space-y-1" style="border-color: var(--nb-border);">
-          ${renderSubRows(SITE_ITEMS[g.key], activePage)}
+          ${renderSubRows(SITE_ITEMS[g.key], activePage, g.key)}
         </div>
       </div>
     `).join('');
@@ -247,15 +248,15 @@
       ? 'background-color: var(--nb-yellow); color: var(--nb-yellow-ink);'
       : 'background-color: var(--nb-surface-alt); color: var(--nb-ink);';
     const topLinks = `
-        <a href="about.html" class="${topLinkClass(aboutActive)}" style="${topLinkStyle(aboutActive)}"${aboutActive ? ' aria-current="page"' : ''}>About</a>
-        <a href="contact.html" class="${topLinkClass(contactActive)}" style="${topLinkStyle(contactActive)}"${contactActive ? ' aria-current="page"' : ''}>Contact</a>`;
+        <a href="about.html" class="${topLinkClass(aboutActive)}" style="${topLinkStyle(aboutActive)}"${aboutActive ? ' aria-current="page"' : ''}><span data-nav-text="top:about">About</span></a>
+        <a href="contact.html" class="${topLinkClass(contactActive)}" style="${topLinkStyle(contactActive)}"${contactActive ? ' aria-current="page"' : ''}><span data-nav-text="top:contact">Contact</span></a>`;
     return `
       <div class="inline-flex items-center gap-2.5">
       ${compact ? `<span class="hidden md:inline-flex items-center gap-2.5">${topLinks}</span>` : topLinks}
       <div class="relative" id="burgerNavWrap" data-nav-wrap>
         <button type="button" id="btnNavBurger" onclick="window.toggleNavBurger()" aria-expanded="false" aria-controls="navBurgerPanel" class="nb-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Buka Menu Navigasi">
           <span id="burgerBtnIcon">${burgerSvg(false)}</span>
-          <span>Menu</span>
+          <span data-nav-text="menu">Menu</span>
         </button>
         <div id="navBurgerPanel" class="hidden absolute right-0 top-full mt-2 w-72 sm:w-80 max-h-[78vh] overflow-y-auto rounded-lg border-2 z-50 p-3 space-y-2.5" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 3px 3px 0 var(--nb-shadow);">
           ${buildBurgerGroupsHtml(activePage, compact)}
