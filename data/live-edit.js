@@ -176,10 +176,12 @@
     if (!(el instanceof Element) || el === document.body) return 'body';
     const parts = [];
     let node = el;
+    let stoppedAtId = false;
     while (node && node.nodeType === 1 && node !== document.body) {
       const tag = node.tagName.toLowerCase();
       if (node.id && /^[A-Za-z][\w:-]*$/.test(node.id)) {
         parts.unshift(`#${cssEscape(node.id)}`);
+        stoppedAtId = true;
         break;
       }
       let index = 1;
@@ -191,7 +193,8 @@
       parts.unshift(`${tag}:nth-of-type(${index})`);
       node = node.parentElement;
     }
-    return parts.length ? `body>${parts.join('>')}` : 'body';
+    if (!parts.length) return 'body';
+    return stoppedAtId ? parts.join('>') : `body>${parts.join('>')}`;
   }
 
   function sanitizeHTML(html) {
