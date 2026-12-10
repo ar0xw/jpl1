@@ -8,7 +8,6 @@
   const CACHE_PREFIX = 'nihongo_content_v1:';
   const TOKEN_KEY = 'nihongo_session_token_v1';
   const REMOTE_API_BASE = 'https://jpl1.aridlwan1.workers.dev';
-  const DEFAULT_ADMIN = 'aridlwan1@gmail.com';
 
   const IS_GITHUB_PAGES = location.hostname.endsWith('github.io');
   const IS_LOCAL_DEV =
@@ -599,7 +598,8 @@
     ui.key.textContent = el.dataset.leKey || '';
     if (kind === 'img') {
       ui.imgTools.hidden = false;
-      ui.imgUrl.value = el.getAttribute('src') || '';
+      const src = el.getAttribute('src') || '';
+      ui.imgUrl.value = src.startsWith('data:') ? '' : src;
     } else {
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
