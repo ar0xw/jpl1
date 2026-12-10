@@ -507,6 +507,7 @@
   function isBlockedText(el) {
     if (el.closest(SKIP_SELECTOR)) return true;
     if (!el.textContent.trim()) return true;
+    if (!el.getClientRects().length) return true;
     if (el.querySelector(BLOCKING_DESCENDANTS)) return true;
     return false;
   }
