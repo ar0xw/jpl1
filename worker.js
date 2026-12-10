@@ -383,6 +383,83 @@ async function handleApi(request, env, url, origin) {
     return response;
   }
 
+  if (method === 'GET' && path === '/api/content') {
+    const page = normalizePageKey(url.searchParams.get('page'));
+    if (!page) throw new HttpError(400, 'Parameter page tidak valid.');
+    await ensureContentSchema(env);
+    const rows = await env.DB.prepare(
+      'SELECT el_key, kind, value, updated_at FROM content_overrides WHERE page = ? ORDER BY el_key'
+    )
+      .bind(page)
+      .all();
+    const overrides = {};
+    let updatedAt = 0;
+    for (const row of rows.results || []) {
+      overrides[row.el_key] = { kind: row.kind, value: row.value };
+      if (row.updated_at > updatedAt) updatedAt = row.updated_at;
+    }
+    return json({ page, overrides, updated_at: updatedAt }, 200, origin);
+  }
+
+  if (method === 'POST' && path === '/api/content') {
+    const session = await requireAdmin(env, request);
+    const page = normalizePageKey(url.searchParams.get('page'));
+    if (!page) throw new HttpError(400, 'Parameter page tidak valid.');
+    await ensureContentSchema(env);
+    const body = await readJson(request, MAX_CONTENT_BODY_BYTES);
+    const now = Date.now();
+
+    if (body.reset === true) {
+      await env.DB.prepare('DELETE FROM content_overrides WHERE page = ?').bind(page).run();
+      return json({ ok: true, page, cleared: true, by: session.email }, 200, origin);
+    }
+
+    const overrides = body.overrides && typeof body.overrides === 'object' ? body.overrides : {};
+    const deletes = Array.isArray(body.delete) ? body.delete : [];
+    const statements = [];
+    let saved = 0;
+    let removed = 0;
+
+    for (const [rawKey, entry] of Object.entries(overrides)) {
+      const key = String(rawKey || '');
+      if (!key || key.length > 500) throw new HttpError(400, 'Key konten tidak valid.');
+      if (!entry || typeof entry !== 'object') continue;
+      const kind = String(entry.kind || 'text');
+      if (!['text', 'img', 'href'].includes(kind)) {
+        throw new HttpError(400, 'Jenis konten tidak valid.');
+      }
+      const value = String(entry.value == null ? '' : entry.value);
+      if (value.length > MAX_CONTENT_VALUE_CHARS) {
+        throw new HttpError(413, 'Satu konten terlalu besar (maks ~700 KB).');
+      }
+      statements.push(
+        env.DB.prepare(
+          `INSERT INTO content_overrides (page, el_key, kind, value, updated_at)
+           VALUES (?, ?, ?, ?, ?)
+           ON CONFLICT(page, el_key) DO UPDATE SET
+             kind = excluded.kind,
+             value = excluded.value,
+             updated_at = excluded.updated_at`
+        ).bind(page, key, kind, value, now)
+      );
+      saved += 1;
+    }
+
+    for (const rawKey of deletes) {
+      const key = String(rawKey || '');
+      if (!key || key.length > 500) continue;
+      statements.push(
+        env.DB.prepare('DELETE FROM content_overrides WHERE page = ? AND el_key = ?').bind(page, key)
+      );
+      removed += 1;
+    }
+
+    if (!statements.length) return json({ ok: true, page, saved: 0, removed: 0 }, 200, origin);
+    if (statements.length > 400) throw new HttpError(413, 'Terlalu banyak perubahan dalam satu simpan.');
+    await env.DB.batch(statements);
+    return json({ ok: true, page, saved, removed, by: session.email }, 200, origin);
+  }
+
   if (method === 'POST' && (path === '/api/progress' || path === '/api/sync')) {
     const session = await requireUser(env, request);
     const body = await readJson(request);
