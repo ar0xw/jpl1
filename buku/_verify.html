@@ -186,26 +186,37 @@
   <script src="vendor/wanakana.min.js"></script>
   <script src="data/book.js"></script>
   <script src="app.js"></script>
+  <script src="../data/fullscreen-fab.js"></script>
 
   <script>
     setTimeout(() => {
-      const tops = [...document.querySelectorAll('#bukuTopbar, .topbar-inner, .topbar-main, .top-actions')].map(el => el.tagName + '.' + el.className + ':' + el.offsetWidth + 'x' + el.offsetHeight);
-      const sb = document.getElementById('sidebar');
-      const ch = document.getElementById('chapter');
-      const res = {
-        vw: innerWidth, vh: innerHeight,
-        topbarH: document.getElementById('bukuTopbar').offsetHeight,
-        docW: document.documentElement.scrollWidth,
-        overflowX: document.documentElement.scrollWidth > innerWidth,
-        sidebarW: sb ? sb.offsetWidth : 0,
-        sidebarPos: sb ? getComputedStyle(sb).position : '',
-        chapterW: ch ? ch.offsetWidth : 0,
-        bg: getComputedStyle(document.body).backgroundColor,
-        ink: getComputedStyle(document.body).color,
-        font: getComputedStyle(document.body).fontFamily,
-        tops
+      const q = (s) => document.querySelector(s);
+      const pick = (s, props) => {
+        const el = q(s);
+        if (!el) return s + ':MISSING';
+        const cs = getComputedStyle(el);
+        return s + ':' + props.map(p => cs[p]).join('|');
       };
-      document.title = 'META' + JSON.stringify(res);
+      const out = [
+        pick('.topbar', ['backgroundColor','borderBottomWidth','borderBottomColor','position']),
+        pick('.brand-mark', ['backgroundColor','color','borderTopWidth','borderRadius','boxShadow']),
+        pick('.icon-button', ['width','height','borderTopWidth','boxShadow','color']),
+        pick('.toggle', ['fontSize','borderRadius','backgroundColor']),
+        pick('.chapter-link.is-active', ['backgroundColor','color','borderTopWidth']),
+        pick('.chapter-kicker', ['backgroundColor','color','fontFamily','fontSize']),
+        pick('.block-paragraph', ['fontFamily','fontSize','lineHeight','color']),
+        pick('.block-section', ['borderLeftWidth','borderLeftColor','fontWeight']),
+        pick('.block-pattern', ['backgroundColor','color','borderLeftColor']),
+        pick('.table-scroll', ['borderTopWidth','boxShadow']),
+        pick('thead th', ['backgroundColor','fontFamily','fontSize','textTransform']),
+        pick('.chapter-nav button', ['borderTopWidth','boxShadow','backgroundColor']),
+        pick('.converter', ['borderTopWidth','boxShadow','backgroundColor']),
+        pick('#themeToggle svg.icon-sun', ['display']),
+        pick('#themeToggle svg.icon-moon', ['display']),
+        'kanaSwitchActive:' + (q('.kana-switch button.is-active') ? getComputedStyle(q('.kana-switch button.is-active')).backgroundColor : 'none'),
+        'hScroll:' + (document.documentElement.scrollWidth > innerWidth)
+      ];
+      document.title = 'META' + out.join(' ~ ');
     }, 1200);
   </script>
 </body>
