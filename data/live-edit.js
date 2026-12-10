@@ -405,6 +405,11 @@
     .le-body { padding: 12px 14px; overflow-y: auto; display: grid; gap: 10px; }
     .le-body > * { min-width: 0; }
     .le-hint { margin: 0; font-size: 12px; color: #52525b; }
+    .le-reset-menu {
+      justify-self: start; padding: 5px 8px; border: 1.5px dashed #b91c1c; border-radius: 5px;
+      background: #fff; color: #b91c1c; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer;
+    }
+    .le-reset-menu[hidden] { display: none; }
     .le-selected { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 7px 8px; border: 1.5px dashed #a1a1aa; border-radius: 6px; background: #f4f4f5; font-size: 11px; }
     .le-selected[hidden] { display: none; }
     .le-selected .le-tag { font: 800 10px/1 'JetBrains Mono', monospace; text-transform: uppercase; background: #2563eb; color: #fff; padding: 2px 5px; border-radius: 3px; }
@@ -472,7 +477,8 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks di halaman untuk mengubah. Klik gambar untuk mengganti. Perubahan disimpan ke server.</p>
+        <p class="le-hint">Klik teks di halaman atau di menu untuk mengubah. Klik gambar untuk mengganti. Perubahan disimpan ke server.</p>
+        <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <div class="le-selected" hidden><span class="le-tag"></span><code class="le-key"></code></div>
         <div class="le-img-tools" hidden>
           <label>URL gambar
@@ -515,6 +521,7 @@
       save: panel.querySelector('.le-save'),
       cancel: panel.querySelector('.le-cancel'),
       reset: panel.querySelector('.le-reset'),
+      resetMenu: panel.querySelector('.le-reset-menu'),
     };
 
     fab.addEventListener('click', enterEdit);
@@ -522,6 +529,7 @@
     ui.cancel.addEventListener('click', cancelEdit);
     ui.save.addEventListener('click', saveEdit);
     ui.reset.addEventListener('click', resetPage);
+    ui.resetMenu.addEventListener('click', resetMenu);
     ui.imgUrl.addEventListener('input', () => {
       if (!selectedEl || selectedEl.dataset.leKind !== 'img') return;
       clearTimeout(ui.imgUrl._timer);
