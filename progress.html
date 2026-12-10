@@ -1503,7 +1503,10 @@
 
     initProfileState();
     if (window.NihongoAuth) {
-      window.NihongoAuth.init().then((user) => applyGoogleUser(user));
+      // Samakan perilaku dengan roadmap: UI langsung berubah begitu login/logout,
+      // tanpa perlu refresh halaman.
+      window.NihongoAuth.onChange((user) => applyGoogleUser(user));
+      window.NihongoAuth.init();
     } else {
       mountLoginButton();
     }
