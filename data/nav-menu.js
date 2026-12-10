@@ -189,7 +189,7 @@
     `;
 
     const homeMarkup = activePage !== 'index'
-      ? `<a href="index.html" class="block px-2 py-1 text-xs font-bold underline hover:opacity-75" style="color: var(--nb-muted);">&larr; Kembali ke Beranda</a>`
+      ? `<a href="index.html" class="block px-2 py-1 text-xs font-bold underline hover:opacity-75" style="color: var(--nb-muted);"><span data-nav-text="home">&larr; Kembali ke Beranda</span></a>`
       : '';
 
     return `${homeMarkup}${groupsMarkup}${progressMarkup}`;

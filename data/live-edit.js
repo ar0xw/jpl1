@@ -6,6 +6,7 @@
   'use strict';
 
   const CACHE_PREFIX = 'nihongo_content_v1:';
+  const NAV_PAGE = 'site-nav';
   const TOKEN_KEY = 'nihongo_session_token_v1';
   const REMOTE_API_BASE = 'https://jpl1.aridlwan1.workers.dev';
 
@@ -136,24 +137,24 @@
     return `${API_BASE}${path}`;
   }
 
-  function readCache() {
+  function readCache(pageId) {
     try {
-      const raw = localStorage.getItem(CACHE_PREFIX + page);
+      const raw = localStorage.getItem(CACHE_PREFIX + pageId);
       return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
     }
   }
 
-  function writeCache(overrides) {
+  function writeCache(pageId, overrides) {
     try {
-      localStorage.setItem(CACHE_PREFIX + page, JSON.stringify({ overrides }));
+      localStorage.setItem(CACHE_PREFIX + pageId, JSON.stringify({ overrides }));
     } catch {}
   }
 
-  function clearCache() {
+  function clearCache(pageId) {
     try {
-      localStorage.removeItem(CACHE_PREFIX + page);
+      localStorage.removeItem(CACHE_PREFIX + pageId);
     } catch {}
   }
 
@@ -300,16 +301,52 @@
     applied = map;
   }
 
-  async function fetchContent() {
+  let navApplied = {};
+  let navDefaults = new Map(); // data-nav-text id -> teks asli
+
+  function navElements() {
+    return [...document.querySelectorAll('[data-nav-text]')];
+  }
+
+  function applyNavOverrides(overrides) {
+    const map = overrides && typeof overrides === 'object' ? overrides : {};
+
+    // Kembalikan teks menu yang overridenya sudah dihapus (mis. setelah reset).
+    navDefaults.forEach((original, id) => {
+      if (!(`nav:${id}` in map)) {
+        const el = navElements().find((node) => node.dataset.navText === id);
+        if (el) el.textContent = original;
+        navDefaults.delete(id);
+      }
+    });
+
+    navElements().forEach((el) => {
+      const id = el.dataset.navText;
+      if (!id) return;
+      if (!navDefaults.has(id)) navDefaults.set(id, el.textContent);
+      const entry = map[`nav:${id}`];
+      if (entry) el.textContent = String(entry.value == null ? '' : entry.value);
+      else if (navDefaults.has(id)) el.textContent = navDefaults.get(id);
+    });
+
+    navApplied = map;
+    updateResetMenuButton();
+  }
+
+  async function fetchContent(pageId) {
     try {
-      const res = await fetch(apiUrl(`/api/content?page=${encodeURIComponent(page)}`), {
+      const res = await fetch(apiUrl(`/api/content?page=${encodeURIComponent(pageId)}`), {
         cache: 'no-store',
       });
       if (!res.ok) return;
       const data = await res.json();
-      if (data && data.overrides) {
+      if (!data || !data.overrides) return;
+      if (pageId === NAV_PAGE) {
+        applyNavOverrides(data.overrides);
+        writeCache(NAV_PAGE, data.overrides);
+      } else {
         applyOverrides(data.overrides);
-        writeCache(data.overrides);
+        writeCache(pageId, data.overrides);
       }
     } catch {}
   }
@@ -322,13 +359,9 @@
     if (!token) {
       adminUser = null;
       if (ui) ui.fab.hidden = true;
-      unmountAdminMenuEntry();
       return;
     }
-    if (token === lastToken) {
-      if (adminUser) mountAdminMenuEntry();
-      return;
-    }
+    if (token === lastToken) return;
     try {
       const res = await fetch(apiUrl('/api/auth/me'), {
         headers: { Authorization: `Bearer ${token}` },
@@ -339,52 +372,7 @@
       lastToken = token;
       adminUser = data && data.canEdit ? data.user || {} : null;
       if (ui) ui.fab.hidden = !adminUser;
-      if (adminUser) mountAdminMenuEntry();
-      else unmountAdminMenuEntry();
     } catch {}
-  }
-
-  function mountAdminMenuEntry() {
-    if (!adminUser) return;
-    document.querySelectorAll('#navBurgerPanel').forEach((panel) => {
-      if (panel.querySelector('[data-le-menu-edit]')) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.dataset.leMenuEdit = '1';
-      btn.title = 'Masuk mode edit konten (khusus admin)';
-      btn.style.cssText = [
-        'display:flex',
-        'width:100%',
-        'align-items:center',
-        'justify-content:space-between',
-        'gap:8px',
-        'padding:8px 10px',
-        'border:1.5px solid var(--nb-border, #18181b)',
-        'border-radius:6px',
-        'background:var(--nb-blue, #2563eb)',
-        'color:#fff',
-        "font:800 12px/1.2 'Archivo', system-ui, sans-serif",
-        'cursor:pointer',
-        'text-align:left',
-        'box-shadow:2px 2px 0 var(--nb-shadow, #18181b)',
-      ].join(';');
-      btn.innerHTML =
-        '<span style="display:inline-flex;align-items:center;gap:6px;">' +
-        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
-        '<span>Edit konten</span></span>' +
-        '<span style="font:700 10px/1 \'JetBrains Mono\',monospace;opacity:.8;">ADMIN</span>';
-      btn.addEventListener('click', () => {
-        if (typeof window.toggleNavBurger === 'function') window.toggleNavBurger(false);
-        enterEdit();
-      });
-      const progress = panel.querySelector('#navProgressLink');
-      if (progress && progress.parentElement === panel) panel.insertBefore(btn, progress);
-      else panel.appendChild(btn);
-    });
-  }
-
-  function unmountAdminMenuEntry() {
-    document.querySelectorAll('[data-le-menu-edit]').forEach((el) => el.remove());
   }
 
   // =========================================================================
