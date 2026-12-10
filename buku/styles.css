@@ -30,7 +30,7 @@
 
   --reading-scale: 1;
   --sidebar-width: 292px;
-  --topbar-h: 72px;
+  --topbar-h: 64px;
   --radius: 8px;
 }
 
@@ -118,7 +118,7 @@ h3 {
   z-index: 60;
   background-color: var(--nb-surface);
   border-bottom: 2px solid var(--nb-border);
-  padding: 0.6rem 1rem;
+  padding: 0.7rem 1rem;
 }
 
 .topbar-inner {
@@ -280,7 +280,7 @@ html.dark .theme-toggle .icon-moon {
   background-color: var(--nb-surface);
   color: var(--nb-muted);
   box-shadow: 2px 2px 0 var(--nb-shadow);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.01em;
   cursor: pointer;
@@ -774,7 +774,7 @@ html.dark .theme-toggle .icon-moon {
   color: var(--nb-yellow-ink);
   box-shadow: 2px 2px 0 var(--nb-shadow);
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
