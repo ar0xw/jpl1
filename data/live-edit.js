@@ -1,0 +1,835 @@
+// Panel edit konten khusus admin (mirip "klik & ubah" ala Wix, versi ringan).
+// - Semua pengunjung: menerapkan teks/gambar yang sudah disimpan dari D1.
+// - Hanya email admin (dicek server): melihat tombol Edit konten.
+// - Perubahan disimpan ke /api/content di Worker (D1), bukan mengubah file repo.
+(() => {
+  'use strict';
+
+  const CACHE_PREFIX = 'nihongo_content_v1:';
+  const TOKEN_KEY = 'nihongo_session_token_v1';
+  const REMOTE_API_BASE = 'https://jpl1.aridlwan1.workers.dev';
+  const DEFAULT_ADMIN = 'aridlwan1@gmail.com';
+
+  const IS_GITHUB_PAGES = location.hostname.endsWith('github.io');
+  const IS_LOCAL_DEV =
+    location.hostname === 'localhost' ||
+    location.hostname === '127.0.0.1' ||
+    location.hostname === '[::1]';
+  const IS_WRANGLER_DEV = IS_LOCAL_DEV && location.port === '8787';
+  const USE_REMOTE_API =
+    IS_GITHUB_PAGES || location.protocol === 'file:' || (IS_LOCAL_DEV && !IS_WRANGLER_DEV);
+  const API_BASE = window.NihongoAuth?.apiBase ?? (USE_REMOTE_API ? REMOTE_API_BASE : '');
+
+  const TEXT_SELECTOR =
+    'h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,dt,dd,td,th,span,a,strong,em,label,button';
+  const SKIP_SELECTOR = [
+    '.le-fab',
+    '.le-panel',
+    '.le-toast',
+    'script',
+    'style',
+    'noscript',
+    'template',
+    'svg',
+    'iframe',
+    'canvas',
+    'video',
+    'audio',
+    'input',
+    'select',
+    'textarea',
+    'option',
+    'optgroup',
+    'code',
+    'pre',
+    'kbd',
+    'samp',
+    '[data-le-skip]',
+    '[data-no-edit]',
+    '.no-print',
+    '.no-edit',
+    '.print-controls',
+    '.toolbar',
+    '.pdf-strip',
+    '.print-modal',
+    '#printModal',
+    '#chapters',
+    '#pagesContainer',
+    '.a4-sheet',
+    '#cardInner',
+    '#gridContainer',
+    '#categoryTabBar',
+    '#sheets-kerja',
+    '#sheets-benda',
+    '#audioPlayer',
+    '#floatCounter',
+    '#apSheet',
+    '#apWord',
+    '#apArti',
+    '#apProgress',
+    '#fcNum',
+    '#fcLabel',
+    '#headerCountBadge',
+    '[id^="card"]',
+    '[id^="grid"]',
+    '[id^="sheets"]',
+    '[id^="panel-"]',
+    '[id^="ap"]',
+    '[id^="fc"]',
+    '[id^="float"]',
+    '[id^="print"]',
+    '[id^="tab_"]',
+    '[id^="btn"]',
+    'nav',
+    '[data-nav-root]',
+    '.nav-menu',
+  ].join(',');
+
+  const BLOCKING_DESCENDANTS =
+    'img,svg,picture,iframe,video,audio,canvas,input,select,textarea,button,ul,ol,li,table,tr,td,th,div,section,article,header,footer,aside,nav';
+
+  const ALLOWED_TAGS = new Set([
+    'B',
+    'STRONG',
+    'I',
+    'EM',
+    'U',
+    'S',
+    'BR',
+    'SPAN',
+    'SMALL',
+    'SUP',
+    'SUB',
+    'A',
+    'MARK',
+  ]);
+
+  const page = pageKey();
+  let applied = {};
+  let siteDefaults = new Map(); // key -> original value sebelum overlay
+  let editOriginals = new Map(); // key -> nilai saat mode edit dimulai
+  let editing = false;
+  let selectedEl = null;
+  let ui = null;
+  let adminUser = null;
+  let lastToken = '__init__';
+
+  // =========================================================================
+  // Util
+  // =========================================================================
+  function pageKey() {
+    let path = location.pathname || '/';
+    path = path.replace(/^\/jpl1(?=\/|$)/i, '');
+    path = path.replace(/\.html?$/i, '').replace(/\/+$/g, '');
+    if (!path || path === '/') return 'index';
+    return path.replace(/^\/+/, '').toLowerCase() || 'index';
+  }
+
+  function getToken() {
+    try {
+      return localStorage.getItem(TOKEN_KEY) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function apiUrl(path) {
+    return `${API_BASE}${path}`;
+  }
+
+  function readCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_PREFIX + page);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeCache(overrides) {
+    try {
+      localStorage.setItem(CACHE_PREFIX + page, JSON.stringify({ overrides }));
+    } catch {}
+  }
+
+  function clearCache() {
+    try {
+      localStorage.removeItem(CACHE_PREFIX + page);
+    } catch {}
+  }
+
+  function resolveEl(key) {
+    try {
+      return document.querySelector(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function cssPath(el) {
+    if (!(el instanceof Element) || el === document.body) return 'body';
+    const parts = [];
+    let node = el;
+    while (node && node.nodeType === 1 && node !== document.body) {
+      const tag = node.tagName.toLowerCase();
+      if (node.id && /^[A-Za-z][\w:-]*$/.test(node.id)) {
+        parts.unshift(`#${CSS.escape(node.id)}`);
+        break;
+      }
+      let index = 1;
+      let sib = node.previousElementSibling;
+      while (sib) {
+        if (sib.tagName === node.tagName) index += 1;
+        sib = sib.previousElementSibling;
+      }
+      parts.unshift(`${tag}:nth-of-type(${index})`);
+      node = node.parentElement;
+    }
+    return parts.length ? `body>${parts.join('>')}` : 'body';
+  }
+
+  function sanitizeHTML(html) {
+    const tpl = document.createElement('template');
+    tpl.innerHTML = String(html == null ? '' : html);
+    const clean = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) return;
+        if (child.nodeType !== Node.ELEMENT_NODE) {
+          child.remove();
+          return;
+        }
+        if (!ALLOWED_TAGS.has(child.tagName)) {
+          const frag = document.createDocumentFragment();
+          while (child.firstChild) frag.appendChild(child.firstChild);
+          child.replaceWith(frag);
+          clean(node);
+          return;
+        }
+        [...child.attributes].forEach((attr) => {
+          if (child.tagName === 'A' && attr.name.toLowerCase() === 'href') {
+            if (!/^(https?:|mailto:|tel:|#|\/)/i.test(attr.value)) {
+              child.removeAttribute(attr.name);
+            }
+          } else {
+            child.removeAttribute(attr.name);
+          }
+        });
+        if (child.tagName === 'A') {
+          child.setAttribute('rel', 'noopener noreferrer');
+          clean(child);
+        } else {
+          clean(child);
+        }
+      });
+    };
+    clean(tpl.content);
+    return tpl.innerHTML;
+  }
+
+  function setStatus(message, tone = '') {
+    if (!ui) return;
+    ui.status.textContent = message || '';
+    ui.status.dataset.tone = tone;
+  }
+
+  function toast(message) {
+    if (!ui) return;
+    ui.toast.textContent = message;
+    ui.toast.hidden = false;
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      ui.toast.hidden = true;
+    }, 3200);
+  }
+
+  // =========================================================================
+  // Terapkan overlay untuk semua pengunjung
+  // =========================================================================
+  function restoreKey(key, original) {
+    const el = resolveEl(key);
+    if (!el || !original) return;
+    if (original.kind === 'img') el.setAttribute('src', original.value);
+    else if (original.kind === 'href') el.setAttribute('href', original.value);
+    else el.innerHTML = original.value;
+  }
+
+  function captureDefault(el, kind) {
+    return {
+      kind,
+      value:
+        kind === 'img'
+          ? el.getAttribute('src') || ''
+          : kind === 'href'
+            ? el.getAttribute('href') || ''
+            : el.innerHTML,
+    };
+  }
+
+  function applyOverrides(overrides) {
+    const map = overrides && typeof overrides === 'object' ? overrides : {};
+
+    // Hapus overlay yang sudah tidak ada di server (mis. setelah Reset).
+    siteDefaults.forEach((original, key) => {
+      if (!(key in map)) {
+        restoreKey(key, original);
+        siteDefaults.delete(key);
+      }
+    });
+
+    Object.entries(map).forEach(([key, entry]) => {
+      if (!entry || typeof entry !== 'object') return;
+      const el = resolveEl(key);
+      if (!el) return;
+      const kind = entry.kind === 'img' || entry.kind === 'href' ? entry.kind : 'text';
+      if (!siteDefaults.has(key)) siteDefaults.set(key, captureDefault(el, kind));
+      const value = String(entry.value == null ? '' : entry.value);
+      if (kind === 'img') el.setAttribute('src', value);
+      else if (kind === 'href') el.setAttribute('href', value);
+      else el.innerHTML = sanitizeHTML(value);
+    });
+
+    applied = map;
+  }
+
+  async function fetchContent() {
+    try {
+      const res = await fetch(apiUrl(`/api/content?page=${encodeURIComponent(page)}`), {
+        cache: 'no-store',
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.overrides) {
+        applyOverrides(data.overrides);
+        writeCache(data.overrides);
+      }
+    } catch {}
+  }
+
+  // =========================================================================
+  // Deteksi admin
+  // =========================================================================
+  async function checkAdmin() {
+    const token = getToken();
+    if (!token) {
+      adminUser = null;
+      if (ui) ui.fab.hidden = true;
+      return;
+    }
+    if (token === lastToken) return;
+    try {
+      const res = await fetch(apiUrl('/api/auth/me'), {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      lastToken = token;
+      adminUser = data && data.canEdit ? data.user || {} : null;
+      if (ui) ui.fab.hidden = !adminUser;
+    } catch {}
+  }
+
+  // =========================================================================
+  // UI
+  // =========================================================================
+  const CSS = `
+    .le-fab {
+      position: fixed; left: 16px; bottom: 16px; z-index: 9998;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border: 1.5px solid #18181b; border-radius: 8px;
+      background: #2563eb; color: #fff; font: 700 13px/1 'Archivo', system-ui, sans-serif;
+      cursor: pointer; box-shadow: 3px 3px 0 #18181b;
+    }
+    .le-fab:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #18181b; }
+    .le-fab[hidden] { display: none !important; }
+    .le-fab svg { width: 15px; height: 15px; }
+    .le-panel {
+      position: fixed; right: 16px; bottom: 16px; z-index: 10000;
+      width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - 32px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #fff; color: #18181b; border: 2px solid #18181b; border-radius: 12px;
+      box-shadow: 5px 5px 0 rgba(24,24,27,.9);
+      font: 500 13px/1.4 'Archivo', system-ui, sans-serif;
+    }
+    .le-panel[hidden] { display: none; }
+    .le-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: #fde047; border-bottom: 2px solid #18181b; }
+    .le-head b { font-size: 14px; font-weight: 800; }
+    .le-head small { display: block; font: 600 10px/1.2 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .05em; opacity: .65; }
+    .le-x { width: 28px; height: 28px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff; font: 800 14px/1 sans-serif; cursor: pointer; }
+    .le-body { padding: 12px 14px; overflow-y: auto; display: grid; gap: 10px; }
+    .le-hint { margin: 0; font-size: 12px; color: #52525b; }
+    .le-selected { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 7px 8px; border: 1.5px dashed #a1a1aa; border-radius: 6px; background: #f4f4f5; font-size: 11px; }
+    .le-selected[hidden] { display: none; }
+    .le-selected .le-tag { font: 800 10px/1 'JetBrains Mono', monospace; text-transform: uppercase; background: #2563eb; color: #fff; padding: 2px 5px; border-radius: 3px; }
+    .le-selected code { font: 600 10px/1.3 'JetBrains Mono', monospace; color: #52525b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+    .le-img-tools { display: grid; gap: 7px; }
+    .le-img-tools[hidden] { display: none; }
+    .le-img-tools label { display: grid; gap: 4px; font-size: 11px; font-weight: 700; }
+    .le-img-tools input[type="url"] { width: 100%; padding: 7px 8px; border: 1.5px solid #18181b; border-radius: 6px; font: 500 12px/1.2 'JetBrains Mono', monospace; }
+    .le-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .le-row button { padding: 7px 10px; border: 1.5px solid #18181b; border-radius: 6px; background: #f4f4f5; font: 700 11px/1 'Archivo', sans-serif; cursor: pointer; }
+    .le-row button:hover { background: #e4e4e7; }
+    .le-upload-note { font-size: 10px; color: #71717a; }
+    .le-foot { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-top: 1.5px solid #d4d4d8; background: #fafafa; flex-wrap: wrap; }
+    .le-foot .le-spacer { flex: 1 1 auto; }
+    .le-foot button { border: 1.5px solid #18181b; border-radius: 6px; padding: 8px 11px; font: 800 11.5px/1 'Archivo', sans-serif; cursor: pointer; }
+    .le-foot .le-save { background: #2563eb; color: #fff; }
+    .le-foot .le-cancel { background: #fff; color: #18181b; }
+    .le-foot .le-reset { background: #fff; color: #b91c1c; border-color: #b91c1c; }
+    .le-foot button:disabled { opacity: .55; cursor: progress; }
+    .le-status { padding: 0 14px 10px; font-size: 11px; min-height: 0; color: #52525b; }
+    .le-status:empty { padding-bottom: 0; }
+    .le-status[data-tone="error"] { color: #b91c1c; font-weight: 700; }
+    .le-status[data-tone="ok"] { color: #15803d; font-weight: 700; }
+    .le-toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 10001;
+      background: #18181b; color: #fff; border: 1.5px solid #18181b; border-radius: 8px;
+      padding: 10px 14px; font: 700 12.5px/1.3 'Archivo', sans-serif;
+      box-shadow: 0 6px 24px rgba(0,0,0,.25); max-width: min(420px, calc(100vw - 32px));
+    }
+    .le-toast[hidden] { display: none; }
+    body.le-editing [data-le-kind="text"] { outline: 2px dashed rgba(37,99,235,.75); outline-offset: 2px; border-radius: 3px; cursor: text; }
+    body.le-editing [data-le-kind="text"]:hover { background: rgba(37,99,235,.07); }
+    body.le-editing [data-le-kind="text"]:focus { outline: 2px solid #2563eb; background: #eff6ff; }
+    body.le-editing [data-le-kind="img"] { outline: 3px dashed rgba(22,163,74,.8); outline-offset: 2px; cursor: pointer; }
+    body.le-editing [data-le-kind="img"]:hover { outline-color: #16a34a; filter: brightness(.96); }
+    body.le-editing [data-le-kind].le-selected { outline: 3px solid #f59e0b; background: rgba(253,224,71,.18); }
+    body.le-editing [data-le-kind="text"]:empty::before { content: "Teks kosong"; opacity: .4; }
+    @media (max-width: 520px) {
+      .le-fab { left: 12px; bottom: 12px; padding: 9px 12px; font-size: 12px; }
+      .le-panel { right: 8px; left: 8px; bottom: 8px; width: auto; max-height: calc(100vh - 16px); }
+    }
+    @media print { .le-fab, .le-panel, .le-toast { display: none !important; } }
+  `;
+
+  function ensureUi() {
+    if (ui) return ui;
+    const style = document.createElement('style');
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'le-fab';
+    fab.hidden = true;
+    fab.title = 'Edit konten halaman (khusus admin)';
+    fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit konten</span>`;
+
+    const panel = document.createElement('aside');
+    panel.className = 'le-panel';
+    panel.hidden = true;
+    panel.setAttribute('aria-label', 'Panel edit konten');
+    panel.innerHTML = `
+      <div class="le-head">
+        <div><small>Mode admin</small><b>Edit Konten</b></div>
+        <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
+      </div>
+      <div class="le-body">
+        <p class="le-hint">Klik teks di halaman untuk mengubah. Klik gambar untuk mengganti. Perubahan disimpan ke server.</p>
+        <div class="le-selected" hidden><span class="le-tag"></span><code class="le-key"></code></div>
+        <div class="le-img-tools" hidden>
+          <label>URL gambar
+            <input type="url" class="le-img-url" placeholder="https://... atau upload" />
+          </label>
+          <div class="le-row">
+            <button type="button" class="le-upload-btn">Upload gambar</button>
+            <input type="file" class="le-upload" accept="image/*" hidden />
+          </div>
+          <div class="le-upload-note">Gambar dikompres otomatis, maksimal ±700 KB.</div>
+        </div>
+      </div>
+      <div class="le-foot">
+        <button type="button" class="le-reset">Reset halaman</button>
+        <span class="le-spacer"></span>
+        <button type="button" class="le-cancel">Batal</button>
+        <button type="button" class="le-save">Simpan</button>
+      </div>
+      <div class="le-status" aria-live="polite"></div>
+    `;
+
+    const toastEl = document.createElement('div');
+    toastEl.className = 'le-toast';
+    toastEl.hidden = true;
+    toastEl.setAttribute('role', 'status');
+
+    document.body.append(fab, panel, toastEl);
+
+    ui = {
+      fab,
+      panel,
+      toast: toastEl,
+      status: panel.querySelector('.le-status'),
+      selected: panel.querySelector('.le-selected'),
+      tag: panel.querySelector('.le-tag'),
+      key: panel.querySelector('.le-key'),
+      imgTools: panel.querySelector('.le-img-tools'),
+      imgUrl: panel.querySelector('.le-img-url'),
+      upload: panel.querySelector('.le-upload'),
+      save: panel.querySelector('.le-save'),
+      cancel: panel.querySelector('.le-cancel'),
+      reset: panel.querySelector('.le-reset'),
+    };
+
+    fab.addEventListener('click', enterEdit);
+    panel.querySelector('[data-le="close"]').addEventListener('click', cancelEdit);
+    ui.cancel.addEventListener('click', cancelEdit);
+    ui.save.addEventListener('click', saveEdit);
+    ui.reset.addEventListener('click', resetPage);
+    ui.imgUrl.addEventListener('input', () => {
+      if (!selectedEl || selectedEl.dataset.leKind !== 'img') return;
+      clearTimeout(ui.imgUrl._timer);
+      ui.imgUrl._timer = setTimeout(() => {
+        selectedEl.setAttribute('src', ui.imgUrl.value.trim());
+      }, 180);
+    });
+    panel.querySelector('.le-upload-btn').addEventListener('click', () => ui.upload.click());
+    ui.upload.addEventListener('change', () => {
+      const file = ui.upload.files && ui.upload.files[0];
+      ui.upload.value = '';
+      if (file) uploadImage(file);
+    });
+
+    return ui;
+  }
+
+  // =========================================================================
+  // Mode edit
+  // =========================================================================
+  function isBlockedText(el) {
+    if (el.closest(SKIP_SELECTOR)) return true;
+    if (!el.textContent.trim()) return true;
+    if (el.querySelector(BLOCKING_DESCENDANTS)) return true;
+    return false;
+  }
+
+  function collectTextTargets() {
+    const all = [...document.querySelectorAll(TEXT_SELECTOR)];
+    const allSet = new Set(all);
+    const chosen = [];
+    all.forEach((el) => {
+      if (isBlockedText(el)) return;
+      let parent = el.parentElement;
+      let nested = false;
+      while (parent && parent !== document.body) {
+        if (allSet.has(parent) && !isBlockedText(parent)) {
+          nested = true;
+          break;
+        }
+        parent = parent.parentElement;
+      }
+      if (!nested) chosen.push(el);
+    });
+    return chosen;
+  }
+
+  function collectImageTargets() {
+    return [...document.images].filter((img) => {
+      if (img.closest(SKIP_SELECTOR)) return false;
+      if (img.width < 48 || img.height < 48) return false;
+      const src = img.getAttribute('src') || '';
+      if (!src || src.startsWith('data:image/svg')) return false;
+      return true;
+    });
+  }
+
+  function enterEdit() {
+    if (editing || !adminUser) return;
+    ensureUi();
+    editing = true;
+    editOriginals.clear();
+    document.body.classList.add('le-editing');
+    ui.fab.hidden = true;
+    ui.panel.hidden = false;
+    setStatus('');
+
+    const textTargets = collectTextTargets();
+    textTargets.forEach((el) => {
+      const key = cssPath(el);
+      if (!key) return;
+      el.dataset.leKey = key;
+      el.dataset.leKind = 'text';
+      el.setAttribute('contenteditable', 'true');
+      editOriginals.set(key, { el, kind: 'text', value: el.innerHTML });
+    });
+
+    const imageTargets = collectImageTargets();
+    imageTargets.forEach((el) => {
+      const key = cssPath(el);
+      if (!key) return;
+      el.dataset.leKey = key;
+      el.dataset.leKind = 'img';
+      editOriginals.set(key, { el, kind: 'img', value: el.getAttribute('src') || '' });
+    });
+
+    if (!textTargets.length && !imageTargets.length) {
+      setStatus('Tidak ada konten yang bisa diedit di halaman ini.', 'error');
+    } else {
+      setStatus(`${textTargets.length} teks & ${imageTargets.length} gambar siap diedit.`);
+    }
+  }
+
+  function exitEdit() {
+    editing = false;
+    document.body.classList.remove('le-editing');
+    document.querySelectorAll('[data-le-key]').forEach((el) => {
+      el.removeAttribute('contenteditable');
+      el.classList.remove('le-selected');
+      delete el.dataset.leKey;
+      delete el.dataset.leKind;
+    });
+    selectedEl = null;
+    if (ui) {
+      ui.panel.hidden = true;
+      ui.fab.hidden = !adminUser;
+      ui.selected.hidden = true;
+      ui.imgTools.hidden = true;
+      ui.imgUrl.value = '';
+      setStatus('');
+    }
+  }
+
+  function selectElement(el) {
+    if (!el) return;
+    if (selectedEl && selectedEl !== el) selectedEl.classList.remove('le-selected');
+    selectedEl = el;
+    el.classList.add('le-selected');
+    const kind = el.dataset.leKind || 'text';
+    ui.selected.hidden = false;
+    ui.tag.textContent = kind === 'img' ? 'Gambar' : el.tagName.toLowerCase();
+    ui.key.textContent = el.dataset.leKey || '';
+    if (kind === 'img') {
+      ui.imgTools.hidden = false;
+      ui.imgUrl.value = el.getAttribute('src') || '';
+    } else {
+      ui.imgTools.hidden = true;
+      ui.imgUrl.value = '';
+    }
+  }
+
+  function restoreEditOriginals() {
+    editOriginals.forEach(({ el, kind, value }) => {
+      if (!el || !el.isConnected) return;
+      if (kind === 'img') el.setAttribute('src', value);
+      else el.innerHTML = value;
+    });
+  }
+
+  function cancelEdit() {
+    if (!editing) return;
+    restoreEditOriginals();
+    exitEdit();
+  }
+
+  function collectChanges() {
+    const overrides = {};
+    document.querySelectorAll('[data-le-key]').forEach((el) => {
+      const key = el.dataset.leKey;
+      const kind = el.dataset.leKind || 'text';
+      const original = editOriginals.get(key);
+      if (!key || !original) return;
+      let current;
+      if (kind === 'img') current = el.getAttribute('src') || '';
+      else current = sanitizeHTML(el.innerHTML);
+      if (current === original.value) return;
+      overrides[key] = { kind, value: current };
+    });
+    return overrides;
+  }
+
+  async function saveEdit() {
+    if (!editing) return;
+    const token = getToken();
+    if (!token) {
+      setStatus('Sesi login habis. Silakan login Google lagi.', 'error');
+      return;
+    }
+    const overrides = collectChanges();
+    const count = Object.keys(overrides).length;
+    if (!count) {
+      setStatus('Tidak ada perubahan.');
+      exitEdit();
+      toast('Tidak ada perubahan.');
+      return;
+    }
+
+    ui.save.disabled = true;
+    ui.cancel.disabled = true;
+    setStatus(`Menyimpan ${count} perubahan…`);
+    try {
+      const res = await fetch(apiUrl(`/api/content?page=${encodeURIComponent(page)}`), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ overrides }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Gagal menyimpan (HTTP ${res.status})`);
+      applied = Object.assign({}, applied, overrides);
+      writeCache(applied);
+      exitEdit();
+      toast(`${count} perubahan disimpan.`);
+    } catch (err) {
+      setStatus(err.message || 'Gagal menyimpan.', 'error');
+    } finally {
+      if (ui) {
+        ui.save.disabled = false;
+        ui.cancel.disabled = false;
+      }
+    }
+  }
+
+  async function resetPage() {
+    if (!editing) return;
+    if (!window.confirm('Kembalikan semua teks/gambar di halaman ini ke versi asli?')) return;
+    const token = getToken();
+    if (!token) {
+      setStatus('Sesi login habis. Silakan login Google lagi.', 'error');
+      return;
+    }
+    ui.reset.disabled = true;
+    setStatus('Mereset halaman…');
+    try {
+      const res = await fetch(apiUrl(`/api/content?page=${encodeURIComponent(page)}`), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ reset: true }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Gagal reset (HTTP ${res.status})`);
+      clearCache();
+      location.reload();
+    } catch (err) {
+      setStatus(err.message || 'Gagal reset.', 'error');
+      ui.reset.disabled = false;
+    }
+  }
+
+  // =========================================================================
+  // Upload gambar (kompres di browser)
+  // =========================================================================
+  function loadImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Gambar tidak bisa dibaca.'));
+      };
+      img.src = url;
+    });
+  }
+
+  async function compressImage(file) {
+    const img = await loadImageFile(file);
+    const maxSide = 1400;
+    const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+    const width = Math.max(1, Math.round(img.width * scale));
+    const height = Math.max(1, Math.round(img.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, width, height);
+
+    let out = canvas.toDataURL('image/webp', 0.82);
+    if (!out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', 0.82);
+    let quality = 0.72;
+    while (out.length > 680000 && quality >= 0.4) {
+      out = canvas.toDataURL('image/jpeg', quality);
+      quality -= 0.08;
+    }
+    if (out.length > 700000) throw new Error('Gambar masih terlalu besar setelah dikompres.');
+    return out;
+  }
+
+  async function uploadImage(file) {
+    if (!selectedEl || selectedEl.dataset.leKind !== 'img') return;
+    setStatus('Memproses gambar…');
+    try {
+      const dataUrl = await compressImage(file);
+      selectedEl.setAttribute('src', dataUrl);
+      ui.imgUrl.value = '';
+      setStatus('Gambar siap. Klik Simpan untuk menerbitkan.', 'ok');
+    } catch (err) {
+      setStatus(err.message || 'Gagal memproses gambar.', 'error');
+    }
+  }
+
+  // =========================================================================
+  // Event global (hanya aktif saat mode edit)
+  // =========================================================================
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!editing) return;
+      const img = event.target.closest('img[data-le-kind="img"]');
+      if (img) {
+        event.preventDefault();
+        selectElement(img);
+        return;
+      }
+      const text = event.target.closest('[data-le-kind="text"]');
+      if (text) {
+        if (event.target.closest('a,button')) event.preventDefault();
+        selectElement(text);
+        try {
+          text.focus({ preventScroll: true });
+        } catch {}
+        const range = document.caretRangeFromPoint?.(event.clientX, event.clientY);
+        if (range) {
+          const sel = window.getSelection();
+          if (sel) {
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        }
+      }
+    },
+    true
+  );
+
+  document.addEventListener('focusin', (event) => {
+    if (!editing) return;
+    const el = event.target.closest('[data-le-kind]');
+    if (el) selectElement(el);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!editing) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      cancelEdit();
+    } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
+      event.preventDefault();
+      saveEdit();
+    }
+  });
+
+  // =========================================================================
+  // Init
+  // =========================================================================
+  function init() {
+    const cached = readCache();
+    if (cached && cached.overrides) applyOverrides(cached.overrides);
+    fetchContent();
+
+    ensureUi();
+    checkAdmin();
+    setInterval(checkAdmin, 5000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
