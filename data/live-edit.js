@@ -697,7 +697,9 @@
     ui.panel.hidden = false;
     updateResetMenuButton();
     setStatus('');
-    openNavForEditing();
+    // Buka menu setelah event klik selesai, agar tidak langsung ditutup oleh
+    // listener "klik di luar menu" milik nav-menu.js.
+    setTimeout(openNavForEditing, 0);
 
     const textTargets = collectTextTargets();
     textTargets.forEach((el) => {
