@@ -1065,6 +1065,21 @@
     if (cached && cached.overrides) applyOverrides(cached.overrides);
     const cachedNav = readCache(NAV_PAGE);
     if (cachedNav && cachedNav.overrides) applyNavOverrides(cachedNav.overrides);
+
+    // Beberapa halaman memanggil mountSiteNav() ulang setelah login/progres,
+    // yang menimpa teks menu. Bungkus agar override diterapkan lagi.
+    if (typeof window.mountSiteNav === 'function' && !window.__leNavWrapped) {
+      const originalMount = window.mountSiteNav;
+      window.mountSiteNav = function wrappedMountSiteNav(...args) {
+        const result = originalMount.apply(this, args);
+        try {
+          applyNavOverrides(navApplied);
+        } catch {}
+        return result;
+      };
+      window.__leNavWrapped = true;
+    }
+
     fetchContent(page);
     fetchContent(NAV_PAGE);
 
