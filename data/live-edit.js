@@ -1020,6 +1020,8 @@
         selectElement(img);
         return;
       }
+      // Jangan biarkan klik pada link berpindah halaman saat mode edit.
+      if (event.target.closest('a')) event.preventDefault();
       const text = event.target.closest('[data-le-kind="text"]');
       if (text) {
         if (event.target.closest('a,button')) event.preventDefault();
