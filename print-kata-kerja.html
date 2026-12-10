@@ -209,6 +209,45 @@
     object-fit: contain;
   }
 
+  /* Baris pemisah antar golongan di tabel */
+  tbody tr.group-row td {
+    background: var(--soft);
+    padding: 1.5mm 2mm 1.3mm;
+    border-top: 1.1pt solid var(--ink);
+    border-bottom: .9pt solid var(--ink);
+  }
+  tbody tr.group-row.g1 td { background: var(--g1); }
+  tbody tr.group-row.g2 td { background: var(--g2); }
+  tbody tr.group-row.g3 td { background: var(--g3); }
+  .grp-title {
+    display: block;
+    font-size: 9.2pt;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+  .grp-note {
+    display: block;
+    margin-top: .5mm;
+    font-size: 6.8pt;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* Judul kelompok pada tampilan kartu (HP) */
+  .cards-group {
+    grid-column: 1 / -1;
+    margin: 6px 0 0;
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+  .cards-group small { font-weight: 600; opacity: .7; margin-left: 6px; }
+  .cards-group.g1 { background: var(--g1); }
+  .cards-group.g2 { background: var(--g2); }
+  .cards-group.g3 { background: var(--g3); }
+
   .foot-note {
     margin-top: 2mm;
     font-size: 6.6pt;
@@ -387,7 +426,7 @@
     <header class="page-head">
       <div>
         <h1>Tabel Lengkap Kata Kerja &amp; Perubahan Bentuk</h1>
-        <p>137 kata kerja &middot; bentuk kamus, sopan, netral, negatif &middot; perubahan mengikuti golongan</p>
+        <p>137 kata kerja &middot; dikelompokkan per golongan &middot; bentuk kamus, sopan, netral, negatif</p>
       </div>
       <div class="badge">A4 LANSKAP · 137 KATA KERJA</div>
     </header>
@@ -442,6 +481,14 @@
         suru: { label: '3', cls: 'g3' },
         kuru: { label: '3', cls: 'g3' },
       };
+
+      // Urutan dan keterangan tiap kelompok golongan.
+      const SECTIONS = [
+        { type: 'godan', cls: 'g1', title: 'Golongan 1 — Godan (五段)', note: 'Akhiran u・ku・gu・su・tsu・nu・bu・mu・ru' },
+        { type: 'ichidan', cls: 'g2', title: 'Golongan 2 — Ichidan (一段)', note: 'Berakhiran -eru / -iru' },
+        { type: 'suru', cls: 'g3', title: 'Golongan 3 — Fukisoku (不規則) · する', note: 'Kata majemuk +する' },
+        { type: 'kuru', cls: 'g3', title: 'Golongan 3 — Fukisoku (不規則) · くる', note: 'くる dan kata majemuknya' },
+      ];
 
       function esc(str) {
         return String(str == null ? '' : str)
@@ -548,53 +595,79 @@
             <th>なかった<span class="sub">lampau negatif</span></th>
           </tr>`;
 
-        document.getElementById('body').innerHTML = VERBS.map((v) => {
-          const c = conjugate(v);
-          const g = GROUP[v.type] || GROUP.godan;
-          const kanji = v.kanji && v.kanji !== v.kana
-            ? `<span class="kanji">${esc(v.kanji)}</span>`
-            : '';
-          return `
-            <tr>
-              <td class="num">${v.num}</td>
-              ${showImages ? `<td class="thumb-cell"><img class="thumb" src="${esc(v.image)}" alt="" loading="eager"></td>` : ''}
-              <td class="kotoba"><span class="kana">${esc(v.kana)}</span>${kanji}</td>
-              <td class="arti">${esc(v.indonesian)}</td>
-              <td class="gol ${g.cls}">${g.label}</td>
-              <td class="form">${esc(c.masu)}</td>
-              <td class="form">${esc(c.masen)}</td>
-              <td class="form">${esc(c.te)}</td>
-              <td class="form">${esc(c.ta)}</td>
-              <td class="form">${esc(c.nai)}</td>
-              <td class="form">${esc(c.nakatta)}</td>
+        const SECTIONS_WITH_ITEMS = SECTIONS.map((s) => ({
+          ...s,
+          items: VERBS.filter((v) => v.type === s.type),
+        })).filter((s) => s.items.length);
+
+        const colCount = showImages ? 11 : 10;
+
+        document.getElementById('body').innerHTML = SECTIONS_WITH_ITEMS.map((section) => {
+          const headRow = `
+            <tr class="group-row ${section.cls}">
+              <td colspan="${colCount}">
+                <span class="grp-title">${section.title}</span>
+                <span class="grp-note">${section.note} &middot; ${section.items.length} kata</span>
+              </td>
             </tr>`;
+
+          const rows = section.items.map((v) => {
+            const c = conjugate(v);
+            const g = GROUP[v.type] || GROUP.godan;
+            const kanji = v.kanji && v.kanji !== v.kana
+              ? `<span class="kanji">${esc(v.kanji)}</span>`
+              : '';
+            return `
+              <tr>
+                <td class="num">${v.num}</td>
+                ${showImages ? `<td class="thumb-cell"><img class="thumb" src="${esc(v.image)}" alt="" loading="eager"></td>` : ''}
+                <td class="kotoba"><span class="kana">${esc(v.kana)}</span>${kanji}</td>
+                <td class="arti">${esc(v.indonesian)}</td>
+                <td class="gol ${g.cls}">${g.label}</td>
+                <td class="form">${esc(c.masu)}</td>
+                <td class="form">${esc(c.masen)}</td>
+                <td class="form">${esc(c.te)}</td>
+                <td class="form">${esc(c.ta)}</td>
+                <td class="form">${esc(c.nai)}</td>
+                <td class="form">${esc(c.nakatta)}</td>
+              </tr>`;
+          }).join('');
+
+          return headRow + rows;
         }).join('');
 
-        document.getElementById('cards').innerHTML = VERBS.map((v) => {
-          const c = conjugate(v);
-          const g = GROUP[v.type] || GROUP.godan;
-          const forms = [
-            ['ます', c.masu],
-            ['ません', c.masen],
-            ['て', c.te],
-            ['た', c.ta],
-            ['ない', c.nai],
-            ['なかった', c.nakatta],
-          ];
-          const kanji = v.kanji && v.kanji !== v.kana ? `<small>${esc(v.kanji)}</small>` : '';
-          return `
-            <article class="vcard ${g.cls}">
-              <div class="vc-head">
-                <span class="vc-no">#${v.num}</span>
-                ${showImages ? `<img class="vc-thumb" src="${esc(v.image)}" alt="" loading="eager">` : ''}
-                <span class="vc-kotoba">${esc(v.kana)}${kanji}</span>
-                <span class="vc-gol ${g.cls}">Gol ${g.label}</span>
-              </div>
-              <div class="vc-arti">${esc(v.indonesian)}</div>
-              <div class="vc-grid">
-                ${forms.map(([label, value]) => `<div class="vc-form"><span>${label}</span><b>${esc(value)}</b></div>`).join('')}
-              </div>
-            </article>`;
+        document.getElementById('cards').innerHTML = SECTIONS_WITH_ITEMS.map((section) => {
+          const head = `
+            <h2 class="cards-group ${section.cls}">${section.title}<small>${section.items.length} kata</small></h2>`;
+
+          const cards = section.items.map((v) => {
+            const c = conjugate(v);
+            const g = GROUP[v.type] || GROUP.godan;
+            const forms = [
+              ['ます', c.masu],
+              ['ません', c.masen],
+              ['て', c.te],
+              ['た', c.ta],
+              ['ない', c.nai],
+              ['なかった', c.nakatta],
+            ];
+            const kanji = v.kanji && v.kanji !== v.kana ? `<small>${esc(v.kanji)}</small>` : '';
+            return `
+              <article class="vcard ${g.cls}">
+                <div class="vc-head">
+                  <span class="vc-no">#${v.num}</span>
+                  ${showImages ? `<img class="vc-thumb" src="${esc(v.image)}" alt="" loading="eager">` : ''}
+                  <span class="vc-kotoba">${esc(v.kana)}${kanji}</span>
+                  <span class="vc-gol ${g.cls}">Gol ${g.label}</span>
+                </div>
+                <div class="vc-arti">${esc(v.indonesian)}</div>
+                <div class="vc-grid">
+                  ${forms.map(([label, value]) => `<div class="vc-form"><span>${label}</span><b>${esc(value)}</b></div>`).join('')}
+                </div>
+              </article>`;
+          }).join('');
+
+          return head + cards;
         }).join('');
       }
 
