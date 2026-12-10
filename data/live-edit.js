@@ -588,6 +588,55 @@
     });
   }
 
+  let navWasOpen = false;
+  let navGroupState = null;
+
+  function openNavForEditing() {
+    const panel = document.getElementById('navBurgerPanel');
+    if (!panel) return;
+    navWasOpen = !panel.classList.contains('hidden');
+    navGroupState = new Map();
+    if (typeof window.toggleNavBurger === 'function') window.toggleNavBurger(true);
+    else panel.classList.remove('hidden');
+    panel.querySelectorAll('[data-burger-group]').forEach((group) => {
+      const key = group.dataset.burgerGroup;
+      navGroupState.set(key, !group.classList.contains('hidden'));
+      group.classList.remove('hidden');
+      const btn = document.getElementById(`btnBurgerGroup_${key}`);
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+        const svg = btn.querySelector('svg');
+        if (svg) svg.classList.add('rotate-180');
+      }
+    });
+  }
+
+  function closeNavAfterEditing() {
+    const panel = document.getElementById('navBurgerPanel');
+    if (!panel) return;
+    if (navGroupState) {
+      navGroupState.forEach((wasOpen, key) => {
+        const group = document.getElementById(`burgerGroup_${key}`);
+        if (!group) return;
+        group.classList.toggle('hidden', !wasOpen);
+        const btn = document.getElementById(`btnBurgerGroup_${key}`);
+        if (btn) {
+          btn.setAttribute('aria-expanded', String(wasOpen));
+          const svg = btn.querySelector('svg');
+          if (svg) svg.classList.toggle('rotate-180', wasOpen);
+        }
+      });
+    }
+    if (!navWasOpen && typeof window.toggleNavBurger === 'function') {
+      window.toggleNavBurger(false);
+    }
+    navGroupState = null;
+  }
+
+  function collectNavTargets() {
+    return navElements().filter((el) => el.textContent.trim());
+  }
+
   function enterEdit() {
     if (editing || !adminUser) return;
     ensureUi();
@@ -596,7 +645,9 @@
     document.body.classList.add('le-editing');
     ui.fab.hidden = true;
     ui.panel.hidden = false;
+    updateResetMenuButton();
     setStatus('');
+    openNavForEditing();
 
     const textTargets = collectTextTargets();
     textTargets.forEach((el) => {
@@ -608,6 +659,18 @@
       editOriginals.set(key, { el, kind: 'text', value: el.innerHTML });
     });
 
+    const navTargets = collectNavTargets();
+    navTargets.forEach((el) => {
+      const id = el.dataset.navText;
+      if (!id) return;
+      const key = `nav:${id}`;
+      el.dataset.leKey = key;
+      el.dataset.leKind = 'text';
+      el.dataset.leScope = 'nav';
+      el.setAttribute('contenteditable', 'true');
+      editOriginals.set(key, { el, kind: 'text', scope: 'nav', value: el.textContent });
+    });
+
     const imageTargets = collectImageTargets();
     imageTargets.forEach((el) => {
       const key = cssPath(el);
@@ -617,10 +680,12 @@
       editOriginals.set(key, { el, kind: 'img', value: el.getAttribute('src') || '' });
     });
 
-    if (!textTargets.length && !imageTargets.length) {
+    if (!textTargets.length && !navTargets.length && !imageTargets.length) {
       setStatus('Tidak ada konten yang bisa diedit di halaman ini.', 'error');
     } else {
-      setStatus(`${textTargets.length} teks & ${imageTargets.length} gambar siap diedit.`);
+      setStatus(
+        `${textTargets.length + navTargets.length} teks & ${imageTargets.length} gambar siap diedit.`
+      );
     }
   }
 
