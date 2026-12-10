@@ -691,12 +691,14 @@
 
   function exitEdit() {
     editing = false;
+    closeNavAfterEditing();
     document.body.classList.remove('le-editing');
     document.querySelectorAll('[data-le-key]').forEach((el) => {
       el.removeAttribute('contenteditable');
       el.classList.remove('le-selected');
       delete el.dataset.leKey;
       delete el.dataset.leKind;
+      delete el.dataset.leScope;
     });
     selectedEl = null;
     if (ui) {
@@ -729,9 +731,10 @@
   }
 
   function restoreEditOriginals() {
-    editOriginals.forEach(({ el, kind, value }) => {
+    editOriginals.forEach(({ el, kind, value, scope }) => {
       if (!el || !el.isConnected) return;
       if (kind === 'img') el.setAttribute('src', value);
+      else if (scope === 'nav') el.textContent = value;
       else el.innerHTML = value;
     });
   }
@@ -751,11 +754,36 @@
       if (!key || !original) return;
       let current;
       if (kind === 'img') current = el.getAttribute('src') || '';
+      else if (el.dataset.leScope === 'nav') current = el.textContent.trim();
       else current = sanitizeHTML(el.innerHTML);
-      if (current === original.value) return;
+      if (current === original.value.trim()) return;
       overrides[key] = { kind, value: current };
     });
     return overrides;
+  }
+
+  function splitNavOverrides(overrides) {
+    const pageOverrides = {};
+    const navOverrides = {};
+    Object.entries(overrides).forEach(([key, entry]) => {
+      if (key.startsWith('nav:')) navOverrides[key] = entry;
+      else pageOverrides[key] = entry;
+    });
+    return { pageOverrides, navOverrides };
+  }
+
+  async function postOverrides(pageId, overrides, token) {
+    const res = await fetch(apiUrl(`/api/content?page=${encodeURIComponent(pageId)}`), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ overrides }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Gagal menyimpan (HTTP ${res.status})`);
+    return data;
   }
 
   async function saveEdit() {
@@ -765,31 +793,32 @@
       setStatus('Sesi login habis. Silakan login Google lagi.', 'error');
       return;
     }
-    const overrides = collectChanges();
-    const count = Object.keys(overrides).length;
+    const all = collectChanges();
+    const count = Object.keys(all).length;
     if (!count) {
       setStatus('Tidak ada perubahan.');
       exitEdit();
       toast('Tidak ada perubahan.');
       return;
     }
+    const { pageOverrides, navOverrides } = splitNavOverrides(all);
+    const pageCount = Object.keys(pageOverrides).length;
+    const navCount = Object.keys(navOverrides).length;
 
     ui.save.disabled = true;
     ui.cancel.disabled = true;
     setStatus(`Menyimpan ${count} perubahan…`);
     try {
-      const res = await fetch(apiUrl(`/api/content?page=${encodeURIComponent(page)}`), {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ overrides }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `Gagal menyimpan (HTTP ${res.status})`);
-      applied = Object.assign({}, applied, overrides);
-      writeCache(applied);
+      if (pageCount) {
+        await postOverrides(page, pageOverrides, token);
+        applied = Object.assign({}, applied, pageOverrides);
+        writeCache(page, applied);
+      }
+      if (navCount) {
+        await postOverrides(NAV_PAGE, navOverrides, token);
+        navApplied = Object.assign({}, navApplied, navOverrides);
+        writeCache(NAV_PAGE, navApplied);
+      }
       exitEdit();
       toast(`${count} perubahan disimpan.`);
     } catch (err) {
@@ -823,11 +852,45 @@
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || `Gagal reset (HTTP ${res.status})`);
-      clearCache();
+      clearCache(page);
       location.reload();
     } catch (err) {
       setStatus(err.message || 'Gagal reset.', 'error');
       ui.reset.disabled = false;
+    }
+  }
+
+  function updateResetMenuButton() {
+    if (!ui || !ui.resetMenu) return;
+    const hasNav = navApplied && Object.keys(navApplied).some((key) => key.startsWith('nav:'));
+    ui.resetMenu.hidden = !hasNav;
+  }
+
+  async function resetMenu() {
+    const token = getToken();
+    if (!token) {
+      setStatus('Sesi login habis. Silakan login Google lagi.', 'error');
+      return;
+    }
+    if (!window.confirm('Kembalikan semua teks menu ke versi asli?')) return;
+    ui.resetMenu.disabled = true;
+    setStatus('Mereset teks menu…');
+    try {
+      const res = await fetch(apiUrl(`/api/content?page=${encodeURIComponent(NAV_PAGE)}`), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ reset: true }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Gagal reset menu (HTTP ${res.status})`);
+      clearCache(NAV_PAGE);
+      location.reload();
+    } catch (err) {
+      setStatus(err.message || 'Gagal reset menu.', 'error');
+      ui.resetMenu.disabled = false;
     }
   }
 
@@ -940,9 +1003,12 @@
   // Init
   // =========================================================================
   function init() {
-    const cached = readCache();
+    const cached = readCache(page);
     if (cached && cached.overrides) applyOverrides(cached.overrides);
-    fetchContent();
+    const cachedNav = readCache(NAV_PAGE);
+    if (cachedNav && cachedNav.overrides) applyNavOverrides(cachedNav.overrides);
+    fetchContent(page);
+    fetchContent(NAV_PAGE);
 
     ensureUi();
     checkAdmin();
