@@ -18,6 +18,24 @@
   const TOKEN_KEY = 'nihongo_session_token_v1';
   const USER_KEY = 'nihongo_user_v1';
 
+  // Login Google hanya bisa dipanggil dari origin yang terdaftar di Google
+  // Cloud Console. Untuk domain lain (mis. jpl1.my.id), login diarahkan ke
+  // halaman bridge di workers.dev yang sudah terdaftar, lalu token dikirim
+  // balik lewat postMessage.
+  const BRIDGE_ORIGIN = 'https://jpl1.aridlwan1.workers.dev';
+  const BRIDGE_PAGE = `${BRIDGE_ORIGIN}/auth-bridge.html`;
+  const DIRECT_ORIGINS = new Set([
+    'https://jpl1.aridlwan1.workers.dev',
+    'https://ar0xw.github.io',
+    'http://localhost',
+    'http://localhost:8899',
+  ]);
+
+  function needsAuthBridge() {
+    if (!/^https?:$/.test(location.protocol)) return false;
+    return !DIRECT_ORIGINS.has(location.origin);
+  }
+
   const listeners = new Set();
   let user = null;
   let clientId = '';
@@ -90,6 +108,93 @@
     return data.user;
   }
 
+  let pendingBridge = null;
+
+  function showAuthError(opts, message) {
+    if (opts && opts.errorEl) {
+      opts.errorEl.textContent = message;
+      opts.errorEl.classList.remove('hidden');
+    }
+  }
+
+  function openAuthBridge(opts) {
+    if (pendingBridge) {
+      try {
+        pendingBridge.popup.focus();
+      } catch {}
+      return;
+    }
+    const extra = typeof opts.extra === 'function' ? opts.extra() : opts.extra || null;
+    const url = `${BRIDGE_PAGE}?origin=${encodeURIComponent(location.origin)}`;
+    const popup = window.open(
+      url,
+      'nihongo_google_login',
+      'popup=yes,width=480,height=680,menubar=no,toolbar=no,location=yes,status=no,resizable=yes,scrollbars=yes'
+    );
+    if (!popup) {
+      showAuthError(opts, 'Popup login diblokir browser. Izinkan popup untuk situs ini, lalu coba lagi.');
+      return;
+    }
+    if (opts.errorEl) opts.errorEl.classList.add('hidden');
+    pendingBridge = { popup, extra, opts };
+  }
+
+  function renderBridgeButton(el, opts) {
+    el.innerHTML = '';
+    const dark = document.documentElement.classList.contains('dark');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">' +
+      '<path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"/>' +
+      '<path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18Z"/>' +
+      '<path fill="#FBBC05" d="M3.96 10.71A5.41 5.41 0 0 1 3.68 9c0-.59.1-1.16.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l3-2.33Z"/>' +
+      '<path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.42 0 9 0A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58Z"/>' +
+      '</svg><span>Login dengan Google</span>';
+    btn.style.cssText = [
+      'display:inline-flex',
+      'align-items:center',
+      'gap:10px',
+      'padding:10px 18px',
+      'border:1px solid ' + (dark ? '#4b5563' : '#dadce0'),
+      'border-radius:999px',
+      'background:' + (dark ? '#1f2937' : '#fff'),
+      'color:' + (dark ? '#e5e7eb' : '#3c4043'),
+      'font:500 14px/1.2 Roboto,system-ui,sans-serif',
+      'cursor:pointer',
+      'box-shadow:0 1px 2px rgba(60,64,67,.25)',
+    ].join(';');
+    btn.addEventListener('click', () => openAuthBridge(opts));
+    el.appendChild(btn);
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== BRIDGE_ORIGIN || !pendingBridge) return;
+    if (event.source !== pendingBridge.popup) return;
+    const data = event.data || {};
+    if (data.type === 'nihongo-auth-ready') {
+      try {
+        pendingBridge.popup.postMessage(
+          { type: 'nihongo-auth-extra', extra: pendingBridge.extra },
+          BRIDGE_ORIGIN
+        );
+      } catch {}
+      return;
+    }
+    if (data.type === 'nihongo-auth-token' && data.token) {
+      const bridge = pendingBridge;
+      pendingBridge = null;
+      try {
+        localStorage.setItem(TOKEN_KEY, data.token);
+      } catch {}
+      setUser(data.user || null);
+      try {
+        bridge.popup.close();
+      } catch {}
+      if (bridge.opts.onSuccess) bridge.opts.onSuccess(data.user || null);
+    }
+  });
+
   async function mountButton(el, opts = {}) {
     if (!el) return;
     const errorEl = opts.errorEl || null;
@@ -104,6 +209,11 @@
         errorEl.textContent = 'Login Google belum dikonfigurasi di server.';
         errorEl.classList.remove('hidden');
       }
+      return;
+    }
+
+    if (needsAuthBridge()) {
+      renderBridgeButton(el, opts);
       return;
     }
 
