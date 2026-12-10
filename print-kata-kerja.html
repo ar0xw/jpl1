@@ -76,9 +76,9 @@
 
   .sheet {
     width: calc(100% - 32px);
-    max-width: 1240px;
+    max-width: 1560px;
     margin: 20px auto;
-    padding: 24px 26px 28px;
+    padding: 26px 30px 30px;
     background: #fff;
     border: 1px solid #d4d4d8;
     border-radius: 10px;
@@ -353,6 +353,29 @@
 
   @media screen and (max-width: 900px) {
     .legend { grid-template-columns: 1fr; }
+  }
+
+  /* Layar lebar (desktop): manfaatkan ruang yang tersedia */
+  @media screen and (min-width: 1200px) {
+    .page-head h1 { font-size: 18pt; }
+    .page-head p { font-size: 9pt; }
+    .legend { gap: 3mm; margin: 3mm 0 3.2mm; }
+    .legend .box { font-size: 8.2pt; padding: 2.4mm 2.8mm; }
+    .legend .box h2 { font-size: 8.8pt; }
+    table { font-size: 10.4pt; }
+    th { font-size: 9pt; }
+    th .sub { font-size: 7pt; }
+    th, td { padding: 1.5mm 1.6mm; }
+    td.num { font-size: 8.4pt; }
+    td.kotoba .kana { font-size: 11pt; }
+    td.kotoba .kanji { font-size: 8.4pt; }
+    td.arti { font-size: 9.6pt; }
+    td.gol { font-size: 9.2pt; }
+    td.form { font-size: 9.8pt; }
+    .thumb { height: 12mm; }
+    .grp-title { font-size: 10.4pt; }
+    .grp-note { font-size: 7.6pt; }
+    .foot-note { font-size: 7.6pt; }
   }
 
   @media screen and (max-width: 720px) {
