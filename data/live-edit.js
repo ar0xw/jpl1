@@ -165,6 +165,13 @@
     }
   }
 
+  function cssEscape(value) {
+    if (typeof window.CSS !== 'undefined' && typeof window.CSS.escape === 'function') {
+      return window.CSS.escape(value);
+    }
+    return String(value).replace(/([^\w-])/g, '\\$1');
+  }
+
   function cssPath(el) {
     if (!(el instanceof Element) || el === document.body) return 'body';
     const parts = [];
@@ -172,7 +179,7 @@
     while (node && node.nodeType === 1 && node !== document.body) {
       const tag = node.tagName.toLowerCase();
       if (node.id && /^[A-Za-z][\w:-]*$/.test(node.id)) {
-        parts.unshift(`#${CSS.escape(node.id)}`);
+        parts.unshift(`#${cssEscape(node.id)}`);
         break;
       }
       let index = 1;
