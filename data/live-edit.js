@@ -366,11 +366,12 @@
     .le-head small { display: block; font: 600 10px/1.2 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .05em; opacity: .65; }
     .le-x { width: 28px; height: 28px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff; font: 800 14px/1 sans-serif; cursor: pointer; }
     .le-body { padding: 12px 14px; overflow-y: auto; display: grid; gap: 10px; }
+    .le-body > * { min-width: 0; }
     .le-hint { margin: 0; font-size: 12px; color: #52525b; }
     .le-selected { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 7px 8px; border: 1.5px dashed #a1a1aa; border-radius: 6px; background: #f4f4f5; font-size: 11px; }
     .le-selected[hidden] { display: none; }
     .le-selected .le-tag { font: 800 10px/1 'JetBrains Mono', monospace; text-transform: uppercase; background: #2563eb; color: #fff; padding: 2px 5px; border-radius: 3px; }
-    .le-selected code { font: 600 10px/1.3 'JetBrains Mono', monospace; color: #52525b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+    .le-selected code { font: 600 10px/1.3 'JetBrains Mono', monospace; color: #52525b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; min-width: 0; flex: 1 1 auto; }
     .le-img-tools { display: grid; gap: 7px; }
     .le-img-tools[hidden] { display: none; }
     .le-img-tools label { display: grid; gap: 4px; font-size: 11px; font-weight: 700; }
