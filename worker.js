@@ -4,7 +4,10 @@
 
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 hari
 const MAX_BODY_BYTES = 256 * 1024;
+const MAX_CONTENT_BODY_BYTES = 3 * 1024 * 1024; // panel edit (teks + gambar)
+const MAX_CONTENT_VALUE_CHARS = 700000;
 const SESSION_COOKIE = 'nb_session';
+const DEFAULT_ADMIN_EMAILS = ['aridlwan1@gmail.com'];
 
 const ALLOWED_HOSTS = new Set([
   'ar0xw.github.io',
@@ -144,11 +147,11 @@ function sessionCookie(token, maxAge = SESSION_TTL_SECONDS) {
   return `${SESSION_COOKIE}=${encodeURIComponent(token)}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${maxAge}`;
 }
 
-async function readJson(request) {
+async function readJson(request, maxBytes = MAX_BODY_BYTES) {
   const declared = Number(request.headers.get('Content-Length') || 0);
-  if (declared > MAX_BODY_BYTES) throw new HttpError(413, 'Data terlalu besar.');
+  if (declared > maxBytes) throw new HttpError(413, 'Data terlalu besar.');
   const text = await request.text();
-  if (text.length > MAX_BODY_BYTES) throw new HttpError(413, 'Data terlalu besar.');
+  if (text.length > maxBytes) throw new HttpError(413, 'Data terlalu besar.');
   try {
     return text ? JSON.parse(text) : {};
   } catch {
@@ -249,6 +252,57 @@ async function requireUser(env, request) {
   return payload;
 }
 
+function adminEmails(env) {
+  const raw = String(env.ADMIN_EMAILS || '').trim() || DEFAULT_ADMIN_EMAILS.join(',');
+  return raw
+    .split(',')
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+function isAdminEmail(env, email) {
+  return adminEmails(env).includes(String(email || '').trim().toLowerCase());
+}
+
+async function requireAdmin(env, request) {
+  const session = await requireUser(env, request);
+  if (!isAdminEmail(env, session.email)) {
+    throw new HttpError(403, 'Hanya admin yang boleh mengubah konten.');
+  }
+  return session;
+}
+
+function normalizePageKey(raw) {
+  const value = String(raw || '').trim().toLowerCase();
+  if (!value || value.length > 160) return '';
+  if (!/^[a-z0-9][a-z0-9/_-]*$/.test(value)) return '';
+  return value.replace(/\/{2,}/g, '/').replace(/^\/+|\/+$/g, '') || '';
+}
+
+let contentSchemaPromise = null;
+
+function ensureContentSchema(env) {
+  if (!env.DB) return Promise.resolve();
+  if (!contentSchemaPromise) {
+    contentSchemaPromise = env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS content_overrides (
+        page TEXT NOT NULL,
+        el_key TEXT NOT NULL,
+        kind TEXT NOT NULL DEFAULT 'text',
+        value TEXT NOT NULL,
+        updated_at INTEGER NOT NULL,
+        PRIMARY KEY (page, el_key)
+      )`
+    )
+      .run()
+      .catch((err) => {
+        contentSchemaPromise = null;
+        throw err;
+      });
+  }
+  return contentSchemaPromise;
+}
+
 async function mergeUserData(env, sub, patch) {
   const row = await loadUser(env, sub);
   if (!row) throw new HttpError(401, 'Akun tidak ditemukan, silakan login ulang.');
@@ -313,9 +367,14 @@ async function handleApi(request, env, url, origin) {
 
   if (method === 'GET' && path === '/api/auth/me') {
     const session = await readSession(env, sessionFromRequest(request));
-    if (!session) return json({ user: null }, 200, origin);
+    if (!session) return json({ user: null, canEdit: false }, 200, origin);
     const row = await loadUser(env, session.sub);
-    return json({ user: row ? publicUser(row) : null }, 200, origin);
+    const email = row ? row.email : session.email;
+    return json(
+      { user: row ? publicUser(row) : null, canEdit: isAdminEmail(env, email) },
+      200,
+      origin
+    );
   }
 
   if (method === 'POST' && path === '/api/auth/logout') {
