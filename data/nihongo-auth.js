@@ -23,7 +23,7 @@
   // halaman bridge di workers.dev yang sudah terdaftar, lalu token dikirim
   // balik lewat postMessage.
   const BRIDGE_ORIGIN = 'https://jpl1.aridlwan1.workers.dev';
-  const BRIDGE_PAGE = `${BRIDGE_ORIGIN}/auth-bridge.html`;
+  const BRIDGE_PAGE = `${BRIDGE_ORIGIN}/auth-bridge`;
   const DIRECT_ORIGINS = new Set([
     'https://jpl1.aridlwan1.workers.dev',
     'https://ar0xw.github.io',
