@@ -13,7 +13,7 @@
     size: A4 landscape;
     margin: 5mm;
     @bottom-left {
-      content: "jpl1.my.id/flashcard";
+      content: "jpl1.my.id/kana";
       font-family: 'Archivo', sans-serif;
       font-size: 6.5pt;
       color: #71717a;
@@ -360,7 +360,7 @@
     .card-no { top: 2.6mm; left: 4mm; font-size: 6pt; }
     .card-tag { top: 2.2mm; right: 3.2mm; font-size: 5.6pt; padding: .5mm 1.4mm; }
     .kana-big { font-size: 36pt; margin-top: 1mm; }
-    .card.yoon .kana-big { font-size: 27pt; }
+    .card.yoon .kana-big { font-size: 27pt; letter-spacing: -.08em; }
     .back-inner { gap: 3mm; margin-top: 1.5mm; }
     .romaji-box { padding-right: 2.5mm; }
     .romaji { font-size: 17pt; }
@@ -440,8 +440,9 @@
 
       function cardNo(card) {
         const index = DATA.indexOf(card);
+        const typeIndex = DATA.slice(0, index).filter((item) => item.type === card.type).length;
         const prefix = card.type === 'hiragana' ? 'H' : 'K';
-        return `${prefix}-${String(index + 1).padStart(3, '0')}`;
+        return `${prefix}-${String(typeIndex + 1).padStart(3, '0')}`;
       }
 
       function highlightKana(word, target) {
