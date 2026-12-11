@@ -125,14 +125,13 @@
       return;
     }
     const extra = typeof opts.extra === 'function' ? opts.extra() : opts.extra || null;
-    const url = `${BRIDGE_PAGE}?origin=${encodeURIComponent(location.origin)}`;
-    const popup = window.open(
-      url,
-      'nihongo_google_login',
-      'popup=yes,width=480,height=680,menubar=no,toolbar=no,location=yes,status=no,resizable=yes,scrollbars=yes'
-    );
+    const url = `${BRIDGE_PAGE}?origin=${encodeURIComponent(location.origin)}&back=${encodeURIComponent(location.href)}`;
+    const popup = window.open(url, 'nihongo_google_login');
     if (!popup) {
-      showAuthError(opts, 'Popup login diblokir browser. Izinkan popup untuk situs ini, lalu coba lagi.');
+      // Popup diblokir / aplikasi desktop tidak mendukung popup: seluruh tab
+      // pindah ke halaman login, lalu kembali otomatis lewat token di URL.
+      if (opts.errorEl) opts.errorEl.classList.add('hidden');
+      location.href = url;
       return;
     }
     if (opts.errorEl) opts.errorEl.classList.add('hidden');
