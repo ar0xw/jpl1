@@ -477,8 +477,8 @@
           </article>`;
       }
 
-      function backCard(card) {
-        const examples = (card.w || []).map((item) => {
+      function examplesHtml(card) {
+        return (card.w || []).map((item) => {
           const word = item[0] || '';
           const detail = splitExample(item[1]);
           return `
@@ -488,7 +488,9 @@
               ${detail.meaning ? `<span class="mean">${esc(detail.meaning)}</span>` : ''}
             </div>`;
         }).join('');
+      }
 
+      function backCard(card) {
         return `
           <article class="card back ${card.type}">
             <span class="card-no">${cardNo(card)}</span>
@@ -498,7 +500,25 @@
                 <div class="romaji">${esc(card.r)}</div>
                 <div class="kana-mini">${esc(card.k)}</div>
               </div>
-              <div class="examples">${examples}</div>
+              <div class="examples">${examplesHtml(card)}</div>
+            </div>
+          </article>`;
+      }
+
+      function combinedCard(card) {
+        const isYoon = card.isYoon ? ' yoon' : '';
+        return `
+          <article class="card combined ${card.type}${isYoon}">
+            <span class="card-no">${cardNo(card)}</span>
+            <span class="card-tag">${esc(card.tag)}</span>
+            <div class="combined-inner">
+              <div class="kana-col">
+                <div class="kana-big">${esc(card.k)}</div>
+              </div>
+              <div class="combined-info">
+                <div class="romaji">${esc(card.r)}</div>
+                <div class="examples">${examplesHtml(card)}</div>
+              </div>
             </div>
           </article>`;
       }
@@ -519,9 +539,10 @@
 
       function sheetHtml(cards, sheetSide, pageIndex, pageTotal) {
         const isBack = sheetSide === 'back';
+        const isCombined = sheetSide === 'combined';
         const ordered = isBack ? mirrorWithinRows(cards) : cards;
         const tags = Array.from(new Set(cards.map((card) => card.tag))).join(' · ');
-        const sideLabel = isBack ? 'Belakang' : 'Depan';
+        const sideLabel = isBack ? 'Belakang' : isCombined ? 'Gabungan' : 'Depan';
         const sideClass = isBack ? 'side-back' : 'side-front';
         const isPartial = cards.length < PAGE_CARDS;
         const rows = Math.ceil(cards.length / COLS);
@@ -535,7 +556,7 @@
               <span class="${sideClass}">${sideLabel}</span>
             </div>
             <div class="grid"${gridStyle}>
-              ${ordered.map((card) => (isBack ? backCard(card) : frontCard(card))).join('')}
+              ${ordered.map((card) => (isCombined ? combinedCard(card) : isBack ? backCard(card) : frontCard(card))).join('')}
             </div>
           </section>`;
       }
@@ -562,6 +583,9 @@
           }
           if (side === 'both' || side === 'back') {
             html += sheetHtml(cards, 'back', index, pages.length);
+          }
+          if (side === 'combined') {
+            html += sheetHtml(cards, 'combined', index, pages.length);
           }
         });
 
