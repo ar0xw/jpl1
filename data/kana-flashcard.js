@@ -1,5 +1,5 @@
 // Data lengkap flashcard Hiragana & Katakana (104 + 104)
-// Dipakai oleh print-kana.html dan print-kana-landscape.html
+// Dipakai oleh print-kana.html, print-kana-landscape.html, dan print-kana-flashcard.html
 const KANA_FLASHCARD_DATA = [
             // ================= HIRAGANA =================
             { type: "hiragana", tag: "Hiragana • Seion", k: "あ", r: "a", w: [["あめ", "ame (hujan)"], ["あさ", "asa (pagi)"], ["あか", "aka (merah)"]] },
