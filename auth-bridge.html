@@ -130,8 +130,12 @@
       }
       const backUrl = back.startsWith(targetOrigin) ? back : (targetOrigin + '/');
       if (!window.opener) {
-        fail('Jendela login harus dibuka dari tombol “Login dengan Google” di situs jpl1.my.id.');
-        return;
+        // Mode tanpa popup / aplikasi desktop: tetap tampilkan tombol login.
+        // Setelah berhasil, halaman ini akan diarahkan kembali lewat fragment URL.
+        window.__authBack = backUrl;
+      }
+      if (window.__authBack && !window.opener) {
+        // (tidak ada fallback khusus; tombol tetap dirender di bawah)
       }
 
       let extra = null;
