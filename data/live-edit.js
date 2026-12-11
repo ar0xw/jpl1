@@ -1070,8 +1070,11 @@
     document.body.classList.add('le-editing');
     ui.fab.hidden = true;
     ui.panel.hidden = false;
+    ui.deleteEl.hidden = true;
     navLayoutBaseline = JSON.stringify(collectNavLayout());
+    pageLayoutBaseline = JSON.stringify(collectPageLayout());
     updateResetMenuButton();
+    updatePageRestoreButton();
     setStatus('');
     // Buka menu setelah event klik selesai, agar tidak langsung ditutup oleh
     // listener "klik di luar menu" milik nav-menu.js.
@@ -1141,6 +1144,7 @@
       ui.panel.hidden = true;
       ui.fab.hidden = !adminUser;
       ui.selected.hidden = true;
+      ui.deleteEl.hidden = true;
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
       setStatus('');
@@ -1199,6 +1203,7 @@
     restoreEditOriginals();
     applyNavOverrides(navApplied);
     restoreNavBaseline();
+    applyPageLayout(normalizePageLayout(pageLayoutBaseline || JSON.stringify({ hidden: [] })));
     exitEdit();
   }
 
@@ -1262,14 +1267,21 @@
     if (JSON.stringify(draftLayout) !== baseline) {
       all['nav:layout'] = { kind: 'text', value: JSON.stringify(draftLayout) };
     }
-    const count = Object.keys(all).length;
+    const { pageOverrides, navOverrides } = splitNavOverrides(all);
+
+    const draftPageLayout = collectPageLayout();
+    const pageBaseline = pageLayoutBaseline || JSON.stringify({ hidden: [] });
+    if (JSON.stringify(draftPageLayout) !== pageBaseline) {
+      pageOverrides.__layout = { kind: 'text', value: JSON.stringify(draftPageLayout) };
+    }
+
+    const count = Object.keys(pageOverrides).length + Object.keys(navOverrides).length;
     if (!count) {
       setStatus('Tidak ada perubahan.');
       exitEdit();
       toast('Tidak ada perubahan.');
       return;
     }
-    const { pageOverrides, navOverrides } = splitNavOverrides(all);
     const pageCount = Object.keys(pageOverrides).length;
     const navCount = Object.keys(navOverrides).length;
 
