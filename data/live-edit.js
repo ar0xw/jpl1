@@ -698,6 +698,32 @@
       background: #fff; color: #b91c1c; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer;
     }
     .le-reset-menu[hidden] { display: none; }
+    .le-restore-menu {
+      justify-self: start; padding: 5px 8px; border: 1.5px dashed #2563eb; border-radius: 5px;
+      background: #fff; color: #1d4ed8; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer;
+    }
+    .le-restore-menu[hidden] { display: none; }
+    .le-editing [data-nav-item].le-nav-movable,
+    .le-editing [data-nav-group] > button.le-nav-movable { position: relative !important; padding-right: 48px !important; }
+    .le-editing [data-nav-group] > button.le-nav-movable { padding-right: 74px !important; }
+    .le-nav-tools {
+      position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
+      display: inline-flex; align-items: center; gap: 2px; z-index: 5;
+    }
+    .le-editing [data-nav-group] > button.le-nav-movable .le-nav-tools { right: 28px; }
+    .le-nav-grip, .le-nav-del {
+      width: 19px; height: 19px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1.5px solid #18181b; border-radius: 4px; background: #fff; color: #18181b;
+      font: 800 12px/1 'JetBrains Mono', monospace; cursor: grab; touch-action: none;
+      box-shadow: 1px 1px 0 #18181b;
+    }
+    .le-nav-grip:active { cursor: grabbing; }
+    .le-nav-del { color: #b91c1c; border-color: #b91c1c; cursor: pointer; font-size: 14px; }
+    .le-nav-dragging { opacity: .45; outline: 2px dashed #2563eb; outline-offset: 2px; }
+    @media (prefers-color-scheme: dark) {
+      .le-nav-grip, .le-nav-del { background: #27272a; color: #fafafa; border-color: #e4e4e7; box-shadow: 1px 1px 0 #e4e4e7; }
+      .le-nav-del { color: #fca5a5; border-color: #fca5a5; }
+    }
     .le-selected { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 7px 8px; border: 1.5px dashed #a1a1aa; border-radius: 6px; background: #f4f4f5; font-size: 11px; }
     .le-selected[hidden] { display: none; }
     .le-selected .le-tag { font: 800 10px/1 'JetBrains Mono', monospace; text-transform: uppercase; background: #2563eb; color: #fff; padding: 2px 5px; border-radius: 3px; }
@@ -765,7 +791,8 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks di halaman atau di menu untuk mengubah. Klik gambar untuk mengganti. Perubahan disimpan ke server.</p>
+        <p class="le-hint">Klik teks di halaman atau di menu untuk mengubah. Klik gambar untuk mengganti. Di menu, geser ikon ⠿ untuk memindah atau klik × untuk menghapus.</p>
+        <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <div class="le-selected" hidden><span class="le-tag"></span><code class="le-key"></code></div>
         <div class="le-img-tools" hidden>
@@ -810,6 +837,7 @@
       cancel: panel.querySelector('.le-cancel'),
       reset: panel.querySelector('.le-reset'),
       resetMenu: panel.querySelector('.le-reset-menu'),
+      restoreMenu: panel.querySelector('.le-restore-menu'),
     };
 
     fab.addEventListener('click', enterEdit);
@@ -818,6 +846,7 @@
     ui.save.addEventListener('click', saveEdit);
     ui.reset.addEventListener('click', resetPage);
     ui.resetMenu.addEventListener('click', resetMenu);
+    ui.restoreMenu.addEventListener('click', restoreHiddenNav);
     ui.imgUrl.addEventListener('input', () => {
       if (!selectedEl || selectedEl.dataset.leKind !== 'img') return;
       clearTimeout(ui.imgUrl._timer);
@@ -1099,6 +1128,11 @@
       return;
     }
     const all = collectChanges();
+    const draftLayout = collectNavLayout();
+    const baseline = navLayoutBaseline || JSON.stringify(emptyNavLayout());
+    if (JSON.stringify(draftLayout) !== baseline) {
+      all['nav:layout'] = { kind: 'text', value: JSON.stringify(draftLayout) };
+    }
     const count = Object.keys(all).length;
     if (!count) {
       setStatus('Tidak ada perubahan.');
@@ -1169,6 +1203,7 @@
     if (!ui || !ui.resetMenu) return;
     const hasNav = navApplied && Object.keys(navApplied).some((key) => key.startsWith('nav:'));
     ui.resetMenu.hidden = !hasNav;
+    if (ui.restoreMenu) ui.restoreMenu.hidden = navHiddenEls.size === 0;
   }
 
   async function resetMenu() {
