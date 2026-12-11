@@ -274,10 +274,10 @@
 
     <!-- Filter Kategori Deck -->
     <div class="grid grid-cols-4 gap-1 py-1" id="deckTabs">
-      <button data-deck="basic" class="deck-tab nb-btn px-1 py-1.5 text-[11px] font-bold">Dasar (46)</button>
-      <button data-deck="dakuten" class="deck-tab nb-btn px-1 py-1.5 text-[11px] font-bold">Dakuten (25)</button>
-      <button data-deck="all" class="deck-tab nb-btn px-1 py-1.5 text-[11px] font-bold">Semua (71)</button>
-      <button data-deck="unmastered" class="deck-tab nb-btn px-1 py-1.5 text-[11px] font-bold">Belum Hafal</button>
+      <button data-deck="basic" class="deck-tab nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap">Dasar 46</button>
+      <button data-deck="dakuten" class="deck-tab nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap">Dakuten 25</button>
+      <button data-deck="all" class="deck-tab nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap">Semua 71</button>
+      <button data-deck="unmastered" class="deck-tab nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap">Belum Hafal</button>
     </div>
 
     <!-- Info Nomor Kartu + Ukuran + Acak -->
@@ -782,7 +782,6 @@
     }
 
     let currentUser = null;
-    let googleClientId = null;
     let syncTimer = null;
 
     function syncProgressToCloud() {
