@@ -252,7 +252,7 @@
         <a href="contact.html" data-nav-item="top:contact" class="${topLinkClass(contactActive)}" style="${topLinkStyle(contactActive)}"${contactActive ? ' aria-current="page"' : ''}><span data-nav-text="top:contact">Contact</span></a>`;
     return `
       <div class="inline-flex items-center gap-2.5">
-      ${compact ? `<span class="hidden md:inline-flex items-center gap-2.5">${topLinks}</span>` : topLinks}
+      ${compact ? `<span data-nav-top class="hidden md:inline-flex items-center gap-2.5">${topLinks}</span>` : `<span data-nav-top class="inline-flex items-center gap-2.5">${topLinks}</span>`}
       <div class="relative" id="burgerNavWrap" data-nav-wrap>
         <button type="button" id="btnNavBurger" onclick="window.toggleNavBurger()" aria-expanded="false" aria-controls="navBurgerPanel" class="nb-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Buka Menu Navigasi">
           <span id="burgerBtnIcon">${burgerSvg(false)}</span>

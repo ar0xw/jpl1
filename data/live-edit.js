@@ -108,6 +108,8 @@
   let applied = {};
   let siteDefaults = new Map(); // key -> original value sebelum overlay
   let editOriginals = new Map(); // key -> nilai saat mode edit dimulai
+  let pageHiddenEls = new Map();
+  let pageLayoutBaseline = '';
   let editing = false;
   let selectedEl = null;
   let ui = null;
@@ -275,6 +277,65 @@
     };
   }
 
+  function normalizePageLayout(value) {
+    let raw = value;
+    if (typeof raw === 'string') {
+      try {
+        raw = JSON.parse(raw);
+      } catch {
+        raw = null;
+      }
+    }
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.hidden)) return { hidden: [] };
+    return { hidden: raw.hidden.map(String).filter(Boolean) };
+  }
+
+  function pageLayoutFromOverrides(map) {
+    const entry = map && map['__layout'];
+    return entry ? normalizePageLayout(entry.value) : { hidden: [] };
+  }
+
+  function collectPageLayout() {
+    const hidden = [];
+    document.querySelectorAll('[data-le-hidden="1"]').forEach((el) => {
+      const key = el.dataset.leKey;
+      if (key && !hidden.includes(key)) hidden.push(key);
+    });
+    return { hidden };
+  }
+
+  function updatePageRestoreButton() {
+    if (!ui || !ui.restorePage) return;
+    ui.restorePage.hidden = document.querySelectorAll('[data-le-hidden="1"]').length === 0;
+  }
+
+  function clearPageHidden() {
+    document.querySelectorAll('[data-le-hidden="1"]').forEach((el) => {
+      el.style.display = '';
+      delete el.dataset.leHidden;
+    });
+    pageHiddenEls.clear();
+  }
+
+  function applyPageLayout(layout) {
+    clearPageHidden();
+    const hidden = (layout && layout.hidden) || [];
+    hidden.forEach((key) => {
+      const el = resolveEl(key);
+      if (!el) return;
+      pageHiddenEls.set(el, el.style.display);
+      el.style.display = 'none';
+      el.dataset.leHidden = '1';
+    });
+    updatePageRestoreButton();
+  }
+
+  function restorePageHidden() {
+    clearPageHidden();
+    updatePageRestoreButton();
+    setStatus('Elemen yang dihapus ditampilkan lagi. Klik Simpan untuk menerbitkan.');
+  }
+
   function applyOverrides(overrides) {
     const map = overrides && typeof overrides === 'object' ? overrides : {};
 
@@ -322,7 +383,7 @@
   }
 
   function emptyNavLayout() {
-    return { hidden: [], order: { groups: [], items: {} } };
+    return { hidden: [], order: { groups: [], items: {}, top: [] } };
   }
 
   function normalizeNavLayout(value) {
@@ -339,6 +400,7 @@
     if (Array.isArray(raw.hidden)) out.hidden = raw.hidden.map(String).filter(Boolean);
     if (raw.order && typeof raw.order === 'object') {
       if (Array.isArray(raw.order.groups)) out.order.groups = raw.order.groups.map(String).filter(Boolean);
+      if (Array.isArray(raw.order.top)) out.order.top = raw.order.top.map(String).filter(Boolean);
       if (raw.order.items && typeof raw.order.items === 'object') {
         Object.entries(raw.order.items).forEach(([groupKey, ids]) => {
           if (Array.isArray(ids)) out.order.items[groupKey] = ids.map(String).filter(Boolean);
@@ -367,6 +429,12 @@
         .map((el) => el.dataset.navGroup)
         .filter(Boolean);
     }
+    const topContainer = document.querySelector('[data-nav-top]');
+    if (topContainer) {
+      layout.order.top = [...topContainer.querySelectorAll('[data-nav-item]')]
+        .map((el) => el.dataset.navItem)
+        .filter(Boolean);
+    }
     document.querySelectorAll('[data-burger-group]').forEach((group) => {
       const key = group.dataset.burgerGroup;
       if (!key) return;
@@ -385,6 +453,13 @@
       order.groups.forEach((key) => {
         const el = groupsContainer.querySelector(`[data-nav-group="${cssEscape(key)}"]`);
         if (el && el.parentElement === groupsContainer) groupsContainer.appendChild(el);
+      });
+    }
+    const topContainer = document.querySelector('[data-nav-top]');
+    if (topContainer && Array.isArray(order.top)) {
+      order.top.forEach((id) => {
+        const el = topContainer.querySelector(`[data-nav-item="${cssEscape(id)}"]`);
+        if (el && el.parentElement === topContainer) topContainer.appendChild(el);
       });
     }
     if (order.items && typeof order.items === 'object') {
@@ -419,12 +494,12 @@
     document.querySelectorAll('.le-nav-dragging').forEach((el) => el.classList.remove('le-nav-dragging'));
   }
 
-  function navToolbar(onDelete) {
+  function navToolbar(onDelete, canDrag = true) {
     const tools = document.createElement('span');
     tools.className = 'le-nav-tools';
     tools.dataset.leNavTools = '1';
     tools.innerHTML =
-      '<span class="le-nav-grip" title="Geser untuk memindah" aria-hidden="true">⠿</span>' +
+      (canDrag ? '<span class="le-nav-grip" title="Geser untuk memindah" aria-hidden="true">⠿</span>' : '') +
       '<span class="le-nav-del" title="Hapus dari menu" role="button" aria-label="Hapus dari menu">×</span>';
     tools.addEventListener('pointerdown', (event) => event.stopPropagation());
     tools.addEventListener('click', (event) => {
@@ -432,11 +507,13 @@
       event.stopPropagation();
     });
     const grip = tools.querySelector('.le-nav-grip');
-    grip.addEventListener('pointerdown', startNavDrag);
-    grip.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-    });
+    if (grip) {
+      grip.addEventListener('pointerdown', startNavDrag);
+      grip.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      });
+    }
     tools.querySelector('.le-nav-del').addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -451,14 +528,15 @@
       if (el.querySelector(':scope > .le-nav-tools')) return;
       if (el.style.display === 'none') return;
       el.classList.add('le-nav-movable');
-      el.appendChild(navToolbar(() => deleteNavElement(el)));
+      const canDrag = Boolean(el.closest('[data-burger-group]') || el.closest('[data-nav-top]'));
+      el.appendChild(navToolbar(() => deleteNavElement(el), canDrag));
     });
     document.querySelectorAll('[data-nav-group]').forEach((group) => {
       const header = group.querySelector(':scope > button');
       if (!header || header.querySelector(':scope > .le-nav-tools')) return;
       if (group.style.display === 'none') return;
       header.classList.add('le-nav-movable');
-      header.appendChild(navToolbar(() => deleteNavElement(group)));
+      header.appendChild(navToolbar(() => deleteNavElement(group), true));
     });
   }
 
