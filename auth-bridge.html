@@ -129,14 +129,7 @@
         return;
       }
       const backUrl = back.startsWith(targetOrigin) ? back : (targetOrigin + '/');
-      if (!window.opener) {
-        // Mode tanpa popup / aplikasi desktop: tetap tampilkan tombol login.
-        // Setelah berhasil, halaman ini akan diarahkan kembali lewat fragment URL.
-        window.__authBack = backUrl;
-      }
-      if (window.__authBack && !window.opener) {
-        // (tidak ada fallback khusus; tombol tetap dirender di bawah)
-      }
+      const useFragmentReturn = !window.opener && Boolean(backUrl);
 
       let extra = null;
       window.addEventListener('message', (event) => {
@@ -146,7 +139,7 @@
       });
 
       try {
-        window.opener.postMessage({ type: 'nihongo-auth-ready' }, targetOrigin);
+        if (window.opener) window.opener.postMessage({ type: 'nihongo-auth-ready' }, targetOrigin);
       } catch {}
 
       (async () => {
@@ -166,17 +159,30 @@
               btnBox.hidden = true;
               err.hidden = true;
               ok.hidden = false;
-              try {
-                window.opener.postMessage(
-                  { type: 'nihongo-auth-token', token, user: user || null },
-                  targetOrigin
-                );
-              } catch {}
-              setTimeout(() => {
+              if (window.opener) {
                 try {
-                  window.close();
+                  window.opener.postMessage(
+                    { type: 'nihongo-auth-token', token, user: user || null },
+                    targetOrigin
+                  );
                 } catch {}
-              }, 1200);
+                setTimeout(() => {
+                  try {
+                    window.close();
+                  } catch {}
+                }, 1200);
+                return;
+              }
+              if (useFragmentReturn) {
+                const frag =
+                  '#nihongo_token=' +
+                  encodeURIComponent(token) +
+                  '&nihongo_user=' +
+                  encodeURIComponent(JSON.stringify(user || {}));
+                window.location.replace(backUrl + frag);
+                return;
+              }
+              fail('Login berhasil, tapi halaman tidak bisa kembali. Tutup jendela ini lalu muat ulang situs.');
             },
           });
         } catch (e) {
