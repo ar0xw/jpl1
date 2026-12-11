@@ -439,8 +439,14 @@
 
   <div class="toolbar">
     <strong>Tabel Konjugasi Kata Kerja <span>137 · A4 LANSKAP</span></strong>
+    <span id="modeWrap"><label>Urutan
+      <select id="modeSel" style="background:#fff;color:#18181b;border:1.5px solid #18181b;border-radius:5px;padding:5px 8px;font:700 12px/1 'Archivo',sans-serif;">
+        <option value="pdf">Sesuai PDF (1–137)</option>
+        <option value="gol">Per Golongan</option>
+      </select>
+    </label></span>
     <div class="spacer"></div>
-    <label><input type="checkbox" id="imgToggle"> Tampilkan gambar</label>
+    <label id="imgWrap"><input type="checkbox" id="imgToggle"> Tampilkan gambar</label>
     <button type="button" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
     <a href="flashcard.html">← Flashcard</a>
   </div>
@@ -496,7 +502,9 @@
         .filter((v) => v.category === 'kerja')
         .sort((a, b) => a.num - b.num);
 
-      let showImages = new URLSearchParams(location.search).get('gambar') === '1';
+      const params = new URLSearchParams(location.search);
+      let showImages = params.get('gambar') === '1';
+      let mode = params.get('urut') === 'gol' ? 'gol' : 'pdf';
 
       const GROUP = {
         godan: { label: '1', cls: 'g1' },
