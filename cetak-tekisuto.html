@@ -212,19 +212,6 @@
   body.orient-landscape .vocab col.c-kanji { width: 38mm; }
   body.orient-landscape .vocab col.c-kana { width: 34mm; }
 
-  .vocab thead th {
-    padding: 1.8mm 2mm;
-    border-bottom: 1.2pt solid var(--ink);
-    background: var(--soft);
-    font-size: 7.8pt;
-    font-weight: 800;
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    text-align: left;
-    white-space: nowrap;
-  }
-  .vocab thead th.no { text-align: right; }
-
   .vocab td {
     padding: 1.35mm 2mm;
     border-bottom: .6pt solid var(--line);
@@ -255,7 +242,6 @@
   body.orient-landscape .vocab td.kana { font-size: 9pt; }
   body.orient-landscape .vocab td.arti { font-size: 9.5pt; }
   body.orient-landscape .vocab td.no { font-size: 8.5pt; }
-  body.orient-landscape .vocab thead th { font-size: 7.4pt; padding: 1.6mm 1.8mm; }
 
   .chapter + .chapter { margin-top: 5mm; }
   .chapter-title {
@@ -316,7 +302,6 @@
     .page-head h1 { font-size: 13pt; }
     .vocab td.jp { font-size: 9pt; }
     .vocab td.arti { font-size: 8.6pt; }
-    .vocab thead th { font-size: 7pt; }
   }
 
   @media print {
@@ -332,9 +317,7 @@
       border-radius: 0;
       box-shadow: none;
     }
-    .vocab thead { display: table-header-group; }
     .vocab tr { break-inside: avoid; page-break-inside: avoid; }
-    .vocab thead th { position: static; }
     .page-head { break-after: avoid; page-break-after: avoid; }
     /* Tiap bab mulai di halaman baru; sisa halaman dibiarkan kosong. */
     .chapter + .chapter { break-before: page; page-break-before: always; }
@@ -506,25 +489,27 @@
 
       // Pisahkan bentuk tulisan (kanji) dari cara bacanya:
       // "あの人（ひと）" → kanji: "あの人", kana: "あのひと".
-      function splitWord(jp) {
-        const kanji = jp.replace(/[（(][^）)]*[）)]/g, '').trim();
-        let kana = '';
+      // Kata yang memang tidak punya kanji (mis. "これ") → kanji kosong, kana kata lengkap.
+      const KANA_FALLBACK = {
+        'カンボジア人': 'カンボジアじん',
+        '下': 'した',
+      };
 
-        if (/[（(]/.test(jp)) {
-          if (/[\u4e00-\u9fff]/.test(jp)) {
-            // Ganti tiap "kanji（baca）" dengan bacanya, sisakan kana di luar kurung.
-            kana = jp
-              .replace(/([\u4e00-\u9fff]+)[（(]([^）)]*)[）)]/g, '$2')
-              .replace(/[（(]([^）)]*)[）)]/g, '$1')
-              .trim();
-          } else {
-            // Kata kana/katakana dengan bentuk lain dalam kurung, mis. あそこ（あちら）.
-            const match = jp.match(/[（(]([^）)]*)[）)]/);
-            kana = match ? match[1].trim() : '';
-          }
+      function splitWord(jp) {
+        if (!/[\u4e00-\u9fff]/.test(jp)) {
+          return { kanji: '', kana: jp.trim() };
         }
 
-        return { kanji: kanji || jp, kana };
+        const kanji = jp.replace(/[（(][^）)]*[）)]/g, '').trim();
+        let kana = jp
+          // Ganti tiap "kanji（baca）" dengan bacanya, sisakan kana di luar kurung.
+          .replace(/([\u4e00-\u9fff]+)[（(]([^）)]*)[）)]/g, '$2')
+          .replace(/[（(]([^）)]*)[）)]/g, '$1')
+          .trim();
+
+        if (!/[（(]/.test(jp) && KANA_FALLBACK[jp]) kana = KANA_FALLBACK[jp];
+
+        return { kanji, kana };
       }
 
       function renderChapters(items) {
@@ -568,14 +553,6 @@
                     <col class="c-kana" />
                     <col class="c-arti" />
                   </colgroup>
-                  <thead>
-                    <tr>
-                      <th class="no">No.</th>
-                      <th>Kanji</th>
-                      <th>Kana</th>
-                      <th>Arti Indonesia</th>
-                    </tr>
-                  </thead>
                   <tbody>${rows}</tbody>
                 </table>
               </div>
