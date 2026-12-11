@@ -236,7 +236,7 @@
         <span id="systemToggleLabel">カタカナ Katakana</span>
       </button>
 
-      <a href="print-kana-landscape.html" target="_blank" class="nb-btn px-2.5 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Flashcard kana lengkap siap cetak A4 lanskap">
+      <a id="printKanaLink" href="print-kana-landscape.html?set=hiragana" target="_blank" class="nb-btn px-2.5 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Flashcard kana lengkap siap cetak A4 lanskap">
         Cetak A4
       </a>
 
@@ -739,6 +739,7 @@
     const systemToggleBtn = document.getElementById('systemToggleBtn');
     const systemToggleLabel = document.getElementById('systemToggleLabel');
     const modalGridTitle = document.getElementById('modalGridTitle');
+    const printKanaLink = document.getElementById('printKanaLink');
 
     const flashcardEl = document.getElementById('flashcard');
     const cardFrontFace = document.getElementById('cardFrontFace');
