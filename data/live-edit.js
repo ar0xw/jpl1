@@ -303,6 +303,239 @@
 
   let navApplied = {};
   let navDefaults = new Map(); // data-nav-text id -> teks asli
+  let navHiddenEls = new Map(); // element -> display asli
+  let navLayoutBaseline = '';
+  let navDrag = null;
+
+  function navTargetById(id) {
+    if (!id) return null;
+    if (id.startsWith('group:')) {
+      return document.querySelector(`[data-nav-group="${cssEscape(id.slice(6))}"]`);
+    }
+    return document.querySelector(`[data-nav-item="${cssEscape(id)}"]`);
+  }
+
+  function navIdOf(el) {
+    if (!el) return '';
+    if (el.dataset.navGroup) return `group:${el.dataset.navGroup}`;
+    return el.dataset.navItem || '';
+  }
+
+  function emptyNavLayout() {
+    return { hidden: [], order: { groups: [], items: {} } };
+  }
+
+  function normalizeNavLayout(value) {
+    let raw = value;
+    if (typeof raw === 'string') {
+      try {
+        raw = JSON.parse(raw);
+      } catch {
+        raw = null;
+      }
+    }
+    const out = emptyNavLayout();
+    if (!raw || typeof raw !== 'object') return out;
+    if (Array.isArray(raw.hidden)) out.hidden = raw.hidden.map(String).filter(Boolean);
+    if (raw.order && typeof raw.order === 'object') {
+      if (Array.isArray(raw.order.groups)) out.order.groups = raw.order.groups.map(String).filter(Boolean);
+      if (raw.order.items && typeof raw.order.items === 'object') {
+        Object.entries(raw.order.items).forEach(([groupKey, ids]) => {
+          if (Array.isArray(ids)) out.order.items[groupKey] = ids.map(String).filter(Boolean);
+        });
+      }
+    }
+    return out;
+  }
+
+  function navLayoutFromOverrides(map) {
+    const entry = map && map['nav:layout'];
+    return entry ? normalizeNavLayout(entry.value) : emptyNavLayout();
+  }
+
+  function collectNavLayout() {
+    const layout = emptyNavLayout();
+    document.querySelectorAll('[data-nav-item],[data-nav-group]').forEach((el) => {
+      if (el.style.display === 'none') {
+        const id = navIdOf(el);
+        if (id && !layout.hidden.includes(id)) layout.hidden.push(id);
+      }
+    });
+    const groupsContainer = document.querySelector('[data-nav-groups]');
+    if (groupsContainer) {
+      layout.order.groups = [...groupsContainer.querySelectorAll('[data-nav-group]')]
+        .map((el) => el.dataset.navGroup)
+        .filter(Boolean);
+    }
+    document.querySelectorAll('[data-burger-group]').forEach((group) => {
+      const key = group.dataset.burgerGroup;
+      if (!key) return;
+      const ids = [...group.querySelectorAll('[data-nav-item]')]
+        .map((el) => el.dataset.navItem)
+        .filter(Boolean);
+      if (ids.length) layout.order.items[key] = ids;
+    });
+    return layout;
+  }
+
+  function applyNavOrder(order) {
+    if (!order || typeof order !== 'object') return;
+    const groupsContainer = document.querySelector('[data-nav-groups]');
+    if (groupsContainer && Array.isArray(order.groups)) {
+      order.groups.forEach((key) => {
+        const el = groupsContainer.querySelector(`[data-nav-group="${cssEscape(key)}"]`);
+        if (el && el.parentElement === groupsContainer) groupsContainer.appendChild(el);
+      });
+    }
+    if (order.items && typeof order.items === 'object') {
+      Object.entries(order.items).forEach(([groupKey, ids]) => {
+        const group = document.getElementById(`burgerGroup_${groupKey}`);
+        if (!group || !Array.isArray(ids)) return;
+        ids.forEach((id) => {
+          const el = group.querySelector(`[data-nav-item="${cssEscape(id)}"]`);
+          if (el && el.parentElement === group) group.appendChild(el);
+        });
+      });
+    }
+  }
+
+  function applyNavHidden(layout) {
+    navHiddenEls.forEach((display, el) => {
+      el.style.display = display;
+    });
+    navHiddenEls.clear();
+    const hidden = (layout && layout.hidden) || [];
+    hidden.forEach((id) => {
+      const el = navTargetById(id);
+      if (!el) return;
+      if (!navHiddenEls.has(el)) navHiddenEls.set(el, el.style.display);
+      el.style.display = 'none';
+    });
+  }
+
+  function removeNavDecorations() {
+    document.querySelectorAll('.le-nav-tools').forEach((el) => el.remove());
+    document.querySelectorAll('.le-nav-movable').forEach((el) => el.classList.remove('le-nav-movable'));
+    document.querySelectorAll('.le-nav-dragging').forEach((el) => el.classList.remove('le-nav-dragging'));
+  }
+
+  function navToolbar(onDelete) {
+    const tools = document.createElement('span');
+    tools.className = 'le-nav-tools';
+    tools.dataset.leNavTools = '1';
+    tools.innerHTML =
+      '<span class="le-nav-grip" title="Geser untuk memindah" aria-hidden="true">⠿</span>' +
+      '<span class="le-nav-del" title="Hapus dari menu" role="button" aria-label="Hapus dari menu">×</span>';
+    tools.addEventListener('pointerdown', (event) => event.stopPropagation());
+    tools.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
+    const grip = tools.querySelector('.le-nav-grip');
+    grip.addEventListener('pointerdown', startNavDrag);
+    grip.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
+    tools.querySelector('.le-nav-del').addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      onDelete();
+    });
+    return tools;
+  }
+
+  function decorateNavEditing() {
+    if (!editing) return;
+    document.querySelectorAll('[data-nav-item]').forEach((el) => {
+      if (el.querySelector(':scope > .le-nav-tools')) return;
+      if (el.style.display === 'none') return;
+      el.classList.add('le-nav-movable');
+      el.appendChild(navToolbar(() => deleteNavElement(el)));
+    });
+    document.querySelectorAll('[data-nav-group]').forEach((group) => {
+      const header = group.querySelector(':scope > button');
+      if (!header || header.querySelector(':scope > .le-nav-tools')) return;
+      if (group.style.display === 'none') return;
+      header.classList.add('le-nav-movable');
+      header.appendChild(navToolbar(() => deleteNavElement(group)));
+    });
+  }
+
+  function deleteNavElement(el) {
+    const id = navIdOf(el);
+    if (!id) return;
+    el.style.display = 'none';
+    if (!navHiddenEls.has(el)) navHiddenEls.set(el, '');
+    updateResetMenuButton();
+    setStatus('Menu dihapus. Klik Simpan, atau “Tampilkan menu dihapus” untuk mengembalikan.');
+  }
+
+  function restoreHiddenNav() {
+    const layout = collectNavLayout();
+    layout.hidden = [];
+    applyNavHidden(layout);
+    updateResetMenuButton();
+    setStatus('Menu yang dihapus ditampilkan lagi. Klik Simpan untuk menerbitkan.');
+  }
+
+  function startNavDrag(event) {
+    if (!editing) return;
+    const handle = event.currentTarget;
+    const item = handle.closest('[data-nav-item]');
+    const group = handle.closest('[data-nav-group]');
+    const el = item || group;
+    if (!el) return;
+    event.preventDefault();
+    event.stopPropagation();
+    navDrag = { el, type: item ? 'item' : 'group', pointerId: event.pointerId };
+    el.classList.add('le-nav-dragging');
+    try {
+      handle.setPointerCapture(event.pointerId);
+    } catch {}
+    document.addEventListener('pointermove', onNavDragMove);
+    document.addEventListener('pointerup', endNavDrag, { once: true });
+    document.addEventListener('pointercancel', endNavDrag, { once: true });
+  }
+
+  function onNavDragMove(event) {
+    if (!navDrag) return;
+    const { el, type } = navDrag;
+    const panel = document.getElementById('navBurgerPanel');
+    if (panel) {
+      const rect = panel.getBoundingClientRect();
+      if (event.clientY < rect.top + 30) panel.scrollTop -= 12;
+      else if (event.clientY > rect.bottom - 30) panel.scrollTop += 12;
+    }
+    const under = document.elementFromPoint(event.clientX, event.clientY);
+    if (!under) return;
+    if (type === 'group') {
+      const target = under.closest('[data-nav-group]');
+      if (!target || target === el) return;
+      const container = el.parentElement;
+      if (!container || target.parentElement !== container) return;
+      const rect = target.getBoundingClientRect();
+      const before = event.clientY < rect.top + rect.height / 2;
+      container.insertBefore(el, before ? target : target.nextSibling);
+    } else {
+      const target = under.closest('[data-nav-item]');
+      if (!target || target === el) return;
+      const container = el.parentElement;
+      if (!container || target.parentElement !== container) return;
+      const rect = target.getBoundingClientRect();
+      const before = event.clientY < rect.top + rect.height / 2;
+      container.insertBefore(el, before ? target : target.nextSibling);
+    }
+  }
+
+  function endNavDrag() {
+    if (!navDrag) return;
+    navDrag.el.classList.remove('le-nav-dragging');
+    navDrag = null;
+    document.removeEventListener('pointermove', onNavDragMove);
+    updateResetMenuButton();
+    setStatus('Susunan menu diperbarui. Klik Simpan untuk menerbitkan.');
+  }
 
   function navElements() {
     return [...document.querySelectorAll('[data-nav-text]')];
@@ -329,8 +562,13 @@
       else if (navDefaults.has(id)) el.textContent = navDefaults.get(id);
     });
 
+    const layout = navLayoutFromOverrides(map);
+    applyNavOrder(layout.order);
+    applyNavHidden(layout);
+
     navApplied = map;
     updateResetMenuButton();
+    if (editing) decorateNavEditing();
   }
 
   async function fetchContent(pageId) {
@@ -695,6 +933,7 @@
     document.body.classList.add('le-editing');
     ui.fab.hidden = true;
     ui.panel.hidden = false;
+    navLayoutBaseline = JSON.stringify(collectNavLayout());
     updateResetMenuButton();
     setStatus('');
     // Buka menu setelah event klik selesai, agar tidak langsung ditutup oleh
@@ -732,17 +971,24 @@
       editOriginals.set(key, { el, kind: 'img', value: el.getAttribute('src') || '' });
     });
 
+    decorateNavEditing();
+
     if (!textTargets.length && !navTargets.length && !imageTargets.length) {
       setStatus('Tidak ada konten yang bisa diedit di halaman ini.', 'error');
     } else {
       setStatus(
-        `${textTargets.length + navTargets.length} teks & ${imageTargets.length} gambar siap diedit.`
+        `${textTargets.length + navTargets.length} teks & ${imageTargets.length} gambar siap diedit. Menu bisa digeser (⠿) atau dihapus (×).`
       );
     }
   }
 
   function exitEdit() {
     editing = false;
+    removeNavDecorations();
+    if (navDrag) {
+      document.removeEventListener('pointermove', onNavDragMove);
+      navDrag = null;
+    }
     closeNavAfterEditing();
     document.body.classList.remove('le-editing');
     document.querySelectorAll('[data-le-key]').forEach((el) => {
@@ -794,6 +1040,7 @@
   function cancelEdit() {
     if (!editing) return;
     restoreEditOriginals();
+    applyNavOverrides(navApplied);
     exitEdit();
   }
 
