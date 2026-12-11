@@ -448,7 +448,7 @@
       </button>
 
       <p id="interactionHint" class="text-xs text-center" style="color: var(--nb-muted);">
-        Geser kiri/kanan untuk pindah &middot; Tap kata untuk dengar lafalnya
+        Geser ke kiri untuk kartu berikutnya &middot; Tap kata untuk dengar lafalnya
       </p>
     </div>
 
@@ -1389,7 +1389,7 @@
         studyViewEl.classList.add('flex');
         studyFooterEl.classList.remove('hidden');
         shuffleBtnEl.classList.remove('hidden');
-        interactionHintEl.textContent = 'Geser kiri / kanan untuk pindah • Tap kata untuk dengar lafalnya';
+        interactionHintEl.textContent = 'Geser ke kiri untuk kartu berikutnya • Tap kata untuk dengar lafalnya';
         renderCard();
       }
     }
@@ -1576,9 +1576,9 @@
     cardStage.addEventListener('touchend', (e) => {
       if (e.target.closest('#speakBtn') || e.target.closest('.word-speak-item')) return;
       const dx = e.changedTouches[0].screenX - touchStartX;
-      if (isSwiping && Math.abs(dx) > 42) {
-        if (dx < 0) nextCard();
-        else prevCard();
+      // Hanya geser ke kiri yang memindah kartu (maju). Geser kanan diabaikan.
+      if (isSwiping && dx < -42) {
+        nextCard();
       }
     });
 
