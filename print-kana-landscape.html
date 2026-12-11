@@ -438,6 +438,7 @@
     <strong>10 kartu per lembar</strong> (2 kolom &times; 5 baris) &middot; ukuran kartu &plusmn;143 &times; 40 mm.
     Cetak <strong>2 sisi</strong> dengan opsi <strong>Flip on Short Edge</strong>, skala <strong>100%</strong>, tanpa margin tambahan.
     Sisi belakang sudah dicerminkan otomatis agar kartu pas saat dibalik.
+    Pilih <strong>Gabungan (1 sisi)</strong> bila ingin kana, romaji, dan contoh kata tercetak pada satu sisi.
     <span class="legend"><span class="dot hira"></span>Hiragana</span>
     <span class="legend"><span class="dot kata"></span>Katakana</span>
   </p>
@@ -625,7 +626,7 @@
 
         const sets = side === 'both' ? [pages.length, pages.length] : [pages.length];
         const sheetTotal = sets.reduce((sum, n) => sum + n, 0);
-        els.meta.textContent = `${items.length} kartu · ${sheetTotal} halaman cetak`;
+        els.meta.textContent = `${items} kartu · ${sheetTotal} halaman cetak`;
 
         els.filterButtons.forEach((btn) => {
           const active = btn.dataset.filter === filter;
