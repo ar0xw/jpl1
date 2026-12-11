@@ -603,7 +603,10 @@
       }
 
       function render() {
-        const cols = showImages
+        const useGrouped = mode === 'gol';
+        const imgsOn = showImages && useGrouped;
+
+        const cols = imgsOn
           ? ['2.6%', '5%', '14%', '16%', '3%', '10%', '11%', '9%', '9%', '10%', '10.4%']
           : ['3%', '15%', '18%', '3.4%', '10%', '11%', '9%', '9%', '10%', '11.6%'];
 
@@ -611,10 +614,61 @@
           .map((w) => `<col style="width:${w}">`)
           .join('');
 
+        const colCount = imgsOn ? 11 : 10;
+
+        function verbRow(v) {
+          const c = conjugate(v);
+          const g = GROUP[v.type] || GROUP.godan;
+          const kanji = v.kanji && v.kanji !== v.kana
+            ? `<span class="kanji">${esc(v.kanji)}</span>`
+            : '';
+          return `
+            <tr>
+              <td class="num">${v.num}</td>
+              ${imgsOn ? `<td class="thumb-cell"><img class="thumb" src="${esc(v.image)}" alt="" loading="eager"></td>` : ''}
+              <td class="kotoba"><span class="kana">${esc(v.kana)}</span>${kanji}</td>
+              <td class="arti">${esc(v.indonesian)}</td>
+              <td class="gol ${g.cls}">${g.label}</td>
+              <td class="form">${esc(c.masu)}</td>
+              <td class="form">${esc(c.masen)}</td>
+              <td class="form">${esc(c.te)}</td>
+              <td class="form">${esc(c.ta)}</td>
+              <td class="form">${esc(c.nai)}</td>
+              <td class="form">${esc(c.nakatta)}</td>
+            </tr>`;
+        }
+
+        function cardHtml(v) {
+          const c = conjugate(v);
+          const g = GROUP[v.type] || GROUP.godan;
+          const forms = [
+            ['ます', c.masu],
+            ['ません', c.masen],
+            ['て', c.te],
+            ['た', c.ta],
+            ['ない', c.nai],
+            ['なかった', c.nakatta],
+          ];
+          const kanji = v.kanji && v.kanji !== v.kana ? `<small>${esc(v.kanji)}</small>` : '';
+          return `
+            <article class="vcard ${g.cls}">
+              <div class="vc-head">
+                <span class="vc-no">#${v.num}</span>
+                ${imgsOn ? `<img class="vc-thumb" src="${esc(v.image)}" alt="" loading="eager">` : ''}
+                <span class="vc-kotoba">${esc(v.kana)}${kanji}</span>
+                <span class="vc-gol ${g.cls}">Gol ${g.label}</span>
+              </div>
+              <div class="vc-arti">${esc(v.indonesian)}</div>
+              <div class="vc-grid">
+                ${forms.map(([label, value]) => `<div class="vc-form"><span>${label}</span><b>${esc(value)}</b></div>`).join('')}
+              </div>
+            </article>`;
+        }
+
         document.getElementById('head').innerHTML = `
           <tr>
             <th>No</th>
-            ${showImages ? '<th>Gambar</th>' : ''}
+            ${imgsOn ? '<th>Gambar</th>' : ''}
             <th>Kata Kerja<span class="sub">辞書形</span></th>
             <th>Arti</th>
             <th>Gol.</th>
@@ -626,86 +680,64 @@
             <th>なかった<span class="sub">lampau negatif</span></th>
           </tr>`;
 
-        const SECTIONS_WITH_ITEMS = SECTIONS.map((s) => ({
-          ...s,
-          items: VERBS.filter((v) => v.type === s.type),
-        })).filter((s) => s.items.length);
+        if (useGrouped) {
+          const sections = SECTIONS.map((s) => ({
+            ...s,
+            items: VERBS.filter((v) => v.type === s.type),
+          })).filter((s) => s.items.length);
 
-        const colCount = showImages ? 11 : 10;
-
-        document.getElementById('body').innerHTML = SECTIONS_WITH_ITEMS.map((section) => {
-          const headRow = `
-            <tr class="group-row ${section.cls}">
-              <td colspan="${colCount}">
-                <span class="grp-title">${section.title}</span>
-                <span class="grp-note">${section.note} &middot; ${section.items.length} kata</span>
-              </td>
-            </tr>`;
-
-          const rows = section.items.map((v) => {
-            const c = conjugate(v);
-            const g = GROUP[v.type] || GROUP.godan;
-            const kanji = v.kanji && v.kanji !== v.kana
-              ? `<span class="kanji">${esc(v.kanji)}</span>`
-              : '';
-            return `
-              <tr>
-                <td class="num">${v.num}</td>
-                ${showImages ? `<td class="thumb-cell"><img class="thumb" src="${esc(v.image)}" alt="" loading="eager"></td>` : ''}
-                <td class="kotoba"><span class="kana">${esc(v.kana)}</span>${kanji}</td>
-                <td class="arti">${esc(v.indonesian)}</td>
-                <td class="gol ${g.cls}">${g.label}</td>
-                <td class="form">${esc(c.masu)}</td>
-                <td class="form">${esc(c.masen)}</td>
-                <td class="form">${esc(c.te)}</td>
-                <td class="form">${esc(c.ta)}</td>
-                <td class="form">${esc(c.nai)}</td>
-                <td class="form">${esc(c.nakatta)}</td>
+          document.getElementById('body').innerHTML = sections.map((section) => {
+            const headRow = `
+              <tr class="group-row ${section.cls}">
+                <td colspan="${colCount}">
+                  <span class="grp-title">${section.title}</span>
+                  <span class="grp-note">${section.note} &middot; ${section.items.length} kata</span>
+                </td>
               </tr>`;
+            return headRow + section.items.map(verbRow).join('');
           }).join('');
 
-          return headRow + rows;
-        }).join('');
-
-        document.getElementById('cards').innerHTML = SECTIONS_WITH_ITEMS.map((section) => {
-          const head = `
-            <h2 class="cards-group ${section.cls}">${section.title}<small>${section.items.length} kata</small></h2>`;
-
-          const cards = section.items.map((v) => {
-            const c = conjugate(v);
-            const g = GROUP[v.type] || GROUP.godan;
-            const forms = [
-              ['ます', c.masu],
-              ['ません', c.masen],
-              ['て', c.te],
-              ['た', c.ta],
-              ['ない', c.nai],
-              ['なかった', c.nakatta],
-            ];
-            const kanji = v.kanji && v.kanji !== v.kana ? `<small>${esc(v.kanji)}</small>` : '';
-            return `
-              <article class="vcard ${g.cls}">
-                <div class="vc-head">
-                  <span class="vc-no">#${v.num}</span>
-                  ${showImages ? `<img class="vc-thumb" src="${esc(v.image)}" alt="" loading="eager">` : ''}
-                  <span class="vc-kotoba">${esc(v.kana)}${kanji}</span>
-                  <span class="vc-gol ${g.cls}">Gol ${g.label}</span>
-                </div>
-                <div class="vc-arti">${esc(v.indonesian)}</div>
-                <div class="vc-grid">
-                  ${forms.map(([label, value]) => `<div class="vc-form"><span>${label}</span><b>${esc(value)}</b></div>`).join('')}
-                </div>
-              </article>`;
+          document.getElementById('cards').innerHTML = sections.map((section) => {
+            const head = `
+              <h2 class="cards-group ${section.cls}">${section.title}<small>${section.items.length} kata</small></h2>`;
+            return head + section.items.map(cardHtml).join('');
           }).join('');
+        } else {
+          document.getElementById('body').innerHTML = VERBS.map(verbRow).join('');
+          document.getElementById('cards').innerHTML =
+            '<h2 class="cards-group">Urutan PDF · 1–137</h2>' + VERBS.map(cardHtml).join('');
+        }
 
-          return head + cards;
-        }).join('');
+        // Judul & catatan halaman mengikuti mode.
+        const pageTitle = document.querySelector('.page-head h1');
+        const pageSub = document.querySelector('.page-head p');
+        if (pageTitle) {
+          pageTitle.textContent = useGrouped
+            ? 'Tabel Lengkap Kata Kerja & Perubahan Bentuk'
+            : 'Kata Kerja — Urutan Sesuai PDF';
+        }
+        if (pageSub) {
+          pageSub.textContent = useGrouped
+            ? '137 kata kerja · dikelompokkan per golongan · bentuk kamus, sopan, netral, negatif'
+            : '137 kata kerja · urutan PDF (KATA KERJA DAN GAMBAR) 1–137 · tanpa gambar';
+        }
+        const legend = document.querySelector('.legend');
+        if (legend) legend.style.display = useGrouped ? '' : 'none';
+        const imgWrap = document.getElementById('imgWrap');
+        if (imgWrap) imgWrap.style.display = useGrouped ? '' : 'none';
       }
 
       const toggle = document.getElementById('imgToggle');
       toggle.checked = showImages;
       toggle.addEventListener('change', () => {
         showImages = toggle.checked;
+        render();
+      });
+
+      const modeSel = document.getElementById('modeSel');
+      modeSel.value = mode;
+      modeSel.addEventListener('change', () => {
+        mode = modeSel.value;
         render();
       });
 
