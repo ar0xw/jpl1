@@ -238,6 +238,30 @@
     letter-spacing: -.055em;
   }
 
+  /* SISI GABUNGAN (1 sisi) */
+  .combined-inner {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .combined .kana-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #e4e4e7;
+    padding-right: 10px;
+    min-width: 0;
+  }
+  .combined .kana-big { margin: 0; }
+  .combined-info { min-width: 0; }
+  .combined-info .romaji {
+    margin-bottom: 4px;
+    font-size: clamp(18px, 2vw, 24px);
+  }
+
   /* SISI BELAKANG */
   .back-inner {
     width: 100%;
@@ -370,6 +394,9 @@
     .kana-big { font-size: 36pt; margin-top: 1mm; }
     .card.yoon .kana-big { font-size: 27pt; letter-spacing: -.08em; }
     .back-inner { gap: 3mm; margin-top: 1.5mm; }
+    .combined-inner { gap: 3.5mm; margin-top: 1.5mm; }
+    .combined .kana-col { padding-right: 2.8mm; }
+    .combined-info .romaji { font-size: 16pt; margin-bottom: 1mm; }
     .romaji-box { padding-right: 2.5mm; }
     .romaji { font-size: 17pt; }
     .kana-mini { font-size: 8pt; margin-top: .6mm; }
@@ -398,6 +425,7 @@
       <button type="button" class="chip active" data-side="both">Depan + Belakang</button>
       <button type="button" class="chip" data-side="front">Depan</button>
       <button type="button" class="chip" data-side="back">Belakang</button>
+      <button type="button" class="chip" data-side="combined">Gabungan (1 sisi)</button>
     </div>
 
     <div class="spacer"></div>
@@ -427,7 +455,7 @@
 
       const params = new URLSearchParams(location.search);
       let filter = ['all', 'hiragana', 'katakana'].includes(params.get('set')) ? params.get('set') : 'all';
-      let side = ['both', 'front', 'back'].includes(params.get('sisi')) ? params.get('sisi') : 'both';
+      let side = ['both', 'front', 'back', 'combined'].includes(params.get('sisi')) ? params.get('sisi') : 'both';
 
       const els = {
         sheets: document.getElementById('sheets'),
