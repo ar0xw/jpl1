@@ -353,6 +353,14 @@
       grid-template-rows: repeat(5, minmax(0, 1fr));
       grid-auto-rows: auto;
     }
+    /* Lembar terakhir yang belum penuh: jangan paksa 5 baris kosong */
+    .sheet.partial {
+      height: auto;
+    }
+    .sheet.partial .grid {
+      height: auto;
+      grid-template-rows: repeat(var(--rows, 1), 39.8mm);
+    }
     .card {
       padding: 7mm 4mm 3mm;
     }
@@ -515,14 +523,18 @@
         const tags = Array.from(new Set(cards.map((card) => card.tag))).join(' · ');
         const sideLabel = isBack ? 'Belakang' : 'Depan';
         const sideClass = isBack ? 'side-back' : 'side-front';
+        const isPartial = cards.length < PAGE_CARDS;
+        const rows = Math.ceil(cards.length / COLS);
+        const sheetClass = isPartial ? 'sheet partial' : 'sheet';
+        const gridStyle = isPartial ? ` style="--rows:${rows}"` : '';
 
         return `
-          <section class="sheet" aria-label="Lembar ${pageIndex + 1} ${sideLabel}">
+          <section class="${sheetClass}" aria-label="Lembar ${pageIndex + 1} ${sideLabel}">
             <div class="sheet-label">
               <span>Lembar ${pageIndex + 1}/${pageTotal} &middot; ${esc(tags)}</span>
               <span class="${sideClass}">${sideLabel}</span>
             </div>
-            <div class="grid">
+            <div class="grid"${gridStyle}>
               ${ordered.map((card) => (isBack ? backCard(card) : frontCard(card))).join('')}
             </div>
           </section>`;
