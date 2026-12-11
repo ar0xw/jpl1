@@ -26,6 +26,7 @@
     '.le-fab',
     '.le-panel',
     '.le-toast',
+    '.le-float',
     'script',
     'style',
     'noscript',
@@ -1017,7 +1018,7 @@
       .le-fab { left: 12px; bottom: 12px; padding: 9px 12px; font-size: 12px; }
       .le-panel { right: 8px; left: 8px; bottom: 8px; width: auto; max-height: calc(100vh - 16px); }
     }
-    @media print { .le-fab, .le-panel, .le-toast { display: none !important; } }
+    @media print { .le-fab, .le-panel, .le-toast, .le-float, .le-nav-tools { display: none !important; } }
   `;
 
   function ensureUi() {
@@ -1239,6 +1240,8 @@
     ui.fab.hidden = true;
     ui.panel.hidden = false;
     ui.deleteEl.hidden = true;
+    ui.float.hidden = true;
+    pageOriginalPositions.clear();
     navLayoutBaseline = JSON.stringify(collectNavLayout());
     pageLayoutBaseline = JSON.stringify(collectPageLayout());
     updateResetMenuButton();
@@ -1319,6 +1322,7 @@
       ui.deleteEl.hidden = true;
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
+      ui.float.hidden = true;
       setStatus('');
     }
   }
@@ -1377,7 +1381,10 @@
     restoreEditOriginals();
     applyNavOverrides(navApplied);
     restoreNavBaseline();
-    applyPageLayout(normalizePageLayout(pageLayoutBaseline || JSON.stringify({ hidden: [] })));
+    restorePagePositions();
+    const baselinePage = normalizePageLayout(pageLayoutBaseline || JSON.stringify({ hidden: [], moves: [] }));
+    applyPageLayout(baselinePage);
+    pageMoveLog = baselinePage.moves.slice();
     exitEdit();
   }
 
@@ -1685,6 +1692,17 @@
     ensureUi();
     checkAdmin();
     setInterval(checkAdmin, 5000);
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (editing) repositionFloatTools();
+      },
+      true
+    );
+    window.addEventListener('resize', () => {
+      if (editing) repositionFloatTools();
+    });
   }
 
   if (document.readyState === 'loading') {
