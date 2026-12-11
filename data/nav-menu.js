@@ -39,6 +39,7 @@
       { label: 'Tips & Trik Menghafal', href: 'mengenal-kana.html#tips', localHashOn: 'mengenal-kana' },
     ],
     flashcard: [
+      { label: 'Hiragana & Katakana (208) · Lipat A4', href: 'print-kana-flashcard.html', key: 'print-kana-flashcard' },
       { label: 'Kata Kerja (137) · Konjugasi', href: 'flashcard-deck.html?deck=kerja' },
       { label: 'Kata Benda (244)', href: 'flashcard-deck.html?deck=benda' },
       { label: 'Kata Sifat (71) · Contoh Frasa', href: 'flashcard-deck.html?deck=sifat' },
@@ -138,7 +139,7 @@
         label: 'Flashcard',
         bg: 'var(--nb-yellow)',
         ink: 'var(--nb-yellow-ink)',
-        defaultOpen: activePage === 'flashcard' || activePage === 'kana' || activePage === 'flashcard-deck',
+        defaultOpen: activePage === 'flashcard' || activePage === 'kana' || activePage === 'flashcard-deck' || activePage === 'print-kana-flashcard',
       },
       {
         key: 'kotoba',

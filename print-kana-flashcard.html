@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flashcard Hiragana &amp; Katakana Lipat 6 × 3,5 cm — A4 Lanskap</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 6mm;
+    @bottom-left {
+      content: "jpl1.my.id/kana";
+      font-family: 'Archivo', sans-serif;
+      font-size: 6pt;
+      color: #71717a;
+    }
+    @bottom-right {
+      content: "Halaman " counter(page) " / " counter(pages);
+      font-family: 'Archivo', sans-serif;
+      font-size: 6pt;
+      color: #71717a;
+    }
+  }
+
+  :root {
+    --ink: #18181b;
+    --muted: #52525b;
+    --cut: #3f3f46;
+    --fold: #a1a1aa;
+    --soft: #f4f4f5;
+    --hira: #0284c7;
+    --hira-soft: #e0f2fe;
+    --kata: #e11d48;
+    --kata-soft: #ffe4e6;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #eef0f4;
+    color: var(--ink);
+    font-family: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 16px;
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 2px 0 rgba(0,0,0,.25);
+  }
+  .toolbar strong { font-size: 14px; letter-spacing: -.01em; }
+  .toolbar strong span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    opacity: .72;
+    margin-left: 8px;
+  }
+  .toolbar .spacer { flex: 1 1 0; }
+
+  .chip-group {
+    display: inline-flex;
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 7px;
+  }
+  .chip {
+    border: 0;
+    border-radius: 5px;
+    padding: 5px 9px;
+    background: transparent;
+    color: #d4d4d8;
+    font: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip.active { background: #fde047; color: var(--ink); }
+
+  .toolbar button.primary,
+  .toolbar a.tb-link {
+    border: 1.5px solid #fff;
+    border-radius: 6px;
+    padding: 7px 11px;
+    background: #fde047;
+    color: var(--ink);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toolbar a.tb-link { background: transparent; color: #fff; }
+  .toolbar button.primary:hover { background: #facc15; }
+  .toolbar a.tb-link:hover { background: rgba(255,255,255,.1); }
+
+  .notice {
+    width: calc(100% - 32px);
+    max-width: 1320px;
+    margin: 16px auto 0;
+    padding: 12px 16px;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .notice strong { color: var(--ink); }
+  .notice ol { margin: 6px 0 0 18px; padding: 0; }
+  .notice li { margin: 2px 0; }
+  .notice .pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid #d4d4d8;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--soft);
+  }
+
+  .pages { padding: 16px 0 30px; }
+
+  .page {
+    width: 297mm;
+    min-height: 210mm;
+    margin: 0 auto 18px;
+    padding: 6mm;
+    background: #fff;
+    border: 1px solid #d4d4d8;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  }
+
+  /* Grid 2 pasang kartu x 5 baris = 10 kartu lipat per lembar */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 120mm);
+    grid-template-rows: repeat(var(--rows, 5), 35mm);
+    width: 240mm;
+    margin: 0 auto;
+    border-top: .3mm dashed var(--cut);
+    border-left: .3mm dashed var(--cut);
+    background: #fff;
+  }
+
+  .pair {
+    position: relative;
+    width: 120mm;
+    height: 35mm;
+    display: grid;
+    grid-template-columns: 60mm 60mm;
+    border-right: .3mm dashed var(--cut);
+    border-bottom: .3mm dashed var(--cut);
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #fff;
+  }
+  .pair.hiragana { --accent: var(--hira); --accent-soft: var(--hira-soft); }
+  .pair.katakana { --accent: var(--kata); --accent-soft: var(--kata-soft); }
+
+  .face {
+    position: relative;
+    width: 60mm;
+    height: 35mm;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  /* Sisi depan: kana + kategori + lubang ring */
+  .face.front {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5mm 2mm 2mm;
+    border-right: .35mm dashed var(--fold);
+  }
+
+  .hole {
+    position: absolute;
+    top: 7mm;
+    left: 7mm;
+    width: 3mm;
+    height: 3mm;
+    border: .35mm solid var(--muted);
+    border-radius: 50%;
+  }
+
+  .tag {
+    position: absolute;
+    top: 2.2mm;
+    right: 2.2mm;
+    max-width: 43mm;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border: .3mm solid var(--accent);
+    border-radius: .8mm;
+    padding: .4mm 1.3mm;
+    font-size: 5.2pt;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .jp {
+    text-align: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .kana {
+    font-family: 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+    font-size: 27pt;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .pair.yoon .kana { font-size: 19pt; letter-spacing: -.05em; }
+
+  /* Sisi belakang: romaji + garis + contoh kata */
+  .face.back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.7mm 2.4mm 1.6mm;
+    text-align: center;
+  }
+  .romaji {
+    width: 100%;
+    font-size: 8.6pt;
+    font-weight: 800;
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+  }
+  .rule {
+    width: 100%;
+    border-top: .3mm solid #3f3f46;
+    margin: 1.3mm 0 1.4mm;
+    flex: 0 0 auto;
+  }
+  .examples {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: .6mm;
+    min-width: 0;
+  }
+  .ex {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2mm;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: 7pt;
+    line-height: 1.22;
+  }
+  .ex .word {
+    font-family: 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+    flex: 0 0 auto;
+  }
+  .ex .word .hl { color: var(--accent); }
+  .ex .reading {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6pt;
+    font-weight: 700;
+    color: var(--muted);
+    flex: 0 0 auto;
+  }
+  .ex .mean {
+    color: var(--muted);
+    font-size: 6.4pt;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ex .mean::before { content: "· "; }
+
+  .empty {
+    width: 100%;
+    padding: 40mm 20px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  @media screen and (max-width: 900px) {
+    .toolbar { position: static; }
+    .toolbar strong span { display: none; }
+    .pages { overflow-x: auto; padding: 12px 8px 24px; }
+    .page { margin-bottom: 12px; }
+  }
+
+  @media print {
+    html, body { background: #fff !important; }
+    .toolbar, .notice, .no-print { display: none !important; }
+    .pages { padding: 0; }
+    .page {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: #fff;
+      break-after: page;
+      page-break-after: always;
+    }
+    .page:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <strong>Flashcard Kana Lipat <span id="meta">208 kana · 6 × 3,5 cm</span></strong>
+
+    <div class="chip-group" role="group" aria-label="Pilih aksara">
+      <button type="button" class="chip active" data-filter="all">Semua (208)</button>
+      <button type="button" class="chip" data-filter="hiragana">Hiragana (104)</button>
+      <button type="button" class="chip" data-filter="katakana">Katakana (104)</button>
+    </div>
+
+    <div class="spacer"></div>
+    <a class="tb-link" href="print-kana-landscape.html" title="Versi 1 sisi tanpa lipatan">A4 1 Sisi</a>
+    <a class="tb-link" href="flashcard.html">&larr; Flashcard</a>
+    <button type="button" id="btnPrint" class="primary">🖨️ Cetak / Simpan PDF</button>
+  </div>
+
+  <div class="notice no-print">
+    <strong>Cara membuat:</strong> cetak <strong>1 sisi</strong> (jangan duplex), lipat panel kanan
+    ke belakang di garis putus-putus tengah dengan <strong>sisi cetak di luar</strong>, lalu potong di garis luar.
+    Setelah dilipat, tiap kartu berukuran <span class="pill">6 × 3,5 cm</span> dengan depan (kana)
+    dan belakang (romaji + contoh kata).
+    <ol>
+      <li>Gunakan skala <strong>100%</strong>, margin tambahan <strong>0</strong>, dan kertas A4 landscape.</li>
+      <li>Lubangi lingkaran <strong>3 mm</strong> di pojok kiri depan, menembus kedua lapisan, untuk ring.</li>
+      <li>10 kartu lipat per lembar (2 pasang × 5 baris). Total <strong id="noticeTotal">208</strong> kana lengkap.</li>
+    </ol>
+  </div>
+
+  <main class="pages" id="pages"></main>
+
+  <script src="data/kana-flashcard.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const DATA = typeof KANA_FLASHCARD_DATA !== 'undefined' ? KANA_FLASHCARD_DATA : [];
+      const PER_PAGE = 10;
+      const COLS = 2;
+
+      let filter = 'all';
+
+      const els = {
+        pages: document.getElementById('pages'),
+        meta: document.getElementById('meta'),
+        total: document.getElementById('noticeTotal'),
+        filterButtons: document.querySelectorAll('[data-filter]'),
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function highlightKana(word, target) {
+        const safeWord = esc(word);
+        const safeTarget = esc(target);
+        if (word.includes(target)) {
+          return safeWord.replace(safeTarget, `<span class="hl">${safeTarget}</span>`);
+        }
+        return `<span class="hl">${esc(word.charAt(0))}</span>${esc(word.slice(1))}`;
+      }
+
+      function splitExample(detail) {
+        const text = String(detail || '').trim();
+        const match = text.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+        if (match) return { reading: match[1].trim(), meaning: match[2].trim() };
+        return { reading: text, meaning: '' };
+      }
+
+      function examplesHtml(card) {
+        return (card.w || []).slice(0, 3).map((item) => {
+          const word = item[0] || '';
+          const detail = splitExample(item[1]);
+          return `
+            <div class="ex">
+              <span class="word">${highlightKana(word, card.k)}</span>
+              ${detail.reading ? `<span class="reading">${esc(detail.reading)}</span>` : ''}
+              ${detail.meaning ? `<span class="mean">${esc(detail.meaning)}</span>` : ''}
+            </div>`;
+        }).join('');
+      }
+
+      function pairHtml(card) {
+        const typeClass = card.type === 'katakana' ? 'katakana' : 'hiragana';
+        const yoonClass = card.isYoon ? ' yoon' : '';
+        return `
+          <article class="pair ${typeClass}${yoonClass}">
+            <div class="face front">
+              <span class="hole" aria-hidden="true"></span>
+              <span class="tag">${esc(card.tag)}</span>
+              <div class="jp">
+                <div class="kana">${esc(card.k)}</div>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="romaji">${esc(card.r)}</div>
+              <div class="rule"></div>
+              <div class="examples">${examplesHtml(card)}</div>
+            </div>
+          </article>`;
+      }
+
+      function chunk(list, size) {
+        const out = [];
+        for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+        return out;
+      }
+
+      function filteredData() {
+        if (filter === 'hiragana' || filter === 'katakana') {
+          return DATA.filter((card) => card.type === filter);
+        }
+        return DATA.slice();
+      }
+
+      function render() {
+        const items = filteredData();
+        const pages = chunk(items, PER_PAGE);
+
+        els.pages.innerHTML = pages.length
+          ? pages.map((pairs, index) => {
+              const partial = pairs.length < PER_PAGE;
+              const rows = Math.ceil(pairs.length / COLS);
+              const cls = partial ? 'page partial' : 'page';
+              const style = partial ? ` style="--rows:${rows}"` : '';
+              return `
+                <section class="${cls}" aria-label="Lembar ${index + 1} dari ${pages.length}"${style}>
+                  <div class="grid">${pairs.map(pairHtml).join('')}</div>
+                </section>`;
+            }).join('')
+          : '<div class="page"><p class="empty">Tidak ada kartu untuk ditampilkan.</p></div>';
+
+        if (els.meta) els.meta.textContent = `${items.length} kana · 6 × 3,5 cm · ${pages.length} lembar`;
+        if (els.total) els.total.textContent = String(items.length);
+
+        els.filterButtons.forEach((btn) => {
+          const active = btn.dataset.filter === filter;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        const params = new URLSearchParams();
+        if (filter !== 'all') params.set('set', filter);
+        const qs = params.toString();
+        history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+      }
+
+      els.filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+      const initial = new URLSearchParams(location.search).get('set');
+      if (initial === 'hiragana' || initial === 'katakana') filter = initial;
+
+      render();
+    })();
+  </script>
+</body>
+</html>
