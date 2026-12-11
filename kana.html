@@ -170,6 +170,12 @@
     .mic-listening {
       outline: 2px solid var(--nb-blue);
       outline-offset: 2px;
+      animation: micPulse 1.15s ease-in-out infinite;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
     }
 
     /* Highlight hijau saat jawaban benar */

@@ -148,18 +148,16 @@
         defaultOpen: activePage === 'kosakata' || activePage === 'tekisuto' || activePage === 'modul' || activePage === 'catatan-bab-2' || activePage === 'print-kata-kerja',
       },
     ];
-    if (compact) {
-      groups.push({
-        key: 'lainnya',
-        label: 'Lainnya',
-        bg: 'var(--nb-surface-alt)',
-        ink: 'var(--nb-ink)',
-        defaultOpen: activePage === 'about' || activePage === 'contact',
-      });
-    }
+    groups.push({
+      key: 'lainnya',
+      label: 'Lainnya',
+      bg: 'var(--nb-surface-alt)',
+      ink: 'var(--nb-ink)',
+      defaultOpen: activePage === 'about' || activePage === 'contact',
+    });
 
     const groupsMarkup = groups.map((g) => `
-      <div data-nav-group="${g.key}"${g.key === 'lainnya' ? ' class="md:hidden"' : ''}>
+      <div data-nav-group="${g.key}">
         <button type="button" id="btnBurgerGroup_${g.key}" onclick="window.toggleBurgerGroup('${g.key}')" aria-expanded="${g.defaultOpen}" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: ${g.bg}; color: ${g.ink};">
           <span data-nav-text="group:${g.key}">${g.label}</span>
           ${chevronSvg(g.defaultOpen)}
@@ -241,18 +239,8 @@
   };
 
   function buildBurgerHtml(activePage, compact) {
-    const aboutActive = activePage === 'about';
-    const contactActive = activePage === 'contact';
-    const topLinkClass = (isActive) => `nb-btn px-3 py-1.5 text-[11px] sm:text-xs ${isActive ? 'font-extrabold' : 'font-bold'} whitespace-nowrap`;
-    const topLinkStyle = (isActive) => isActive
-      ? 'background-color: var(--nb-yellow); color: var(--nb-yellow-ink);'
-      : 'background-color: var(--nb-surface-alt); color: var(--nb-ink);';
-    const topLinks = `
-        <a href="about.html" data-nav-item="top:about" class="${topLinkClass(aboutActive)}" style="${topLinkStyle(aboutActive)}"${aboutActive ? ' aria-current="page"' : ''}><span data-nav-text="top:about">About</span></a>
-        <a href="contact.html" data-nav-item="top:contact" class="${topLinkClass(contactActive)}" style="${topLinkStyle(contactActive)}"${contactActive ? ' aria-current="page"' : ''}><span data-nav-text="top:contact">Contact</span></a>`;
     return `
       <div class="inline-flex items-center gap-2.5">
-      ${compact ? `<span data-nav-top class="hidden md:inline-flex items-center gap-2.5">${topLinks}</span>` : `<span data-nav-top class="inline-flex items-center gap-2.5">${topLinks}</span>`}
       <div class="relative" id="burgerNavWrap" data-nav-wrap>
         <button type="button" id="btnNavBurger" onclick="window.toggleNavBurger()" aria-expanded="false" aria-controls="navBurgerPanel" class="nb-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Buka Menu Navigasi">
           <span id="burgerBtnIcon">${burgerSvg(false)}</span>
