@@ -199,7 +199,7 @@
     }
   </style>
 </head>
-<body class="min-h-[100dvh] flex flex-col justify-between select-none">
+<body class="min-h-[100dvh] flex flex-col select-none">
 
   <!-- TOP HEADER -->
   <header class="w-full max-w-lg mx-auto px-4 pt-3.5 pb-2 flex flex-col gap-2.5">
@@ -227,45 +227,27 @@
       </div>
     </div>
 
-    <div class="flex items-center gap-1.5 flex-wrap">
-      <a href="index.html" class="nb-btn px-2.5 py-1.5 text-xs font-bold flex items-center gap-1" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Beranda">
-        <span>Beranda</span>
+    <div class="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar whitespace-nowrap">
+      <a href="index.html" class="nb-btn w-9 h-9 shrink-0 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5" />
+        </svg>
       </a>
 
-      <button id="systemToggleBtn" class="nb-btn px-2.5 py-1.5 text-xs font-bold" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">
+      <button id="systemToggleBtn" class="nb-btn px-2 py-1.5 text-[11px] font-bold shrink-0" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">
         <span id="systemToggleLabel">カタカナ Katakana</span>
       </button>
 
-      <a id="printKanaLink" href="print-kana-landscape.html?set=hiragana" target="_blank" class="nb-btn px-2.5 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Flashcard kana lengkap siap cetak A4 lanskap">
+      <a id="printKanaLink" href="print-kana-landscape.html?set=hiragana" target="_blank" class="nb-btn px-2 py-1.5 text-[11px] font-bold shrink-0" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Flashcard kana lengkap siap cetak A4 lanskap">
         Cetak A4
       </a>
 
-      <button id="openGridBtn" class="nb-btn px-2.5 py-1.5 text-xs font-bold ml-auto" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+      <button id="openGridBtn" class="nb-btn px-2 py-1.5 text-[11px] font-bold shrink-0 ml-auto" style="background-color: var(--nb-surface); color: var(--nb-ink);">
         Daftar 71
       </button>
     </div>
   </header>
   <script src="data/nav-menu.js"></script>
-
-  <!-- BAR AKUN GOOGLE & CLOUD PROGRESS -->
-  <div class="w-full max-w-lg mx-auto px-4 pb-1.5">
-    <div id="authGuestBar" class="nb-card-sm flex items-center justify-between px-3 py-1.5 text-xs">
-      <span style="color: var(--nb-muted);">Progress tersimpan lokal di browser</span>
-      <button id="openLoginModalBtn" class="px-2.5 py-1 rounded border-[1.5px] font-bold flex items-center gap-1.5 transition" style="background-color: var(--nb-surface-alt); border-color: var(--nb-ink); color: var(--nb-ink);">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
-        Login Google
-      </button>
-    </div>
-
-    <div id="authUserBar" class="hidden nb-card-sm flex items-center justify-between px-3 py-1.5 text-xs" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
-      <div class="flex items-center gap-2 min-w-0">
-        <img id="userAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E" alt="Avatar" class="w-5 h-5 rounded-full object-cover border" style="border-color: var(--nb-ink);" />
-        <span id="userNameText" class="font-bold truncate">User</span>
-        <span id="cloudSyncBadge" class="text-xs font-mono font-bold shrink-0">Tersimpan</span>
-      </div>
-      <button id="userLogoutBtn" class="text-xs font-bold underline shrink-0 ml-2">Keluar</button>
-    </div>
-  </div>
 
   <!-- KONTROL MODE, FILTER DECK & PROGRES -->
   <section class="w-full max-w-lg mx-auto px-4 pt-1">
@@ -280,7 +262,7 @@
     </div>
 
     <!-- Filter Kategori Deck -->
-    <div class="flex items-center gap-1.5 flex-wrap py-1" id="deckTabs">
+    <div class="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar py-1" id="deckTabs">
       <button data-deck="basic" class="deck-tab nb-btn shrink-0 px-3 py-1.5 text-xs font-bold">Dasar (46)</button>
       <button data-deck="dakuten" class="deck-tab nb-btn shrink-0 px-3 py-1.5 text-xs font-bold">Dakuten (25)</button>
       <button data-deck="all" class="deck-tab nb-btn shrink-0 px-3 py-1.5 text-xs font-bold">Semua (71)</button>
@@ -306,7 +288,7 @@
   </section>
 
   <!-- AREA UTAMA -->
-  <main class="flex-1 w-full max-w-lg mx-auto px-4 flex flex-col items-center justify-center py-3">
+  <main class="w-full max-w-lg mx-auto px-4 flex flex-col items-center pt-2 pb-1">
 
     <!-- ==================== 1. MODE BELAJAR ==================== -->
     <div id="studyView" class="w-full flex flex-col items-center">
