@@ -705,12 +705,17 @@
     .le-restore-menu[hidden] { display: none; }
     .le-editing [data-nav-item].le-nav-movable,
     .le-editing [data-nav-group] > button.le-nav-movable { position: relative !important; padding-right: 48px !important; }
-    .le-editing [data-nav-group] > button.le-nav-movable { padding-right: 74px !important; }
+    .le-editing [data-nav-group] > button.le-nav-movable { padding-right: 52px !important; }
+    .le-editing [data-nav-group] > button.le-nav-movable > svg { display: none !important; }
     .le-nav-tools {
       position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
       display: inline-flex; align-items: center; gap: 2px; z-index: 5;
+      opacity: .35; transition: opacity .15s;
     }
-    .le-editing [data-nav-group] > button.le-nav-movable .le-nav-tools { right: 28px; }
+    .le-nav-movable:hover > .le-nav-tools,
+    .le-nav-movable:focus-within > .le-nav-tools { opacity: 1; }
+    @media (hover: none) { .le-nav-tools { opacity: 1; } }
+    .le-editing [data-nav-group] > button.le-nav-movable .le-nav-tools { right: 5px; }
     .le-nav-grip, .le-nav-del {
       width: 19px; height: 19px; display: inline-flex; align-items: center; justify-content: center;
       border: 1.5px solid #18181b; border-radius: 4px; background: #fff; color: #18181b;
