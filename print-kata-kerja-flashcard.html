@@ -312,7 +312,7 @@
     (function () {
       'use strict';
 
-      const VERBS = (window.VOCAB_DATA || [])
+      const VERBS = (typeof VOCAB_DATA !== 'undefined' ? VOCAB_DATA : [])
         .filter((v) => v.category === 'kerja')
         .sort((a, b) => a.num - b.num);
 
