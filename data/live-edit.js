@@ -479,6 +479,12 @@
     setStatus('Menu yang dihapus ditampilkan lagi. Klik Simpan untuk menerbitkan.');
   }
 
+  function restoreNavBaseline() {
+    const layout = normalizeNavLayout(navLayoutBaseline || JSON.stringify(emptyNavLayout()));
+    applyNavOrder(layout.order);
+    applyNavHidden(layout);
+  }
+
   function startNavDrag(event) {
     if (!editing) return;
     const handle = event.currentTarget;
@@ -1075,6 +1081,7 @@
     if (!editing) return;
     restoreEditOriginals();
     applyNavOverrides(navApplied);
+    restoreNavBaseline();
     exitEdit();
   }
 
