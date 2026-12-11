@@ -1241,7 +1241,7 @@
     function updateDeckTabsUI() {
       document.querySelectorAll('.deck-tab').forEach(btn => {
         const active = btn.dataset.deck === currentDeckType;
-        btn.className = 'deck-tab nb-btn shrink-0 px-3 py-1.5 text-xs font-bold';
+        btn.className = 'deck-tab nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap';
         if (active) {
           btn.style.backgroundColor = 'var(--nb-blue)';
           btn.style.color = '#FFFFFF';
