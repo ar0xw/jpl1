@@ -94,7 +94,7 @@
     return items.map((item, index) => {
       const navId = `item:${groupKey}:${index}`;
       if (item.heading) {
-        return `<div class="px-2 pt-2 pb-1 text-[11px] font-mono font-bold uppercase tracking-wide" style="color: var(--nb-muted);"><span data-nav-text="heading:${groupKey}:${index}">${item.heading}</span></div>`;
+        return `<div class="px-2 pt-2 pb-1 text-[11px] font-mono font-bold uppercase tracking-wide" data-nav-item="heading:${groupKey}:${index}" style="color: var(--nb-muted);"><span data-nav-text="heading:${groupKey}:${index}">${item.heading}</span></div>`;
       }
       const isCurrent = item.key && item.key === activePage;
       const href = item.localHashOn && item.localHashOn === activePage ? '#tips' : item.href;
@@ -104,7 +104,7 @@
         : '';
 
       if (item.footerCta) {
-        return `<a href="${href}" class="block px-3 py-2 rounded-md text-xs font-extrabold text-center mt-1 hover:opacity-90" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);"><span data-nav-text="${navId}">${item.label}</span></a>`;
+        return `<a href="${href}" data-nav-item="${navId}" class="block px-3 py-2 rounded-md text-xs font-extrabold text-center mt-1 hover:opacity-90" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);"><span data-nav-text="${navId}">${item.label}</span></a>`;
       }
 
       let style = 'color: var(--nb-ink);';
@@ -120,7 +120,7 @@
       }
 
       const activeBadge = isCurrent ? ' &middot; Aktif' : '';
-      return `<a href="${href}"${targetAttr}${closeAttr} class="block px-3 py-1.5 rounded-md text-xs ${extraClass} hover:opacity-80" style="${style}"><span data-nav-text="${navId}">${item.label}</span>${activeBadge}</a>`;
+      return `<a href="${href}"${targetAttr}${closeAttr} data-nav-item="${navId}" class="block px-3 py-1.5 rounded-md text-xs ${extraClass} hover:opacity-80" style="${style}"><span data-nav-text="${navId}">${item.label}</span>${activeBadge}</a>`;
     }).join('');
   }
 
@@ -159,7 +159,7 @@
     }
 
     const groupsMarkup = groups.map((g) => `
-      <div${g.key === 'lainnya' ? ' class="md:hidden"' : ''}>
+      <div data-nav-group="${g.key}"${g.key === 'lainnya' ? ' class="md:hidden"' : ''}>
         <button type="button" id="btnBurgerGroup_${g.key}" onclick="window.toggleBurgerGroup('${g.key}')" aria-expanded="${g.defaultOpen}" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: ${g.bg}; color: ${g.ink};">
           <span data-nav-text="group:${g.key}">${g.label}</span>
           ${chevronSvg(g.defaultOpen)}
@@ -182,17 +182,17 @@
       ? `<span class="text-[11px] font-mono opacity-80">${isProgress ? 'Profil &middot; Aktif' : 'Profil &rarr;'}</span>`
       : `<span class="text-[11px] font-mono opacity-80">${isProgress ? 'Terkunci' : 'Terkunci &rarr;'}</span>`;
     const progressMarkup = `
-      <a href="progress.html" id="navProgressLink" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: ${progBg}; color: ${progInk};">
+      <a href="progress.html" id="navProgressLink" data-nav-item="progress" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: ${progBg}; color: ${progInk};">
         ${leftContent}
         ${rightBadge}
       </a>
     `;
 
     const homeMarkup = activePage !== 'index'
-      ? `<a href="index.html" class="block px-2 py-1 text-xs font-bold underline hover:opacity-75" style="color: var(--nb-muted);"><span data-nav-text="home">&larr; Kembali ke Beranda</span></a>`
+      ? `<a href="index.html" data-nav-item="home" class="block px-2 py-1 text-xs font-bold underline hover:opacity-75" style="color: var(--nb-muted);"><span data-nav-text="home">&larr; Kembali ke Beranda</span></a>`
       : '';
 
-    return `${homeMarkup}${groupsMarkup}${progressMarkup}`;
+    return `${homeMarkup}<div data-nav-groups class="space-y-2.5">${groupsMarkup}</div>${progressMarkup}`;
   }
 
   function fitPanelWithinViewport(panel) {
@@ -248,8 +248,8 @@
       ? 'background-color: var(--nb-yellow); color: var(--nb-yellow-ink);'
       : 'background-color: var(--nb-surface-alt); color: var(--nb-ink);';
     const topLinks = `
-        <a href="about.html" class="${topLinkClass(aboutActive)}" style="${topLinkStyle(aboutActive)}"${aboutActive ? ' aria-current="page"' : ''}><span data-nav-text="top:about">About</span></a>
-        <a href="contact.html" class="${topLinkClass(contactActive)}" style="${topLinkStyle(contactActive)}"${contactActive ? ' aria-current="page"' : ''}><span data-nav-text="top:contact">Contact</span></a>`;
+        <a href="about.html" data-nav-item="top:about" class="${topLinkClass(aboutActive)}" style="${topLinkStyle(aboutActive)}"${aboutActive ? ' aria-current="page"' : ''}><span data-nav-text="top:about">About</span></a>
+        <a href="contact.html" data-nav-item="top:contact" class="${topLinkClass(contactActive)}" style="${topLinkStyle(contactActive)}"${contactActive ? ' aria-current="page"' : ''}><span data-nav-text="top:contact">Contact</span></a>`;
     return `
       <div class="inline-flex items-center gap-2.5">
       ${compact ? `<span class="hidden md:inline-flex items-center gap-2.5">${topLinks}</span>` : topLinks}
