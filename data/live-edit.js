@@ -326,6 +326,7 @@
       pageHiddenEls.set(el, el.style.display);
       el.style.display = 'none';
       el.dataset.leHidden = '1';
+      el.dataset.leKey = key;
     });
     updatePageRestoreButton();
   }
@@ -347,8 +348,10 @@
       }
     });
 
+    applyPageLayout(pageLayoutFromOverrides(map));
+
     Object.entries(map).forEach(([key, entry]) => {
-      if (!entry || typeof entry !== 'object') return;
+      if (key === '__layout' || !entry || typeof entry !== 'object') return;
       const el = resolveEl(key);
       if (!el) return;
       const kind = entry.kind === 'img' || entry.kind === 'href' ? entry.kind : 'text';
@@ -787,6 +790,16 @@
       background: #fff; color: #1d4ed8; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer;
     }
     .le-restore-menu[hidden] { display: none; }
+    .le-restore-page {
+      justify-self: start; padding: 5px 8px; border: 1.5px dashed #2563eb; border-radius: 5px;
+      background: #fff; color: #1d4ed8; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer;
+    }
+    .le-restore-page[hidden] { display: none; }
+    .le-delete-el {
+      justify-self: start; padding: 5px 8px; border: 1.5px solid #b91c1c; border-radius: 5px;
+      background: #fff; color: #b91c1c; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer;
+    }
+    .le-delete-el[hidden] { display: none; }
     .le-editing [data-nav-item].le-nav-movable,
     .le-editing [data-nav-group] > button.le-nav-movable { position: relative !important; padding-right: 48px !important; }
     .le-editing [data-nav-group] > button.le-nav-movable { padding-right: 52px !important; }
@@ -883,7 +896,9 @@
         <p class="le-hint">Klik teks di halaman atau di menu untuk mengubah. Klik gambar untuk mengganti. Di menu, geser ikon ⠿ untuk memindah atau klik × untuk menghapus.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
+        <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
         <div class="le-selected" hidden><span class="le-tag"></span><code class="le-key"></code></div>
+        <button type="button" class="le-delete-el" hidden>Hapus elemen ini</button>
         <div class="le-img-tools" hidden>
           <label>URL gambar
             <input type="url" class="le-img-url" placeholder="https://... atau upload" />
@@ -927,6 +942,8 @@
       reset: panel.querySelector('.le-reset'),
       resetMenu: panel.querySelector('.le-reset-menu'),
       restoreMenu: panel.querySelector('.le-restore-menu'),
+      restorePage: panel.querySelector('.le-restore-page'),
+      deleteEl: panel.querySelector('.le-delete-el'),
     };
 
     fab.addEventListener('click', enterEdit);
@@ -936,6 +953,8 @@
     ui.reset.addEventListener('click', resetPage);
     ui.resetMenu.addEventListener('click', resetMenu);
     ui.restoreMenu.addEventListener('click', restoreHiddenNav);
+    ui.restorePage.addEventListener('click', restorePageHidden);
+    ui.deleteEl.addEventListener('click', deleteSelectedElement);
     ui.imgUrl.addEventListener('input', () => {
       if (!selectedEl || selectedEl.dataset.leKind !== 'img') return;
       clearTimeout(ui.imgUrl._timer);
@@ -1112,6 +1131,7 @@
     document.querySelectorAll('[data-le-key]').forEach((el) => {
       el.removeAttribute('contenteditable');
       el.classList.remove('le-selected');
+      if (el.dataset.leHidden === '1') return;
       delete el.dataset.leKey;
       delete el.dataset.leKind;
       delete el.dataset.leScope;
@@ -1136,6 +1156,7 @@
     ui.selected.hidden = false;
     ui.tag.textContent = kind === 'img' ? 'Gambar' : el.tagName.toLowerCase();
     ui.key.textContent = el.dataset.leKey || '';
+    if (ui.deleteEl) ui.deleteEl.hidden = el.dataset.leScope === 'nav';
     if (kind === 'img') {
       ui.imgTools.hidden = false;
       const src = el.getAttribute('src') || '';
@@ -1144,6 +1165,24 @@
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
     }
+  }
+
+  function deleteSelectedElement() {
+    if (!editing || !selectedEl) return;
+    if (selectedEl.dataset.leScope === 'nav') return;
+    selectedEl.removeAttribute('contenteditable');
+    selectedEl.style.display = 'none';
+    selectedEl.dataset.leHidden = '1';
+    selectedEl.classList.remove('le-selected');
+    selectedEl = null;
+    if (ui) {
+      ui.selected.hidden = true;
+      ui.deleteEl.hidden = true;
+      ui.imgTools.hidden = true;
+      ui.imgUrl.value = '';
+    }
+    updatePageRestoreButton();
+    setStatus('Elemen dihapus. Klik Simpan, atau “Tampilkan elemen dihapus” untuk mengembalikan.');
   }
 
   function restoreEditOriginals() {
