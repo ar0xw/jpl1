@@ -1044,7 +1044,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks di halaman atau di menu untuk mengubah. Klik gambar untuk mengganti. Di menu, geser ikon ⠿ untuk memindah atau klik × untuk menghapus.</p>
+        <p class="le-hint">Klik teks di halaman atau di menu untuk mengubah. Klik gambar untuk mengganti. Di menu, geser ⠿ untuk memindah atau × untuk menghapus. Untuk ikon/gambar di halaman, pilih lalu klik “Hapus elemen ini”.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
@@ -1079,7 +1079,6 @@
     floatEl.className = 'le-float';
     floatEl.hidden = true;
     floatEl.innerHTML =
-      '<span class="le-float-grip" title="Geser untuk memindah" aria-hidden="true">⠿</span>' +
       '<span class="le-float-del" title="Hapus elemen" role="button" aria-label="Hapus elemen">×</span>';
 
     document.body.append(fab, panel, toastEl, floatEl);
@@ -1114,7 +1113,6 @@
     ui.restoreMenu.addEventListener('click', restoreHiddenNav);
     ui.restorePage.addEventListener('click', restorePageHidden);
     ui.deleteEl.addEventListener('click', deleteSelectedElement);
-    ui.float.querySelector('.le-float-grip').addEventListener('pointerdown', startPageDrag);
     ui.float.querySelector('.le-float-del').addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
