@@ -471,26 +471,6 @@
     </div>
   </div>
 
-  <!-- MODAL LOGIN GOOGLE -->
-  <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm nb-card p-5">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-extrabold">Simpan Progress Belajar</h2>
-        <button id="closeLoginModalBtn" class="nb-btn w-8 h-8 flex items-center justify-center text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">✕</button>
-      </div>
-      <p class="text-xs mb-4" style="color: var(--nb-muted);">
-        Login dengan akun Google untuk menyimpan daftar Hiragana & Katakana yang sudah hafal agar tidak hilang saat ganti perangkat.
-      </p>
-
-      <div id="googleBtnContainer" class="flex justify-center py-2"></div>
-
-      <div id="googleNotConfiguredBox" class="hidden pt-3 border-t-2 text-xs space-y-1.5" style="border-color: var(--nb-ink); color: var(--nb-ink);">
-        <div class="font-bold">Setup Google Client ID Diperlukan</div>
-        <p style="color: var(--nb-muted);">Admin server belum mengisi <code class="font-mono font-bold">googleClientId</code> di <code class="font-mono">data/config.json</code>.</p>
-      </div>
-    </div>
-  </div>
-
   <!-- TOAST NOTIFIKASI RINGAN -->
   <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg border-[1.5px] text-xs font-bold opacity-0 pointer-events-none transition-opacity duration-200" style="background-color: #18181B; border-color: #18181B; box-shadow: 2px 2px 0 var(--nb-shadow); color: #FFFFFF;">
     Notifikasi
@@ -1642,20 +1622,9 @@
     // =========================================================================
     // GOOGLE AUTH & CLOUD SYNC
     // =========================================================================
-    const loginModal = document.getElementById('loginModal');
-    const authGuestBar = document.getElementById('authGuestBar');
-    const authUserBar = document.getElementById('authUserBar');
-
     function updateAuthUI() {
-      if (currentUser) {
-        authGuestBar.classList.add('hidden');
-        authUserBar.classList.remove('hidden');
-        document.getElementById('userAvatar').src = currentUser.picture || '';
-        document.getElementById('userNameText').textContent = currentUser.name || currentUser.email;
-      } else {
-        authUserBar.classList.add('hidden');
-        authGuestBar.classList.remove('hidden');
-      }
+      // Login/akun sekarang hanya lewat menu (Profil). Segarkan label menu saja.
+      if (typeof window.mountSiteNav === 'function') window.mountSiteNav();
     }
 
     function applyCloudUser(user) {
@@ -1668,44 +1637,6 @@
       }
       updateAuthUI();
     }
-
-    async function renderGoogleButton() {
-      const container = document.getElementById('googleBtnContainer');
-      const notCfg = document.getElementById('googleNotConfiguredBox');
-      try {
-        await window.NihongoAuth.mountButton(container, {
-          extra: () => ({
-            hiraganaMastered: [...hiraganaMastered],
-            katakanaMastered: [...katakanaMastered]
-          }),
-          onSuccess: (user) => {
-            loginModal.classList.add('hidden');
-            applyCloudUser(user);
-            showToast(`Selamat datang, ${user.name || user.email}! Progress disinkronkan ☁️`);
-          }
-        });
-        notCfg.classList.add('hidden');
-      } catch (err) {
-        container.innerHTML = '';
-        notCfg.classList.remove('hidden');
-      }
-    }
-
-    document.getElementById('openLoginModalBtn').addEventListener('click', () => {
-      renderGoogleButton();
-      loginModal.classList.remove('hidden');
-    });
-    document.getElementById('closeLoginModalBtn').addEventListener('click', () => loginModal.classList.add('hidden'));
-    loginModal.addEventListener('click', (e) => {
-      if (e.target === loginModal) loginModal.classList.add('hidden');
-    });
-
-    document.getElementById('userLogoutBtn').addEventListener('click', async () => {
-      if (window.NihongoAuth) await window.NihongoAuth.logout();
-      currentUser = null;
-      updateAuthUI();
-      showToast('Berhasil keluar dari akun Google');
-    });
 
     async function initAuth() {
       try {
