@@ -954,6 +954,24 @@
     .le-nav-grip:active { cursor: grabbing; }
     .le-nav-del { color: #b91c1c; border-color: #b91c1c; cursor: pointer; font-size: 14px; }
     .le-nav-dragging { opacity: .45; outline: 2px dashed #2563eb; outline-offset: 2px; }
+    .le-float {
+      position: fixed; z-index: 10001; display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff;
+      box-shadow: 2px 2px 0 #18181b;
+    }
+    .le-float[hidden] { display: none !important; }
+    .le-float-grip, .le-float-del {
+      width: 21px; height: 21px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1.5px solid #18181b; border-radius: 4px; background: #f4f4f5; color: #18181b;
+      font: 800 12px/1 'JetBrains Mono', monospace; cursor: grab; touch-action: none;
+    }
+    .le-float-grip:active { cursor: grabbing; }
+    .le-float-del { color: #b91c1c; border-color: #b91c1c; cursor: pointer; font-size: 15px; background: #fff; }
+    @media (prefers-color-scheme: dark) {
+      .le-float { background: #27272a; border-color: #e4e4e7; box-shadow: 2px 2px 0 #e4e4e7; }
+      .le-float-grip, .le-float-del { background: #3f3f46; color: #fafafa; border-color: #e4e4e7; }
+      .le-float-del { color: #fca5a5; border-color: #fca5a5; background: #27272a; }
+    }
     @media (prefers-color-scheme: dark) {
       .le-nav-grip, .le-nav-del { background: #27272a; color: #fafafa; border-color: #e4e4e7; box-shadow: 1px 1px 0 #e4e4e7; }
       .le-nav-del { color: #fca5a5; border-color: #fca5a5; }
@@ -1056,12 +1074,20 @@
     toastEl.hidden = true;
     toastEl.setAttribute('role', 'status');
 
-    document.body.append(fab, panel, toastEl);
+    const floatEl = document.createElement('div');
+    floatEl.className = 'le-float';
+    floatEl.hidden = true;
+    floatEl.innerHTML =
+      '<span class="le-float-grip" title="Geser untuk memindah" aria-hidden="true">⠿</span>' +
+      '<span class="le-float-del" title="Hapus elemen" role="button" aria-label="Hapus elemen">×</span>';
+
+    document.body.append(fab, panel, toastEl, floatEl);
 
     ui = {
       fab,
       panel,
       toast: toastEl,
+      float: floatEl,
       status: panel.querySelector('.le-status'),
       selected: panel.querySelector('.le-selected'),
       tag: panel.querySelector('.le-tag'),
@@ -1087,6 +1113,16 @@
     ui.restoreMenu.addEventListener('click', restoreHiddenNav);
     ui.restorePage.addEventListener('click', restorePageHidden);
     ui.deleteEl.addEventListener('click', deleteSelectedElement);
+    ui.float.querySelector('.le-float-grip').addEventListener('pointerdown', startPageDrag);
+    ui.float.querySelector('.le-float-del').addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      deleteSelectedElement();
+    });
+    ui.float.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
     ui.imgUrl.addEventListener('input', () => {
       if (!selectedEl || selectedEl.dataset.leKind !== 'img') return;
       clearTimeout(ui.imgUrl._timer);
@@ -1261,6 +1297,10 @@
       document.removeEventListener('pointermove', onNavDragMove);
       navDrag = null;
     }
+    if (pageDrag) {
+      document.removeEventListener('pointermove', onPageDragMove);
+      pageDrag = null;
+    }
     closeNavAfterEditing();
     document.body.classList.remove('le-editing');
     document.querySelectorAll('[data-le-key]').forEach((el) => {
@@ -1301,6 +1341,7 @@
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
     }
+    showFloatTools(el);
   }
 
   function deleteSelectedElement() {
@@ -1316,6 +1357,7 @@
       ui.deleteEl.hidden = true;
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
+      ui.float.hidden = true;
     }
     updatePageRestoreButton();
     setStatus('Elemen dihapus. Klik Simpan, atau “Tampilkan elemen dihapus” untuk mengembalikan.');
