@@ -528,13 +528,20 @@
           </section>`;
       }
 
-      function getItems() {
-        return DATA.filter((card) => filter === 'all' || card.type === filter);
+      function getGroups() {
+        if (filter === 'all') {
+          return [
+            DATA.filter((card) => card.type === 'hiragana'),
+            DATA.filter((card) => card.type === 'katakana'),
+          ];
+        }
+        return [DATA.filter((card) => card.type === filter)];
       }
 
       function render() {
-        const items = getItems();
-        const pages = chunk(items, PAGE_CARDS);
+        const groups = getGroups();
+        const pages = groups.reduce((all, group) => all.concat(chunk(group, PAGE_CARDS)), []);
+        const items = groups.reduce((sum, group) => sum + group.length, 0);
         let html = '';
 
         pages.forEach((cards, index) => {
