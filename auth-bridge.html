@@ -103,6 +103,7 @@
       const TOKEN_KEY = 'nihongo_session_token_v1';
       const params = new URLSearchParams(location.search);
       const targetOrigin = params.get('origin') || '';
+      const back = params.get('back') || '';
       const err = document.getElementById('err');
       const ok = document.getElementById('ok');
       const btnBox = document.getElementById('gbtn');
@@ -127,6 +128,7 @@
         fail('Halaman login ini dibuka dari situs yang tidak dikenal. Buka login dari tombol di jpl1.my.id.');
         return;
       }
+      const backUrl = back.startsWith(targetOrigin) ? back : (targetOrigin + '/');
       if (!window.opener) {
         fail('Jendela login harus dibuka dari tombol “Login dengan Google” di situs jpl1.my.id.');
         return;

@@ -301,6 +301,30 @@
     }
   }
 
+  // Pulang dari login tanpa popup (aplikasi desktop, popup diblokir):
+  // token dikirim lewat fragment URL, lalu fragment dibersihkan.
+  (function parseReturnToken() {
+    try {
+      const hash = location.hash || '';
+      if (!hash || hash.indexOf('nihongo_token=') === -1) return;
+      const params = new URLSearchParams(hash.slice(1));
+      const token = params.get('nihongo_token');
+      if (token) {
+        try {
+          localStorage.setItem(TOKEN_KEY, token);
+        } catch {}
+      }
+      try {
+        const userRaw = params.get('nihongo_user');
+        if (userRaw) setUser(JSON.parse(userRaw) || null);
+        else if (token) setUser(readCachedUser());
+      } catch {
+        setUser(readCachedUser());
+      }
+      history.replaceState(null, '', location.pathname + location.search);
+    } catch {}
+  })();
+
   window.NihongoAuth = {
     init,
     mountButton,
