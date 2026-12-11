@@ -110,6 +110,9 @@
   let editOriginals = new Map(); // key -> nilai saat mode edit dimulai
   let pageHiddenEls = new Map();
   let pageLayoutBaseline = '';
+  let pageMoveLog = [];
+  let pageOriginalPositions = new Map();
+  let pageDrag = null;
   let editing = false;
   let selectedEl = null;
   let ui = null;
@@ -286,13 +289,20 @@
         raw = null;
       }
     }
-    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.hidden)) return { hidden: [] };
-    return { hidden: raw.hidden.map(String).filter(Boolean) };
+    const out = { hidden: [], moves: [] };
+    if (!raw || typeof raw !== 'object') return out;
+    if (Array.isArray(raw.hidden)) out.hidden = raw.hidden.map(String).filter(Boolean);
+    if (Array.isArray(raw.moves)) {
+      out.moves = raw.moves
+        .filter((move) => move && typeof move === 'object' && move.key)
+        .map((move) => ({ key: String(move.key), before: String(move.before || '') }));
+    }
+    return out;
   }
 
   function pageLayoutFromOverrides(map) {
     const entry = map && map['__layout'];
-    return entry ? normalizePageLayout(entry.value) : { hidden: [] };
+    return entry ? normalizePageLayout(entry.value) : { hidden: [], moves: [] };
   }
 
   function collectPageLayout() {
@@ -301,7 +311,7 @@
       const key = el.dataset.leKey;
       if (key && !hidden.includes(key)) hidden.push(key);
     });
-    return { hidden };
+    return { hidden, moves: pageMoveLog.slice() };
   }
 
   function updatePageRestoreButton() {
@@ -317,6 +327,24 @@
     pageHiddenEls.clear();
   }
 
+  function applyPageMoves(moves) {
+    (moves || []).forEach((move) => {
+      if (!move || !move.key) return;
+      const el = resolveEl(move.key);
+      if (!el) return;
+      const parent = el.parentElement;
+      if (!parent) return;
+      if (!move.before) {
+        parent.appendChild(el);
+        return;
+      }
+      const target = resolveEl(move.before);
+      if (target && target !== el && target.parentElement === parent) {
+        parent.insertBefore(el, target);
+      }
+    });
+  }
+
   function applyPageLayout(layout) {
     clearPageHidden();
     const hidden = (layout && layout.hidden) || [];
@@ -328,6 +356,8 @@
       el.dataset.leHidden = '1';
       el.dataset.leKey = key;
     });
+    applyPageMoves(layout && layout.moves);
+    if (!editing) pageMoveLog = ((layout && layout.moves) || []).slice();
     updatePageRestoreButton();
   }
 
@@ -622,6 +652,108 @@
     document.removeEventListener('pointermove', onNavDragMove);
     updateResetMenuButton();
     setStatus('Susunan menu diperbarui. Klik Simpan untuk menerbitkan.');
+  }
+
+  function isIconElement(el) {
+    if (!el || el.dataset.leScope === 'nav') return false;
+    if (el.tagName === 'IMG') return true;
+    const text = el.textContent.trim();
+    if (!text || text.length > 4) return false;
+    return el.matches(
+      '.font-jp, [class*="text-2xl"], [class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-6xl"]'
+    );
+  }
+
+  function showFloatTools(el) {
+    if (!ui || !ui.float) return;
+    if (!editing || !isIconElement(el)) {
+      ui.float.hidden = true;
+      return;
+    }
+    ui.float.hidden = false;
+    repositionFloatTools();
+  }
+
+  function repositionFloatTools() {
+    if (!ui || !ui.float || ui.float.hidden || !selectedEl) return;
+    const rect = selectedEl.getBoundingClientRect();
+    if (!rect.width && !rect.height) {
+      ui.float.hidden = true;
+      return;
+    }
+    if (rect.bottom < 0 || rect.top > window.innerHeight) {
+      ui.float.hidden = true;
+      return;
+    }
+    const top = rect.top > 32 ? rect.top - 26 : rect.top + 3;
+    const left = Math.max(4, Math.min(window.innerWidth - 56, rect.right - 48));
+    ui.float.style.top = `${Math.max(4, top)}px`;
+    ui.float.style.left = `${left}px`;
+  }
+
+  function snapshotPagePosition(el) {
+    if (!el || pageOriginalPositions.has(el)) return;
+    const parent = el.parentElement;
+    if (!parent) return;
+    const next = el.nextElementSibling;
+    pageOriginalPositions.set(el, { parent, nextKey: next ? cssPath(next) : '' });
+  }
+
+  function restorePagePositions() {
+    [...pageOriginalPositions.entries()].reverse().forEach(([el, pos]) => {
+      if (!el.isConnected || !pos.parent || !pos.parent.isConnected) return;
+      const target = pos.nextKey ? resolveEl(pos.nextKey) : null;
+      if (target && target.parentElement === pos.parent) pos.parent.insertBefore(el, target);
+      else pos.parent.appendChild(el);
+    });
+    pageOriginalPositions.clear();
+  }
+
+  function startPageDrag(event) {
+    const el = selectedEl;
+    if (!editing || !el) return;
+    event.preventDefault();
+    event.stopPropagation();
+    snapshotPagePosition(el);
+    pageDrag = { el, pointerId: event.pointerId };
+    el.classList.add('le-nav-dragging');
+    document.addEventListener('pointermove', onPageDragMove);
+    document.addEventListener('pointerup', endPageDrag, { once: true });
+    document.addEventListener('pointercancel', endPageDrag, { once: true });
+  }
+
+  function onPageDragMove(event) {
+    if (!pageDrag) return;
+    const el = pageDrag.el;
+    const parent = el.parentElement;
+    if (!parent) return;
+    const under = document.elementFromPoint(event.clientX, event.clientY);
+    if (!under) return;
+    let node = under;
+    while (node && node.parentElement !== parent) node = node.parentElement;
+    if (!node || node === el || el.contains(node)) return;
+    const rect = node.getBoundingClientRect();
+    const style = getComputedStyle(parent);
+    const horizontal = style.display.includes('flex') && /^row/.test(style.flexDirection || 'row');
+    const before = horizontal
+      ? event.clientX < rect.left + rect.width / 2
+      : event.clientY < rect.top + rect.height / 2;
+    parent.insertBefore(el, before ? node : node.nextSibling);
+  }
+
+  function endPageDrag() {
+    if (!pageDrag) return;
+    const el = pageDrag.el;
+    el.classList.remove('le-nav-dragging');
+    pageDrag = null;
+    document.removeEventListener('pointermove', onPageDragMove);
+    const key = el.dataset.leKey || cssPath(el);
+    const next = el.nextElementSibling;
+    const beforeKey = next ? cssPath(next) : '';
+    pageMoveLog = pageMoveLog.filter((move) => move.key !== key);
+    pageMoveLog.push({ key, before: beforeKey });
+    repositionFloatTools();
+    setStatus('Posisi elemen diperbarui. Klik Simpan untuk menerbitkan.');
   }
 
   function navElements() {
