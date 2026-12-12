@@ -211,7 +211,7 @@ html.dark {
 
   #btnNavBurger {
     background-color: var(--nb-ink) !important;
-    color: #0D0D0D !important;
+    color: #FFFFFF !important;
     border-color: var(--nb-ink) !important;
   }
   html.dark #btnNavBurger { color: #0D0D0D !important; }
