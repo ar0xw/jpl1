@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Persiapan Belajar Bab 4 — Waktu, Hari, Aktivitas &amp; Bentuk ます</title>
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Archivo"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --nb-bg: #F0F2F5;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #E4E7EC;
+      --nb-ink: #18181B;
+      --nb-border: #18181B;
+      --nb-muted: #52525B;
+      --nb-shadow: #18181B;
+      --nb-yellow: #FEF08A;
+      --nb-yellow-ink: #18181B;
+      --nb-blue: #2563EB;
+      --nb-blue-soft: #DBEAFE;
+      --nb-blue-ink: #1E3A8A;
+      --nb-mint: #BBF7D0;
+      --nb-mint-ink: #14532D;
+      --nb-lilac: #E9D5FF;
+      --nb-lilac-ink: #581C87;
+      --nb-coral: #FECACA;
+      --nb-coral-ink: #991B1B;
+    }
+    html.dark {
+      --nb-bg: #111215;
+      --nb-surface: #1B1D22;
+      --nb-surface-alt: #262930;
+      --nb-ink: #F1F2F4;
+      --nb-border: #3B404A;
+      --nb-muted: #9CA3AF;
+      --nb-shadow: #060709;
+      --nb-yellow: #3B3010;
+      --nb-yellow-ink: #FDE047;
+      --nb-blue: #2563EB;
+      --nb-blue-soft: #172554;
+      --nb-blue-ink: #93C5FD;
+      --nb-mint: #123222;
+      --nb-mint-ink: #86EFAC;
+      --nb-lilac: #2E1065;
+      --nb-lilac-ink: #D8B4FE;
+      --nb-coral: #450A0A;
+      --nb-coral-ink: #FCA5A5;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Archivo', sans-serif;
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
+      padding-bottom: 56px;
+    }
+    h1 { font-size: 1.55rem; line-height: 1.18; font-weight: 800; }
+    [id] { scroll-margin-top: 16px; }
+    .nb-card {
+      background-color: var(--nb-surface);
+      border: 2px solid var(--nb-border);
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+    .nb-btn {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform .1s ease, box-shadow .1s ease, background-color .12s ease;
+      cursor: pointer;
+    }
+    .nb-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--nb-shadow); }
+    .nb-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--nb-shadow); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .point-card { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .75rem; }
+    .point-head { display: flex; align-items: flex-start; gap: .65rem; }
+    .point-num {
+      flex: 0 0 auto;
+      width: 2rem;
+      height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-lilac);
+      color: var(--nb-lilac-ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+    }
+    .point-title { font-size: .95rem; font-weight: 800; line-height: 1.3; }
+    .point-sub { font-size: .74rem; color: var(--nb-muted); margin-top: 2px; }
+
+    .fix {
+      position: relative;
+      padding: .7rem .75rem;
+      padding-right: 4.1rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface-alt);
+      display: grid;
+      gap: .28rem;
+    }
+    .fix-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--nb-muted);
+    }
+    .fix-text { margin: 0; font-size: .82rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+    .fix-text.jp { font-family: 'Noto Sans JP', sans-serif; font-size: .92rem; }
+    .copy-btn {
+      position: absolute;
+      top: .6rem;
+      right: .6rem;
+      padding: .32rem .5rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font: inherit;
+      font-size: .64rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+    }
+
+    .rules { width: 100%; border-collapse: collapse; font-size: .78rem; }
+    .rules th, .rules td { border: 1.5px solid var(--nb-border); padding: .48rem .6rem; text-align: left; vertical-align: top; }
+    .rules th { background: var(--nb-yellow); color: var(--nb-yellow-ink); font-size: .66rem; text-transform: uppercase; letter-spacing: .04em; }
+    .rules .jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 700; }
+    .table-wrap { overflow-x: auto; border-radius: 8px; }
+
+    .flashcard-box {
+      border: 2px solid var(--nb-border);
+      border-radius: 12px;
+      background: var(--nb-surface-alt);
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .12s ease;
+    }
+    .flashcard-box:hover { transform: translateY(-2px); }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: .65rem .85rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .12s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { background: var(--nb-blue-soft); }
+    .quiz-opt.correct { background: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-mint-ink); }
+    .quiz-opt.wrong { background: var(--nb-coral); color: var(--nb-coral-ink); border-color: var(--nb-coral-ink); }
+
+    details.qa {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface-alt);
+      overflow: hidden;
+    }
+    details.qa summary {
+      padding: .65rem .85rem;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.qa .qa-body {
+      border-top: 1.5px dashed var(--nb-border);
+      padding: .65rem .85rem;
+      background: var(--nb-surface);
+    }
+    .qa-jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 800; font-size: .92rem; }
+    .qa-romaji { font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--nb-muted); margin-top: 2px; }
+    .qa-note { font-size: .76rem; color: var(--nb-muted); margin-top: 6px; line-height: 1.45; }
+
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #FFFFFF; padding-bottom: 0; }
+      .nb-card { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="border-b-2 px-4 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[960px] mx-auto flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="roadmap.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Timeline">&larr;</a>
+        <a href="index.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Beranda (Home)">&#8962;</a>
+        <div class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base shrink-0" style="background-color: var(--nb-yellow); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-yellow-ink);">四</div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-extrabold truncate">Persiapan Belajar Bab 4</div>
+          <div class="text-[11px] truncate" style="color: var(--nb-muted);">Waktu, Hari, Aktivitas &amp; Bentuk ます</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">&#9790;</button>
+      </div>
+    </div>
+  </header>
+  <script src="data/nav-menu.js"></script>
+
+  <main class="max-w-[960px] mx-auto px-4 sm:px-6 pt-5 space-y-5">
+    <!-- Hero -->
+    <section id="atas" class="nb-card p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap gap-1.5">
+        <span class="badge" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Bab 4 · 時間・曜日</span>
+        <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">7 pola ぶんけい</span>
+        <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">44 kosakata</span>
+        <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Flashcard + Kuis</span>
+      </div>
+      <div>
+        <h1>Persiapan Belajar Bab 4: Waktu, Hari &amp; Aktivitas</h1>
+        <p class="mt-1.5 text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+          Panduan lengkap sebelum masuk Bab 4: 7 pola kalimat <b>ぶんけい</b>, tabel perubahan kata kerja bentuk <b>ます / ました</b>, aturan partikel <b>に</b>, kartu hafalan 44 kosakata, dan kuis interaktif.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 no-print">
+        <a href="buku/#bab-4" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Buka Buku Bab 4 &rarr;</a>
+        <a href="tekisuto.html?bab=4" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Kosakata Bab 4</a>
+        <a href="#flashcard" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Kartu Hafalan</a>
+        <a href="#kuis" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Kuis Interaktif</a>
+        <button type="button" onclick="window.print()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Cetak</button>
+      </div>
+    </section>
+
+    <!-- Fondasi: Perubahan Kata Kerja & Partikel NI -->
+    <section id="fondasi" class="nb-card p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="badge" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Fondasi</span>
+        <h2 class="text-base font-extrabold">Perubahan Kata Kerja (Bentuk ます) &amp; Partikel に</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="rules">
+          <thead>
+            <tr>
+              <th>Kata Kerja</th>
+              <th>Sekarang (+)</th>
+              <th>Sekarang (-)</th>
+              <th>Lampau (+)</th>
+              <th>Lampau (-)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Bangun tidur</b></td><td class="jp">おきます</td><td class="jp">おきません</td><td class="jp">おきました</td><td class="jp">おきませんでした</td></tr>
+            <tr><td><b>Tidur</b></td><td class="jp">ねます</td><td class="jp">ねません</td><td class="jp">ねました</td><td class="jp">ねませんでした</td></tr>
+            <tr><td><b>Bekerja</b></td><td class="jp">はたらきます</td><td class="jp">はたらきません</td><td class="jp">はたらきました</td><td class="jp">はたらきませんでした</td></tr>
+            <tr><td><b>Istirahat / Libur</b></td><td class="jp">やすみます</td><td class="jp">やすみません</td><td class="jp">やすみました</td><td class="jp">やすみませんでした</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-2.5">
+        <div class="p-3 rounded-lg border-[1.5px]" style="border-color: var(--nb-border); background: var(--nb-mint); color: var(--nb-mint-ink);">
+          <div class="text-xs font-extrabold uppercase">Pakai partikel に</div>
+          <p class="text-xs mt-1 leading-relaxed">Untuk <b>jam spesifik</b> (<span class="font-jp font-bold">7時に</span>, <span class="font-jp font-bold">何時に</span>) dan <b>nama hari</b> (<span class="font-jp font-bold">日曜日に</span>, <span class="font-jp font-bold">土曜日に</span>).</p>
+        </div>
+        <div class="p-3 rounded-lg border-[1.5px]" style="border-color: var(--nb-border); background: var(--nb-coral); color: var(--nb-coral-ink);">
+          <div class="text-xs font-extrabold uppercase">JANGAN pakai に</div>
+          <p class="text-xs mt-1 leading-relaxed">Untuk waktu relatif: <span class="font-jp font-bold">今・きのう・きょう・あした・けさ・毎朝・毎日</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Pola Kalimat -->
+    <section id="pola" class="space-y-3">
+      <div class="nb-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">7 Pola ぶんけい</span>
+          <h2 class="text-base font-extrabold">Penjelasan Pola Kalimat Bab 4</h2>
+        </div>
+      </div>
+
+      <article class="nb-card point-card">
+        <div class="point-head">
+          <span class="point-num">1</span>
+          <div>
+            <div class="point-title font-jp">～時です。</div>
+            <div class="point-sub">Menyatakan jam. Hati-hati bacaan khusus: <b>4時 (yo-ji)</b>, <b>7時 (shichi-ji)</b>, <b>9時 (ku-ji)</b>.</div>
+          </div>
+        </div>
+        <div class="fix">
+          <button class="copy-btn" onclick="copyText('今、何時ですか。 → 7時です。')">Salin</button>
+          <span class="fix-lbl">Contoh Buku</span>
+          <p class="fix-text jp">今、何時ですか。 → 7時です。</p>
+          <p class="fix-text" style="color: var(--nb-muted); font-size: .74rem;">Ima, nanji desu ka. → Shichi-ji desu.</p>
+        </div>
+      </article>
+
+      <article class="nb-card point-card">
+        <div class="point-head">
+          <span class="point-num">2</span>
+          <div>
+            <div class="point-title font-jp">～ます［ません］。</div>
+            <div class="point-sub">Aktivitas sekarang, kebiasaan, atau masa depan (Positif / Negatif).</div>
+          </div>
+        </div>
+        <div class="fix">
+          <button class="copy-btn" onclick="copyText('ダダンさんは毎日はたらきますか。 → はい、毎日はたらきます。')">Salin</button>
+          <span class="fix-lbl">Contoh Buku</span>
+          <p class="fix-text jp">ダダンさんは毎日はたらきますか。 → はい、毎日はたらきます。</p>
+          <p class="fix-text jp">すずきさんは明日はたらきますか。 → いいえ、はたらきません。</p>
+        </div>
+      </article>
+
+      <article class="nb-card point-card">
+        <div class="point-head">
+          <span class="point-num">3</span>
+          <div>
+            <div class="point-title font-jp">～ました［ませんでした］。</div>
+            <div class="point-sub">Aktivitas yang sudah terjadi di masa lampau (Positif / Negatif).</div>
+          </div>
+        </div>
+        <div class="fix">
+          <button class="copy-btn" onclick="copyText('アリさんはきのうべんきょうしましたか。 → はい、べんきょうしました。')">Salin</button>
+          <span class="fix-lbl">Contoh Buku</span>
+          <p class="fix-text jp">アリさんはきのうべんきょうしましたか。 → はい、べんきょうしました。</p>
+          <p class="fix-text jp">きのう、べんきょうしましたか。 → いいえ、べんきょうしませんでした。</p>
+        </div>
+      </article>
+
+      <article class="nb-card point-card">
+        <div class="point-head">
+          <span class="point-num">4</span>
+          <div>
+            <div class="point-title font-jp">〔時間〕に ～ます［ました］。</div>
+            <div class="point-sub">Melakukan aktivitas pada jam tertentu (ditandai partikel <b>に</b>).</div>
+          </div>
+        </div>
+        <div class="fix">
+          <button class="copy-btn" onclick="copyText('アグスさんは毎朝何時におきますか。 → 4時におきます。')">Salin</button>
+          <span class="fix-lbl">Contoh Buku</span>
+          <p class="fix-text jp">アグスさんは毎朝何時におきますか。 → 4時におきます。</p>
+          <p class="fix-text jp">ダダンさんはきのうの晩何時にねましたか。 → 10時にねました。</p>
+        </div>
+      </article>
+
+      <article class="nb-card point-card">
+        <div class="point-head">
+          <span class="point-num">5</span>
+          <div>
+            <div class="point-title font-jp">〔曜日〕に ～ます［ました］。</div>
+            <div class="point-sub">Melakukan aktivitas pada hari tertentu dalam seminggu.</div>
+          </div>
+        </div>
+        <div class="fix">
+          <button class="copy-btn" onclick="copyText('わたしは日曜日に休みます。')">Salin</button>
+          <span class="fix-lbl">Contoh Buku</span>
+          <p class="fix-text jp">わたしは日曜日に休みます。</p>
+          <p class="fix-text jp">きのうの土曜日にはたらきました。</p>
+        </div>
+      </article>
+
+      <article class="nb-card point-card">
+        <div class="point-head">
+          <span class="point-num">6</span>
+          <div>
+            <div class="point-title font-jp">～から ～まで ～ます。</div>
+            <div class="point-sub">Menyatakan rentang waktu aktivitas: dari (<b>から</b>) sampai (<b>まで</b>).</div>
+          </div>
+        </div>
+        <div class="fix">
+          <button class="copy-btn" onclick="copyText('けさ、7時から9時半までべんきょうしました。')">Salin</button>
+          <span class="fix-lbl">Contoh Buku</span>
+          <p class="fix-text jp">アグスさんは12時から1時まで休みます。</p>
+          <p class="fix-text jp">けさ、7時から9時半までべんきょうしました。</p>
+        </div>
+      </article>
+
+      <article class="nb-card point-card">
+        <div class="point-head">
+          <span class="point-num">7</span>
+          <div>
+            <div class="point-title font-jp">～は ～から［まで］です。</div>
+            <div class="point-sub">Menanyakan atau menyebutkan jadwal mulai dan selesai acara/kerja.</div>
+          </div>
+        </div>
+        <div class="fix">
+          <button class="copy-btn" onclick="copyText('昼休みは何時から何時までですか。 → 12時から1時までです。')">Salin</button>
+          <span class="fix-lbl">Contoh Buku</span>
+          <p class="fix-text jp">じゅぎょうは何時からですか。 → 9時からです。</p>
+          <p class="fix-text jp">しごとは何時までですか。 → 7時半までです。</p>
+          <p class="fix-text jp">昼休みは何時から何時までですか。 → 12時から1時までです。</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Flashcard Interaktif -->
+    <section id="flashcard" class="nb-card p-4 sm:p-5 space-y-3 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Kartu Hafalan</span>
+          <h2 class="text-base font-extrabold">Flashcard 44 Kosakata Bab 4</h2>
+        </div>
+        <span id="fcCounter" class="font-mono text-xs font-bold" style="color: var(--nb-muted);">1 / 44</span>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5" id="fcFilters">
+        <button class="nb-btn px-2.5 py-1 text-xs font-bold" onclick="setFcCat('all')" data-cat="all" style="background: var(--nb-blue); color: #fff;">Semua (44)</button>
+        <button class="nb-btn px-2.5 py-1 text-xs font-bold" onclick="setFcCat('verb')" data-cat="verb" style="background: var(--nb-surface); color: var(--nb-ink);">Kata Kerja (6)</button>
+        <button class="nb-btn px-2.5 py-1 text-xs font-bold" onclick="setFcCat('day')" data-cat="day" style="background: var(--nb-surface); color: var(--nb-ink);">Hari (8)</button>
+        <button class="nb-btn px-2.5 py-1 text-xs font-bold" onclick="setFcCat('time')" data-cat="time" style="background: var(--nb-surface); color: var(--nb-ink);">Waktu (17)</button>
+        <button class="nb-btn px-2.5 py-1 text-xs font-bold" onclick="setFcCat('place')" data-cat="place" style="background: var(--nb-surface); color: var(--nb-ink);">Tempat &amp; Lainnya (13)</button>
+      </div>
+
+      <div class="flashcard-box" id="fcBox" onclick="flipCard()">
+        <div id="fcCatBadge" class="badge mb-2" style="background: var(--nb-yellow); color: var(--nb-yellow-ink);">KATA KERJA</div>
+        <div id="fcFront" class="font-jp text-2xl sm:text-3xl font-black"></div>
+        <div id="fcBack" class="hidden mt-3 space-y-1">
+          <div id="fcReading" class="font-mono text-xs font-bold" style="color: var(--nb-blue);"></div>
+          <div id="fcMeaning" class="text-base font-extrabold"></div>
+        </div>
+        <div id="fcHint" class="mt-3 text-[11px]" style="color: var(--nb-muted);">Klik kartu untuk melihat arti &amp; romaji</div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex gap-2">
+          <button class="nb-btn px-3 py-1.5 text-xs font-bold" style="background: var(--nb-surface); color: var(--nb-ink);" onclick="prevCard()">&larr; Sebelumnya</button>
+          <button class="nb-btn px-3 py-1.5 text-xs font-bold" style="background: var(--nb-blue); color: #fff;" onclick="nextCard()">Berikutnya &rarr;</button>
+        </div>
+        <div class="flex gap-2">
+          <button class="nb-btn px-3 py-1.5 text-xs font-bold" style="background: var(--nb-lilac); color: var(--nb-lilac-ink);" onclick="flipCard()">Balik Kartu</button>
+          <button class="nb-btn px-3 py-1.5 text-xs font-bold" style="background: var(--nb-yellow); color: var(--nb-yellow-ink);" onclick="shuffleCards()">Acak</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kuis Interaktif -->
+    <section id="kuis" class="nb-card p-4 sm:p-5 space-y-3 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Kuis Interaktif</span>
+          <h2 class="text-base font-extrabold">Uji Pemahaman Bab 4 (10 Soal)</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="quizScore" class="font-mono text-xs font-bold">Skor: 0 / 10</span>
+          <button class="nb-btn px-2.5 py-1 text-xs font-bold" style="background: var(--nb-surface-alt); color: var(--nb-ink);" onclick="resetQuiz()">Ulangi</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- Latihan Terjemahan Mandiri -->
+    <section id="latihan" class="nb-card p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Latihan Mandiri</span>
+        <h2 class="text-base font-extrabold">Terjemahkan lalu Buka Pembahasan</h2>
+      </div>
+      <div class="space-y-2">
+        <details class="qa">
+          <summary>1. “Saya setiap pagi bangun jam 5.” → bahasa Jepang</summary>
+          <div class="qa-body">
+            <p class="qa-jp">わたしは毎朝5時におきます。</p>
+            <p class="qa-romaji">Watashi wa maiasa go-ji ni okimasu.</p>
+            <p class="qa-note"><b>毎朝</b> tidak pakai に, sedangkan <b>5時</b> wajib pakai <b>に</b>.</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>2. “Kemarin saya tidak bekerja.” → bahasa Jepang</summary>
+          <div class="qa-body">
+            <p class="qa-jp">きのう、はたらきませんでした。</p>
+            <p class="qa-romaji">Kinou, hatarakimasen deshita.</p>
+            <p class="qa-note">Bentuk lampau negatif: <b>～ませんでした</b>.</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>3. “Pelajaran dari jam berapa sampai jam berapa?” → bahasa Jepang</summary>
+          <div class="qa-body">
+            <p class="qa-jp">じゅぎょうは何時から何時までですか。</p>
+            <p class="qa-romaji">Jugyou wa nanji kara nanji made desu ka.</p>
+            <p class="qa-note">Pola 7: <b>～は 何時から 何時までですか</b>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const VOCAB = [
+      { jp: "おきます", romaji: "okimasu", id: "Bangun tidur", cat: "verb" },
+      { jp: "ねます", romaji: "nemasu", id: "Tidur", cat: "verb" },
+      { jp: "はたらきます", romaji: "hatarakimasu", id: "Bekerja", cat: "verb" },
+      { jp: "休（やす）みます", romaji: "yasumimasu", id: "Istirahat / Libur", cat: "verb" },
+      { jp: "べんきょうします", romaji: "benkyou shimasu", id: "Belajar", cat: "verb" },
+      { jp: "おわります", romaji: "owarimasu", id: "Selesai", cat: "verb" },
+      { jp: "月曜日（げつようび）", romaji: "getsuyoubi", id: "Senin", cat: "day" },
+      { jp: "火曜日（かようび）", romaji: "kayoubi", id: "Selasa", cat: "day" },
+      { jp: "水曜日（すいようび）", romaji: "suiyoubi", id: "Rabu", cat: "day" },
+      { jp: "木曜日（もくようび）", romaji: "mokuyoubi", id: "Kamis", cat: "day" },
+      { jp: "金曜日（きんようび）", romaji: "kinyoubi", id: "Jumat", cat: "day" },
+      { jp: "土曜日（どようび）", romaji: "doyoubi", id: "Sabtu", cat: "day" },
+      { jp: "日曜日（にちようび）", romaji: "nichiyoubi", id: "Minggu", cat: "day" },
+      { jp: "何曜日（なんようび）", romaji: "nanyoubi", id: "Hari apa", cat: "day" },
+      { jp: "今（いま）", romaji: "ima", id: "Sekarang", cat: "time" },
+      { jp: "何時（なんじ）", romaji: "nanji", id: "Jam berapa", cat: "time" },
+      { jp: "～から", romaji: "~ kara", id: "Dari ~", cat: "time" },
+      { jp: "～まで", romaji: "~ made", id: "Sampai ~", cat: "time" },
+      { jp: "朝（あさ）", romaji: "asa", id: "Pagi", cat: "time" },
+      { jp: "朝（あさ）ごはん", romaji: "asagohan", id: "Sarapan pagi", cat: "time" },
+      { jp: "昼休（ひるやす）み", romaji: "hiruyasumi", id: "Istirahat siang", cat: "time" },
+      { jp: "晩（ばん）", romaji: "ban", id: "Malam", cat: "time" },
+      { jp: "夜（よる）", romaji: "yoru", id: "Malam", cat: "time" },
+      { jp: "おととい", romaji: "ototoi", id: "Dua hari yang lalu", cat: "time" },
+      { jp: "きのう", romaji: "kinou", id: "Kemarin", cat: "time" },
+      { jp: "今日（きょう）", romaji: "kyou", id: "Hari ini", cat: "time" },
+      { jp: "明日（あした）", romaji: "ashita", id: "Besok", cat: "time" },
+      { jp: "あさって", romaji: "asatte", id: "Lusa", cat: "time" },
+      { jp: "けさ", romaji: "kesa", id: "Tadi pagi", cat: "time" },
+      { jp: "今晩（こんばん）", romaji: "konban", id: "Malam ini", cat: "time" },
+      { jp: "毎朝（まいあさ）", romaji: "maiasa", id: "Setiap pagi", cat: "time" },
+      { jp: "毎日（まいにち）", romaji: "mainichi", id: "Setiap hari", cat: "time" },
+      { jp: "毎晩（まいばん）", romaji: "maiban", id: "Setiap malam", cat: "time" },
+      { jp: "しごと", romaji: "shigoto", id: "Pekerjaan", cat: "place" },
+      { jp: "じゅぎょう", romaji: "jugyou", id: "Pelajaran", cat: "place" },
+      { jp: "げんば", romaji: "genba", id: "Lapangan / lokasi kerja", cat: "place" },
+      { jp: "銀行（ぎんこう）", romaji: "ginkou", id: "Bank", cat: "place" },
+      { jp: "図書館（としょかん）", romaji: "toshokan", id: "Perpustakaan", cat: "place" },
+      { jp: "ゆうびんきょく", romaji: "yuubinkyoku", id: "Kantor pos", cat: "place" },
+      { jp: "びょういん", romaji: "byouin", id: "Rumah sakit", cat: "place" },
+      { jp: "たいしかん", romaji: "taishikan", id: "Kantor kedutaan", cat: "place" },
+      { jp: "スーパー", romaji: "suupaa", id: "Supermarket", cat: "place" },
+      { jp: "デパート", romaji: "depaato", id: "Department store", cat: "place" },
+      { jp: "レストラン", romaji: "resutoran", id: "Restoran", cat: "place" }
+    ];
+
+    const CAT_LABELS = { verb: "KATA KERJA", day: "HARI", time: "WAKTU", place: "TEMPAT & LAINNYA" };
+    let fcList = [...VOCAB];
+    let fcIdx = 0;
+    let fcFlipped = false;
+
+    function renderCard() {
+      const item = fcList[fcIdx];
+      document.getElementById("fcCounter").textContent = `${fcIdx + 1} / ${fcList.length}`;
+      document.getElementById("fcCatBadge").textContent = CAT_LABELS[item.cat];
+      document.getElementById("fcFront").textContent = item.jp;
+      document.getElementById("fcReading").textContent = item.romaji;
+      document.getElementById("fcMeaning").textContent = item.id;
+      document.getElementById("fcBack").classList.toggle("hidden", !fcFlipped);
+      document.getElementById("fcHint").classList.toggle("hidden", fcFlipped);
+    }
+
+    function flipCard() { fcFlipped = !fcFlipped; renderCard(); }
+    function nextCard() { fcIdx = (fcIdx + 1) % fcList.length; fcFlipped = false; renderCard(); }
+    function prevCard() { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; fcFlipped = false; renderCard(); }
+    function shuffleCards() {
+      for (let i = fcList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcList[i], fcList[j]] = [fcList[j], fcList[i]];
+      }
+      fcIdx = 0; fcFlipped = false; renderCard();
+    }
+    function setFcCat(cat) {
+      fcList = cat === "all" ? [...VOCAB] : VOCAB.filter(v => v.cat === cat);
+      fcIdx = 0; fcFlipped = false;
+      document.querySelectorAll("#fcFilters button").forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.style.background = active ? "var(--nb-blue)" : "var(--nb-surface)";
+        btn.style.color = active ? "#fff" : "var(--nb-ink)";
+      });
+      renderCard();
+    }
+
+    const QUIZ = [
+      { q: "今、何時ですか。(Jam 4)", opts: ["よんじです", "よじです", "しじです", "よじんです"], ans: 1, exp: "Jam 4 dibaca khusus: よじ (yo-ji)." },
+      { q: "きのう、べんきょうしましたか。 → いいえ、＿＿＿。", opts: ["べんきょうしません", "べんきょうしました", "べんきょうしませんでした", "べんきょうです"], ans: 2, exp: "Lampau negatif memakai ～ませんでした." },
+      { q: "毎朝 6時＿＿ おきます。", opts: ["は", "を", "に", "から"], ans: 2, exp: "Jam spesifik (6時) ditandai dengan partikel に." },
+      { q: "わたしの 休みは 日曜日＿＿。", opts: ["にです", "です", "をします", "から"], ans: 1, exp: "Menyatakan hari libur sebagai kata benda cukup dengan です." },
+      { q: "しごとは 9時＿＿ 5時までです。", opts: ["に", "まで", "から", "を"], ans: 2, exp: "から berarti 'dari' (titik awal waktu)." },
+      { q: "Arti dari 「おととい」 adalah...", opts: ["Kemarin", "Tadi pagi", "Dua hari yang lalu", "Lusa"], ans: 2, exp: "おととい = dua hari yang lalu; あさって = lusa." },
+      { q: "Hari Rabu dalam bahasa Jepang adalah...", opts: ["火曜日 (かようび)", "水曜日 (すいようび)", "木曜日 (もくようび)", "金曜日 (きんようび)"], ans: 1, exp: "水曜日 (suiyoubi) = Rabu." },
+      { q: "Manakah kalimat yang BENAR?", opts: ["きのうに はたらきました。", "毎日に べんきょうします。", "土曜日に 休みます。", "今に 7時です。"], ans: 2, exp: "土曜日 adalah nama hari (pakai に). きのう・毎日・今 tidak pakai に." },
+      { q: "「図書館（としょかん）」 artinya...", opts: ["Kantor pos", "Perpustakaan", "Bank", "Rumah sakit"], ans: 1, exp: "図書館 (toshokan) = Perpustakaan." },
+      { q: "昼休みは 何時から 何時までですか。 → 12時から 1時まで＿＿。", opts: ["ます", "ました", "です", "にです"], ans: 2, exp: "Pola 7: ～は ～から ～まで です." }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const box = document.getElementById("quizContainer");
+      box.innerHTML = QUIZ.map((item, qi) => `
+        <div class="p-3 rounded-lg border-[1.5px]" style="border-color: var(--nb-border); background: var(--nb-surface-alt);" id="qwrap-${qi}">
+          <div class="text-xs sm:text-sm font-extrabold mb-2">${qi + 1}. ${item.q}</div>
+          <div class="grid sm:grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oi) => `<button class="quiz-opt font-jp" onclick="answerQuiz(${qi}, ${oi}, this)">${opt}</button>`).join("")}
+          </div>
+          <div id="qexp-${qi}" class="hidden mt-2 text-xs p-2 rounded border-[1.5px]" style="border-color: var(--nb-border); background: var(--nb-surface);"></div>
+        </div>
+      `).join("");
+    }
+
+    function answerQuiz(qi, oi, btn) {
+      if (answered.has(qi)) return;
+      answered.add(qi);
+      const item = QUIZ[qi];
+      const buttons = document.querySelectorAll(`#qwrap-${qi} .quiz-opt`);
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.ans) b.classList.add("correct");
+      });
+      if (oi === item.ans) {
+        score++;
+      } else {
+        btn.classList.add("wrong");
+      }
+      document.getElementById("quizScore").textContent = `Skor: ${score} / ${QUIZ.length}`;
+      const exp = document.getElementById(`qexp-${qi}`);
+      exp.textContent = (oi === item.ans ? "Benar! " : "Kurang tepat. ") + item.exp;
+      exp.classList.remove("hidden");
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById("quizScore").textContent = `Skor: 0 / ${QUIZ.length}`;
+      renderQuiz();
+    }
+
+    function toggleSiteTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); } catch (e) {}
+    }
+
+    renderCard();
+    renderQuiz();
+  </script>
+</body>
+</html>
