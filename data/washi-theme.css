@@ -109,6 +109,10 @@ html.dark {
     font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
   }
 
+  .font-sans {
+    font-family: "Geist", "Noto Sans JP", system-ui, -apple-system, sans-serif !important;
+  }
+
   /* Match the home's display and label weights. */
   .font-extrabold { font-weight: 600 !important; }
   .font-bold { font-weight: 500 !important; }
@@ -266,5 +270,56 @@ html.dark {
   :focus-visible {
     outline: 2px solid var(--nb-ink);
     outline-offset: 2px;
+  }
+
+  /* Print pages: the on-screen toolbar follows the home theme; the A4 sheet keeps its own print CSS. */
+  .toolbar {
+    background: var(--nb-surface) !important;
+    color: var(--nb-ink) !important;
+    border-bottom: 1px solid var(--nb-border) !important;
+    box-shadow: none !important;
+  }
+
+  .toolbar strong,
+  .toolbar .tb-title b,
+  .toolbar label,
+  .toolbar .spacer {
+    color: var(--nb-ink) !important;
+  }
+
+  .toolbar .tb-title span,
+  .toolbar strong span {
+    color: var(--nb-muted) !important;
+    opacity: 1 !important;
+  }
+
+  .toolbar :is(button, a, select) {
+    background: var(--nb-surface) !important;
+    color: var(--nb-ink) !important;
+    border: 1px solid var(--nb-border) !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+  }
+
+  .toolbar :is(button.primary, button.btn-primary, .primary, .tb-primary, a.tb-link) {
+    background: var(--nb-ink) !important;
+    color: #FFFFFF !important;
+    border-color: var(--nb-ink) !important;
+  }
+
+  .toolbar .chip-group {
+    background: var(--nb-surface-alt) !important;
+    color: var(--nb-ink) !important;
+    border: 1px solid var(--nb-border) !important;
+  }
+
+  .print-controls {
+    background: var(--nb-surface) !important;
+    color: var(--nb-ink) !important;
+    border-color: var(--nb-border) !important;
+  }
+
+  .print-controls :is(button, a, select, input) {
+    border-color: var(--nb-border) !important;
   }
 }
