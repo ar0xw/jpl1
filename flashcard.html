@@ -14,14 +14,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Archivo"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans JP"', 'sans-serif'],
             jp: ['"Noto Sans JP"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }
@@ -31,47 +31,47 @@
   </script>
   <style>
     :root {
-      --nb-bg: #F0F2F5;
-      --nb-surface: #FFFFFF;
-      --nb-surface-alt: #E4E7EC;
-      --nb-ink: #18181B;
-      --nb-border: #18181B;
-      --nb-muted: #52525B;
-      --nb-shadow: #18181B;
-      --nb-yellow: #FEF08A;
-      --nb-yellow-ink: #18181B;
-      --nb-blue: #2563EB;
-      --nb-accent-text: #1D4ED8;
-      --nb-blue-soft: #DBEAFE;
-      --nb-blue-ink: #1E3A8A;
-      --nb-mint: #BBF7D0;
-      --nb-mint-ink: #14532D;
-      --nb-lilac: #E9D5FF;
-      --nb-lilac-ink: #581C87;
-      --nb-coral: #FECACA;
-      --nb-coral-ink: #991B1B;
+      --nb-bg: #F6F3EC;
+      --nb-surface: #FFFDF8;
+      --nb-surface-alt: #EDE8DD;
+      --nb-ink: #2C2A25;
+      --nb-border: #DCD5C7;
+      --nb-muted: #6E695E;
+      --nb-shadow: rgba(44, 42, 37, 0.08);
+      --nb-yellow: #F3EBD3;
+      --nb-yellow-ink: #5A471B;
+      --nb-blue: #2F5D8C;
+      --nb-accent-text: #274F78;
+      --nb-blue-soft: #E6EEF6;
+      --nb-blue-ink: #224366;
+      --nb-mint: #E3EFE6;
+      --nb-mint-ink: #245236;
+      --nb-lilac: #ECE8F3;
+      --nb-lilac-ink: #473A6B;
+      --nb-coral: #F6E4E1;
+      --nb-coral-ink: #7F322A;
     }
 
     html.dark {
-      --nb-bg: #111215;
-      --nb-surface: #1B1D22;
-      --nb-surface-alt: #262930;
-      --nb-ink: #F1F2F4;
-      --nb-border: #3B404A;
-      --nb-muted: #9CA3AF;
-      --nb-shadow: #060709;
-      --nb-yellow: #3B3010;
-      --nb-yellow-ink: #FDE047;
-      --nb-blue: #2563EB;
-      --nb-accent-text: #93C5FD;
-      --nb-blue-soft: #172554;
-      --nb-blue-ink: #93C5FD;
-      --nb-mint: #123222;
-      --nb-mint-ink: #86EFAC;
-      --nb-lilac: #2E1065;
-      --nb-lilac-ink: #D8B4FE;
-      --nb-coral: #450A0A;
-      --nb-coral-ink: #FCA5A5;
+      --nb-bg: #171614;
+      --nb-surface: #211F1C;
+      --nb-surface-alt: #2B2824;
+      --nb-ink: #EAE5DC;
+      --nb-border: #3A3630;
+      --nb-muted: #A49D91;
+      --nb-shadow: rgba(0, 0, 0, 0.28);
+      --nb-yellow: #362F1F;
+      --nb-yellow-ink: #E8D59B;
+      --nb-blue: #4E7FB0;
+      --nb-accent-text: #8CB8E4;
+      --nb-blue-soft: #1F2E3F;
+      --nb-blue-ink: #A3C6EB;
+      --nb-mint: #1E3125;
+      --nb-mint-ink: #9DD1AE;
+      --nb-lilac: #2A2538;
+      --nb-lilac-ink: #C5B9E6;
+      --nb-coral: #3A2220;
+      --nb-coral-ink: #E6ACA5;
     }
 
     * {
@@ -79,7 +79,7 @@
     }
 
     body {
-      font-family: 'Archivo', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
       background-color: var(--nb-bg);
       color: var(--nb-ink);
     }
@@ -136,6 +136,7 @@
       box-shadow: 0 0 0 var(--nb-shadow);
     }
   </style>
+  <link rel="stylesheet" href="data/washi-theme.css" />
 </head>
 <body class="min-h-screen flex flex-col">
 
