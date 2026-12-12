@@ -549,7 +549,7 @@
 
     <aside class="no-print" id="side-menu">
         <div class="header-top">
-            <h1>🇯🇵 Flashcard Kana Bolak-Balik</h1>
+            <h1>Flashcard Kana</h1>
             <button class="btn-minimize" id="btn-minimize" onclick="toggleSidebar()" title="Minimize / Perluas Menu" aria-label="Minimize Menu">
                 <svg id="icon-minimize" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="2"></rect>
@@ -562,18 +562,15 @@
         <div class="controls">
             <!-- Navigasi ke Beranda -->
             <a href="index.html" class="btn-link btn-toggle" style="background: var(--nb-surface-alt); color: var(--nb-ink); font-weight: 700;">
-                <span class="btn-icon">⌂</span>
                 <span class="btn-label">Beranda</span>
             </a>
 
             <!-- Navigasi ke Web App Interaktif -->
-            <a href="kana.html" class="btn-link btn-toggle" style="background: #e0f2fe; color: #0369a1; font-weight: 700;">
-                <span class="btn-icon">📱</span>
+            <a href="kana.html" class="btn-link btn-toggle">
                 <span class="btn-label">Buka Web App Interaktif</span>
             </a>
 
-            <a href="print-kana-flashcard.html" class="btn-link btn-toggle" style="background: #FEF08A; color: #18181B; font-weight: 700;">
-                <span class="btn-icon">✂️</span>
+            <a href="print-kana-flashcard.html" class="btn-link btn-toggle">
                 <span class="btn-label">Versi Lipat 6 × 3,5 cm</span>
             </a>
 
@@ -581,15 +578,12 @@
                 <span class="menu-section-label">Jenis Aksara</span>
                 <div class="filter-group">
                     <button class="btn-filter active" onclick="setFilter('all', this)" title="Semua (208)">
-                        <span class="btn-icon">🗂️</span>
                         <span class="btn-label">Semua (208)</span>
                     </button>
                     <button class="btn-filter" onclick="setFilter('hiragana', this)" title="Hiragana (104)">
-                        <span class="btn-icon">あ</span>
                         <span class="btn-label">Hiragana (104)</span>
                     </button>
                     <button class="btn-filter" onclick="setFilter('katakana', this)" title="Katakana (104)">
-                        <span class="btn-icon">ア</span>
                         <span class="btn-label">Katakana (104)</span>
                     </button>
                 </div>
@@ -599,15 +593,12 @@
                 <span class="menu-section-label">Tampilan Sisi</span>
                 <div class="filter-group">
                     <button class="btn-filter active" onclick="setSideView('all', this)" title="Semua Sisi">
-                        <span class="btn-icon">📑</span>
                         <span class="btn-label">Semua Sisi</span>
                     </button>
                     <button class="btn-filter" onclick="setSideView('front', this)" title="Depan Saja">
-                        <span class="btn-icon">📄</span>
                         <span class="btn-label">Depan Saja</span>
                     </button>
                     <button class="btn-filter" onclick="setSideView('back', this)" title="Belakang Saja">
-                        <span class="btn-icon">🔄</span>
                         <span class="btn-label">Belakang Saja</span>
                     </button>
                 </div>
@@ -616,15 +607,12 @@
             <div class="menu-section">
                 <span class="menu-section-label">Opsi & Cetak</span>
                 <button class="btn-toggle btn-lock" id="btn-antitouch" onclick="toggleAntiTouch()" title="Anti-Touch">
-                    <span class="btn-icon" id="icon-antitouch">🔓</span>
                     <span class="btn-label" id="label-antitouch">Anti-Touch: OFF</span>
                 </button>
                 <button class="btn-toggle" id="btn-fullscreen" onclick="toggleFullscreen()" title="Fullscreen">
-                    <span class="btn-icon">⛶</span>
                     <span class="btn-label" id="label-fullscreen">Fullscreen</span>
                 </button>
                 <button class="btn-print" onclick="window.print()" title="Cetak Bolak-Balik (PDF)">
-                    <span class="btn-icon">🖨️</span>
                     <span class="btn-label">Cetak Bolak-Balik</span>
                 </button>
             </div>
@@ -803,14 +791,14 @@
 
             if (isAntiTouch) {
                 btn.classList.add('active');
-                iconEl.textContent = '🔒';
+                if (iconEl) iconEl.textContent = '';
                 labelEl.textContent = 'Anti-Touch: ON';
-                showToast('🔒 Anti-Touch Aktif — Area kartu terkunci dari sentuhan');
+                showToast('Anti-Touch aktif — area kartu terkunci dari sentuhan');
             } else {
                 btn.classList.remove('active');
-                iconEl.textContent = '🔓';
+                if (iconEl) iconEl.textContent = '';
                 labelEl.textContent = 'Anti-Touch: OFF';
-                showToast('🔓 Anti-Touch Nonaktif');
+                showToast('Anti-Touch nonaktif');
             }
         }
 
