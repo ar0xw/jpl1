@@ -36,10 +36,8 @@
   const SITE_ITEMS = {
     kana: [
       { label: 'Tabel Hiragana & Katakana', href: 'mengenal-kana.html', key: 'mengenal-kana' },
-      { label: 'Tips & Trik Menghafal', href: 'mengenal-kana.html#tips', localHashOn: 'mengenal-kana' },
     ],
     flashcard: [
-      { label: 'Hiragana & Katakana (208) · Lipat A4', href: 'print-kana-flashcard.html', key: 'print-kana-flashcard' },
       { label: 'Kata Kerja (137) · Konjugasi', href: 'flashcard-deck.html?deck=kerja' },
       { label: 'Kata Benda (244)', href: 'flashcard-deck.html?deck=benda' },
       { label: 'Kata Sifat (71) · Contoh Frasa', href: 'flashcard-deck.html?deck=sifat' },
@@ -47,9 +45,6 @@
     kotoba: [
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
       { label: 'Buku Bahasa Jepang Tekisuto (Bab 1–25)', href: 'modul.html', key: 'modul' },
-      { label: 'Pembahasan Bab 2 (Kore/Kono)', href: 'catatan-bab-2.html', key: 'catatan-bab-2' },
-      { label: 'Tabel Konjugasi Kata Kerja (137)', href: 'print-kata-kerja.html', key: 'print-kata-kerja' },
-      { label: 'Tekisuto no Kotoba (878)', href: 'tekisuto.html', key: 'tekisuto' },
     ],
     lainnya: [
       { label: 'About', href: 'about.html', key: 'about' },
