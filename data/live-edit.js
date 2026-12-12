@@ -331,7 +331,7 @@
   function applyPageMoves(moves) {
     (moves || []).forEach((move) => {
       if (!move || !move.key) return;
-      const el = resolveEl(move.key);
+      const el = resolveMoveKey(move.key);
       if (!el) return;
       const parent = el.parentElement;
       if (!parent) return;
@@ -339,11 +339,24 @@
         parent.appendChild(el);
         return;
       }
-      const target = resolveEl(move.before);
+      const target = resolveMoveKey(move.before);
       if (target && target !== el && target.parentElement === parent) {
         parent.insertBefore(el, target);
       }
     });
+  }
+
+  function moveKey(el) {
+    if (el && el.dataset && el.dataset.leBlock) return `block:${el.dataset.leBlock}`;
+    return el ? cssPath(el) : '';
+  }
+
+  function resolveMoveKey(key) {
+    if (!key) return null;
+    if (key.startsWith('block:')) {
+      return document.querySelector(`[data-le-block="${cssEscape(key.slice(6))}"]`);
+    }
+    return resolveEl(key);
   }
 
   function applyPageLayout(layout) {
@@ -697,15 +710,18 @@
     const parent = el.parentElement;
     if (!parent) return;
     const next = el.nextElementSibling;
-    pageOriginalPositions.set(el, { parent, nextKey: next ? cssPath(next) : '' });
+    pageOriginalPositions.set(el, { parent, nextEl: next || null });
   }
 
   function restorePagePositions() {
     [...pageOriginalPositions.entries()].reverse().forEach(([el, pos]) => {
       if (!el.isConnected || !pos.parent || !pos.parent.isConnected) return;
-      const target = pos.nextKey ? resolveEl(pos.nextKey) : null;
-      if (target && target.parentElement === pos.parent) pos.parent.insertBefore(el, target);
-      else pos.parent.appendChild(el);
+      const target = pos.nextEl;
+      if (target && target.isConnected && target.parentElement === pos.parent) {
+        pos.parent.insertBefore(el, target);
+      } else {
+        pos.parent.appendChild(el);
+      }
     });
     pageOriginalPositions.clear();
   }
@@ -725,7 +741,7 @@
 
   function pageDragTarget() {
     if (!selectedEl || selectedEl.dataset.leScope === 'nav') return null;
-    return selectedEl.closest('[data-le-drag-block], article, .card, .hcard, .nb-card, .nb-card-sm, li, tr, .row') || selectedEl;
+    return selectedEl.closest('[data-le-block], [data-le-drag-block], article, .card, .hcard, .nb-card, .nb-card-sm, li, tr, .row') || selectedEl;
   }
 
   function onPageDragMove(event) {
@@ -753,9 +769,9 @@
     el.classList.remove('le-nav-dragging');
     pageDrag = null;
     document.removeEventListener('pointermove', onPageDragMove);
-    const key = el.dataset.leKey || cssPath(el);
+    const key = moveKey(el);
     const next = el.nextElementSibling;
-    const beforeKey = next ? cssPath(next) : '';
+    const beforeKey = next ? moveKey(next) : '';
     pageMoveLog = pageMoveLog.filter((move) => move.key !== key);
     pageMoveLog.push({ key, before: beforeKey });
     repositionFloatTools();
