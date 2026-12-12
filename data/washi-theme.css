@@ -219,6 +219,34 @@ html.dark {
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.10) !important;
   }
 
+  #btnNavBurger {
+    background-color: var(--nb-ink) !important;
+    color: #FFFFFF !important;
+    border-color: var(--nb-ink) !important;
+  }
+
+  .card-correct-glow {
+    border-color: var(--nb-mint) !important;
+    box-shadow: 0 0 0 3px rgba(161, 255, 203, 0.40) !important;
+  }
+
+  .nb-progress-track {
+    border-width: 1px;
+  }
+
+  .rules th,
+  .rules td {
+    border-width: 1px !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   /* Tables */
   .nb-table thead th {
     border-bottom: 1px solid var(--nb-border);
