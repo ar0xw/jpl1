@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Belajar JFT Basic: latihan bahasa Jepang untuk calon pekerja</title>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <meta name="description" content="Latihan gratis kana, 452 kosakata bergambar, dan suara untuk calon pekerja Jepang. Mulai dari kana, siap untuk JFT-Basic.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Belajar JFT Basic: latihan bahasa Jepang untuk calon pekerja">
@@ -161,6 +162,10 @@ html.dark .nav__theme .moon { display: none; }
       <div class="nav__item"><a class="nav__link" href="https://jpl1.my.id/print-kana">Cetak</a></div>
     </nav>
     <div class="nav__actions">
+      <button class="nav__theme" id="themeToggleHome" type="button" aria-label="Ganti tema terang atau gelap" aria-pressed="false" title="Ganti tema">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
       <a class="btn btn--primary" href="https://jpl1.my.id/kana">Mulai kana</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -195,5 +200,17 @@ html.dark .nav__theme .moon { display: none; }
 
 <script type="module" src="taste/system.js"></script>
 <script type="module" src="taste/motion/motion.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById('themeToggleHome');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark')));
+  btn.addEventListener('click', function () {
+    var dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    btn.setAttribute('aria-pressed', String(dark));
+  });
+})();
+</script>
 </body>
 </html>
