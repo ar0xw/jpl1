@@ -21,9 +21,6 @@
         { key: 'flashcard', label: 'Flashcard', href: 'flashcard.html' },
         { key: 'kosakata', label: 'Kosakata Bergambar', href: 'kosakata.html' },
         { key: 'modul', label: 'Buku Bahasa Jepang Tekisuto', href: 'modul.html' },
-        { key: 'catatan-bab-2', label: 'Pembahasan Bab 2', href: 'catatan-bab-2.html' },
-        { key: 'print-kata-kerja', label: 'Tabel Konjugasi Kata Kerja', href: 'print-kata-kerja.html' },
-        { key: 'tekisuto', label: 'Tekisuto no Kotoba', href: 'tekisuto.html' },
       ],
     },
     {
