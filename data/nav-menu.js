@@ -41,6 +41,7 @@
       { label: 'Kata Kerja (137) · Konjugasi', href: 'flashcard-deck.html?deck=kerja' },
       { label: 'Kata Benda (244)', href: 'flashcard-deck.html?deck=benda' },
       { label: 'Kata Sifat (71) · Contoh Frasa', href: 'flashcard-deck.html?deck=sifat' },
+      { label: 'Kanji JFT A2 (245) · Cetak Lipat', href: 'print-kanji-flashcard.html' },
     ],
     kotoba: [
       { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },

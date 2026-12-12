@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flashcard Kanji JFT A2 Lipat 6 × 3,5 cm — A4 Lanskap</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 6mm;
+    @bottom-left {
+      content: "jpl1.my.id/kanji-jft";
+      font-family: 'Archivo', sans-serif;
+      font-size: 6pt;
+      color: #71717a;
+    }
+    @bottom-right {
+      content: "Halaman " counter(page) " / " counter(pages);
+      font-family: 'Archivo', sans-serif;
+      font-size: 6pt;
+      color: #71717a;
+    }
+  }
+
+  :root {
+    --ink: #18181b;
+    --muted: #52525b;
+    --cut: #3f3f46;
+    --fold: #a1a1aa;
+    --soft: #f4f4f5;
+    --n5: #0284c7;
+    --n5-soft: #e0f2fe;
+    --n4: #7c3aed;
+    --n4-soft: #ede9fe;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #eef0f4;
+    color: var(--ink);
+    font-family: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 16px;
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 2px 0 rgba(0,0,0,.25);
+  }
+  .toolbar strong { font-size: 14px; letter-spacing: -.01em; }
+  .toolbar strong span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    opacity: .72;
+    margin-left: 8px;
+  }
+  .toolbar .spacer { flex: 1 1 0; }
+  .toolbar button,
+  .toolbar a {
+    border: 1.5px solid #fff;
+    border-radius: 6px;
+    padding: 7px 11px;
+    background: #fde047;
+    color: var(--ink);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toolbar a { background: transparent; color: #fff; }
+  .toolbar button:hover { background: #facc15; }
+  .toolbar a:hover { background: rgba(255,255,255,.1); }
+
+  .notice {
+    width: calc(100% - 32px);
+    max-width: 1320px;
+    margin: 16px auto 0;
+    padding: 12px 16px;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .notice strong { color: var(--ink); }
+  .notice ol { margin: 6px 0 0 18px; padding: 0; }
+  .notice li { margin: 2px 0; }
+  .notice .pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid #d4d4d8;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--soft);
+  }
+
+  .pages { padding: 16px 0 30px; }
+
+  .page {
+    width: 297mm;
+    min-height: 210mm;
+    margin: 0 auto 18px;
+    padding: 6mm;
+    background: #fff;
+    border: 1px solid #d4d4d8;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  }
+
+  /* Grid 2 pasang kartu x 5 baris = 10 kartu lipat per lembar */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 120mm);
+    grid-template-rows: repeat(var(--rows, 5), 35mm);
+    width: 240mm;
+    margin: 0 auto;
+    border-top: .3mm dashed var(--cut);
+    border-left: .3mm dashed var(--cut);
+    background: #fff;
+  }
+
+  .pair {
+    position: relative;
+    width: 120mm;
+    height: 35mm;
+    display: grid;
+    grid-template-columns: 60mm 60mm;
+    border-right: .3mm dashed var(--cut);
+    border-bottom: .3mm dashed var(--cut);
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #fff;
+  }
+  .pair.n5 { --accent: var(--n5); --accent-soft: var(--n5-soft); }
+  .pair.n4 { --accent: var(--n4); --accent-soft: var(--n4-soft); }
+
+  .face {
+    position: relative;
+    width: 60mm;
+    height: 35mm;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  /* Sisi depan: kanji + level + lubang ring */
+  .face.front {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5mm 2mm 2mm;
+    border-right: .35mm dashed var(--fold);
+  }
+
+  .hole {
+    position: absolute;
+    top: 7mm;
+    left: 7mm;
+    width: 3mm;
+    height: 3mm;
+    border: .35mm solid var(--muted);
+    border-radius: 50%;
+  }
+
+  .tag {
+    position: absolute;
+    top: 2.2mm;
+    right: 2.2mm;
+    border: .3mm solid var(--accent);
+    border-radius: .8mm;
+    padding: .4mm 1.3mm;
+    font-size: 5.2pt;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .jp {
+    text-align: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .kanji {
+    font-family: 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+    font-size: 33pt;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+
+  /* Sisi belakang: on'yomi + kun'yomi + arti */
+  .face.back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.4mm 2.4mm 1.6mm;
+    text-align: center;
+  }
+  .read {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    gap: 1.2mm;
+    min-width: 0;
+    font-family: 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+    font-size: 7.6pt;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .read .lab {
+    flex: 0 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6pt;
+    font-weight: 700;
+    color: var(--accent);
+    width: 3.5mm;
+    text-align: left;
+  }
+  .read .val {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+  .read.empty { display: none; }
+  .rule {
+    width: 100%;
+    border-top: .3mm solid #3f3f46;
+    margin: 1.1mm 0 1.2mm;
+    flex: 0 0 auto;
+  }
+  .arti {
+    width: 100%;
+    font-size: 8pt;
+    font-weight: 800;
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+  }
+
+  @media screen and (max-width: 900px) {
+    .toolbar { position: static; }
+    .toolbar strong span { display: none; }
+    .pages { overflow-x: auto; padding: 12px 8px 24px; }
+    .page { margin-bottom: 12px; }
+  }
+
+  @media print {
+    html, body { background: #fff !important; }
+    .toolbar, .notice, .no-print { display: none !important; }
+    .pages { padding: 0; }
+    .page {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: #fff;
+      break-after: page;
+      page-break-after: always;
+    }
+    .page:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+  }
+</style>
+  <link rel="stylesheet" href="data/washi-theme.css" />
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <strong>Flashcard Kanji JFT A2 Lipat <span id="meta">245 kanji · 6 × 3,5 cm</span></strong>
+    <div class="spacer"></div>
+    <a href="flashcard.html">&larr; Flashcard</a>
+    <a href="index.html">&#8962; Beranda</a>
+    <button type="button" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+  </div>
+
+  <div class="notice no-print">
+    <strong>Cara membuat:</strong> cetak <strong>1 sisi</strong> (jangan duplex), lipat panel kanan
+    ke belakang di garis putus-putus tengah dengan <strong>sisi cetak di luar</strong>, lalu potong di garis luar.
+    Setelah dilipat, tiap kartu berukuran <span class="pill">6 × 3,5 cm</span> dengan depan (kanji)
+    dan belakang (cara baca + arti).
+    <ol>
+      <li>Gunakan skala <strong>100%</strong>, margin tambahan <strong>0</strong>, dan kertas A4 landscape.</li>
+      <li>Lubangi lingkaran <strong>3 mm</strong> di pojok kiri depan, menembus kedua lapisan, untuk ring.</li>
+      <li>10 kartu lipat per lembar (2 pasang × 5 baris). Total <strong id="noticeTotal">245</strong> kanji JFT-Basic A2 (N5 + N4).</li>
+    </ol>
+  </div>
+
+  <main class="pages" id="pages"></main>
+
+  <script src="data/kanji-jft.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const DATA = typeof KANJI_JFT_DATA !== 'undefined' ? KANJI_JFT_DATA : [];
+      const PER_PAGE = 10;
+      const COLS = 2;
+
+      const els = {
+        pages: document.getElementById('pages'),
+        meta: document.getElementById('meta'),
+        total: document.getElementById('noticeTotal'),
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function readRow(label, value) {
+        const v = String(value || '').trim();
+        if (!v) return '';
+        return `<div class="read"><span class="lab">${label}</span><span class="val">${esc(v)}</span></div>`;
+      }
+
+      function pairHtml(card) {
+        const levelClass = card.level === 'N4' ? 'n4' : 'n5';
+        return `
+          <article class="pair ${levelClass}">
+            <div class="face front">
+              <span class="hole" aria-hidden="true"></span>
+              <span class="tag">${esc(card.level)}</span>
+              <div class="jp">
+                <div class="kanji">${esc(card.kanji)}</div>
+              </div>
+            </div>
+            <div class="face back">
+              ${readRow('音', card.on)}
+              ${readRow('訓', card.kun)}
+              <div class="rule"></div>
+              <div class="arti">${esc(card.arti)}</div>
+            </div>
+          </article>`;
+      }
+
+      function chunk(list, size) {
+        const out = [];
+        for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+        return out;
+      }
+
+      function render() {
+        const pages = chunk(DATA, PER_PAGE);
+
+        els.pages.innerHTML = pages.length
+          ? pages.map((pairs, index) => {
+              const partial = pairs.length < PER_PAGE;
+              const rows = Math.ceil(pairs.length / COLS);
+              const cls = partial ? 'page partial' : 'page';
+              const style = partial ? ` style="--rows:${rows}"` : '';
+              return `
+                <section class="${cls}" aria-label="Lembar ${index + 1} dari ${pages.length}"${style}>
+                  <div class="grid">${pairs.map(pairHtml).join('')}</div>
+                </section>`;
+            }).join('')
+          : '<div class="page"><p class="empty">Tidak ada kartu untuk ditampilkan.</p></div>';
+
+        if (els.meta) els.meta.textContent = `${DATA.length} kanji · 6 × 3,5 cm · ${pages.length} lembar`;
+        if (els.total) els.total.textContent = String(DATA.length);
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
