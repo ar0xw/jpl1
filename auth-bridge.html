@@ -85,6 +85,7 @@
     <div id="gbtn"></div>
     <p id="err" hidden></p>
     <div id="ok" class="success" hidden>Login berhasil. Jendela akan menutup…</div>
+    <p class="foot"><a id="bridgeHome" href="https://jpl1.my.id/">← Kembali ke beranda</a></p>
     <p class="foot">Tidak bisa login? <a id="fallbackLink" href="https://jpl1.my.id/">Buka jpl1.my.id</a> lalu coba lagi.</p>
   </main>
 
@@ -122,6 +123,8 @@
         return;
       }
       const backUrl = back.startsWith(targetOrigin) ? back : (targetOrigin + '/');
+      const bridgeHome = document.getElementById('bridgeHome');
+      if (bridgeHome) bridgeHome.href = backUrl;
       const useFragmentReturn = !window.opener && Boolean(backUrl);
 
       let extra = null;
