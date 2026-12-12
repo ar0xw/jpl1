@@ -10,7 +10,7 @@
   --nb-surface-alt: #EDE8DD;
   --nb-ink: #2C2A25;
   --nb-border: #DCD5C7;
-  --nb-muted: #6E695E;
+  --nb-muted: #5E594F;
   --nb-shadow: rgba(44, 42, 37, 0.08);
   --nb-yellow: #F3EBD3;
   --nb-yellow-ink: #5A471B;
@@ -54,6 +54,24 @@ html.dark {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: var(--nb-border) transparent;
+  }
+
+  ::selection {
+    background-color: var(--nb-blue-soft);
+    color: var(--nb-blue-ink);
+  }
+
+  input, textarea, select {
+    caret-color: var(--nb-blue);
+  }
+
+  button, a, select, input, summary {
+    touch-action: manipulation;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
   }
 
   body {
@@ -91,6 +109,16 @@ html.dark {
     border: 1px solid var(--nb-border);
     border-radius: 14px;
     box-shadow: 0 1px 3px var(--nb-shadow);
+  }
+
+  a.nb-card {
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+
+  a.nb-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px var(--nb-shadow);
+    border-color: var(--nb-muted);
   }
 
   .nb-card-sm {
@@ -294,5 +322,13 @@ html.dark {
   h3.font-extrabold,
   .nb-card h2 {
     font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
