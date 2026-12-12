@@ -9,61 +9,51 @@
 :root {
   --nb-bg: #FFFFFF;
   --nb-surface: #FFFFFF;
-  --nb-surface-alt: #F3F3F3;
-  --nb-ink: #232323;
+  --nb-surface-alt: #F6F6F6;
+  --nb-ink: #121212;
   --nb-border: #E6E6E6;
-  --nb-muted: #686868;
-  --nb-shadow: rgba(0, 0, 0, 0.06);
-  --nb-yellow: #A1FFCB;
-  --nb-yellow-ink: #232323;
-  --nb-blue: #232323;
-  --nb-accent-text: #232323;
-  --nb-blue-soft: #F3F3F3;
-  --nb-blue-ink: #232323;
-  --nb-mint: #A1FFCB;
-  --nb-mint-ink: #232323;
-  --nb-lilac: #F3F3F3;
-  --nb-lilac-ink: #232323;
+  --nb-muted: #5E5E5E;
+  --nb-shadow: rgba(0, 0, 0, 0.08);
+  --nb-yellow: #1A8917;
+  --nb-yellow-ink: #FFFFFF;
+  --nb-blue: #121212;
+  --nb-accent-text: #121212;
+  --nb-blue-soft: #F6F6F6;
+  --nb-blue-ink: #121212;
+  --nb-mint: #1A8917;
+  --nb-mint-ink: #FFFFFF;
+  --nb-lilac: #F6F6F6;
+  --nb-lilac-ink: #121212;
   --nb-coral: #FDECEC;
   --nb-coral-ink: #A11D1D;
   --nb-row-alt: #FAFAFA;
-
-  --ui: "Geist", "Noto Sans JP", system-ui, -apple-system, sans-serif;
-  --jp: "Noto Sans JP", "Geist", system-ui, sans-serif;
-  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* One light theme everywhere: the home page has no dark variant. */
 html.dark {
-  --nb-bg: #FFFFFF;
-  --nb-surface: #FFFFFF;
-  --nb-surface-alt: #F3F3F3;
-  --nb-ink: #232323;
-  --nb-border: #E6E6E6;
-  --nb-muted: #686868;
-  --nb-shadow: rgba(0, 0, 0, 0.06);
-  --nb-yellow: #A1FFCB;
-  --nb-yellow-ink: #232323;
-  --nb-blue: #232323;
-  --nb-accent-text: #232323;
-  --nb-blue-soft: #F3F3F3;
-  --nb-blue-ink: #232323;
-  --nb-mint: #A1FFCB;
-  --nb-mint-ink: #232323;
-  --nb-lilac: #F3F3F3;
-  --nb-lilac-ink: #232323;
-  --nb-coral: #FDECEC;
-  --nb-coral-ink: #A11D1D;
-  --nb-row-alt: #FAFAFA;
+  --nb-bg: #0D0D0D;
+  --nb-surface: #161616;
+  --nb-surface-alt: #242424;
+  --nb-ink: #F5F5F5;
+  --nb-border: #2A2A2A;
+  --nb-muted: #A3A3A3;
+  --nb-shadow: rgba(0, 0, 0, 0.5);
+  --nb-yellow: #1A8917;
+  --nb-yellow-ink: #FFFFFF;
+  --nb-blue: #F5F5F5;
+  --nb-accent-text: #F5F5F5;
+  --nb-blue-soft: #242424;
+  --nb-blue-ink: #F5F5F5;
+  --nb-mint: #1A8917;
+  --nb-mint-ink: #FFFFFF;
+  --nb-lilac: #242424;
+  --nb-lilac-ink: #F5F5F5;
+  --nb-coral: #3A1D1D;
+  --nb-coral-ink: #FCA5A5;
+  --nb-row-alt: #1A1A1A;
 }
 
 @media screen {
-  /* Hide the old dark-mode controls: the theme is now light only. */
-  #themeToggle,
-  #themeToggleBtn {
-    display: none !important;
-  }
-
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -221,8 +211,13 @@ html.dark {
 
   #btnNavBurger {
     background-color: var(--nb-ink) !important;
-    color: #FFFFFF !important;
+    color: #0D0D0D !important;
     border-color: var(--nb-ink) !important;
+  }
+  html.dark #btnNavBurger { color: #0D0D0D !important; }
+  html.dark [style*="background-color: var(--nb-blue)"],
+  html.dark [style*="background-color:var(--nb-blue)"] {
+    color: #0D0D0D !important;
   }
 
   .card-correct-glow {
