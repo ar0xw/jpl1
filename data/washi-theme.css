@@ -364,3 +364,10 @@ html.dark {
     border-color: var(--nb-border) !important;
   }
 }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color-scheme: light !important;
+  }
+}
