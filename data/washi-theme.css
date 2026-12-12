@@ -1,0 +1,266 @@
+/* ==========================================================================
+   Washi Minimalist — Warm Paper Study Theme for jpl1.my.id
+   Calm contrast, thin borders, soft elevation, legible reading rhythm.
+   All layout-softening overrides apply on screen only so A4 prints stay crisp.
+   ========================================================================== */
+
+:root {
+  --nb-bg: #F6F3EC;
+  --nb-surface: #FFFDF8;
+  --nb-surface-alt: #EDE8DD;
+  --nb-ink: #2C2A25;
+  --nb-border: #DCD5C7;
+  --nb-muted: #6E695E;
+  --nb-shadow: rgba(44, 42, 37, 0.08);
+  --nb-yellow: #F3EBD3;
+  --nb-yellow-ink: #5A471B;
+  --nb-blue: #2F5D8C;
+  --nb-accent-text: #274F78;
+  --nb-blue-soft: #E6EEF6;
+  --nb-blue-ink: #224366;
+  --nb-mint: #E3EFE6;
+  --nb-mint-ink: #245236;
+  --nb-lilac: #ECE8F3;
+  --nb-lilac-ink: #473A6B;
+  --nb-coral: #F6E4E1;
+  --nb-coral-ink: #7F322A;
+  --nb-row-alt: #FAF7F0;
+}
+
+html.dark {
+  --nb-bg: #171614;
+  --nb-surface: #211F1C;
+  --nb-surface-alt: #2B2824;
+  --nb-ink: #EAE5DC;
+  --nb-border: #3A3630;
+  --nb-muted: #A49D91;
+  --nb-shadow: rgba(0, 0, 0, 0.28);
+  --nb-yellow: #362F1F;
+  --nb-yellow-ink: #E8D59B;
+  --nb-blue: #4E7FB0;
+  --nb-accent-text: #8CB8E4;
+  --nb-blue-soft: #1F2E3F;
+  --nb-blue-ink: #A3C6EB;
+  --nb-mint: #1E3125;
+  --nb-mint-ink: #9DD1AE;
+  --nb-lilac: #2A2538;
+  --nb-lilac-ink: #C5B9E6;
+  --nb-coral: #3A2220;
+  --nb-coral-ink: #E6ACA5;
+  --nb-row-alt: #25231F;
+}
+
+@media screen {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+    background-color: var(--nb-bg);
+    color: var(--nb-ink);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  /* Soften header & structural borders */
+  header.border-b-2,
+  header.border-b {
+    border-bottom-width: 1px !important;
+    border-color: var(--nb-border) !important;
+    box-shadow: 0 1px 2px var(--nb-shadow);
+  }
+
+  .border-2[style*="--nb-border"],
+  .border-b-2[style*="--nb-border"],
+  .border-t-2[style*="--nb-border"],
+  .border-l-2[style*="--nb-border"],
+  .border-r-2[style*="--nb-border"],
+  [class*="border-[1.5px]"][style*="--nb-border"] {
+    border-width: 1px !important;
+  }
+
+  /* Calm cards */
+  .nb-card {
+    background-color: var(--nb-surface);
+    border: 1px solid var(--nb-border);
+    border-radius: 14px;
+    box-shadow: 0 1px 3px var(--nb-shadow);
+  }
+
+  .nb-card-sm {
+    background-color: var(--nb-surface);
+    border: 1px solid var(--nb-border);
+    border-radius: 11px;
+    box-shadow: 0 1px 2px var(--nb-shadow);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+
+  .nb-card-sm:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--nb-shadow);
+  }
+
+  /* Calm interactive buttons */
+  .nb-btn,
+  .deck-tab,
+  .flip-cell-btn,
+  .cetak-choice,
+  .cetak-close,
+  .auto-stop,
+  .print-modal-foot button,
+  .finish-btn {
+    border: 1px solid var(--nb-border) !important;
+    border-radius: 9px;
+    box-shadow: 0 1px 2px var(--nb-shadow) !important;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease, filter 0.15s ease !important;
+  }
+
+  .nb-btn:hover,
+  .deck-tab:hover,
+  .flip-cell-btn:hover,
+  .cetak-choice:hover,
+  .cetak-close:hover,
+  .auto-stop:hover,
+  .print-modal-foot button:hover {
+    transform: none !important;
+    filter: brightness(0.97);
+    box-shadow: 0 2px 6px var(--nb-shadow) !important;
+  }
+
+  html.dark .nb-btn:hover,
+  html.dark .deck-tab:hover,
+  html.dark .flip-cell-btn:hover,
+  html.dark .cetak-choice:hover {
+    filter: brightness(1.08);
+  }
+
+  .nb-btn:active,
+  .deck-tab:active,
+  .flip-cell-btn:active,
+  .cetak-choice:active {
+    transform: scale(0.985) !important;
+    box-shadow: none !important;
+  }
+
+  /* Keyboard hints */
+  .nb-kbd {
+    border: 1px solid var(--nb-border);
+    border-radius: 6px;
+    box-shadow: 0 1px 0 var(--nb-border);
+    font-weight: 600;
+  }
+
+  /* Override inline hard shadows on tiles, inputs, badges, modals */
+  [style*="box-shadow"][style*="--nb-shadow"] {
+    box-shadow: 0 1px 2px var(--nb-shadow) !important;
+  }
+
+  #navBurgerPanel {
+    border: 1px solid var(--nb-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 30px rgba(28, 25, 21, 0.14) !important;
+  }
+
+  html.dark #navBurgerPanel {
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48) !important;
+  }
+
+  /* Tables */
+  .nb-table thead th {
+    border-bottom: 1px solid var(--nb-border);
+    font-weight: 700;
+  }
+
+  .nb-table tbody tr {
+    border-bottom: 1px solid var(--nb-border);
+  }
+
+  .nb-table tbody tr:hover {
+    background-color: var(--nb-row-alt);
+  }
+
+  /* Modals, floating bars, toasts */
+  .print-modal-card,
+  .cetak-card {
+    border: 1px solid var(--nb-border);
+    border-radius: 14px;
+    box-shadow: 0 16px 36px rgba(28, 25, 21, 0.16);
+  }
+
+  html.dark .print-modal-card,
+  html.dark .cetak-card {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+  }
+
+  .print-option,
+  .print-orient-option,
+  .print-cat-wrap select,
+  .print-modal-x,
+  .auto-progress,
+  .auto-rate {
+    border-width: 1px;
+    border-radius: 9px;
+  }
+
+  .print-option:has(input:checked),
+  .print-orient-option:has(input:checked) {
+    box-shadow: 0 1px 4px var(--nb-shadow);
+  }
+
+  .auto-bar {
+    border-top: 1px solid var(--nb-border);
+    box-shadow: 0 -2px 10px var(--nb-shadow);
+  }
+
+  .auto-toast {
+    border: 1px solid var(--nb-border);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(28, 25, 21, 0.14);
+  }
+
+  /* Subtle focus rings */
+  :focus-visible {
+    outline: 2px solid var(--nb-blue);
+    outline-offset: 2px;
+  }
+
+  /* Custom study cards on catatan / hafalan / fase / mengenal-kana */
+  .soal-card,
+  .point-card,
+  .phase-card,
+  .step-card,
+  .sheet-card,
+  .quiz-opt,
+  .kana-card,
+  .kana-cell {
+    border-width: 1px !important;
+    box-shadow: 0 1px 2px var(--nb-shadow) !important;
+  }
+
+  .rules th,
+  .rules td {
+    border-width: 1px !important;
+  }
+
+  /* Relax overly heavy bold weights on UI chrome while keeping headings clear */
+  .nb-btn.font-extrabold,
+  span.font-extrabold,
+  button.font-extrabold,
+  a.font-extrabold {
+    font-weight: 600;
+  }
+
+  h1.font-extrabold,
+  h2.font-extrabold,
+  h3.font-extrabold,
+  .nb-card h2 {
+    font-weight: 700;
+  }
+}
