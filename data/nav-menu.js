@@ -163,7 +163,7 @@
           <span data-nav-text="group:${g.key}">${g.label}</span>
           ${chevronSvg(g.defaultOpen)}
         </button>
-        <div id="burgerGroup_${g.key}" data-burger-group="${g.key}" class="${g.defaultOpen ? '' : 'hidden '}mt-1.5 pl-2.5 ml-1.5 border-l-2 space-y-1" style="border-color: var(--nb-border);">
+        <div id="burgerGroup_${g.key}" data-burger-group="${g.key}" class="${g.defaultOpen ? '' : 'hidden '}mt-1.5 pl-2.5 ml-1.5 border-l space-y-1" style="border-color: var(--nb-border);">
           ${renderSubRows(SITE_ITEMS[g.key], activePage, g.key)}
         </div>
       </div>
@@ -243,11 +243,11 @@
     return `
       <div class="inline-flex items-center gap-2.5">
       <div class="relative" id="burgerNavWrap" data-nav-wrap>
-        <button type="button" id="btnNavBurger" onclick="window.toggleNavBurger()" aria-expanded="false" aria-controls="navBurgerPanel" class="nb-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Buka Menu Navigasi">
+        <button type="button" id="btnNavBurger" onclick="window.toggleNavBurger()" aria-expanded="false" aria-controls="navBurgerPanel" class="nb-btn px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Buka Menu Navigasi">
           <span id="burgerBtnIcon">${burgerSvg(false)}</span>
           <span data-nav-text="menu">Menu</span>
         </button>
-        <div id="navBurgerPanel" class="hidden absolute right-0 top-full mt-2 w-72 sm:w-80 max-h-[78vh] overflow-y-auto rounded-lg border-2 z-50 p-3 space-y-2.5" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 3px 3px 0 var(--nb-shadow);">
+        <div id="navBurgerPanel" class="hidden absolute right-0 top-full mt-2 w-72 sm:w-80 max-h-[78vh] overflow-y-auto rounded-xl border z-50 p-3 space-y-2.5" style="background-color: var(--nb-surface); border-color: var(--nb-border); box-shadow: 0 12px 28px rgba(28, 25, 21, 0.14);">
           ${buildBurgerGroupsHtml(activePage, compact)}
         </div>
       </div>

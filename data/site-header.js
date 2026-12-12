@@ -51,16 +51,16 @@
   style.id = 'nbSiteHeaderStyle';
   style.textContent = `
     #nbSiteHeader {
-      --nbsh-bg: var(--nb-surface, #FFFFFF);
-      --nbsh-ink: var(--nb-ink, #18181B);
-      --nbsh-border: var(--nb-border, #18181B);
-      --nbsh-shadow: var(--nb-shadow, #18181B);
-      --nbsh-yellow: var(--nb-yellow, #FEF08A);
-      --nbsh-yellow-ink: var(--nb-yellow-ink, #18181B);
-      --nbsh-muted: var(--nb-muted, #52525B);
-      --nbsh-surface-alt: var(--nb-surface-alt, #E4E7EC);
-      --nbsh-blue-soft: var(--nb-blue-soft, #DBEAFE);
-      --nbsh-blue-ink: var(--nb-blue-ink, #1E3A8A);
+      --nbsh-bg: var(--nb-surface, #FFFDF8);
+      --nbsh-ink: var(--nb-ink, #2C2A25);
+      --nbsh-border: var(--nb-border, #DCD5C7);
+      --nbsh-shadow: var(--nb-shadow, rgba(44, 42, 37, 0.08));
+      --nbsh-yellow: var(--nb-yellow, #F3EBD3);
+      --nbsh-yellow-ink: var(--nb-yellow-ink, #5A471B);
+      --nbsh-muted: var(--nb-muted, #6E695E);
+      --nbsh-surface-alt: var(--nb-surface-alt, #EDE8DD);
+      --nbsh-blue-soft: var(--nb-blue-soft, #E6EEF6);
+      --nbsh-blue-ink: var(--nb-blue-ink, #224366);
 
       position: fixed;
       top: 0;
@@ -69,8 +69,9 @@
       z-index: 1200;
       background-color: var(--nbsh-bg);
       color: var(--nbsh-ink);
-      border-bottom: 2px solid var(--nbsh-border);
-      font-family: 'Archivo', system-ui, sans-serif;
+      border-bottom: 1px solid var(--nbsh-border);
+      box-shadow: 0 1px 2px var(--nbsh-shadow);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
       padding: 9px 16px;
       box-sizing: border-box;
     }
@@ -101,20 +102,20 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid var(--nbsh-border);
-      border-radius: 9px;
+      border: 1px solid var(--nbsh-border);
+      border-radius: 10px;
       background-color: var(--nbsh-yellow);
       color: var(--nbsh-yellow-ink);
-      box-shadow: 2px 2px 0 var(--nbsh-shadow);
+      box-shadow: 0 1px 2px var(--nbsh-shadow);
       font-family: 'Noto Sans JP', sans-serif;
-      font-weight: 900;
+      font-weight: 700;
       font-size: 17px;
       line-height: 1;
     }
     #nbSiteHeader .nbsh-title {
       font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      font-weight: 700;
+      letter-spacing: -0.015em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -132,26 +133,26 @@
       gap: 6px;
       height: 36px;
       padding: 0 12px;
-      border: 1.5px solid var(--nbsh-border);
-      border-radius: 7px;
+      border: 1px solid var(--nbsh-border);
+      border-radius: 9px;
       background-color: var(--nbsh-bg);
       color: var(--nbsh-ink);
-      box-shadow: 2px 2px 0 var(--nbsh-shadow);
+      box-shadow: 0 1px 2px var(--nbsh-shadow);
       font: inherit;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+      transition: transform 0.1s ease, box-shadow 0.14s ease, background-color 0.14s ease;
       white-space: nowrap;
     }
     #nbSiteHeader .nbsh-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--nbsh-shadow);
+      background-color: var(--nbsh-surface-alt);
+      box-shadow: 0 2px 6px var(--nbsh-shadow);
     }
     #nbSiteHeader .nbsh-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0 0 0 var(--nbsh-shadow);
+      transform: scale(0.98);
+      box-shadow: none;
     }
     #nbSiteHeader .nbsh-btn.nbsh-icon-btn {
       width: 36px;
@@ -172,11 +173,11 @@
       max-height: min(72vh, 560px);
       overflow-y: auto;
       padding: 12px;
-      border: 2px solid var(--nbsh-border);
-      border-radius: 10px;
+      border: 1px solid var(--nbsh-border);
+      border-radius: 12px;
       background-color: var(--nbsh-bg);
       color: var(--nbsh-ink);
-      box-shadow: 3px 3px 0 var(--nbsh-shadow);
+      box-shadow: 0 12px 28px rgba(28, 25, 21, 0.14);
     }
     #nbSiteHeader .nbsh-panel[hidden] { display: none; }
     #nbSiteHeader .nbsh-group + .nbsh-group { margin-top: 10px; }
