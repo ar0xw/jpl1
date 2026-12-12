@@ -344,7 +344,15 @@ html.dark {
   .print-controls {
     background: var(--nb-surface) !important;
     color: var(--nb-ink) !important;
-    border-color: var(--nb-border) !important;
+    border: 1px solid var(--nb-border) !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .toggle-sidebar-btn {
+    background: var(--nb-ink) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--nb-ink) !important;
+    box-shadow: none !important;
   }
 
   .print-controls :is(button, a, select, input) {
