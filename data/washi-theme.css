@@ -1,56 +1,69 @@
 /* ==========================================================================
-   Washi Minimalist — Warm Paper Study Theme for jpl1.my.id
-   Calm contrast, thin borders, soft elevation, legible reading rhythm.
-   All layout-softening overrides apply on screen only so A4 prints stay crisp.
+   JFT Basic — theme matched to the home page.
+   White ground, neutral surfaces, one mint accent, Geist type, flat cards.
+   Screen-only visual overrides so A4 prints stay untouched.
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
 :root {
-  --nb-bg: #F6F3EC;
-  --nb-surface: #FFFDF8;
-  --nb-surface-alt: #EDE8DD;
-  --nb-ink: #2C2A25;
-  --nb-border: #DCD5C7;
-  --nb-muted: #5E594F;
-  --nb-shadow: rgba(44, 42, 37, 0.08);
-  --nb-yellow: #F3EBD3;
-  --nb-yellow-ink: #5A471B;
-  --nb-blue: #2F5D8C;
-  --nb-accent-text: #274F78;
-  --nb-blue-soft: #E6EEF6;
-  --nb-blue-ink: #224366;
-  --nb-mint: #E3EFE6;
-  --nb-mint-ink: #245236;
-  --nb-lilac: #ECE8F3;
-  --nb-lilac-ink: #473A6B;
-  --nb-coral: #F6E4E1;
-  --nb-coral-ink: #7F322A;
-  --nb-row-alt: #FAF7F0;
+  --nb-bg: #FFFFFF;
+  --nb-surface: #FFFFFF;
+  --nb-surface-alt: #F3F3F3;
+  --nb-ink: #232323;
+  --nb-border: #E6E6E6;
+  --nb-muted: #686868;
+  --nb-shadow: rgba(0, 0, 0, 0.06);
+  --nb-yellow: #A1FFCB;
+  --nb-yellow-ink: #232323;
+  --nb-blue: #232323;
+  --nb-accent-text: #232323;
+  --nb-blue-soft: #F3F3F3;
+  --nb-blue-ink: #232323;
+  --nb-mint: #A1FFCB;
+  --nb-mint-ink: #232323;
+  --nb-lilac: #F3F3F3;
+  --nb-lilac-ink: #232323;
+  --nb-coral: #FDECEC;
+  --nb-coral-ink: #A11D1D;
+  --nb-row-alt: #FAFAFA;
+
+  --ui: "Geist", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --jp: "Noto Sans JP", "Geist", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+/* One light theme everywhere: the home page has no dark variant. */
 html.dark {
-  --nb-bg: #171614;
-  --nb-surface: #211F1C;
-  --nb-surface-alt: #2B2824;
-  --nb-ink: #EAE5DC;
-  --nb-border: #3A3630;
-  --nb-muted: #A49D91;
-  --nb-shadow: rgba(0, 0, 0, 0.28);
-  --nb-yellow: #362F1F;
-  --nb-yellow-ink: #E8D59B;
-  --nb-blue: #4E7FB0;
-  --nb-accent-text: #8CB8E4;
-  --nb-blue-soft: #1F2E3F;
-  --nb-blue-ink: #A3C6EB;
-  --nb-mint: #1E3125;
-  --nb-mint-ink: #9DD1AE;
-  --nb-lilac: #2A2538;
-  --nb-lilac-ink: #C5B9E6;
-  --nb-coral: #3A2220;
-  --nb-coral-ink: #E6ACA5;
-  --nb-row-alt: #25231F;
+  --nb-bg: #FFFFFF;
+  --nb-surface: #FFFFFF;
+  --nb-surface-alt: #F3F3F3;
+  --nb-ink: #232323;
+  --nb-border: #E6E6E6;
+  --nb-muted: #686868;
+  --nb-shadow: rgba(0, 0, 0, 0.06);
+  --nb-yellow: #A1FFCB;
+  --nb-yellow-ink: #232323;
+  --nb-blue: #232323;
+  --nb-accent-text: #232323;
+  --nb-blue-soft: #F3F3F3;
+  --nb-blue-ink: #232323;
+  --nb-mint: #A1FFCB;
+  --nb-mint-ink: #232323;
+  --nb-lilac: #F3F3F3;
+  --nb-lilac-ink: #232323;
+  --nb-coral: #FDECEC;
+  --nb-coral-ink: #A11D1D;
+  --nb-row-alt: #FAFAFA;
 }
 
 @media screen {
+  /* Hide the old dark-mode controls: the theme is now light only. */
+  #themeToggle,
+  #themeToggleBtn {
+    display: none !important;
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -58,12 +71,12 @@ html.dark {
   }
 
   ::selection {
-    background-color: var(--nb-blue-soft);
-    color: var(--nb-blue-ink);
+    background-color: var(--nb-mint);
+    color: var(--nb-mint-ink);
   }
 
   input, textarea, select {
-    caret-color: var(--nb-blue);
+    caret-color: var(--nb-ink);
   }
 
   button, a, select, input, summary {
@@ -75,23 +88,38 @@ html.dark {
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+    font-family: "Geist", "Noto Sans JP", system-ui, -apple-system, sans-serif;
     background-color: var(--nb-bg);
     color: var(--nb-ink);
     line-height: 1.6;
   }
 
   h1, h2, h3 {
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 
-  /* Soften header & structural borders */
+  .font-jp,
+  [lang="ja"] {
+    font-family: "Noto Sans JP", "Geist", system-ui, sans-serif;
+  }
+
+  .font-mono,
+  code, pre, kbd, samp {
+    font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  }
+
+  /* Match the home's display and label weights. */
+  .font-extrabold { font-weight: 600 !important; }
+  .font-bold { font-weight: 500 !important; }
+
+  /* Header: white, one hairline, no hard shadow. */
   header.border-b-2,
   header.border-b {
     border-bottom-width: 1px !important;
     border-color: var(--nb-border) !important;
-    box-shadow: 0 1px 2px var(--nb-shadow);
+    box-shadow: none !important;
+    background-color: var(--nb-surface);
   }
 
   .border-2[style*="--nb-border"],
@@ -103,12 +131,12 @@ html.dark {
     border-width: 1px !important;
   }
 
-  /* Calm cards */
+  /* Cards: flat paper, one hairline, gentle hover. */
   .nb-card {
     background-color: var(--nb-surface);
     border: 1px solid var(--nb-border);
-    border-radius: 14px;
-    box-shadow: 0 1px 3px var(--nb-shadow);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
   }
 
   a.nb-card {
@@ -117,24 +145,24 @@ html.dark {
 
   a.nb-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px var(--nb-shadow);
-    border-color: var(--nb-muted);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+    border-color: #D6D6D6;
   }
 
   .nb-card-sm {
     background-color: var(--nb-surface);
     border: 1px solid var(--nb-border);
-    border-radius: 11px;
-    box-shadow: 0 1px 2px var(--nb-shadow);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
   }
 
   .nb-card-sm:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px var(--nb-shadow);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
   }
 
-  /* Calm interactive buttons */
+  /* Buttons: one flat recipe, black primary via --nb-blue, mint for accents. */
   .nb-btn,
   .deck-tab,
   .flip-cell-btn,
@@ -144,10 +172,10 @@ html.dark {
   .print-modal-foot button,
   .finish-btn {
     border: 1px solid var(--nb-border) !important;
-    border-radius: 9px;
-    box-shadow: 0 1px 2px var(--nb-shadow) !important;
-    font-weight: 600;
-    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease, filter 0.15s ease !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+    font-weight: 500;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
   }
 
   .nb-btn:hover,
@@ -157,53 +185,40 @@ html.dark {
   .cetak-close:hover,
   .auto-stop:hover,
   .print-modal-foot button:hover {
-    transform: none !important;
-    filter: brightness(0.97);
-    box-shadow: 0 2px 6px var(--nb-shadow) !important;
-  }
-
-  html.dark .nb-btn:hover,
-  html.dark .deck-tab:hover,
-  html.dark .flip-cell-btn:hover,
-  html.dark .cetak-choice:hover {
-    filter: brightness(1.08);
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+    filter: none !important;
   }
 
   .nb-btn:active,
   .deck-tab:active,
   .flip-cell-btn:active,
   .cetak-choice:active {
-    transform: scale(0.985) !important;
+    transform: translateY(0) !important;
     box-shadow: none !important;
   }
 
-  /* Keyboard hints */
   .nb-kbd {
     border: 1px solid var(--nb-border);
     border-radius: 6px;
-    box-shadow: 0 1px 0 var(--nb-border);
-    font-weight: 600;
+    box-shadow: none;
+    font-weight: 500;
   }
 
-  /* Override inline hard shadows on tiles, inputs, badges, modals */
   [style*="box-shadow"][style*="--nb-shadow"] {
-    box-shadow: 0 1px 2px var(--nb-shadow) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
   }
 
   #navBurgerPanel {
     border: 1px solid var(--nb-border) !important;
     border-radius: 12px !important;
-    box-shadow: 0 12px 30px rgba(28, 25, 21, 0.14) !important;
-  }
-
-  html.dark #navBurgerPanel {
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48) !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.10) !important;
   }
 
   /* Tables */
   .nb-table thead th {
     border-bottom: 1px solid var(--nb-border);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .nb-table tbody tr {
@@ -219,12 +234,7 @@ html.dark {
   .cetak-card {
     border: 1px solid var(--nb-border);
     border-radius: 14px;
-    box-shadow: 0 16px 36px rgba(28, 25, 21, 0.16);
-  }
-
-  html.dark .print-modal-card,
-  html.dark .cetak-card {
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.14);
   }
 
   .print-option,
@@ -239,96 +249,22 @@ html.dark {
 
   .print-option:has(input:checked),
   .print-orient-option:has(input:checked) {
-    box-shadow: 0 1px 4px var(--nb-shadow);
+    box-shadow: 0 0 0 1px var(--nb-ink) inset;
   }
 
   .auto-bar {
     border-top: 1px solid var(--nb-border);
-    box-shadow: 0 -2px 10px var(--nb-shadow);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
   }
 
   .auto-toast {
     border: 1px solid var(--nb-border);
     border-radius: 10px;
-    box-shadow: 0 6px 18px rgba(28, 25, 21, 0.14);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
   }
 
-  /* Subtle focus rings */
   :focus-visible {
-    outline: 2px solid var(--nb-blue);
+    outline: 2px solid var(--nb-ink);
     outline-offset: 2px;
-  }
-
-  /* Custom study cards & page-specific controls */
-  .soal-card,
-  .point-card,
-  .phase-card,
-  .step-card,
-  .sheet-card,
-  .quiz-opt,
-  .kana-card,
-  .kana-cell,
-  .fase-card,
-  .tl-card,
-  .nb-input,
-  .bab-pill-btn,
-  .play-all,
-  .subtask-btn,
-  .cp-node-btn,
-  .tl-node {
-    border-width: 1px !important;
-    box-shadow: 0 1px 2px var(--nb-shadow) !important;
-  }
-
-  .fase-card:hover,
-  .tl-card:hover,
-  .tl-link:hover,
-  .bab-pill-btn:hover,
-  .subtask-btn:hover,
-  .cp-node-btn:hover {
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 12px var(--nb-shadow) !important;
-  }
-
-  .fase-card.is-selected {
-    border-color: var(--nb-blue) !important;
-    box-shadow: 0 0 0 2px var(--nb-blue-soft) !important;
-  }
-
-  .card-correct-glow {
-    border-color: #2E7D5B !important;
-    box-shadow: 0 0 0 3px rgba(46, 125, 91, 0.22) !important;
-  }
-
-  .nb-progress-track {
-    border-width: 1px;
-  }
-
-  .rules th,
-  .rules td {
-    border-width: 1px !important;
-  }
-
-  /* Relax overly heavy bold weights on UI chrome while keeping headings clear */
-  .nb-btn.font-extrabold,
-  span.font-extrabold,
-  button.font-extrabold,
-  a.font-extrabold {
-    font-weight: 600;
-  }
-
-  h1.font-extrabold,
-  h2.font-extrabold,
-  h3.font-extrabold,
-  .nb-card h2 {
-    font-weight: 700;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
   }
 }
