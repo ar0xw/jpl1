@@ -132,6 +132,17 @@
       transform: translate(2px, 2px);
       box-shadow: 0 0 0 var(--nb-shadow);
     }
+
+    /* Quieter hub: neutral actions that tint only on card hover */
+    .nb-cta {
+      background-color: var(--nb-surface);
+      color: var(--nb-ink);
+    }
+
+    a.nb-card:hover .nb-cta,
+    a.nb-card:focus-visible .nb-cta {
+      background-color: var(--nb-surface-alt);
+    }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
 </head>
@@ -165,8 +176,8 @@
       <a href="mengenal-kana.html" class="nb-card flex flex-col justify-between gap-3 sm:gap-6 transition-transform hover:-translate-y-0.5">
         <div class="space-y-2 sm:space-y-4">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-border);">Hiragana &amp; Katakana</span>
-            <span class="font-jp font-black text-2xl sm:text-3xl">あ</span>
+            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); color: var(--nb-muted); border-color: var(--nb-border);">Hiragana &amp; Katakana</span>
+            <span class="font-jp font-black text-2xl sm:text-3xl" style="color: var(--nb-mint-ink);">あ</span>
           </div>
           <div>
             <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight">Belajar Kana</h2>
@@ -175,7 +186,7 @@
             </p>
           </div>
         </div>
-        <span class="nb-btn inline-flex items-center justify-center px-3 py-1.5 text-xs sm:px-4 sm:py-2.5 sm:text-sm font-extrabold self-start" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">
+        <span class="nb-btn nb-cta inline-flex items-center justify-center px-3 py-1.5 text-xs sm:px-4 sm:py-2.5 sm:text-sm font-extrabold self-start">
           Buka Belajar Kana &rarr;
         </span>
       </a>
@@ -183,8 +194,8 @@
       <a href="flashcard.html" class="nb-card flex flex-col justify-between gap-3 sm:gap-6 transition-transform hover:-translate-y-0.5">
         <div class="space-y-2 sm:space-y-4">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink); border-color: var(--nb-border);">Kana &middot; Kotoba &middot; Cetak A4</span>
-            <span class="font-jp font-black text-2xl sm:text-3xl">語</span>
+            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); color: var(--nb-muted); border-color: var(--nb-border);">Kana &middot; Kotoba &middot; Cetak A4</span>
+            <span class="font-jp font-black text-2xl sm:text-3xl" style="color: var(--nb-yellow-ink);">語</span>
           </div>
           <div>
             <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight">Flashcard</h2>
@@ -193,7 +204,7 @@
             </p>
           </div>
         </div>
-        <span class="nb-btn inline-flex items-center justify-center px-3 py-1.5 text-xs sm:px-4 sm:py-2.5 sm:text-sm font-extrabold self-start" style="background-color: var(--nb-blue); color: #FFFFFF;">
+        <span class="nb-btn nb-cta inline-flex items-center justify-center px-3 py-1.5 text-xs sm:px-4 sm:py-2.5 sm:text-sm font-extrabold self-start">
           Buka Flashcard &rarr;
         </span>
       </a>
@@ -201,8 +212,8 @@
       <a href="roadmap.html" class="nb-card flex flex-col justify-between gap-3 sm:gap-6 transition-transform hover:-translate-y-0.5">
         <div class="space-y-2 sm:space-y-4">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border-[1.5px] whitespace-nowrap" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink); border-color: var(--nb-border);">9 Hari &middot; Kana &rarr; Kotoba &rarr; Angka</span>
-            <span class="font-jp font-black text-2xl sm:text-3xl">道</span>
+            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border-[1.5px] whitespace-nowrap" style="background-color: var(--nb-surface-alt); color: var(--nb-muted); border-color: var(--nb-border);">9 Hari &middot; Kana &rarr; Kotoba &rarr; Angka</span>
+            <span class="font-jp font-black text-2xl sm:text-3xl" style="color: var(--nb-lilac-ink);">道</span>
           </div>
           <div>
             <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight">Timeline 9 Hari</h2>
@@ -211,7 +222,7 @@
             </p>
           </div>
         </div>
-        <span class="nb-btn inline-flex items-center justify-center px-3 py-1.5 text-xs sm:px-4 sm:py-2.5 sm:text-sm font-extrabold self-start" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">
+        <span class="nb-btn nb-cta inline-flex items-center justify-center px-3 py-1.5 text-xs sm:px-4 sm:py-2.5 sm:text-sm font-extrabold self-start">
           Buka Timeline 9 Hari &rarr;
         </span>
       </a>
