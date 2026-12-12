@@ -34,6 +34,12 @@
 
 body { background: var(--p-bg); color: var(--p-ink); }
 main { padding-top: var(--nav); }
+main > section.home-hero,
+main > section.home-section {
+  height: auto !important;
+  min-height: 0 !important;
+  display: block !important;
+}
 .wrap { width: min(100% - 2 * var(--gut), 1120px); margin-inline: auto; }
 .jp { font-family: var(--font-jp); }
 
