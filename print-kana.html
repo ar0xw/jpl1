@@ -542,6 +542,43 @@
                 width: 250px;
             }
         }
+    /* Sidebar: flat, neutral, no emoji decoration. */
+    @media screen {
+      #side-menu {
+        background: #FFFFFF;
+        border: 1px solid #E6E6E6;
+        border-radius: 12px;
+        box-shadow: none;
+      }
+      #side-menu .header-top h1 { font-size: 16px; line-height: 1.25; }
+      #side-menu .btn-minimize {
+        border: 1px solid #E6E6E6;
+        border-radius: 8px;
+        background: #FFFFFF;
+        color: #232323;
+        box-shadow: none;
+      }
+      #side-menu .btn-link,
+      #side-menu .btn-filter,
+      #side-menu .btn-toggle,
+      #side-menu .btn-print {
+        border: 1px solid #E6E6E6 !important;
+        border-radius: 8px !important;
+        background: #FFFFFF !important;
+        color: #232323 !important;
+        box-shadow: none !important;
+        font-weight: 500 !important;
+      }
+      #side-menu .btn-filter.active,
+      #side-menu .btn-toggle.active,
+      #side-menu .btn-print {
+        background: #232323 !important;
+        color: #FFFFFF !important;
+        border-color: #232323 !important;
+      }
+      #side-menu .menu-section-label { color: #686868 !important; }
+      #side-menu .instructions { color: #686868; }
+    }
     </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
 </head>
@@ -720,7 +757,7 @@
                 // --- HALAMAN DEPAN ---
                 const frontWrapper = document.createElement('div');
                 frontWrapper.className = 'sheet-front-wrapper';
-                frontWrapper.innerHTML = `<div class="sheet-header"><span>📄 Halaman ${pageNum * 2 - 1} — SISI DEPAN (Aksara & Contoh Kana)</span><span>Ukuran potong: 5 cm × 3,4 cm</span></div>`;
+                frontWrapper.innerHTML = `<div class="sheet-header"><span>Halaman ${pageNum * 2 - 1} — SISI DEPAN (Aksara & Contoh Kana)</span><span>Ukuran potong: 5 cm × 3,4 cm</span></div>`;
 
                 const frontGrid = document.createElement('div');
                 frontGrid.className = 'a4-sheet';
@@ -748,7 +785,7 @@
 
                 const backWrapper = document.createElement('div');
                 backWrapper.className = 'sheet-back-wrapper';
-                backWrapper.innerHTML = `<div class="sheet-header back-badge"><span>🔄 Halaman ${pageNum * 2} — SISI BELAKANG (Romaji & Arti — Posisi Mirrored)</span><span>Cetak di balik Halaman ${pageNum * 2 - 1}</span></div>`;
+                backWrapper.innerHTML = `<div class="sheet-header back-badge"><span>Halaman ${pageNum * 2} — SISI BELAKANG (Romaji & Arti — Posisi Mirrored)</span><span>Cetak di balik Halaman ${pageNum * 2 - 1}</span></div>`;
 
                 const backGrid = document.createElement('div');
                 backGrid.className = 'a4-sheet';
@@ -831,7 +868,7 @@
                     document.body.classList.add('pseudo-fullscreen');
                     btn.classList.add('active');
                     labelEl.textContent = 'Keluar Fullscreen';
-                    showToast('⛶ Mode Layar Penuh Aktif');
+                    showToast('Mode layar penuh aktif');
                 }
             } else {
                 if (isNativeFS && document.exitFullscreen) {
