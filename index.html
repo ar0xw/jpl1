@@ -40,6 +40,8 @@ main > section.home-section {
   min-height: 0 !important;
   display: block !important;
 }
+main > section.home-hero { padding: clamp(40px, 6vw, 84px) 0 clamp(28px, 4vw, 48px); }
+main > section.home-section { padding: clamp(34px, 5vw, 64px) 0; }
 .wrap { width: min(100% - 2 * var(--gut), 1120px); margin-inline: auto; }
 .jp { font-family: var(--font-jp); }
 
@@ -107,6 +109,7 @@ main > section.home-section {
   .home-footer__links { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 639px) {
+  main > section.home-hero { padding: 24px 0 32px; }
   .home-hero { padding-top: 28px; }
   .home-hero h1 { font-size: 38px; }
   .home-hero .btn-row .btn { width: 100%; justify-content: center; }
@@ -141,7 +144,7 @@ main > section.home-section {
       <div class="home-hero__grid">
       <div class="home-hero__copy">
         <h1>Belajar bahasa Jepang untuk kerja di Jepang</h1>
-        <p class="lead">Latihan kana, 452 kosakata bergambar, dan suara. Mulai dari kana, siap untuk JFT-Basic.</p>
+        <p class="lead">Latihan kana, kosakata, dan suara. Gratis untuk JFT-Basic.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://jpl1.my.id/kana">Mulai kana</a>
           <a class="btn btn--secondary" href="https://jpl1.my.id/roadmap">Rencana 9 hari</a>
