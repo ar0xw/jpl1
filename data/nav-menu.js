@@ -134,7 +134,7 @@
         label: 'Flashcard',
         bg: 'var(--nb-yellow)',
         ink: 'var(--nb-yellow-ink)',
-        defaultOpen: activePage === 'flashcard' || activePage === 'kana' || activePage === 'flashcard-deck' || activePage === 'print-kana-flashcard',
+        defaultOpen: activePage === 'flashcard' || activePage === 'kana' || activePage === 'flashcard-deck',
       },
       {
         key: 'kotoba',
