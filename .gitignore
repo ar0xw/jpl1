@@ -9,3 +9,7 @@
 .wrangler/
 exports/
 .claude/
+
+# Local coding-agent skills (dev-only, not part of the website)
+.agents/
+.opencode/skills/
