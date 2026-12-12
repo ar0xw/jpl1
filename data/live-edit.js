@@ -667,7 +667,7 @@
 
   function showFloatTools(el) {
     if (!ui || !ui.float) return;
-    if (!editing || !isIconElement(el)) {
+    if (!editing || !selectedEl || (el && el.dataset.leScope === 'nav')) {
       ui.float.hidden = true;
       return;
     }
@@ -711,7 +711,7 @@
   }
 
   function startPageDrag(event) {
-    const el = selectedEl;
+    const el = pageDragTarget();
     if (!editing || !el) return;
     event.preventDefault();
     event.stopPropagation();
@@ -721,6 +721,11 @@
     document.addEventListener('pointermove', onPageDragMove);
     document.addEventListener('pointerup', endPageDrag, { once: true });
     document.addEventListener('pointercancel', endPageDrag, { once: true });
+  }
+
+  function pageDragTarget() {
+    if (!selectedEl || selectedEl.dataset.leScope === 'nav') return null;
+    return selectedEl.closest('[data-le-drag-block], article, .card, .hcard, .nb-card, .nb-card-sm, li, tr, .row') || selectedEl;
   }
 
   function onPageDragMove(event) {
@@ -1079,6 +1084,7 @@
     floatEl.className = 'le-float';
     floatEl.hidden = true;
     floatEl.innerHTML =
+      '<span class="le-float-grip" title="Geser elemen" role="button" aria-label="Geser elemen">⠿</span>' +
       '<span class="le-float-del" title="Hapus elemen" role="button" aria-label="Hapus elemen">×</span>';
 
     document.body.append(fab, panel, toastEl, floatEl);
@@ -1113,6 +1119,7 @@
     ui.restoreMenu.addEventListener('click', restoreHiddenNav);
     ui.restorePage.addEventListener('click', restorePageHidden);
     ui.deleteEl.addEventListener('click', deleteSelectedElement);
+    ui.float.querySelector('.le-float-grip').addEventListener('pointerdown', startPageDrag);
     ui.float.querySelector('.le-float-del').addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();

@@ -330,6 +330,16 @@ html.dark {
     border-color: var(--nb-ink) !important;
   }
 
+  html.dark .toolbar :is(button.primary, button.btn-primary, .primary, .tb-primary, a.tb-link) {
+    color: #0D0D0D !important;
+  }
+
+  .toolbar .chip.active {
+    background: var(--nb-mint) !important;
+    color: var(--nb-mint-ink) !important;
+    border-color: var(--nb-mint) !important;
+  }
+
   .toolbar .chip-group {
     background: var(--nb-surface-alt) !important;
     color: var(--nb-ink) !important;
