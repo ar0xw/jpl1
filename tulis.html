@@ -8,24 +8,27 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --nb-bg: #F0F2F5;
-      --nb-surface: #FFFFFF;
-      --nb-surface-alt: #E4E7EC;
-      --nb-ink: #18181B;
-      --nb-muted: #52525B;
-      --nb-yellow: #FEF08A;
-      --nb-blue: #2563EB;
-      --nb-mint: #BBF7D0;
-      --nb-mint-ink: #14532D;
-      --nb-coral: #FECACA;
-      --nb-coral-ink: #991B1B;
+      --nb-bg: #F6F3EC;
+      --nb-surface: #FFFDF8;
+      --nb-surface-alt: #EDE8DD;
+      --nb-ink: #2C2A25;
+      --nb-border: #DCD5C7;
+      --nb-muted: #6E695E;
+      --nb-shadow: rgba(44, 42, 37, 0.08);
+      --nb-yellow: #F3EBD3;
+      --nb-yellow-ink: #5A471B;
+      --nb-blue: #2F5D8C;
+      --nb-mint: #E3EFE6;
+      --nb-mint-ink: #245236;
+      --nb-coral: #F6E4E1;
+      --nb-coral-ink: #7F322A;
     }
 
     body {
-      font-family: 'Archivo', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
       background-color: var(--nb-bg);
       color: var(--nb-ink);
     }
@@ -41,32 +44,32 @@
 
     .nb-card {
       background: var(--nb-surface);
-      border: 2px solid var(--nb-ink);
-      border-radius: 10px;
+      border: 1px solid var(--nb-border);
+      border-radius: 14px;
       padding: 0.875rem 1rem;
-      box-shadow: 3px 3px 0 var(--nb-ink);
+      box-shadow: 0 1px 3px var(--nb-shadow);
     }
 
     .nb-btn {
-      border: 1.5px solid var(--nb-ink);
-      border-radius: 7px;
-      box-shadow: 2px 2px 0 var(--nb-ink);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+      border: 1px solid var(--nb-border);
+      border-radius: 9px;
+      box-shadow: 0 1px 2px var(--nb-shadow);
+      transition: background-color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
     }
     .nb-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--nb-ink);
+      filter: brightness(0.97);
+      box-shadow: 0 2px 6px var(--nb-shadow);
     }
     .nb-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0 0 0 var(--nb-ink);
+      transform: scale(0.985);
+      box-shadow: none;
     }
 
     .sheet-paper {
       background: #ffffff;
-      border: 2px solid var(--nb-ink);
-      box-shadow: 3px 3px 0 var(--nb-ink);
-      border-radius: 10px;
+      border: 1px solid var(--nb-border);
+      box-shadow: 0 2px 12px var(--nb-shadow);
+      border-radius: 14px;
     }
     .table-mlc {
       border-collapse: collapse;
@@ -124,30 +127,31 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="data/washi-theme.css" />
 </head>
 <body class="p-3 sm:p-6 flex flex-col items-center">
 
   <!-- ================= TOP TOOLBAR (NO-PRINT) ================= -->
   <header class="no-print max-w-4xl w-full mb-4 nb-card p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
     <div class="flex items-center gap-2.5">
-      <a href="mengenal-kana.html" onclick="if (history.length > 1) { event.preventDefault(); history.back(); }" class="nb-btn px-2.5 py-1.5 flex items-center gap-1 bg-white text-[#18181B] text-xs font-bold shrink-0" title="Kembali">
+      <a href="mengenal-kana.html" onclick="if (history.length > 1) { event.preventDefault(); history.back(); }" class="nb-btn px-2.5 py-1.5 flex items-center gap-1 text-xs font-semibold shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         <span>Mengenal Kana</span>
       </a>
-      <a href="index.html" class="nb-btn w-8 h-8 flex items-center justify-center bg-white text-[#18181B] shrink-0" title="Beranda (Home)">
+      <a href="index.html" class="nb-btn w-8 h-8 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Beranda (Home)">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></svg>
       </a>
       <div>
-        <h1 class="text-base sm:text-lg font-extrabold flex items-center gap-2 flex-wrap">
+        <h1 class="text-base sm:text-lg font-bold flex items-center gap-2 flex-wrap">
           <span>Lembar Kerja Menulis Kana</span>
-          <span class="text-xs px-2 py-0.5 rounded border-[1.5px] font-mono font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-ink);">Siap Cetak A4</span>
+          <span class="text-xs px-2 py-0.5 rounded border font-mono font-semibold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-border);">Siap Cetak A4</span>
         </h1>
         <p class="text-xs mt-0.5" style="color: var(--nb-muted);">Pilih halaman Hiragana atau Katakana, pelajari arah panah coretan, lalu cetak A4 untuk latihan di kertas.</p>
       </div>
     </div>
 
     <div class="flex items-center gap-2 w-full sm:w-auto">
-      <select id="select-page" onchange="renderWorksheet(parseInt(this.value))" class="border-[1.5px] border-[#18181B] bg-[#F3F2ED] text-[#18181B] text-xs font-bold rounded-md px-3 py-2 focus:outline-none cursor-pointer flex-1 sm:flex-none">
+      <select id="select-page" onchange="renderWorksheet(parseInt(this.value))" class="border text-xs font-semibold rounded-lg px-3 py-2 focus:outline-none cursor-pointer flex-1 sm:flex-none" style="border-color: var(--nb-border); background-color: var(--nb-surface-alt); color: var(--nb-ink);">
         <option value="4">Halaman 4: Baris A &amp; Ka (あ・か)</option>
         <option value="5">Halaman 5: Baris Sa &amp; Ta (さ・た)</option>
         <option value="6">Halaman 6: Baris Na &amp; Ha (な・は)</option>
@@ -156,7 +160,7 @@
         <option value="14">Halaman 14: Katakana Baris A &amp; Ka (ア・カ)</option>
         <option value="15">Halaman 15: Katakana Baris Sa (サ)</option>
       </select>
-      <button onclick="window.print()" class="nb-btn px-3.5 py-2 bg-[#2563EB] text-white text-xs font-bold flex items-center gap-1.5 whitespace-nowrap">
+      <button onclick="window.print()" class="nb-btn px-3.5 py-2 text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap" style="background-color: var(--nb-blue);">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
         <span>Cetak A4</span>
       </button>
