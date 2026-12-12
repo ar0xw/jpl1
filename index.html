@@ -32,8 +32,9 @@
   --display-tracking: -0.035em;
 }
 
-body { background: var(--p-bg); color: var(--p-ink); }
-main { padding-top: var(--nav); }
+body { background: var(--p-bg); color: var(--p-ink); display: flex; flex-direction: column; min-height: 100svh; }
+main { flex: 1; padding-top: var(--nav); display: flex; flex-direction: column; justify-content: center; }
+main > .home-section:first-child { border-top: 0; }
 main > section.home-hero,
 main > section.home-section {
   height: auto !important;
