@@ -1685,11 +1685,8 @@
     });
 
     // Toggle Tema Gelap / Terang (Light Default)
-    if (localStorage.getItem('theme') === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    const initialTheme = new URLSearchParams(location.search).get('theme') || localStorage.getItem('theme');
+    document.documentElement.classList.toggle('dark', initialTheme === 'dark');
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
       triggerHaptic(20);
       const isDark = document.documentElement.classList.toggle('dark');
