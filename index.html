@@ -22,11 +22,11 @@
 <link rel="stylesheet" href="taste/motion/motion.css">
 <style>
 :root {
-  --p-bg: #ffffff; --p-surface: #f6f6f6; --p-card: #ffffff; --p-ink: #121212; --p-muted: #5e5e5e;
-  --p-border: #e6e6e6; --p-track: #ededed;
-  --p-accent: #1a8917; --p-accent-ink: #ffffff; --p-action: #121212; --p-action-ink: #ffffff;
-  --p-inv-bg: #121212; --p-inv-surface: #242424; --p-inv-ink: #f5f5f5; --p-inv-muted: #a3a3a3;
-  --p-inv-accent: #1a8917; --p-inv-accent-ink: #ffffff; --p-inv-action: #f5f5f5; --p-inv-action-ink: #0d0d0d;
+  --p-bg: #ffffff; --p-surface: #f5f5f5; --p-card: #ffffff; --p-ink: #161b3b; --p-muted: #6b7280;
+  --p-border: #e3e6ef; --p-track: #eaeefa;
+  --p-accent: #17dfa5; --p-accent-ink: #161b3b; --p-action: #315dc7; --p-action-ink: #ffffff;
+  --p-inv-bg: #161b3b; --p-inv-surface: #232b55; --p-inv-ink: #f5f7ff; --p-inv-muted: #aab2c8;
+  --p-inv-accent: #17dfa5; --p-inv-accent-ink: #161b3b; --p-inv-action: #4d7bf0; --p-inv-action-ink: #ffffff;
   --font-display: "Geist", system-ui, sans-serif;
   --font-text: "Geist", system-ui, sans-serif;
   --font-jp: "Noto Sans JP", "Geist", system-ui, sans-serif;
@@ -35,11 +35,11 @@
 }
 
 html.dark {
-  --p-bg: #0d0d0d; --p-surface: #1a1a1a; --p-card: #161616; --p-ink: #f5f5f5; --p-muted: #a3a3a3;
-  --p-border: #2a2a2a; --p-track: #2a2a2a;
-  --p-accent: #1a8917; --p-accent-ink: #ffffff; --p-action: #f5f5f5; --p-action-ink: #0d0d0d;
-  --p-inv-bg: #f5f5f5; --p-inv-surface: #e8e8e8; --p-inv-ink: #121212; --p-inv-muted: #5e5e5e;
-  --p-inv-accent: #1a8917; --p-inv-accent-ink: #ffffff; --p-inv-action: #121212; --p-inv-action-ink: #ffffff;
+  --p-bg: #0f1229; --p-surface: #161b3b; --p-card: #1b2147; --p-ink: #f5f7ff; --p-muted: #aab2c8;
+  --p-border: #2a325c; --p-track: #2a325c;
+  --p-accent: #17dfa5; --p-accent-ink: #0f1229; --p-action: #4d7bf0; --p-action-ink: #ffffff;
+  --p-inv-bg: #f5f7ff; --p-inv-surface: #e8ecf8; --p-inv-ink: #161b3b; --p-inv-muted: #6b7280;
+  --p-inv-accent: #17dfa5; --p-inv-accent-ink: #161b3b; --p-inv-action: #315dc7; --p-inv-action-ink: #ffffff;
 }
 
 body { background: var(--p-bg); color: var(--p-ink); display: flex; flex-direction: column; min-height: 100svh; }
@@ -83,8 +83,8 @@ main > section.home-section { padding: clamp(34px, 5vw, 64px) 0; }
 
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .hcard { display: grid; gap: 10px; align-content: start; padding: 22px; border: 1px solid var(--p-border); border-radius: 12px; background: var(--p-card); text-decoration: none; color: inherit; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
-.hcard:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.10); border-color: #cfcfcf; }
-html.dark .hcard:hover { border-color: #3a3a3a; }
+.hcard:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.10); border-color: #c9d2ea; }
+html.dark .hcard:hover { border-color: #3a467a; }
 .hcard__icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9px; background: var(--p-accent); color: var(--p-accent-ink); font-family: var(--font-jp); font-size: 20px; font-weight: 700; }
 .hcard h3 { margin: 6px 0 0; font-size: 20px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em; }
 .hcard p { margin: 0; color: var(--p-muted); font-size: 15px; line-height: 1.45; }
@@ -121,8 +121,8 @@ html.dark .hcard:hover { border-color: #3a3a3a; }
   background: var(--p-card); color: var(--p-ink);
   cursor: pointer;
 }
-.nav__theme:hover { border-color: #cfcfcf; }
-html.dark .nav__theme:hover { border-color: #3a3a3a; }
+.nav__theme:hover { border-color: #c9d2ea; }
+html.dark .nav__theme:hover { border-color: #3a467a; }
 .nav__theme svg { width: 16px; height: 16px; }
 .nav__theme .sun { display: none; }
 html.dark .nav__theme .sun { display: block; }
