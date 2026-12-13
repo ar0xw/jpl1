@@ -1441,7 +1441,7 @@
       setStatus('Tidak ada konten yang bisa diedit di halaman ini.', 'error');
     } else {
       setStatus(
-        `${textTargets.length + navTargets.length} teks & ${imageTargets.length} gambar siap diedit. Menu bisa digeser (⠿) atau dihapus (×).`
+        `${textTargets.length + navTargets.length} teks & ${imageTargets.length} gambar siap diedit. Klik kanan elemen untuk menu atur.`
       );
     }
   }
