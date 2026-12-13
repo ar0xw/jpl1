@@ -13,3 +13,7 @@ exports/
 # Local coding-agent skills (dev-only, not part of the website)
 .agents/
 .opencode/skills/
+
+# Local agent tooling (dev-only)
+.gemini/
+.opencode/
