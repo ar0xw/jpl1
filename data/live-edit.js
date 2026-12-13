@@ -1401,7 +1401,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks untuk mengubah, klik gambar untuk mengganti, klik elemen lain untuk mengatur gaya. Shift/Ctrl+klik memilih beberapa elemen; tombol panah menggeser (Shift = 10px). Geser ⠿ untuk memindah urutan, klik kanan untuk menu atur.</p>
+        <p class="le-hint">Klik teks untuk mengubah, klik gambar untuk mengganti, klik elemen lain untuk mengatur gaya. Shift/Ctrl+klik memilih beberapa. Panah menggeser (Shift = 10px), ✥ geser bebas, ⤡ ubah ukuran, ⠿ pindah urutan, × hapus. Garis samar bisa dimatikan lewat tombol “Tanpa garis”.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
@@ -1506,6 +1506,16 @@
       styleSize: panel.querySelector('.le-style-size-input'),
       styleSizeOut: panel.querySelector('.le-style-size-out'),
       styleAlign: panel.querySelector('.le-style-align'),
+      sizeW: panel.querySelector('.le-style-w'),
+      sizeH: panel.querySelector('.le-style-h'),
+      padT: panel.querySelector('.le-style-pt'),
+      padR: panel.querySelector('.le-style-pr'),
+      padB: panel.querySelector('.le-style-pb'),
+      padL: panel.querySelector('.le-style-pl'),
+      radius: panel.querySelector('.le-style-radius'),
+      opacity: panel.querySelector('.le-style-opacity'),
+      borderW: panel.querySelector('.le-style-bw'),
+      borderC: panel.querySelector('.le-style-bc'),
       save: panel.querySelector('.le-save'),
       cancel: panel.querySelector('.le-cancel'),
       reset: panel.querySelector('.le-reset'),
@@ -1526,6 +1536,8 @@
     ui.restorePage.addEventListener('click', restorePageHidden);
     ui.deleteEl.addEventListener('click', deleteSelectedElement);
     ui.float.querySelector('.le-float-grip').addEventListener('pointerdown', startPageDrag);
+    ui.float.querySelector('.le-float-move').addEventListener('pointerdown', startFreeMove);
+    ui.float.querySelector('.le-float-resize').addEventListener('pointerdown', startResize);
     ui.float.querySelector('.le-float-del').addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -1583,6 +1595,51 @@
     panel.querySelectorAll('[data-style-toggle]').forEach((btn) => {
       btn.addEventListener('click', () => toggleStyleProp(btn.dataset.styleToggle));
     });
+    const commitSize = (input, prop) => {
+      input.addEventListener('change', () => {
+        if (!selectedEl) return;
+        setStyleProp(prop, normalizeSizeValue(input.value));
+      });
+    };
+    commitSize(ui.sizeW, 'width');
+    commitSize(ui.sizeH, 'height');
+    const commitPad = (input, prop) => {
+      input.addEventListener('change', () => {
+        if (!selectedEl) return;
+        const value = String(input.value == null ? '' : input.value).trim();
+        setStyleProp(prop, value === '' ? '' : `${Math.max(0, Number(value) || 0)}px`);
+      });
+    };
+    commitPad(ui.padT, 'paddingTop');
+    commitPad(ui.padR, 'paddingRight');
+    commitPad(ui.padB, 'paddingBottom');
+    commitPad(ui.padL, 'paddingLeft');
+    ui.radius.addEventListener('input', () => {
+      if (selectedEl) setStyleProp('borderRadius', `${ui.radius.value}px`);
+    });
+    ui.opacity.addEventListener('input', () => {
+      if (selectedEl) setStyleProp('opacity', String(Number(ui.opacity.value) / 100));
+    });
+    ui.borderW.addEventListener('change', () => {
+      if (!selectedEl) return;
+      const width = Math.max(0, Number(ui.borderW.value) || 0);
+      if (width > 0) {
+        setStyleProp('borderStyle', 'solid');
+        setStyleProp('borderWidth', `${width}px`);
+      } else {
+        setStyleProp('borderWidth', '0px');
+      }
+    });
+    ui.borderC.addEventListener('input', () => {
+      if (selectedEl) setStyleProp('borderColor', ui.borderC.value);
+    });
+    panel.querySelector('.le-style-noborder').addEventListener('click', () => {
+      if (!selectedEl) return;
+      setStyleProp('borderWidth', '0px');
+      ui.borderW.value = '0';
+      setStatus('Garis elemen dihapus. Klik Simpan untuk menerbitkan.');
+    });
+
     panel.querySelector('.le-style-clear').addEventListener('click', () => {
       if (!selectedEl) return;
       STYLE_PROPS.forEach((prop) => setStyleProp(prop, '', true));
@@ -1892,6 +1949,7 @@
     ui.styleSize.value = String(Math.min(72, Math.max(10, size)));
     ui.styleSizeOut.value = `${size}px`;
     syncStyleState();
+    syncBoxControls(el);
   }
 
   function renderSelectionPanel() {
