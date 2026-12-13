@@ -1537,6 +1537,8 @@
     editing = true;
     editOriginals.clear();
     styleDraft.clear();
+    selectedEls.clear();
+    selectedEl = null;
     document.body.classList.add('le-editing');
     ui.fab.hidden = true;
     ui.panel.hidden = false;
@@ -1620,6 +1622,7 @@
       el.classList.remove('le-selected');
       delete el.dataset.leStyleKey;
     });
+    selectedEls.clear();
     selectedEl = null;
     if (ui) {
       ui.panel.hidden = true;
@@ -2065,10 +2068,11 @@
     'click',
     (event) => {
       if (!editing) return;
+      const additive = event.shiftKey || event.ctrlKey || event.metaKey;
       const img = event.target.closest('img[data-le-kind="img"]');
       if (img) {
         event.preventDefault();
-        selectElement(img);
+        selectElement(img, additive);
         return;
       }
       // Jangan biarkan klik pada link berpindah halaman saat mode edit.
@@ -2076,16 +2080,18 @@
       const text = event.target.closest('[data-le-kind="text"]');
       if (text) {
         if (event.target.closest('a,button')) event.preventDefault();
-        selectElement(text);
-        try {
-          text.focus({ preventScroll: true });
-        } catch {}
-        const range = document.caretRangeFromPoint?.(event.clientX, event.clientY);
-        if (range) {
-          const sel = window.getSelection();
-          if (sel) {
-            sel.removeAllRanges();
-            sel.addRange(range);
+        selectElement(text, additive);
+        if (!additive) {
+          try {
+            text.focus({ preventScroll: true });
+          } catch {}
+          const range = document.caretRangeFromPoint?.(event.clientX, event.clientY);
+          if (range) {
+            const sel = window.getSelection();
+            if (sel) {
+              sel.removeAllRanges();
+              sel.addRange(range);
+            }
           }
         }
         return;
@@ -2097,7 +2103,7 @@
       if (target === document.body || target === document.documentElement) return;
       if (isSkippedEl(target)) return;
       event.preventDefault();
-      selectElement(target);
+      selectElement(target, additive);
     },
     true
   );
@@ -2105,7 +2111,7 @@
   document.addEventListener('focusin', (event) => {
     if (!editing) return;
     const el = event.target.closest('[data-le-kind]');
-    if (el) selectElement(el);
+    if (el && !selectedEls.has(el)) selectElement(el);
   });
 
   document.addEventListener('keydown', (event) => {
@@ -2116,6 +2122,20 @@
     } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
       event.preventDefault();
       saveEdit();
+    } else if (!event.altKey && !event.metaKey && !event.ctrlKey) {
+      const steps = {
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1],
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+      };
+      const dir = steps[event.key];
+      if (!dir || !selectedEls.size) return;
+      const active = document.activeElement;
+      if (active && (active.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName))) return;
+      event.preventDefault();
+      const step = event.shiftKey ? 10 : 1;
+      nudgeSelection(dir[0] * step, dir[1] * step);
     }
   });
 
