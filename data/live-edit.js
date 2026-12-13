@@ -138,6 +138,7 @@
     'padding',
     'margin',
     'borderWidth',
+    'borderStyle',
     'borderColor',
     'borderRadius',
   ];
@@ -773,10 +774,11 @@
 
   function showFloatTools(el) {
     if (!ui || !ui.float) return;
-    if (!editing || !selectedEl || selectedEls.size > 1 || (el && el.dataset.leScope === 'nav')) {
+    if (!editing || !selectedEl || (el && el.dataset.leScope === 'nav')) {
       ui.float.hidden = true;
       return;
     }
+    if (ui.resize) ui.resize.style.display = selectedEls.size > 1 ? 'none' : '';
     ui.float.hidden = false;
     repositionFloatTools();
   }
@@ -1751,6 +1753,7 @@
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
       if (ui.styleTools) ui.styleTools.hidden = true;
+      if (ui.boxTools) ui.boxTools.hidden = true;
       ui.float.hidden = true;
       setStatus('');
     }
@@ -1765,16 +1768,58 @@
     return /^#[0-9a-f]{6}$/i.test(text) ? text : '#ffffff';
   }
 
-  function setStyleProp(prop, value, silent) {
-    if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
-    const draft = ensureStyleDraft(selectedEl);
+  function setStyleFor(el, prop, value) {
+    const draft = ensureStyleDraft(el);
     if (value) draft.props[prop] = String(value);
     else delete draft.props[prop];
-    selectedEl.style[prop] = value ? String(value) : '';
+    el.style[prop] = value ? String(value) : '';
+  }
+
+  function setStyleProp(prop, value, silent) {
+    if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
+    setStyleFor(selectedEl, prop, value);
     if (!silent) {
       syncStyleState();
       setStatus('Gaya elemen diperbarui. Klik Simpan untuk menerbitkan.');
     }
+  }
+
+  function pxNumber(value) {
+    const match = String(value || '').match(/^(-?\d+(?:\.\d+)?)px/);
+    return match ? Math.round(Number(match[1])) : '';
+  }
+
+  function syncBoxControls(el) {
+    if (!ui || !ui.boxTools || !el) return;
+    const draft = styleDraft.get(styleKeyOf(el));
+    const props = draft ? draft.props : {};
+    const values = {
+      boxW: pxNumber(props.width),
+      boxH: pxNumber(props.height),
+      boxPad: pxNumber(props.padding),
+      boxMargin: pxNumber(props.margin),
+      boxRadius: pxNumber(props.borderRadius),
+      boxBorder: pxNumber(props.borderWidth),
+    };
+    Object.entries(values).forEach(([id, value]) => {
+      ui[id].value = value === '' ? '' : String(value);
+    });
+    ui.boxBorderColor.value = toHexColor(props.borderColor || getComputedStyle(el).borderColor);
+  }
+
+  function bindBoxInput(input, prop) {
+    input.addEventListener('input', () => {
+      if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
+      const raw = input.value.trim();
+      if (!raw) {
+        setStyleFor(selectedEl, prop, '');
+      } else {
+        const value = Math.max(0, Math.round(Number(raw) || 0));
+        setStyleFor(selectedEl, prop, `${value}px`);
+        if (prop === 'borderWidth' && value > 0) setStyleFor(selectedEl, 'borderStyle', 'solid');
+      }
+      setStatus('Ukuran elemen diperbarui. Klik Simpan untuk menerbitkan.');
+    });
   }
 
   function toggleStyleProp(kind) {
@@ -1859,6 +1904,7 @@
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
       if (ui.styleTools) ui.styleTools.hidden = true;
+      if (ui.boxTools) ui.boxTools.hidden = true;
       ui.float.hidden = true;
       return;
     }
@@ -1879,6 +1925,10 @@
     if (ui.styleTools) {
       ui.styleTools.hidden = count > 1 || el.dataset.leScope === 'nav';
       if (!ui.styleTools.hidden) syncStyleControls(el);
+    }
+    if (ui.boxTools) {
+      ui.boxTools.hidden = count > 1 || el.dataset.leScope === 'nav';
+      if (!ui.boxTools.hidden) syncBoxControls(el);
     }
     showFloatTools(el);
   }
