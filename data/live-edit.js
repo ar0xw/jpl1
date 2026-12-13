@@ -844,6 +844,7 @@
     el.style.display = 'none';
     if (!navHiddenEls.has(el)) navHiddenEls.set(el, '');
     updateResetMenuButton();
+    commitEditorHistory();
     setStatus('Menu dihapus. Klik Simpan, atau “Tampilkan menu dihapus” untuk mengembalikan.');
   }
 
@@ -852,6 +853,7 @@
     layout.hidden = [];
     applyNavHidden(layout);
     updateResetMenuButton();
+    commitEditorHistory();
     setStatus('Menu yang dihapus ditampilkan lagi. Klik Simpan untuk menerbitkan.');
   }
 
@@ -916,6 +918,7 @@
     navDrag = null;
     document.removeEventListener('pointermove', onNavDragMove);
     updateResetMenuButton();
+    commitEditorHistory();
     setStatus('Susunan menu diperbarui. Klik Simpan untuk menerbitkan.');
   }
 
