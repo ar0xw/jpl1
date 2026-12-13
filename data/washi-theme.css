@@ -290,6 +290,35 @@ html.dark {
     outline-offset: 2px;
   }
 
+  /* Minimal polish: flat surfaces, one calm weight, no decorative shadows. */
+  .nb-card,
+  .nb-card-sm,
+  .print-modal-card,
+  .cetak-card,
+  .panel {
+    box-shadow: none !important;
+  }
+
+  a.nb-card:hover,
+  .nb-card-sm:hover {
+    box-shadow: none !important;
+    border-color: #C9D2EA;
+  }
+
+  .nb-btn:hover,
+  .deck-tab:hover,
+  .flip-cell-btn:hover,
+  .cetak-choice:hover,
+  .cetak-close:hover,
+  .auto-stop:hover {
+    box-shadow: none !important;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
   /* Print pages: the on-screen toolbar follows the home theme; the A4 sheet keeps its own print CSS. */
   .toolbar {
     background: var(--nb-surface) !important;
