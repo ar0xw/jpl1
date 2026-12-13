@@ -1671,6 +1671,30 @@
     }
   }
 
+  function parseTranslate(value) {
+    const match = String(value || '').match(/^(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px$/);
+    return match ? { x: Number(match[1]), y: Number(match[2]) } : { x: 0, y: 0 };
+  }
+
+  function nudgeSelection(dx, dy) {
+    if (!selectedEls.size) return;
+    let moved = 0;
+    selectedEls.forEach((el) => {
+      if (el.dataset.leScope === 'nav') return;
+      const draft = ensureStyleDraft(el);
+      const offset = parseTranslate(draft.props.translate);
+      draft.props.translate = `${offset.x + dx}px ${offset.y + dy}px`;
+      el.style.translate = draft.props.translate;
+      moved += 1;
+    });
+    if (!moved) return;
+    syncStyleState();
+    repositionFloatTools();
+    setStatus(
+      `Digeser ${dx > 0 ? '+' : ''}${dx}px, ${dy > 0 ? '+' : ''}${dy}px. Klik Simpan untuk menerbitkan.`
+    );
+  }
+
   function syncStyleState() {
     if (!ui || !selectedEl) return;
     const computed = getComputedStyle(selectedEl);
@@ -1704,17 +1728,25 @@
     syncStyleState();
   }
 
-  function selectElement(el) {
-    if (!el) return;
-    if (selectedEl && selectedEl !== el) selectedEl.classList.remove('le-selected');
-    selectedEl = el;
-    el.classList.add('le-selected');
+  function renderSelectionPanel() {
+    if (!ui) return;
+    const el = selectedEl;
+    if (!el) {
+      ui.selected.hidden = true;
+      ui.deleteEl.hidden = true;
+      ui.imgTools.hidden = true;
+      ui.imgUrl.value = '';
+      if (ui.styleTools) ui.styleTools.hidden = true;
+      ui.float.hidden = true;
+      return;
+    }
     const kind = el.dataset.leKind || 'block';
+    const count = selectedEls.size;
     ui.selected.hidden = false;
-    ui.tag.textContent = kind === 'img' ? 'Gambar' : el.tagName.toLowerCase();
-    ui.key.textContent = el.dataset.leKey || styleKeyOf(el);
+    ui.tag.textContent = count > 1 ? `${count} elemen` : kind === 'img' ? 'Gambar' : el.tagName.toLowerCase();
+    ui.key.textContent = count > 1 ? 'Panah: geser · Shift: 10px' : el.dataset.leKey || styleKeyOf(el);
     if (ui.deleteEl) ui.deleteEl.hidden = el.dataset.leScope === 'nav';
-    if (kind === 'img') {
+    if (count === 1 && kind === 'img') {
       ui.imgTools.hidden = false;
       const src = el.getAttribute('src') || '';
       ui.imgUrl.value = src.startsWith('data:') ? '' : src;
@@ -1723,31 +1755,58 @@
       ui.imgUrl.value = '';
     }
     if (ui.styleTools) {
-      ui.styleTools.hidden = el.dataset.leScope === 'nav';
+      ui.styleTools.hidden = count > 1 || el.dataset.leScope === 'nav';
       if (!ui.styleTools.hidden) syncStyleControls(el);
     }
     showFloatTools(el);
   }
 
-  function deleteSelectedElement() {
-    if (!editing || !selectedEl) return;
-    if (selectedEl.dataset.leScope === 'nav') return;
-    if (!selectedEl.dataset.leKey) selectedEl.dataset.leKey = cssPath(selectedEl);
-    selectedEl.removeAttribute('contenteditable');
-    selectedEl.style.display = 'none';
-    selectedEl.dataset.leHidden = '1';
-    selectedEl.classList.remove('le-selected');
-    selectedEl = null;
-    if (ui) {
-      ui.selected.hidden = true;
-      ui.deleteEl.hidden = true;
-      ui.imgTools.hidden = true;
-      ui.imgUrl.value = '';
-      if (ui.styleTools) ui.styleTools.hidden = true;
-      ui.float.hidden = true;
+  function selectElement(el, additive) {
+    if (!el) return;
+    if (additive) {
+      if (selectedEls.has(el)) {
+        selectedEls.delete(el);
+        el.classList.remove('le-selected');
+        if (selectedEl === el) selectedEl = [...selectedEls].pop() || null;
+      } else {
+        selectedEls.add(el);
+        selectedEl = el;
+        el.classList.add('le-selected');
+      }
+    } else if (!(selectedEls.size === 1 && selectedEls.has(el))) {
+      selectedEls.forEach((selected) => selected.classList.remove('le-selected'));
+      selectedEls.clear();
+      selectedEls.add(el);
+      selectedEl = el;
+      el.classList.add('le-selected');
     }
+    // Keluar dari mode ketik teks supaya tombol panah menggeser blok, bukan kursor.
+    const active = document.activeElement;
+    if (el.dataset.leKind !== 'text' && active && active !== el && active.isContentEditable) {
+      active.blur();
+    }
+    renderSelectionPanel();
+  }
+
+  function deleteSelectedElement() {
+    if (!editing || !selectedEls.size) return;
+    const targets = [...selectedEls].filter((el) => el.dataset.leScope !== 'nav');
+    targets.forEach((el) => {
+      if (!el.dataset.leKey) el.dataset.leKey = cssPath(el);
+      el.removeAttribute('contenteditable');
+      el.style.display = 'none';
+      el.dataset.leHidden = '1';
+      el.classList.remove('le-selected');
+    });
+    selectedEls.clear();
+    selectedEl = null;
+    renderSelectionPanel();
     updatePageRestoreButton();
-    setStatus('Elemen dihapus. Klik Simpan, atau “Tampilkan elemen dihapus” untuk mengembalikan.');
+    setStatus(
+      targets.length
+        ? 'Elemen dihapus. Klik Simpan, atau “Tampilkan elemen dihapus” untuk mengembalikan.'
+        : 'Elemen menu tidak bisa dihapus dari sini.'
+    );
   }
 
   function restoreEditOriginals() {
