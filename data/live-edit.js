@@ -911,6 +911,7 @@
     .le-fab {
       position: fixed; left: 16px; bottom: 16px; z-index: 9998;
       display: inline-flex; align-items: center; gap: 8px;
+      width: max-content; max-width: calc(100vw - 24px);
       padding: 10px 14px; border: 1.5px solid #18181b; border-radius: 8px;
       background: #2563eb; color: #fff; font: 700 13px/1 'Archivo', system-ui, sans-serif;
       cursor: pointer; box-shadow: 3px 3px 0 #18181b;
