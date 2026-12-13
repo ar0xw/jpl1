@@ -1094,7 +1094,7 @@
   }
 
   function unmountAdminMenuEntry() {
-    document.querySelectorAll('[data-le-menu-edit]').forEach((el) => el.remove());
+    document.querySelectorAll('[data-le-menu-edit], [data-le-menu-admin]').forEach((el) => el.remove());
   }
 
   // =========================================================================
