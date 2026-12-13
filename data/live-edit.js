@@ -797,7 +797,7 @@
       return;
     }
     const top = rect.top > 32 ? rect.top - 26 : rect.top + 3;
-    const left = Math.max(4, Math.min(window.innerWidth - 56, rect.right - 48));
+    const left = Math.max(4, Math.min(window.innerWidth - 96, rect.right - 88));
     ui.float.style.top = `${Math.max(4, top)}px`;
     ui.float.style.left = `${left}px`;
   }
