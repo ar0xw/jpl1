@@ -1455,6 +1455,16 @@
       styleSize: panel.querySelector('.le-style-size-input'),
       styleSizeOut: panel.querySelector('.le-style-size-out'),
       styleAlign: panel.querySelector('.le-style-align'),
+      boxTools: panel.querySelector('.le-box-tools'),
+      boxW: panel.querySelector('.le-box-w'),
+      boxH: panel.querySelector('.le-box-h'),
+      boxPad: panel.querySelector('.le-box-pad'),
+      boxMargin: panel.querySelector('.le-box-margin'),
+      boxRadius: panel.querySelector('.le-box-radius'),
+      boxBorder: panel.querySelector('.le-box-border'),
+      boxBorderColor: panel.querySelector('.le-box-border-color'),
+      selectParent: panel.querySelector('.le-select-parent'),
+      resize: floatEl.querySelector('.le-float-resize'),
       save: panel.querySelector('.le-save'),
       cancel: panel.querySelector('.le-cancel'),
       reset: panel.querySelector('.le-reset'),
@@ -1475,6 +1485,7 @@
     ui.restorePage.addEventListener('click', restorePageHidden);
     ui.deleteEl.addEventListener('click', deleteSelectedElement);
     ui.float.querySelector('.le-float-grip').addEventListener('pointerdown', startPageDrag);
+    ui.float.querySelector('.le-float-resize').addEventListener('pointerdown', startPageResize);
     ui.float.querySelector('.le-float-del').addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
