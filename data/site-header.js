@@ -54,7 +54,7 @@
       --nbsh-shadow: var(--nb-shadow, rgba(22, 27, 59, 0.10));
       --nbsh-yellow: var(--nb-yellow, #17DFA5);
       --nbsh-yellow-ink: var(--nb-yellow-ink, #161B3B);
-      --nbsh-muted: var(--nb-muted, #6B7280);
+      --nbsh-muted: var(--nb-muted, #4B5563);
       --nbsh-surface-alt: var(--nb-surface-alt, #F5F5F5);
       --nbsh-blue-soft: var(--nb-blue-soft, #EAEEFA);
       --nbsh-blue-ink: var(--nb-blue-ink, #315DC7);
