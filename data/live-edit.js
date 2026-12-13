@@ -1233,6 +1233,10 @@
     };
     const sep = () => ctx.appendChild(document.createElement('hr'));
 
+    item('Undo', undoEditor, { disabled: historyIndex <= 0 });
+    item('Redo', redoEditor, { disabled: historyIndex >= historyStack.length - 1 });
+    sep();
+
     if (el.dataset.leKind === 'text') {
       item('Edit teks', () => { selectElement(el); el.focus(); });
     }
@@ -1614,6 +1618,13 @@
     .le-row button { padding: 7px 10px; border: 1.5px solid #18181b; border-radius: 6px; background: #f4f4f5; font: 700 11px/1 'Archivo', sans-serif; cursor: pointer; }
     .le-row button:hover { background: #e4e4e7; }
     .le-upload-note { font-size: 10px; color: #71717a; }
+    .le-quick { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 4px; }
+    .le-quick[hidden] { display: none; }
+    .le-quick button {
+      min-height: 28px; padding: 4px 6px; border: 1.5px solid #18181b; border-radius: 6px;
+      background: #fff; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer;
+    }
+    .le-quick button:hover { background: #f4f4f5; }
     .le-style-tools { display: grid; gap: 8px; padding: 8px; border: 1.5px dashed #a1a1aa; border-radius: 6px; background: #fafafa; }
     .le-style-tools[hidden] { display: none; }
     .le-style-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1688,11 +1699,16 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks untuk mengubah, klik gambar untuk mengganti, klik elemen lain untuk mengatur gaya. Shift/Ctrl+klik memilih beberapa. Panah menggeser (Shift = 10px), ✥ geser bebas, ⤡ ubah ukuran, ⠿ pindah urutan, × hapus. Garis samar bisa dimatikan lewat tombol “Tanpa garis”.</p>
+        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik pilih beberapa. Panah / ✥ geser, ⤡ ubah ukuran, ⠿ urutan, × hapus.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
         <div class="le-selected" hidden><span class="le-tag"></span><code class="le-key"></code></div>
+        <div class="le-quick" hidden>
+          <button type="button" data-quick="up" title="Pindah ke atas">↑ Naik</button>
+          <button type="button" data-quick="down" title="Pindah ke bawah">↓ Turun</button>
+          <button type="button" data-quick="hide" title="Sembunyikan elemen">Sembunyikan</button>
+        </div>
         <button type="button" class="le-delete-el" hidden>Hapus elemen ini</button>
         <div class="le-style-tools" hidden>
           <div class="le-style-row">
@@ -1795,6 +1811,7 @@
       resizeLayer,
       status: panel.querySelector('.le-status'),
       selected: panel.querySelector('.le-selected'),
+      quick: panel.querySelector('.le-quick'),
       tag: panel.querySelector('.le-tag'),
       key: panel.querySelector('.le-key'),
       imgTools: panel.querySelector('.le-img-tools'),
@@ -1839,6 +1856,14 @@
     ui.restoreMenu.addEventListener('click', restoreHiddenNav);
     ui.restorePage.addEventListener('click', restorePageHidden);
     ui.deleteEl.addEventListener('click', deleteSelectedElement);
+    ui.quick.querySelectorAll('[data-quick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!selectedEl) return;
+        if (btn.dataset.quick === 'up') moveElementBy(selectedEl, -1);
+        else if (btn.dataset.quick === 'down') moveElementBy(selectedEl, 1);
+        else if (btn.dataset.quick === 'hide') deleteSelectedElement();
+      });
+    });
     ui.float.querySelector('.le-float-grip').addEventListener('pointerdown', startPageDrag);
     ui.float.querySelector('.le-float-move').addEventListener('pointerdown', startFreeMove);
     ui.float.querySelector('.le-float-resize').addEventListener('pointerdown', startResize);
@@ -2295,6 +2320,7 @@
     ui.tag.textContent = count > 1 ? `${count} elemen` : kind === 'img' ? 'Gambar' : el.tagName.toLowerCase();
     ui.key.textContent = count > 1 ? 'Panah: geser · Shift: 10px' : el.dataset.leKey || styleKeyOf(el);
     if (ui.deleteEl) ui.deleteEl.hidden = el.dataset.leScope === 'nav';
+    if (ui.quick) ui.quick.hidden = el.dataset.leScope === 'nav';
     if (count === 1 && kind === 'img') {
       ui.imgTools.hidden = false;
       const src = el.getAttribute('src') || '';
