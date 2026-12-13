@@ -1,0 +1,15 @@
+title = "jpl1"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Vendored, generated and binary files, plus the scanner's own patterns"
+paths = [
+  '''data/tailwind-cdn\.js''',
+  '''assets/.*''',
+  '''downloads/.*''',
+  '''\.github/scripts/repo-safety\.sh''',
+  '''.*\.pdf''',
+  '''.*\.(png|jpe?g|webp|gif|woff2?|ttf|otf)'''
+]
