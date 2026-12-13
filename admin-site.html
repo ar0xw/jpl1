@@ -382,6 +382,40 @@
       $('jsTarget').value = '*';
     }
 
+    function tokensFromForm() {
+      return {
+        bg: $('tokBg').value,
+        surface: $('tokSurface').value,
+        ink: $('tokInk').value,
+        muted: $('tokMuted').value,
+        accent: $('tokAccent').value,
+        action: $('tokAction').value,
+        border: $('tokBorder').value,
+        radius: Number($('tokRadius').value),
+        font: $('tokFont').value,
+      };
+    }
+    function fillTokens(tokens) {
+      const t = Object.assign({}, DEFAULT_TOKENS, tokens || {});
+      $('tokBg').value = t.bg;
+      $('tokSurface').value = t.surface;
+      $('tokInk').value = t.ink;
+      $('tokMuted').value = t.muted;
+      $('tokAccent').value = t.accent;
+      $('tokAction').value = t.action;
+      $('tokBorder').value = t.border;
+      $('tokRadius').value = String(t.radius == null ? 12 : t.radius);
+      $('tokFont').value = t.font || 'Geist';
+      renderTokenPreview();
+    }
+    function renderTokenPreview() {
+      const t = tokensFromForm();
+      $('tokRadiusOut').value = `${t.radius}px`;
+      $('tokenPreview').innerHTML = [t.bg, t.surface, t.ink, t.muted, t.accent, t.action, t.border]
+        .map((color) => `<span style="background:${escapeHtml(color)}"></span>`)
+        .join('');
+    }
+
     function parseSection(value) {
       try {
         const data = JSON.parse(value);
@@ -759,44 +793,81 @@
     $('addSection').addEventListener('click', async () => {
       const page = $('sectionPage').value;
       const position = $('sectionPosition').value;
+      const type = $('sectionType').value;
       const title = $('sectionTitle').value.trim();
       const body = $('sectionBody').value.trim();
       const image = $('sectionImage').value.trim();
+      const linkLabel = $('sectionLinkLabel').value.trim();
+      const linkUrl = $('sectionLinkUrl').value.trim();
       if (!title && !body && !image) {
         setStatus($('sectionStatus'), 'Isi minimal judul, teks, atau gambar.', 'error');
         return;
       }
+      const siblings = sectionSiblings(page, position);
       const id = Date.now().toString(36);
-      const section = {
+      const fields = { title, body, image, linkLabel, linkUrl, type };
+      const section = Object.assign({
         id,
         page,
         position,
-        title,
-        body,
-        image,
         enabled: true,
-        html: buildSectionHtml({ title, body, image }),
-      };
+        order: siblings.length,
+      }, fields, { html: buildSectionHtml(fields) });
       setStatus($('sectionStatus'), 'Menyimpan…');
       try {
-        const value = JSON.stringify(section);
-        await saveOverrides({ [`section:${id}`]: { kind: 'text', value } });
-        state.overrides[`section:${id}`] = { kind: 'text', value };
+        await persistSection(`section:${id}`, section);
         $('sectionTitle').value = '';
         $('sectionBody').value = '';
         $('sectionImage').value = '';
+        $('sectionLinkLabel').value = '';
+        $('sectionLinkUrl').value = '';
         renderSections();
         setStatus($('sectionStatus'), 'Section ditambahkan.', 'ok');
       } catch (err) { setStatus($('sectionStatus'), err.message, 'error'); }
     });
 
-    function buildSectionHtml({ title, body, image }) {
-      let html = '<div class="site-section">';
-      if (title) html += `<h2>${escapeHtml(title)}</h2>`;
-      if (body) html += `<p>${escapeHtml(body).replace(/\n/g, '<br>')}</p>`;
-      if (image) html += `<p><img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="lazy"></p>`;
-      html += '</div>';
-      return html;
+    function sectionItems(body) {
+      return String(body || '')
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line) => {
+          const index = line.indexOf('|');
+          return index >= 0
+            ? { title: line.slice(0, index).trim(), body: line.slice(index + 1).trim() }
+            : { title: line, body: '' };
+        });
+    }
+    function sectionButton(fields) {
+      if (!fields.linkLabel) return '';
+      const url = /^(https?:\/\/|mailto:|#|\/|[a-z0-9._-]+\.html)/i.test(fields.linkUrl || '') ? fields.linkUrl : '#';
+      return `<a class="site-btn" href="${escapeHtml(url)}">${escapeHtml(fields.linkLabel)}</a>`;
+    }
+    function buildSectionHtml(fields) {
+      const title = fields.title ? `<h2>${escapeHtml(fields.title)}</h2>` : '';
+      const body = fields.body ? `<p>${escapeHtml(fields.body).replace(/\n/g, '<br>')}</p>` : '';
+      const image = fields.image ? `<img src="${escapeHtml(fields.image)}" alt="${escapeHtml(fields.title || '')}" loading="lazy">` : '';
+      const button = sectionButton(fields);
+      const type = fields.type || 'split';
+      if (type === 'hero' || type === 'split') {
+        return `<div class="site-section site-section--${type}"><div class="site-copy">${title}${body}${button}</div>${image ? `<div class="site-media">${image}</div>` : ''}</div>`;
+      }
+      if (type === 'cta') {
+        return `<div class="site-section site-section--cta">${title}${body}${button}</div>`;
+      }
+      if (type === 'faq') {
+        const items = sectionItems(fields.body).map((item) => `<details><summary>${escapeHtml(item.title)}</summary><p>${escapeHtml(item.body)}</p></details>`).join('');
+        return `<div class="site-section">${title}<div class="site-faq">${items}</div></div>`;
+      }
+      if (type === 'cards') {
+        const items = sectionItems(fields.body).map((item) => `<div class="site-card"><b>${escapeHtml(item.title)}</b>${item.body ? `<p>${escapeHtml(item.body)}</p>` : ''}</div>`).join('');
+        return `<div class="site-section">${title}<div class="site-grid">${items}</div></div>`;
+      }
+      if (type === 'stats') {
+        const items = sectionItems(fields.body).map((item) => `<div class="site-stat"><strong>${escapeHtml(item.body)}</strong><span>${escapeHtml(item.title)}</span></div>`).join('');
+        return `<div class="site-section">${title}<div class="site-stats">${items}</div></div>`;
+      }
+      return `<div class="site-section">${title}${body}${button}</div>`;
     }
 
     function currentJsKey() { return `js:${$('jsTarget').value === '*' ? 'site' : $('jsTarget').value}`; }
