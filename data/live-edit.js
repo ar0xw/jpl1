@@ -619,6 +619,7 @@
   function restorePageHidden() {
     clearPageHidden();
     updatePageRestoreButton();
+    commitEditorHistory();
     setStatus('Elemen yang dihapus ditampilkan lagi. Klik Simpan untuk menerbitkan.');
   }
 
@@ -1030,6 +1031,7 @@
     if (!freeMoveDrag) return;
     freeMoveDrag = null;
     document.removeEventListener('pointermove', onFreeMove);
+    commitEditorHistory();
     setStatus('Posisi bebas diperbarui. Klik Simpan untuk menerbitkan.');
     if (selectedEl) syncBoxControls(selectedEl);
   }
@@ -1067,6 +1069,7 @@
     if (!resizeDrag) return;
     resizeDrag = null;
     document.removeEventListener('pointermove', onResizeMove);
+    commitEditorHistory();
     setStatus('Ukuran diperbarui. Klik Simpan untuk menerbitkan.');
   }
 
@@ -1161,6 +1164,7 @@
     resizeDrag = null;
     document.removeEventListener('pointermove', onResizeDirMove);
     updateResizeHandles();
+    commitEditorHistory();
     setStatus('Ukuran diperbarui. Klik Simpan untuk menerbitkan.');
   }
 
@@ -1275,6 +1279,7 @@
     const beforeKey = next ? moveKey(next) : '';
     pageMoveLog = pageMoveLog.filter((move) => move.key !== key);
     pageMoveLog.push({ key, before: beforeKey });
+    commitEditorHistory();
     setStatus(dir < 0 ? 'Elemen dipindah ke atas. Klik Simpan.' : 'Elemen dipindah ke bawah. Klik Simpan.');
     if (selectedEl) showFloatTools(selectedEl);
   }
@@ -1310,6 +1315,7 @@
     pageMoveLog = pageMoveLog.filter((move) => move.key !== key);
     pageMoveLog.push({ key, before: beforeKey });
     repositionFloatTools();
+    commitEditorHistory();
     setStatus('Posisi elemen diperbarui. Klik Simpan untuk menerbitkan.');
   }
 
@@ -1872,6 +1878,7 @@
       clearTimeout(ui.imgUrl._timer);
       ui.imgUrl._timer = setTimeout(() => {
         selectedEl.setAttribute('src', ui.imgUrl.value.trim());
+        scheduleEditorHistory();
       }, 180);
     });
     panel.querySelector('.le-upload-btn').addEventListener('click', () => ui.upload.click());
@@ -1941,6 +1948,7 @@
     panel.querySelector('.le-style-clear').addEventListener('click', () => {
       if (!selectedEl) return;
       STYLE_PROPS.forEach((prop) => setStyleProp(prop, '', true));
+      scheduleEditorHistory();
       syncStyleControls(selectedEl, true);
       setStatus('Gaya elemen dihapus. Klik Simpan untuk menerbitkan.');
     });
@@ -2104,6 +2112,7 @@
     });
 
     decorateNavEditing();
+    resetEditorHistory();
 
     if (!textTargets.length && !navTargets.length && !imageTargets.length) {
       setStatus('Tidak ada konten yang bisa diedit di halaman ini.', 'error');
@@ -2146,6 +2155,10 @@
     });
     selectedEls.clear();
     selectedEl = null;
+    historyStack = [];
+    historyIndex = -1;
+    clearTimeout(historyTimer);
+    updateHistoryButtons();
     if (ui) {
       ui.panel.hidden = true;
       ui.fab.hidden = !adminUser;
@@ -2174,6 +2187,7 @@
     if (value) draft.props[prop] = String(value);
     else delete draft.props[prop];
     el.style[prop] = value ? String(value) : '';
+    scheduleEditorHistory();
   }
 
   function setStyleProp(prop, value, silent) {
@@ -2338,6 +2352,7 @@
     selectedEl = null;
     renderSelectionPanel();
     updatePageRestoreButton();
+    commitEditorHistory();
     setStatus(
       targets.length
         ? 'Elemen dihapus. Klik Simpan, atau “Tampilkan elemen dihapus” untuk mengembalikan.'
@@ -2590,6 +2605,7 @@
     try {
       const dataUrl = await compressImage(file);
       selectedEl.setAttribute('src', dataUrl);
+      scheduleEditorHistory();
       ui.imgUrl.value = '';
       setStatus('Gambar siap. Klik Simpan untuk menerbitkan.', 'ok');
     } catch (err) {
@@ -2644,6 +2660,12 @@
     true
   );
 
+  document.addEventListener('input', (event) => {
+    if (!editing || restoringHistory) return;
+    const el = event.target instanceof Element ? event.target.closest('[data-le-key]') : null;
+    if (el) scheduleEditorHistory();
+  }, true);
+
   document.addEventListener('focusin', (event) => {
     if (!editing) return;
     const el = event.target.closest('[data-le-kind]');
@@ -2658,6 +2680,15 @@
     } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
       event.preventDefault();
       saveEdit();
+    } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'z') {
+      if (event.target instanceof Element && event.target.matches('input, textarea')) return;
+      event.preventDefault();
+      if (event.shiftKey) redoEditor();
+      else undoEditor();
+    } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'y') {
+      if (event.target instanceof Element && event.target.matches('input, textarea')) return;
+      event.preventDefault();
+      redoEditor();
     } else if (!event.altKey && !event.metaKey && !event.ctrlKey) {
       const steps = {
         ArrowUp: [0, -1],
