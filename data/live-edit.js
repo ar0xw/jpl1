@@ -120,6 +120,19 @@
   let adminUser = null;
   let lastToken = '__init__';
 
+  const STYLE_PREFIX = 'style@';
+  const STYLE_PROPS = [
+    'color',
+    'backgroundColor',
+    'fontSize',
+    'textAlign',
+    'fontWeight',
+    'fontStyle',
+    'textDecoration',
+  ];
+  const styleDefaults = new Map(); // key -> atribut style asli
+  let styleDraft = new Map(); // key -> { el, original, baseline, props }
+
   // =========================================================================
   // Util
   // =========================================================================
@@ -170,6 +183,63 @@
     } catch {
       return null;
     }
+  }
+
+  function resolveOverrideEl(key) {
+    if (!key) return null;
+    return resolveEl(key.startsWith(STYLE_PREFIX) ? key.slice(STYLE_PREFIX.length) : key);
+  }
+
+  function styleKeyOf(el) {
+    if (!el.dataset.leStyleKey) el.dataset.leStyleKey = `${STYLE_PREFIX}${cssPath(el)}`;
+    return el.dataset.leStyleKey;
+  }
+
+  function parseStyleValue(value) {
+    try {
+      const props = JSON.parse(value);
+      return props && typeof props === 'object' ? props : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function readStyleProps(el) {
+    const props = {};
+    STYLE_PROPS.forEach((prop) => {
+      if (el.style[prop]) props[prop] = el.style[prop];
+    });
+    return props;
+  }
+
+  function renderStyleProps(el, props) {
+    const map = props && typeof props === 'object' ? props : {};
+    STYLE_PROPS.forEach((prop) => {
+      el.style[prop] = map[prop] ? String(map[prop]) : '';
+    });
+  }
+
+  function ensureStyleDraft(el) {
+    const key = styleKeyOf(el);
+    let draft = styleDraft.get(key);
+    if (!draft) {
+      const props = readStyleProps(el);
+      draft = { el, original: el.getAttribute('style') || '', baseline: JSON.stringify(props), props };
+      styleDraft.set(key, draft);
+    } else if (draft.el !== el) {
+      draft.el = el;
+    }
+    return draft;
+  }
+
+  function collectStyleChanges() {
+    const out = {};
+    styleDraft.forEach((draft, key) => {
+      if (!draft.el || !draft.el.isConnected) return;
+      if (JSON.stringify(draft.props) === draft.baseline) return;
+      out[key] = { kind: 'style', value: JSON.stringify(draft.props) };
+    });
+    return out;
   }
 
   function cssEscape(value) {
@@ -262,10 +332,11 @@
   // Terapkan overlay untuk semua pengunjung
   // =========================================================================
   function restoreKey(key, original) {
-    const el = resolveEl(key);
+    const el = resolveOverrideEl(key);
     if (!el || !original) return;
     if (original.kind === 'img') el.setAttribute('src', original.value);
     else if (original.kind === 'href') el.setAttribute('href', original.value);
+    else if (original.kind === 'style') el.setAttribute('style', original.value);
     else el.innerHTML = original.value;
   }
 
@@ -277,7 +348,9 @@
           ? el.getAttribute('src') || ''
           : kind === 'href'
             ? el.getAttribute('href') || ''
-            : el.innerHTML,
+            : kind === 'style'
+              ? el.getAttribute('style') || ''
+              : el.innerHTML,
     };
   }
 
@@ -396,8 +469,14 @@
 
     Object.entries(map).forEach(([key, entry]) => {
       if (key === '__layout' || !entry || typeof entry !== 'object') return;
-      const el = resolveEl(key);
+      const el = resolveOverrideEl(key);
       if (!el) return;
+      if (entry.kind === 'style') {
+        const value = el.getAttribute('style') || '';
+        if (!siteDefaults.has(key)) siteDefaults.set(key, { kind: 'style', value });
+        renderStyleProps(el, parseStyleValue(entry.value));
+        return;
+      }
       const kind = entry.kind === 'img' || entry.kind === 'href' ? entry.kind : 'text';
       if (!siteDefaults.has(key)) siteDefaults.set(key, captureDefault(el, kind));
       const value = String(entry.value == null ? '' : entry.value);
