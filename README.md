@@ -88,6 +88,19 @@ npx wrangler dev
 - Progres belajar tersimpan di browser; login Google menyinkronkannya ke akun.
 - Batasan: tetap berjalan di hosting gratis, tanpa langganan dan tanpa berkas audio.
 
+## Pemeriksaan keamanan otomatis
+
+- **GitHub Actions** (`.github/workflows/security.yml`) menjalankan:
+  - `gitleaks` untuk memindai commit dan secret yang bocor.
+  - `.github/scripts/repo-safety.sh` untuk memastikan tidak ada `.env`, kunci privat, file kredensial, atau folder tooling lokal yang ikut ter-commit.
+- **CodeQL** (`.github/workflows/codeql.yml`) memindai JavaScript setiap push/PR dan mingguan.
+- **Dependabot** memantau versi GitHub Actions.
+- **Pre-commit lokal** sudah aktif (`core.hooksPath = .githooks`). Setiap commit menjalankan pemeriksaan yang sama.
+- Jalankan manual: `bash .github/scripts/repo-safety.sh`. Untuk pemindaian lebih dalam, pasang `gitleaks` lalu jalankan `gitleaks detect --config .gitleaks.toml --redact`.
+- Di GitHub: aktifkan **Secret scanning** + **Push protection** dan **2FA** pada akun pemilik repo.
+
 ## Lisensi
 
 Materi teks dan ilustrasi milik pemilik situs. Komponen pihak ketiga memakai lisensinya masing-masing.
+
+

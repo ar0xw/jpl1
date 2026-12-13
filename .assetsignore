@@ -21,3 +21,5 @@ sync.sh
 .github/
 
 .gitleaks.toml
+
+.githooks/
