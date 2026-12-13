@@ -116,6 +116,7 @@
   let pageDrag = null;
   let editing = false;
   let selectedEl = null;
+  const selectedEls = new Set();
   let ui = null;
   let adminUser = null;
   let lastToken = '__init__';
@@ -129,6 +130,7 @@
     'fontWeight',
     'fontStyle',
     'textDecoration',
+    'translate',
   ];
   const styleDefaults = new Map(); // key -> atribut style asli
   let styleDraft = new Map(); // key -> { el, original, baseline, props }
@@ -762,7 +764,7 @@
 
   function showFloatTools(el) {
     if (!ui || !ui.float) return;
-    if (!editing || !selectedEl || (el && el.dataset.leScope === 'nav')) {
+    if (!editing || !selectedEl || selectedEls.size > 1 || (el && el.dataset.leScope === 'nav')) {
       ui.float.hidden = true;
       return;
     }
