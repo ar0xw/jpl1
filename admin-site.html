@@ -66,6 +66,25 @@
     .gate .error { color: #b42318; font-size: 12px; font-weight: 600; }
     .empty { color: var(--nb-muted); font-size: 13px; padding: 10px 0; }
     .muted { color: var(--nb-muted); }
+    .token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .token-grid label { display: grid; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--nb-muted); }
+    .token-grid input[type="color"] { width: 100%; height: 34px; padding: 2px; border: 1px solid var(--nb-border); border-radius: 7px; background: var(--nb-bg); cursor: pointer; }
+    .token-preview { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+    .token-preview span { width: 34px; height: 34px; border-radius: 7px; border: 1px solid var(--nb-border); }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .preset { border: 1px solid var(--nb-border); border-radius: 10px; background: var(--nb-bg); padding: 8px; text-align: left; cursor: pointer; display: grid; gap: 7px; }
+    .preset:hover { border-color: var(--nb-blue); }
+    .preset[aria-pressed="true"] { border-color: var(--nb-blue); box-shadow: 0 0 0 1px var(--nb-blue) inset; }
+    .preset b { font-size: 11.5px; }
+    .preset small { color: var(--nb-muted); font-size: 10.5px; line-height: 1.35; }
+    .preset-art { height: 54px; border-radius: 6px; background: var(--nb-surface-alt); overflow: hidden; display: grid; gap: 3px; padding: 7px; }
+    .preset-art i { display: block; background: var(--nb-border); border-radius: 2px; height: 5px; }
+    .preset-art i.w60 { width: 60%; } .preset-art i.w40 { width: 40%; } .preset-art i.w80 { width: 80%; }
+    .preset-art i.tall { height: 18px; background: color-mix(in oklab, var(--nb-blue) 24%, transparent); }
+    .preset-art.two { grid-template-columns: 1fr 1fr; align-content: center; }
+    .preset-art.three { grid-template-columns: repeat(3, 1fr); align-content: center; }
+    .preset-art.three i { height: 24px; }
+    .section-meta { font: 500 10.5px/1.5 "JetBrains Mono", monospace; color: var(--nb-muted); }
     @media (max-width: 720px) {
       .grid2 { grid-template-columns: 1fr; }
       .top { flex-wrap: wrap; height: auto; padding: 8px 12px; }
@@ -86,7 +105,7 @@
     <p class="lead">Tema CSS, section tambahan, JS kustom, dan akses admin. Semua disimpan di D1 dan diterapkan ke halaman lewat <code>data/site-runtime.js</code>.</p>
 
     <div class="tabs" role="tablist" aria-label="Kelola situs">
-      <button class="tab" type="button" role="tab" data-tab="theme" aria-selected="true">Tema CSS</button>
+      <button class="tab" type="button" role="tab" data-tab="theme" aria-selected="true">Tema</button>
       <button class="tab" type="button" role="tab" data-tab="sections" aria-selected="false">Section</button>
       <button class="tab" type="button" role="tab" data-tab="js" aria-selected="false">JS kustom</button>
       <button class="tab" type="button" role="tab" data-tab="users" aria-selected="false">Pengguna</button>
@@ -94,7 +113,41 @@
 
     <section class="panel" id="panel-theme">
       <div class="card">
-        <h2>Tema CSS</h2>
+        <h2>Token desain</h2>
+        <p class="lead">Warna, radius, dan font untuk seluruh situs (mode terang). Nilai ini menghasilkan variabel CSS yang dipakai halaman.</p>
+        <div class="token-grid">
+          <label>Latar <input type="color" id="tokBg" value="#ffffff" /></label>
+          <label>Permukaan <input type="color" id="tokSurface" value="#f5f5f5" /></label>
+          <label>Teks <input type="color" id="tokInk" value="#161b3b" /></label>
+          <label>Teks redup <input type="color" id="tokMuted" value="#4b5563" /></label>
+          <label>Aksen <input type="color" id="tokAccent" value="#17dfa5" /></label>
+          <label>Aksi <input type="color" id="tokAction" value="#315dc7" /></label>
+          <label>Garis <input type="color" id="tokBorder" value="#e3e6ef" /></label>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="tokRadius">Radius <output id="tokRadiusOut">12px</output></label>
+            <input type="range" id="tokRadius" min="0" max="24" step="1" value="12" />
+          </div>
+          <div class="field">
+            <label for="tokFont">Font</label>
+            <select id="tokFont">
+              <option value="Geist">Geist (bawaan)</option>
+              <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+              <option value="Noto Sans JP">Noto Sans JP</option>
+              <option value="system-ui">System UI</option>
+            </select>
+          </div>
+        </div>
+        <div class="token-preview" id="tokenPreview" aria-hidden="true"></div>
+        <div class="row">
+          <button class="btn primary" type="button" id="saveTokens">Simpan token</button>
+          <button class="btn" type="button" id="resetTokens">Kembalikan bawaan</button>
+        </div>
+        <div class="status" id="tokenStatus"></div>
+      </div>
+      <div class="card">
+        <h2>CSS lanjutan</h2>
         <p class="lead">CSS ini dimuat setelah stylesheet halaman. Gunakan variabel yang sudah ada, mis. <code>--nb-blue</code>, <code>--nb-mint</code>, <code>--nb-ink</code>.</p>
         <div class="field">
           <label for="themeCss">CSS</label>
