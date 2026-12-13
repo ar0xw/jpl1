@@ -132,6 +132,13 @@
     'fontStyle',
     'textDecoration',
     'translate',
+    'width',
+    'height',
+    'padding',
+    'margin',
+    'borderWidth',
+    'borderColor',
+    'borderRadius',
   ];
   const styleDefaults = new Map(); // key -> atribut style asli
   let styleDraft = new Map(); // key -> { el, original, baseline, props }
@@ -1312,6 +1319,25 @@
             <button type="button" class="le-style-clear" title="Hapus gaya elemen">Hapus gaya</button>
           </div>
         </div>
+        <div class="le-box-tools" hidden>
+          <div class="le-box-row">
+            <label>Lebar <input type="number" class="le-box-w" min="0" step="1" placeholder="auto" /></label>
+            <label>Tinggi <input type="number" class="le-box-h" min="0" step="1" placeholder="auto" /></label>
+          </div>
+          <div class="le-box-row">
+            <label>Padding <input type="number" class="le-box-pad" min="0" step="1" placeholder="-" /></label>
+            <label>Margin <input type="number" class="le-box-margin" min="0" step="1" placeholder="-" /></label>
+          </div>
+          <div class="le-box-row">
+            <label>Radius <input type="number" class="le-box-radius" min="0" step="1" placeholder="-" /></label>
+            <label>Garis <input type="number" class="le-box-border" min="0" step="1" placeholder="-" /></label>
+          </div>
+          <div class="le-box-row">
+            <label>Warna garis <input type="color" class="le-box-border-color" /></label>
+            <button type="button" class="le-select-parent">Pilih induk</button>
+          </div>
+          <div class="le-upload-note">Kosongkan angka untuk ikut gaya halaman. Garis 0 menghapus border.</div>
+        </div>
         <div class="le-img-tools" hidden>
           <label>URL gambar
             <input type="url" class="le-img-url" placeholder="https://... atau upload" />
@@ -1341,7 +1367,8 @@
     floatEl.className = 'le-float';
     floatEl.hidden = true;
     floatEl.innerHTML =
-      '<span class="le-float-grip" title="Geser elemen" role="button" aria-label="Geser elemen">⠿</span>' +
+      '<span class="le-float-grip" title="Geser bebas" role="button" aria-label="Geser bebas">⠿</span>' +
+      '<span class="le-float-resize" title="Ubah ukuran" role="button" aria-label="Ubah ukuran">⤡</span>' +
       '<span class="le-float-del" title="Hapus elemen" role="button" aria-label="Hapus elemen">×</span>';
 
     const ctxEl = document.createElement('div');
