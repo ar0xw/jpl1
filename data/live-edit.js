@@ -1496,6 +1496,7 @@
       return;
     }
     if (token === lastToken) {
+      if (ui) ui.fab.hidden = !adminUser || IS_ADMIN_EMBED;
       if (adminUser) mountAdminMenuEntry();
       return;
     }
@@ -2312,7 +2313,7 @@
     updateHistoryButtons();
     if (ui) {
       ui.panel.hidden = true;
-      ui.fab.hidden = !adminUser;
+      ui.fab.hidden = !adminUser || IS_ADMIN_EMBED;
       ui.selected.hidden = true;
       ui.deleteEl.hidden = true;
       ui.imgTools.hidden = true;
