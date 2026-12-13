@@ -135,7 +135,14 @@
         fail('Halaman login ini dibuka dari situs yang tidak dikenal. Buka login dari tombol di jpl1.my.id.');
         return;
       }
-      const backUrl = back.startsWith(targetOrigin) ? back : (targetOrigin + '/');
+      const backUrl = (() => {
+        try {
+          const candidate = new URL(back);
+          return candidate.origin === targetOrigin ? candidate.href : (targetOrigin + '/');
+        } catch {
+          return targetOrigin + '/';
+        }
+      })();
       const bridgeHome = document.getElementById('bridgeHome');
       if (bridgeHome) bridgeHome.href = backUrl;
       const useFragmentReturn = !window.opener && Boolean(backUrl);
