@@ -226,9 +226,19 @@
 
   function renderStyleProps(el, props) {
     const map = props && typeof props === 'object' ? props : {};
-    STYLE_PROPS.forEach((prop) => {
-      el.style[prop] = map[prop] ? String(map[prop]) : '';
+    let previous = [];
+    try {
+      previous = JSON.parse(el.dataset.leStyleProps || '[]');
+    } catch {}
+    previous.forEach((prop) => {
+      if (STYLE_PROPS.includes(prop) && !map[prop]) el.style[prop] = '';
     });
+    STYLE_PROPS.forEach((prop) => {
+      if (map[prop]) el.style[prop] = String(map[prop]);
+    });
+    el.dataset.leStyleProps = JSON.stringify(
+      Object.keys(map).filter((prop) => STYLE_PROPS.includes(prop) && map[prop])
+    );
   }
 
   function ensureStyleDraft(el) {
@@ -795,7 +805,7 @@
       return;
     }
     const top = rect.top > 32 ? rect.top - 26 : rect.top + 3;
-    const left = Math.max(4, Math.min(window.innerWidth - 56, rect.right - 48));
+    const left = Math.max(4, Math.min(window.innerWidth - 78, rect.right - 72));
     ui.float.style.top = `${Math.max(4, top)}px`;
     ui.float.style.left = `${left}px`;
   }
@@ -1227,7 +1237,7 @@
     }
     .le-nav-grip:active { cursor: grabbing; }
     .le-nav-del { color: #b91c1c; border-color: #b91c1c; cursor: pointer; font-size: 14px; }
-    .le-nav-dragging { opacity: .45; outline: 2px dashed #2563eb; outline-offset: 2px; }
+    .le-nav-dragging, .le-dragging { opacity: .55; outline: 2px dashed #2563eb; outline-offset: 2px; }
     .le-float {
       position: fixed; z-index: 10001; display: inline-flex; align-items: center; gap: 3px;
       padding: 2px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff;
@@ -1549,7 +1559,30 @@
       if (!selectedEl) return;
       STYLE_PROPS.forEach((prop) => setStyleProp(prop, '', true));
       syncStyleControls(selectedEl, true);
+      syncBoxControls(selectedEl);
       setStatus('Gaya elemen dihapus. Klik Simpan untuk menerbitkan.');
+    });
+
+    bindBoxInput(ui.boxW, 'width');
+    bindBoxInput(ui.boxH, 'height');
+    bindBoxInput(ui.boxPad, 'padding');
+    bindBoxInput(ui.boxMargin, 'margin');
+    bindBoxInput(ui.boxRadius, 'borderRadius');
+    bindBoxInput(ui.boxBorder, 'borderWidth');
+    ui.boxBorderColor.addEventListener('input', () => {
+      if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
+      setStyleFor(selectedEl, 'borderColor', ui.boxBorderColor.value);
+      setStyleFor(selectedEl, 'borderStyle', 'solid');
+      setStatus('Warna garis diperbarui. Klik Simpan untuk menerbitkan.');
+    });
+    ui.selectParent.addEventListener('click', () => {
+      if (!selectedEl) return;
+      const parent = selectedEl.parentElement;
+      if (!parent || parent === document.body || parent === document.documentElement) {
+        setStatus('Tidak ada induk yang bisa dipilih.', 'error');
+        return;
+      }
+      selectElement(parent);
     });
 
     return ui;
