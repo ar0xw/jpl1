@@ -425,7 +425,7 @@ async function handleApi(request, env, url, origin) {
       if (!key || key.length > 500) throw new HttpError(400, 'Key konten tidak valid.');
       if (!entry || typeof entry !== 'object') continue;
       const kind = String(entry.kind || 'text');
-      if (!['text', 'img', 'href'].includes(kind)) {
+      if (!['text', 'img', 'href', 'style'].includes(kind)) {
         throw new HttpError(400, 'Jenis konten tidak valid.');
       }
       const value = String(entry.value == null ? '' : entry.value);
