@@ -17,3 +17,6 @@ exports/
 # Local agent tooling (dev-only)
 .gemini/
 .opencode/
+
+# Local design-check artifacts (dev-only)
+.taste-skill/
