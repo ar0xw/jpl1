@@ -989,8 +989,12 @@
     }
     width = Math.max(24, width);
     height = Math.max(16, height);
-    applyDraftStyle(resizeDrag.el, 'width', `${Math.round(width)}px`);
-    applyDraftStyle(resizeDrag.el, 'height', `${Math.round(height)}px`);
+    if (dir.includes('e') || dir.includes('w')) {
+      applyDraftStyle(resizeDrag.el, 'width', `${Math.round(width)}px`);
+    }
+    if (dir.includes('n') || dir.includes('s')) {
+      applyDraftStyle(resizeDrag.el, 'height', `${Math.round(height)}px`);
+    }
     if (dir.includes('w') || dir.includes('n')) {
       applyDraftStyle(resizeDrag.el, 'translate', `${Math.round(offsetX)}px ${Math.round(offsetY)}px`);
     }
