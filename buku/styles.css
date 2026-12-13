@@ -24,14 +24,14 @@
   --nb-coral-ink: #7F322A;
   --nb-row-alt: #FAF7F0;
 
-  --ui: "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
-  --jp: "Noto Sans JP", "Plus Jakarta Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --ui: "Geist", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --jp: "Noto Sans JP", "Geist", "Hiragino Kaku Gothic ProN", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --reading-scale: 1;
   --sidebar-width: 292px;
   --topbar-h: 64px;
-  --radius: 10px;
+  --radius: 12px;
 }
 
 html.dark {

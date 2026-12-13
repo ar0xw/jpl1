@@ -173,29 +173,142 @@ html.dark .nav__theme .moon { display: none; }
 </header>
 
 <main id="top">
+  <section class="home-hero">
+    <div class="wrap home-hero__grid">
+      <div class="home-hero__copy">
+        <p class="factline">JFT-Basic · Gratis, tanpa langganan</p>
+        <h1>Bahasa Jepang untuk kerja di Jepang.</h1>
+        <p class="lead">Kana, 452 kosakata bergambar, dan 878 kata Tekisuto dalam satu tempat. Latihan mandiri sampai siap ujian.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="kana.html">Mulai kana</a>
+          <a class="btn btn--secondary" href="roadmap.html">Lihat timeline</a>
+        </div>
+        <p class="factline">Tanpa akun. Progres belajar tersimpan di perangkatmu.</p>
+      </div>
+      <div class="home-hero__art">
+        <div class="fcard" aria-hidden="true">
+          <div class="fcard__top"><span>Hiragana · 1 / 71</span><span class="fcard__chip">Gratis</span></div>
+          <div class="fcard__body">
+            <div class="fcard__char jp">あ</div>
+            <div class="fcard__words">
+              <div>あめ<small>hujan</small></div>
+              <div>あさ<small>pagi</small></div>
+              <div>あか<small>merah</small></div>
+            </div>
+          </div>
+          <div class="fcard__foot"><span>Latihan suara</span><span class="fcard__bar"><i></i></span><span>8%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="home-section" id="latihan">
     <div class="wrap">
+      <div class="sec-head">
+        <h2>Mulai dari sini</h2>
+        <p>Tiga langkah pertama: kenali huruf, hafalkan kata, lalu ikuti ritme belajar.</p>
+      </div>
       <div class="three">
-        <a class="hcard" data-le-block="kana" href="https://jpl1.my.id/kana">
+        <a class="hcard" data-le-block="kana" href="kana.html">
           <span class="hcard__icon jp" aria-hidden="true">あ</span>
           <h3>Kana</h3>
-          <p>71 hiragana &amp; katakana</p>
+          <p>Hiragana dan katakana, dengan suara dan kuis.</p>
+          <span class="hcard__link">Buka latihan</span>
         </a>
-        <a class="hcard" data-le-block="flashcard" href="https://jpl1.my.id/flashcard">
+        <a class="hcard" data-le-block="flashcard" href="flashcard.html">
           <span class="hcard__icon jp" aria-hidden="true">札</span>
           <h3>Flashcard</h3>
-          <p>Latih ingatan kata</p>
+          <p>Kata kerja, benda, dan sifat dalam kartu hafalan.</p>
+          <span class="hcard__link">Mulai hafalan</span>
         </a>
-        <a class="hcard" data-le-block="progress" href="https://jpl1.my.id/progress">
-          <span class="hcard__icon jp" aria-hidden="true">進</span>
-          <h3>Progres belajar</h3>
-          <p>Pantau kemajuanmu</p>
+        <a class="hcard" data-le-block="timeline" href="roadmap.html">
+          <span class="hcard__icon jp" aria-hidden="true">道</span>
+          <h3>Timeline belajar</h3>
+          <p>Rencana 9 hari dari kana sampai angka.</p>
+          <span class="hcard__link">Lihat rencana</span>
         </a>
       </div>
     </div>
   </section>
 
+  <section class="home-section" id="materi">
+    <div class="wrap split">
+      <div>
+        <h2>Satu jalur, dari huruf sampai bab 25.</h2>
+        <p>Materi disusun mengikuti kebutuhan JFT-Basic dan buku Tekisuto. Setiap bagian bisa dibuka sendiri, tanpa harus berurutan.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="kosakata.html">Buka kosakata</a>
+          <a class="btn btn--secondary" href="tekisuto.html">Daftar kata Tekisuto</a>
+        </div>
+      </div>
+      <ul class="counts">
+        <li><span>Hiragana</span><b>71</b></li>
+        <li><span>Katakana</span><b>71</b></li>
+        <li><span>Kosakata bergambar</span><b>452</b></li>
+        <li><span>Kata Tekisuto</span><b>878</b></li>
+        <li><span>Bab IM Japan</span><b>25</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="home-section" id="cetak">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Bawa ke meja belajar.</h2>
+        <p>Lembar A4 siap cetak untuk hafalan berulang dan latihan menulis.</p>
+      </div>
+      <div class="print-links">
+        <a href="print-kana.html">Kartu kana A4</a>
+        <a href="print-kata-kerja.html">Kata kerja A4</a>
+        <a href="cetak-tekisuto.html">Daftar Tekisuto A4</a>
+        <a href="tulis.html">Lembar menulis</a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="home-footer">
+  <div class="wrap">
+    <div class="home-footer__cta">
+      <h2>Siap mulai dari satu huruf?</h2>
+      <a class="btn btn--primary" href="kana.html">Mulai kana</a>
+    </div>
+    <div class="home-footer__links">
+      <div class="home-footer__brand"><span class="mark mark--initial" aria-hidden="true">日</span>JFT Basic</div>
+      <div>
+        <h3>Belajar</h3>
+        <ul>
+          <li><a href="kana.html">Kana</a></li>
+          <li><a href="flashcard.html">Flashcard</a></li>
+          <li><a href="kosakata.html">Kosakata</a></li>
+          <li><a href="tekisuto.html">Tekisuto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Latihan</h3>
+        <ul>
+          <li><a href="roadmap.html">Timeline 9 hari</a></li>
+          <li><a href="progress.html">Progres belajar</a></li>
+          <li><a href="tulis.html">Menulis</a></li>
+          <li><a href="print-kana.html">Cetak</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lainnya</h3>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="buku/index.html">Buku Tekisuto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="home-footer__legal">
+      <span>© 2026 JFT Basic</span>
+      <span>Dibuat untuk calon pekerja Jepang.</span>
+    </div>
+  </div>
+</footer>
+
 
 
 <script type="module" src="taste/system.js"></script>
