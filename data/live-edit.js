@@ -777,7 +777,7 @@
 
   function showFloatTools(el) {
     if (!ui || !ui.float) return;
-    if (!editing || !selectedEl || selectedEls.size > 1 || (el && el.dataset.leScope === 'nav')) {
+    if (!editing || !selectedEl || (el && el.dataset.leScope === 'nav')) {
       ui.float.hidden = true;
       return;
     }
@@ -1989,6 +1989,10 @@
       ui.styleTools.hidden = count > 1 || el.dataset.leScope === 'nav';
       if (!ui.styleTools.hidden) syncStyleControls(el);
     }
+    const grip = ui.float.querySelector('.le-float-grip');
+    const resize = ui.float.querySelector('.le-float-resize');
+    if (grip) grip.hidden = count > 1;
+    if (resize) resize.hidden = count > 1;
     showFloatTools(el);
   }
 
