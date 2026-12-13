@@ -48,16 +48,16 @@
   style.id = 'nbSiteHeaderStyle';
   style.textContent = `
     #nbSiteHeader {
-      --nbsh-bg: var(--nb-surface, #FFFDF8);
-      --nbsh-ink: var(--nb-ink, #2C2A25);
-      --nbsh-border: var(--nb-border, #DCD5C7);
-      --nbsh-shadow: var(--nb-shadow, rgba(44, 42, 37, 0.08));
-      --nbsh-yellow: var(--nb-yellow, #F3EBD3);
-      --nbsh-yellow-ink: var(--nb-yellow-ink, #5A471B);
-      --nbsh-muted: var(--nb-muted, #6E695E);
-      --nbsh-surface-alt: var(--nb-surface-alt, #EDE8DD);
-      --nbsh-blue-soft: var(--nb-blue-soft, #E6EEF6);
-      --nbsh-blue-ink: var(--nb-blue-ink, #224366);
+      --nbsh-bg: var(--nb-surface, #FFFFFF);
+      --nbsh-ink: var(--nb-ink, #161B3B);
+      --nbsh-border: var(--nb-border, #E3E6EF);
+      --nbsh-shadow: var(--nb-shadow, rgba(22, 27, 59, 0.10));
+      --nbsh-yellow: var(--nb-yellow, #17DFA5);
+      --nbsh-yellow-ink: var(--nb-yellow-ink, #161B3B);
+      --nbsh-muted: var(--nb-muted, #6B7280);
+      --nbsh-surface-alt: var(--nb-surface-alt, #F5F5F5);
+      --nbsh-blue-soft: var(--nb-blue-soft, #EAEEFA);
+      --nbsh-blue-ink: var(--nb-blue-ink, #315DC7);
 
       position: fixed;
       top: 0;
@@ -68,7 +68,7 @@
       color: var(--nbsh-ink);
       border-bottom: 1px solid var(--nbsh-border);
       box-shadow: 0 1px 2px var(--nbsh-shadow);
-      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
+      font-family: 'Geist', 'Noto Sans JP', system-ui, sans-serif;
       padding: 9px 16px;
       box-sizing: border-box;
     }
