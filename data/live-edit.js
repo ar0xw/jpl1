@@ -87,7 +87,7 @@
   ].join(',');
 
   const BLOCKING_DESCENDANTS =
-    'img,svg,picture,iframe,video,audio,canvas,input,select,textarea,button,ul,ol,li,table,tr,td,th,div,section,article,header,footer,aside,nav';
+    'img,svg,picture,iframe,video,audio,canvas,input,select,textarea,button,ul,ol,li,table,tr,td,th,div,section,article,header,footer,aside,nav,h1,h2,h3,h4,h5,h6,p,blockquote,dl,dt,dd';
 
   const ALLOWED_TAGS = new Set([
     'B',
