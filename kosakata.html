@@ -1709,7 +1709,7 @@
         `;
 
         const jpCell = `
-          <div class="font-jp text-base sm:text-lg font-black leading-snug">${formatRuby(card)}</div>
+          <div class="font-jp text-base sm:text-lg font-black leading-snug">${escapeHtmlTable(formatFrontWord(card))}</div>
           ${card.kanji && card.kanji !== card.kana ? `<div class="font-jp text-xs font-medium" style="color: var(--nb-muted);">${escapeHtmlTable(card.kana)}</div>` : ''}
           <div class="sm:hidden flex items-center gap-1.5 mt-1 flex-wrap">
             <span class="font-mono text-[11px] font-bold" style="color: var(--nb-muted);">#${card.num} &middot; ${catLabel}</span>
