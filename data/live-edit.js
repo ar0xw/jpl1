@@ -1882,6 +1882,10 @@
     selectedEls.clear();
     selectedEl = null;
     document.body.classList.add('le-editing');
+    document.querySelectorAll('.nav.is-open .nav__links, #navBurgerPanel').forEach((el) => {
+      el.dataset.leEditable = '1';
+      el.dataset.leEditableAuto = '1';
+    });
     ui.fab.hidden = true;
     ui.panel.hidden = false;
     ui.deleteEl.hidden = true;
@@ -1963,6 +1967,10 @@
     document.querySelectorAll('[data-le-style-key]').forEach((el) => {
       el.classList.remove('le-selected');
       delete el.dataset.leStyleKey;
+    });
+    document.querySelectorAll('[data-le-editable-auto]').forEach((el) => {
+      delete el.dataset.leEditable;
+      delete el.dataset.leEditableAuto;
     });
     selectedEls.clear();
     selectedEl = null;
@@ -2114,6 +2122,7 @@
     if (grip) grip.hidden = count > 1;
     if (resize) resize.hidden = count > 1;
     showFloatTools(el);
+    updateResizeHandles();
   }
 
   function selectElement(el, additive) {
