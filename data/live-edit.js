@@ -386,6 +386,7 @@
   function commitEditorHistory() {
     if (!editing || restoringHistory) return;
     clearTimeout(historyTimer);
+    historyTimer = null;
     const snapshot = captureEditorState();
     historyStack = historyStack.slice(0, historyIndex + 1);
     historyStack.push(snapshot);
@@ -401,8 +402,11 @@
   }
 
   function undoEditor() {
-    if (!editing || historyIndex <= 0) return;
+    if (!editing) return;
+    if (historyTimer) commitEditorHistory();
+    if (historyIndex <= 0) return;
     clearTimeout(historyTimer);
+    historyTimer = null;
     historyIndex -= 1;
     restoreEditorState(historyStack[historyIndex]);
     updateHistoryButtons();
@@ -410,8 +414,11 @@
   }
 
   function redoEditor() {
-    if (!editing || historyIndex >= historyStack.length - 1) return;
+    if (!editing) return;
+    if (historyTimer) commitEditorHistory();
+    if (historyIndex >= historyStack.length - 1) return;
     clearTimeout(historyTimer);
+    historyTimer = null;
     historyIndex += 1;
     restoreEditorState(historyStack[historyIndex]);
     updateHistoryButtons();

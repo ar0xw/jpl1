@@ -79,7 +79,7 @@ npx wrangler dev
 - `admin-site.html` mengelola aset situs: token desain + CSS global, section tambahan per halaman (preset, duplikat, urutkan), JS kustom per halaman/global, dan daftar pengguna/admin.
 - Aset situs disimpan di D1 (`page=site-assets`) dan diterapkan oleh `data/site-runtime.js` yang dimuat di setiap halaman.
 - **Peringatan:** JS kustom berjalan di browser semua pengunjung. Lindungi akun admin; siapa pun yang punya akses admin bisa menjalankan kode di situs.
-- Tombol **Edit konten** juga muncul langsung di halaman untuk admin; teks, gambar, warna, ukuran huruf, perataan, dan susunan elemen bisa diubah, lalu disimpan ke D1.
+- Tombol **Edit konten** juga muncul langsung di halaman untuk admin; teks, gambar, warna, ukuran, susunan, dan posisi elemen bisa diubah, dengan **Undo/Redo** (Ctrl+Z / Ctrl+Shift+Z) dan tombol naik/turun/sembunyikan di panel, lalu disimpan ke D1.
 - Shift/Ctrl+klik memilih beberapa elemen; tombol panah menggeser 1px (Shift = 10px), ✥ menggeser bebas, dan 8 handle resize (atas, bawah, kiri, kanan, sudut) mengubah ukuran seperti Canva. Panel gaya punya lebar, tinggi, padding, radius, opasitas, serta garis (tombol “Tanpa garis”). Semua tersimpan ke D1.
 - Override disimpan per halaman dan langsung diterapkan ke semua pengunjung.
 - Teks menu navigasi disimpan terpisah di halaman `site-nav`.
