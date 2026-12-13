@@ -1263,7 +1263,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks untuk mengubah, klik gambar untuk mengganti, klik elemen lain (kartu, tombol, section) untuk mengatur gaya. Geser ⠿ untuk memindah, atau klik kanan elemen untuk menu atur.</p>
+        <p class="le-hint">Klik teks untuk mengubah, klik gambar untuk mengganti, klik elemen lain untuk mengatur gaya. Shift/Ctrl+klik memilih beberapa elemen; tombol panah menggeser (Shift = 10px). Geser ⠿ untuk memindah urutan, klik kanan untuk menu atur.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
@@ -1785,7 +1785,7 @@
     }
     // Keluar dari mode ketik teks supaya tombol panah menggeser blok, bukan kursor.
     const active = document.activeElement;
-    if (el.dataset.leKind !== 'text' && active && active !== el && active.isContentEditable) {
+    if ((additive || el.dataset.leKind !== 'text') && active && active !== el && active.isContentEditable) {
       active.blur();
     }
     renderSelectionPanel();
