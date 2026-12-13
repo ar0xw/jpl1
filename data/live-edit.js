@@ -1224,6 +1224,14 @@
     .le-img-tools[hidden] { display: none; }
     .le-img-tools label { display: grid; gap: 4px; font-size: 11px; font-weight: 700; }
     .le-img-tools input[type="url"] { width: 100%; padding: 7px 8px; border: 1.5px solid #18181b; border-radius: 6px; font: 500 12px/1.2 'JetBrains Mono', monospace; }
+    .le-box-tools { display: grid; gap: 7px; padding: 8px; border: 1.5px dashed #a1a1aa; border-radius: 6px; background: #fafafa; }
+    .le-box-tools[hidden] { display: none; }
+    .le-box-row { display: flex; gap: 8px; align-items: end; }
+    .le-box-row label { flex: 1 1 0; display: grid; gap: 3px; font-size: 10.5px; font-weight: 700; color: #52525b; min-width: 0; }
+    .le-box-row input[type="number"] { width: 100%; padding: 6px 7px; border: 1.5px solid #18181b; border-radius: 6px; font: 500 12px/1.2 'JetBrains Mono', monospace; }
+    .le-box-row input[type="color"] { width: 100%; height: 30px; padding: 2px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff; cursor: pointer; }
+    .le-box-row .le-select-parent { flex: 0 0 auto; padding: 7px 9px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer; }
+    .le-float-resize { color: #18181b; border-color: #18181b; cursor: nwse-resize; font-size: 14px; background: #fff; }
     .le-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .le-row button { padding: 7px 10px; border: 1.5px solid #18181b; border-radius: 6px; background: #f4f4f5; font: 700 11px/1 'Archivo', sans-serif; cursor: pointer; }
     .le-row button:hover { background: #e4e4e7; }
@@ -1262,6 +1270,7 @@
     body.le-editing [data-le-kind="img"]:hover { outline-color: #16a34a; filter: brightness(.96); }
     body.le-editing [data-le-kind].le-selected { outline: 3px solid #f59e0b; background: rgba(253,224,71,.18); }
     body.le-editing .le-selected { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    body.le-editing .le-selected::after { content: ''; }
     body.le-editing [data-le-kind="text"]:empty::before { content: "Teks kosong"; opacity: .4; }
     @media (max-width: 520px) {
       .le-fab { left: 12px; bottom: 12px; padding: 9px 12px; font-size: 12px; }
