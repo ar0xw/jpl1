@@ -841,6 +841,109 @@
     return el.closest('[data-le-block], [data-le-drag-block], article, .card, .hcard, .nb-card, .nb-card-sm, li, tr, .row') || el;
   }
 
+  let freeMoveDrag = null;
+  let resizeDrag = null;
+
+  function startFreeMove(event) {
+    if (!editing || !selectedEls.size) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const starts = new Map();
+    selectedEls.forEach((el) => {
+      if (el.dataset.leScope === 'nav') return;
+      const draft = ensureStyleDraft(el);
+      starts.set(el, parseTranslate(draft.props.translate));
+    });
+    if (!starts.size) return;
+    freeMoveDrag = { x: event.clientX, y: event.clientY, starts };
+    document.addEventListener('pointermove', onFreeMove);
+    document.addEventListener('pointerup', endFreeMove, { once: true });
+    document.addEventListener('pointercancel', endFreeMove, { once: true });
+  }
+
+  function onFreeMove(event) {
+    if (!freeMoveDrag) return;
+    const dx = event.clientX - freeMoveDrag.x;
+    const dy = event.clientY - freeMoveDrag.y;
+    freeMoveDrag.starts.forEach((start, el) => {
+      applyDraftStyle(el, 'translate', `${start.x + dx}px ${start.y + dy}px`);
+    });
+    repositionFloatTools();
+  }
+
+  function endFreeMove() {
+    if (!freeMoveDrag) return;
+    freeMoveDrag = null;
+    document.removeEventListener('pointermove', onFreeMove);
+    setStatus('Posisi bebas diperbarui. Klik Simpan untuk menerbitkan.');
+    if (selectedEl) syncBoxControls(selectedEl);
+  }
+
+  function startResize(event) {
+    const el = selectedEl;
+    if (!editing || !el || el.dataset.leScope === 'nav') return;
+    event.preventDefault();
+    event.stopPropagation();
+    const rect = el.getBoundingClientRect();
+    resizeDrag = {
+      el,
+      x: event.clientX,
+      y: event.clientY,
+      width: Math.round(rect.width),
+      height: Math.round(rect.height),
+    };
+    document.addEventListener('pointermove', onResizeMove);
+    document.addEventListener('pointerup', endResize, { once: true });
+    document.addEventListener('pointercancel', endResize, { once: true });
+  }
+
+  function onResizeMove(event) {
+    if (!resizeDrag) return;
+    const el = resizeDrag.el;
+    const width = Math.max(24, resizeDrag.width + (event.clientX - resizeDrag.x));
+    const height = Math.max(16, resizeDrag.height + (event.clientY - resizeDrag.y));
+    applyDraftStyle(el, 'width', `${width}px`);
+    applyDraftStyle(el, 'height', `${height}px`);
+    syncBoxControls(el);
+    repositionFloatTools();
+  }
+
+  function endResize() {
+    if (!resizeDrag) return;
+    resizeDrag = null;
+    document.removeEventListener('pointermove', onResizeMove);
+    setStatus('Ukuran diperbarui. Klik Simpan untuk menerbitkan.');
+  }
+
+  function normalizeSizeValue(raw) {
+    const value = String(raw == null ? '' : raw).trim();
+    if (!value || value.toLowerCase() === 'auto') return '';
+    return /^\d+(\.\d+)?$/.test(value) ? `${value}px` : value;
+  }
+
+  function pxNumber(value) {
+    const match = String(value || '').match(/^(-?\d+(?:\.\d+)?)px$/);
+    return match ? String(Math.round(Number(match[1]))) : '';
+  }
+
+  function syncBoxControls(el) {
+    if (!ui || !el || el.dataset.leScope === 'nav') return;
+    const computed = getComputedStyle(el);
+    const draft = styleDraft.get(styleKeyOf(el));
+    const props = draft ? draft.props : {};
+    const read = (prop) => (props[prop] != null ? props[prop] : computed[prop]);
+    ui.sizeW.value = props.width || '';
+    ui.sizeH.value = props.height || '';
+    ui.padT.value = pxNumber(read('paddingTop'));
+    ui.padR.value = pxNumber(read('paddingRight'));
+    ui.padB.value = pxNumber(read('paddingBottom'));
+    ui.padL.value = pxNumber(read('paddingLeft'));
+    ui.radius.value = String(Math.min(48, parseInt(read('borderRadius'), 10) || 0));
+    ui.opacity.value = String(Math.round((parseFloat(read('opacity')) || 1) * 100));
+    ui.borderW.value = pxNumber(read('borderWidth')) || '0';
+    ui.borderC.value = toHexColor(props.borderColor || computed.borderColor);
+  }
+
   function closeContextMenu() {
     if (!ui || !ui.ctx) return;
     ui.ctx.hidden = true;
@@ -1205,7 +1308,7 @@
     .le-ctx button[disabled] { opacity: .45; cursor: default; }
     .le-ctx hr { border: 0; border-top: 1px solid #e4e4e7; margin: 4px 2px; }
     .le-ctx .le-ctx-label { padding: 6px 9px 4px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #71717a; }
-    .le-float-grip, .le-float-del {
+    .le-float-grip, .le-float-move, .le-float-resize, .le-float-del {
       width: 21px; height: 21px; display: inline-flex; align-items: center; justify-content: center;
       border: 1.5px solid #18181b; border-radius: 4px; background: #f4f4f5; color: #18181b;
       font: 800 12px/1 'JetBrains Mono', monospace; cursor: grab; touch-action: none;
@@ -1214,7 +1317,7 @@
     .le-float-del { color: #b91c1c; border-color: #b91c1c; cursor: pointer; font-size: 15px; background: #fff; }
     @media (prefers-color-scheme: dark) {
       .le-float { background: #27272a; border-color: #e4e4e7; box-shadow: 2px 2px 0 #e4e4e7; }
-      .le-float-grip, .le-float-del { background: #3f3f46; color: #fafafa; border-color: #e4e4e7; }
+      .le-float-grip, .le-float-move, .le-float-resize, .le-float-del { background: #3f3f46; color: #fafafa; border-color: #e4e4e7; }
       .le-float-del { color: #fca5a5; border-color: #fca5a5; background: #27272a; }
     }
     @media (prefers-color-scheme: dark) {
@@ -1372,7 +1475,9 @@
     floatEl.className = 'le-float';
     floatEl.hidden = true;
     floatEl.innerHTML =
-      '<span class="le-float-grip" title="Geser elemen" role="button" aria-label="Geser elemen">⠿</span>' +
+      '<span class="le-float-grip" title="Geser urutan" role="button" aria-label="Geser urutan">⠿</span>' +
+      '<span class="le-float-move" title="Geser bebas" role="button" aria-label="Geser bebas">✥</span>' +
+      '<span class="le-float-resize" title="Ubah ukuran" role="button" aria-label="Ubah ukuran">⤡</span>' +
       '<span class="le-float-del" title="Hapus elemen" role="button" aria-label="Hapus elemen">×</span>';
 
     const ctxEl = document.createElement('div');
