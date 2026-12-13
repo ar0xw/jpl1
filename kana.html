@@ -798,7 +798,7 @@
               katakanaMastered: [...katakanaMastered]
             })
           : false;
-        if (badge) badge.textContent = ok ? '☁️ Tersimpan' : '⚠️ Offline';
+        if (badge) badge.textContent = ok ? 'Tersimpan' : 'Offline';
       }, 300);
     }
 
@@ -1630,7 +1630,7 @@
     modeTestBtn.addEventListener('click', () => setAppMode('test'));
     document.getElementById('restartTestBtn').addEventListener('click', () => {
       startTestSession();
-      showToast('Soal test diacak ulang 🔀');
+      showToast('Soal test diacak ulang');
     });
     document.getElementById('retryAllTestBtn').addEventListener('click', () => startTestSession());
     retryMissedBtn.addEventListener('click', () => startTestSession(testMissedItems));
@@ -1659,7 +1659,7 @@
       isShuffled = !isShuffled;
       shuffleLabelEl.textContent = isShuffled ? 'Acak' : 'Urut';
       buildDeck(currentDeckType);
-      showToast(isShuffled ? 'Urutan kartu diacak 🔀' : 'Urutan kartu standar');
+      showToast(isShuffled ? 'Urutan kartu diacak' : 'Urutan kartu standar');
     });
 
     // Layar penuh (pengganti FAB global yang menutupi tombol bawah)
