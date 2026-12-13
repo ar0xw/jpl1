@@ -16,7 +16,7 @@
     location.hostname === '127.0.0.1' ||
     location.hostname === '[::1]';
   const IS_WRANGLER_DEV = IS_LOCAL_DEV && location.port === '8787';
-  const IS_ADMIN_EMBED = new URLSearchParams(location.search).get('admin') === '1';
+  const IS_ADMIN_EMBED = new URLSearchParams(location.search).get('admin') === '1' || window.parent !== window;
   const USE_REMOTE_API =
     IS_GITHUB_PAGES || location.protocol === 'file:' || (IS_LOCAL_DEV && !IS_WRANGLER_DEV);
   const API_BASE = window.NihongoAuth?.apiBase ?? (USE_REMOTE_API ? REMOTE_API_BASE : '');
