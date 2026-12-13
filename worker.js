@@ -264,9 +264,39 @@ function isAdminEmail(env, email) {
   return adminEmails(env).includes(String(email || '').trim().toLowerCase());
 }
 
+let adminSchemaPromise = null;
+function ensureAdminSchema(env) {
+  if (!env.DB) return Promise.resolve();
+  if (!adminSchemaPromise) {
+    adminSchemaPromise = env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS admin_roles (
+        email TEXT PRIMARY KEY,
+        updated_at INTEGER NOT NULL
+      )`
+    )
+      .run()
+      .catch((err) => {
+        adminSchemaPromise = null;
+        throw err;
+      });
+  }
+  return adminSchemaPromise;
+}
+
+async function isAdminUser(env, email) {
+  const value = String(email || '').trim().toLowerCase();
+  if (!value) return false;
+  if (isAdminEmail(env, value)) return true;
+  await ensureAdminSchema(env);
+  const row = await env.DB.prepare('SELECT email FROM admin_roles WHERE email = ?')
+    .bind(value)
+    .first();
+  return Boolean(row);
+}
+
 async function requireAdmin(env, request) {
   const session = await requireUser(env, request);
-  if (!isAdminEmail(env, session.email)) {
+  if (!(await isAdminUser(env, session.email))) {
     throw new HttpError(403, 'Hanya admin yang boleh mengubah konten.');
   }
   return session;
@@ -371,7 +401,7 @@ async function handleApi(request, env, url, origin) {
     const row = await loadUser(env, session.sub);
     const email = row ? row.email : session.email;
     return json(
-      { user: row ? publicUser(row) : null, canEdit: isAdminEmail(env, email) },
+      { user: row ? publicUser(row) : null, canEdit: await isAdminUser(env, email) },
       200,
       origin
     );
