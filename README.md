@@ -76,7 +76,7 @@ npx wrangler dev
 - Hanya email admin (`ADMIN_EMAILS` di `wrangler.json`) yang bisa menyimpan.
 - Masuk lewat menu → **Profil** (halaman progress) dengan Google.
 - Panel admin ada di `admin.html`: daftar semua halaman di kiri, pratinjau halaman di kanan, tombol Desktop/Mobile, serta Edit, Simpan, dan Batal.
-- `admin-site.html` mengelola aset situs: tema CSS global, section tambahan per halaman, JS kustom per halaman/global, dan daftar pengguna/admin.
+- `admin-site.html` mengelola aset situs: token desain + CSS global, section tambahan per halaman (preset, duplikat, urutkan), JS kustom per halaman/global, dan daftar pengguna/admin.
 - Aset situs disimpan di D1 (`page=site-assets`) dan diterapkan oleh `data/site-runtime.js` yang dimuat di setiap halaman.
 - **Peringatan:** JS kustom berjalan di browser semua pengunjung. Lindungi akun admin; siapa pun yang punya akses admin bisa menjalankan kode di situs.
 - Tombol **Edit konten** juga muncul langsung di halaman untuk admin; teks, gambar, warna, ukuran huruf, perataan, dan susunan elemen bisa diubah, lalu disimpan ke D1.
