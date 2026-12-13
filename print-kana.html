@@ -904,15 +904,32 @@
             }
         }
 
-        function toggleSidebar() {
+        function toggleSidebar(force) {
             const menu = document.getElementById('side-menu');
-            const icon = document.getElementById('icon-minimize');
-            const isMinimized = menu.classList.toggle('minimized');
-            document.body.classList.toggle('sidebar-minimized', isMinimized);
+            const backdrop = document.getElementById('menu-backdrop');
+            const fab = document.getElementById('btn-menu-open');
+            const open = typeof force === 'boolean' ? force : !menu.classList.contains('is-open');
+            menu.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            document.body.classList.remove('sidebar-minimized');
+            fab.setAttribute('aria-expanded', String(open));
+            menu.setAttribute('aria-hidden', String(!open));
+            menu.inert = !open;
+            if (open) {
+                const close = document.getElementById('btn-minimize');
+                if (close) close.focus({ preventScroll: true });
+            } else if (document.activeElement && menu.contains(document.activeElement)) {
+                fab.focus({ preventScroll: true });
+            }
+        }
 
-            // Putar panah ikon saat minimized
-            icon.style.transform = isMinimized ? 'rotate(180deg)' : 'rotate(0deg)';
-            icon.style.transition = 'transform 0.25s ease';
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') toggleSidebar(false);
+        });
+        {
+            const menu = document.getElementById('side-menu');
+            menu.inert = true;
+            menu.setAttribute('aria-hidden', 'true');
         }
 
         async function toggleFullscreen() {
