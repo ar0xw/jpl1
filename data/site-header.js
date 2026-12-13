@@ -101,9 +101,9 @@
       justify-content: center;
       border: 1px solid var(--nbsh-border);
       border-radius: 10px;
-      background-color: var(--nbsh-yellow);
-      color: var(--nbsh-yellow-ink);
-      box-shadow: 0 1px 2px var(--nbsh-shadow);
+      background-color: var(--nbsh-bg);
+      color: var(--nbsh-ink);
+      box-shadow: none;
       font-family: 'Noto Sans JP', sans-serif;
       font-weight: 700;
       font-size: 17px;
