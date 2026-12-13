@@ -159,6 +159,16 @@ html.dark {
   }
 
   /* Buttons: one flat recipe, black primary via --nb-blue, mint for accents. */
+  /* Aksi berlatar mint pekat memakai tint lembut; mint pekat hanya untuk ikon dan aksen kecil. */
+  a[style*="background-color: var(--nb-yellow)"],
+  button[style*="background-color: var(--nb-yellow)"],
+  a[style*="background: var(--nb-yellow)"],
+  button[style*="background: var(--nb-yellow)"] {
+    background-color: var(--nb-yellow-soft) !important;
+    color: var(--nb-yellow-ink) !important;
+    border-color: var(--nb-border) !important;
+  }
+
   .nb-btn,
   .deck-tab,
   .flip-cell-btn,
@@ -166,8 +176,7 @@ html.dark {
   .cetak-close,
   .auto-stop,
   .print-modal-foot button,
-  .finish-btn {
-    border: 1px solid var(--nb-border) !important;
+  .finish-btn {    border: 1px solid var(--nb-border) !important;
     border-radius: 8px;
     box-shadow: none !important;
     font-weight: 500;
