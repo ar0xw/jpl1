@@ -2236,6 +2236,7 @@
     });
     if (!moved) return;
     syncStyleState();
+    scheduleEditorHistory();
     repositionFloatTools();
     setStatus(
       `Digeser ${dx > 0 ? '+' : ''}${dx}px, ${dy > 0 ? '+' : ''}${dy}px. Klik Simpan untuk menerbitkan.`
