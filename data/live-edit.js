@@ -1310,6 +1310,18 @@
     .le-ctx button[disabled] { opacity: .45; cursor: default; }
     .le-ctx hr { border: 0; border-top: 1px solid #e4e4e7; margin: 4px 2px; }
     .le-ctx .le-ctx-label { padding: 6px 9px 4px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #71717a; }
+    .le-resize-layer { position: fixed; inset: 0; z-index: 9997; pointer-events: none; }
+    .le-resize-layer[hidden] { display: none !important; }
+    .le-rh {
+      position: absolute; width: 10px; height: 10px; margin: 0; padding: 0;
+      border: 1.5px solid #2563eb; border-radius: 2px; background: #fff;
+      transform: translate(-50%, -50%); pointer-events: auto; touch-action: none;
+      box-shadow: 0 0 0 1px #fff;
+    }
+    .le-rh[data-dir="n"], .le-rh[data-dir="s"] { cursor: ns-resize; }
+    .le-rh[data-dir="e"], .le-rh[data-dir="w"] { cursor: ew-resize; }
+    .le-rh[data-dir="nw"], .le-rh[data-dir="se"] { cursor: nwse-resize; }
+    .le-rh[data-dir="ne"], .le-rh[data-dir="sw"] { cursor: nesw-resize; }
     .le-float-grip, .le-float-move, .le-float-resize, .le-float-del {
       width: 21px; height: 21px; display: inline-flex; align-items: center; justify-content: center;
       border: 1.5px solid #18181b; border-radius: 4px; background: #f4f4f5; color: #18181b;
@@ -1319,7 +1331,19 @@
     .le-float-del { color: #b91c1c; border-color: #b91c1c; cursor: pointer; font-size: 15px; background: #fff; }
     @media (prefers-color-scheme: dark) {
       .le-float { background: #27272a; border-color: #e4e4e7; box-shadow: 2px 2px 0 #e4e4e7; }
-      .le-float-grip, .le-float-move, .le-float-resize, .le-float-del { background: #3f3f46; color: #fafafa; border-color: #e4e4e7; }
+      .le-resize-layer { position: fixed; inset: 0; z-index: 9997; pointer-events: none; }
+    .le-resize-layer[hidden] { display: none !important; }
+    .le-rh {
+      position: absolute; width: 10px; height: 10px; margin: 0; padding: 0;
+      border: 1.5px solid #2563eb; border-radius: 2px; background: #fff;
+      transform: translate(-50%, -50%); pointer-events: auto; touch-action: none;
+      box-shadow: 0 0 0 1px #fff;
+    }
+    .le-rh[data-dir="n"], .le-rh[data-dir="s"] { cursor: ns-resize; }
+    .le-rh[data-dir="e"], .le-rh[data-dir="w"] { cursor: ew-resize; }
+    .le-rh[data-dir="nw"], .le-rh[data-dir="se"] { cursor: nwse-resize; }
+    .le-rh[data-dir="ne"], .le-rh[data-dir="sw"] { cursor: nesw-resize; }
+    .le-float-grip, .le-float-move, .le-float-resize, .le-float-del { background: #3f3f46; color: #fafafa; border-color: #e4e4e7; }
       .le-float-del { color: #fca5a5; border-color: #fca5a5; background: #27272a; }
     }
     @media (prefers-color-scheme: dark) {
@@ -1487,19 +1511,32 @@
       '<span class="le-float-resize" title="Ubah ukuran" role="button" aria-label="Ubah ukuran">⤡</span>' +
       '<span class="le-float-del" title="Hapus elemen" role="button" aria-label="Hapus elemen">×</span>';
 
+    const resizeLayer = document.createElement('div');
+    resizeLayer.className = 'le-resize-layer';
+    resizeLayer.hidden = true;
+    ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach((dir) => {
+      const handle = document.createElement('span');
+      handle.className = 'le-rh';
+      handle.dataset.dir = dir;
+      handle.setAttribute('role', 'button');
+      handle.setAttribute('aria-label', `Ubah ukuran ${dir}`);
+      resizeLayer.appendChild(handle);
+    });
+
     const ctxEl = document.createElement('div');
     ctxEl.className = 'le-ctx';
     ctxEl.hidden = true;
     ctxEl.setAttribute('role', 'menu');
     ctxEl.setAttribute('aria-label', 'Menu elemen');
 
-    document.body.append(fab, panel, toastEl, floatEl, ctxEl);
+    document.body.append(fab, panel, toastEl, floatEl, resizeLayer, ctxEl);
 
     ui = {
       fab,
       panel,
       toast: toastEl,
       float: floatEl,
+      resizeLayer,
       status: panel.querySelector('.le-status'),
       selected: panel.querySelector('.le-selected'),
       tag: panel.querySelector('.le-tag'),
@@ -1545,6 +1582,9 @@
     ui.float.querySelector('.le-float-grip').addEventListener('pointerdown', startPageDrag);
     ui.float.querySelector('.le-float-move').addEventListener('pointerdown', startFreeMove);
     ui.float.querySelector('.le-float-resize').addEventListener('pointerdown', startResize);
+    ui.resizeLayer.querySelectorAll('[data-dir]').forEach((handle) => {
+      handle.addEventListener('pointerdown', startResizeDir);
+    });
     ui.float.querySelector('.le-float-del').addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -1856,6 +1896,7 @@
       ui.imgUrl.value = '';
       if (ui.styleTools) ui.styleTools.hidden = true;
       ui.float.hidden = true;
+      if (ui.resizeLayer) ui.resizeLayer.hidden = true;
       setStatus('');
     }
   }
