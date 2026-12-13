@@ -398,6 +398,10 @@
   function scheduleEditorHistory() {
     if (!editing || restoringHistory) return;
     clearTimeout(historyTimer);
+    if (ui) {
+      if (ui.undo) ui.undo.disabled = false;
+      if (ui.redo) ui.redo.disabled = true;
+    }
     historyTimer = setTimeout(commitEditorHistory, 350);
   }
 
