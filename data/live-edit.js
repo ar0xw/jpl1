@@ -1058,6 +1058,82 @@
     if (selectedEl) syncBoxControls(selectedEl);
   }
 
+  const PANEL_POS_KEY = 'nihongo_le_panel_pos_v1';
+  let panelDrag = null;
+
+  function clampPanelPos(left, top) {
+    const width = (ui && ui.panel && ui.panel.offsetWidth) || 340;
+    const height = (ui && ui.panel && ui.panel.offsetHeight) || 420;
+    return {
+      left: Math.max(4, Math.min(left, window.innerWidth - width - 4)),
+      top: Math.max(4, Math.min(top, window.innerHeight - height - 4)),
+    };
+  }
+
+  function applyPanelPos(pos) {
+    if (!ui || !ui.panel) return;
+    ui.panel.style.left = `${Math.round(pos.left)}px`;
+    ui.panel.style.top = `${Math.round(pos.top)}px`;
+    ui.panel.style.right = 'auto';
+    ui.panel.style.bottom = 'auto';
+  }
+
+  function loadPanelPos() {
+    try {
+      const raw = localStorage.getItem(PANEL_POS_KEY);
+      if (!raw) return;
+      const pos = JSON.parse(raw);
+      if (pos && Number.isFinite(pos.left) && Number.isFinite(pos.top)) {
+        applyPanelPos(clampPanelPos(pos.left, pos.top));
+      }
+    } catch {}
+  }
+
+  function savePanelPos() {
+    if (!ui || !ui.panel) return;
+    const rect = ui.panel.getBoundingClientRect();
+    try {
+      localStorage.setItem(PANEL_POS_KEY, JSON.stringify({ left: Math.round(rect.left), top: Math.round(rect.top) }));
+    } catch {}
+  }
+
+  function resetPanelPos() {
+    if (!ui || !ui.panel) return;
+    ui.panel.style.left = '';
+    ui.panel.style.top = '';
+    ui.panel.style.right = '';
+    ui.panel.style.bottom = '';
+    try {
+      localStorage.removeItem(PANEL_POS_KEY);
+    } catch {}
+    setStatus('Posisi panel dikembalikan.');
+  }
+
+  function startPanelDrag(event) {
+    if (!ui || !ui.panel || event.target.closest('button')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const rect = ui.panel.getBoundingClientRect();
+    panelDrag = { x: event.clientX, y: event.clientY, left: rect.left, top: rect.top };
+    ui.head.classList.add('is-dragging');
+    document.addEventListener('pointermove', onPanelDrag);
+    document.addEventListener('pointerup', endPanelDrag, { once: true });
+    document.addEventListener('pointercancel', endPanelDrag, { once: true });
+  }
+
+  function onPanelDrag(event) {
+    if (!panelDrag) return;
+    applyPanelPos(clampPanelPos(panelDrag.left + (event.clientX - panelDrag.x), panelDrag.top + (event.clientY - panelDrag.y)));
+  }
+
+  function endPanelDrag() {
+    if (!panelDrag) return;
+    panelDrag = null;
+    if (ui && ui.head) ui.head.classList.remove('is-dragging');
+    document.removeEventListener('pointermove', onPanelDrag);
+    savePanelPos();
+  }
+
   function startResize(event) {
     const el = selectedEl;
     if (!editing || !el || el.dataset.leScope === 'nav') return;
@@ -1882,6 +1958,10 @@
 
     fab.addEventListener('click', enterEdit);
     panel.querySelector('[data-le="close"]').addEventListener('click', cancelEdit);
+    ui.head.addEventListener('pointerdown', startPanelDrag);
+    ui.head.addEventListener('dblclick', (event) => {
+      if (!event.target.closest('button')) resetPanelPos();
+    });
     ui.undo.addEventListener('click', undoEditor);
     ui.redo.addEventListener('click', redoEditor);
     ui.cancel.addEventListener('click', cancelEdit);
@@ -2137,6 +2217,7 @@
     });
     ui.fab.hidden = true;
     ui.panel.hidden = false;
+    loadPanelPos();
     ui.deleteEl.hidden = true;
     ui.float.hidden = true;
     pageOriginalPositions.clear();
@@ -2833,6 +2914,9 @@
       if (editing) {
         repositionFloatTools();
         updateResizeHandles();
+      }
+      if (ui && ui.panel && ui.panel.style.left) {
+        applyPanelPos(clampPanelPos(parseFloat(ui.panel.style.left), parseFloat(ui.panel.style.top)));
       }
     });
   }
