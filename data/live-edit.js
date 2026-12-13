@@ -115,7 +115,6 @@
   let pageMoveLog = [];
   let pageOriginalPositions = new Map();
   let pageDrag = null;
-  let pageResize = null;
   let editing = false;
   let selectedEl = null;
   const selectedEls = new Set();
@@ -133,14 +132,6 @@
     'fontStyle',
     'textDecoration',
     'translate',
-    'width',
-    'height',
-    'padding',
-    'margin',
-    'borderWidth',
-    'borderStyle',
-    'borderColor',
-    'borderRadius',
   ];
   const styleDefaults = new Map(); // key -> atribut style asli
   let styleDraft = new Map(); // key -> { el, original, baseline, props }
@@ -226,19 +217,9 @@
 
   function renderStyleProps(el, props) {
     const map = props && typeof props === 'object' ? props : {};
-    let previous = [];
-    try {
-      previous = JSON.parse(el.dataset.leStyleProps || '[]');
-    } catch {}
-    previous.forEach((prop) => {
-      if (STYLE_PROPS.includes(prop) && !map[prop]) el.style[prop] = '';
-    });
     STYLE_PROPS.forEach((prop) => {
-      if (map[prop]) el.style[prop] = String(map[prop]);
+      el.style[prop] = map[prop] ? String(map[prop]) : '';
     });
-    el.dataset.leStyleProps = JSON.stringify(
-      Object.keys(map).filter((prop) => STYLE_PROPS.includes(prop) && map[prop])
-    );
   }
 
   function ensureStyleDraft(el) {
@@ -358,10 +339,7 @@
     if (!el || !original) return;
     if (original.kind === 'img') el.setAttribute('src', original.value);
     else if (original.kind === 'href') el.setAttribute('href', original.value);
-    else if (original.kind === 'style') {
-      el.setAttribute('style', original.value);
-      delete el.dataset.leStyleProps;
-    }
+    else if (original.kind === 'style') el.setAttribute('style', original.value);
     else el.innerHTML = original.value;
   }
 
@@ -787,11 +765,10 @@
 
   function showFloatTools(el) {
     if (!ui || !ui.float) return;
-    if (!editing || !selectedEl || (el && el.dataset.leScope === 'nav')) {
+    if (!editing || !selectedEl || selectedEls.size > 1 || (el && el.dataset.leScope === 'nav')) {
       ui.float.hidden = true;
       return;
     }
-    if (ui.resize) ui.resize.style.display = selectedEls.size > 1 ? 'none' : '';
     ui.float.hidden = false;
     repositionFloatTools();
   }
@@ -808,7 +785,7 @@
       return;
     }
     const top = rect.top > 32 ? rect.top - 26 : rect.top + 3;
-    const left = Math.max(4, Math.min(window.innerWidth - 78, rect.right - 72));
+    const left = Math.max(4, Math.min(window.innerWidth - 56, rect.right - 48));
     ui.float.style.top = `${Math.max(4, top)}px`;
     ui.float.style.left = `${left}px`;
   }
@@ -834,25 +811,14 @@
     pageOriginalPositions.clear();
   }
 
-  function dragTargets() {
-    const list = selectedEls.size ? [...selectedEls] : selectedEl ? [pageDragTarget(selectedEl)] : [];
-    return list.filter((el) => el && el.dataset.leScope !== 'nav');
-  }
-
   function startPageDrag(event) {
-    if (!editing) return;
-    const targets = dragTargets();
-    if (!targets.length) return;
+    const el = pageDragTarget();
+    if (!editing || !el) return;
     event.preventDefault();
     event.stopPropagation();
-    pageDrag = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      items: targets.map((el) => ({ el, start: parseTranslate(readStyleProps(el).translate) })),
-      moved: false,
-    };
-    targets.forEach((el) => el.classList.add('le-dragging'));
+    snapshotPagePosition(el);
+    pageDrag = { el, pointerId: event.pointerId };
+    el.classList.add('le-nav-dragging');
     document.addEventListener('pointermove', onPageDragMove);
     document.addEventListener('pointerup', endPageDrag, { once: true });
     document.addEventListener('pointercancel', endPageDrag, { once: true });
@@ -951,73 +917,36 @@
 
   function onPageDragMove(event) {
     if (!pageDrag) return;
-    const dx = Math.round(event.clientX - pageDrag.startX);
-    const dy = Math.round(event.clientY - pageDrag.startY);
-    let moveX = dx;
-    let moveY = dy;
-    if (event.shiftKey) {
-      if (Math.abs(dx) >= Math.abs(dy)) moveY = 0;
-      else moveX = 0;
-    }
-    pageDrag.items.forEach(({ el, start }) => {
-      const next = `${start.x + moveX}px ${start.y + moveY}px`;
-      const draft = ensureStyleDraft(el);
-      draft.props.translate = next;
-      el.style.translate = next;
-    });
-    pageDrag.moved = pageDrag.moved || moveX !== 0 || moveY !== 0;
-    repositionFloatTools();
-    setStatus(`Geser bebas: ${moveX}px, ${moveY}px${event.shiftKey ? ' · Shift: satu arah' : ''}. Klik Simpan.`);
+    const el = pageDrag.el;
+    const parent = el.parentElement;
+    if (!parent) return;
+    const under = document.elementFromPoint(event.clientX, event.clientY);
+    if (!under) return;
+    let node = under;
+    while (node && node.parentElement !== parent) node = node.parentElement;
+    if (!node || node === el || el.contains(node)) return;
+    const rect = node.getBoundingClientRect();
+    const style = getComputedStyle(parent);
+    const horizontal = style.display.includes('flex') && /^row/.test(style.flexDirection || 'row');
+    const before = horizontal
+      ? event.clientX < rect.left + rect.width / 2
+      : event.clientY < rect.top + rect.height / 2;
+    parent.insertBefore(el, before ? node : node.nextSibling);
   }
 
   function endPageDrag() {
     if (!pageDrag) return;
-    pageDrag.items.forEach(({ el }) => el.classList.remove('le-dragging'));
+    const el = pageDrag.el;
+    el.classList.remove('le-nav-dragging');
     pageDrag = null;
     document.removeEventListener('pointermove', onPageDragMove);
+    const key = moveKey(el);
+    const next = el.nextElementSibling;
+    const beforeKey = next ? moveKey(next) : '';
+    pageMoveLog = pageMoveLog.filter((move) => move.key !== key);
+    pageMoveLog.push({ key, before: beforeKey });
     repositionFloatTools();
     setStatus('Posisi elemen diperbarui. Klik Simpan untuk menerbitkan.');
-  }
-
-  function startPageResize(event) {
-    if (!editing || !selectedEl || selectedEls.size > 1) return;
-    if (selectedEl.dataset.leScope === 'nav') return;
-    event.preventDefault();
-    event.stopPropagation();
-    const rect = selectedEl.getBoundingClientRect();
-    pageResize = {
-      el: selectedEl,
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      width: rect.width,
-      height: rect.height,
-    };
-    document.addEventListener('pointermove', onPageResizeMove);
-    document.addEventListener('pointerup', endPageResize, { once: true });
-    document.addEventListener('pointercancel', endPageResize, { once: true });
-  }
-
-  function onPageResizeMove(event) {
-    if (!pageResize) return;
-    const el = pageResize.el;
-    const width = Math.max(24, Math.round(pageResize.width + event.clientX - pageResize.startX));
-    const height = Math.max(24, Math.round(pageResize.height + event.clientY - pageResize.startY));
-    const draft = ensureStyleDraft(el);
-    draft.props.width = `${width}px`;
-    draft.props.height = `${height}px`;
-    el.style.width = `${width}px`;
-    el.style.height = `${height}px`;
-    repositionFloatTools();
-    setStatus(`Ukuran: ${width} × ${height}px. Klik Simpan.`);
-  }
-
-  function endPageResize() {
-    if (!pageResize) return;
-    pageResize = null;
-    document.removeEventListener('pointermove', onPageResizeMove);
-    syncBoxControls(selectedEl);
-    setStatus('Ukuran elemen diperbarui. Klik Simpan untuk menerbitkan.');
   }
 
   function navElements() {
@@ -1240,7 +1169,7 @@
     }
     .le-nav-grip:active { cursor: grabbing; }
     .le-nav-del { color: #b91c1c; border-color: #b91c1c; cursor: pointer; font-size: 14px; }
-    .le-nav-dragging, .le-dragging { opacity: .55; outline: 2px dashed #2563eb; outline-offset: 2px; }
+    .le-nav-dragging { opacity: .45; outline: 2px dashed #2563eb; outline-offset: 2px; }
     .le-float {
       position: fixed; z-index: 10001; display: inline-flex; align-items: center; gap: 3px;
       padding: 2px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff;
@@ -1273,7 +1202,7 @@
     .le-float-del { color: #b91c1c; border-color: #b91c1c; cursor: pointer; font-size: 15px; background: #fff; }
     @media (prefers-color-scheme: dark) {
       .le-float { background: #27272a; border-color: #e4e4e7; box-shadow: 2px 2px 0 #e4e4e7; }
-      .le-float-grip, .le-float-resize, .le-float-del { background: #3f3f46; color: #fafafa; border-color: #e4e4e7; }
+      .le-float-grip, .le-float-del { background: #3f3f46; color: #fafafa; border-color: #e4e4e7; }
       .le-float-del { color: #fca5a5; border-color: #fca5a5; background: #27272a; }
     }
     @media (prefers-color-scheme: dark) {
@@ -1288,14 +1217,6 @@
     .le-img-tools[hidden] { display: none; }
     .le-img-tools label { display: grid; gap: 4px; font-size: 11px; font-weight: 700; }
     .le-img-tools input[type="url"] { width: 100%; padding: 7px 8px; border: 1.5px solid #18181b; border-radius: 6px; font: 500 12px/1.2 'JetBrains Mono', monospace; }
-    .le-box-tools { display: grid; gap: 7px; padding: 8px; border: 1.5px dashed #a1a1aa; border-radius: 6px; background: #fafafa; }
-    .le-box-tools[hidden] { display: none; }
-    .le-box-row { display: flex; gap: 8px; align-items: end; }
-    .le-box-row label { flex: 1 1 0; display: grid; gap: 3px; font-size: 10.5px; font-weight: 700; color: #52525b; min-width: 0; }
-    .le-box-row input[type="number"] { width: 100%; padding: 6px 7px; border: 1.5px solid #18181b; border-radius: 6px; font: 500 12px/1.2 'JetBrains Mono', monospace; }
-    .le-box-row input[type="color"] { width: 100%; height: 30px; padding: 2px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff; cursor: pointer; }
-    .le-box-row .le-select-parent { flex: 0 0 auto; padding: 7px 9px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer; }
-    .le-float-resize { color: #18181b; border-color: #18181b; cursor: nwse-resize; font-size: 14px; background: #fff; }
     .le-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .le-row button { padding: 7px 10px; border: 1.5px solid #18181b; border-radius: 6px; background: #f4f4f5; font: 700 11px/1 'Archivo', sans-serif; cursor: pointer; }
     .le-row button:hover { background: #e4e4e7; }
@@ -1334,7 +1255,6 @@
     body.le-editing [data-le-kind="img"]:hover { outline-color: #16a34a; filter: brightness(.96); }
     body.le-editing [data-le-kind].le-selected { outline: 3px solid #f59e0b; background: rgba(253,224,71,.18); }
     body.le-editing .le-selected { outline: 3px solid #f59e0b; outline-offset: 2px; }
-    body.le-editing .le-selected::after { content: ''; }
     body.le-editing [data-le-kind="text"]:empty::before { content: "Teks kosong"; opacity: .4; }
     @media (max-width: 520px) {
       .le-fab { left: 12px; bottom: 12px; padding: 9px 12px; font-size: 12px; }
@@ -1366,7 +1286,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik memilih beberapa. Panah menggeser 1px (Shift 10px), ⠿ geser bebas, ⤡ ubah ukuran. Atur lebar, padding, margin, radius, dan garis di panel. Klik kanan untuk urutan/duplikat.</p>
+        <p class="le-hint">Klik teks untuk mengubah, klik gambar untuk mengganti, klik elemen lain untuk mengatur gaya. Shift/Ctrl+klik memilih beberapa elemen; tombol panah menggeser (Shift = 10px). Geser ⠿ untuk memindah urutan, klik kanan untuk menu atur.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
@@ -1391,25 +1311,6 @@
             <button type="button" data-style-toggle="underline" title="Garis bawah"><u>U</u></button>
             <button type="button" class="le-style-clear" title="Hapus gaya elemen">Hapus gaya</button>
           </div>
-        </div>
-        <div class="le-box-tools" hidden>
-          <div class="le-box-row">
-            <label>Lebar <input type="number" class="le-box-w" min="0" step="1" placeholder="auto" /></label>
-            <label>Tinggi <input type="number" class="le-box-h" min="0" step="1" placeholder="auto" /></label>
-          </div>
-          <div class="le-box-row">
-            <label>Padding <input type="number" class="le-box-pad" min="0" step="1" placeholder="-" /></label>
-            <label>Margin <input type="number" class="le-box-margin" min="0" step="1" placeholder="-" /></label>
-          </div>
-          <div class="le-box-row">
-            <label>Radius <input type="number" class="le-box-radius" min="0" step="1" placeholder="-" /></label>
-            <label>Garis <input type="number" class="le-box-border" min="0" step="1" placeholder="-" /></label>
-          </div>
-          <div class="le-box-row">
-            <label>Warna garis <input type="color" class="le-box-border-color" /></label>
-            <button type="button" class="le-select-parent">Pilih induk</button>
-          </div>
-          <div class="le-upload-note">Kosongkan angka untuk ikut gaya halaman. Garis 0 menghapus border.</div>
         </div>
         <div class="le-img-tools" hidden>
           <label>URL gambar
@@ -1440,8 +1341,7 @@
     floatEl.className = 'le-float';
     floatEl.hidden = true;
     floatEl.innerHTML =
-      '<span class="le-float-grip" title="Geser bebas" role="button" aria-label="Geser bebas">⠿</span>' +
-      '<span class="le-float-resize" title="Ubah ukuran" role="button" aria-label="Ubah ukuran">⤡</span>' +
+      '<span class="le-float-grip" title="Geser elemen" role="button" aria-label="Geser elemen">⠿</span>' +
       '<span class="le-float-del" title="Hapus elemen" role="button" aria-label="Hapus elemen">×</span>';
 
     const ctxEl = document.createElement('div');
@@ -1470,16 +1370,6 @@
       styleSize: panel.querySelector('.le-style-size-input'),
       styleSizeOut: panel.querySelector('.le-style-size-out'),
       styleAlign: panel.querySelector('.le-style-align'),
-      boxTools: panel.querySelector('.le-box-tools'),
-      boxW: panel.querySelector('.le-box-w'),
-      boxH: panel.querySelector('.le-box-h'),
-      boxPad: panel.querySelector('.le-box-pad'),
-      boxMargin: panel.querySelector('.le-box-margin'),
-      boxRadius: panel.querySelector('.le-box-radius'),
-      boxBorder: panel.querySelector('.le-box-border'),
-      boxBorderColor: panel.querySelector('.le-box-border-color'),
-      selectParent: panel.querySelector('.le-select-parent'),
-      resize: floatEl.querySelector('.le-float-resize'),
       save: panel.querySelector('.le-save'),
       cancel: panel.querySelector('.le-cancel'),
       reset: panel.querySelector('.le-reset'),
@@ -1500,7 +1390,6 @@
     ui.restorePage.addEventListener('click', restorePageHidden);
     ui.deleteEl.addEventListener('click', deleteSelectedElement);
     ui.float.querySelector('.le-float-grip').addEventListener('pointerdown', startPageDrag);
-    ui.float.querySelector('.le-float-resize').addEventListener('pointerdown', startPageResize);
     ui.float.querySelector('.le-float-del').addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -1562,30 +1451,7 @@
       if (!selectedEl) return;
       STYLE_PROPS.forEach((prop) => setStyleProp(prop, '', true));
       syncStyleControls(selectedEl, true);
-      syncBoxControls(selectedEl);
       setStatus('Gaya elemen dihapus. Klik Simpan untuk menerbitkan.');
-    });
-
-    bindBoxInput(ui.boxW, 'width');
-    bindBoxInput(ui.boxH, 'height');
-    bindBoxInput(ui.boxPad, 'padding');
-    bindBoxInput(ui.boxMargin, 'margin');
-    bindBoxInput(ui.boxRadius, 'borderRadius');
-    bindBoxInput(ui.boxBorder, 'borderWidth');
-    ui.boxBorderColor.addEventListener('input', () => {
-      if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
-      setStyleFor(selectedEl, 'borderColor', ui.boxBorderColor.value);
-      setStyleFor(selectedEl, 'borderStyle', 'solid');
-      setStatus('Warna garis diperbarui. Klik Simpan untuk menerbitkan.');
-    });
-    ui.selectParent.addEventListener('click', () => {
-      if (!selectedEl) return;
-      const parent = selectedEl.parentElement;
-      if (!parent || parent === document.body || parent === document.documentElement) {
-        setStatus('Tidak ada induk yang bisa dipilih.', 'error');
-        return;
-      }
-      selectElement(parent);
     });
 
     return ui;
@@ -1789,7 +1655,6 @@
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
       if (ui.styleTools) ui.styleTools.hidden = true;
-      if (ui.boxTools) ui.boxTools.hidden = true;
       ui.float.hidden = true;
       setStatus('');
     }
@@ -1804,58 +1669,16 @@
     return /^#[0-9a-f]{6}$/i.test(text) ? text : '#ffffff';
   }
 
-  function setStyleFor(el, prop, value) {
-    const draft = ensureStyleDraft(el);
-    if (value) draft.props[prop] = String(value);
-    else delete draft.props[prop];
-    el.style[prop] = value ? String(value) : '';
-  }
-
   function setStyleProp(prop, value, silent) {
     if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
-    setStyleFor(selectedEl, prop, value);
+    const draft = ensureStyleDraft(selectedEl);
+    if (value) draft.props[prop] = String(value);
+    else delete draft.props[prop];
+    selectedEl.style[prop] = value ? String(value) : '';
     if (!silent) {
       syncStyleState();
       setStatus('Gaya elemen diperbarui. Klik Simpan untuk menerbitkan.');
     }
-  }
-
-  function pxNumber(value) {
-    const match = String(value || '').match(/^(-?\d+(?:\.\d+)?)px/);
-    return match ? Math.round(Number(match[1])) : '';
-  }
-
-  function syncBoxControls(el) {
-    if (!ui || !ui.boxTools || !el) return;
-    const draft = styleDraft.get(styleKeyOf(el));
-    const props = draft ? draft.props : {};
-    const values = {
-      boxW: pxNumber(props.width),
-      boxH: pxNumber(props.height),
-      boxPad: pxNumber(props.padding),
-      boxMargin: pxNumber(props.margin),
-      boxRadius: pxNumber(props.borderRadius),
-      boxBorder: pxNumber(props.borderWidth),
-    };
-    Object.entries(values).forEach(([id, value]) => {
-      ui[id].value = value === '' ? '' : String(value);
-    });
-    ui.boxBorderColor.value = toHexColor(props.borderColor || getComputedStyle(el).borderColor);
-  }
-
-  function bindBoxInput(input, prop) {
-    input.addEventListener('input', () => {
-      if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
-      const raw = input.value.trim();
-      if (!raw) {
-        setStyleFor(selectedEl, prop, '');
-      } else {
-        const value = Math.max(0, Math.round(Number(raw) || 0));
-        setStyleFor(selectedEl, prop, `${value}px`);
-        if (prop === 'borderWidth' && value > 0) setStyleFor(selectedEl, 'borderStyle', 'solid');
-      }
-      setStatus('Ukuran elemen diperbarui. Klik Simpan untuk menerbitkan.');
-    });
   }
 
   function toggleStyleProp(kind) {
@@ -1940,7 +1763,6 @@
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
       if (ui.styleTools) ui.styleTools.hidden = true;
-      if (ui.boxTools) ui.boxTools.hidden = true;
       ui.float.hidden = true;
       return;
     }
@@ -1961,10 +1783,6 @@
     if (ui.styleTools) {
       ui.styleTools.hidden = count > 1 || el.dataset.leScope === 'nav';
       if (!ui.styleTools.hidden) syncStyleControls(el);
-    }
-    if (ui.boxTools) {
-      ui.boxTools.hidden = count > 1 || el.dataset.leScope === 'nav';
-      if (!ui.boxTools.hidden) syncBoxControls(el);
     }
     showFloatTools(el);
   }
