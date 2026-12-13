@@ -2,7 +2,7 @@
 // Static files are still served from the assets binding; this Worker only
 // handles /api/* (see run_worker_first in wrangler.json).
 
-const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 hari
+const SESSION_TTL_SECONDS = 60 * 60 * 24 * 14; // 14 hari
 const MAX_BODY_BYTES = 256 * 1024;
 const MAX_CONTENT_BODY_BYTES = 3 * 1024 * 1024; // panel edit (teks + gambar)
 const MAX_CONTENT_VALUE_CHARS = 700000;

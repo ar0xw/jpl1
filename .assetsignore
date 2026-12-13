@@ -15,3 +15,5 @@ scripts/
 *.key
 wrangler.json
 sync.sh
+.gemini/
+.opencode/

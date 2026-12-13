@@ -481,7 +481,10 @@
       if (!siteDefaults.has(key)) siteDefaults.set(key, captureDefault(el, kind));
       const value = String(entry.value == null ? '' : entry.value);
       if (kind === 'img') el.setAttribute('src', value);
-      else if (kind === 'href') el.setAttribute('href', value);
+      else if (kind === 'href') {
+        const safe = /^(https?:|mailto:|tel:|#|\/)/i.test(value) ? value : '#';
+        el.setAttribute('href', safe);
+      }
       else el.innerHTML = sanitizeHTML(value);
     });
 
