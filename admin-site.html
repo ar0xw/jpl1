@@ -167,6 +167,7 @@
       <div class="card">
         <h2>Tambah section</h2>
         <p class="lead">Section disisipkan di atas atau bawah <code>&lt;main&gt;</code> halaman. Isi teks aman; tag script dan iframe dibuang saat ditampilkan.</p>
+        <div class="preset-grid" id="presetGrid"></div>
         <div class="grid2">
           <div class="field">
             <label for="sectionPage">Halaman</label>
@@ -181,12 +182,33 @@
           </div>
         </div>
         <div class="field">
+          <label for="sectionType">Jenis section</label>
+          <select id="sectionType">
+            <option value="split">Teks + gambar</option>
+            <option value="hero">Hero</option>
+            <option value="cta">Ajakan</option>
+            <option value="faq">FAQ</option>
+            <option value="cards">Kartu</option>
+            <option value="stats">Statistik</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="sectionTitle">Judul</label>
           <input id="sectionTitle" type="text" placeholder="Mis. Latihan tambahan" />
         </div>
         <div class="field">
           <label for="sectionBody">Teks</label>
-          <textarea id="sectionBody" placeholder="Satu paragraf. Baris baru menjadi &lt;br&gt;."></textarea>
+          <textarea id="sectionBody" placeholder="Satu paragraf. Untuk FAQ/Kartu/Statistik, tulis satu item per baris dengan format: Judul | isi"></textarea>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="sectionLinkLabel">Label tombol (opsional)</label>
+            <input id="sectionLinkLabel" type="text" placeholder="Mis. Buka halaman" />
+          </div>
+          <div class="field">
+            <label for="sectionLinkUrl">URL tombol</label>
+            <input id="sectionLinkUrl" type="text" placeholder="kana.html atau https://..." />
+          </div>
         </div>
         <div class="field">
           <label for="sectionImage">URL gambar (opsional)</label>
@@ -291,6 +313,29 @@
       ['cetak-tekisuto', 'Cetak Tekisuto'],
       ['about', 'About'],
       ['contact', 'Contact'],
+    ];
+
+    const DEFAULT_TOKENS = {
+      bg: '#ffffff', surface: '#f5f5f5', ink: '#161b3b', muted: '#4b5563',
+      accent: '#17dfa5', action: '#315dc7', border: '#e3e6ef', radius: 12, font: 'Geist',
+    };
+    const TYPE_LABELS = {
+      hero: 'Hero', split: 'Teks + gambar', cta: 'Ajakan',
+      faq: 'FAQ', cards: 'Kartu', stats: 'Statistik',
+    };
+    const PRESETS = [
+      { type: 'hero', label: 'Hero', hint: 'Judul besar, teks, gambar', art: 'hero',
+        title: 'Mulai belajar hari ini', body: 'Satu langkah kecil setiap hari. Materi ringkas, latihan suara, dan progres tersimpan.', linkLabel: 'Mulai sekarang', linkUrl: 'kana.html' },
+      { type: 'split', label: 'Teks + gambar', hint: 'Dua kolom, gambar di kanan', art: 'two',
+        title: 'Belajar dengan ritme sendiri', body: 'Buka materi kapan saja. Setiap bagian bisa diulang tanpa kehilangan progres.', linkLabel: 'Lihat materi', linkUrl: 'roadmap.html' },
+      { type: 'cta', label: 'Ajakan', hint: 'Satu fokus, satu tombol', art: 'cta',
+        title: 'Siap mulai dari satu huruf?', body: 'Kana dulu, lalu kosakata. Gratis dan tanpa akun.', linkLabel: 'Mulai kana', linkUrl: 'kana.html' },
+      { type: 'faq', label: 'FAQ', hint: 'Satu baris: pertanyaan | jawaban', art: 'faq',
+        title: 'Pertanyaan umum', body: 'Apakah gratis? | Ya, semua materi gratis.\nPerlu akun? | Tidak untuk mulai belajar.' },
+      { type: 'cards', label: 'Kartu', hint: 'Satu baris: judul | isi', art: 'three',
+        title: 'Yang kamu dapat', body: 'Kana | 71 hiragana dan katakana.\nKosakata | 452 kata bergambar.\nTekisuto | 878 kata per bab.' },
+      { type: 'stats', label: 'Statistik', hint: 'Satu baris: label | angka', art: 'three',
+        title: 'Situs dalam angka', body: 'Kosakata | 452\nKata Tekisuto | 878\nBab IM Japan | 25' },
     ];
 
     const app = document.getElementById('app');
