@@ -15,10 +15,10 @@
       padding: 0;
       margin: 0;
       border-radius: 12px;
-      border: 1px solid var(--nb-border, #DCD5C7);
-      background-color: var(--nb-surface, #FFFDF8);
-      color: var(--nb-ink, #2C2A25);
-      box-shadow: 0 2px 8px var(--nb-shadow, rgba(44, 42, 37, 0.1));
+      border: 1px solid var(--nb-border, #E3E6EF);
+      background-color: var(--nb-surface, #FFFFFF);
+      color: var(--nb-ink, #161B3B);
+      box-shadow: 0 2px 8px var(--nb-shadow, rgba(22, 27, 59, 0.10));
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -26,16 +26,16 @@
       transition: transform 0.12s ease, box-shadow 0.14s ease, background-color 0.15s ease;
     }
     #nbFullscreenFab:hover {
-      background-color: var(--nb-surface-alt, #EDE8DD);
-      box-shadow: 0 4px 12px var(--nb-shadow, rgba(44, 42, 37, 0.14));
+      background-color: var(--nb-surface-alt, #F5F5F5);
+      box-shadow: 0 4px 12px var(--nb-shadow, rgba(22, 27, 59, 0.14));
     }
     #nbFullscreenFab:active {
       transform: scale(0.96);
       box-shadow: none;
     }
     #nbFullscreenFab.is-active {
-      background-color: var(--nb-yellow, #F3EBD3);
-      color: var(--nb-yellow-ink, #5A471B);
+      background-color: var(--nb-yellow, #17DFA5);
+      color: var(--nb-yellow-ink, #161B3B);
     }
     @media print {
       #nbFullscreenFab {
