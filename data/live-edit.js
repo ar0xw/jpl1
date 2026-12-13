@@ -801,6 +801,7 @@
     const left = Math.max(4, Math.min(panelLeft - 96, rect.right - 88));
     ui.float.style.top = `${Math.max(4, top)}px`;
     ui.float.style.left = `${left}px`;
+    updateResizeHandles();
   }
 
   function snapshotPagePosition(el) {
@@ -913,6 +914,96 @@
     if (!resizeDrag) return;
     resizeDrag = null;
     document.removeEventListener('pointermove', onResizeMove);
+    setStatus('Ukuran diperbarui. Klik Simpan untuk menerbitkan.');
+  }
+
+  function updateResizeHandles() {
+    if (!ui || !ui.resizeLayer) return;
+    if (!editing || !selectedEl || selectedEl.dataset.leScope === 'nav' || selectedEls.size > 1) {
+      ui.resizeLayer.hidden = true;
+      return;
+    }
+    const rect = selectedEl.getBoundingClientRect();
+    if (!rect.width && !rect.height) {
+      ui.resizeLayer.hidden = true;
+      return;
+    }
+    const points = {
+      nw: [rect.left, rect.top],
+      n: [rect.left + rect.width / 2, rect.top],
+      ne: [rect.right, rect.top],
+      e: [rect.right, rect.top + rect.height / 2],
+      se: [rect.right, rect.bottom],
+      s: [rect.left + rect.width / 2, rect.bottom],
+      sw: [rect.left, rect.bottom],
+      w: [rect.left, rect.top + rect.height / 2],
+    };
+    ui.resizeLayer.querySelectorAll('[data-dir]').forEach((handle) => {
+      const point = points[handle.dataset.dir];
+      if (!point) return;
+      handle.style.left = `${Math.round(point[0])}px`;
+      handle.style.top = `${Math.round(point[1])}px`;
+    });
+    ui.resizeLayer.hidden = false;
+  }
+
+  function startResizeDir(event) {
+    const el = selectedEl;
+    if (!editing || !el || el.dataset.leScope === 'nav' || selectedEls.size > 1) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const rect = el.getBoundingClientRect();
+    const draft = ensureStyleDraft(el);
+    resizeDrag = {
+      el,
+      dir: event.currentTarget.dataset.dir,
+      x: event.clientX,
+      y: event.clientY,
+      width: rect.width,
+      height: rect.height,
+      offset: parseTranslate(draft.props.translate),
+    };
+    document.addEventListener('pointermove', onResizeDirMove);
+    document.addEventListener('pointerup', endResizeDir, { once: true });
+    document.addEventListener('pointercancel', endResizeDir, { once: true });
+  }
+
+  function onResizeDirMove(event) {
+    if (!resizeDrag || !resizeDrag.dir) return;
+    const dir = resizeDrag.dir;
+    const dx = event.clientX - resizeDrag.x;
+    const dy = event.clientY - resizeDrag.y;
+    let width = resizeDrag.width;
+    let height = resizeDrag.height;
+    let offsetX = resizeDrag.offset.x;
+    let offsetY = resizeDrag.offset.y;
+    if (dir.includes('e')) width = resizeDrag.width + dx;
+    if (dir.includes('w')) {
+      width = resizeDrag.width - dx;
+      offsetX = resizeDrag.offset.x + dx;
+    }
+    if (dir.includes('s')) height = resizeDrag.height + dy;
+    if (dir.includes('n')) {
+      height = resizeDrag.height - dy;
+      offsetY = resizeDrag.offset.y + dy;
+    }
+    width = Math.max(24, width);
+    height = Math.max(16, height);
+    applyDraftStyle(resizeDrag.el, 'width', `${Math.round(width)}px`);
+    applyDraftStyle(resizeDrag.el, 'height', `${Math.round(height)}px`);
+    if (dir.includes('w') || dir.includes('n')) {
+      applyDraftStyle(resizeDrag.el, 'translate', `${Math.round(offsetX)}px ${Math.round(offsetY)}px`);
+    }
+    syncBoxControls(resizeDrag.el);
+    repositionFloatTools();
+    updateResizeHandles();
+  }
+
+  function endResizeDir() {
+    if (!resizeDrag) return;
+    resizeDrag = null;
+    document.removeEventListener('pointermove', onResizeDirMove);
+    updateResizeHandles();
     setStatus('Ukuran diperbarui. Klik Simpan untuk menerbitkan.');
   }
 
@@ -1331,18 +1422,6 @@
     .le-float-del { color: #b91c1c; border-color: #b91c1c; cursor: pointer; font-size: 15px; background: #fff; }
     @media (prefers-color-scheme: dark) {
       .le-float { background: #27272a; border-color: #e4e4e7; box-shadow: 2px 2px 0 #e4e4e7; }
-      .le-resize-layer { position: fixed; inset: 0; z-index: 9997; pointer-events: none; }
-    .le-resize-layer[hidden] { display: none !important; }
-    .le-rh {
-      position: absolute; width: 10px; height: 10px; margin: 0; padding: 0;
-      border: 1.5px solid #2563eb; border-radius: 2px; background: #fff;
-      transform: translate(-50%, -50%); pointer-events: auto; touch-action: none;
-      box-shadow: 0 0 0 1px #fff;
-    }
-    .le-rh[data-dir="n"], .le-rh[data-dir="s"] { cursor: ns-resize; }
-    .le-rh[data-dir="e"], .le-rh[data-dir="w"] { cursor: ew-resize; }
-    .le-rh[data-dir="nw"], .le-rh[data-dir="se"] { cursor: nwse-resize; }
-    .le-rh[data-dir="ne"], .le-rh[data-dir="sw"] { cursor: nesw-resize; }
     .le-float-grip, .le-float-move, .le-float-resize, .le-float-del { background: #3f3f46; color: #fafafa; border-color: #e4e4e7; }
       .le-float-del { color: #fca5a5; border-color: #fca5a5; background: #27272a; }
     }
