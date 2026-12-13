@@ -180,7 +180,8 @@ html.dark {
   .cetak-close,
   .auto-stop,
   .print-modal-foot button,
-  .finish-btn {    border: 1px solid var(--nb-border) !important;
+  .finish-btn {
+    border: 1px solid var(--nb-border) !important;
     border-radius: 8px;
     box-shadow: none !important;
     font-weight: 500;
