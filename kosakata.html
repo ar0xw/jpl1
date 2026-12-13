@@ -626,7 +626,6 @@
               <span class="mt-2.5 inline-block px-3 py-1 rounded border border-zinc-600 text-xs font-mono font-bold bg-zinc-800 text-zinc-200" id="cardBackType">
                 Kata Sifat-na
               </span>
-              <div id="cardBackKana" class="mt-2 font-jp text-sm font-medium" style="color: #A1A1AA;"></div>
             </div>
 
             <!-- Contoh Frasa / Kalimat -->
@@ -1220,13 +1219,12 @@
         }
         if (blankEl) blankEl.classList.add('hidden');
       }
-      document.getElementById('cardFrontJp').innerHTML = formatFrontWord(card);
+      document.getElementById('cardFrontJp').innerHTML = formatRuby(card);
 
       // Belakang
       document.getElementById('cardBackNum').textContent = `NO. ${card.num} • ${card.category.toUpperCase()}`;
       document.getElementById('cardBackIndo').textContent = card.indonesian;
       document.getElementById('cardBackType').textContent = card.type || 'Kata';
-      document.getElementById('cardBackKana').textContent = card.kana || card.kanji || '';
       document.getElementById('cardBackExJp').innerHTML = card.example ? `<ruby>${card.example}<rt>${card.example_kana}</rt></ruby>` : card.kanji;
       document.getElementById('cardBackExId').textContent = card.example_id || '';
 
