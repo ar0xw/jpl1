@@ -1193,6 +1193,15 @@
     .le-row button { padding: 7px 10px; border: 1.5px solid #18181b; border-radius: 6px; background: #f4f4f5; font: 700 11px/1 'Archivo', sans-serif; cursor: pointer; }
     .le-row button:hover { background: #e4e4e7; }
     .le-upload-note { font-size: 10px; color: #71717a; }
+    .le-style-tools { display: grid; gap: 8px; padding: 8px; border: 1.5px dashed #a1a1aa; border-radius: 6px; background: #fafafa; }
+    .le-style-tools[hidden] { display: none; }
+    .le-style-row { display: flex; gap: 8px; }
+    .le-style-row label { flex: 1 1 0; display: grid; gap: 4px; font-size: 11px; font-weight: 700; min-width: 0; }
+    .le-style-tools input[type="color"] { width: 100%; height: 30px; padding: 2px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff; cursor: pointer; }
+    .le-style-size input[type="range"] { width: 100%; }
+    .le-style-size output { font: 700 10px/1 'JetBrains Mono', monospace; color: #52525b; }
+    .le-style-tools .le-row button { flex: 1 1 0; padding: 6px 4px; }
+    .le-style-tools .le-row button[aria-pressed="true"] { background: #2563eb; color: #fff; border-color: #2563eb; }
     .le-foot { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-top: 1.5px solid #d4d4d8; background: #fafafa; flex-wrap: wrap; }
     .le-foot .le-spacer { flex: 1 1 auto; }
     .le-foot button { border: 1.5px solid #18181b; border-radius: 6px; padding: 8px 11px; font: 800 11.5px/1 'Archivo', sans-serif; cursor: pointer; }
@@ -1217,6 +1226,7 @@
     body.le-editing [data-le-kind="img"] { outline: 3px dashed rgba(22,163,74,.8); outline-offset: 2px; cursor: pointer; }
     body.le-editing [data-le-kind="img"]:hover { outline-color: #16a34a; filter: brightness(.96); }
     body.le-editing [data-le-kind].le-selected { outline: 3px solid #f59e0b; background: rgba(253,224,71,.18); }
+    body.le-editing .le-selected { outline: 3px solid #f59e0b; outline-offset: 2px; }
     body.le-editing [data-le-kind="text"]:empty::before { content: "Teks kosong"; opacity: .4; }
     @media (max-width: 520px) {
       .le-fab { left: 12px; bottom: 12px; padding: 9px 12px; font-size: 12px; }
@@ -1248,12 +1258,32 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks untuk mengubah, klik gambar untuk mengganti. Geser ⠿ untuk memindah, atau klik kanan elemen untuk menu atur (naik/turun, sembunyikan).</p>
+        <p class="le-hint">Klik teks untuk mengubah, klik gambar untuk mengganti, klik elemen lain (kartu, tombol, section) untuk mengatur gaya. Geser ⠿ untuk memindah, atau klik kanan elemen untuk menu atur.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
         <div class="le-selected" hidden><span class="le-tag"></span><code class="le-key"></code></div>
         <button type="button" class="le-delete-el" hidden>Hapus elemen ini</button>
+        <div class="le-style-tools" hidden>
+          <div class="le-style-row">
+            <label>Warna teks <input type="color" class="le-style-color" /></label>
+            <label>Latar <input type="color" class="le-style-bg" /></label>
+          </div>
+          <label class="le-style-size">Ukuran huruf
+            <span class="le-style-row"><input type="range" class="le-style-size-input" min="10" max="72" step="1" /><output class="le-style-size-out"></output></span>
+          </label>
+          <div class="le-row le-style-align">
+            <button type="button" data-style-align="left" title="Rata kiri">Kiri</button>
+            <button type="button" data-style-align="center" title="Rata tengah">Tengah</button>
+            <button type="button" data-style-align="right" title="Rata kanan">Kanan</button>
+          </div>
+          <div class="le-row">
+            <button type="button" data-style-toggle="bold" title="Tebal"><b>B</b></button>
+            <button type="button" data-style-toggle="italic" title="Miring"><i>I</i></button>
+            <button type="button" data-style-toggle="underline" title="Garis bawah"><u>U</u></button>
+            <button type="button" class="le-style-clear" title="Hapus gaya elemen">Hapus gaya</button>
+          </div>
+        </div>
         <div class="le-img-tools" hidden>
           <label>URL gambar
             <input type="url" class="le-img-url" placeholder="https://... atau upload" />
@@ -1306,6 +1336,12 @@
       imgTools: panel.querySelector('.le-img-tools'),
       imgUrl: panel.querySelector('.le-img-url'),
       upload: panel.querySelector('.le-upload'),
+      styleTools: panel.querySelector('.le-style-tools'),
+      styleColor: panel.querySelector('.le-style-color'),
+      styleBg: panel.querySelector('.le-style-bg'),
+      styleSize: panel.querySelector('.le-style-size-input'),
+      styleSizeOut: panel.querySelector('.le-style-size-out'),
+      styleAlign: panel.querySelector('.le-style-align'),
       save: panel.querySelector('.le-save'),
       cancel: panel.querySelector('.le-cancel'),
       reset: panel.querySelector('.le-reset'),
@@ -1368,6 +1404,25 @@
       const file = ui.upload.files && ui.upload.files[0];
       ui.upload.value = '';
       if (file) uploadImage(file);
+    });
+
+    ui.styleColor.addEventListener('input', () => setStyleProp('color', ui.styleColor.value));
+    ui.styleBg.addEventListener('input', () => setStyleProp('backgroundColor', ui.styleBg.value));
+    ui.styleSize.addEventListener('input', () => {
+      setStyleProp('fontSize', `${ui.styleSize.value}px`);
+      ui.styleSizeOut.value = `${ui.styleSize.value}px`;
+    });
+    ui.styleAlign.querySelectorAll('[data-style-align]').forEach((btn) => {
+      btn.addEventListener('click', () => setStyleProp('textAlign', btn.dataset.styleAlign));
+    });
+    panel.querySelectorAll('[data-style-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => toggleStyleProp(btn.dataset.styleToggle));
+    });
+    panel.querySelector('.le-style-clear').addEventListener('click', () => {
+      if (!selectedEl) return;
+      STYLE_PROPS.forEach((prop) => setStyleProp(prop, '', true));
+      syncStyleControls(selectedEl, true);
+      setStatus('Gaya elemen dihapus. Klik Simpan untuk menerbitkan.');
     });
 
     return ui;
