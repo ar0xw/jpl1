@@ -14,7 +14,8 @@
   --nb-border: #E3E6EF;
   --nb-muted: #6B7280;
   --nb-shadow: rgba(22, 27, 59, 0.10);
-  --nb-yellow: #E9F9F2;
+  --nb-yellow: #17DFA5;
+  --nb-yellow-soft: #E9F9F2;
   --nb-yellow-ink: #161B3B;
   --nb-blue: #315DC7;
   --nb-accent-text: #315DC7;
@@ -38,7 +39,8 @@ html.dark {
   --nb-border: #2A325C;
   --nb-muted: #AAB2C8;
   --nb-shadow: rgba(0, 0, 0, 0.45);
-  --nb-yellow: #123B32;
+  --nb-yellow: #17DFA5;
+  --nb-yellow-soft: #123B32;
   --nb-yellow-ink: #8BF0CD;
   --nb-blue: #4D7BF0;
   --nb-accent-text: #9FB6FF;
