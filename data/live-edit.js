@@ -1523,6 +1523,7 @@
     ensureUi();
     editing = true;
     editOriginals.clear();
+    styleDraft.clear();
     document.body.classList.add('le-editing');
     ui.fab.hidden = true;
     ui.panel.hidden = false;
@@ -1614,6 +1615,7 @@
       ui.deleteEl.hidden = true;
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
+      if (ui.styleTools) ui.styleTools.hidden = true;
       ui.float.hidden = true;
       setStatus('');
     }
@@ -1717,6 +1719,7 @@
   function deleteSelectedElement() {
     if (!editing || !selectedEl) return;
     if (selectedEl.dataset.leScope === 'nav') return;
+    if (!selectedEl.dataset.leKey) selectedEl.dataset.leKey = cssPath(selectedEl);
     selectedEl.removeAttribute('contenteditable');
     selectedEl.style.display = 'none';
     selectedEl.dataset.leHidden = '1';
@@ -1727,6 +1730,7 @@
       ui.deleteEl.hidden = true;
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
+      if (ui.styleTools) ui.styleTools.hidden = true;
       ui.float.hidden = true;
     }
     updatePageRestoreButton();
@@ -1744,6 +1748,10 @@
 
   function cancelEdit() {
     if (!editing) return;
+    styleDraft.forEach((draft) => {
+      if (draft.el && draft.el.isConnected) draft.el.setAttribute('style', draft.original);
+    });
+    styleDraft.clear();
     restoreEditOriginals();
     applyNavOverrides(navApplied);
     restoreNavBaseline();
@@ -1809,6 +1817,7 @@
       return;
     }
     const all = collectChanges();
+    Object.assign(all, collectStyleChanges());
     const draftLayout = collectNavLayout();
     const baseline = navLayoutBaseline || JSON.stringify(emptyNavLayout());
     if (JSON.stringify(draftLayout) !== baseline) {
