@@ -115,6 +115,7 @@
   let pageMoveLog = [];
   let pageOriginalPositions = new Map();
   let pageDrag = null;
+  let pageResize = null;
   let editing = false;
   let selectedEl = null;
   const selectedEls = new Set();
@@ -818,14 +819,25 @@
     pageOriginalPositions.clear();
   }
 
+  function dragTargets() {
+    const list = selectedEls.size ? [...selectedEls] : selectedEl ? [pageDragTarget(selectedEl)] : [];
+    return list.filter((el) => el && el.dataset.leScope !== 'nav');
+  }
+
   function startPageDrag(event) {
-    const el = pageDragTarget();
-    if (!editing || !el) return;
+    if (!editing) return;
+    const targets = dragTargets();
+    if (!targets.length) return;
     event.preventDefault();
     event.stopPropagation();
-    snapshotPagePosition(el);
-    pageDrag = { el, pointerId: event.pointerId };
-    el.classList.add('le-nav-dragging');
+    pageDrag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      items: targets.map((el) => ({ el, start: parseTranslate(readStyleProps(el).translate) })),
+      moved: false,
+    };
+    targets.forEach((el) => el.classList.add('le-dragging'));
     document.addEventListener('pointermove', onPageDragMove);
     document.addEventListener('pointerup', endPageDrag, { once: true });
     document.addEventListener('pointercancel', endPageDrag, { once: true });
@@ -924,36 +936,73 @@
 
   function onPageDragMove(event) {
     if (!pageDrag) return;
-    const el = pageDrag.el;
-    const parent = el.parentElement;
-    if (!parent) return;
-    const under = document.elementFromPoint(event.clientX, event.clientY);
-    if (!under) return;
-    let node = under;
-    while (node && node.parentElement !== parent) node = node.parentElement;
-    if (!node || node === el || el.contains(node)) return;
-    const rect = node.getBoundingClientRect();
-    const style = getComputedStyle(parent);
-    const horizontal = style.display.includes('flex') && /^row/.test(style.flexDirection || 'row');
-    const before = horizontal
-      ? event.clientX < rect.left + rect.width / 2
-      : event.clientY < rect.top + rect.height / 2;
-    parent.insertBefore(el, before ? node : node.nextSibling);
+    const dx = Math.round(event.clientX - pageDrag.startX);
+    const dy = Math.round(event.clientY - pageDrag.startY);
+    let moveX = dx;
+    let moveY = dy;
+    if (event.shiftKey) {
+      if (Math.abs(dx) >= Math.abs(dy)) moveY = 0;
+      else moveX = 0;
+    }
+    pageDrag.items.forEach(({ el, start }) => {
+      const next = `${start.x + moveX}px ${start.y + moveY}px`;
+      const draft = ensureStyleDraft(el);
+      draft.props.translate = next;
+      el.style.translate = next;
+    });
+    pageDrag.moved = pageDrag.moved || moveX !== 0 || moveY !== 0;
+    repositionFloatTools();
+    setStatus(`Geser bebas: ${moveX}px, ${moveY}px${event.shiftKey ? ' · Shift: satu arah' : ''}. Klik Simpan.`);
   }
 
   function endPageDrag() {
     if (!pageDrag) return;
-    const el = pageDrag.el;
-    el.classList.remove('le-nav-dragging');
+    pageDrag.items.forEach(({ el }) => el.classList.remove('le-dragging'));
     pageDrag = null;
     document.removeEventListener('pointermove', onPageDragMove);
-    const key = moveKey(el);
-    const next = el.nextElementSibling;
-    const beforeKey = next ? moveKey(next) : '';
-    pageMoveLog = pageMoveLog.filter((move) => move.key !== key);
-    pageMoveLog.push({ key, before: beforeKey });
     repositionFloatTools();
     setStatus('Posisi elemen diperbarui. Klik Simpan untuk menerbitkan.');
+  }
+
+  function startPageResize(event) {
+    if (!editing || !selectedEl || selectedEls.size > 1) return;
+    if (selectedEl.dataset.leScope === 'nav') return;
+    event.preventDefault();
+    event.stopPropagation();
+    const rect = selectedEl.getBoundingClientRect();
+    pageResize = {
+      el: selectedEl,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      width: rect.width,
+      height: rect.height,
+    };
+    document.addEventListener('pointermove', onPageResizeMove);
+    document.addEventListener('pointerup', endPageResize, { once: true });
+    document.addEventListener('pointercancel', endPageResize, { once: true });
+  }
+
+  function onPageResizeMove(event) {
+    if (!pageResize) return;
+    const el = pageResize.el;
+    const width = Math.max(24, Math.round(pageResize.width + event.clientX - pageResize.startX));
+    const height = Math.max(24, Math.round(pageResize.height + event.clientY - pageResize.startY));
+    const draft = ensureStyleDraft(el);
+    draft.props.width = `${width}px`;
+    draft.props.height = `${height}px`;
+    el.style.width = `${width}px`;
+    el.style.height = `${height}px`;
+    repositionFloatTools();
+    setStatus(`Ukuran: ${width} × ${height}px. Klik Simpan.`);
+  }
+
+  function endPageResize() {
+    if (!pageResize) return;
+    pageResize = null;
+    document.removeEventListener('pointermove', onPageResizeMove);
+    syncBoxControls(selectedEl);
+    setStatus('Ukuran elemen diperbarui. Klik Simpan untuk menerbitkan.');
   }
 
   function navElements() {
