@@ -16,7 +16,7 @@ Situs belajar bahasa Jepang gratis yang menyatukan latihan kana, hafalan kosakat
 
 ## Positioning
 
-Hafalan kana, kosakata bergambar, dan suara (pembaca Jepang) berada dalam satu tempat yang gratis dan berbahasa Indonesia. Panel admin memungkinkan teks dan gambar diubah tanpa menyentuh kode, sehingga materi bisa mengikuti kebutuhan ujian.
+Hafalan kana, kosakata bergambar, dan suara (pembaca Jepang) berada dalam satu tempat yang gratis dan berbahasa Indonesia. Panel admin memungkinkan teks, gambar, dan gaya elemen diubah tanpa menyentuh kode, sehingga materi bisa mengikuti kebutuhan ujian.
 
 ## Operating Context
 
