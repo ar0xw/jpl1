@@ -1375,7 +1375,8 @@
     document.addEventListener('contextmenu', (event) => {
       if (!editing) return;
       if (event.target.closest('.le-panel,.le-fab,.le-float,.le-ctx,.le-toast')) return;
-      const el = event.target.closest('[data-le-kind]');
+      const target = event.target instanceof Element ? event.target : null;
+      const el = target ? target.closest('[data-le-kind]') || (!target.closest(SKIP_SELECTOR) ? target : null) : null;
       if (!el) return;
       event.preventDefault();
       selectElement(el);
@@ -2016,7 +2017,16 @@
             sel.addRange(range);
           }
         }
+        return;
       }
+      // Elemen selain teks/gambar (kartu, tombol, section, div) dipilih untuk diatur gayanya.
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      if (target.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast')) return;
+      if (target === document.body || target === document.documentElement) return;
+      if (target.closest(SKIP_SELECTOR)) return;
+      event.preventDefault();
+      selectElement(target);
     },
     true
   );
