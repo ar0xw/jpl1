@@ -1168,7 +1168,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks untuk mengubah, klik gambar untuk mengganti. Pilih elemen lalu geser ⠿ untuk memindah atau × untuk menghapus. Di menu, geser ⠿ juga bisa.</p>
+        <p class="le-hint">Klik teks untuk mengubah, klik gambar untuk mengganti. Geser ⠿ untuk memindah, atau klik kanan elemen untuk menu atur (naik/turun, sembunyikan).</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
