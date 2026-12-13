@@ -16,6 +16,7 @@
     location.hostname === '127.0.0.1' ||
     location.hostname === '[::1]';
   const IS_WRANGLER_DEV = IS_LOCAL_DEV && location.port === '8787';
+  const IS_ADMIN_EMBED = new URLSearchParams(location.search).get('admin') === '1';
   const USE_REMOTE_API =
     IS_GITHUB_PAGES || location.protocol === 'file:' || (IS_LOCAL_DEV && !IS_WRANGLER_DEV);
   const API_BASE = window.NihongoAuth?.apiBase ?? (USE_REMOTE_API ? REMOTE_API_BASE : '');
@@ -1025,7 +1026,7 @@
       const data = await res.json();
       lastToken = token;
       adminUser = data && data.canEdit ? data.user || {} : null;
-      if (ui) ui.fab.hidden = !adminUser;
+      if (ui) ui.fab.hidden = !adminUser || IS_ADMIN_EMBED;
       if (adminUser) mountAdminMenuEntry();
       else unmountAdminMenuEntry();
     } catch {}
@@ -1067,6 +1068,28 @@
       const progress = panel.querySelector('#navProgressLink');
       if (progress && progress.parentElement === panel) panel.insertBefore(btn, progress);
       else panel.appendChild(btn);
+
+      if (!panel.querySelector('[data-le-menu-admin]')) {
+        const link = document.createElement('a');
+        link.href = 'admin.html';
+        link.dataset.leMenuAdmin = '1';
+        link.textContent = 'Panel admin';
+        link.style.cssText = [
+          'display:flex',
+          'width:100%',
+          'align-items:center',
+          'justify-content:center',
+          'gap:6px',
+          'padding:8px 10px',
+          'border:1px solid var(--nb-border, #18181b)',
+          'border-radius:6px',
+          'background:var(--nb-surface, #fff)',
+          'color:var(--nb-ink, #18181b)',
+          'font:700 12px/1.2 Geist, system-ui, sans-serif',
+          'text-decoration:none',
+        ].join(';');
+        btn.after(link);
+      }
     });
   }
 
@@ -1932,6 +1955,9 @@
       }
       exitEdit();
       toast(`${count} perubahan disimpan.`);
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'nihongo-edit-saved', page }, location.origin);
+      }
     } catch (err) {
       setStatus(err.message || 'Gagal menyimpan.', 'error');
     } finally {
@@ -2180,6 +2206,18 @@
       if (editing) repositionFloatTools();
     });
   }
+
+  window.NihongoEdit = {
+    isAdmin: () => Boolean(adminUser),
+    isEditing: () => editing,
+    enter: () => {
+      if (!adminUser) return false;
+      enterEdit();
+      return editing;
+    },
+    cancel: () => cancelEdit(),
+    save: () => saveEdit(),
+  };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init, { once: true });
