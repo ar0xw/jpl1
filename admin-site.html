@@ -522,6 +522,10 @@
             order: sectionOrder(source.section) + 0.5,
             title: `${source.section.title || 'Section'} (salinan)`,
           });
+          copy.html = buildSectionHtml({
+            type: copy.type || 'split', title: copy.title, body: copy.body,
+            image: copy.image, linkLabel: copy.linkLabel, linkUrl: copy.linkUrl,
+          });
           setStatus($('sectionStatus'), 'Menduplikat…');
           try {
             await persistSection(`section:${id}`, copy);
