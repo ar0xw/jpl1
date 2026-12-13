@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>WAIT</title></head>
+<body>
+<main>
+  <p id="judul">Judul uji</p>
+</main>
+<script src="data/live-edit.js" defer></script>
+<script>
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const el = document.getElementById('judul');
+    const cs = getComputedStyle(el);
+    document.title = 'VIEW ' + JSON.stringify({ color: cs.color, size: cs.fontSize, inline: el.getAttribute('style') });
+  }, 1200);
+});
+</script>
+</body></html>
