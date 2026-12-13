@@ -80,7 +80,7 @@ npx wrangler dev
 - Aset situs disimpan di D1 (`page=site-assets`) dan diterapkan oleh `data/site-runtime.js` yang dimuat di setiap halaman.
 - **Peringatan:** JS kustom berjalan di browser semua pengunjung. Lindungi akun admin; siapa pun yang punya akses admin bisa menjalankan kode di situs.
 - Tombol **Edit konten** juga muncul langsung di halaman untuk admin; teks, gambar, warna, ukuran huruf, perataan, dan susunan elemen bisa diubah, lalu disimpan ke D1.
-- Shift/Ctrl+klik memilih beberapa elemen; tombol panah menggeser 1px (Shift = 10px), dan posisinya ikut tersimpan.
+- Shift/Ctrl+klik memilih beberapa elemen; tombol panah menggeser 1px (Shift = 10px). Grip ⠿ menggeser bebas, handle ⤡ mengubah ukuran, dan panel mengatur lebar, tinggi, padding, margin, radius, serta garis/border.
 - Override disimpan per halaman dan langsung diterapkan ke semua pengunjung.
 - Teks menu navigasi disimpan terpisah di halaman `site-nav`.
 

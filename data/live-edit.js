@@ -358,7 +358,10 @@
     if (!el || !original) return;
     if (original.kind === 'img') el.setAttribute('src', original.value);
     else if (original.kind === 'href') el.setAttribute('href', original.value);
-    else if (original.kind === 'style') el.setAttribute('style', original.value);
+    else if (original.kind === 'style') {
+      el.setAttribute('style', original.value);
+      delete el.dataset.leStyleProps;
+    }
     else el.innerHTML = original.value;
   }
 
@@ -1270,7 +1273,7 @@
     .le-float-del { color: #b91c1c; border-color: #b91c1c; cursor: pointer; font-size: 15px; background: #fff; }
     @media (prefers-color-scheme: dark) {
       .le-float { background: #27272a; border-color: #e4e4e7; box-shadow: 2px 2px 0 #e4e4e7; }
-      .le-float-grip, .le-float-del { background: #3f3f46; color: #fafafa; border-color: #e4e4e7; }
+      .le-float-grip, .le-float-resize, .le-float-del { background: #3f3f46; color: #fafafa; border-color: #e4e4e7; }
       .le-float-del { color: #fca5a5; border-color: #fca5a5; background: #27272a; }
     }
     @media (prefers-color-scheme: dark) {
@@ -1363,7 +1366,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks untuk mengubah, klik gambar untuk mengganti, klik elemen lain untuk mengatur gaya. Shift/Ctrl+klik memilih beberapa elemen; tombol panah menggeser (Shift = 10px). Geser ⠿ untuk memindah urutan, klik kanan untuk menu atur.</p>
+        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik memilih beberapa. Panah menggeser 1px (Shift 10px), ⠿ geser bebas, ⤡ ubah ukuran. Atur lebar, padding, margin, radius, dan garis di panel. Klik kanan untuk urutan/duplikat.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
