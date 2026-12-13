@@ -1175,6 +1175,12 @@
       return card.kanji;
     }
 
+    // Ruby untuk tampilan galeri/tabel (kanji + bacaan).
+    function formatRuby(card) {
+      if (!card.kanji || card.kanji === card.kana) return card.kana;
+      return `<ruby>${card.kanji}<rt>${card.kana}</rt></ruby>`;
+    }
+
     // =========================================================================
     // LOGIKA FLASHCARD MODE
     // =========================================================================
