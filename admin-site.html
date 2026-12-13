@@ -137,7 +137,12 @@
         </div>
         <div class="field">
           <label for="sectionImage">URL gambar (opsional)</label>
-          <input id="sectionImage" type="url" placeholder="https://... atau assets/images/..." />
+          <input id="sectionImage" type="text" placeholder="https://... atau unggah gambar" />
+        </div>
+        <div class="row" style="margin:-4px 0 12px">
+          <label class="btn" for="sectionImageFile">Unggah gambar</label>
+          <input id="sectionImageFile" type="file" accept="image/*" hidden />
+          <span class="muted" style="font-size:11px">Dikompres otomatis, maks ±600 KB.</span>
         </div>
         <div class="row">
           <button class="btn primary" type="button" id="addSection">Tambah section</button>
@@ -153,7 +158,7 @@
     <section class="panel" id="panel-js" hidden>
       <div class="card">
         <h2>JS kustom</h2>
-        <div class="warn"><strong>Peringatan keamanan.</strong> JS ini berjalan untuk semua pengunjung. Siapa pun yang bisa masuk sebagai admin dapat menjalankan kode di browser pengunjung. Hanya tempel kode yang kamu tulis sendiri.</div>
+        <div class="warn"><strong>Peringatan keamanan.</strong> JS ini berjalan untuk semua pengunjung. Siapa pun yang bisa masuk sebagai admin dapat menjalankan kode di browser pengunjung. Hanya tempel kode yang kamu tulis sendiri, dan jangan menaruh kunci rahasia di sini.</div>
         <div class="grid2">
           <div class="field">
             <label for="jsTarget">Berlaku di</label>
@@ -489,6 +494,54 @@
         setStatus($('themeStatus'), 'Tema dihapus.', 'ok');
       } catch (err) { setStatus($('themeStatus'), err.message, 'error'); }
     });
+    async function compressImage(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error('Gambar tidak bisa dibaca.'));
+          image.src = url;
+        });
+        const maxSide = 1600;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        let width = Math.max(1, Math.round(img.width * scale));
+        let height = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        let quality = 0.86;
+        let out = '';
+        for (let attempt = 0; attempt < 7; attempt += 1) {
+          canvas.width = width;
+          canvas.height = height;
+          ctx.clearRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+          out = canvas.toDataURL('image/webp', quality);
+          if (out.length <= 600000) break;
+          quality -= 0.1;
+          width = Math.max(1, Math.round(width * 0.88));
+          height = Math.max(1, Math.round(height * 0.88));
+        }
+        if (out.length > 700000) throw new Error('Gambar masih terlalu besar setelah dikompres.');
+        return out;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    $('sectionImageFile').addEventListener('change', async () => {
+      const file = $('sectionImageFile').files && $('sectionImageFile').files[0];
+      $('sectionImageFile').value = '';
+      if (!file) return;
+      setStatus($('sectionStatus'), 'Memproses gambar…');
+      try {
+        $('sectionImage').value = await compressImage(file);
+        setStatus($('sectionStatus'), 'Gambar siap. Klik Tambah section.', 'ok');
+      } catch (err) {
+        setStatus($('sectionStatus'), err.message, 'error');
+      }
+    });
+
     $('themeFile').addEventListener('change', async () => {
       const file = $('themeFile').files && $('themeFile').files[0];
       $('themeFile').value = '';
