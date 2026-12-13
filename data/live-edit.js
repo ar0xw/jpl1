@@ -147,6 +147,10 @@
   ];
   const styleDefaults = new Map(); // key -> atribut style asli
   let styleDraft = new Map(); // key -> { el, original, baseline, props }
+  let historyStack = [];
+  let historyIndex = -1;
+  let historyTimer = null;
+  let restoringHistory = false;
 
   // =========================================================================
   // Util
@@ -255,6 +259,155 @@
       out[key] = { kind: 'style', value: JSON.stringify(draft.props) };
     });
     return out;
+  }
+
+  // =========================================================================
+  // Undo / redo sesi edit
+  // =========================================================================
+  function captureEditorState() {
+    const elements = [];
+    const parentOrders = new Map();
+    const list = [...document.querySelectorAll('[data-le-key], [data-le-style-key]')];
+    list.forEach((el) => {
+      const style = {};
+      STYLE_PROPS.forEach((prop) => {
+        if (el.style[prop]) style[prop] = el.style[prop];
+      });
+      const kind = el.dataset.leKind || '';
+      const scope = el.dataset.leScope || '';
+      elements.push({
+        el,
+        text: kind === 'text' && scope !== 'nav' ? el.innerHTML : null,
+        navText: scope === 'nav' ? el.textContent : null,
+        src: kind === 'img' ? el.getAttribute('src') || '' : null,
+        style,
+        display: el.style.display,
+        hidden: el.dataset.leHidden || '',
+        editable: el.getAttribute('contenteditable') || '',
+      });
+      const parent = el.parentElement;
+      if (parent && parent !== document.body && !parentOrders.has(parent)) {
+        parentOrders.set(parent, [...parent.children]);
+      }
+    });
+    document.querySelectorAll('[data-le-block]').forEach((el) => {
+      const parent = el.parentElement;
+      if (parent && parent !== document.body && !parentOrders.has(parent)) {
+        parentOrders.set(parent, [...parent.children]);
+      }
+    });
+    return {
+      elements,
+      parents: [...parentOrders.entries()],
+      moves: collectPageLayout().moves.slice(),
+      navTexts: navElements().map((el) => [el, el.textContent]),
+      navLayout: collectNavLayout(),
+    };
+  }
+
+  function restoreEditorState(state) {
+    if (!state) return;
+    restoringHistory = true;
+    try {
+      const inState = new Set(state.elements.map((entry) => entry.el));
+      styleDraft.forEach((draft) => {
+        if (!draft.el || !draft.el.isConnected || inState.has(draft.el)) return;
+        draft.el.setAttribute('style', draft.original);
+        draft.props = readStyleProps(draft.el);
+      });
+
+      state.elements.forEach((entry) => {
+        const el = entry.el;
+        if (!el || !el.isConnected) return;
+        if (entry.src != null) el.setAttribute('src', entry.src);
+        if (entry.text != null) el.innerHTML = entry.text;
+        if (entry.navText != null) el.textContent = entry.navText;
+        STYLE_PROPS.forEach((prop) => {
+          el.style[prop] = entry.style[prop] || '';
+        });
+        el.style.display = entry.display || '';
+        if (entry.hidden) el.dataset.leHidden = entry.hidden;
+        else delete el.dataset.leHidden;
+        if (entry.editable && editing) el.setAttribute('contenteditable', entry.editable);
+        const draftKey = el.dataset.leStyleKey;
+        if (draftKey && styleDraft.has(draftKey)) {
+          styleDraft.get(draftKey).props = readStyleProps(el);
+        }
+      });
+
+      state.parents.forEach(([parent, children]) => {
+        if (!parent || !parent.isConnected) return;
+        const valid = children.filter((child) => child && child.isConnected);
+        if (valid.length) parent.append(...valid);
+      });
+
+      pageMoveLog = state.moves.slice();
+      state.navTexts.forEach(([el, text]) => {
+        if (el && el.isConnected) el.textContent = text;
+      });
+      applyNavOrder(state.navLayout.order);
+      applyNavHidden(state.navLayout);
+      updatePageRestoreButton();
+      if (selectedEl && !selectedEl.isConnected) {
+        selectedEls.clear();
+        selectedEl = null;
+        renderSelectionPanel();
+      } else if (selectedEl) {
+        renderSelectionPanel();
+      }
+    } finally {
+      restoringHistory = false;
+    }
+  }
+
+  function updateHistoryButtons() {
+    if (!ui) return;
+    const canUndo = editing && historyIndex > 0;
+    const canRedo = editing && historyIndex >= 0 && historyIndex < historyStack.length - 1;
+    if (ui.undo) ui.undo.disabled = !canUndo;
+    if (ui.redo) ui.redo.disabled = !canRedo;
+  }
+
+  function resetEditorHistory() {
+    clearTimeout(historyTimer);
+    historyStack = [captureEditorState()];
+    historyIndex = 0;
+    updateHistoryButtons();
+  }
+
+  function commitEditorHistory() {
+    if (!editing || restoringHistory) return;
+    clearTimeout(historyTimer);
+    const snapshot = captureEditorState();
+    historyStack = historyStack.slice(0, historyIndex + 1);
+    historyStack.push(snapshot);
+    if (historyStack.length > 60) historyStack.shift();
+    historyIndex = historyStack.length - 1;
+    updateHistoryButtons();
+  }
+
+  function scheduleEditorHistory() {
+    if (!editing || restoringHistory) return;
+    clearTimeout(historyTimer);
+    historyTimer = setTimeout(commitEditorHistory, 350);
+  }
+
+  function undoEditor() {
+    if (!editing || historyIndex <= 0) return;
+    clearTimeout(historyTimer);
+    historyIndex -= 1;
+    restoreEditorState(historyStack[historyIndex]);
+    updateHistoryButtons();
+    setStatus('Undo. Klik Simpan untuk menerbitkan.');
+  }
+
+  function redoEditor() {
+    if (!editing || historyIndex >= historyStack.length - 1) return;
+    clearTimeout(historyTimer);
+    historyIndex += 1;
+    restoreEditorState(historyStack[historyIndex]);
+    updateHistoryButtons();
+    setStatus('Redo. Klik Simpan untuk menerbitkan.');
   }
 
   function cssEscape(value) {
@@ -1336,6 +1489,13 @@
     .le-head b { font-size: 14px; font-weight: 800; }
     .le-head small { display: block; font: 600 10px/1.2 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .05em; opacity: .65; }
     .le-x { width: 28px; height: 28px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff; font: 800 14px/1 sans-serif; cursor: pointer; }
+    .le-hist { display: flex; gap: 4px; margin-left: auto; margin-right: 6px; }
+    .le-hist button {
+      width: 28px; height: 28px; border: 1.5px solid #18181b; border-radius: 6px;
+      background: #fff; color: #18181b; font: 700 15px/1 sans-serif; cursor: pointer;
+    }
+    .le-hist button:hover { background: #f4f4f5; }
+    .le-hist button:disabled { opacity: .35; cursor: default; }
     .le-body {
       overflow-x: hidden; padding: 12px 14px; overflow-y: auto; display: grid; gap: 10px; }
     .le-body > * { min-width: 0; }
@@ -1512,6 +1672,10 @@
     panel.innerHTML = `
       <div class="le-head">
         <div><small>Mode admin</small><b>Edit Konten</b></div>
+        <div class="le-hist">
+          <button type="button" class="le-undo" title="Undo (Ctrl+Z)" aria-label="Undo">&#8630;</button>
+          <button type="button" class="le-redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">&#8631;</button>
+        </div>
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
@@ -1628,6 +1792,8 @@
       imgUrl: panel.querySelector('.le-img-url'),
       upload: panel.querySelector('.le-upload'),
       styleTools: panel.querySelector('.le-style-tools'),
+      undo: panel.querySelector('.le-undo'),
+      redo: panel.querySelector('.le-redo'),
       styleColor: panel.querySelector('.le-style-color'),
       styleBg: panel.querySelector('.le-style-bg'),
       styleSize: panel.querySelector('.le-style-size-input'),
@@ -1655,6 +1821,8 @@
 
     fab.addEventListener('click', enterEdit);
     panel.querySelector('[data-le="close"]').addEventListener('click', cancelEdit);
+    ui.undo.addEventListener('click', undoEditor);
+    ui.redo.addEventListener('click', redoEditor);
     ui.cancel.addEventListener('click', cancelEdit);
     ui.save.addEventListener('click', saveEdit);
     ui.reset.addEventListener('click', resetPage);
