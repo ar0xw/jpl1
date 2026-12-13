@@ -76,10 +76,29 @@
     return template.content;
   }
 
+  function ensureSectionStyle() {
+    if (document.getElementById('nihongoSiteSectionStyle')) return;
+    const style = document.createElement('style');
+    style.id = 'nihongoSiteSectionStyle';
+    style.textContent = `
+      .site-extra-section { width: 100%; margin: 20px auto; padding: 0 16px; box-sizing: border-box; }
+      .site-extra-section .site-section {
+        max-width: 1120px; margin: 0 auto; padding: 24px;
+        border: 1px solid var(--nb-border, #e3e6ef); border-radius: 12px;
+        background: var(--nb-surface, #fff); color: var(--nb-ink, #161b3b);
+      }
+      .site-extra-section .site-section h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.02em; }
+      .site-extra-section .site-section p { margin: 0 0 10px; line-height: 1.6; }
+      .site-extra-section .site-section img { max-width: 100%; height: auto; border-radius: 8px; }
+    `;
+    document.head.appendChild(style);
+  }
+
   function applySections(sections) {
     const main = document.querySelector('main');
     if (!main) return;
     document.querySelectorAll('[data-site-section]').forEach((el) => el.remove());
+    if (sections && sections.length) ensureSectionStyle();
     const top = [];
     const bottom = [];
     (sections || []).forEach((section) => {
