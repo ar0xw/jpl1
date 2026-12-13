@@ -1263,6 +1263,16 @@
       item('Ganti gambar', () => { selectElement(el); });
     }
 
+    const computed = getComputedStyle(el);
+    const hasBorder = ['Top', 'Right', 'Bottom', 'Left'].some((side) => parseFloat(computed[`border${side}Width`]) > 0);
+    if (hasBorder) {
+      item('Hapus garis samar', () => {
+        selectElement(el);
+        setStyleProp('borderWidth', '0px');
+        if (ui.borderW) ui.borderW.value = '0';
+        setStatus('Garis elemen dihapus. Klik Simpan untuk menerbitkan.');
+      });
+    }
     const block = pageDragTarget(el) || el;
     const parent = block.parentElement;
     const canUp = Boolean(parent && block.previousElementSibling);
@@ -1644,6 +1654,7 @@
       background: #fff; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer;
     }
     .le-quick button:hover { background: #f4f4f5; }
+    .le-quick .le-quick-line { grid-column: 1 / -1; }
     .le-style-tools { display: grid; gap: 8px; padding: 8px; border: 1.5px dashed #a1a1aa; border-radius: 6px; background: #fafafa; }
     .le-style-tools[hidden] { display: none; }
     .le-style-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1727,6 +1738,7 @@
           <button type="button" data-quick="up" title="Pindah ke atas">↑ Naik</button>
           <button type="button" data-quick="down" title="Pindah ke bawah">↓ Turun</button>
           <button type="button" data-quick="hide" title="Sembunyikan elemen">Sembunyikan</button>
+          <button type="button" data-quick="noline" class="le-quick-line" title="Hapus garis pada elemen ini" hidden>Hapus garis samar</button>
         </div>
         <button type="button" class="le-delete-el" hidden>Hapus elemen ini</button>
         <div class="le-style-tools" hidden>
@@ -1881,6 +1893,11 @@
         if (btn.dataset.quick === 'up') moveElementBy(selectedEl, -1);
         else if (btn.dataset.quick === 'down') moveElementBy(selectedEl, 1);
         else if (btn.dataset.quick === 'hide') deleteSelectedElement();
+        else if (btn.dataset.quick === 'noline') {
+          setStyleProp('borderWidth', '0px');
+          if (ui.borderW) ui.borderW.value = '0';
+          setStatus('Garis elemen dihapus. Klik Simpan untuk menerbitkan.');
+        }
       });
     });
     ui.float.querySelector('.le-float-grip').addEventListener('pointerdown', startPageDrag);
@@ -2341,7 +2358,15 @@
     ui.tag.textContent = count > 1 ? `${count} elemen` : kind === 'img' ? 'Gambar' : el.tagName.toLowerCase();
     ui.key.textContent = count > 1 ? 'Panah: geser · Shift: 10px' : el.dataset.leKey || styleKeyOf(el);
     if (ui.deleteEl) ui.deleteEl.hidden = el.dataset.leScope === 'nav';
-    if (ui.quick) ui.quick.hidden = el.dataset.leScope === 'nav';
+    if (ui.quick) {
+      ui.quick.hidden = el.dataset.leScope === 'nav';
+      const lineBtn = ui.quick.querySelector('[data-quick="noline"]');
+      if (lineBtn) {
+        const computed = getComputedStyle(el);
+        const hasBorder = ['Top', 'Right', 'Bottom', 'Left'].some((side) => parseFloat(computed[`border${side}Width`]) > 0);
+        lineBtn.hidden = !hasBorder;
+      }
+    }
     if (count === 1 && kind === 'img') {
       ui.imgTools.hidden = false;
       const src = el.getAttribute('src') || '';
