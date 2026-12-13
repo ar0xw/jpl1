@@ -983,6 +983,23 @@
       box-shadow: 2px 2px 0 #18181b;
     }
     .le-float[hidden] { display: none !important; }
+    .le-ctx {
+      position: fixed; z-index: 10002; min-width: 190px; max-width: 260px;
+      background: #fff; border: 1px solid #d4d4d8; border-radius: 8px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14); padding: 5px;
+      font: 500 12.5px/1.25 'Archivo', system-ui, sans-serif; color: #18181b;
+    }
+    .le-ctx[hidden] { display: none !important; }
+    .le-ctx button {
+      display: flex; width: 100%; align-items: center; gap: 8px;
+      padding: 8px 9px; border: 0; border-radius: 5px; background: none;
+      color: inherit; font: inherit; text-align: left; cursor: pointer;
+    }
+    .le-ctx button:hover { background: #f4f4f5; }
+    .le-ctx button.le-ctx-danger { color: #b91c1c; }
+    .le-ctx button[disabled] { opacity: .45; cursor: default; }
+    .le-ctx hr { border: 0; border-top: 1px solid #e4e4e7; margin: 4px 2px; }
+    .le-ctx .le-ctx-label { padding: 6px 9px 4px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #71717a; }
     .le-float-grip, .le-float-del {
       width: 21px; height: 21px; display: inline-flex; align-items: center; justify-content: center;
       border: 1.5px solid #18181b; border-radius: 4px; background: #f4f4f5; color: #18181b;
@@ -1104,7 +1121,13 @@
       '<span class="le-float-grip" title="Geser elemen" role="button" aria-label="Geser elemen">⠿</span>' +
       '<span class="le-float-del" title="Hapus elemen" role="button" aria-label="Hapus elemen">×</span>';
 
-    document.body.append(fab, panel, toastEl, floatEl);
+    const ctxEl = document.createElement('div');
+    ctxEl.className = 'le-ctx';
+    ctxEl.hidden = true;
+    ctxEl.setAttribute('role', 'menu');
+    ctxEl.setAttribute('aria-label', 'Menu elemen');
+
+    document.body.append(fab, panel, toastEl, floatEl, ctxEl);
 
     ui = {
       fab,
@@ -1125,6 +1148,7 @@
       restoreMenu: panel.querySelector('.le-restore-menu'),
       restorePage: panel.querySelector('.le-restore-page'),
       deleteEl: panel.querySelector('.le-delete-el'),
+      ctx: ctxEl,
     };
 
     fab.addEventListener('click', enterEdit);
