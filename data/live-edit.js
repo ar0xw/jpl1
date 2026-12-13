@@ -1596,10 +1596,15 @@
     document.querySelectorAll('[data-le-key]').forEach((el) => {
       el.removeAttribute('contenteditable');
       el.classList.remove('le-selected');
+      delete el.dataset.leStyleKey;
       if (el.dataset.leHidden === '1') return;
       delete el.dataset.leKey;
       delete el.dataset.leKind;
       delete el.dataset.leScope;
+    });
+    document.querySelectorAll('[data-le-style-key]').forEach((el) => {
+      el.classList.remove('le-selected');
+      delete el.dataset.leStyleKey;
     });
     selectedEl = null;
     if (ui) {
@@ -1614,15 +1619,85 @@
     }
   }
 
+  function toHexColor(value) {
+    const text = String(value || '');
+    const match = text.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i);
+    if (match) {
+      return `#${[1, 2, 3].map((i) => Number(match[i]).toString(16).padStart(2, '0')).join('')}`;
+    }
+    return /^#[0-9a-f]{6}$/i.test(text) ? text : '#ffffff';
+  }
+
+  function setStyleProp(prop, value, silent) {
+    if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
+    const draft = ensureStyleDraft(selectedEl);
+    if (value) draft.props[prop] = String(value);
+    else delete draft.props[prop];
+    selectedEl.style[prop] = value ? String(value) : '';
+    if (!silent) {
+      syncStyleState();
+      setStatus('Gaya elemen diperbarui. Klik Simpan untuk menerbitkan.');
+    }
+  }
+
+  function toggleStyleProp(kind) {
+    if (!selectedEl) return;
+    const computed = getComputedStyle(selectedEl);
+    const draft = styleDraft.get(styleKeyOf(selectedEl));
+    const props = draft ? draft.props : {};
+    if (kind === 'bold') {
+      const weight = parseInt(props.fontWeight || computed.fontWeight, 10) || 400;
+      setStyleProp('fontWeight', weight >= 600 ? '400' : '700');
+    } else if (kind === 'italic') {
+      setStyleProp('fontStyle', (props.fontStyle || computed.fontStyle) === 'italic' ? 'normal' : 'italic');
+    } else if (kind === 'underline') {
+      const line = String(props.textDecoration || computed.textDecorationLine || '');
+      setStyleProp('textDecoration', line.includes('underline') ? 'none' : 'underline');
+    }
+  }
+
+  function syncStyleState() {
+    if (!ui || !selectedEl) return;
+    const computed = getComputedStyle(selectedEl);
+    const draft = styleDraft.get(styleKeyOf(selectedEl));
+    const props = draft ? draft.props : {};
+    const align = String(props.textAlign || computed.textAlign || '')
+      .replace('start', 'left')
+      .replace('end', 'right');
+    ui.styleAlign.querySelectorAll('[data-style-align]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.styleAlign === align));
+    });
+    const weight = parseInt(props.fontWeight || computed.fontWeight, 10) || 400;
+    const italic = (props.fontStyle || computed.fontStyle) === 'italic';
+    const underline = String(props.textDecoration || computed.textDecorationLine || '').includes('underline');
+    const toggles = { bold: weight >= 600, italic, underline };
+    ui.styleTools.querySelectorAll('[data-style-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(Boolean(toggles[btn.dataset.styleToggle])));
+    });
+  }
+
+  function syncStyleControls(el) {
+    if (!ui || !el) return;
+    const computed = getComputedStyle(el);
+    const draft = styleDraft.get(styleKeyOf(el));
+    const props = draft ? draft.props : {};
+    ui.styleColor.value = toHexColor(props.color || computed.color);
+    ui.styleBg.value = toHexColor(props.backgroundColor || computed.backgroundColor);
+    const size = Math.round(parseFloat(props.fontSize || computed.fontSize) || 16);
+    ui.styleSize.value = String(Math.min(72, Math.max(10, size)));
+    ui.styleSizeOut.value = `${size}px`;
+    syncStyleState();
+  }
+
   function selectElement(el) {
     if (!el) return;
     if (selectedEl && selectedEl !== el) selectedEl.classList.remove('le-selected');
     selectedEl = el;
     el.classList.add('le-selected');
-    const kind = el.dataset.leKind || 'text';
+    const kind = el.dataset.leKind || 'block';
     ui.selected.hidden = false;
     ui.tag.textContent = kind === 'img' ? 'Gambar' : el.tagName.toLowerCase();
-    ui.key.textContent = el.dataset.leKey || '';
+    ui.key.textContent = el.dataset.leKey || styleKeyOf(el);
     if (ui.deleteEl) ui.deleteEl.hidden = el.dataset.leScope === 'nav';
     if (kind === 'img') {
       ui.imgTools.hidden = false;
@@ -1631,6 +1706,10 @@
     } else {
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
+    }
+    if (ui.styleTools) {
+      ui.styleTools.hidden = el.dataset.leScope === 'nav';
+      if (!ui.styleTools.hidden) syncStyleControls(el);
     }
     showFloatTools(el);
   }
