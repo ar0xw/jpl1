@@ -2527,12 +2527,18 @@
     window.addEventListener(
       'scroll',
       () => {
-        if (editing) repositionFloatTools();
+        if (editing) {
+          repositionFloatTools();
+          updateResizeHandles();
+        }
       },
       true
     );
     window.addEventListener('resize', () => {
-      if (editing) repositionFloatTools();
+      if (editing) {
+        repositionFloatTools();
+        updateResizeHandles();
+      }
     });
   }
 
