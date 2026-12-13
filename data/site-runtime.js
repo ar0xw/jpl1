@@ -36,6 +36,54 @@
     } catch {}
   }
 
+  function tokenColor(value, fallback) {
+    return /^#[0-9a-f]{6}$/i.test(String(value || '')) ? value : fallback;
+  }
+
+  function applyTokens(tokens) {
+    const head = document.head;
+    let style = document.getElementById('nihongoSiteTokens');
+    if (!tokens) {
+      if (style) style.remove();
+      return;
+    }
+    if (!style) {
+      style = document.createElement('style');
+      style.id = 'nihongoSiteTokens';
+      const themeStyle = document.getElementById('nihongoSiteTheme');
+      if (themeStyle && themeStyle.parentNode === head) head.insertBefore(style, themeStyle);
+      else head.appendChild(style);
+    }
+    const t = tokens;
+    const bg = tokenColor(t.bg, '#ffffff');
+    const surface = tokenColor(t.surface, '#f5f5f5');
+    const ink = tokenColor(t.ink, '#161b3b');
+    const muted = tokenColor(t.muted, '#4b5563');
+    const accent = tokenColor(t.accent, '#17dfa5');
+    const action = tokenColor(t.action, '#315dc7');
+    const border = tokenColor(t.border, '#e3e6ef');
+    const radius = Math.max(0, Math.min(32, Number(t.radius) || 12));
+    const font = ['Geist', 'Plus Jakarta Sans', 'Noto Sans JP', 'system-ui'].includes(t.font) ? t.font : 'Geist';
+    style.textContent = `
+      :root {
+        --nb-bg: ${bg}; --nb-surface: ${surface}; --nb-surface-alt: ${surface};
+        --nb-ink: ${ink}; --nb-muted: ${muted}; --nb-border: ${border};
+        --nb-blue: ${action}; --nb-accent-text: ${action}; --nb-blue-ink: ${action}; --nb-blue-soft: ${surface};
+        --nb-mint: ${accent}; --nb-mint-ink: ${ink};
+        --nb-yellow: ${accent}; --nb-yellow-soft: ${surface}; --nb-yellow-ink: ${ink};
+        --p-bg: ${bg}; --p-surface: ${surface}; --p-card: ${surface};
+        --p-ink: ${ink}; --p-muted: ${muted}; --p-border: ${border};
+        --p-accent: ${accent}; --p-accent-ink: ${ink};
+        --p-action: ${action}; --p-action-ink: #ffffff;
+        --r-sm: ${Math.round(radius * 0.66)}px; --r-md: ${radius}px;
+        --r-lg: ${Math.round(radius * 1.5)}px; --r-btn: ${radius}px;
+        --font-display: "${font}", system-ui, sans-serif;
+        --font-text: "${font}", system-ui, sans-serif;
+      }
+      body { font-family: var(--font-text); }
+    `;
+  }
+
   function applyTheme(css) {
     let style = document.getElementById('nihongoSiteTheme');
     if (!css) {
@@ -90,6 +138,33 @@
       .site-extra-section .site-section h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.02em; }
       .site-extra-section .site-section p { margin: 0 0 10px; line-height: 1.6; }
       .site-extra-section .site-section img { max-width: 100%; height: auto; border-radius: 8px; }
+      .site-extra-section .site-section--hero,
+      .site-extra-section .site-section--split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+      .site-extra-section .site-section--hero h2 { font-size: 34px; line-height: 1.1; }
+      .site-extra-section .site-copy h2 { margin: 0 0 10px; }
+      .site-extra-section .site-copy p:last-of-type { margin-bottom: 16px; }
+      .site-extra-section .site-btn {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 42px;
+        padding: 0 16px; border-radius: var(--r-btn, 8px);
+        background: var(--nb-blue, #315dc7); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px;
+      }
+      .site-extra-section .site-section--cta { text-align: center; }
+      .site-extra-section .site-section--cta .site-btn { margin-top: 6px; }
+      .site-extra-section .site-faq { display: grid; gap: 8px; margin-top: 12px; }
+      .site-extra-section .site-faq details { border: 1px solid var(--nb-border, #e3e6ef); border-radius: 8px; padding: 10px 12px; }
+      .site-extra-section .site-faq summary { cursor: pointer; font-weight: 600; }
+      .site-extra-section .site-faq p { margin: 8px 0 0; color: var(--nb-muted, #4b5563); }
+      .site-extra-section .site-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+      .site-extra-section .site-card { border: 1px solid var(--nb-border, #e3e6ef); border-radius: 10px; padding: 14px; background: var(--nb-bg, #fff); }
+      .site-extra-section .site-card b { display: block; margin-bottom: 4px; }
+      .site-extra-section .site-card p { margin: 0; color: var(--nb-muted, #4b5563); }
+      .site-extra-section .site-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 12px; }
+      .site-extra-section .site-stat strong { display: block; font-size: 30px; line-height: 1.1; }
+      .site-extra-section .site-stat span { color: var(--nb-muted, #4b5563); font-size: 13px; }
+      @media (max-width: 720px) {
+        .site-extra-section .site-section--hero,
+        .site-extra-section .site-section--split { grid-template-columns: minmax(0, 1fr); }
+      }
     `;
     document.head.appendChild(style);
   }
@@ -101,7 +176,10 @@
     if (sections && sections.length) ensureSectionStyle();
     const top = [];
     const bottom = [];
-    (sections || []).forEach((section) => {
+    (sections || [])
+      .slice()
+      .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || String(a.id || '').localeCompare(String(b.id || '')))
+      .forEach((section) => {
       if (!section || !section.html) return;
       if (section.page !== '*' && section.page !== PAGE_KEY) return;
       if (section.enabled === false) return;
@@ -129,12 +207,14 @@
   }
 
   function applyAssets(assets) {
+    applyTokens(assets.tokens || null);
     applyTheme(assets.theme || '');
     applySections(assets.sections || []);
     runScripts(assets.js || []);
   }
 
   const cached = readCache();
+  if (cached && cached.tokens) applyTokens(cached.tokens);
   if (cached && cached.theme) applyTheme(cached.theme);
 
   function start() {
@@ -143,11 +223,14 @@
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!data || !data.overrides) return;
-        const assets = { theme: '', sections: [], js: [] };
+        const assets = { theme: '', tokens: null, sections: [], js: [] };
         Object.entries(data.overrides).forEach(([key, entry]) => {
           const value = entry && typeof entry.value === 'string' ? entry.value : '';
           if (key === 'theme') assets.theme = value;
-          else if (key.startsWith('section:')) {
+          else if (key === 'theme:tokens') {
+            const tokens = parseJson(value);
+            if (tokens) assets.tokens = tokens;
+          } else if (key.startsWith('section:')) {
             const section = parseJson(value);
             if (section) assets.sections.push(section);
           } else if (key.startsWith('js:')) {

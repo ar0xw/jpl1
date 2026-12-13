@@ -659,6 +659,9 @@
       const data = await api(`/api/content?page=${SITE_PAGE}`);
       state.overrides = data.overrides || {};
       $('themeCss').value = state.overrides.theme ? state.overrides.theme.value : '';
+      let tokens = null;
+      try { tokens = JSON.parse((state.overrides['theme:tokens'] || {}).value || 'null'); } catch {}
+      fillTokens(tokens);
       renderSections();
     }
 
@@ -676,6 +679,7 @@
       gate.hidden = true;
       app.hidden = false;
       renderPageSelects();
+      renderPresets();
       try {
         await loadAssets();
       } catch (err) {
@@ -733,6 +737,27 @@
         setStatus($('themeStatus'), 'Tema dihapus.', 'ok');
       } catch (err) { setStatus($('themeStatus'), err.message, 'error'); }
     });
+    ['tokBg', 'tokSurface', 'tokInk', 'tokMuted', 'tokAccent', 'tokAction', 'tokBorder', 'tokRadius', 'tokFont']
+      .forEach((id) => {
+        const el = $(id);
+        el.addEventListener('input', renderTokenPreview);
+        el.addEventListener('change', renderTokenPreview);
+      });
+    $('saveTokens').addEventListener('click', async () => {
+      const tokens = tokensFromForm();
+      setStatus($('tokenStatus'), 'Menyimpan…');
+      try {
+        const value = JSON.stringify(tokens);
+        await saveOverrides({ 'theme:tokens': { kind: 'text', value } });
+        state.overrides['theme:tokens'] = { kind: 'text', value };
+        setStatus($('tokenStatus'), 'Token disimpan. Muat ulang halaman untuk melihat hasilnya.', 'ok');
+      } catch (err) { setStatus($('tokenStatus'), err.message, 'error'); }
+    });
+    $('resetTokens').addEventListener('click', () => {
+      fillTokens(DEFAULT_TOKENS);
+      setStatus($('tokenStatus'), 'Token bawaan dimuat. Klik Simpan token untuk menerapkan.');
+    });
+
     async function compressImage(file) {
       const url = URL.createObjectURL(file);
       try {
