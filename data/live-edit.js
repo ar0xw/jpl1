@@ -1798,7 +1798,7 @@
     panel.hidden = true;
     panel.setAttribute('aria-label', 'Panel edit konten');
     panel.innerHTML = `
-      <div class="le-head">
+      <div class="le-head" title="Tarik untuk menggeser panel · klik dua kali untuk reset posisi">
         <span class="le-head-grip" aria-hidden="true">⠿</span>
         <div><small>Mode admin</small><b>Edit Konten</b></div>
         <div class="le-hist">
@@ -1808,7 +1808,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik pilih beberapa. Panah / ✥ geser, ⤡ ubah ukuran, ⠿ urutan, × hapus.</p>
+        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik pilih beberapa. Panah / ✥ geser, ⤡ ubah ukuran, ⠿ urutan, × hapus. Panel bisa digeser dari header (⠿), klik dua kali header untuk reset.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
