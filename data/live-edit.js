@@ -739,9 +739,94 @@
     document.addEventListener('pointercancel', endPageDrag, { once: true });
   }
 
-  function pageDragTarget() {
-    if (!selectedEl || selectedEl.dataset.leScope === 'nav') return null;
-    return selectedEl.closest('[data-le-block], [data-le-drag-block], article, .card, .hcard, .nb-card, .nb-card-sm, li, tr, .row') || selectedEl;
+  function pageDragTarget(el = selectedEl) {
+    if (!el || el.dataset.leScope === 'nav') return null;
+    return el.closest('[data-le-block], [data-le-drag-block], article, .card, .hcard, .nb-card, .nb-card-sm, li, tr, .row') || el;
+  }
+
+  function closeContextMenu() {
+    if (!ui || !ui.ctx) return;
+    ui.ctx.hidden = true;
+    ui.ctx.innerHTML = '';
+  }
+
+  function openContextMenu(x, y, el) {
+    if (!ui || !ui.ctx || !el) return;
+    const ctx = ui.ctx;
+    ctx.innerHTML = '';
+
+    const label = document.createElement('div');
+    label.className = 'le-ctx-label';
+    label.textContent = 'Atur elemen';
+    ctx.appendChild(label);
+
+    const item = (text, action, opts) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = text;
+      if (opts && opts.danger) b.classList.add('le-ctx-danger');
+      if (opts && opts.disabled) b.disabled = true;
+      b.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        closeContextMenu();
+        action();
+      });
+      ctx.appendChild(b);
+      return b;
+    };
+    const sep = () => ctx.appendChild(document.createElement('hr'));
+
+    if (el.dataset.leKind === 'text') {
+      item('Edit teks', () => { selectElement(el); el.focus(); });
+    }
+    if (el.dataset.leKind === 'img') {
+      item('Ganti gambar', () => { selectElement(el); });
+    }
+
+    const block = pageDragTarget(el) || el;
+    const parent = block.parentElement;
+    const canUp = Boolean(parent && block.previousElementSibling);
+    const canDown = Boolean(parent && block.nextElementSibling);
+    sep();
+    item('Pindah ke atas', () => moveElementBy(el, -1), { disabled: !canUp });
+    item('Pindah ke bawah', () => moveElementBy(el, 1), { disabled: !canDown });
+
+    sep();
+    item('Sembunyikan elemen', () => { selectElement(el); deleteSelectedElement(); }, { danger: true });
+    const hasHidden = document.querySelectorAll('[data-le-hidden="1"]').length > 0;
+    item('Tampilkan elemen tersembunyi', () => restorePageHidden(), { disabled: !hasHidden });
+
+    sep();
+    item('Tutup menu', () => {});
+
+    ctx.hidden = false;
+    ctx.style.left = '0px';
+    ctx.style.top = '0px';
+    const rect = ctx.getBoundingClientRect();
+    const left = Math.max(8, Math.min(x, window.innerWidth - rect.width - 8));
+    const top = Math.max(8, Math.min(y, window.innerHeight - rect.height - 8));
+    ctx.style.left = `${left}px`;
+    ctx.style.top = `${top}px`;
+  }
+
+  function moveElementBy(el, dir) {
+    const block = pageDragTarget(el);
+    if (!block) return;
+    const parent = block.parentElement;
+    if (!parent) return;
+    const sibling = dir < 0 ? block.previousElementSibling : block.nextElementSibling;
+    if (!sibling) return;
+    if (dir < 0) parent.insertBefore(block, sibling);
+    else parent.insertBefore(sibling, block);
+
+    const key = moveKey(block);
+    const next = block.nextElementSibling;
+    const beforeKey = next ? moveKey(next) : '';
+    pageMoveLog = pageMoveLog.filter((move) => move.key !== key);
+    pageMoveLog.push({ key, before: beforeKey });
+    setStatus(dir < 0 ? 'Elemen dipindah ke atas. Klik Simpan.' : 'Elemen dipindah ke bawah. Klik Simpan.');
+    if (selectedEl) showFloatTools(selectedEl);
   }
 
   function onPageDragMove(event) {
@@ -1170,6 +1255,27 @@
       event.preventDefault();
       event.stopPropagation();
     });
+
+    document.addEventListener('contextmenu', (event) => {
+      if (!editing) return;
+      if (event.target.closest('.le-panel,.le-fab,.le-float,.le-ctx,.le-toast')) return;
+      const el = event.target.closest('[data-le-kind]');
+      if (!el) return;
+      event.preventDefault();
+      selectElement(el);
+      openContextMenu(event.clientX, event.clientY, el);
+    });
+    document.addEventListener('click', (event) => {
+      if (ui && ui.ctx && !ui.ctx.hidden && !event.target.closest('.le-ctx')) closeContextMenu();
+    }, true);
+    window.addEventListener('scroll', closeContextMenu, true);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && ui && ui.ctx && !ui.ctx.hidden) {
+        event.preventDefault();
+        event.stopPropagation();
+        closeContextMenu();
+      }
+    }, true);
     ui.imgUrl.addEventListener('input', () => {
       if (!selectedEl || selectedEl.dataset.leKind !== 'img') return;
       clearTimeout(ui.imgUrl._timer);
