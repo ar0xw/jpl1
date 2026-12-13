@@ -151,6 +151,7 @@
   let historyIndex = -1;
   let historyTimer = null;
   let restoringHistory = false;
+  const deletedElements = new Map();
 
   // =========================================================================
   // Util
@@ -333,6 +334,13 @@
         if (draftKey && styleDraft.has(draftKey)) {
           styleDraft.get(draftKey).props = readStyleProps(el);
         }
+      });
+
+      deletedElements.forEach((original, el) => {
+        if (!el || !el.isConnected || inState.has(el)) return;
+        el.style.display = original.display || '';
+        if (original.hidden) el.dataset.leHidden = original.hidden;
+        else delete el.dataset.leHidden;
       });
 
       state.parents.forEach(([parent, children]) => {
@@ -2087,6 +2095,7 @@
     editing = true;
     editOriginals.clear();
     styleDraft.clear();
+    deletedElements.clear();
     selectedEls.clear();
     selectedEl = null;
     document.body.classList.add('le-editing');
@@ -2185,6 +2194,7 @@
     selectedEl = null;
     historyStack = [];
     historyIndex = -1;
+    deletedElements.clear();
     clearTimeout(historyTimer);
     updateHistoryButtons();
     if (ui) {
@@ -2373,6 +2383,9 @@
     const targets = [...selectedEls].filter((el) => el.dataset.leScope !== 'nav');
     targets.forEach((el) => {
       if (!el.dataset.leKey) el.dataset.leKey = cssPath(el);
+      if (!deletedElements.has(el)) {
+        deletedElements.set(el, { display: el.style.display, hidden: el.dataset.leHidden || '' });
+      }
       el.removeAttribute('contenteditable');
       el.style.display = 'none';
       el.dataset.leHidden = '1';
