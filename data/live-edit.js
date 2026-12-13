@@ -132,6 +132,18 @@
     'fontStyle',
     'textDecoration',
     'translate',
+    'width',
+    'height',
+    'minHeight',
+    'paddingTop',
+    'paddingRight',
+    'paddingBottom',
+    'paddingLeft',
+    'borderRadius',
+    'borderWidth',
+    'borderStyle',
+    'borderColor',
+    'opacity',
   ];
   const styleDefaults = new Map(); // key -> atribut style asli
   let styleDraft = new Map(); // key -> { el, original, baseline, props }
@@ -1300,6 +1312,25 @@
           <label class="le-style-size">Ukuran huruf
             <span class="le-style-row"><input type="range" class="le-style-size-input" min="10" max="72" step="1" /><output class="le-style-size-out"></output></span>
           </label>
+          <div class="le-style-row">
+            <label>Lebar <input type="text" class="le-style-w" placeholder="auto" /></label>
+            <label>Tinggi <input type="text" class="le-style-h" placeholder="auto" /></label>
+          </div>
+          <div class="le-style-row le-style-pads">
+            <label>Pad atas <input type="number" class="le-style-pt" min="0" max="240" step="1" placeholder="0" /></label>
+            <label>Pad kanan <input type="number" class="le-style-pr" min="0" max="240" step="1" placeholder="0" /></label>
+            <label>Pad bawah <input type="number" class="le-style-pb" min="0" max="240" step="1" placeholder="0" /></label>
+            <label>Pad kiri <input type="number" class="le-style-pl" min="0" max="240" step="1" placeholder="0" /></label>
+          </div>
+          <div class="le-style-row">
+            <label>Radius <input type="range" class="le-style-radius" min="0" max="48" step="1" /></label>
+            <label>Opasitas <input type="range" class="le-style-opacity" min="0" max="100" step="1" /></label>
+          </div>
+          <div class="le-style-row">
+            <label>Garis <input type="number" class="le-style-bw" min="0" max="12" step="1" placeholder="0" /></label>
+            <label>Warna garis <input type="color" class="le-style-bc" /></label>
+            <button type="button" class="le-style-noborder" title="Hapus garis">Tanpa garis</button>
+          </div>
           <div class="le-row le-style-align">
             <button type="button" data-style-align="left" title="Rata kiri">Kiri</button>
             <button type="button" data-style-align="center" title="Rata tengah">Tengah</button>
@@ -1669,12 +1700,16 @@
     return /^#[0-9a-f]{6}$/i.test(text) ? text : '#ffffff';
   }
 
-  function setStyleProp(prop, value, silent) {
-    if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
-    const draft = ensureStyleDraft(selectedEl);
+  function applyDraftStyle(el, prop, value) {
+    const draft = ensureStyleDraft(el);
     if (value) draft.props[prop] = String(value);
     else delete draft.props[prop];
-    selectedEl.style[prop] = value ? String(value) : '';
+    el.style[prop] = value ? String(value) : '';
+  }
+
+  function setStyleProp(prop, value, silent) {
+    if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
+    applyDraftStyle(selectedEl, prop, value);
     if (!silent) {
       syncStyleState();
       setStatus('Gaya elemen diperbarui. Klik Simpan untuk menerbitkan.');
