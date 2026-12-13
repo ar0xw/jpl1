@@ -15,3 +15,8 @@ CREATE TABLE IF NOT EXISTS content_overrides (
   updated_at INTEGER NOT NULL,
   PRIMARY KEY (page, el_key)
 );
+
+CREATE TABLE IF NOT EXISTS admin_roles (
+  email TEXT PRIMARY KEY,
+  updated_at INTEGER NOT NULL
+);

@@ -490,6 +490,49 @@ async function handleApi(request, env, url, origin) {
     return json({ ok: true, page, saved, removed, by: session.email }, 200, origin);
   }
 
+  if (method === 'GET' && path === '/api/admin/users') {
+    await requireAdmin(env, request);
+    await ensureAdminSchema(env);
+    const users = await env.DB.prepare(
+      'SELECT email, name, picture, updated_at FROM users ORDER BY updated_at DESC LIMIT 200'
+    ).all();
+    const roles = await env.DB.prepare('SELECT email, updated_at FROM admin_roles ORDER BY email').all();
+    return json(
+      {
+        users: users.results || [],
+        admins: (roles.results || []).map((row) => row.email),
+        envAdmins: adminEmails(env),
+      },
+      200,
+      origin
+    );
+  }
+
+  if (method === 'POST' && path === '/api/admin/users') {
+    const session = await requireAdmin(env, request);
+    await ensureAdminSchema(env);
+    const body = await readJson(request);
+    const email = String(body.email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new HttpError(400, 'Email tidak valid.');
+    }
+    const makeAdmin = body.admin !== false;
+    if (!makeAdmin && isAdminEmail(env, email)) {
+      throw new HttpError(400, 'Admin bawaan tidak bisa dicabut.');
+    }
+    if (makeAdmin) {
+      await env.DB.prepare(
+        `INSERT INTO admin_roles (email, updated_at) VALUES (?, ?)
+         ON CONFLICT(email) DO UPDATE SET updated_at = excluded.updated_at`
+      )
+        .bind(email, Date.now())
+        .run();
+    } else {
+      await env.DB.prepare('DELETE FROM admin_roles WHERE email = ?').bind(email).run();
+    }
+    return json({ ok: true, email, admin: makeAdmin, by: session.email }, 200, origin);
+  }
+
   if (method === 'POST' && (path === '/api/progress' || path === '/api/sync')) {
     const session = await requireUser(env, request);
     const body = await readJson(request);
