@@ -1497,6 +1497,12 @@
     }
     if (token === lastToken) {
       if (ui) ui.fab.hidden = !adminUser || IS_ADMIN_EMBED;
+      if (editing && ui) {
+        document.body.classList.add('le-editing');
+        if (!ui.panel.isConnected) {
+          document.body.append(ui.fab, ui.panel, ui.toast, ui.float, ui.resizeLayer, ui.ctx);
+        }
+      }
       if (adminUser) mountAdminMenuEntry();
       return;
     }
@@ -2789,6 +2795,7 @@
       const img = event.target.closest('img[data-le-kind="img"]');
       if (img) {
         event.preventDefault();
+        event.stopPropagation();
         selectElement(img, additive);
         return;
       }
@@ -2797,6 +2804,7 @@
       const text = event.target.closest('[data-le-kind="text"]');
       if (text) {
         if (event.target.closest('a,button')) event.preventDefault();
+        event.stopPropagation();
         selectElement(text, additive);
         if (!additive) {
           try {
@@ -2820,6 +2828,7 @@
       if (target === document.body || target === document.documentElement) return;
       if (isSkippedEl(target)) return;
       event.preventDefault();
+      event.stopPropagation();
       selectElement(target, additive);
     },
     true
@@ -2840,6 +2849,13 @@
   document.addEventListener('keydown', (event) => {
     if (!editing) return;
     if (event.key === 'Escape') {
+      if (event.target instanceof Element && event.target.closest('.le-panel')) return;
+      const active = document.activeElement;
+      if (active && active !== document.body && (active.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName))) {
+        event.preventDefault();
+        active.blur();
+        return;
+      }
       event.preventDefault();
       cancelEdit();
     } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
