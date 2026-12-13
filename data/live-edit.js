@@ -1496,7 +1496,7 @@
       return;
     }
     if (token === lastToken) {
-      if (ui) ui.fab.hidden = !adminUser || IS_ADMIN_EMBED;
+      if (ui) ui.fab.hidden = true;
       if (editing && ui) {
         document.body.classList.add('le-editing');
         if (!ui.panel.isConnected) {
@@ -1515,7 +1515,7 @@
       const data = await res.json();
       lastToken = token;
       adminUser = data && data.canEdit ? data.user || {} : null;
-      if (ui) ui.fab.hidden = !adminUser || IS_ADMIN_EMBED;
+      if (ui) ui.fab.hidden = true;
       if (adminUser) mountAdminMenuEntry();
       else unmountAdminMenuEntry();
     } catch {}
@@ -1523,62 +1523,31 @@
 
   function mountAdminMenuEntry() {
     if (!adminUser) return;
+    // Mode edit hanya lewat panel admin; di halaman publik cuma tautan ke panel.
     document.querySelectorAll('#navBurgerPanel').forEach((panel) => {
-      if (panel.querySelector('[data-le-menu-edit]')) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.dataset.leMenuEdit = '1';
-      btn.title = 'Masuk mode edit konten (khusus admin)';
-      btn.style.cssText = [
+      panel.querySelectorAll('[data-le-menu-edit]').forEach((el) => el.remove());
+      if (panel.querySelector('[data-le-menu-admin]')) return;
+      const link = document.createElement('a');
+      link.href = 'admin.html';
+      link.dataset.leMenuAdmin = '1';
+      link.textContent = 'Panel admin';
+      link.style.cssText = [
         'display:flex',
         'width:100%',
         'align-items:center',
-        'justify-content:space-between',
-        'gap:8px',
+        'justify-content:center',
+        'gap:6px',
         'padding:8px 10px',
-        'border:1.5px solid var(--nb-border, #18181b)',
+        'border:1px solid var(--nb-border, #18181b)',
         'border-radius:6px',
         'background:var(--nb-blue, #2563eb)',
         'color:#fff',
-        "font:800 12px/1.2 'Archivo', system-ui, sans-serif",
-        'cursor:pointer',
-        'text-align:left',
-        'box-shadow:2px 2px 0 var(--nb-shadow, #18181b)',
+        'font:700 12px/1.2 Geist, system-ui, sans-serif',
+        'text-decoration:none',
       ].join(';');
-      btn.innerHTML =
-        '<span style="display:inline-flex;align-items:center;gap:6px;">' +
-        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
-        '<span>Edit konten</span></span>' +
-        '<span style="font:700 10px/1 \'JetBrains Mono\',monospace;opacity:.8;">ADMIN</span>';
-      btn.addEventListener('click', () => {
-        if (typeof window.toggleNavBurger === 'function') window.toggleNavBurger(false);
-        enterEdit();
-      });
       const progress = panel.querySelector('#navProgressLink');
-      if (progress && progress.parentElement === panel) panel.insertBefore(btn, progress);
-      else panel.appendChild(btn);
-
-      if (!panel.querySelector('[data-le-menu-admin]')) {
-        const link = document.createElement('a');
-        link.href = 'admin.html';
-        link.dataset.leMenuAdmin = '1';
-        link.textContent = 'Panel admin';
-        link.style.cssText = [
-          'display:flex',
-          'width:100%',
-          'align-items:center',
-          'justify-content:center',
-          'gap:6px',
-          'padding:8px 10px',
-          'border:1px solid var(--nb-border, #18181b)',
-          'border-radius:6px',
-          'background:var(--nb-surface, #fff)',
-          'color:var(--nb-ink, #18181b)',
-          'font:700 12px/1.2 Geist, system-ui, sans-serif',
-          'text-decoration:none',
-        ].join(';');
-        btn.after(link);
-      }
+      if (progress && progress.parentElement === panel) panel.insertBefore(link, progress);
+      else panel.appendChild(link);
     });
   }
 
@@ -2319,7 +2288,7 @@
     updateHistoryButtons();
     if (ui) {
       ui.panel.hidden = true;
-      ui.fab.hidden = !adminUser || IS_ADMIN_EMBED;
+      ui.fab.hidden = true;
       ui.selected.hidden = true;
       ui.deleteEl.hidden = true;
       ui.imgTools.hidden = true;
