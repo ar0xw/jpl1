@@ -1376,7 +1376,7 @@
       if (!editing) return;
       if (event.target.closest('.le-panel,.le-fab,.le-float,.le-ctx,.le-toast')) return;
       const target = event.target instanceof Element ? event.target : null;
-      const el = target ? target.closest('[data-le-kind]') || (!target.closest(SKIP_SELECTOR) ? target : null) : null;
+      const el = target ? target.closest('[data-le-kind]') || (!isSkippedEl(target) ? target : null) : null;
       if (!el) return;
       event.preventDefault();
       selectElement(el);
@@ -1432,8 +1432,15 @@
   // =========================================================================
   // Mode edit
   // =========================================================================
+  function isSkippedEl(el) {
+    // Daerah yang diberi data-le-editable tetap bisa diedit walau punya class no-print
+    // (mis. panel kontrol cetak di print-kana).
+    if (el.closest('[data-le-editable]')) return false;
+    return Boolean(el.closest(SKIP_SELECTOR));
+  }
+
   function isBlockedText(el) {
-    if (el.closest(SKIP_SELECTOR)) return true;
+    if (isSkippedEl(el)) return true;
     if (!el.textContent.trim()) return true;
     if (!el.getClientRects().length) return true;
     if (el.querySelector(BLOCKING_DESCENDANTS)) return true;
@@ -1462,7 +1469,7 @@
 
   function collectImageTargets() {
     return [...document.images].filter((img) => {
-      if (img.closest(SKIP_SELECTOR)) return false;
+      if (isSkippedEl(img)) return false;
       if (img.width < 48 || img.height < 48) return false;
       const src = img.getAttribute('src') || '';
       if (!src || src.startsWith('data:image/svg')) return false;
@@ -2024,7 +2031,7 @@
       if (!target) return;
       if (target.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast')) return;
       if (target === document.body || target === document.documentElement) return;
-      if (target.closest(SKIP_SELECTOR)) return;
+      if (isSkippedEl(target)) return;
       event.preventDefault();
       selectElement(target);
     },
