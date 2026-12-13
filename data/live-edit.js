@@ -817,6 +817,7 @@
     if (!parent) return;
     const sibling = dir < 0 ? block.previousElementSibling : block.nextElementSibling;
     if (!sibling) return;
+    snapshotPagePosition(block);
     if (dir < 0) parent.insertBefore(block, sibling);
     else parent.insertBefore(sibling, block);
 
