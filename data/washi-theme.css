@@ -163,7 +163,11 @@ html.dark {
   a[style*="background-color: var(--nb-yellow)"],
   button[style*="background-color: var(--nb-yellow)"],
   a[style*="background: var(--nb-yellow)"],
-  button[style*="background: var(--nb-yellow)"] {
+  button[style*="background: var(--nb-yellow)"],
+  a[style*="background-color: var(--nb-mint)"],
+  button[style*="background-color: var(--nb-mint)"],
+  a[style*="background: var(--nb-mint)"],
+  button[style*="background: var(--nb-mint)"] {
     background-color: var(--nb-yellow-soft) !important;
     color: var(--nb-yellow-ink) !important;
     border-color: var(--nb-border) !important;
