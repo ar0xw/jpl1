@@ -319,6 +319,10 @@ html.dark {
     letter-spacing: -0.025em;
   }
 
+  .hero-orb {
+    display: none !important;
+  }
+
   /* Print pages: the on-screen toolbar follows the home theme; the A4 sheet keeps its own print CSS. */
   .toolbar {
     background: var(--nb-surface) !important;
