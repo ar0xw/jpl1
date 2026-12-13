@@ -460,7 +460,7 @@
     }
     .audio-player[hidden] { display: none; }
     .ap-inner {
-      max-width: 1200px;
+      max-width: 1600px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -567,7 +567,7 @@
     }
 
     @media (min-width: 900px) {
-      .sheets-grid { grid-template-columns: 1fr 1fr; }
+      .sheets-grid { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
     }
     @media (max-width: 420px) {
       .deck-panel { padding: 12px; }
@@ -583,7 +583,7 @@
 <body class="min-h-screen flex flex-col">
 
   <header class="border-b-2 px-4 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
-    <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <div class="flex items-center gap-2.5 sm:gap-3">
         <a href="roadmap.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Timeline">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -608,7 +608,7 @@
   </header>
   <script src="data/nav-menu.js"></script>
 
-  <main class="flex-1 w-full max-w-[1200px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8">
+  <main class="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8">
 
     <h1 class="sr-only">Hafalan 4 Lembar — Baca Berulang</h1>
 
