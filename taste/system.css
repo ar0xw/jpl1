@@ -711,8 +711,8 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .menu-card { display: grid; gap: var(--s-3); }
 .menu-card .panel { --ratio: 56.25%; }
 
-@media (max-width: 1023px) {
-  .nav__links, .nav__actions { display: none; }
+/* Latihan, Kosakata, Cetak tinggal di menu burger di semua ukuran layar. */
+.nav__links, .nav__actions { display: none; }
   /* the menu button takes the secondary button's look on a 44px tap area */
   .nav__toggle {
     display: inline-grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border-radius: var(--r-btn);
@@ -750,15 +750,11 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   /* a text action (Sign in, a phone line) under the buttons, centred at their height */
   .nav.is-open .nav__actions .nav__link { display: inline-flex; order: 2; justify-content: center; height: var(--btn-h); font-size: var(--t-body); }
   body.nav-locked { overflow: hidden; }
-}
-/* a tablet and a phone (1023 and below, ST-15): the main button stays in the bar, at the right line
-   with the menu button 12px after it; the plain words go to the sheet */
-@media (max-width: 1023px) {
+/* the main button stays in the bar, at the right line with the menu button 12px after it; the plain words go to the sheet */
   .nav__bar { gap: var(--s-3); }
   .nav:not(.is-open) .nav__actions { display: flex; margin-left: auto; }
   .nav:not(.is-open) .nav__actions > :not(.btn--primary) { display: none; }
   .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 0; }
-}
 @media (max-width: 639px) {
   /* a long name (15 characters, "Verdigris Works"), the main button and the menu button fit 342px (390 wide) on
      one line each, with no page CSS: the name steps down with the screen (18px at 390), the button is the small
