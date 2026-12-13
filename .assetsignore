@@ -17,3 +17,7 @@ wrangler.json
 sync.sh
 .gemini/
 .opencode/
+
+.github/
+
+.gitleaks.toml
