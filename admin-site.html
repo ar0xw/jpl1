@@ -391,12 +391,62 @@
       }
     }
 
-    function renderSections() {
-      const list = $('sectionList');
-      const entries = Object.entries(state.overrides)
+    function sectionOrder(section) {
+      return typeof section.order === 'number' ? section.order : 0;
+    }
+    function allSections() {
+      return Object.entries(state.overrides)
         .filter(([key]) => key.startsWith('section:'))
         .map(([key, entry]) => ({ key, section: parseSection(entry.value) }))
-        .filter((item) => item.section);
+        .filter((item) => item.section)
+        .sort((a, b) => {
+          const page = String(a.section.page || '').localeCompare(String(b.section.page || ''));
+          if (page) return page;
+          const pos = String(a.section.position || 'bottom').localeCompare(String(b.section.position || 'bottom'));
+          if (pos) return pos;
+          const order = sectionOrder(a.section) - sectionOrder(b.section);
+          if (order) return order;
+          return a.key.localeCompare(b.key);
+        });
+    }
+    function sectionSiblings(page, position) {
+      return allSections()
+        .filter((item) => item.section.page === page && (item.section.position || 'bottom') === position)
+        .sort((a, b) => sectionOrder(a.section) - sectionOrder(b.section) || a.key.localeCompare(b.key));
+    }
+    async function persistSection(key, section) {
+      const value = JSON.stringify(section);
+      await saveOverrides({ [key]: { kind: 'text', value } });
+      state.overrides[key] = { kind: 'text', value };
+    }
+    async function moveSection(key, dir) {
+      const entry = allSections().find((item) => item.key === key);
+      if (!entry) return;
+      const position = entry.section.position || 'bottom';
+      const siblings = sectionSiblings(entry.section.page, position);
+      const index = siblings.findIndex((item) => item.key === key);
+      const swap = index + dir;
+      if (index < 0 || swap < 0 || swap >= siblings.length) return;
+      const ordered = siblings.slice();
+      [ordered[index], ordered[swap]] = [ordered[swap], ordered[index]];
+      setStatus($('sectionStatus'), 'Menyimpan urutan…');
+      try {
+        const overrides = {};
+        for (let i = 0; i < ordered.length; i += 1) {
+          const next = Object.assign({}, ordered[i].section, { order: i });
+          const value = JSON.stringify(next);
+          overrides[ordered[i].key] = { kind: 'text', value };
+          state.overrides[ordered[i].key] = { kind: 'text', value };
+        }
+        await saveOverrides(overrides, []);
+        renderSections();
+        setStatus($('sectionStatus'), 'Urutan section disimpan.', 'ok');
+      } catch (err) { setStatus($('sectionStatus'), err.message, 'error'); }
+    }
+
+    function renderSections() {
+      const list = $('sectionList');
+      const entries = allSections();
       list.innerHTML = '';
       if (!entries.length) {
         list.innerHTML = '<div class="empty">Belum ada section.</div>';
@@ -406,18 +456,45 @@
         const item = document.createElement('div');
         item.className = 'item';
         const pageLabel = (PAGES.find(([slug]) => slug === section.page) || [section.page, section.page])[1];
+        const position = section.position || 'bottom';
+        const siblings = sectionSiblings(section.page, position);
+        const index = siblings.findIndex((entry) => entry.key === key);
         item.innerHTML = `
           <div class="item-head">
             <div>
               <b>${escapeHtml(section.title || 'Section')}</b>
-              <small>${escapeHtml(pageLabel)} · ${section.position === 'top' ? 'atas' : 'bawah'}${section.enabled === false ? ' · nonaktif' : ''}</small>
+              <small>${escapeHtml(pageLabel)} · ${position === 'top' ? 'atas' : 'bawah'} · ${escapeHtml(TYPE_LABELS[section.type] || 'Teks')}${section.enabled === false ? ' · nonaktif' : ''}</small>
             </div>
             <div class="item-actions">
+              <button type="button" data-move="${escapeHtml(key)}" data-dir="-1" ${index <= 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" data-move="${escapeHtml(key)}" data-dir="1" ${index < 0 || index >= siblings.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" data-duplicate="${escapeHtml(key)}">Duplikat</button>
               <button type="button" data-toggle="${escapeHtml(key)}">${section.enabled === false ? 'Aktifkan' : 'Nonaktifkan'}</button>
               <button type="button" class="btn danger" data-delete="${escapeHtml(key)}">Hapus</button>
             </div>
           </div>`;
         list.appendChild(item);
+      });
+      list.querySelectorAll('[data-move]').forEach((btn) => {
+        btn.addEventListener('click', () => moveSection(btn.dataset.move, Number(btn.dataset.dir)));
+      });
+      list.querySelectorAll('[data-duplicate]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const source = allSections().find((item) => item.key === btn.dataset.duplicate);
+          if (!source) return;
+          const id = Date.now().toString(36);
+          const copy = Object.assign({}, source.section, {
+            id,
+            order: sectionOrder(source.section) + 0.5,
+            title: `${source.section.title || 'Section'} (salinan)`,
+          });
+          setStatus($('sectionStatus'), 'Menduplikat…');
+          try {
+            await persistSection(`section:${id}`, copy);
+            renderSections();
+            setStatus($('sectionStatus'), 'Section diduplikat.', 'ok');
+          } catch (err) { setStatus($('sectionStatus'), err.message, 'error'); }
+        });
       });
       list.querySelectorAll('[data-delete]').forEach((btn) => {
         btn.addEventListener('click', async () => {
@@ -437,14 +514,44 @@
           const section = parseSection((state.overrides[key] || {}).value);
           if (!section) return;
           section.enabled = section.enabled === false;
-          const value = JSON.stringify(section);
           try {
-            await saveOverrides({ [key]: { kind: 'text', value } });
-            state.overrides[key] = { kind: 'text', value };
+            await persistSection(key, section);
             renderSections();
             setStatus($('sectionStatus'), section.enabled ? 'Section diaktifkan.' : 'Section dinonaktifkan.', 'ok');
           } catch (err) { setStatus($('sectionStatus'), err.message, 'error'); }
         });
+      });
+    }
+
+    function renderPresets() {
+      const grid = $('presetGrid');
+      grid.innerHTML = '';
+      PRESETS.forEach((preset) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset';
+        btn.setAttribute('aria-pressed', 'false');
+        const art = preset.art === 'hero'
+          ? '<span class="preset-art"><i class="tall"></i><i class="w80"></i><i class="w60"></i></span>'
+          : preset.art === 'ctl' || preset.art === 'cta'
+            ? '<span class="preset-art"><i class="w60"></i><i class="w40"></i></span>'
+            : preset.art === 'faq'
+              ? '<span class="preset-art"><i class="w80"></i><i class="w80"></i><i class="w80"></i></span>'
+              : `<span class="preset-art ${preset.art}"><i></i><i></i><i></i></span>`;
+        btn.innerHTML = `${art}<b>${escapeHtml(preset.label)}</b><small>${escapeHtml(preset.hint)}</small>`;
+        btn.addEventListener('click', () => {
+          grid.querySelectorAll('.preset').forEach((el) => el.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          $('sectionType').value = preset.type;
+          $('sectionTitle').value = preset.title || '';
+          $('sectionBody').value = preset.body || '';
+          $('sectionLinkLabel').value = preset.linkLabel || '';
+          $('sectionLinkUrl').value = preset.linkUrl || '';
+          $('sectionImage').value = '';
+          setStatus($('sectionStatus'), 'Template dimuat. Ubah isi lalu klik Tambah section.', 'ok');
+          $('sectionTitle').focus();
+        });
+        grid.appendChild(btn);
       });
     }
 
