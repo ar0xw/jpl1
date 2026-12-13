@@ -73,7 +73,7 @@ npx wrangler dev
 
 - Hanya email admin (`ADMIN_EMAILS` di `wrangler.json`) yang bisa menyimpan.
 - Masuk lewat menu → **Profil** (halaman progress) dengan Google.
-- Tombol **Edit konten** muncul untuk admin; teks dan gambar bisa diubah langsung, lalu disimpan ke D1.
+- Tombol **Edit konten** muncul untuk admin; teks, gambar, warna, ukuran huruf, perataan, dan susunan elemen bisa diubah langsung, lalu disimpan ke D1.
 - Override disimpan per halaman dan langsung diterapkan ke semua pengunjung.
 - Teks menu navigasi disimpan terpisah di halaman `site-nav`.
 
