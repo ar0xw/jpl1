@@ -1527,7 +1527,9 @@
       font: 500 13px/1.4 'Archivo', system-ui, sans-serif;
     }
     .le-panel[hidden] { display: none; }
-    .le-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: #fde047; border-bottom: 2px solid #18181b; }
+    .le-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: #fde047; border-bottom: 2px solid #18181b; cursor: grab; touch-action: none; }
+    .le-head.is-dragging { cursor: grabbing; }
+    .le-head .le-head-grip { font: 700 14px/1 'JetBrains Mono', monospace; opacity: .55; margin-right: 2px; }
     .le-head b { font-size: 14px; font-weight: 800; }
     .le-head small { display: block; font: 600 10px/1.2 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .05em; opacity: .65; }
     .le-x { width: 28px; height: 28px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff; font: 800 14px/1 sans-serif; cursor: pointer; }
@@ -1721,6 +1723,7 @@
     panel.setAttribute('aria-label', 'Panel edit konten');
     panel.innerHTML = `
       <div class="le-head">
+        <span class="le-head-grip" aria-hidden="true">⠿</span>
         <div><small>Mode admin</small><b>Edit Konten</b></div>
         <div class="le-hist">
           <button type="button" class="le-undo" title="Undo (Ctrl+Z)" aria-label="Undo">&#8630;</button>
@@ -1849,6 +1852,7 @@
       imgUrl: panel.querySelector('.le-img-url'),
       upload: panel.querySelector('.le-upload'),
       styleTools: panel.querySelector('.le-style-tools'),
+      head: panel.querySelector('.le-head'),
       undo: panel.querySelector('.le-undo'),
       redo: panel.querySelector('.le-redo'),
       styleColor: panel.querySelector('.le-style-color'),
