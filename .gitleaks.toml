@@ -5,6 +5,9 @@ useDefault = true
 
 [allowlist]
 description = "Vendored, generated and binary files, plus the scanner's own patterns"
+regexes = [
+  '''nihongo_hafalan_rate_v1'''
+]
 paths = [
   '''data/tailwind-cdn\.js''',
   '''assets/.*''',
