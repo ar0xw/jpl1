@@ -1561,7 +1561,7 @@
       el.dataset.leKey = key;
       el.dataset.leKind = 'text';
       el.setAttribute('contenteditable', 'true');
-      editOriginals.set(key, { el, kind: 'text', value: el.innerHTML });
+      editOriginals.set(key, { el, kind: 'text', value: el.innerHTML, compare: sanitizeHTML(el.innerHTML) });
     });
 
     const navTargets = collectNavTargets();
@@ -1853,7 +1853,7 @@
         if (current === String(original.value).replace(/\s+/g, ' ').trim()) return;
       } else {
         current = sanitizeHTML(el.innerHTML);
-        if (current === original.value) return;
+        if (current === (original.compare == null ? original.value : original.compare)) return;
       }
       overrides[key] = { kind, value: current };
     });
