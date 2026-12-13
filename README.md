@@ -22,6 +22,7 @@ Situs latihan bahasa Jepang gratis untuk calon pekerja Jepang (Tokutei Ginou) ya
 .
 ├── index.html                  Beranda (landing)
 ├── admin.html                  Panel admin: daftar halaman + pratinjau desktop/mobile
+├── admin-site.html             Panel situs: tema CSS, section, JS kustom, pengguna
 ├── kana.html                   Flashcard kana + kuis suara
 ├── flashcard.html              Pusat flashcard
 ├── flashcard-deck.html         Kartu kata kerja / benda / sifat
@@ -41,7 +42,7 @@ Situs latihan bahasa Jepang gratis untuk calon pekerja Jepang (Tokutei Ginou) ya
 ├── auth-bridge.html            Jembatan login Google (domain non-terdaftar)
 ├── print-*.html                Halaman siap cetak A4
 ├── cetak-tekisuto.html         Cetak daftar kata Tekisuto
-├── data/                       Skrip bersama (menu, tema, auth, edit konten)
+├── data/                       Skrip bersama (menu, tema, auth, edit konten, aset situs)
 ├── taste/                      Sistem desain halaman beranda (tema home)
 ├── assets/                     Gambar kosakata
 ├── worker.js, schema.sql       Cloudflare Worker + skema D1
@@ -75,6 +76,9 @@ npx wrangler dev
 - Hanya email admin (`ADMIN_EMAILS` di `wrangler.json`) yang bisa menyimpan.
 - Masuk lewat menu → **Profil** (halaman progress) dengan Google.
 - Panel admin ada di `admin.html`: daftar semua halaman di kiri, pratinjau halaman di kanan, tombol Desktop/Mobile, serta Edit, Simpan, dan Batal.
+- `admin-site.html` mengelola aset situs: tema CSS global, section tambahan per halaman, JS kustom per halaman/global, dan daftar pengguna/admin.
+- Aset situs disimpan di D1 (`page=site-assets`) dan diterapkan oleh `data/site-runtime.js` yang dimuat di setiap halaman.
+- **Peringatan:** JS kustom berjalan di browser semua pengunjung. Lindungi akun admin; siapa pun yang punya akses admin bisa menjalankan kode di situs.
 - Tombol **Edit konten** juga muncul langsung di halaman untuk admin; teks, gambar, warna, ukuran huruf, perataan, dan susunan elemen bisa diubah, lalu disimpan ke D1.
 - Shift/Ctrl+klik memilih beberapa elemen; tombol panah menggeser 1px (Shift = 10px), dan posisinya ikut tersimpan.
 - Override disimpan per halaman dan langsung diterapkan ke semua pengunjung.
