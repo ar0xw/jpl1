@@ -192,17 +192,20 @@
       right: 14px;
       bottom: 16px;
       z-index: 95;
-      padding: 9px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
       border: 2px solid var(--nb-border);
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--nb-yellow);
       color: var(--nb-yellow-ink);
       box-shadow: 3px 3px 0 var(--nb-shadow);
-      font: inherit;
-      font-size: 12px;
-      font-weight: 800;
       cursor: pointer;
     }
+    .ap-show[hidden] { display: none; }
     body.player-min .audio-player { display: none; }
     body.has-player.player-min { padding-bottom: 66px; }
     body.has-player.player-min .toast { bottom: 76px; }
@@ -660,7 +663,7 @@
       .ap-count { font-size: 13px; padding: 5px 11px; }
       .ap-count b { font-size: 15px; }
       .ap-icon { width: 34px; height: 34px; }
-      .ap-show { padding: 11px 16px; font-size: 13px; }
+      .ap-show { width: 50px; height: 50px; }
       .toast { font-size: 13.5px; }
       .ap-kicker { font-size: 10px; }
       .ap-word { font-size: 21px; }
@@ -809,7 +812,9 @@
       </div>
     </div>
 
-    <button type="button" class="ap-show" id="apShow" hidden title="Tampilkan menu">&#9650; Menu</button>
+    <button type="button" class="ap-show" id="apShow" hidden title="Tampilkan menu" aria-label="Tampilkan menu">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+    </button>
   </main>
 
   <script src="data/vocab.js"></script>
