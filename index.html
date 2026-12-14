@@ -189,6 +189,39 @@
 (function () {
   var hello = document.getElementById('homeHello');
   var avatar = document.getElementById('appUser');
+  var roundsEl = document.getElementById('homeRounds');
+  var tasksEl = document.getElementById('homeTasks');
+
+  // Jumlah tugas timeline; sama dengan total tugas di roadmap.html (DAYS.tasks).
+  // shortcut: angka tetap 28, samakan bila daftar tugas di roadmap.html berubah.
+  var TIMELINE_TOTAL = 28;
+
+  function readStore(key) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+  }
+
+  function renderStats(user) {
+    if (!roundsEl || !tasksEl) return;
+    var hafalan = readStore('nihongo_hafalan_4lembar_v1') || {};
+    var rounds = 0;
+    ['kerja', 'benda'].forEach(function (k) {
+      var n = hafalan[k] && Number(hafalan[k].count);
+      if (isFinite(n) && n > 0) rounds += n;
+    });
+    roundsEl.textContent = String(rounds);
+
+    var key = user
+      ? 'jpl1_timeline_v2:' + (user.sub || user.email || 'user')
+      : 'jpl1_timeline_v1';
+    var state = readStore(key);
+    var done = state && state.done && typeof state.done === 'object' ? state.done : {};
+    var count = Object.keys(done).filter(function (id) { return done[id]; }).length;
+    if (count > TIMELINE_TOTAL) count = TIMELINE_TOTAL;
+    tasksEl.textContent = count + ' / ' + TIMELINE_TOTAL;
+  }
+
+  renderStats(null);
+
   if (!window.NihongoAuth || !hello) return;
   window.NihongoAuth.init().then(function (user) {
     if (!user) return;
@@ -197,6 +230,7 @@
     if (user.picture && avatar) {
       avatar.innerHTML = '<img src="' + String(user.picture).replace(/"/g, '&quot;') + '" alt="" referrerpolicy="no-referrer">';
     }
+    renderStats(user);
   }).catch(function () {});
 })();
 </script>
