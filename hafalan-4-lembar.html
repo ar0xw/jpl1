@@ -736,6 +736,45 @@
       .sheet td.jp .kj { font-size: 13px; }
       .sheet td.arti { font-size: 15px; }
     }
+
+    /* Zoom tabel: hanya teks/bagian tabel yang membesar, tombol panah tetap. */
+    .zoom-ctl { display: inline-flex; align-items: center; gap: 4px; }
+    .zoom-btn {
+      width: 30px; height: 30px; padding: 0;
+      border: 1.5px solid var(--nb-border); border-radius: 6px;
+      background: var(--nb-surface); color: var(--nb-ink);
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+      font: inherit; font-size: 13px; font-weight: 800; line-height: 1; cursor: pointer;
+    }
+    .zoom-btn:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; }
+    .zoom-label {
+      min-width: 36px; text-align: center;
+      font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--nb-muted);
+    }
+    .sheet table { font-size: calc(15.5px * var(--hf-zoom, 1)); }
+    .sheet th { padding: calc(7px * var(--hf-zoom, 1)) calc(8px * var(--hf-zoom, 1)); font-size: calc(11.5px * var(--hf-zoom, 1)); }
+    .sheet td { padding: calc(7px * var(--hf-zoom, 1)) calc(8px * var(--hf-zoom, 1)); }
+    .sheet td.no { font-size: calc(11.5px * var(--hf-zoom, 1)); }
+    .sheet th:first-child { width: calc(34px * var(--hf-zoom, 1)) !important; }
+    .sheet td.jp { font-size: calc(16.5px * var(--hf-zoom, 1)); }
+    .sheet td.jp .kj { font-size: calc(12px * var(--hf-zoom, 1)); }
+    .sheet td.arti { font-size: calc(14px * var(--hf-zoom, 1)); }
+    @media (max-width: 640px) {
+      .zoom-btn { width: 34px; height: 34px; font-size: 14px; }
+      .zoom-label { min-width: 40px; font-size: 12px; }
+      .sheet table { font-size: calc(16.5px * var(--hf-zoom, 1)); }
+      .sheet td.no { font-size: calc(12.5px * var(--hf-zoom, 1)); }
+      .sheet td.jp { font-size: calc(17.5px * var(--hf-zoom, 1)); }
+      .sheet td.jp .kj { font-size: calc(13px * var(--hf-zoom, 1)); }
+      .sheet td.arti { font-size: calc(15px * var(--hf-zoom, 1)); }
+    }
+    @media (orientation: landscape) and (max-width: 1100px) and (max-height: 600px) {
+      .sheet table { font-size: calc(16.5px * var(--hf-zoom, 1)); }
+      .sheet td.no { font-size: calc(12.5px * var(--hf-zoom, 1)); }
+      .sheet td.jp { font-size: calc(17.5px * var(--hf-zoom, 1)); }
+      .sheet td.jp .kj { font-size: calc(13px * var(--hf-zoom, 1)); }
+      .sheet td.arti { font-size: calc(15px * var(--hf-zoom, 1)); }
+    }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
 </head>
@@ -795,6 +834,11 @@
       <div class="deck-status">
         <span class="status-text">Putar semua: putaran bertambah otomatis setelah 4 lembar.</span>
         <div class="deck-actions">
+          <span class="zoom-ctl" role="group" aria-label="Zoom tabel">
+            <button type="button" class="zoom-btn" data-zoom="-1" title="Perkecil tabel" aria-label="Perkecil tabel">A&minus;</button>
+            <b class="zoom-label" aria-live="polite">100%</b>
+            <button type="button" class="zoom-btn" data-zoom="1" title="Perbesar tabel" aria-label="Perbesar tabel">A+</button>
+          </span>
           <button type="button" class="play-all" data-deck="kerja">&#9654; Putar semua</button>
           <button type="button" class="finish-btn" id="finish-kerja">+1 Putaran</button>
         </div>
@@ -816,6 +860,11 @@
       <div class="deck-status">
         <span class="status-text">Putar semua: putaran bertambah otomatis setelah 4 lembar.</span>
         <div class="deck-actions">
+          <span class="zoom-ctl" role="group" aria-label="Zoom tabel">
+            <button type="button" class="zoom-btn" data-zoom="-1" title="Perkecil tabel" aria-label="Perkecil tabel">A&minus;</button>
+            <b class="zoom-label" aria-live="polite">100%</b>
+            <button type="button" class="zoom-btn" data-zoom="1" title="Perbesar tabel" aria-label="Perbesar tabel">A+</button>
+          </span>
           <button type="button" class="play-all" data-deck="benda">&#9654; Putar semua</button>
           <button type="button" class="finish-btn" id="finish-benda">+1 Putaran</button>
         </div>
@@ -1053,6 +1102,37 @@
       try {
         if (localStorage.getItem(SCROLL_KEY) === 'manual') player.autoScroll = false;
       } catch (e) {}
+
+      const ZOOM_KEY = 'nihongo_hafalan_zoom_v1';
+      const ZOOM_LEVELS = [100, 120, 140, 160];
+      let tableZoom = 100;
+      try {
+        const savedZoom = Number(localStorage.getItem(ZOOM_KEY));
+        if (ZOOM_LEVELS.includes(savedZoom)) tableZoom = savedZoom;
+      } catch (e) {}
+
+      function applyTableZoom() {
+        document.documentElement.style.setProperty('--hf-zoom', String(tableZoom / 100));
+        document.querySelectorAll('.zoom-label').forEach((el) => {
+          el.textContent = `${tableZoom}%`;
+        });
+        document.querySelectorAll('.zoom-btn').forEach((btn) => {
+          const dir = Number(btn.dataset.zoom);
+          btn.disabled = dir < 0 ? tableZoom <= ZOOM_LEVELS[0] : tableZoom >= ZOOM_LEVELS[ZOOM_LEVELS.length - 1];
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.zoom-btn');
+        if (!btn) return;
+        const i = ZOOM_LEVELS.indexOf(tableZoom);
+        const next = ZOOM_LEVELS[Math.max(0, Math.min(ZOOM_LEVELS.length - 1, i + Number(btn.dataset.zoom)))];
+        if (next === tableZoom) return;
+        tableZoom = next;
+        try { localStorage.setItem(ZOOM_KEY, String(tableZoom)); } catch (e) {}
+        applyTableZoom();
+      });
+      applyTableZoom();
 
       function showPlayer() {
         const el = document.getElementById('audioPlayer');
