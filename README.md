@@ -95,6 +95,9 @@ npx wrangler dev
 - Progres belajar tersimpan di browser; login Google menyinkronkannya ke akun.
 - Batasan: tetap berjalan di hosting gratis, tanpa langganan dan tanpa berkas audio.
 
+- Navigasi utama saat ini hanya **Home** dan **Timeline**. Halaman lain tetap ada di repo tetapi tidak ditampilkan sampai diminta.
+- **Hafalan 4 lembar** dan **Kotoba Bab 1–4** dipertahankan sebagai materi yang sedang dipakai.
+
 ## Pemeriksaan keamanan otomatis
 
 - **GitHub Actions** (`.github/workflows/security.yml`) menjalankan:
