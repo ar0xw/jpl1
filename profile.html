@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Profil — Belajar JFT Basic</title>
+  <meta name="description" content="Profil belajar: akun Google, jumlah latihan hafalan, progres timeline, tema, dan info aplikasi." />
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Noto+Sans+JP:wght@400;500;700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="data/washi-theme.css" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--nb-bg);
+      color: var(--nb-ink);
+      font-family: 'Geist', 'Noto Sans JP', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .pf-top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--nb-surface);
+      border-bottom: 1px solid var(--nb-border);
+    }
+
+    .pf-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-left: -8px;
+      border-radius: 10px;
+      color: var(--nb-ink);
+      text-decoration: none;
+    }
+
+    .pf-back:hover { background: var(--nb-surface-alt); }
+
+    .pf-top h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .pf-wrap {
+      width: min(100%, 560px);
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Kartu akun */
+    .pf-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      border: 1px solid var(--nb-border);
+      border-radius: 14px;
+      background: var(--nb-surface);
+    }
+
+    .pf-avatar {
+      flex: none;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid var(--nb-border);
+      background: var(--nb-surface-alt);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--nb-muted);
+    }
+
+    .pf-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .pf-id { min-width: 0; }
+
+    .pf-id b {
+      display: block;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+    }
+
+    .pf-id span {
+      display: block;
+      margin-top: 3px;
+      font-size: 14px;
+      color: var(--nb-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .pf-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 9px;
+      border: 1px solid var(--nb-border);
+      border-radius: 999px;
+      background: var(--nb-blue-soft);
+      color: var(--nb-blue-ink);
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Statistik */
+    .pf-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pf-stat {
+      padding: 16px 18px;
+      border: 1px solid var(--nb-border);
+      border-radius: 14px;
+      background: var(--nb-surface);
+    }
+
+    .pf-stat b {
+      display: block;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pf-stat span {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--nb-muted);
+    }
+
+    /* Daftar pengaturan */
+    .pf-list {
+      margin-top: 20px;
+      border: 1px solid var(--nb-border);
+      border-radius: 14px;
+      background: var(--nb-surface);
+      overflow: hidden;
+    }
+
+    .pf-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 64px;
+      padding: 13px 16px;
+      border: 0;
+      border-bottom: 1px solid var(--nb-border);
+      background: transparent;
+      color: var(--nb-ink);
+      text-align: left;
+      text-decoration: none;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .pf-row:last-child { border-bottom: 0; }
+    a.pf-row:hover, button.pf-row:hover { background: var(--nb-surface-alt); }
+    .pf-row--static { cursor: default; }
+
+    .pf-row svg {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      color: var(--nb-blue);
+    }
+
+    .pf-row span { min-width: 0; }
+
+    .pf-row b {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .pf-row small {
+      display: block;
+      margin-top: 2px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--nb-muted);
+    }
+
+    .pf-row--danger svg { color: var(--nb-coral-ink); }
+
+    /* Login tamu */
+    .pf-login {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border: 1px solid var(--nb-border);
+      border-radius: 14px;
+      background: var(--nb-surface);
+    }
+
+    .pf-login p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--nb-muted);
+    }
+
+    #pfLoginBtn { min-height: 44px; display: flex; justify-content: center; }
+
+    .pf-err {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--nb-coral-ink);
+    }
+
+    .pf-note {
+      margin: 18px 2px 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--nb-muted);
+    }
+
+    /* Fokus & gerak */
+    :focus-visible {
+      outline: 2px solid var(--nb-blue);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .pf-row, .pf-back {
+      transition: background-color 0.16s ease;
+    }
+
+    .pf-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 16px);
+      z-index: 60;
+      padding: 10px 16px;
+      border: 1px solid var(--nb-border);
+      border-radius: 10px;
+      background: var(--nb-ink);
+      color: var(--nb-bg);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .pf-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pf-row, .pf-back, .pf-toast { transition: none; }
+    }
+
+    @media (max-width: 400px) {
+      .pf-stat b { font-size: 22px; }
+      .pf-avatar { width: 56px; height: 56px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="pf-top">
+  <a class="pf-back" href="index.html" aria-label="Kembali ke beranda">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+  </a>
+  <h1>Profil</h1>
+</header>
+
+<main class="pf-wrap">
+
+  <section class="pf-card" aria-labelledby="pfName">
+    <span class="pf-avatar" id="pfAvatar" aria-hidden="true">?</span>
+    <div class="pf-id">
+      <b id="pfName">Mode tamu</b>
+      <span id="pfEmail">Belum masuk dengan Google</span>
+      <span class="pf-badge" id="pfBadge">Tamu</span>
+    </div>
+  </section>
+
+  <section class="pf-stats" aria-label="Statistik belajar">
+    <div class="pf-stat">
+      <b id="pfRounds">0</b>
+      <span>Putaran hafalan</span>
+    </div>
+    <div class="pf-stat">
+      <b id="pfTasks">0 / 28</b>
+      <span>Tugas timeline</span>
+    </div>
+  </section>
+
+  <section class="pf-list" aria-label="Pengaturan">
+
+    <a class="pf-row" href="contact.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-8 8H7l-4 3V12a8 8 0 018-8h2a8 8 0 018 8z"/><path d="M9 11h6M9 14h4"/></svg>
+      <span>
+        <b>Kirim feedback</b>
+        <small>Laporkan bug atau beri saran.</small>
+      </span>
+    </a>
+
+    <button type="button" class="pf-row" id="pfTheme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="3.6"/></svg>
+      <span>
+        <b>Tema</b>
+        <small id="pfThemeVal">Terang</small>
+      </span>
+    </button>
+
+    <a class="pf-row" href="about.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6h.01"/></svg>
+      <span>
+        <b>Tentang JFT Basic</b>
+        <small>Versi, pengembang, dan info aplikasi.</small>
+      </span>
+    </a>
+
+    <div class="pf-row pf-row--static">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg>
+      <span>
+        <b>Sumber data</b>
+        <small>Kotoba IM Japan Tekisuto (Bab 1–25), kata kerja JFT #1–96, kana &amp; kanji dari materi sendiri.</small>
+      </span>
+    </div>
+
+    <button type="button" class="pf-row pf-row--danger" id="pfLogout" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 17l5-5-5-5M20 12H9M12 20H6a2 2 0 01-2-2V6a2 2 0 012-2h6"/></svg>
+      <span>
+        <b>Keluar</b>
+        <small>Riwayatmu tetap tersimpan di akun ini.</small>
+      </span>
+    </button>
+
+  </section>
+
+  <section class="pf-login" id="pfLogin" hidden>
+    <p>Masuk dengan Google supaya progres hafalan dan timeline tersimpan di akunmu, lalu bisa dibuka dari perangkat lain.</p>
+    <div id="pfLoginBtn"></div>
+    <p class="pf-err" id="pfLoginErr" hidden></p>
+  </section>
+
+  <p class="pf-note">Statistik diambil dari perangkat ini: putaran hafalan 4 lembar dan centang tugas di halaman Timeline.</p>
+</main>
+
+<div class="pf-toast" id="pfToast" role="status" aria-live="polite"></div>
+
+<script src="data/nihongo-auth.js"></script>
+<script src="data/site-theme.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // Jumlah tugas timeline; sama dengan total tugas di roadmap.html (DAYS.tasks).
+  // shortcut: angka tetap 28, samakan bila daftar tugas di roadmap.html berubah.
+  var TIMELINE_TOTAL = 28;
+
+  var HAFALAN_KEY = 'nihongo_hafalan_4lembar_v1';
+  var TIMELINE_PREFIX = 'jpl1_timeline_v2:';
+  var TIMELINE_LEGACY = 'jpl1_timeline_v1';
+
+  var els = {
+    avatar: document.getElementById('pfAvatar'),
+    name: document.getElementById('pfName'),
+    email: document.getElementById('pfEmail'),
+    badge: document.getElementById('pfBadge'),
+    rounds: document.getElementById('pfRounds'),
+    tasks: document.getElementById('pfTasks'),
+    themeRow: document.getElementById('pfTheme'),
+    themeVal: document.getElementById('pfThemeVal'),
+    logout: document.getElementById('pfLogout'),
+    login: document.getElementById('pfLogin'),
+    loginBtn: document.getElementById('pfLoginBtn'),
+    loginErr: document.getElementById('pfLoginErr'),
+    toast: document.getElementById('pfToast')
+  };
+
+  var toastTimer;
+  function showToast(message) {
+    if (!els.toast) return;
+    els.toast.textContent = message;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 2200);
+  }
+
+  function readStore(key) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+  }
+
+  function renderStats(user) {
+    var hafalan = readStore(HAFALAN_KEY) || {};
+    var rounds = 0;
+    ['kerja', 'benda'].forEach(function (k) {
+      var n = hafalan[k] && Number(hafalan[k].count);
+      if (isFinite(n) && n > 0) rounds += n;
+    });
+    els.rounds.textContent = String(rounds);
+
+    var key = user
+      ? TIMELINE_PREFIX + (user.sub || user.email || 'user')
+      : TIMELINE_LEGACY;
+    var state = readStore(key);
+    var done = state && state.done && typeof state.done === 'object' ? state.done : {};
+    var count = Object.keys(done).filter(function (id) { return done[id]; }).length;
+    if (count > TIMELINE_TOTAL) count = TIMELINE_TOTAL;
+    els.tasks.textContent = count + ' / ' + TIMELINE_TOTAL;
+  }
+
+  function renderUser(user) {
+    if (user) {
+      var name = user.name || (user.email ? String(user.email).split('@')[0] : 'Pengguna');
+      els.name.textContent = name;
+      els.email.textContent = user.email || 'Masuk dengan Google';
+      els.badge.textContent = 'Masuk';
+      if (user.picture) {
+        els.avatar.innerHTML = '<img src="' + String(user.picture).replace(/"/g, '&quot;') + '" alt="" referrerpolicy="no-referrer">';
+      } else {
+        els.avatar.textContent = String(name).charAt(0).toUpperCase();
+      }
+      els.logout.hidden = false;
+      els.login.hidden = true;
+    } else {
+      els.name.textContent = 'Mode tamu';
+      els.email.textContent = 'Belum masuk dengan Google';
+      els.badge.textContent = 'Tamu';
+      els.avatar.textContent = '?';
+      els.logout.hidden = true;
+      els.login.hidden = false;
+    }
+    renderStats(user);
+  }
+
+  function themeLabel() {
+    return document.documentElement.classList.contains('dark') ? 'Gelap' : 'Terang';
+  }
+
+  function renderTheme() {
+    els.themeVal.textContent = themeLabel();
+    els.themeRow.setAttribute('aria-label', 'Tema: ' + themeLabel() + '. Ganti tema');
+  }
+
+  els.themeRow.addEventListener('click', function () {
+    var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    if (window.setSiteTheme) window.setSiteTheme(next);
+    else document.documentElement.classList.toggle('dark', next === 'dark');
+    renderTheme();
+    showToast('Tema: ' + themeLabel() + '.');
+  });
+  renderTheme();
+
+  els.logout.addEventListener('click', async function () {
+    els.logout.disabled = true;
+    try {
+      if (window.NihongoAuth) await window.NihongoAuth.logout();
+      renderUser(null);
+      showToast('Kamu sudah keluar.');
+    } catch (e) {
+      showToast('Gagal keluar. Coba lagi.');
+    }
+    els.logout.disabled = false;
+  });
+
+  async function mountLogin() {
+    if (!window.NihongoAuth) {
+      els.loginErr.textContent = 'Login Google belum tersedia. Coba muat ulang halaman.';
+      els.loginErr.hidden = false;
+      return;
+    }
+    try {
+      await window.NihongoAuth.mountButton(els.loginBtn, {
+        errorEl: els.loginErr,
+        onSuccess: function (user) {
+          renderUser(user);
+          showToast('Login berhasil.');
+        }
+      });
+    } catch (e) {
+      els.loginErr.textContent = e.message || 'Gagal memuat tombol Google.';
+      els.loginErr.hidden = false;
+    }
+  }
+
+  (async function init() {
+    var user = null;
+    if (window.NihongoAuth) {
+      try { user = await window.NihongoAuth.init(); } catch (e) { user = null; }
+    }
+    renderUser(user || null);
+    if (!user) mountLogin();
+  })();
+})();
+</script>
+<script src="data/live-edit.js" defer></script>
+</body>
+</html>
