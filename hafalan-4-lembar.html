@@ -345,6 +345,13 @@
     }
     .sheet tr.speaking td.no { box-shadow: inset 3px 0 0 var(--nb-border); }
     .sheet tr.speaking td.jp .kj { color: var(--nb-yellow-ink); opacity: .8; }
+    html.dark .sheet tr.speaking td {
+      background: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      box-shadow: inset 0 1px 0 var(--nb-border), inset 0 -1px 0 var(--nb-border);
+    }
+    html.dark .sheet tr.speaking td.no { box-shadow: inset 3px 0 0 var(--nb-yellow); }
+    html.dark .sheet tr.speaking td.jp .kj { color: var(--nb-muted); opacity: 1; }
     .sheet td.no {
       width: 30px;
       text-align: right;
@@ -485,6 +492,18 @@
       background: var(--nb-surface-alt);
       white-space: nowrap;
     }
+    .ap-count {
+      flex: 0 0 auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-yellow);
+      color: var(--nb-yellow-ink);
+      white-space: nowrap;
+    }
     .ap-actions {
       flex: 0 0 auto;
       display: flex;
@@ -556,6 +575,20 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .ap-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      cursor: pointer;
+    }
+    .ap-icon:hover { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
 
     @media (max-width: 640px) {
       body.has-player { padding-bottom: 260px; }
@@ -1154,7 +1187,7 @@
         const label = key === 'benda' ? 'Kata Benda' : 'Kata Kerja';
         const count = state[key] ? state[key].count : 0;
         const numEl = document.getElementById('fcNum');
-        const wrap = document.getElementById('floatCounter');
+        const wrap = document.getElementById('apCount');
         if (numEl) numEl.textContent = count;
         if (wrap) wrap.setAttribute('aria-label', `${label}: ${count} putaran`);
       }
