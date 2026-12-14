@@ -1502,9 +1502,17 @@
         btn.style.left = (vv.offsetLeft + vv.width - w - 14 / z) + 'px';
         btn.style.top = (vv.offsetTop + vv.height - h - 16 / z) + 'px';
       }
+      // Pantau perubahan devicePixelRatio (zoom browser) walau viewport tidak berubah.
+      function watchDpr() {
+        var mq = window.matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)');
+        var onChange = function () { sync(); watchDpr(); };
+        if (mq.addEventListener) mq.addEventListener('change', onChange, { once: true });
+        else mq.addListener(onChange);
+      }
       vv.addEventListener('resize', sync);
       vv.addEventListener('scroll', sync);
       window.addEventListener('resize', sync);
+      watchDpr();
       new MutationObserver(sync).observe(btn, { attributes: true, attributeFilter: ['hidden'] });
       sync();
     })();
