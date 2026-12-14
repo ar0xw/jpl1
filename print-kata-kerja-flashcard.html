@@ -313,6 +313,7 @@
       <li>Gunakan skala <strong>100%</strong>, margin tambahan <strong>0</strong>, dan kertas A4 landscape.</li>
       <li>Lubangi lingkaran <strong>3 mm</strong> di pojok kiri depan, menembus kedua lapisan, untuk ring.</li>
       <li>10 kartu lipat per lembar (2 pasang × 5 baris). Total <strong id="noticeTotal">137</strong> kata kerja.</li>
+      <li id="formsNote">Depan kartu = bentuk kamus. Belakang kartu = arti + perubahan <strong>ます・ません</strong> (bab 1–13).</li>
     </ol>
   </div>
 
@@ -479,7 +480,16 @@
         }
         const total = document.getElementById('noticeTotal');
         if (total) total.textContent = String(VERBS.length);
+        const note = document.getElementById('formsNote');
+        if (note) note.hidden = forms === 'all';
       }
+
+      const formsSel = document.getElementById('formsSel');
+      formsSel.value = forms;
+      formsSel.addEventListener('change', () => {
+        forms = formsSel.value;
+        render();
+      });
 
       render();
     })();
