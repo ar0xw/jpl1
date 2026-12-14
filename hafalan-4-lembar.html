@@ -812,6 +812,7 @@
             <option value="1">Jeda 1&times;</option>
             <option value="1.5">Jeda 1.5&times;</option>
           </select>
+          <button type="button" class="ap-mode" id="apOrder" aria-pressed="false" title="Urutan audio: arti dulu, lalu kana">Arti &#8594; Kana</button>
           <button type="button" class="ap-mode" id="apScroll" aria-pressed="false" title="Matikan auto scroll untuk scroll dan baca sendiri">Scroll: Auto</button>
           <button type="button" class="ap-pause" id="apPause" aria-pressed="false">&#10074;&#10074; Pause</button>
           <button type="button" class="ap-stop" id="apStop">Stop</button>
@@ -978,6 +979,7 @@
         sheet: null,
         loop: true,
         speakArti: true,
+        artiFirst: false,
         autoScroll: true,
         rate: 0.9,
         gap: 0.5,
@@ -994,6 +996,11 @@
       try {
         const savedGap = Number(localStorage.getItem(GAP_KEY));
         if (savedGap >= 0.3 && savedGap <= 1.5) player.gap = savedGap;
+      } catch (e) {}
+
+      const ORDER_KEY = 'nihongo_hafalan_order_v1';
+      try {
+        if (localStorage.getItem(ORDER_KEY) === 'arti') player.artiFirst = true;
       } catch (e) {}
 
       const SCROLL_KEY = 'nihongo_hafalan_scroll_v1';
@@ -1046,8 +1053,13 @@
         const sheetLabel = player.sheet === null ? 'Semua' : `Lembar ${player.sheet + 1}`;
         const kanji = item.kanji && item.kanji !== item.kana ? `  ${item.kanji}` : '';
         document.getElementById('apSheet').textContent = `${deckLabel} · ${sheetLabel}`;
-        document.getElementById('apWord').textContent = `${item.kana}${kanji}`;
-        document.getElementById('apArti').textContent = item.indonesian;
+        if (player.artiFirst) {
+          document.getElementById('apWord').textContent = item.indonesian;
+          document.getElementById('apArti').textContent = `${item.kana}${kanji}`;
+        } else {
+          document.getElementById('apWord').textContent = `${item.kana}${kanji}`;
+          document.getElementById('apArti').textContent = item.indonesian;
+        }
         document.getElementById('apProgress').textContent = `${player.index + 1} / ${player.items.length}`;
         markSpeaking(item);
       }
@@ -1058,6 +1070,13 @@
         btn.textContent = player.paused ? '\u25B6 Lanjut' : '\u275A\u275A Pause';
         btn.classList.toggle('paused', player.paused);
         btn.setAttribute('aria-pressed', String(player.paused));
+      }
+
+      function updateOrderButton() {
+        const btn = document.getElementById('apOrder');
+        if (!btn) return;
+        btn.textContent = player.artiFirst ? 'Arti \u2192 Kana' : 'Kana \u2192 Arti';
+        btn.setAttribute('aria-pressed', String(player.artiFirst));
       }
 
       function updateScrollButton() {
@@ -1137,18 +1156,16 @@
           if (!item) break;
           updatePlayerUI();
 
-          await speakText(item.kana, 'ja-JP');
-          if (!player.active || token !== player.token) return;
-          await wait(Math.round(320 * player.gap));
-          if (!player.active || token !== player.token) return;
-
-          if (player.speakArti) {
-            await speakText(item.indonesian, 'id-ID');
+          const parts = player.artiFirst && player.speakArti
+            ? [[item.indonesian, 'id-ID'], [item.kana, 'ja-JP']]
+            : [[item.kana, 'ja-JP']].concat(player.speakArti ? [[item.indonesian, 'id-ID']] : []);
+          for (const [text, lang] of parts) {
+            await speakText(text, lang);
             if (!player.active || token !== player.token) return;
-            await wait(Math.round(450 * player.gap));
-          } else {
-            await wait(Math.round(200 * player.gap));
+            await wait(Math.round(320 * player.gap));
+            if (!player.active || token !== player.token) return;
           }
+          await wait(Math.round(200 * player.gap));
           if (!player.active || token !== player.token) return;
 
           player.index += 1;
@@ -1323,6 +1340,14 @@
         showToast(player.autoScroll ? 'Auto scroll aktif.' : 'Mode manual: scroll sendiri.');
       });
       updateScrollButton();
+      updateOrderButton();
+      document.getElementById('apOrder').addEventListener('click', () => {
+        player.artiFirst = !player.artiFirst;
+        try { localStorage.setItem(ORDER_KEY, player.artiFirst ? 'arti' : 'kana'); } catch (e) {}
+        updateOrderButton();
+        if (player.active) updatePlayerUI();
+        showToast(player.artiFirst ? 'Mode Arti \u2192 Kana.' : 'Mode Kana \u2192 Arti.');
+      });
 
       document.getElementById('apHide').addEventListener('click', () => setPlayerMin(true));
       document.getElementById('apShow').addEventListener('click', () => setPlayerMin(false));
