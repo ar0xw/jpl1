@@ -1008,15 +1008,15 @@
 
           await speakText(item.kana, 'ja-JP');
           if (!player.active || token !== player.token) return;
-          await wait(320);
+          await wait(Math.round(320 * player.gap));
           if (!player.active || token !== player.token) return;
 
           if (player.speakArti) {
             await speakText(item.indonesian, 'id-ID');
             if (!player.active || token !== player.token) return;
-            await wait(450);
+            await wait(Math.round(450 * player.gap));
           } else {
-            await wait(200);
+            await wait(Math.round(200 * player.gap));
           }
           if (!player.active || token !== player.token) return;
 
@@ -1076,7 +1076,7 @@
               <tbody>
                 ${rows.map(v => {
                   const kanji = v.kanji && v.kanji !== v.kana ? `<span class="kj">${esc(v.kanji)}</span>` : '';
-                  return `<tr>
+                  return `<tr data-num="${v.num}">
                     <td class="no">${v.num}</td>
                     <td class="jp">${esc(v.kana)}${kanji}</td>
                     <td class="arti">${esc(v.indonesian)}</td>
@@ -1187,6 +1187,10 @@
       });
 
       document.getElementById('apStop').addEventListener('click', () => stopAudio(true));
+      document.getElementById('apPause').addEventListener('click', () => {
+        if (!player.active) return;
+        setPaused(!player.paused);
+      });
       document.getElementById('apLoop').addEventListener('change', (e) => {
         player.loop = e.target.checked;
       });
@@ -1202,6 +1206,18 @@
           if (rate >= 0.5 && rate <= 2) {
             player.rate = rate;
             try { localStorage.setItem(RATE_KEY, String(rate)); } catch (err) {}
+          }
+        });
+      }
+
+      const gapSelect = document.getElementById('apGap');
+      if (gapSelect) {
+        gapSelect.value = String(player.gap);
+        gapSelect.addEventListener('change', (e) => {
+          const gap = Number(e.target.value);
+          if (gap >= 0.3 && gap <= 1.5) {
+            player.gap = gap;
+            try { localStorage.setItem(GAP_KEY, String(gap)); } catch (err) {}
           }
         });
       }
