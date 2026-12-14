@@ -57,11 +57,12 @@
     const t = tokens;
     const bg = tokenColor(t.bg, '#ffffff');
     const surface = tokenColor(t.surface, '#f5f5f5');
-    const ink = tokenColor(t.ink, '#161b3b');
-    const muted = tokenColor(t.muted, '#4b5563');
-    const accent = tokenColor(t.accent, '#17dfa5');
-    const action = tokenColor(t.action, '#315dc7');
-    const border = tokenColor(t.border, '#e3e6ef');
+    const ink = tokenColor(t.ink, '#12245c');
+    const muted = tokenColor(t.muted, '#5b6c92');
+    const accent = tokenColor(t.accent, '#1e3a8a');
+    const accentInk = '#ffffff';
+    const action = tokenColor(t.action, '#2456c8');
+    const border = tokenColor(t.border, '#cfdaec');
     const radius = Math.max(0, Math.min(32, Number(t.radius) || 12));
     const font = ['Geist', 'Plus Jakarta Sans', 'Noto Sans JP', 'system-ui'].includes(t.font) ? t.font : 'Geist';
     style.textContent = `
@@ -69,11 +70,11 @@
         --nb-bg: ${bg}; --nb-surface: ${surface}; --nb-surface-alt: ${surface};
         --nb-ink: ${ink}; --nb-muted: ${muted}; --nb-border: ${border};
         --nb-blue: ${action}; --nb-accent-text: ${action}; --nb-blue-ink: ${action}; --nb-blue-soft: ${surface};
-        --nb-mint: ${accent}; --nb-mint-ink: ${ink};
-        --nb-yellow: ${accent}; --nb-yellow-soft: ${surface}; --nb-yellow-ink: ${ink};
+        --nb-mint: ${accent}; --nb-mint-ink: ${accentInk};
+        --nb-yellow: ${accent}; --nb-yellow-soft: ${surface}; --nb-yellow-ink: ${accentInk};
         --p-bg: ${bg}; --p-surface: ${surface}; --p-card: ${surface};
         --p-ink: ${ink}; --p-muted: ${muted}; --p-border: ${border};
-        --p-accent: ${accent}; --p-accent-ink: ${ink};
+        --p-accent: ${accent}; --p-accent-ink: ${accentInk};
         --p-action: ${action}; --p-action-ink: #ffffff;
         --r-sm: ${Math.round(radius * 0.66)}px; --r-md: ${radius}px;
         --r-lg: ${Math.round(radius * 1.5)}px; --r-btn: ${radius}px;
