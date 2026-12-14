@@ -1487,6 +1487,25 @@
     })();
   </script>
   <script src="data/site-runtime.js" defer></script>
+  <script>
+    // Tombol panah pemutar tetap di sudut visual viewport saat halaman di-pinch-zoom.
+    (function () {
+      var vv = window.visualViewport;
+      var btn = document.getElementById('apShow');
+      if (!vv || !btn) return;
+      function sync() {
+        if (btn.hidden) return;
+        btn.style.right = 'auto';
+        btn.style.bottom = 'auto';
+        btn.style.left = (vv.offsetLeft + vv.width - btn.offsetWidth - 14) + 'px';
+        btn.style.top = (vv.offsetTop + vv.height - btn.offsetHeight - 16) + 'px';
+      }
+      vv.addEventListener('resize', sync);
+      vv.addEventListener('scroll', sync);
+      new MutationObserver(sync).observe(btn, { attributes: true, attributeFilter: ['hidden'] });
+      sync();
+    })();
+  </script>
   <script src="data/live-edit.js" defer></script>
 </body>
 </html>
