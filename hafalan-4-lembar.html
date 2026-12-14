@@ -194,8 +194,7 @@
       z-index: 80;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 9px;
+      padding: 8px 13px;
       border: 2px solid var(--nb-border);
       border-radius: 12px;
       background: var(--nb-yellow);
@@ -205,40 +204,11 @@
       pointer-events: none;
     }
     body.has-player .float-counter { bottom: 96px; }
-    .fc-icon {
-      width: 30px;
-      height: 30px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 6px;
-      background: var(--nb-surface);
-      color: var(--nb-ink);
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 15px;
-      font-weight: 900;
-    }
-    .fc-body {
-      display: flex;
-      flex-direction: column;
-      line-height: 1;
-    }
-    .fc-body b {
+    .float-counter b {
       font-family: 'JetBrains Mono', monospace;
       font-size: 20px;
       font-weight: 800;
       line-height: 1;
-    }
-    .fc-body small {
-      margin-top: 2px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 7px;
-      font-weight: 700;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      opacity: .75;
-      white-space: nowrap;
     }
 
     .deck-status {
@@ -633,10 +603,8 @@
       .deck-foot { margin-top: 12px; }
       .reset-btn { padding: 8px 12px; font-size: 12px; }
       .audio-hint { padding: 9px 11px; font-size: 13px; }
-      .float-counter { padding: 7px 10px; }
-      .fc-icon { width: 34px; height: 34px; font-size: 17px; }
-      .fc-body b { font-size: 23px; }
-      .fc-body small { font-size: 8.5px; }
+      .float-counter { padding: 9px 15px; }
+      .float-counter b { font-size: 23px; }
       .toast { font-size: 13.5px; }
       .ap-kicker { font-size: 10px; }
       .ap-word { font-size: 21px; }
@@ -775,11 +743,7 @@
     </div>
 
     <div class="float-counter" id="floatCounter" aria-live="polite" title="Jumlah putaran hafalan">
-      <span class="fc-icon" id="fcIcon" aria-hidden="true">動</span>
-      <span class="fc-body">
-        <b id="fcNum">0</b>
-        <small id="fcLabel">Kata Kerja</small>
-      </span>
+      <b id="fcNum">0</b>
     </div>
   </main>
 
@@ -1157,18 +1121,12 @@
 
       function updateFloatingCounter() {
         const key = activeDeck === 'benda' ? 'benda' : 'kerja';
-        const meta = key === 'benda'
-          ? { icon: '名', label: 'Kata Benda' }
-          : { icon: '動', label: 'Kata Kerja' };
+        const label = key === 'benda' ? 'Kata Benda' : 'Kata Kerja';
         const count = state[key] ? state[key].count : 0;
-        const iconEl = document.getElementById('fcIcon');
-        const labelEl = document.getElementById('fcLabel');
         const numEl = document.getElementById('fcNum');
         const wrap = document.getElementById('floatCounter');
-        if (iconEl) iconEl.textContent = meta.icon;
-        if (labelEl) labelEl.textContent = meta.label;
         if (numEl) numEl.textContent = count;
-        if (wrap) wrap.setAttribute('aria-label', `${meta.label}: ${count} putaran`);
+        if (wrap) wrap.setAttribute('aria-label', `${label}: ${count} putaran`);
       }
 
       function updateDeck(key) {
