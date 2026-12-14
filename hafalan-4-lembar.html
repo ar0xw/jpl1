@@ -1037,12 +1037,19 @@
       }
 
       function ensureRowVisible(row) {
-        const rect = row.getBoundingClientRect();
+        if (!player.autoScroll || player.paused) return;
         const bar = document.getElementById('audioPlayer');
         const barH = bar && !bar.hidden ? bar.getBoundingClientRect().height : 0;
-        const bottomGuard = barH + 24;
-        if (rect.top >= 84 && rect.bottom <= window.innerHeight - bottomGuard) return;
-        row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        const topGuard = 12;
+        const visibleBottom = window.innerHeight - barH;
+        const visibleCenter = topGuard + (visibleBottom - topGuard) / 2;
+        const rect = row.getBoundingClientRect();
+        const rowCenter = rect.top + rect.height / 2;
+        const delta = rowCenter - visibleCenter;
+        // Selalu jaga baris yang dibaca di tengah area yang terlihat.
+        // Baris 1–4 juga ikut digeser, bukan hanya saat keluar layar.
+        if (Math.abs(delta) < 16) return;
+        window.scrollBy({ top: delta, behavior: 'smooth' });
       }
 
       function markSpeaking(item) {
