@@ -372,26 +372,35 @@ body.app--timeline .app-nav {
     order: 2;
     position: static;
     transform: none;
-    width: min(100%, 1120px);
-    margin-inline: auto;
-    display: flex;
-    gap: 10px;
-    background: transparent;
-    border-top: none;
-    padding: 0 32px 22px;
+    width: min(100% - 64px, 1056px);
+    margin: 0 auto 26px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
     backdrop-filter: none;
     box-sizing: border-box;
   }
   .app-nav__item {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    border: 1px solid var(--app-border);
-    border-radius: 12px;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 20px;
+    border: 0;
+    border-left: 1px solid var(--app-border);
+    border-radius: 0;
     background: #FFFFFF;
-    font-size: 13px;
+    color: var(--app-ink);
+    font-size: 14px;
+    font-weight: 600;
   }
+  .app-nav__item:first-child { border-left: 0; }
+  .app-nav__item svg { width: 18px; height: 18px; }
   .app-nav__item.is-active {
     background: var(--app-accent);
     border-color: var(--app-accent);
@@ -406,26 +415,35 @@ body.app--timeline .app-nav {
   body.app--timeline .app-nav {
     position: static;
     transform: none;
-    width: min(100%, 960px);
-    margin-inline: auto;
-    display: flex;
-    gap: 10px;
-    background: transparent;
-    border-top: none;
-    padding: 0 32px 28px;
+    width: min(100% - 64px, 896px);
+    margin: 0 auto 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
     backdrop-filter: none;
     box-sizing: border-box;
   }
   body.app--timeline .app-nav__item {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    border: 1px solid var(--app-border);
-    border-radius: 12px;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 20px;
+    border: 0;
+    border-left: 1px solid var(--app-border);
+    border-radius: 0;
     background: #FFFFFF;
-    font-size: 13px;
+    color: var(--app-ink);
+    font-size: 14px;
+    font-weight: 600;
   }
+  body.app--timeline .app-nav__item:first-child { border-left: 0; }
+  body.app--timeline .app-nav__item svg { width: 18px; height: 18px; }
   body.app--timeline .app-nav__item.is-active {
     background: var(--app-accent);
     border-color: var(--app-accent);
