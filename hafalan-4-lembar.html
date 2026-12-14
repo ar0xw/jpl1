@@ -439,6 +439,37 @@
 
     body.has-player { padding-bottom: 185px; }
 
+    /* Penanda baca: tetap di tengah, tabel yang bergeser. */
+    .read-marker {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: min(100%, 1600px);
+      height: 58px;
+      transform: translate(-50%, -50%);
+      border-top: 1px dashed var(--nb-blue);
+      border-bottom: 1px dashed var(--nb-blue);
+      background: color-mix(in srgb, var(--nb-blue) 5%, transparent);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 45;
+      transition: opacity .2s ease;
+    }
+    body.has-player .read-marker { opacity: 1; }
+    .read-marker::before,
+    .read-marker::after {
+      content: "";
+      position: absolute;
+      top: -7px;
+      bottom: -7px;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--nb-blue);
+    }
+    .read-marker::before { left: 10px; }
+    .read-marker::after { right: 10px; }
+    @media (max-width: 639px) { .read-marker { height: 52px; } }
+
     .audio-player {
       position: fixed;
       left: 0;
@@ -792,6 +823,8 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+    <div id="readMarker" class="read-marker" aria-hidden="true"></div>
+
     <div class="audio-player" id="audioPlayer" hidden aria-live="polite">
       <div class="ap-inner">
         <div class="ap-now">
@@ -1021,6 +1054,7 @@
         if (el) el.hidden = false;
         document.body.classList.add('has-player');
         setPlayerMin(false);
+        positionReadMarker();
       }
 
       function hidePlayer() {
@@ -1034,19 +1068,29 @@
         const show = document.getElementById('apShow');
         document.body.classList.toggle('player-min', min);
         if (show) show.hidden = !(min && player.active);
+        positionReadMarker();
       }
 
-      function ensureRowVisible(row) {
-        if (!player.autoScroll || player.paused) return;
+      function visibleReadingCenter() {
         const bar = document.getElementById('audioPlayer');
         const barH = bar && !bar.hidden ? bar.getBoundingClientRect().height : 0;
         const topGuard = 12;
         const visibleBottom = window.innerHeight - barH;
-        const visibleCenter = topGuard + (visibleBottom - topGuard) / 2;
+        return topGuard + (visibleBottom - topGuard) / 2;
+      }
+
+      function positionReadMarker() {
+        const marker = document.getElementById('readMarker');
+        if (!marker) return;
+        marker.style.top = `${visibleReadingCenter()}px`;
+      }
+
+      function ensureRowVisible(row) {
+        if (!player.autoScroll || player.paused) return;
         const rect = row.getBoundingClientRect();
         const rowCenter = rect.top + rect.height / 2;
-        const delta = rowCenter - visibleCenter;
-        // Selalu jaga baris yang dibaca di tengah area yang terlihat.
+        const delta = rowCenter - visibleReadingCenter();
+        // Penanda tetap di tengah; tabel yang bergeser di bawahnya.
         // Baris 1–4 juga ikut digeser, bukan hanya saat keluar layar.
         if (Math.abs(delta) < 16) return;
         window.scrollBy({ top: delta, behavior: 'smooth' });
@@ -1366,6 +1410,7 @@
 
       document.getElementById('apHide').addEventListener('click', () => setPlayerMin(true));
       document.getElementById('apShow').addEventListener('click', () => setPlayerMin(false));
+      window.addEventListener('resize', positionReadMarker);
 
       function updateFullButton() {
         const btn = document.getElementById('apFull');
