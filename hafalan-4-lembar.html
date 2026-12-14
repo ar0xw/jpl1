@@ -354,6 +354,8 @@
       line-height: 1.25;
     }
     .sheet tr:last-child td { border-bottom: 0; }
+    /* Batas tiap 24 kata tetap terlihat walau tabelnya satu. */
+    .sheet tr.lembar-start td { border-top: 2px solid var(--nb-border); }
     .sheet tr.speaking td {
       background: var(--nb-yellow);
       color: var(--nb-yellow-ink);
@@ -1259,45 +1261,38 @@
       function renderSheets(key) {
         const wrap = document.getElementById(`sheets-${key}`);
         const items = DECKS[key].items;
-        let html = '';
+        const first = items[0];
+        const last = items[items.length - 1];
+        const rangeLabel = first && last
+          ? `#${first.num}\u2013#${last.num} \u00b7 ${esc(first.kana)} \u2192 ${esc(last.kana)}`
+          : `#1\u2013${SHEET_SIZE * SHEET_COUNT}`;
+        const sheetButtons = Array.from({ length: SHEET_COUNT }, (_, s) =>
+          `<button type="button" class="sheet-play" data-deck="${key}" data-sheet="${s}" aria-label="Putar audio Lembar ${s + 1}" title="Putar audio Lembar ${s + 1}">&#9654; Lembar ${s + 1}</button>`
+        ).join('');
 
-        for (let s = 0; s < SHEET_COUNT; s += 1) {
-          const start = sheetStart(s);
-          const end = start + SHEET_SIZE - 1;
-          const rows = items.filter(v => v.num >= start && v.num <= end);
-          const first = rows[0];
-          const last = rows[rows.length - 1];
-          const rangeLabel = first && last
-            ? `#${first.num}–#${last.num} · ${esc(first.kana)} → ${esc(last.kana)}`
-            : `#${start}–#${end}`;
-
-          html += `<section class="sheet" id="sheet-${key}-${s}">
-            <header class="sheet-head">
-              <div>
-                <b>Lembar ${s + 1}</b>
-                <small>${rangeLabel}</small>
-              </div>
-              <div class="sheet-tools">
-                <button type="button" class="sheet-play" data-deck="${key}" data-sheet="${s}" aria-label="Putar audio Lembar ${s + 1}" title="Putar audio Lembar ${s + 1}">&#9654; Putar</button>
-              </div>
-            </header>
-            <table>
-              <thead><tr><th style="width:34px;">No</th><th style="width:38%;">Kata</th><th>Arti</th></tr></thead>
-              <tbody>
-                ${rows.map(v => {
-                  const kanji = v.kanji && v.kanji !== v.kana ? `<span class="kj">${esc(v.kanji)}</span>` : '';
-                  return `<tr data-num="${v.num}">
-                    <td class="no">${v.num}</td>
-                    <td class="jp">${esc(v.kana)}${kanji}</td>
-                    <td class="arti">${esc(v.indonesian)}</td>
-                  </tr>`;
-                }).join('')}
-              </tbody>
-            </table>
-          </section>`;
-        }
-
-        wrap.innerHTML = html;
+        wrap.innerHTML = `<section class="sheet" id="sheet-${key}-full">
+          <header class="sheet-head">
+            <div>
+              <b>Tabel lengkap</b>
+              <small>${rangeLabel}</small>
+            </div>
+            <div class="sheet-tools">${sheetButtons}</div>
+          </header>
+          <table>
+            <thead><tr><th style="width:34px;">No</th><th style="width:38%;">Kata</th><th>Arti</th></tr></thead>
+            <tbody>
+              ${items.map(v => {
+                const kanji = v.kanji && v.kanji !== v.kana ? `<span class="kj">${esc(v.kanji)}</span>` : '';
+                const sheetEdge = v.num > 1 && (v.num - 1) % SHEET_SIZE === 0 ? ' class="lembar-start"' : '';
+                return `<tr data-num="${v.num}"${sheetEdge}>
+                  <td class="no">${v.num}</td>
+                  <td class="jp">${esc(v.kana)}${kanji}</td>
+                  <td class="arti">${esc(v.indonesian)}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </section>`;
       }
 
       function updateFloatingCounter() {
