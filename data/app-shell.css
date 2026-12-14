@@ -654,7 +654,7 @@ body.app--timeline .app-nav {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
     gap: 0;
-    background: #FFFFFF;
+    background: var(--app-surface);
     border: 1px solid var(--app-border);
     border-radius: 10px;
     padding: 0;
@@ -671,7 +671,7 @@ body.app--timeline .app-nav {
     border: 0;
     border-left: 1px solid var(--app-border);
     border-radius: 0;
-    background: #FFFFFF;
+    background: var(--app-surface);
     color: var(--app-ink);
     font-size: 14px;
     font-weight: 600;
