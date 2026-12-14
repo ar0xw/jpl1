@@ -413,7 +413,11 @@
       waitForEditor((editor) => {
         const entered = editor.enter();
         setEditing(entered);
-        if (!entered) setState('Gagal masuk mode edit');
+        if (!entered) { setState('Gagal masuk mode edit'); return; }
+        const stats = editor.stats && editor.stats();
+        setState(stats
+          ? `Mode edit · ${stats.text} teks, ${stats.img} gambar`
+          : 'Mode edit');
       });
     });
     btnSave.addEventListener('click', async () => {
