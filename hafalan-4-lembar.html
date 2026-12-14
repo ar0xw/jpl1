@@ -1246,6 +1246,13 @@
         if (!player.active) return;
         setPaused(!player.paused);
       });
+      document.getElementById('apScroll').addEventListener('click', () => {
+        player.autoScroll = !player.autoScroll;
+        try { localStorage.setItem(SCROLL_KEY, player.autoScroll ? 'auto' : 'manual'); } catch (e) {}
+        updateScrollButton();
+        showToast(player.autoScroll ? 'Auto scroll aktif.' : 'Mode manual: scroll sendiri.');
+      });
+      updateScrollButton();
       document.getElementById('apLoop').addEventListener('change', (e) => {
         player.loop = e.target.checked;
       });
