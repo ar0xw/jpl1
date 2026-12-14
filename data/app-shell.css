@@ -1,17 +1,17 @@
 /* ShikenGO-style app shell for the home and timeline.
-   Dark green, one accent, no mascots or stock art. */
+   Deep navy, one accent, no mascots or stock art. */
 
 :root {
-  --app-bg: #0a1d16;
-  --app-bg-2: #0d261d;
-  --app-surface: #10291f;
-  --app-surface-2: #15352a;
-  --app-ink: #e9f7f0;
-  --app-muted: #9db8ac;
-  --app-border: #214636;
-  --app-accent: #2fbf8f;
-  --app-accent-2: #63e0b7;
-  --app-accent-ink: #062017;
+  --app-bg: #0A1330;
+  --app-bg-2: #0D1B45;
+  --app-surface: #101D47;
+  --app-surface-2: #182762;
+  --app-ink: #EDF2FF;
+  --app-muted: #97A8D3;
+  --app-border: #2A3D7A;
+  --app-accent: #2F5BD8;
+  --app-accent-2: #7FA0F5;
+  --app-accent-ink: #FFFFFF;
   --app-danger: #f87171;
   --app-font: "Geist", "Noto Sans JP", system-ui, sans-serif;
   --app-jp: "Noto Sans JP", "Geist", system-ui, sans-serif;
@@ -31,8 +31,8 @@ body.app {
   margin: 0;
   min-height: 100svh;
   background:
-    radial-gradient(120% 70% at 50% -10%, #123a2c 0%, transparent 60%),
-    radial-gradient(90% 60% at 100% 100%, #0d2a20 0%, transparent 55%),
+    radial-gradient(120% 70% at 50% -10%, #16265C 0%, transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, #0D1B45 0%, transparent 55%),
     var(--app-bg);
   color: var(--app-ink);
   font-family: var(--app-font);
@@ -51,7 +51,7 @@ body.app {
   .app-shell {
     border-left: 1px solid rgba(255, 255, 255, 0.04);
     border-right: 1px solid rgba(255, 255, 255, 0.04);
-    background: rgba(7, 24, 18, 0.35);
+    background: rgba(8, 17, 48, 0.35);
   }
 }
 
@@ -107,10 +107,10 @@ body.app {
   overflow: hidden;
   margin: 4px 0 26px;
   padding: 22px 20px 20px;
-  border: 1px solid #1f4a38;
+  border: 1px solid #1B2C63;
   border-radius: 22px;
   background:
-    linear-gradient(150deg, #143b2d 0%, #0f2c22 55%, #0c241c 100%);
+    linear-gradient(150deg, #13245C 0%, #0C183E 55%, #0A1330 100%);
 }
 
 .app-hero::before {
@@ -145,7 +145,7 @@ body.app {
   max-width: 30ch;
   font-size: 14px;
   line-height: 1.55;
-  color: #cfe7dc;
+  color: #B9CCFF;
 }
 
 .app-hero__note {
@@ -186,7 +186,7 @@ body.app {
 }
 
 .app-card:hover {
-  border-color: #2f6c54;
+  border-color: #2A3D7A;
   background: var(--app-surface-2);
 }
 
@@ -280,26 +280,26 @@ body.app .le-panel {
 
 /* Timeline page: reuse the old roadmap markup with the app tokens. */
 body.app--timeline {
-  --nb-bg: #0a1d16;
-  --nb-surface: #10291f;
-  --nb-surface-alt: #15352a;
-  --nb-ink: #e9f7f0;
-  --nb-border: #214636;
-  --nb-muted: #9db8ac;
+  --nb-bg: #0A1330;
+  --nb-surface: #101D47;
+  --nb-surface-alt: #182762;
+  --nb-ink: #EDF2FF;
+  --nb-border: #2A3D7A;
+  --nb-muted: #97A8D3;
   --nb-shadow: rgba(0, 0, 0, 0.35);
-  --nb-yellow: #2fbf8f;
-  --nb-yellow-ink: #062017;
-  --nb-blue: #1f8a62;
-  --nb-accent-text: #63e0b7;
-  --nb-blue-soft: #15352a;
-  --nb-blue-ink: #63e0b7;
-  --nb-mint: #1f9d75;
-  --nb-mint-ink: #eafff7;
-  --nb-lilac: #15352a;
-  --nb-lilac-ink: #a7f3d0;
-  --nb-coral: #3b1d22;
-  --nb-coral-ink: #fca5a5;
-  --nb-row-alt: #0d261d;
+  --nb-yellow: #2F5BD8;
+  --nb-yellow-ink: #FFFFFF;
+  --nb-blue: #7FA0F5;
+  --nb-accent-text: #7FA0F5;
+  --nb-blue-soft: #182762;
+  --nb-blue-ink: #7FA0F5;
+  --nb-mint: #2F5BD8;
+  --nb-mint-ink: #FFFFFF;
+  --nb-lilac: #182762;
+  --nb-lilac-ink: #B9CCFF;
+  --nb-coral: #2F5BD8;
+  --nb-coral-ink: #FFFFFF;
+  --nb-row-alt: #0D1B45;
   padding-bottom: 92px;
 }
 
