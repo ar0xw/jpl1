@@ -20,6 +20,23 @@
   --app-jp: "Noto Sans JP", "Geist", system-ui, sans-serif;
 }
 
+/* Dark: deep navy paper, same blue family as the rest of the site. */
+html.dark {
+  --app-bg: #00182F;
+  --app-bg-2: #02203D;
+  --app-navy: #00152B;
+  --app-navy-soft: #0A3558;
+  --app-surface: #00254A;
+  --app-surface-2: #06335E;
+  --app-soft: #0A3558;
+  --app-ink: #EDF3FA;
+  --app-muted: #9DB4CC;
+  --app-border: #2E4F73;
+  --app-accent: #2B6CAE;
+  --app-accent-2: #3F82C7;
+  --app-accent-ink: #FFFFFF;
+}
+
 html {
   background: var(--app-bg);
 }
@@ -108,6 +125,38 @@ body.app ::selection {
   display: block;
 }
 
+.app-top__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.app-theme {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #5B93D6;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.app-theme:hover { background: rgba(255, 255, 255, 0.22); }
+
+.app-theme svg {
+  width: 18px;
+  height: 18px;
+}
+
+.app-theme__sun { display: none; }
+html.dark .app-theme__sun { display: block; }
+html.dark .app-theme__moon { display: none; }
+
 /* Hero: plain document heading block on white. */
 .app-hero {
   position: relative;
@@ -166,7 +215,7 @@ body.app ::selection {
   padding: 12px 18px;
   border: 1px solid var(--app-border);
   border-radius: 9px;
-  background: #FFFFFF;
+  background: var(--app-surface);
   color: var(--app-ink);
   text-decoration: none;
   font-size: 14px;
@@ -388,7 +437,7 @@ a.app-stat:active {
   width: min(100%, 480px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: rgba(255, 255, 255, 0.97);
+  background: color-mix(in srgb, var(--app-surface) 97%, transparent);
   border-top: 1px solid var(--app-border);
   padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
   backdrop-filter: blur(10px);
@@ -466,9 +515,32 @@ body.app--timeline main {
   padding: 16px 18px 96px !important;
 }
 
-body.app--timeline [data-nav-root],
-body.app--timeline #themeToggle {
+body.app--timeline [data-nav-root] {
   display: none !important;
+}
+
+/* Dark timeline reuses the washi navy palette. */
+html.dark body.app--timeline {
+  --nb-bg: #00182F;
+  --nb-surface: #00254A;
+  --nb-surface-alt: #06335E;
+  --nb-ink: #EDF3FA;
+  --nb-border: #2E4F73;
+  --nb-muted: #9DB4CC;
+  --nb-shadow: rgba(0, 0, 0, 0.35);
+  --nb-yellow: #2B6CAE;
+  --nb-yellow-ink: #FFFFFF;
+  --nb-blue: #2B6CAE;
+  --nb-accent-text: #8FBBE8;
+  --nb-blue-soft: #0A3558;
+  --nb-blue-ink: #CFE3F7;
+  --nb-mint: #0A3558;
+  --nb-mint-ink: #CFE3F7;
+  --nb-lilac: #0A3558;
+  --nb-lilac-ink: #CFE3F7;
+  --nb-coral: #0A3558;
+  --nb-coral-ink: #CFE3F7;
+  --nb-row-alt: #02203D;
 }
 
 body.app--timeline #nbFullscreenFab {
@@ -499,14 +571,14 @@ body.app--timeline .app-nav {
     order: 1;
     width: 100%;
     margin: 0;
-    padding: 24px max(32px, calc((100vw - 1120px) / 2 + 32px)) 20px;
+    padding: 24px clamp(24px, 3vw, 48px) 20px;
     box-sizing: border-box;
   }
   .app-shell main {
     order: 3;
-    width: min(100%, 1120px);
+    width: 100%;
     margin-inline: auto;
-    padding: 0 32px 56px;
+    padding: 0 clamp(24px, 3vw, 48px) 56px;
     box-sizing: border-box;
   }
   .app-brand h1 { font-size: 30px; }
@@ -532,7 +604,7 @@ body.app--timeline .app-nav {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
     gap: 0;
-    background: #FFFFFF;
+    background: var(--app-surface);
     border: 1px solid var(--app-border);
     border-radius: 10px;
     padding: 0;
@@ -549,7 +621,7 @@ body.app--timeline .app-nav {
     border: 0;
     border-left: 1px solid var(--app-border);
     border-radius: 0;
-    background: #FFFFFF;
+    background: var(--app-surface);
     color: var(--app-ink);
     font-size: 14px;
     font-weight: 600;
@@ -569,15 +641,15 @@ body.app--timeline .app-nav {
   body.app--timeline > header { order: 1; }
   body.app--timeline > main { order: 3; }
   body.app--timeline .app-nav { order: 2; margin-top: 20px; }
-  body.app--timeline > header > div { max-width: 960px !important; }
+  body.app--timeline > header > div { max-width: 1200px !important; }
   body.app--timeline main {
-    max-width: 960px !important;
+    max-width: 1200px !important;
     padding: 24px 32px 40px !important;
   }
   body.app--timeline .app-nav {
     position: static;
     transform: none;
-    width: min(100% - 64px, 896px);
+    width: min(100% - 64px, 1136px);
     margin: 0 auto 28px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
