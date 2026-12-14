@@ -521,6 +521,22 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .ap-mode {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ap-mode[aria-pressed="true"] {
+      background: var(--nb-yellow);
+      color: var(--nb-yellow-ink);
+    }
     .ap-pause {
       border: 1.5px solid var(--nb-border);
       border-radius: 6px;
@@ -613,6 +629,7 @@
       .ap-toggle { font-size: 12.5px; gap: 5px; }
       .ap-toggle input { width: 17px; height: 17px; }
       .ap-rate { font-size: 12.5px; padding: 5px 6px; }
+      .ap-mode { padding: 7px 10px; font-size: 12.5px; }
       .ap-pause, .ap-stop { padding: 7px 12px; font-size: 13px; }
       body.has-player { padding-bottom: 310px; }
       body.has-player .toast { bottom: 306px; }
@@ -737,6 +754,7 @@
             <option value="1">Jeda 1&times;</option>
             <option value="1.5">Jeda 1.5&times;</option>
           </select>
+          <button type="button" class="ap-mode" id="apScroll" aria-pressed="false" title="Matikan auto scroll untuk scroll dan baca sendiri">Scroll: Auto</button>
           <button type="button" class="ap-pause" id="apPause" aria-pressed="false">&#10074;&#10074; Pause</button>
           <button type="button" class="ap-stop" id="apStop">Stop</button>
         </div>
@@ -896,6 +914,7 @@
         sheet: null,
         loop: true,
         speakArti: true,
+        autoScroll: true,
         rate: 0.9,
         gap: 0.5,
         token: 0,
