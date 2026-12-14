@@ -82,7 +82,9 @@
     '[id^="print"]',
     '[id^="tab_"]',
     '[id^="btn"]',
-    'nav',
+    // Menu aplikasi (strip Home/Timeline) tetap boleh disunting; menu situs
+    // yang dibuat skrip header tetap dilindungi.
+    'nav:not(.app-nav)',
     '[data-nav-root]',
     '.nav-menu',
   ].join(',');
@@ -2837,6 +2839,22 @@
       if (isSkippedEl(target)) {
         toast('Elemen ini dilindungi: bagian yang dibuat skrip atau lembar cetak.');
         return;
+      }
+      // Gambar yang dimuat belakangan oleh skrip (mis. avatar) didaftarkan saat diklik.
+      const rawImg = target.closest('img');
+      if (rawImg && !rawImg.dataset.leKey && !isSkippedEl(rawImg)) {
+        const key = cssPath(rawImg);
+        if (key) {
+          rawImg.dataset.leKey = key;
+          rawImg.dataset.leKind = 'img';
+          if (!editOriginals.has(key)) {
+            editOriginals.set(key, { el: rawImg, kind: 'img', value: rawImg.getAttribute('src') || '' });
+          }
+          event.preventDefault();
+          event.stopPropagation();
+          selectElement(rawImg, additive);
+          return;
+        }
       }
       // Wadah teks murni (mis. <div>PREMIUM</div>) didaftarkan agar langsung bisa disunting.
       if (!target.dataset.leKey && ownText(target)) {
