@@ -203,6 +203,10 @@
       font-weight: 800;
       cursor: pointer;
     }
+    body.player-min .audio-player { display: none; }
+    body.has-player.player-min { padding-bottom: 66px; }
+    body.has-player.player-min .toast { bottom: 76px; }
+    .ap-icon[aria-pressed="true"] { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
 
     .deck-status {
       display: flex;
@@ -593,7 +597,6 @@
     @media (max-width: 640px) {
       body.has-player { padding-bottom: 260px; }
       body.has-player .toast { bottom: 256px; }
-      body.has-player .float-counter { bottom: 206px; }
       .ap-inner { gap: 6px; }
       .ap-now { flex-basis: 100%; }
       .ap-progress { order: 3; }
@@ -645,8 +648,10 @@
       .deck-foot { margin-top: 12px; }
       .reset-btn { padding: 8px 12px; font-size: 12px; }
       .audio-hint { padding: 9px 11px; font-size: 13px; }
-      .float-counter { padding: 9px 15px; }
-      .float-counter b { font-size: 23px; }
+      .ap-count { font-size: 13px; padding: 5px 11px; }
+      .ap-count b { font-size: 15px; }
+      .ap-icon { width: 34px; height: 34px; }
+      .ap-show { padding: 11px 16px; font-size: 13px; }
       .toast { font-size: 13.5px; }
       .ap-kicker { font-size: 10px; }
       .ap-word { font-size: 21px; }
@@ -659,7 +664,9 @@
       .ap-pause, .ap-stop { padding: 7px 12px; font-size: 13px; }
       body.has-player { padding-bottom: 310px; }
       body.has-player .toast { bottom: 306px; }
-      body.has-player .float-counter { bottom: 250px; }
+      body.has-player.player-min { padding-bottom: 82px; }
+      body.has-player.player-min .toast { bottom: 92px; }
+      .ap-icon { width: 34px; height: 34px; }
     }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
@@ -972,21 +979,27 @@
         const el = document.getElementById('audioPlayer');
         if (el) el.hidden = false;
         document.body.classList.add('has-player');
+        setPlayerMin(false);
       }
 
       function hidePlayer() {
         const el = document.getElementById('audioPlayer');
         if (el) el.hidden = true;
         document.body.classList.remove('has-player');
+        setPlayerMin(false);
+      }
+
+      function setPlayerMin(min) {
+        const show = document.getElementById('apShow');
+        document.body.classList.toggle('player-min', min);
+        if (show) show.hidden = !(min && player.active);
       }
 
       function ensureRowVisible(row) {
         const rect = row.getBoundingClientRect();
         const bar = document.getElementById('audioPlayer');
-        const counter = document.getElementById('floatCounter');
         const barH = bar && !bar.hidden ? bar.getBoundingClientRect().height : 0;
-        const counterH = counter ? counter.getBoundingClientRect().height + 12 : 0;
-        const bottomGuard = barH + 24 + counterH;
+        const bottomGuard = barH + 24;
         if (rect.top >= 84 && rect.bottom <= window.innerHeight - bottomGuard) return;
         row.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }
@@ -1284,6 +1297,39 @@
         showToast(player.autoScroll ? 'Auto scroll aktif.' : 'Mode manual: scroll sendiri.');
       });
       updateScrollButton();
+
+      document.getElementById('apHide').addEventListener('click', () => setPlayerMin(true));
+      document.getElementById('apShow').addEventListener('click', () => setPlayerMin(false));
+
+      function updateFullButton() {
+        const btn = document.getElementById('apFull');
+        if (!btn) return;
+        const on = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.title = on ? 'Keluar layar penuh' : 'Layar penuh';
+        btn.setAttribute('aria-label', btn.title);
+      }
+      document.getElementById('apFull').addEventListener('click', async () => {
+        const root = document.documentElement;
+        const on = document.fullscreenElement || document.webkitFullscreenElement;
+        try {
+          if (!on) {
+            const req = root.requestFullscreen || root.webkitRequestFullscreen;
+            if (!req) throw new Error('unsupported');
+            await req.call(root);
+          } else {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) await exit.call(document);
+          }
+        } catch (e) {
+          showToast('Layar penuh tidak didukung browser ini.');
+        }
+        updateFullButton();
+      });
+      document.addEventListener('fullscreenchange', updateFullButton);
+      document.addEventListener('webkitfullscreenchange', updateFullButton);
+      updateFullButton();
+
       document.getElementById('apLoop').addEventListener('change', (e) => {
         player.loop = e.target.checked;
       });
