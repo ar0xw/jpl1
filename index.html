@@ -1,8 +1,10 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-type="software" data-radius="soft" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <title>JFT Basic — Belajar bahasa Jepang</title>
 <meta name="description" content="Latihan JFT-Basic: hafalan 4 lembar kata kerja dan kata benda, kotoba Tekisuto Bab 1–4, dan timeline belajar.">
 <meta property="og:type" content="website">
@@ -32,11 +34,15 @@
   </header>
 
   <main>
-    <section class="app-hero" aria-labelledby="homeHello">
+    <section class="app-hero" aria-labelledby="homeHello" data-enter>
       <p class="app-hero__hello" id="homeHello">Halo!</p>
       <h2 class="app-hero__title" id="homeTitle">JFT-Basic</h2>
       <p>Bahasa Jepang untuk hidup dan kerja sehari-hari.</p>
       <p class="app-hero__note">Rencana 9 hari · hafalan 4 lembar</p>
+      <div class="app-actions">
+        <a class="app-btn app-btn--primary" href="hafalan-4-lembar.html">Mulai hafalan</a>
+        <a class="app-btn" href="roadmap.html">Lihat timeline</a>
+      </div>
     </section>
 
     <section class="app-section" aria-labelledby="lanjutTitle">
@@ -80,6 +86,16 @@
 </nav>
 
 <script src="data/nihongo-auth.js"></script>
+<script>
+(function () {
+  var enter = document.querySelectorAll('[data-enter]');
+  if (enter.length) {
+    requestAnimationFrame(function () {
+      enter.forEach(function (el) { el.classList.add('is-in'); });
+    });
+  }
+})();
+</script>
 <script>
 (function () {
   var hello = document.getElementById('homeHello');
