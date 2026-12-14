@@ -409,7 +409,8 @@ body.app--timeline .app-nav {
   }
   .app-brand h1 { font-size: 30px; }
   .app-hero { padding: 34px 32px; margin: 4px 0 30px; }
-  .app-hero__hello { font-size: 34px; }
+  .app-hero .app-hero__hello { font-size: 32px; }
+  .app-hero .app-hero__title { color: #7FA0F5; font-size: 18px; }
   .app-hero p { max-width: 52ch; font-size: 15px; }
   .app-section h2 { font-size: 20px; margin-bottom: 14px; }
   .app-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
