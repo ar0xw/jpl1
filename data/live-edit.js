@@ -116,6 +116,7 @@
   let pageOriginalPositions = new Map();
   let pageDrag = null;
   let editing = false;
+  let editStats = { text: 0, img: 0 };
   let selectedEl = null;
   const selectedEls = new Set();
   let ui = null;
