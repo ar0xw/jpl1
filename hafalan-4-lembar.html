@@ -30,6 +30,9 @@
     }
   </script>
   <style>
+    /* Header ikut saat halaman di-zoom/scroll; menu dan panah kembali tetap terjangkau. */
+    body > header { position: sticky; top: 0; z-index: 80; }
+
     :root {
       --nb-bg: #FFFFFF;
       --nb-surface: #FFFFFF;
