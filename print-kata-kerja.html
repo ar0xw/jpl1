@@ -448,6 +448,12 @@
         <option value="gol">Per Golongan</option>
       </select>
     </label></span>
+    <label>Bentuk
+      <select id="formsSel" style="background:#fff;color:#18181b;border:1.5px solid #18181b;border-radius:5px;padding:5px 8px;font:700 12px/1 'Archivo',sans-serif;">
+        <option value="bab13">Bab 1–13 (ます・ません)</option>
+        <option value="all">Semua bentuk</option>
+      </select>
+    </label>
     <div class="spacer"></div>
     <label id="imgWrap"><input type="checkbox" id="imgToggle"> Tampilkan gambar</label>
     <button type="button" onclick="window.print()">Cetak / Simpan PDF</button>
@@ -510,6 +516,8 @@
       const params = new URLSearchParams(location.search);
       let showImages = params.get('gambar') === '1';
       let mode = params.get('urut') === 'gol' ? 'gol' : 'pdf';
+      // Bab 1–13 baru memakai bentuk sopan ます・ません.
+      let forms = params.get('bentuk') === 'all' ? 'all' : 'bab13';
 
       const GROUP = {
         godan: { label: '1', cls: 'g1' },
@@ -609,17 +617,20 @@
 
       function render() {
         const useGrouped = mode === 'gol';
-        const imgsOn = showImages && useGrouped;
+        const onlyBasic = forms === 'bab13';
+        const imgsOn = showImages && useGrouped && !onlyBasic;
 
-        const cols = imgsOn
-          ? ['2.6%', '5%', '14%', '16%', '3%', '10%', '11%', '9%', '9%', '10%', '10.4%']
-          : ['3%', '15%', '18%', '3.4%', '10%', '11%', '9%', '9%', '10%', '11.6%'];
+        const cols = onlyBasic
+          ? ['5%', '26%', '32%', '5%', '16%', '16%']
+          : imgsOn
+            ? ['2.6%', '5%', '14%', '16%', '3%', '10%', '11%', '9%', '9%', '10%', '10.4%']
+            : ['3%', '15%', '18%', '3.4%', '10%', '11%', '9%', '9%', '10%', '11.6%'];
 
         document.getElementById('cols').innerHTML = cols
           .map((w) => `<col style="width:${w}">`)
           .join('');
 
-        const colCount = imgsOn ? 11 : 10;
+        const colCount = onlyBasic ? 6 : imgsOn ? 11 : 10;
 
         function verbRow(v) {
           const c = conjugate(v);
