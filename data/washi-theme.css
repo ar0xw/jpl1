@@ -254,6 +254,14 @@ html.dark {
     border-width: 1px !important;
   }
 
+  /* Desktop lebar: pakai ruang layar, jangan menyisakan margin besar. */
+  @media (min-width: 1280px) {
+    main[class*="max-w-5xl"] { max-width: 1440px !important; }
+    main[class*="max-w-4xl"] { max-width: 1120px !important; }
+    main[class*="max-w-[960px]"] { max-width: 1240px !important; }
+    main[class*="max-w-[1100px]"] { max-width: 1400px !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
