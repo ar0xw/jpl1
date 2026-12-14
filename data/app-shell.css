@@ -1,18 +1,21 @@
-/* ShikenGO-style app shell for the home and timeline.
-   Deep navy, one accent, no mascots or stock art. */
+/* Official-document app shell for the home and timeline (JPF-style).
+   White ground, dark navy masthead, one JPF blue family, hairline rules. */
 
 :root {
-  --app-bg: #0A1330;
-  --app-bg-2: #0D1B45;
-  --app-surface: #101D47;
-  --app-surface-2: #182762;
-  --app-ink: #EDF2FF;
-  --app-muted: #97A8D3;
-  --app-border: #2A3D7A;
-  --app-accent: #2F5BD8;
-  --app-accent-2: #7FA0F5;
+  --app-bg: #FFFFFF;
+  --app-bg-2: #F2F4F5;
+  --app-navy: #00254A;
+  --app-navy-soft: #06335E;
+  --app-surface: #FFFFFF;
+  --app-surface-2: #F2F4F5;
+  --app-soft: #EAF1F8;
+  --app-ink: #00254A;
+  --app-muted: #4A5B6E;
+  --app-border: #D6DEE8;
+  --app-accent: #014A7C;
+  --app-accent-2: #1D55A2;
   --app-accent-ink: #FFFFFF;
-  --app-danger: #f87171;
+  --app-danger: #B42318;
   --app-font: "Geist", "Noto Sans JP", system-ui, sans-serif;
   --app-jp: "Noto Sans JP", "Geist", system-ui, sans-serif;
 }
@@ -30,10 +33,7 @@ html {
 body.app {
   margin: 0;
   min-height: 100svh;
-  background:
-    radial-gradient(120% 70% at 50% -10%, #16265C 0%, transparent 60%),
-    radial-gradient(90% 60% at 100% 100%, #0D1B45 0%, transparent 55%),
-    var(--app-bg);
+  background: var(--app-bg);
   color: var(--app-ink);
   font-family: var(--app-font);
   -webkit-font-smoothing: antialiased;
@@ -51,17 +51,24 @@ body.app {
   .app-shell {
     border-left: 1px solid var(--app-border);
     border-right: 1px solid var(--app-border);
-    background: #FFFFFF;
+    background: var(--app-surface);
   }
 }
 
-/* Header */
+body.app ::selection {
+  background: var(--app-accent);
+  color: #FFFFFF;
+}
+
+/* Header: JPF-style navy masthead, full bleed inside the shell column. */
 .app-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 24px 0 18px;
+  margin: 0 -18px 4px;
+  padding: 20px 18px 16px;
+  background: var(--app-navy);
 }
 
 .app-brand h1 {
@@ -70,22 +77,22 @@ body.app {
   line-height: 1.1;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--app-ink);
 }
 
 .app-brand p {
   margin: 4px 0 0;
   font-size: 13px;
-  color: var(--app-muted);
+  color: #9DB4CC;
 }
 
 .app-user {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 2px solid var(--app-accent);
-  background: var(--app-surface-2);
-  color: var(--app-ink);
+  border: 2px solid #5B93D6;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -101,27 +108,16 @@ body.app {
   display: block;
 }
 
-/* Hero */
+/* Hero: plain document heading block on white. */
 .app-hero {
   position: relative;
-  overflow: hidden;
-  margin: 4px 0 26px;
+  margin: 14px 0 26px;
   padding: 22px 20px 20px;
-  border: 1px solid #1B2C63;
-  border-radius: 22px;
-  background:
-    linear-gradient(150deg, #13245C 0%, #0C183E 55%, #0A1330 100%);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: var(--app-surface);
 }
 
-.app-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Ctext x='8' y='34' font-family='Noto Sans JP, sans-serif' font-size='26' fill='%23d9fff0'%3E%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8A%E3%81%8B%E3%81%8D%E3%81%8F%E3%81%91%E3%81%93%3C/text%3E%3Ctext x='24' y='76' font-family='Noto Sans JP, sans-serif' font-size='26' fill='%23d9fff0'%3E%E3%81%95%E3%81%97%E3%81%99%E3%81%9B%E3%81%9D%E3%81%9F%E3%81%A1%E3%81%A4%E3%81%A6%E3%81%A8%3C/text%3E%3Ctext x='8' y='118' font-family='Noto Sans JP, sans-serif' font-size='26' fill='%23d9fff0'%3E%E3%81%AA%E3%81%AB%E3%81%AC%E3%81%AD%E3%81%AE%E3%81%AF%E3%81%B2%E3%81%B5%E3%81%B8%E3%81%BB%3C/text%3E%3C/svg%3E");
-  background-size: 240px 160px;
-}
 
 .app-hero__hello {
   margin: 0 0 10px;
@@ -129,23 +125,22 @@ body.app {
   line-height: 1.15;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--app-ink);
 }
 
 .app-hero__title {
   margin: 0 0 6px;
   font-size: 16px;
   font-weight: 600;
-  color: var(--app-accent-2);
+  color: var(--app-accent);
 }
 
 .app-hero p {
-  position: relative;
   margin: 0;
   max-width: 30ch;
   font-size: 14px;
   line-height: 1.55;
-  color: #B9CCFF;
+  color: var(--app-muted);
 }
 
 .app-hero__note {
@@ -164,7 +159,7 @@ body.app {
   font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--app-ink);
 }
 
 .app-cards {
@@ -186,8 +181,8 @@ body.app {
 }
 
 .app-card:hover {
-  border-color: #2A3D7A;
-  background: var(--app-surface-2);
+  border-color: color-mix(in srgb, var(--app-accent-2) 55%, var(--app-border));
+  background: var(--app-surface);
 }
 
 .app-card__icon {
@@ -197,8 +192,8 @@ body.app {
   display: grid;
   place-items: center;
   flex: none;
-  background: rgba(47, 91, 216, 0.14);
-  color: var(--app-accent-2);
+  background: var(--app-soft);
+  color: var(--app-accent);
 }
 
 .app-card__icon svg {
@@ -241,7 +236,7 @@ body.app {
   width: min(100%, 480px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: rgba(8, 17, 48, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   border-top: 1px solid var(--app-border);
   padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
   backdrop-filter: blur(10px);
@@ -265,8 +260,8 @@ body.app {
 }
 
 .app-nav__item.is-active {
-  color: var(--app-accent-2);
-  background: rgba(47, 91, 216, 0.10);
+  color: var(--app-accent);
+  background: var(--app-soft);
 }
 
 /* Keep the editor above the bottom bar */
