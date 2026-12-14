@@ -457,11 +457,6 @@ body.app--timeline .app-nav {
   .app-hero {
     padding: 34px 32px;
     margin: 4px 0 30px;
-    min-height: max(360px, calc(100svh - 210px));
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
   }
   .app-hero .app-hero__hello { font-size: 32px; }
   .app-hero .app-hero__title { color: var(--app-accent); font-size: 18px; }
