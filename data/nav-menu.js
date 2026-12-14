@@ -29,6 +29,15 @@
       @media screen and (max-width: 639px) {
         header a[title="Beranda (Home)"] { display: none !important; }
       }
+      @media screen {
+        #navBurgerPanel {
+          width: min(18rem, calc(100vw - 16px)) !important;
+          max-height: min(78vh, calc(100dvh - 96px)) !important;
+        }
+      }
+      @media screen and (min-width: 640px) {
+        #navBurgerPanel { width: min(20rem, calc(100vw - 16px)) !important; }
+      }
     `;
     document.head.appendChild(responsiveStyle);
   }
