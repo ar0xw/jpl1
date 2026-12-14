@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T09:45:19Z",
+  "title": "Design System: JFT Basic",
+  "extensions": {
+    "colorMeta": {
+      "ink-navy": {
+        "role": "primary",
+        "displayName": "Ink Navy",
+        "canonical": "#00254A",
+        "tonalRamp": [
+          "#001121",
+          "#00162B",
+          "#001A34",
+          "#001F3E",
+          "#B8BCC1",
+          "#DBDEE0",
+          "#F0F1F2",
+          "#FFFFFF"
+        ]
+      },
+      "jpf-blue": {
+        "role": "primary",
+        "displayName": "Jpf Blue",
+        "canonical": "#014A7C",
+        "tonalRamp": [
+          "#002138",
+          "#002B48",
+          "#003458",
+          "#013E68",
+          "#B8C1C7",
+          "#DBE0E3",
+          "#F0F2F3",
+          "#FFFFFF"
+        ]
+      },
+      "link-blue": {
+        "role": "primary",
+        "displayName": "Link Blue",
+        "canonical": "#1D55A2",
+        "tonalRamp": [
+          "#0D2649",
+          "#11315E",
+          "#143C73",
+          "#184787",
+          "#BBC2CC",
+          "#DDE1E6",
+          "#F0F2F4",
+          "#FFFFFF"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#737373",
+          "#949494",
+          "#B4B4B4",
+          "#D5D5D5",
+          "#D8D8D8",
+          "#EBEBEB",
+          "#F7F7F7",
+          "#FFFFFF"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#F2F4F5",
+        "tonalRamp": [
+          "#6D6E6E",
+          "#8C8D8E",
+          "#ABADAD",
+          "#CACCCC",
+          "#D6D6D6",
+          "#EBEBEB",
+          "#F6F6F6",
+          "#FFFFFF"
+        ]
+      },
+      "soft-blue": {
+        "role": "neutral",
+        "displayName": "Soft Blue",
+        "canonical": "#EAF1F8",
+        "tonalRamp": [
+          "#696C70",
+          "#878B90",
+          "#A5AAAF",
+          "#C3C9CF",
+          "#D5D6D7",
+          "#EAEAEB",
+          "#F6F6F6",
+          "#FFFFFF"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#D6DEE8",
+        "tonalRamp": [
+          "#606468",
+          "#7C8086",
+          "#979DA4",
+          "#B3B9C2",
+          "#D2D4D5",
+          "#E9E9EA",
+          "#F5F6F6",
+          "#FFFFFF"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#4A5B6E",
+        "tonalRamp": [
+          "#212931",
+          "#2B353F",
+          "#34404D",
+          "#3E4C5C",
+          "#C1C3C5",
+          "#E0E1E2",
+          "#F2F2F3",
+          "#FFFFFF"
+        ]
+      },
+      "clear-green": {
+        "role": "semantic",
+        "displayName": "Clear Green",
+        "canonical": "#008B44",
+        "tonalRamp": [
+          "#003F1F",
+          "#005128",
+          "#006230",
+          "#007439",
+          "#B8C9C0",
+          "#DBE4E0",
+          "#F0F3F2",
+          "#FFFFFF"
+        ]
+      },
+      "danger-red": {
+        "role": "semantic",
+        "displayName": "Danger Red",
+        "canonical": "#B42318",
+        "tonalRamp": [
+          "#51100B",
+          "#68140E",
+          "#7F1911",
+          "#961D14",
+          "#CEBCBB",
+          "#E7DEDD",
+          "#F5F1F0",
+          "#FFFFFF"
+        ]
+      },
+      "dark-paper": {
+        "role": "dark",
+        "displayName": "Dark Paper",
+        "canonical": "#00182F",
+        "tonalRamp": [
+          "#000B15",
+          "#000E1B",
+          "#001121",
+          "#001427",
+          "#B8BBBD",
+          "#DBDDDE",
+          "#F0F0F1",
+          "#FFFFFF"
+        ]
+      },
+      "dark-navy": {
+        "role": "dark",
+        "displayName": "Dark Navy",
+        "canonical": "#00254A",
+        "tonalRamp": [
+          "#001121",
+          "#00162B",
+          "#001A34",
+          "#001F3E",
+          "#B8BCC1",
+          "#DBDEE0",
+          "#F0F1F2",
+          "#FFFFFF"
+        ]
+      },
+      "dark-surface-alt": {
+        "role": "dark",
+        "displayName": "Dark Surface Alt",
+        "canonical": "#06335E",
+        "tonalRamp": [
+          "#03172A",
+          "#041E36",
+          "#042442",
+          "#052B4E",
+          "#B8BEC3",
+          "#DCDFE1",
+          "#F0F1F2",
+          "#FFFFFF"
+        ]
+      },
+      "dark-ink": {
+        "role": "dark",
+        "displayName": "Dark Ink",
+        "canonical": "#EDF3FA",
+        "tonalRamp": [
+          "#6B6D70",
+          "#898C90",
+          "#A8ACB0",
+          "#C6CBD1",
+          "#D6D6D7",
+          "#EAEBEB",
+          "#F6F6F6",
+          "#FFFFFF"
+        ]
+      },
+      "dark-muted": {
+        "role": "dark",
+        "displayName": "Dark Muted",
+        "canonical": "#9DB4CC",
+        "tonalRamp": [
+          "#47515C",
+          "#5B6876",
+          "#6F7F90",
+          "#8396AA",
+          "#CBCED1",
+          "#E5E7E8",
+          "#F4F5F5",
+          "#FFFFFF"
+        ]
+      },
+      "dark-border": {
+        "role": "dark",
+        "displayName": "Dark Border",
+        "canonical": "#2E4F73",
+        "tonalRamp": [
+          "#152434",
+          "#1B2E43",
+          "#213851",
+          "#264260",
+          "#BDC2C6",
+          "#DEE0E3",
+          "#F1F2F3",
+          "#FFFFFF"
+        ]
+      },
+      "dark-action": {
+        "role": "dark",
+        "displayName": "Dark Action",
+        "canonical": "#2B6CAE",
+        "tonalRamp": [
+          "#13314E",
+          "#193F64",
+          "#1E4D7B",
+          "#245A91",
+          "#BDC5CD",
+          "#DEE2E6",
+          "#F1F3F4",
+          "#FFFFFF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero greeting and page h1."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Indonesian explanations."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Secondary meta text."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Counts, scores, kana indexes; tabular numerals."
+      },
+      "jp": {
+        "displayName": "Japanese",
+        "purpose": "All Japanese glyphs."
+      }
+    },
+    "shadows": [
+      {
+        "name": "modal-lift",
+        "value": "0 14px 34px rgba(0, 37, 74, 0.10)",
+        "purpose": "Modals and menus only."
+      },
+      {
+        "name": "correct-ring",
+        "value": "0 0 0 3px rgba(0, 139, 68, 0.22)",
+        "purpose": "Correct-answer state only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "card-hover",
+        "value": "transform 0.16s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Linked card lift."
+      },
+      {
+        "name": "button-press",
+        "value": "transform 0.10s ease",
+        "purpose": "Button feedback."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1280px"
+      }
+    ],
+    "darkMode": {
+      "paper": "#00182F",
+      "surface": "#00254A",
+      "surfaceAlt": "#06335E",
+      "ink": "#EDF3FA",
+      "muted": "#9DB4CC",
+      "hairline": "#2E4F73",
+      "action": "#2B6CAE",
+      "accentText": "#8FBBE8",
+      "soft": "#0A3558",
+      "softInk": "#CFE3F7"
+    }
+  },
+  "components": [
+    {
+      "name": "Masthead",
+      "kind": "custom",
+      "refersTo": "masthead",
+      "description": "Navy identity band for the app shell.",
+      "html": "<header class=\"ds-masthead\"><div><strong>JFT Basic</strong><span>Belajar bahasa Jepang</span></div></header>",
+      "css": ".ds-masthead { background: #00254A; color: #FFFFFF; padding: 20px 18px 16px; font-family: Geist, 'Noto Sans JP', system-ui, sans-serif; } .ds-masthead strong { display: block; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; } .ds-masthead span { color: #9DB4CC; font-size: 13px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per view.",
+      "html": "<button class=\"ds-btn\">Lanjut belajar</button>",
+      "css": ".ds-btn { background: #014A7C; color: #FFFFFF; border: 1px solid #014A7C; border-radius: 8px; padding: 10px 16px; font: 600 15px Geist, system-ui, sans-serif; cursor: pointer; transition: transform 0.1s ease; } .ds-btn:hover { background: #1D55A2; } .ds-btn:active { transform: scale(0.985); } .ds-btn:focus-visible { outline: 2px solid #014A7C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions beside the primary.",
+      "html": "<button class=\"ds-btn2\">Cetak A4</button>",
+      "css": ".ds-btn2 { background: #FFFFFF; color: #00254A; border: 1px solid #D6DEE8; border-radius: 8px; padding: 10px 16px; font: 600 15px Geist, system-ui, sans-serif; cursor: pointer; } .ds-btn2:hover { border-color: #1D55A2; } .ds-btn2:focus-visible { outline: 2px solid #014A7C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Card Row",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Hairline paper card with glyph tile; linked cards lift on hover.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-tile\">&#21205;</span><span><strong>Hafalan 4 lembar</strong><small>Kata kerja dan kata benda</small></span></a>",
+      "css": ".ds-card { display: flex; align-items: center; gap: 14px; background: #FFFFFF; color: #00254A; border: 1px solid #D6DEE8; border-radius: 16px; padding: 15px 14px; text-decoration: none; font-family: Geist, system-ui, sans-serif; transition: transform 0.16s cubic-bezier(0.22,1,0.36,1), border-color 0.15s ease; } .ds-card:hover { transform: translateY(-2px); border-color: #1D55A2; } .ds-tile { background: #EAF1F8; color: #014A7C; border-radius: 11px; width: 40px; height: 40px; display: grid; place-items: center; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; flex: none; } .ds-card small { display: block; color: #4A5B6E; font-size: 13px; font-weight: 400; }"
+    },
+    {
+      "name": "Active Chip",
+      "kind": "chip",
+      "refersTo": "chip-active",
+      "description": "Selected filter/tab state; nested small text uses #CFE3F7.",
+      "html": "<button class=\"ds-chip\">Dasar 46<small>137 kartu</small></button>",
+      "css": ".ds-chip { background: #014A7C; color: #FFFFFF; border: 1px solid #014A7C; border-radius: 8px; padding: 6px 12px; font: 700 13px Geist, system-ui, sans-serif; cursor: pointer; } .ds-chip small { display: block; color: #CFE3F7; font: 500 11px 'Geist Mono', monospace; } .ds-chip:focus-visible { outline: 2px solid #014A7C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Bottom Nav Item Active",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Active tab in the bottom navigation bar.",
+      "html": "<a class=\"ds-nav\" href=\"#\">Home</a>",
+      "css": ".ds-nav { background: #EAF1F8; color: #014A7C; border-radius: 8px; padding: 6px 8px; font: 500 11px Geist, system-ui, sans-serif; text-decoration: none; display: inline-block; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "button-secondary",
+      "description": "White hairline input, navy text.",
+      "html": "<input class=\"ds-input\" placeholder=\"Cari kata...\" />",
+      "css": ".ds-input { background: #FFFFFF; color: #00254A; border: 1px solid #D6DEE8; border-radius: 8px; padding: 10px 12px; font: 400 15px Geist, system-ui, sans-serif; caret-color: #00254A; } .ds-input:focus-visible { outline: 2px solid #014A7C; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Exam Slip",
+    "overview": "JFT Basic looks like an official exam document you can drill from: white paper, a dark navy masthead, JPF blue rules and actions, and hairline-ruled sections. It is the visual cousin of the Japan Foundation's JFT-Basic portal — institutional, calm, and exact — rebuilt as a phone-first study tool for Indonesian workers preparing for the Tokutei Ginou exam.\n\nThe world refuses two defaults: the gamified ed-tech app (mascots, gradients, streak flames) and the warm craft-paper notebook (cream grounds, offset shadows, hand-drawn furniture). Every screen is paper, ink, and one blue family; Japanese text is set large in Noto Sans JP and carries the identity.",
+    "keyCharacteristics": [
+      "White or deep-navy paper only; no decorative gradients, orbs, or watermark textures.",
+      "Dark navy (#00254A) owns mastheads, ink, and primary structure; JPF blue (#014A7C / #1D55A2) is the single accent family.",
+      "Flat cards with 1px hairline borders; depth comes from rules and tonal surfaces, never hard offset shadows.",
+      "Tabular numerals for counts, scores, and kana indexes — an exam slip, not a toy."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue carries action, selection, and wayfinding; if an element is colored for attention, it is action. Green/red appear only where they report a state result.",
+        "section": "colors"
+      },
+      {
+        "name": "The Masthead Rule",
+        "body": "The dark navy (#00254A) band is the identity lockup: brand, greeting context, and account. Content below it stays on paper.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep the ground paper white (light) or deep navy (dark: #00182F/#00254A) and let the navy masthead carry identity.",
+      "Do spend blue (#014A7C/#1D55A2) only on action, selection, links, and data fills; set numerals in Geist Mono/tabular.",
+      "Do draw separation with 1px hairlines (#D6DEE8 / #2E4F73) and flat tonal steps.",
+      "Do keep A4 print (@media print, print-*.html) visually untouched by screen-token changes; verify print before shipping token edits.",
+      "Do keep white text on dark action blue at ≥4.5:1 (dark action is #2B6CAE, never light sky blue as a button ground)."
+    ],
+    "donts": [
+      "Don't add mascots, streaks, confetti, or gamified reward chrome — adult exam candidates, not a toy.",
+      "Don't reintroduce warm cream grounds, purple-navy (#0A1330 family), gradient heroes, or kana watermark textures.",
+      "Don't use hard offset shadows, one-sided accent bars, or gradient text in new components.",
+      "Don't set muted slate text (#4A5B6E) on blue grounds — use white or #CFE3F7.",
+      "Don't restyle admin (admin.html, admin-site.html) or the live-edit panel; they are tools, not surfaces."
+    ]
+  }
+}
