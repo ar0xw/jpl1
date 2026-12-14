@@ -2277,6 +2277,7 @@
     resetEditorHistory();
 
     const textCount = textTargets.length + navTargets.length + genericTargets.length;
+    editStats = { text: textCount, img: imageTargets.length };
     if (!textCount && !imageTargets.length) {
       setStatus('Tidak ada konten yang bisa diedit di halaman ini.', 'error');
     } else {
@@ -2967,6 +2968,7 @@
   window.NihongoEdit = {
     isAdmin: () => Boolean(adminUser),
     isEditing: () => editing,
+    stats: () => editStats,
     enter: () => {
       if (!adminUser) return false;
       enterEdit();
