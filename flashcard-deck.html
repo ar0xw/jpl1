@@ -64,7 +64,7 @@
       --nb-shadow: rgba(0, 0, 0, 0.35);
       --nb-yellow: #2B6CAE;
       --nb-yellow-ink: #FFFFFF;
-      --nb-blue: #7FB0E0;
+      --nb-blue: #2B6CAE;
       --nb-blue-soft: #0A3558;
       --nb-blue-ink: #CFE3F7;
       --nb-mint: #0A3558;
@@ -161,6 +161,9 @@
     .deck-tab.active {
       background: var(--nb-yellow);
       color: var(--nb-yellow-ink);
+    }
+    .deck-tab.active small {
+      color: #CFE3F7;
     }
     .deck-tab[data-deck="kerja"] .dt-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
     .deck-tab[data-deck="benda"] .dt-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
