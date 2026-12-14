@@ -909,11 +909,21 @@
         document.body.classList.remove('has-player');
       }
 
+      function ensureRowVisible(row) {
+        const rect = row.getBoundingClientRect();
+        const bar = document.getElementById('audioPlayer');
+        const bottomGuard = (bar && !bar.hidden ? bar.getBoundingClientRect().height : 0) + 24;
+        if (rect.top >= 84 && rect.bottom <= window.innerHeight - bottomGuard) return;
+        row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+
       function markSpeaking(item) {
         document.querySelectorAll('.sheet tr.speaking').forEach((tr) => tr.classList.remove('speaking'));
         if (!item || !player.active || !player.deck) return;
         const row = document.querySelector(`#sheets-${player.deck} tr[data-num="${item.num}"]`);
-        if (row) row.classList.add('speaking');
+        if (!row) return;
+        row.classList.add('speaking');
+        if (!player.paused) ensureRowVisible(row);
       }
 
       function updatePlayerUI() {
