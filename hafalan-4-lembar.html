@@ -962,7 +962,10 @@
       function ensureRowVisible(row) {
         const rect = row.getBoundingClientRect();
         const bar = document.getElementById('audioPlayer');
-        const bottomGuard = (bar && !bar.hidden ? bar.getBoundingClientRect().height : 0) + 24;
+        const counter = document.getElementById('floatCounter');
+        const barH = bar && !bar.hidden ? bar.getBoundingClientRect().height : 0;
+        const counterH = counter ? counter.getBoundingClientRect().height + 12 : 0;
+        const bottomGuard = barH + 24 + counterH;
         if (rect.top >= 84 && rect.bottom <= window.innerHeight - bottomGuard) return;
         row.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }
