@@ -406,7 +406,14 @@ body.app--timeline .app-nav {
     border-color: var(--app-accent);
     color: #FFFFFF;
   }
-  body.app--timeline { padding-bottom: 0; }
+  body.app--timeline {
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  body.app--timeline > header { order: 1; }
+  body.app--timeline > main { order: 3; }
+  body.app--timeline .app-nav { order: 2; margin-top: 20px; }
   body.app--timeline > header > div { max-width: 960px !important; }
   body.app--timeline main {
     max-width: 960px !important;
