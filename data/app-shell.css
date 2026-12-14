@@ -118,7 +118,7 @@ body.app {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Ctext x='8' y='34' font-family='Noto Sans JP, sans-serif' font-size='26' fill='%23d9fff0'%3E%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8A%E3%81%8B%E3%81%8D%E3%81%8F%E3%81%91%E3%81%93%3C/text%3E%3Ctext x='24' y='76' font-family='Noto Sans JP, sans-serif' font-size='26' fill='%23d9fff0'%3E%E3%81%95%E3%81%97%E3%81%99%E3%81%9B%E3%81%9D%E3%81%9F%E3%81%A1%E3%81%A4%E3%81%A6%E3%81%A8%3C/text%3E%3Ctext x='8' y='118' font-family='Noto Sans JP, sans-serif' font-size='26' fill='%23d9fff0'%3E%E3%81%AA%E3%81%AB%E3%81%AC%E3%81%AD%E3%81%AE%E3%81%AF%E3%81%B2%E3%81%B5%E3%81%B8%E3%81%BB%3C/text%3E%3C/svg%3E");
   background-size: 240px 160px;
 }
