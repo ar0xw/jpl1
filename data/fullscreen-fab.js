@@ -34,8 +34,8 @@
       box-shadow: none;
     }
     #nbFullscreenFab.is-active {
-      background-color: var(--nb-yellow, #17DFA5);
-      color: var(--nb-yellow-ink, #161B3B);
+      background-color: var(--nb-yellow, #1E3A8A);
+      color: var(--nb-yellow-ink, #FFFFFF);
     }
     @media print {
       #nbFullscreenFab {

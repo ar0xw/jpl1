@@ -49,15 +49,15 @@
   style.textContent = `
     #nbSiteHeader {
       --nbsh-bg: var(--nb-surface, #FFFFFF);
-      --nbsh-ink: var(--nb-ink, #161B3B);
-      --nbsh-border: var(--nb-border, #E3E6EF);
-      --nbsh-shadow: var(--nb-shadow, rgba(22, 27, 59, 0.10));
-      --nbsh-yellow: var(--nb-yellow, #17DFA5);
-      --nbsh-yellow-ink: var(--nb-yellow-ink, #161B3B);
-      --nbsh-muted: var(--nb-muted, #4B5563);
-      --nbsh-surface-alt: var(--nb-surface-alt, #F5F5F5);
-      --nbsh-blue-soft: var(--nb-blue-soft, #EAEEFA);
-      --nbsh-blue-ink: var(--nb-blue-ink, #315DC7);
+      --nbsh-ink: var(--nb-ink, #12245C);
+      --nbsh-border: var(--nb-border, #CFDAEC);
+      --nbsh-shadow: var(--nb-shadow, rgba(18, 36, 92, 0.14));
+      --nbsh-yellow: var(--nb-yellow, #1E3A8A);
+      --nbsh-yellow-ink: var(--nb-yellow-ink, #FFFFFF);
+      --nbsh-muted: var(--nb-muted, #5B6C92);
+      --nbsh-surface-alt: var(--nb-surface-alt, #EEF2F9);
+      --nbsh-blue-soft: var(--nb-blue-soft, #E3EBFB);
+      --nbsh-blue-ink: var(--nb-blue-ink, #1E3A8A);
 
       position: fixed;
       top: 0;

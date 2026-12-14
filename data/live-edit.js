@@ -1745,7 +1745,7 @@
     body.le-editing [data-le-kind="text"]:hover { background: rgba(37,99,235,.07); }
     body.le-editing [data-le-kind="text"]:focus { outline: 2px solid #2563eb; background: #eff6ff; }
     body.le-editing [data-le-kind="img"] { outline: 3px dashed rgba(22,163,74,.8); outline-offset: 2px; cursor: pointer; }
-    body.le-editing [data-le-kind="img"]:hover { outline-color: #16a34a; filter: brightness(.96); }
+    body.le-editing [data-le-kind="img"]:hover { outline-color: #2456C8; filter: brightness(.96); }
     body.le-editing [data-le-kind].le-selected { outline: 3px solid #f59e0b; background: rgba(253,224,71,.18); }
     body.le-editing .le-selected { outline: 3px solid #f59e0b; outline-offset: 2px; }
     body.le-editing [data-le-kind="text"]:empty::before { content: "Teks kosong"; opacity: .4; }
