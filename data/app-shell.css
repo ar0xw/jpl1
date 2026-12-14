@@ -457,7 +457,7 @@ body.app--timeline .app-nav {
   .app-hero {
     padding: 34px 32px;
     margin: 4px 0 30px;
-    min-height: clamp(360px, calc(100svh - 300px), 560px);
+    min-height: max(360px, calc(100svh - 210px));
     display: flex;
     flex-direction: column;
     justify-content: center;
