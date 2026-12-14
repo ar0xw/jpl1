@@ -748,7 +748,7 @@
               : '137 kata kerja · urutan PDF (KATA KERJA DAN GAMBAR) 1–137 · tanpa gambar';
         }
         const legend = document.querySelector('.legend');
-        if (legend) legend.style.display = useGrouped ? '' : 'none';
+        if (legend) legend.style.display = useGrouped && !onlyBasic ? '' : 'none';
         const imgWrap = document.getElementById('imgWrap');
         if (imgWrap) imgWrap.style.display = useGrouped && !onlyBasic ? '' : 'none';
         const formsNote = document.getElementById('formsNote');
@@ -766,6 +766,13 @@
       modeSel.value = mode;
       modeSel.addEventListener('change', () => {
         mode = modeSel.value;
+        render();
+      });
+
+      const formsSel = document.getElementById('formsSel');
+      formsSel.value = forms;
+      formsSel.addEventListener('change', () => {
+        forms = formsSel.value;
         render();
       });
 
