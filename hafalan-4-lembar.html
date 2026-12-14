@@ -187,28 +187,21 @@
     }
     .deck-head p b { font-family: 'Noto Sans JP', sans-serif; font-size: 12px; }
 
-    .float-counter {
+    .ap-show {
       position: fixed;
       right: 14px;
-      bottom: 18px;
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      padding: 8px 13px;
+      bottom: 16px;
+      z-index: 95;
+      padding: 9px 14px;
       border: 2px solid var(--nb-border);
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--nb-yellow);
       color: var(--nb-yellow-ink);
       box-shadow: 3px 3px 0 var(--nb-shadow);
-      transition: bottom .2s ease;
-      pointer-events: none;
-    }
-    body.has-player .float-counter { bottom: 96px; }
-    .float-counter b {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
+      font: inherit;
+      font-size: 12px;
       font-weight: 800;
-      line-height: 1;
+      cursor: pointer;
     }
 
     .deck-status {
@@ -735,6 +728,7 @@
           <span class="ap-arti" id="apArti">—</span>
         </div>
         <span class="ap-progress" id="apProgress">0 / 0</span>
+        <span class="ap-count" id="apCount" aria-live="polite" title="Jumlah putaran"><b id="fcNum">0</b></span>
         <div class="ap-actions">
           <label class="ap-toggle"><input type="checkbox" id="apLoop" checked> Loop &#8734;</label>
           <label class="ap-toggle"><input type="checkbox" id="apArtiToggle" checked> Arti</label>
@@ -757,13 +751,17 @@
           <button type="button" class="ap-mode" id="apScroll" aria-pressed="false" title="Matikan auto scroll untuk scroll dan baca sendiri">Scroll: Auto</button>
           <button type="button" class="ap-pause" id="apPause" aria-pressed="false">&#10074;&#10074; Pause</button>
           <button type="button" class="ap-stop" id="apStop">Stop</button>
+          <button type="button" class="ap-icon" id="apFull" title="Layar penuh" aria-label="Layar penuh">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+          <button type="button" class="ap-icon" id="apHide" title="Sembunyikan menu" aria-label="Sembunyikan menu">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="float-counter" id="floatCounter" aria-live="polite" title="Jumlah putaran hafalan">
-      <b id="fcNum">0</b>
-    </div>
+    <button type="button" class="ap-show" id="apShow" hidden title="Tampilkan menu">&#9650; Menu</button>
   </main>
 
   <script src="data/vocab.js"></script>
