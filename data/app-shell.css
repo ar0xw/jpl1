@@ -384,6 +384,104 @@ body.app--timeline .app-nav {
   }
 }
 
+/* Desktop lebar: layout penuh, bukan kolom mobile 480px. */
+@media (min-width: 900px) {
+  body.app:not(.app--timeline) {
+    display: flex;
+    flex-direction: column;
+  }
+  body.app:not(.app--timeline) .app-shell {
+    display: contents;
+  }
+  .app-top {
+    order: 1;
+    width: min(100%, 1120px);
+    margin-inline: auto;
+    padding: 28px 32px 18px;
+    box-sizing: border-box;
+  }
+  .app-shell main {
+    order: 3;
+    width: min(100%, 1120px);
+    margin-inline: auto;
+    padding: 0 32px 56px;
+    box-sizing: border-box;
+  }
+  .app-brand h1 { font-size: 30px; }
+  .app-hero { padding: 34px 32px; margin: 4px 0 30px; }
+  .app-hero__hello { font-size: 34px; }
+  .app-hero p { max-width: 52ch; font-size: 15px; }
+  .app-section h2 { font-size: 20px; margin-bottom: 14px; }
+  .app-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .app-card { padding: 20px; }
+  .app-card__icon { width: 48px; height: 48px; border-radius: 13px; }
+  .app-card h3 { font-size: 16px; }
+  .app-card p { font-size: 14px; }
+  .app-nav {
+    order: 2;
+    position: static;
+    transform: none;
+    width: min(100%, 1120px);
+    margin-inline: auto;
+    display: flex;
+    gap: 10px;
+    background: transparent;
+    border-top: none;
+    padding: 0 32px 22px;
+    backdrop-filter: none;
+    box-sizing: border-box;
+  }
+  .app-nav__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    background: #FFFFFF;
+    font-size: 13px;
+  }
+  .app-nav__item.is-active {
+    background: var(--app-accent);
+    border-color: var(--app-accent);
+    color: #FFFFFF;
+  }
+  body.app--timeline { padding-bottom: 0; }
+  body.app--timeline > header > div { max-width: 960px !important; }
+  body.app--timeline main {
+    max-width: 960px !important;
+    padding: 24px 32px 40px !important;
+  }
+  body.app--timeline .app-nav {
+    position: static;
+    transform: none;
+    width: min(100%, 960px);
+    margin-inline: auto;
+    display: flex;
+    gap: 10px;
+    background: transparent;
+    border-top: none;
+    padding: 0 32px 28px;
+    backdrop-filter: none;
+    box-sizing: border-box;
+  }
+  body.app--timeline .app-nav__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    background: #FFFFFF;
+    font-size: 13px;
+  }
+  body.app--timeline .app-nav__item.is-active {
+    background: var(--app-accent);
+    border-color: var(--app-accent);
+    color: #FFFFFF;
+  }
+}
+
 /* Small-screen polish */
 @media (max-width: 380px) {
   .app-shell {
