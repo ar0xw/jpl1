@@ -280,20 +280,20 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      padding: 7px 9px;
+      padding: 9px 11px;
       background: var(--nb-surface-alt);
       border-bottom: 1px solid var(--nb-border);
     }
     .sheet-head b {
       display: block;
-      font-size: 13px;
+      font-size: 15.5px;
       line-height: 1.15;
     }
     .sheet-head small {
       display: block;
       margin-top: 1px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
+      font-size: 11px;
       color: var(--nb-muted);
     }
     .sheet-tools {
@@ -326,20 +326,20 @@
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      font-size: 13px;
+      font-size: 15.5px;
     }
     .sheet th {
-      padding: 5px 6px;
+      padding: 7px 8px;
       border-bottom: 1px solid #d4d4d8;
       background: #fafafa;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 700;
       text-align: left;
       color: var(--nb-muted);
     }
     .sheet td {
-      padding: 6px;
+      padding: 7px 8px;
       border-bottom: 1px solid #ececef;
       vertical-align: top;
       line-height: 1.25;
@@ -360,25 +360,26 @@
     html.dark .sheet tr.speaking td.no { box-shadow: inset 3px 0 0 var(--nb-yellow); }
     html.dark .sheet tr.speaking td.jp .kj { color: var(--nb-muted); opacity: 1; }
     .sheet td.no {
-      width: 30px;
+      width: 34px;
       text-align: right;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
+      font-size: 11.5px;
       color: var(--nb-muted);
     }
     .sheet td.jp {
-      width: 34%;
+      width: 38%;
       font-family: 'Noto Sans JP', sans-serif;
       font-weight: 700;
+      font-size: 16.5px;
     }
     .sheet td.jp .kj {
       display: block;
       margin-top: 1px;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--nb-muted);
     }
-    .sheet td.arti { font-size: 12px; }
+    .sheet td.arti { font-size: 14px; }
     .deck-foot {
       display: flex;
       justify-content: flex-end;
@@ -416,7 +417,7 @@
       transition: opacity .2s ease, transform .2s ease;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    body.has-player .toast { bottom: 96px; }
+    body.has-player .toast { bottom: 150px; }
 
     .audio-hint {
       margin: 0 0 10px;
@@ -429,7 +430,7 @@
     }
     .audio-hint b { color: var(--nb-ink); }
 
-    body.has-player { padding-bottom: 150px; }
+    body.has-player { padding-bottom: 185px; }
 
     .audio-player {
       position: fixed;
@@ -460,7 +461,7 @@
     }
     .ap-kicker {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 8.5px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: .05em;
       text-transform: uppercase;
@@ -471,7 +472,7 @@
     }
     .ap-word {
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 17px;
+      font-size: 20px;
       font-weight: 900;
       line-height: 1.2;
       white-space: nowrap;
@@ -479,7 +480,7 @@
       text-overflow: ellipsis;
     }
     .ap-arti {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.2;
       color: var(--nb-ink);
@@ -490,10 +491,10 @@
     .ap-progress {
       flex: 0 0 auto;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--nb-muted);
-      padding: 4px 8px;
+      padding: 5px 9px;
       border: 1.5px solid var(--nb-border);
       border-radius: 6px;
       background: var(--nb-surface-alt);
@@ -502,9 +503,9 @@
     .ap-count {
       flex: 0 0 auto;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border: 1.5px solid var(--nb-border);
       border-radius: 6px;
       background: var(--nb-yellow);
@@ -522,21 +523,21 @@
     .ap-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 10.5px;
+      gap: 5px;
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
     }
-    .ap-toggle input { width: 15px; height: 15px; accent-color: #16a34a; cursor: pointer; }
+    .ap-toggle input { width: 16px; height: 16px; accent-color: #16a34a; cursor: pointer; }
     .ap-rate {
       border: 1.5px solid var(--nb-border);
       border-radius: 6px;
       background: var(--nb-surface);
       color: var(--nb-ink);
-      padding: 4px 5px;
+      padding: 5px 6px;
       font: inherit;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -545,9 +546,9 @@
       border-radius: 6px;
       background: var(--nb-surface);
       color: var(--nb-ink);
-      padding: 6px 10px;
+      padding: 7px 11px;
       font: inherit;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -562,9 +563,9 @@
       background: var(--nb-surface-alt);
       color: var(--nb-ink);
       box-shadow: 2px 2px 0 var(--nb-shadow);
-      padding: 6px 11px;
+      padding: 7px 12px;
       font: inherit;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -576,9 +577,9 @@
       background: var(--nb-coral);
       color: var(--nb-coral-ink);
       box-shadow: 2px 2px 0 var(--nb-shadow);
-      padding: 6px 11px;
+      padding: 7px 12px;
       font: inherit;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -586,8 +587,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       padding: 0;
       border: 1.5px solid var(--nb-border);
       border-radius: 6px;
