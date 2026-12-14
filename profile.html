@@ -17,6 +17,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Noto+Sans+JP:wght@400;500;700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="data/washi-theme.css" />
   <style>
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -182,6 +186,7 @@
       cursor: pointer;
     }
 
+    .pf-row[hidden] { display: none; }
     .pf-row:last-child { border-bottom: 0; }
     a.pf-row:hover, button.pf-row:hover { background: var(--nb-surface-alt); }
     .pf-row--static { cursor: default; }
@@ -208,6 +213,7 @@
       font-size: 13.5px;
       line-height: 1.45;
       color: var(--nb-muted);
+      overflow-wrap: anywhere;
     }
 
     .pf-row--danger svg { color: var(--nb-coral-ink); }
