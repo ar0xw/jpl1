@@ -76,12 +76,13 @@
     '[id^="grid"]',
     '[id^="sheets"]',
     '[id^="panel-"]',
-    '[id^="ap"]',
     '[id^="fc"]',
     '[id^="float"]',
     '[id^="print"]',
     '[id^="tab_"]',
-    '[id^="btn"]',
+    // Hanya tombol yang dibuat skrip menu burger yang dilindungi; tombol
+    // halaman (mis. #btnPrint, #btnFavCurrent) tetap bisa disunting.
+    '#navBurgerPanel [id^="btn"]',
     // Menu aplikasi (strip Home/Timeline) tetap boleh disunting; menu situs
     // yang dibuat skrip header tetap dilindungi.
     'nav:not(.app-nav)',
