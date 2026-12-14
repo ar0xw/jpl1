@@ -302,6 +302,17 @@ body.app--timeline > header {
   border-color: var(--app-border) !important;
 }
 
+body.app--timeline > header > div {
+  max-width: 480px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+body.app--timeline main {
+  max-width: 480px !important;
+  padding: 16px 18px 96px !important;
+}
+
 body.app--timeline [data-nav-root],
 body.app--timeline #themeToggle {
   display: none !important;
