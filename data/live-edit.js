@@ -2832,7 +2832,27 @@
       if (!target) return;
       if (target.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast')) return;
       if (target === document.body || target === document.documentElement) return;
-      if (isSkippedEl(target)) return;
+      if (isSkippedEl(target)) {
+        toast('Elemen ini dilindungi: bagian yang dibuat skrip atau lembar cetak.');
+        return;
+      }
+      // Wadah teks murni (mis. <div>PREMIUM</div>) didaftarkan agar langsung bisa disunting.
+      if (!target.dataset.leKey && ownText(target)) {
+        const key = cssPath(target);
+        if (key) {
+          target.dataset.leKey = key;
+          target.dataset.leKind = 'text';
+          target.setAttribute('contenteditable', 'true');
+          if (!editOriginals.has(key)) {
+            editOriginals.set(key, {
+              el: target,
+              kind: 'text',
+              value: target.innerHTML,
+              compare: sanitizeHTML(target.innerHTML),
+            });
+          }
+        }
+      }
       event.preventDefault();
       event.stopPropagation();
       selectElement(target, additive);
