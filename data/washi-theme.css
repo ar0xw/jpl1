@@ -1,6 +1,6 @@
 /* ==========================================================================
-   JFT Basic — theme matched to the home page.
-   White ground, neutral surfaces, one navy accent, Geist type, flat cards.
+   JFT Basic — official document theme (JPF-style): white ground, dark navy
+   ink/mastheads, one JPF blue family, hairline rules, Geist type, flat cards.
    Screen-only visual overrides so A4 prints stay untouched.
    ========================================================================== */
 
@@ -9,50 +9,52 @@
 :root {
   --nb-bg: #FFFFFF;
   --nb-surface: #FFFFFF;
-  --nb-surface-alt: #EEF2F9;
-  --nb-ink: #12245C;
-  --nb-border: #CFDAEC;
-  --nb-muted: #5B6C92;
-  --nb-shadow: rgba(18, 36, 92, 0.14);
-  --nb-yellow: #1E3A8A;
-  --nb-yellow-soft: #E1E9F8;
+  --nb-surface-alt: #F2F4F5;
+  --nb-ink: #00254A;
+  --nb-border: #D6DEE8;
+  --nb-muted: #4A5B6E;
+  --nb-shadow: rgba(0, 37, 74, 0.08);
+  --nb-yellow: #014A7C;
+  --nb-yellow-soft: #EAF1F8;
+  --nb-yellow-soft-ink: #00254A;
   --nb-yellow-ink: #FFFFFF;
-  --nb-blue: #2456C8;
-  --nb-accent-text: #2456C8;
-  --nb-blue-soft: #E3EBFB;
-  --nb-blue-ink: #1E3A8A;
-  --nb-mint: #1E3A8A;
-  --nb-mint-ink: #FFFFFF;
-  --nb-lilac: #DCE6F7;
-  --nb-lilac-ink: #1E3A8A;
-  --nb-coral: #1E3A8A;
-  --nb-coral-ink: #FFFFFF;
-  --nb-row-alt: #F2F6FC;
+  --nb-blue: #1D55A2;
+  --nb-accent-text: #014A7C;
+  --nb-blue-soft: #EAF1F8;
+  --nb-blue-ink: #00254A;
+  --nb-mint: #EAF1F8;
+  --nb-mint-ink: #00254A;
+  --nb-lilac: #EEF2F7;
+  --nb-lilac-ink: #00254A;
+  --nb-coral: #EEF2F7;
+  --nb-coral-ink: #00254A;
+  --nb-row-alt: #F7F9FB;
 }
 
-/* One light theme everywhere: the home page has no dark variant. */
+/* Dark: deep navy paper, same blue family. */
 html.dark {
-  --nb-bg: #0A1330;
-  --nb-surface: #101D47;
-  --nb-surface-alt: #182762;
-  --nb-ink: #EDF2FF;
-  --nb-border: #2A3D7A;
-  --nb-muted: #97A8D3;
-  --nb-shadow: rgba(0, 0, 0, 0.4);
-  --nb-yellow: #2F5BD8;
-  --nb-yellow-soft: #16265C;
+  --nb-bg: #00182F;
+  --nb-surface: #00254A;
+  --nb-surface-alt: #06335E;
+  --nb-ink: #EDF3FA;
+  --nb-border: #2E4F73;
+  --nb-muted: #9DB4CC;
+  --nb-shadow: rgba(0, 0, 0, 0.35);
+  --nb-yellow: #2B6CAE;
+  --nb-yellow-soft: #0A3558;
+  --nb-yellow-soft-ink: #CFE3F7;
   --nb-yellow-ink: #FFFFFF;
-  --nb-blue: #7FA0F5;
-  --nb-accent-text: #7FA0F5;
-  --nb-blue-soft: #182762;
-  --nb-blue-ink: #B9CCFF;
-  --nb-mint: #2F5BD8;
-  --nb-mint-ink: #FFFFFF;
-  --nb-lilac: #1B2C63;
-  --nb-lilac-ink: #B9CCFF;
-  --nb-coral: #2F5BD8;
-  --nb-coral-ink: #FFFFFF;
-  --nb-row-alt: #131F4E;
+  --nb-blue: #7FB0E0;
+  --nb-accent-text: #8FBBE8;
+  --nb-blue-soft: #0A3558;
+  --nb-blue-ink: #CFE3F7;
+  --nb-mint: #0A3558;
+  --nb-mint-ink: #CFE3F7;
+  --nb-lilac: #0A3558;
+  --nb-lilac-ink: #CFE3F7;
+  --nb-coral: #0A3558;
+  --nb-coral-ink: #CFE3F7;
+  --nb-row-alt: #02203D;
 }
 
 @media screen {
@@ -63,8 +65,8 @@ html.dark {
   }
 
   ::selection {
-    background-color: var(--nb-mint);
-    color: var(--nb-mint-ink);
+    background-color: var(--nb-yellow);
+    color: #FFFFFF;
   }
 
   input, textarea, select {
@@ -109,11 +111,12 @@ html.dark {
   .font-extrabold { font-weight: 600 !important; }
   .font-bold { font-weight: 500 !important; }
 
-  /* Header: white, one hairline, no hard shadow. */
+  /* Header: official masthead rule — navy top rule, hairline below. */
   header.border-b-2,
   header.border-b {
+    border-top: 3px solid var(--nb-ink) !important;
     border-bottom-width: 1px !important;
-    border-color: var(--nb-border) !important;
+    border-bottom-color: var(--nb-border) !important;
     box-shadow: none !important;
     background-color: var(--nb-surface);
   }
@@ -141,8 +144,8 @@ html.dark {
 
   a.nb-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
-    border-color: #D6D6D6;
+    box-shadow: 0 10px 28px rgba(0, 37, 74, 0.08);
+    border-color: color-mix(in srgb, var(--nb-blue) 55%, var(--nb-border));
   }
 
   .nb-card-sm {
@@ -169,7 +172,7 @@ html.dark {
   a[style*="background: var(--nb-mint)"],
   button[style*="background: var(--nb-mint)"] {
     background-color: var(--nb-yellow-soft) !important;
-    color: var(--nb-yellow-ink) !important;
+    color: var(--nb-yellow-soft-ink) !important;
     border-color: var(--nb-border) !important;
   }
 
@@ -241,8 +244,8 @@ html.dark {
   }
 
   .card-correct-glow {
-    border-color: var(--nb-mint) !important;
-    box-shadow: 0 0 0 3px rgba(161, 255, 203, 0.40) !important;
+    border-color: #008B44 !important;
+    box-shadow: 0 0 0 3px rgba(0, 139, 68, 0.22) !important;
   }
 
   .nb-progress-track {
@@ -319,8 +322,15 @@ html.dark {
   }
 
   :focus-visible {
-    outline: 2px solid var(--nb-ink);
+    outline: 2px solid var(--nb-accent-text);
     outline-offset: 2px;
+  }
+
+  /* Exam-slip numerals: aligned counts, scores, and kana indexes. */
+  .nb-table,
+  .font-mono,
+  .nb-kbd {
+    font-variant-numeric: tabular-nums;
   }
 
   /* Minimal polish: flat surfaces, one calm weight, no decorative shadows. */
@@ -335,7 +345,7 @@ html.dark {
   a.nb-card:hover,
   .nb-card-sm:hover {
     box-shadow: none !important;
-    border-color: #C9D2EA;
+    border-color: color-mix(in srgb, var(--nb-blue) 55%, var(--nb-border));
   }
 
   .nb-btn:hover,
