@@ -827,7 +827,15 @@
             clearTimeout(timer);
             resolve();
           };
-          const timer = setTimeout(finish, Math.max(3000, String(text).length * 320));
+          const limit = Math.max(3000, String(text).length * 320);
+          let timer;
+          const arm = () => {
+            timer = setTimeout(() => {
+              if (player.paused) { arm(); return; }
+              finish();
+            }, limit);
+          };
+          arm();
           try {
             const spoken = String(lang).toLowerCase().startsWith('id')
               ? String(text).replace(/\s*\/\s*/g, ', ').replace(/[()]/g, ' ')
@@ -853,9 +861,10 @@
           const step = () => {
             if (!player.active) { resolve(); return; }
             if (player.paused) { setTimeout(step, 100); return; }
-            left -= 100;
+            const slice = Math.min(100, left);
+            left -= slice;
             if (left <= 0) resolve();
-            else setTimeout(step, 100);
+            else setTimeout(step, slice);
           };
           step();
         });
@@ -899,6 +908,13 @@
         document.body.classList.remove('has-player');
       }
 
+      function markSpeaking(item) {
+        document.querySelectorAll('.sheet tr.speaking').forEach((tr) => tr.classList.remove('speaking'));
+        if (!item || !player.active || !player.deck) return;
+        const row = document.querySelector(`#sheets-${player.deck} tr[data-num="${item.num}"]`);
+        if (row) row.classList.add('speaking');
+      }
+
       function updatePlayerUI() {
         const item = player.items[player.index];
         if (!item) return;
@@ -909,6 +925,27 @@
         document.getElementById('apWord').textContent = `${item.kana}${kanji}`;
         document.getElementById('apArti').textContent = item.indonesian;
         document.getElementById('apProgress').textContent = `${player.index + 1} / ${player.items.length}`;
+        markSpeaking(item);
+      }
+
+      function updatePauseButton() {
+        const btn = document.getElementById('apPause');
+        if (!btn) return;
+        btn.textContent = player.paused ? '\u25B6 Lanjut' : '\u275A\u275A Pause';
+        btn.classList.toggle('paused', player.paused);
+        btn.setAttribute('aria-pressed', String(player.paused));
+      }
+
+      function setPaused(next) {
+        if (!player.active) return;
+        player.paused = next;
+        if (supportsAudio) {
+          try {
+            if (next) window.speechSynthesis.pause();
+            else window.speechSynthesis.resume();
+          } catch (e) {}
+        }
+        updatePauseButton();
       }
 
       function updatePlayButtons() {
@@ -927,10 +964,13 @@
 
       function stopAudio(hide) {
         player.active = false;
+        player.paused = false;
         player.token += 1;
         if (supportsAudio) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
+        updatePauseButton();
+        markSpeaking(null);
         if (hide) hidePlayer();
         updatePlayButtons();
       }
