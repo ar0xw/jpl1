@@ -49,9 +49,9 @@ body.app {
 
 @media (min-width: 640px) {
   .app-shell {
-    border-left: 1px solid rgba(255, 255, 255, 0.04);
-    border-right: 1px solid rgba(255, 255, 255, 0.04);
-    background: rgba(8, 17, 48, 0.35);
+    border-left: 1px solid var(--app-border);
+    border-right: 1px solid var(--app-border);
+    background: #FFFFFF;
   }
 }
 
@@ -335,6 +335,53 @@ body.app--timeline .nb-card {
 
 body.app--timeline .app-nav {
   /* same fixed bar */
+}
+
+/* Desktop: background dominan putih, aksen navy. Mobile tetap navy gelap. */
+@media (min-width: 640px) {
+  :root {
+    --app-bg: #FFFFFF;
+    --app-bg-2: #F2F6FC;
+    --app-surface: #FFFFFF;
+    --app-surface-2: #EEF2F9;
+    --app-ink: #12245C;
+    --app-muted: #5B6C92;
+    --app-border: #CFDAEC;
+    --app-accent: #1E3A8A;
+    --app-accent-2: #2456C8;
+    --app-accent-ink: #FFFFFF;
+  }
+  body.app {
+    background: #FFFFFF;
+  }
+  .app-brand h1,
+  .app-section h2 {
+    color: var(--app-ink);
+  }
+  .app-card:hover {
+    border-color: var(--app-accent-2);
+  }
+  .app-nav {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  body.app--timeline {
+    --nb-bg: #FFFFFF;
+    --nb-surface: #FFFFFF;
+    --nb-surface-alt: #EEF2F9;
+    --nb-ink: #12245C;
+    --nb-border: #CFDAEC;
+    --nb-muted: #5B6C92;
+    --nb-yellow: #1E3A8A;
+    --nb-blue: #2456C8;
+    --nb-accent-text: #2456C8;
+    --nb-blue-soft: #E3EBFB;
+    --nb-blue-ink: #1E3A8A;
+    --nb-mint: #1E3A8A;
+    --nb-lilac: #DCE6F7;
+    --nb-lilac-ink: #1E3A8A;
+    --nb-coral: #1E3A8A;
+    --nb-row-alt: #F2F6FC;
+  }
 }
 
 /* Small-screen polish */
