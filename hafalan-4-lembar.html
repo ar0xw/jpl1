@@ -375,6 +375,13 @@
       line-height: 1.25;
     }
     .sheet tr:last-child td { border-bottom: 0; }
+    .sheet tr.speaking td {
+      background: var(--nb-yellow);
+      color: var(--nb-yellow-ink);
+      box-shadow: inset 0 1px 0 var(--nb-border), inset 0 -1px 0 var(--nb-border);
+    }
+    .sheet tr.speaking td.no { box-shadow: inset 3px 0 0 var(--nb-border); }
+    .sheet tr.speaking td.jp .kj { color: var(--nb-yellow-ink); opacity: .8; }
     .sheet td.no {
       width: 30px;
       text-align: right;
@@ -543,6 +550,20 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .ap-pause {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      padding: 6px 11px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ap-pause.paused { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
     .ap-stop {
       border: 1.5px solid var(--nb-border);
       border-radius: 6px;
@@ -688,6 +709,14 @@
             <option value="1.25">1.25&times;</option>
             <option value="1.5">1.5&times;</option>
           </select>
+          <select id="apGap" class="ap-rate" aria-label="Jeda antar kotoba" title="Jeda antar kotoba">
+            <option value="0.3">Jeda 0.3&times;</option>
+            <option value="0.5">Jeda 0.5&times;</option>
+            <option value="0.75">Jeda 0.75&times;</option>
+            <option value="1">Jeda 1&times;</option>
+            <option value="1.5">Jeda 1.5&times;</option>
+          </select>
+          <button type="button" class="ap-pause" id="apPause" aria-pressed="false">&#10074;&#10074; Pause</button>
           <button type="button" class="ap-stop" id="apStop">Stop</button>
         </div>
       </div>
@@ -817,12 +846,24 @@
         });
       }
 
+      // Jeda yang ikut berhenti saat Pause.
       function wait(ms) {
-        return new Promise((resolve) => setTimeout(resolve, ms));
+        return new Promise((resolve) => {
+          let left = ms;
+          const step = () => {
+            if (!player.active) { resolve(); return; }
+            if (player.paused) { setTimeout(step, 100); return; }
+            left -= 100;
+            if (left <= 0) resolve();
+            else setTimeout(step, 100);
+          };
+          step();
+        });
       }
 
       const player = {
         active: false,
+        paused: false,
         items: [],
         index: 0,
         deck: '',
@@ -830,6 +871,7 @@
         loop: true,
         speakArti: true,
         rate: 0.9,
+        gap: 0.5,
         token: 0,
       };
 
@@ -837,6 +879,12 @@
       try {
         const savedRate = Number(localStorage.getItem(RATE_KEY));
         if (savedRate >= 0.5 && savedRate <= 2) player.rate = savedRate;
+      } catch (e) {}
+
+      const GAP_KEY = 'nihongo_hafalan_gap_v1';
+      try {
+        const savedGap = Number(localStorage.getItem(GAP_KEY));
+        if (savedGap >= 0.3 && savedGap <= 1.5) player.gap = savedGap;
       } catch (e) {}
 
       function showPlayer() {
