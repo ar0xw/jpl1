@@ -528,6 +528,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      max-width: 100%;
     }
     .ap-toggle {
       display: inline-flex;
@@ -578,13 +579,13 @@
     }
 
     @media (max-width: 640px) {
-      body.has-player { padding-bottom: 200px; }
-      body.has-player .toast { bottom: 196px; }
-      body.has-player .float-counter { bottom: 140px; }
+      body.has-player { padding-bottom: 260px; }
+      body.has-player .toast { bottom: 256px; }
+      body.has-player .float-counter { bottom: 206px; }
       .ap-inner { gap: 6px; }
       .ap-now { flex-basis: 100%; }
       .ap-progress { order: 3; }
-      .ap-actions { order: 2; margin-left: auto; }
+      .ap-actions { order: 2; margin-left: 0; justify-content: flex-start; }
     }
 
     @media (min-width: 900px) {
