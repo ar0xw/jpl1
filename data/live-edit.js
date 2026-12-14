@@ -2121,11 +2121,37 @@
   function collectImageTargets() {
     return [...document.images].filter((img) => {
       if (isSkippedEl(img)) return false;
-      if (img.width < 48 || img.height < 48) return false;
+      // Ambang kecil supaya ikon dan logo mini ikut bisa diganti.
+      if (img.width < 16 || img.height < 16) return false;
       const src = img.getAttribute('src') || '';
       if (!src || src.startsWith('data:image/svg')) return false;
       return true;
     });
+  }
+
+  // Teks yang berada langsung di dalam elemen non-teks (mis. <div>PREMIUM</div>).
+  // Hanya wadah teks murni: punya simpul teks langsung dan tanpa anak elemen,
+  // supaya menyuntingnya tidak menimpa elemen anak di dalamnya.
+  function ownText(el) {
+    let text = '';
+    for (const node of el.childNodes) {
+      if (node.nodeType === 3) text += node.nodeValue;
+      else if (node.nodeType === 1) return '';
+    }
+    return text.trim();
+  }
+
+  function collectGenericTextTargets() {
+    const out = [];
+    document.querySelectorAll('body *').forEach((el) => {
+      if (el.dataset.leKey || el.dataset.leStyleKey) return;
+      if (el.matches(TEXT_SELECTOR)) return;
+      if (isSkippedEl(el)) return;
+      if (!el.getClientRects().length) return;
+      if (!ownText(el)) return;
+      out.push(el);
+    });
+    return out;
   }
 
   let navWasOpen = false;
@@ -2228,6 +2254,16 @@
       editOriginals.set(key, { el, kind: 'text', scope: 'nav', value: el.textContent });
     });
 
+    const genericTargets = collectGenericTextTargets();
+    genericTargets.forEach((el) => {
+      const key = cssPath(el);
+      if (!key) return;
+      el.dataset.leKey = key;
+      el.dataset.leKind = 'text';
+      el.setAttribute('contenteditable', 'true');
+      editOriginals.set(key, { el, kind: 'text', value: el.innerHTML, compare: sanitizeHTML(el.innerHTML) });
+    });
+
     const imageTargets = collectImageTargets();
     imageTargets.forEach((el) => {
       const key = cssPath(el);
@@ -2240,11 +2276,12 @@
     decorateNavEditing();
     resetEditorHistory();
 
-    if (!textTargets.length && !navTargets.length && !imageTargets.length) {
+    const textCount = textTargets.length + navTargets.length + genericTargets.length;
+    if (!textCount && !imageTargets.length) {
       setStatus('Tidak ada konten yang bisa diedit di halaman ini.', 'error');
     } else {
       setStatus(
-        `${textTargets.length + navTargets.length} teks & ${imageTargets.length} gambar siap diedit. Klik kanan elemen untuk menu atur.`
+        `${textCount} teks & ${imageTargets.length} gambar siap diedit. Klik elemen apa pun untuk mengatur gaya, ukuran, atau posisinya.`
       );
     }
   }
