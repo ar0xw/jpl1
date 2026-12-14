@@ -606,6 +606,11 @@
     @media (min-width: 900px) {
       .sheets-grid { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
     }
+    /* Lanskap HP/tablet: satu kolom, lembar mengalir ke bawah. */
+    @media (orientation: landscape) and (max-width: 1100px),
+           (orientation: landscape) and (max-height: 600px) {
+      .sheets-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 420px) {
       .deck-panel { padding: 12px; }
       .deck-head p { font-size: 10px; }
@@ -614,6 +619,10 @@
       .sheet td.jp { width: 34%; }
       .sheet table { font-size: 12.5px; }
     }
+
+    /* Dark: teks di atas aksen hijau pakai tinta gelap, bukan hijau pucat. */
+    html.dark body { --nb-yellow-ink: #0F1229; }
+    html.dark .deck-switch-btn.active small { opacity: .8; }
 
     /* Mobile: seluruh UI diperbesar ~20–25%, margin luar dirapatkan. */
     @media (max-width: 640px) {
