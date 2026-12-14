@@ -932,6 +932,11 @@
         if (savedGap >= 0.3 && savedGap <= 1.5) player.gap = savedGap;
       } catch (e) {}
 
+      const SCROLL_KEY = 'nihongo_hafalan_scroll_v1';
+      try {
+        if (localStorage.getItem(SCROLL_KEY) === 'manual') player.autoScroll = false;
+      } catch (e) {}
+
       function showPlayer() {
         const el = document.getElementById('audioPlayer');
         if (el) el.hidden = false;
@@ -961,7 +966,7 @@
         const row = document.querySelector(`#sheets-${player.deck} tr[data-num="${item.num}"]`);
         if (!row) return;
         row.classList.add('speaking');
-        if (!player.paused) ensureRowVisible(row);
+        if (player.autoScroll && !player.paused) ensureRowVisible(row);
       }
 
       function updatePlayerUI() {
@@ -983,6 +988,13 @@
         btn.textContent = player.paused ? '\u25B6 Lanjut' : '\u275A\u275A Pause';
         btn.classList.toggle('paused', player.paused);
         btn.setAttribute('aria-pressed', String(player.paused));
+      }
+
+      function updateScrollButton() {
+        const btn = document.getElementById('apScroll');
+        if (!btn) return;
+        btn.textContent = player.autoScroll ? 'Scroll: Auto' : 'Scroll: Manual';
+        btn.setAttribute('aria-pressed', String(!player.autoScroll));
       }
 
       function setPaused(next) {
