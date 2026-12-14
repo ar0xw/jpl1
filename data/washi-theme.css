@@ -1,6 +1,6 @@
 /* ==========================================================================
    JFT Basic — theme matched to the home page.
-   White ground, neutral surfaces, one mint accent, Geist type, flat cards.
+   White ground, neutral surfaces, one navy accent, Geist type, flat cards.
    Screen-only visual overrides so A4 prints stay untouched.
    ========================================================================== */
 
@@ -9,50 +9,50 @@
 :root {
   --nb-bg: #FFFFFF;
   --nb-surface: #FFFFFF;
-  --nb-surface-alt: #F5F5F5;
-  --nb-ink: #161B3B;
-  --nb-border: #E3E6EF;
-  --nb-muted: #4B5563;
-  --nb-shadow: rgba(22, 27, 59, 0.10);
-  --nb-yellow: #17DFA5;
-  --nb-yellow-soft: #E9F9F2;
-  --nb-yellow-ink: #161B3B;
-  --nb-blue: #315DC7;
-  --nb-accent-text: #315DC7;
-  --nb-blue-soft: #EAEEFA;
-  --nb-blue-ink: #315DC7;
-  --nb-mint: #17DFA5;
-  --nb-mint-ink: #161B3B;
-  --nb-lilac: #EAEEFA;
-  --nb-lilac-ink: #315DC7;
-  --nb-coral: #FDECEC;
-  --nb-coral-ink: #B42318;
-  --nb-row-alt: #F7F8FC;
+  --nb-surface-alt: #EEF2F9;
+  --nb-ink: #12245C;
+  --nb-border: #CFDAEC;
+  --nb-muted: #5B6C92;
+  --nb-shadow: rgba(18, 36, 92, 0.14);
+  --nb-yellow: #1E3A8A;
+  --nb-yellow-soft: #E1E9F8;
+  --nb-yellow-ink: #FFFFFF;
+  --nb-blue: #2456C8;
+  --nb-accent-text: #2456C8;
+  --nb-blue-soft: #E3EBFB;
+  --nb-blue-ink: #1E3A8A;
+  --nb-mint: #1E3A8A;
+  --nb-mint-ink: #FFFFFF;
+  --nb-lilac: #DCE6F7;
+  --nb-lilac-ink: #1E3A8A;
+  --nb-coral: #1E3A8A;
+  --nb-coral-ink: #FFFFFF;
+  --nb-row-alt: #F2F6FC;
 }
 
 /* One light theme everywhere: the home page has no dark variant. */
 html.dark {
-  --nb-bg: #0F1229;
-  --nb-surface: #161B3B;
-  --nb-surface-alt: #1F2650;
-  --nb-ink: #F5F7FF;
-  --nb-border: #2A325C;
-  --nb-muted: #AAB2C8;
-  --nb-shadow: rgba(0, 0, 0, 0.45);
-  --nb-yellow: #17DFA5;
-  --nb-yellow-soft: #123B32;
-  --nb-yellow-ink: #8BF0CD;
-  --nb-blue: #4D7BF0;
-  --nb-accent-text: #9FB6FF;
-  --nb-blue-soft: #1F2650;
-  --nb-blue-ink: #9FB6FF;
-  --nb-mint: #17DFA5;
-  --nb-mint-ink: #0F1229;
-  --nb-lilac: #1F2650;
-  --nb-lilac-ink: #C7D2FE;
-  --nb-coral: #3A1D1D;
-  --nb-coral-ink: #FCA5A5;
-  --nb-row-alt: #1A2045;
+  --nb-bg: #0A1330;
+  --nb-surface: #101D47;
+  --nb-surface-alt: #182762;
+  --nb-ink: #EDF2FF;
+  --nb-border: #2A3D7A;
+  --nb-muted: #97A8D3;
+  --nb-shadow: rgba(0, 0, 0, 0.4);
+  --nb-yellow: #2F5BD8;
+  --nb-yellow-soft: #16265C;
+  --nb-yellow-ink: #FFFFFF;
+  --nb-blue: #7FA0F5;
+  --nb-accent-text: #7FA0F5;
+  --nb-blue-soft: #182762;
+  --nb-blue-ink: #B9CCFF;
+  --nb-mint: #2F5BD8;
+  --nb-mint-ink: #FFFFFF;
+  --nb-lilac: #1B2C63;
+  --nb-lilac-ink: #B9CCFF;
+  --nb-coral: #2F5BD8;
+  --nb-coral-ink: #FFFFFF;
+  --nb-row-alt: #131F4E;
 }
 
 @media screen {
