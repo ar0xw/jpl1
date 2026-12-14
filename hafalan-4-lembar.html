@@ -1488,15 +1488,23 @@
       var vv = window.visualViewport;
       var btn = document.getElementById('apShow');
       if (!vv || !btn) return;
+      var baseDpr = window.devicePixelRatio || 1;
       function sync() {
         if (btn.hidden) return;
+        // 1/zoom membuat tombol tetap 46px di layar, tidak ikut membesar.
+        var z = (vv.scale || 1) * ((window.devicePixelRatio || 1) / baseDpr);
+        var w = btn.offsetWidth / z;
+        var h = btn.offsetHeight / z;
+        btn.style.transformOrigin = 'top left';
+        btn.style.transform = 'scale(' + (1 / z) + ')';
         btn.style.right = 'auto';
         btn.style.bottom = 'auto';
-        btn.style.left = (vv.offsetLeft + vv.width - btn.offsetWidth - 14) + 'px';
-        btn.style.top = (vv.offsetTop + vv.height - btn.offsetHeight - 16) + 'px';
+        btn.style.left = (vv.offsetLeft + vv.width - w - 14 / z) + 'px';
+        btn.style.top = (vv.offsetTop + vv.height - h - 16 / z) + 'px';
       }
       vv.addEventListener('resize', sync);
       vv.addEventListener('scroll', sync);
+      window.addEventListener('resize', sync);
       new MutationObserver(sync).observe(btn, { attributes: true, attributeFilter: ['hidden'] });
       sync();
     })();
