@@ -21,9 +21,9 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans JP"', 'sans-serif'],
+            sans: ['"Geist"', '"Noto Sans JP"', 'sans-serif'],
             jp: ['"Noto Sans JP"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            mono: ['"Geist Mono"', 'monospace'],
           }
         }
       }
@@ -31,50 +31,56 @@
   </script>
   <style>
     :root {
-      --nb-bg: #F6F3EC;
-      --nb-surface: #FFFDF8;
-      --nb-surface-alt: #EDE8DD;
-      --nb-ink: #2C2A25;
-      --nb-border: #DCD5C7;
-      --nb-muted: #6E695E;
-      --nb-shadow: rgba(44, 42, 37, 0.08);
-      --nb-yellow: #F3EBD3;
-      --nb-yellow-ink: #5A471B;
-      --nb-blue: #2F5D8C;
-      --nb-blue-soft: #E6EEF6;
-      --nb-blue-ink: #224366;
-      --nb-mint: #E3EFE6;
-      --nb-mint-ink: #245236;
-      --nb-lilac: #ECE8F3;
-      --nb-lilac-ink: #473A6B;
-      --nb-coral: #F6E4E1;
-      --nb-coral-ink: #7F322A;
+      --nb-bg: #FFFFFF;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #F2F4F5;
+      --nb-ink: #00254A;
+      --nb-border: #D6DEE8;
+      --nb-muted: #4A5B6E;
+      --nb-shadow: rgba(0, 37, 74, 0.08);
+      --nb-yellow: #014A7C;
+      --nb-yellow-ink: #FFFFFF;
+      --nb-blue: #1D55A2;
+      --nb-blue-soft: #EAF1F8;
+      --nb-blue-ink: #00254A;
+      --nb-mint: #EAF1F8;
+      --nb-mint-ink: #00254A;
+      --nb-lilac: #EEF2F7;
+      --nb-lilac-ink: #00254A;
+      --nb-coral: #EEF2F7;
+      --nb-coral-ink: #00254A;
+      --nb-yellow-soft: #EAF1F8;
+      --nb-yellow-soft-ink: #00254A;
+      --nb-row-alt: #F7F9FB;
     }
 
     html.dark {
-      --nb-bg: #171614;
-      --nb-surface: #211F1C;
-      --nb-surface-alt: #2B2824;
-      --nb-ink: #EAE5DC;
-      --nb-border: #3A3630;
-      --nb-muted: #A49D91;
-      --nb-shadow: rgba(0, 0, 0, 0.28);
-      --nb-yellow: #362F1F;
-      --nb-yellow-ink: #E8D59B;
-      --nb-blue: #4E7FB0;
-      --nb-blue-soft: #1F2E3F;
-      --nb-blue-ink: #A3C6EB;
-      --nb-mint: #1E3125;
-      --nb-mint-ink: #9DD1AE;
-      --nb-lilac: #2A2538;
-      --nb-lilac-ink: #C5B9E6;
-      --nb-coral: #3A2220;
-      --nb-coral-ink: #E6ACA5;
+      --nb-bg: #00182F;
+      --nb-surface: #00254A;
+      --nb-surface-alt: #06335E;
+      --nb-ink: #EDF3FA;
+      --nb-border: #2E4F73;
+      --nb-muted: #9DB4CC;
+      --nb-shadow: rgba(0, 0, 0, 0.35);
+      --nb-yellow: #2B6CAE;
+      --nb-yellow-ink: #FFFFFF;
+      --nb-blue: #7FB0E0;
+      --nb-blue-soft: #0A3558;
+      --nb-blue-ink: #CFE3F7;
+      --nb-mint: #0A3558;
+      --nb-mint-ink: #CFE3F7;
+      --nb-lilac: #0A3558;
+      --nb-lilac-ink: #CFE3F7;
+      --nb-coral: #0A3558;
+      --nb-coral-ink: #CFE3F7;
+      --nb-yellow-soft: #0A3558;
+      --nb-yellow-soft-ink: #CFE3F7;
+      --nb-row-alt: #02203D;
     }
 
     * { box-sizing: border-box; }
     body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
+      font-family: 'Geist', 'Noto Sans JP', system-ui, sans-serif;
       background-color: var(--nb-bg);
       color: var(--nb-ink);
     }
@@ -147,7 +153,7 @@
     .deck-tab small {
       display: block;
       margin-top: 2px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: 9.5px;
       color: var(--nb-muted);
       white-space: nowrap;
@@ -183,7 +189,7 @@
     .fc-info span {
       display: block;
       margin-top: 1px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: 10px;
       color: var(--nb-muted);
     }
@@ -203,7 +209,7 @@
     .fc-actions .page-pill {
       min-width: 52px;
       text-align: center;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: 10px;
       font-weight: 700;
       padding: 6px 4px;
@@ -259,7 +265,7 @@
       flex: 0 0 auto;
     }
     .fc-no {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: 9.5px;
       font-weight: 700;
       color: var(--nb-muted);
@@ -313,7 +319,7 @@
       flex: 0 0 auto;
       text-align: center;
       padding: 0 18px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: 8.5px;
       color: var(--nb-muted);
       opacity: .8;
@@ -351,7 +357,7 @@
     }
     .fc-row span {
       flex: 0 0 auto;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: 8.5px;
       color: var(--nb-muted);
     }
@@ -364,7 +370,7 @@
     }
     .fc-example-label {
       margin-top: 4px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: 8px;
       letter-spacing: .08em;
       color: var(--nb-muted);
@@ -402,7 +408,7 @@
     }
     .fc-bottom-nav button:disabled { opacity: .35; cursor: not-allowed; }
     .fc-bottom-nav .page-pill {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: 11px;
       font-weight: 700;
       padding: 8px 12px;

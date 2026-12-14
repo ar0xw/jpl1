@@ -12,24 +12,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --nb-bg: #F6F3EC;
-      --nb-surface: #FFFDF8;
-      --nb-surface-alt: #EDE8DD;
-      --nb-ink: #2C2A25;
-      --nb-border: #DCD5C7;
-      --nb-muted: #5E594F;
-      --nb-shadow: rgba(44, 42, 37, 0.08);
-      --nb-yellow: #F3EBD3;
-      --nb-yellow-ink: #5A471B;
-      --nb-blue: #2F5D8C;
-      --nb-mint: #E3EFE6;
-      --nb-mint-ink: #245236;
-      --nb-coral: #F6E4E1;
-      --nb-coral-ink: #7F322A;
+      --nb-bg: #FFFFFF;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #F2F4F5;
+      --nb-ink: #00254A;
+      --nb-border: #D6DEE8;
+      --nb-muted: #4A5B6E;
+      --nb-shadow: rgba(0, 37, 74, 0.08);
+      --nb-yellow: #014A7C;
+      --nb-yellow-ink: #FFFFFF;
+      --nb-blue: #1D55A2;
+      --nb-mint: #EAF1F8;
+      --nb-mint-ink: #00254A;
+      --nb-coral: #EEF2F7;
+      --nb-coral-ink: #00254A;
+      --nb-yellow-soft: #EAF1F8;
+      --nb-yellow-soft-ink: #00254A;
+      --nb-row-alt: #F7F9FB;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
+      font-family: 'Geist', 'Noto Sans JP', system-ui, sans-serif;
       background-color: var(--nb-bg);
       color: var(--nb-ink);
     }
@@ -40,7 +43,7 @@
       font-family: 'Noto Sans JP', sans-serif;
     }
     .font-mono {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Geist Mono', monospace;
     }
 
     .nb-card {
@@ -175,7 +178,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-[#18181B]">
       <div class="flex items-center gap-2 text-xs font-mono text-[#52525B] no-print">
         <span class="inline-block w-2 h-2 rounded-sm bg-[#16A34A] border border-[#18181B]"></span>
-        <span>Titik biru (<strong class="text-[#2563EB]">1,2</strong>) = mulai · Panah merah (<strong class="text-[#DC2626]">&#9654;</strong>) = arah selesai · Klik kolom Urutan untuk animasi &amp; suara</span>
+        <span>Titik biru (<strong class="text-[#1D55A2]">1,2</strong>) = mulai · Panah merah (<strong class="text-[#DC2626]">&#9654;</strong>) = arah selesai · Klik kolom Urutan untuk animasi &amp; suara</span>
       </div>
       <div class="ml-auto flex items-center gap-2">
         <span class="inline-flex items-center justify-center px-2 py-0.5 rounded border-[1.5px] border-[#18181B] bg-[#FEF08A] text-[#18181B] font-mono font-extrabold text-xs">MLC</span>
@@ -343,7 +346,7 @@
             <div class="text-sm font-sans font-bold text-[#18181B] shrink-0 whitespace-nowrap">
               ${q.num}. ${q.romaji} <span class="font-normal text-[#52525B]">(${q.arti})</span>
             </div>
-            <button onclick="speakWord('${q.kana}')" class="no-print text-[#52525B] hover:text-[#2563EB] p-0.5 shrink-0" title="Dengar Suara (${q.kana})">
+            <button onclick="speakWord('${q.kana}')" class="no-print text-[#52525B] hover:text-[#1D55A2] p-0.5 shrink-0" title="Dengar Suara (${q.kana})">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
             </button>
           </div>
@@ -434,7 +437,7 @@
         dot.setAttribute('cx', p0.x.toFixed(1));
         dot.setAttribute('cy', p0.y.toFixed(1));
         dot.setAttribute('r', '3.1');
-        dot.setAttribute('fill', '#2563EB');
+        dot.setAttribute('fill', '#1D55A2');
         dot.setAttribute('stroke', '#FFFFFF');
         dot.setAttribute('stroke-width', '1.1');
         svg.appendChild(dot);
@@ -447,7 +450,7 @@
           txt.setAttribute('font-size', '13');
           txt.setAttribute('font-weight', '900');
           txt.setAttribute('font-family', 'system-ui, sans-serif');
-          txt.setAttribute('fill', '#2563EB');
+          txt.setAttribute('fill', '#1D55A2');
           txt.setAttribute('stroke', '#FFFFFF');
           txt.setAttribute('stroke-width', '3');
           txt.setAttribute('paint-order', 'stroke');
@@ -484,7 +487,7 @@
         const len = parseFloat(p.dataset.strokeLen || '0');
         const dur = Math.max(280, Math.min(620, Math.round(len * 4.5)));
         const t1 = setTimeout(() => {
-          p.setAttribute('stroke', '#2563EB');
+          p.setAttribute('stroke', '#1D55A2');
           void p.getBoundingClientRect();
           p.style.transition = `stroke-dashoffset ${dur}ms ease-out`;
           p.style.strokeDashoffset = '0';
