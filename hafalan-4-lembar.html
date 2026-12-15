@@ -1115,6 +1115,7 @@
           const limit = Math.max(3000, String(text).length * 320);
           const arm = () => {
             bgTimer(limit, () => {
+              if (settled) return;
               if (player.paused) { arm(); return; }
               finish();
             });
