@@ -37,6 +37,23 @@
     body.topbar-hidden > header,
     body.topbar-hidden .deck-switch,
     body.topbar-hidden .audio-hint { display: none !important; }
+    .topbar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+    .topbar-btn:hover { background: var(--nb-surface-alt); }
     .topbar-restore {
       position: fixed;
       top: calc(8px + env(safe-area-inset-top));
@@ -831,9 +848,6 @@
       </div>
 
       <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <button id="topBarMin" type="button" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Sembunyikan bar atas" aria-label="Sembunyikan bar atas">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
-        </button>
         <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
           <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -876,6 +890,10 @@
       <div class="deck-status">
         <span class="status-text">Putar semua: putaran bertambah otomatis setelah 4 lembar.</span>
         <div class="deck-actions">
+          <button type="button" class="topbar-btn" data-topbar-hide title="Sembunyikan bar atas dan tab" aria-label="Sembunyikan bar atas dan tab">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
+            <span>Bar atas</span>
+          </button>
           <span class="zoom-ctl" role="group" aria-label="Zoom tabel">
             <button type="button" class="zoom-btn" data-zoom="-1" title="Perkecil tabel" aria-label="Perkecil tabel">A&minus;</button>
             <b class="zoom-label" aria-live="polite">100%</b>
@@ -902,6 +920,10 @@
       <div class="deck-status">
         <span class="status-text">Putar semua: putaran bertambah otomatis setelah 4 lembar.</span>
         <div class="deck-actions">
+          <button type="button" class="topbar-btn" data-topbar-hide title="Sembunyikan bar atas dan tab" aria-label="Sembunyikan bar atas dan tab">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
+            <span>Bar atas</span>
+          </button>
           <span class="zoom-ctl" role="group" aria-label="Zoom tabel">
             <button type="button" class="zoom-btn" data-zoom="-1" title="Perkecil tabel" aria-label="Perkecil tabel">A&minus;</button>
             <b class="zoom-label" aria-live="polite">100%</b>
@@ -928,6 +950,10 @@
       <div class="deck-status">
         <span class="status-text">Putar semua: putaran bertambah otomatis setelah 4 bab.</span>
         <div class="deck-actions">
+          <button type="button" class="topbar-btn" data-topbar-hide title="Sembunyikan bar atas dan tab" aria-label="Sembunyikan bar atas dan tab">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
+            <span>Bar atas</span>
+          </button>
           <span class="zoom-ctl" role="group" aria-label="Zoom tabel">
             <button type="button" class="zoom-btn" data-zoom="-1" title="Perkecil tabel" aria-label="Perkecil tabel">A&minus;</button>
             <b class="zoom-label" aria-live="polite">100%</b>
@@ -1663,7 +1689,9 @@
         try { localStorage.setItem(TOPBAR_KEY, hidden ? 'hidden' : 'shown'); } catch (e) {}
         positionReadMarker();
       }
-      document.getElementById('topBarMin').addEventListener('click', () => setTopBarHidden(true));
+      document.querySelectorAll('[data-topbar-hide]').forEach((btn) => {
+        btn.addEventListener('click', () => setTopBarHidden(true));
+      });
       document.getElementById('topBarRestore').addEventListener('click', () => setTopBarHidden(false));
       try {
         if (localStorage.getItem(TOPBAR_KEY) === 'hidden') setTopBarHidden(true);
