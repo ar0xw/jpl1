@@ -356,7 +356,77 @@
       btnEdit.textContent = editing ? 'Mode edit' : 'Edit';
       setState(editing ? 'Mode edit' : 'Siap');
     }
+    function showEditorView() {
+      if (!usageView) return;
+      usageView.hidden = true;
+      frameWrap.style.display = '';
+      usageLink.removeAttribute('aria-current');
+    }
+    function relTime(ms) {
+      if (!ms) return '—';
+      const m = Math.round((Date.now() - ms) / 60000);
+      if (m < 1) return 'baru saja';
+      if (m < 60) return m + ' menit lalu';
+      const h = Math.round(m / 60);
+      if (h < 24) return h + ' jam lalu';
+      const day = Math.round(h / 24);
+      if (day < 30) return day + ' hari lalu';
+      return Math.round(day / 30) + ' bulan lalu';
+    }
+    async function loadUsage() {
+      usageMeta.textContent = 'Memuat…';
+      usageRows.innerHTML = '';
+      usageZero.hidden = true;
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (!token) { usageMeta.textContent = 'Perlu login admin.'; return; }
+      let known = [];
+      try { known = await (await fetch('pages.json', { cache: 'no-store' })).json(); } catch (e) {}
+      let data;
+      try {
+        const res = await fetch(apiBase + '/api/pages', { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
+        if (!res.ok) { usageMeta.textContent = 'Gagal memuat (HTTP ' + res.status + ').'; return; }
+        data = await res.json();
+      } catch (e) { usageMeta.textContent = 'Gagal memuat: ' + e.message; return; }
+      const list = data.pages || [];
+      const byPage = new Map(list.map((p) => [String(p.page), p]));
+      const all = new Set([...known, ...list.map((p) => String(p.page))]);
+      const rows = [...all]
+        .map((page) => ({ page, hits: byPage.get(page)?.hits || 0, last_hit: byPage.get(page)?.last_hit || 0 }))
+        .sort((a, b) => b.hits - a.hits || a.page.localeCompare(b.page));
+      usageRows.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      for (const r of rows) {
+        const cls = r.hits === 0 ? 'zero' : r.hits < 5 ? 'rare' : 'used';
+        const label = r.hits === 0 ? 'Tidak dipakai' : r.hits < 5 ? 'Jarang' : 'Aktif';
+        const tr = document.createElement('tr');
+        const tdPage = document.createElement('td'); tdPage.className = 'slug'; tdPage.textContent = '/' + r.page;
+        const tdHits = document.createElement('td'); tdHits.className = 'num'; tdHits.textContent = String(r.hits);
+        const tdLast = document.createElement('td'); tdLast.textContent = relTime(r.last_hit);
+        const tdStat = document.createElement('td');
+        const pill = document.createElement('span'); pill.className = 'usage-pill ' + cls; pill.textContent = label;
+        tdStat.appendChild(pill);
+        tr.append(tdPage, tdHits, tdLast, tdStat);
+        frag.appendChild(tr);
+      }
+      usageRows.appendChild(frag);
+      const zeros = rows.filter((r) => r.hits === 0).map((r) => '/' + r.page);
+      if (zeros.length) {
+        usageZero.hidden = false;
+        usageZero.textContent = 'Belum pernah dibuka (0 kunjungan): ' + zeros.join('  ·  ');
+      } else usageZero.hidden = true;
+      usageMeta.textContent = rows.length + ' halaman · ' + zeros.length + ' belum dipakai';
+    }
+    function showUsage() {
+      usageView.hidden = false;
+      frameWrap.style.display = 'none';
+      usageLink.setAttribute('aria-current', 'page');
+      document.querySelectorAll('.page-link').forEach((l) => l.removeAttribute('aria-current'));
+      setEditing(false);
+      btnEdit.disabled = true;
+      loadUsage();
+    }
     function loadPage(slug, push) {
+      showEditorView();
       if (!SLUGS.includes(slug)) slug = 'index';
       current = slug;
       try { localStorage.setItem(LAST_PAGE_KEY, slug); } catch (e) {}
@@ -509,6 +579,11 @@
       refreshPreview();
     });
     btnReload.addEventListener('click', refreshPreview);
+    usageLink.addEventListener('click', () => {
+      if (editing && !window.confirm('Batalkan perubahan yang belum disimpan?')) return;
+      showUsage();
+    });
+    usageRefresh.addEventListener('click', loadUsage);
     btnDesktop.addEventListener('click', () => {
       shell.classList.remove('is-mobile');
       btnDesktop.setAttribute('aria-pressed', 'true');
