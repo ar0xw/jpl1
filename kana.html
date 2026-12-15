@@ -1482,6 +1482,8 @@
       if (isVoiceActive && appMode === 'study' && !isAdvancingVoice) {
         updateVoiceUI();
       }
+
+      syncKanaCardEditor();
     }
 
     function flipCard() {
@@ -2109,6 +2111,7 @@
     updatePrintLink();
     buildDeck('basic');
     initAuth();
+    loadCardOverrides();
   </script>
   <script src="data/fullscreen-fab.js"></script>
   <script src="data/site-runtime.js" defer></script>
