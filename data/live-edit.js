@@ -2539,9 +2539,10 @@
       left: base.left - pad, top: base.top - pad,
       right: base.right + pad, bottom: base.bottom + pad,
     };
+    const selectedList = [...selectedEls];
     const skip = (node) => {
       if (node === el || el.contains(node) || node.contains(el)) return true;
-      return [...selectedEls].some((sel) => sel === node || sel.contains(node) || node.contains(sel));
+      return selectedList.some((sel) => sel === node || sel.contains(node) || node.contains(sel));
     };
     document.body.querySelectorAll('*').forEach((node) => {
       if (skip(node)) return;
