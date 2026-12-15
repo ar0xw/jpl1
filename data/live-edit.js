@@ -1609,7 +1609,8 @@
       panel.querySelectorAll('[data-le-menu-edit]').forEach((el) => el.remove());
       if (panel.querySelector('[data-le-menu-admin]')) return;
       const link = document.createElement('a');
-      link.href = 'admin.html';
+      const slug = location.pathname.replace(/\.html?$/i, '').replace(/^\/+|\/+$/g, '');
+      link.href = slug ? `admin.html?page=${encodeURIComponent(slug)}` : 'admin.html';
       link.dataset.leMenuAdmin = '1';
       link.textContent = 'Panel admin';
       link.style.cssText = [

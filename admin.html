@@ -227,6 +227,7 @@
   <script>
   (() => {
     const TOKEN_KEY = 'nihongo_session_token_v1';
+    const LAST_PAGE_KEY = 'nihongo_admin_page_v1';
     const PAGES = [
       { group: 'Beranda', items: [['index', 'Beranda']] },
       { group: 'Belajar', items: [
@@ -287,6 +288,11 @@
     let pollTimer = null;
 
     function setState(text) { stateEl.textContent = text; }
+    function normalizeSlug(value) {
+      const raw = String(value || '').replace(/\.html?$/i, '').replace(/^\/+|\/+$/g, '');
+      if (SLUGS.includes(raw)) return raw;
+      return SLUGS.find((slug) => raw === slug || raw.endsWith(`/${slug}`)) || '';
+    }
     function framePage() {
       const win = frame.contentWindow;
       return win && win.NihongoEdit ? win.NihongoEdit : null;
@@ -302,6 +308,7 @@
     function loadPage(slug, push) {
       if (!SLUGS.includes(slug)) slug = 'index';
       current = slug;
+      try { localStorage.setItem(LAST_PAGE_KEY, slug); } catch (e) {}
       editing = false;
       setEditing(false);
       const src = `${slug}.html?admin=1`;
@@ -369,7 +376,15 @@
       if (mounted) return;
       mounted = true;
       renderSidebar();
-      const initial = new URLSearchParams(location.search).get('page') || 'index';
+      // Buka halaman yang terakhir diedit: dari URL, lalu localStorage, baru Beranda.
+      let initial = normalizeSlug(new URLSearchParams(location.search).get('page'));
+      if (!initial) {
+        try { initial = normalizeSlug(localStorage.getItem(LAST_PAGE_KEY)); } catch (e) {}
+      }
+      if (!initial) initial = 'index';
+      const url = new URL(location.href);
+      url.searchParams.set('page', initial);
+      history.replaceState({ slug: initial }, '', url);
       loadPage(initial, false);
     }
 
@@ -468,7 +483,7 @@
       }
     });
     window.addEventListener('popstate', () => {
-      const slug = new URLSearchParams(location.search).get('page') || 'index';
+      const slug = normalizeSlug(new URLSearchParams(location.search).get('page')) || 'index';
       loadPage(slug, false);
     });
 
