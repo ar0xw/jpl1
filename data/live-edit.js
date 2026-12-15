@@ -2925,6 +2925,7 @@
 
   document.addEventListener('keydown', (event) => {
     if (!editing) return;
+    if (event.target instanceof Element && event.target.closest('[data-le-ui]')) return;
     if (event.key === 'Escape') {
       if (event.target instanceof Element && event.target.closest('.le-panel')) return;
       const active = document.activeElement;

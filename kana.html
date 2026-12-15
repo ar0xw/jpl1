@@ -603,11 +603,25 @@
       font-size: 11px;
       color: var(--nb-muted);
     }
+    @media (max-width: 640px) {
+      #kanaCardEditor {
+        left: 8px;
+        right: 8px;
+        bottom: auto;
+        top: 64px;
+        width: auto;
+        max-height: 58vh;
+      }
+    }
   </style>
 
-  <div id="kanaCardEditor" hidden aria-label="Editor data kartu kana">
+  <div id="kanaCardEditor" hidden data-le-ui aria-label="Editor data kartu kana">
     <h3>Edit kartu ini</h3>
     <p class="kce-hint">Tersimpan ke server, jadi tetap ada setelah muat ulang dan di perangkat lain.</p>
+    <div class="kce-actions" style="margin-bottom:10px">
+      <button type="button" id="kcePrev">← Kartu</button>
+      <button type="button" id="kceNext">Kartu →</button>
+    </div>
     <label>Karakter
       <input id="kceChar" maxlength="4" autocomplete="off" />
     </label>
@@ -2089,6 +2103,10 @@
       kceEls.save.addEventListener('click', saveKanaCard);
       kceEls.reset.addEventListener('click', resetKanaCard);
       kceEls.close.addEventListener('click', closeKanaCardEditor);
+      const prevBtn = document.getElementById('kcePrev');
+      const nextBtn = document.getElementById('kceNext');
+      if (prevBtn) prevBtn.addEventListener('click', () => { prevCard(); syncKanaCardEditor(); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { nextCard(); syncKanaCardEditor(); });
       document.addEventListener('nihongo-edit-start', openKanaCardEditor);
       document.addEventListener('nihongo-edit-end', closeKanaCardEditor);
       if (window.NihongoEdit && window.NihongoEdit.isEditing && window.NihongoEdit.isEditing()) {
