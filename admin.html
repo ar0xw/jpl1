@@ -324,6 +324,14 @@
     const btnReload = document.getElementById('btnReload');
     const btnDesktop = document.getElementById('btnDesktop');
     const btnMobile = document.getElementById('btnMobile');
+    const usageLink = document.getElementById('usageLink');
+    const usageView = document.getElementById('usageView');
+    const frameWrap = document.getElementById('frameWrap');
+    const usageRows = document.getElementById('usageRows');
+    const usageMeta = document.getElementById('usageMeta');
+    const usageZero = document.getElementById('usageZero');
+    const usageRefresh = document.getElementById('usageRefresh');
+    const apiBase = (window.NihongoAuth && window.NihongoAuth.apiBase) || '';
 
     let current = 'index';
     let editing = false;
