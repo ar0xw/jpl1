@@ -1458,11 +1458,11 @@
 
       // Aksara besar
       frontCharEl.textContent = item.char;
-      frontCharEl.style.fontSize = sizeMode === 'max' ? 'clamp(9rem, 20vw, 13rem)' : 'clamp(7rem, 16vw, 10.5rem)';
+      frontCharEl.style.fontSize = sizeMode === 'max' ? '7.6rem' : '6.4rem';
 
       // 3 Contoh kata di depan
       frontWordsListEl.innerHTML = item.words.map(([jp, rom]) => `
-        <div data-speak="${jp}" class="word-speak-item flex items-center justify-center gap-2 py-1 px-2 rounded border border-transparent hover:border-[var(--nb-ink)] transition cursor-pointer" title="Tap dengar kata">
+        <div data-speak="${jp}" class="word-speak-item flex items-center justify-between gap-1 py-1 px-2 rounded border border-transparent hover:border-[var(--nb-ink)] transition cursor-pointer" title="Tap dengar kata">
           <span class="leading-tight tracking-wide">${highlightTargetChar(jp, item.char)}</span>
           <svg class="w-3.5 h-3.5 shrink-0 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
         </div>
