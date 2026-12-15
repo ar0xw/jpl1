@@ -333,6 +333,27 @@ function ensureContentSchema(env) {
   return contentSchemaPromise;
 }
 
+let pageHitsSchemaPromise = null;
+
+function ensurePageHitsSchema(env) {
+  if (!env.DB) return Promise.resolve();
+  if (!pageHitsSchemaPromise) {
+    pageHitsSchemaPromise = env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS page_hits (
+        page TEXT PRIMARY KEY,
+        hits INTEGER NOT NULL DEFAULT 0,
+        last_hit INTEGER NOT NULL DEFAULT 0
+      )`
+    )
+      .run()
+      .catch((err) => {
+        pageHitsSchemaPromise = null;
+        throw err;
+      });
+  }
+  return pageHitsSchemaPromise;
+}
+
 async function mergeUserData(env, sub, patch) {
   const row = await loadUser(env, sub);
   if (!row) throw new HttpError(401, 'Akun tidak ditemukan, silakan login ulang.');
@@ -359,6 +380,33 @@ async function handleApi(request, env, url, origin) {
       200,
       origin
     );
+  }
+
+  // Catat satu kunjungan halaman. Tanpa login; hanya menambah hitungan.
+  if (method === 'POST' && path === '/api/track') {
+    if (!env.DB) return json({ ok: false }, 200, origin);
+    const body = await readJson(request, 2048).catch(() => null);
+    const page = normalizePageKey(body && body.page);
+    if (!page) return json({ ok: false }, 200, origin);
+    await ensurePageHitsSchema(env);
+    const now = Date.now();
+    await env.DB.prepare(
+      `INSERT INTO page_hits (page, hits, last_hit) VALUES (?, 1, ?)
+       ON CONFLICT(page) DO UPDATE SET hits = hits + 1, last_hit = excluded.last_hit`
+    )
+      .bind(page, now)
+      .run();
+    return json({ ok: true }, 200, origin);
+  }
+
+  // Laporan halaman terpakai (khusus admin).
+  if (method === 'GET' && path === '/api/pages') {
+    await requireAdmin(env, request);
+    await ensurePageHitsSchema(env);
+    const rows = await env.DB.prepare(
+      'SELECT page, hits, last_hit FROM page_hits ORDER BY hits DESC, page'
+    ).all();
+    return json({ pages: rows.results || [] }, 200, origin);
   }
 
   if (method === 'GET' && path === '/api/auth/config') {
