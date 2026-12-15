@@ -1958,7 +1958,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel dan batalkan perubahan" title="Tutup panel dan batalkan perubahan">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik pilih beberapa. Panah / ✥ geser, ⤡ ubah ukuran, ⠿ urutan, × hapus. Ukuran &amp; posisi disimpan per layar (desktop/HP); teks, warna, dan gambar berlaku di semua layar. Panel bisa digeser dari header (⠿), klik dua kali header untuk reset.</p>
+        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik pilih beberapa. Panah / ✥ geser, ⤡ ubah ukuran, ⠿ urutan, × hapus. Garis panduan muncul saat digeser; Alt mematikannya. Ukuran &amp; posisi disimpan per layar (desktop/HP); teks, warna, dan gambar berlaku di semua layar. Panel bisa digeser dari header (⠿), klik dua kali header untuk reset.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
