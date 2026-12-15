@@ -128,6 +128,7 @@
   let pageDrag = null;
   let editing = false;
   let editStats = { text: 0, img: 0 };
+  let textLockHinted = false;
   let selectedEl = null;
   const selectedEls = new Set();
   let ui = null;
@@ -2226,6 +2227,7 @@
     if (editing || !adminUser) return;
     ensureUi();
     editing = true;
+    textLockHinted = false;
     editOriginals.clear();
     styleDraft.clear();
     deletedElements.clear();
@@ -2899,7 +2901,8 @@
       event.preventDefault();
       event.stopPropagation();
       selectElement(target, additive);
-      if (textLocked && !target.dataset.leKey) {
+      if (textLocked && !target.dataset.leKey && !textLockHinted) {
+        textLockHinted = true;
         toast('Teks bagian ini dibuat skrip. Gaya, ukuran, posisi, sembunyi, dan hapus tetap bisa.');
       }
     },
