@@ -226,11 +226,14 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
     }
     .fc-card {
       position: relative;
-      height: 148px;
-      perspective: 1000px;
+      height: 460px;
+      perspective: 1200px;
     }
     .fc-inner {
       position: relative;
@@ -250,9 +253,9 @@
       inset: 0;
       display: flex;
       flex-direction: column;
-      padding: 9px 11px;
+      padding: 20px 22px;
       border: 1.5px solid var(--nb-border);
-      border-radius: 10px;
+      border-radius: 14px;
       background: var(--nb-surface);
       box-shadow: 2px 2px 0 var(--nb-shadow);
       backface-visibility: hidden;
@@ -269,7 +272,7 @@
     }
     .fc-no {
       font-family: 'Geist Mono', monospace;
-      font-size: 9.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--nb-muted);
       white-space: nowrap;
@@ -281,7 +284,7 @@
       border-radius: 4px;
       background: var(--nb-surface-alt);
       color: var(--nb-ink);
-      font-size: 9px;
+      font-size: 10.5px;
       font-weight: 800;
       line-height: 1.35;
       text-align: right;
@@ -292,6 +295,23 @@
     .fc-badge.g1 { background: var(--nb-mint); color: var(--nb-mint-ink); }
     .fc-badge.g2 { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
     .fc-badge.g3 { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
+    .fc-media {
+      flex: 0 0 auto;
+      height: 168px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0;
+    }
+    .fc-media img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+      padding: 3px;
+    }
+    .fc-media:empty { display: none; }
     .fc-jp {
       flex: 1;
       display: flex;
@@ -304,16 +324,16 @@
     }
     .fc-kana {
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 25px;
+      font-size: clamp(2rem, 4.2vw, 3rem);
       font-weight: 900;
       line-height: 1.05;
       letter-spacing: -.02em;
     }
-    .fc-kana.kana-sm { font-size: 20px; }
-    .fc-kana.kana-xs { font-size: 17px; }
+    .fc-kana.kana-sm { font-size: clamp(1.5rem, 3.2vw, 2.3rem); }
+    .fc-kana.kana-xs { font-size: clamp(1.2rem, 2.6vw, 1.9rem); }
     .fc-kanji {
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 17px;
+      font-size: 24px;
       font-weight: 500;
       line-height: 1.1;
       color: var(--nb-muted);
@@ -323,34 +343,42 @@
       text-align: center;
       padding: 0 18px;
       font-family: 'Geist Mono', monospace;
-      font-size: 8.5px;
+      font-size: 11px;
       color: var(--nb-muted);
       opacity: .8;
     }
     .fc-meaning {
       margin-top: 2px;
-      font-size: 15px;
+      font-size: clamp(1.4rem, 3.4vw, 2.1rem);
       font-weight: 900;
       line-height: 1.2;
       letter-spacing: -.01em;
       text-transform: uppercase;
     }
-    .fc-meaning.long { font-size: 12.5px; }
+    .fc-meaning.long { font-size: clamp(1.1rem, 2.6vw, 1.6rem); }
     .fc-subkana {
-      margin-top: 4px;
+      margin-top: 6px;
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 12px;
+      font-size: 18px;
       color: var(--nb-muted);
     }
     .fc-rows {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 3px;
+      gap: 10px;
       flex: 1;
       min-height: 0;
-      margin-top: 3px;
+      margin-top: 10px;
     }
+    .fc-back .fc-meaning,
+    .fc-back .fc-subkana,
+    .fc-back .fc-example-label,
+    .fc-back .fc-example {
+      text-align: center;
+    }
+    .fc-back { justify-content: center; }
+    .fc-back .fc-top { position: absolute; top: 18px; left: 22px; right: 22px; }
     .fc-row {
       display: flex;
       align-items: baseline;
@@ -361,12 +389,12 @@
     .fc-row span {
       flex: 0 0 auto;
       font-family: 'Geist Mono', monospace;
-      font-size: 8.5px;
+      font-size: 10.5px;
       color: var(--nb-muted);
     }
     .fc-row b {
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 11px;
+      font-size: clamp(0.85rem, 1.6vw, 1.15rem);
       font-weight: 700;
       text-align: right;
       white-space: nowrap;
@@ -379,9 +407,9 @@
       color: var(--nb-muted);
     }
     .fc-example {
-      margin-top: 2px;
+      margin-top: 4px;
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 15px;
+      font-size: clamp(1.1rem, 2.6vw, 1.5rem);
       font-weight: 700;
       line-height: 1.2;
     }
@@ -421,21 +449,9 @@
     }
 
     @media (min-width: 641px) {
-      .fc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .fc-card { height: 180px; }
-      .fc-kana { font-size: 28px; }
-      .fc-kanji { font-size: 20px; }
-      .fc-meaning { font-size: 17px; }
-      .fc-row b { font-size: 12px; }
-      .fc-example { font-size: 17px; }
-    }
-    @media (min-width: 1025px) {
-      .fc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-      .fc-card { height: 196px; }
-      .fc-kana { font-size: 30px; }
-      .fc-kanji { font-size: 21px; }
-      .fc-badge { font-size: 9.5px; }
-      .fc-row b { font-size: 12.5px; }
+      .fc-grid { grid-template-columns: 1fr; gap: 12px; }
+      .fc-card { height: 490px; }
+      .fc-media { height: 196px; }
     }
     @media (max-width: 640px) {
       .fc-hero { padding: 11px 14px; }
@@ -444,15 +460,10 @@
       .fc-hero-counts { display: none; }
       .deck-tabs { margin: 9px 0; }
       .fc-toolbar { padding: 7px 8px; margin-bottom: 9px; }
-      .fc-card { height: 132px; }
-      .fc-face { padding: 7px 9px; }
-      .fc-kana { font-size: 22px; }
-      .fc-kanji { font-size: 15px; }
-      .fc-badge { font-size: 8.5px; }
-      .fc-row span { font-size: 8px; }
-      .fc-row b { font-size: 9.8px; }
-      .fc-meaning { font-size: 13px; }
-      .fc-example { font-size: 13.5px; }
+      .fc-card { height: 440px; }
+      .fc-face { padding: 14px 16px; }
+      .fc-media { height: 140px; }
+      .fc-badge { font-size: 9px; }
     }
     @media (max-width: 420px) {
       .deck-tab { padding: 7px; gap: 6px; }
@@ -460,9 +471,8 @@
       .deck-tab b { font-size: 11px; }
       .deck-tab b .kata { display: none; }
       .deck-tab small { font-size: 8.5px; }
-      .fc-card { height: 128px; }
-      .fc-kana { font-size: 21px; }
-      .fc-row b { font-size: 9.5px; }
+      .fc-card { height: 420px; }
+      .fc-media { height: 120px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .fc-inner { transition: none; }
@@ -504,7 +514,7 @@
       <div>
         <h1>Flashcard 3 Deck</h1>
         <p class="text-sm mt-1" style="color: var(--nb-muted);">
-          Ketuk kartu untuk membalik. HP: 3 kartu per halaman &middot; desktop menyesuaikan.
+          Satu kartu per halaman. Ketuk kartu untuk membalik.
         </p>
       </div>
       <div class="fc-hero-counts text-xs font-mono font-bold shrink-0" style="color: var(--nb-muted);">
@@ -634,9 +644,7 @@
       }
 
       function pageSize() {
-        if (window.matchMedia('(max-width: 640px)').matches) return 3;
-        if (window.matchMedia('(max-width: 1024px)').matches) return 4;
-        return 6;
+        return 1;
       }
 
       const params = new URLSearchParams(location.search);
@@ -687,6 +695,7 @@
               <span class="fc-no">#${String(v.num).padStart(3, '0')}</span>
               <span class="fc-badge ${badge.cls}">${esc(badge.text)}</span>
             </div>
+            <div class="fc-media">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</div>
             <div class="fc-jp">
               <span class="fc-kana ${kanaClass(v.kana)}">${esc(v.kana)}</span>
               ${kanji}
@@ -699,6 +708,7 @@
               <span class="fc-no">#${String(v.num).padStart(3, '0')}</span>
               <span class="fc-badge">${esc(badge.text)}</span>
             </div>
+            <div class="fc-media">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</div>
             <div class="fc-jp">
               <span class="fc-kana ${kanaClass(v.kana)}">${esc(v.kana)}</span>
             </div>
@@ -711,6 +721,7 @@
             <span class="fc-no">#${String(v.num).padStart(3, '0')}</span>
             <span class="fc-badge">${esc(badge.text)}</span>
           </div>
+          <div class="fc-media">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</div>
           <div class="fc-jp">
             <span class="fc-kana ${kanaClass(v.kana + suffix)}">${esc(v.kana)}${esc(suffix)}</span>
           </div>
@@ -762,12 +773,12 @@
         const end = start + slice.length;
 
         deckTitle.textContent = meta.title;
-        rangeLabel.textContent = items.length ? `${start + 1}–${end} dari ${items.length}` : '0';
+        rangeLabel.textContent = items.length ? `Kartu ${start + 1} dari ${items.length}` : '0';
         pagePill.textContent = `${page + 1} / ${totalPages()}`;
         pagePill2.textContent = `${page + 1} / ${totalPages()}`;
         prevBtn.disabled = prevBtn2.disabled = page <= 0;
         nextBtn.disabled = nextBtn2.disabled = page >= totalPages() - 1;
-        flipAllBtn.textContent = slice.length && slice.every((v) => flipped.has(v.num)) ? 'Tutup semua' : 'Balik semua';
+        flipAllBtn.textContent = slice.length && slice.every((v) => flipped.has(v.num)) ? 'Tutup kartu' : 'Balik kartu';
 
         grid.innerHTML = slice.map((v) => {
           const isFlipped = flipped.has(v.num);
@@ -787,7 +798,7 @@
             if (flipped.has(num)) flipped.delete(num); else flipped.add(num);
             card.classList.toggle('flipped');
             btn.setAttribute('aria-pressed', String(card.classList.contains('flipped')));
-            flipAllBtn.textContent = slice.every((v) => flipped.has(v.num)) ? 'Tutup semua' : 'Balik semua';
+            flipAllBtn.textContent = slice.every((v) => flipped.has(v.num)) ? 'Tutup kartu' : 'Balik kartu';
           });
         });
 
