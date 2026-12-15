@@ -1181,10 +1181,26 @@
   function onResizeMove(event) {
     if (!resizeDrag) return;
     const el = resizeDrag.el;
-    const width = Math.max(24, resizeDrag.width + (event.clientX - resizeDrag.x));
-    const height = Math.max(16, resizeDrag.height + (event.clientY - resizeDrag.y));
-    applyDraftStyle(el, 'width', `${width}px`);
-    applyDraftStyle(el, 'height', `${height}px`);
+    let width = Math.max(24, resizeDrag.width + (event.clientX - resizeDrag.x));
+    let height = Math.max(16, resizeDrag.height + (event.clientY - resizeDrag.y));
+    applyDraftStyle(el, 'width', `${Math.round(width)}px`);
+    applyDraftStyle(el, 'height', `${Math.round(height)}px`);
+    if (!event.altKey) {
+      const rect = el.getBoundingClientRect();
+      const targets = snapTargetsFor(el);
+      const lines = [];
+      const sx = nearestEdge(rect.right, targets, 'x');
+      if (sx) { width += sx.delta; lines.push({ axis: 'x', pos: sx.pos }); }
+      const sy = nearestEdge(rect.bottom, targets, 'y');
+      if (sy) { height += sy.delta; lines.push({ axis: 'y', pos: sy.pos }); }
+      if (lines.length) {
+        applyDraftStyle(el, 'width', `${Math.round(Math.max(24, width))}px`);
+        applyDraftStyle(el, 'height', `${Math.round(Math.max(16, height))}px`);
+      }
+      showGuides(lines);
+    } else {
+      hideGuides();
+    }
     syncBoxControls(el);
     repositionFloatTools();
   }
@@ -1192,6 +1208,7 @@
   function endResize() {
     if (!resizeDrag) return;
     resizeDrag = null;
+    hideGuides();
     document.removeEventListener('pointermove', onResizeMove);
     commitEditorHistory();
     setStatus('Ukuran diperbarui. Klik Simpan untuk menerbitkan.');
@@ -1849,7 +1866,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel dan batalkan perubahan" title="Tutup panel dan batalkan perubahan">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik pilih beberapa. Panah / ✥ geser, ⤡ ubah ukuran, ⠿ urutan, × hapus. Panel bisa digeser dari header (⠿), klik dua kali header untuk reset.</p>
+        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik pilih beberapa. Panah / ✥ geser, ⤡ ubah ukuran, ⠿ urutan, × hapus. Saat digeser muncul garis panduan sejajar; tahan Alt untuk mematikannya. Panel bisa digeser dari header (⠿), klik dua kali header untuk reset.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
@@ -2405,6 +2422,7 @@
     });
     selectedEls.clear();
     selectedEl = null;
+    hideGuides();
     historyStack = [];
     historyIndex = -1;
     deletedElements.clear();

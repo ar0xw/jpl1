@@ -458,7 +458,8 @@
       if (event.data && event.data.type === 'nihongo-edit-saved') {
         setEditing(false);
         setState('Tersimpan');
-        setTimeout(refreshPreview, 500);
+        // Sengaja tidak memuat ulang pratinjau: perubahan sudah tampil di
+        // halaman, dan reload membuat halaman kembali ke keadaan awal.
       }
       // Halaman keluar dari mode edit sendiri (mis. tombol × panel atau Escape).
       if (event.data && event.data.type === 'nihongo-edit-exit') {
