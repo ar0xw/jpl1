@@ -169,6 +169,20 @@
     }
   }
 
+  // Halaman pembahasan/penjelasan tambahan per bab.
+  const CHAPTER_NOTES = {
+    2: {
+      href: "../catatan-bab-2.html",
+      title: "Pembahasan Bab 2",
+      desc: "Pola kalimat, kata tunjuk, dan latihan Bab 2.",
+    },
+    4: {
+      href: "../catatan-bab-4.html",
+      title: "Pembahasan Bab 4",
+      desc: "7 pola kalimat, tabel ます / ました, partikel に, flashcard 44 kata, dan kuis.",
+    },
+  };
+
   function titleRomaji(chapter) {
     const subtitle = chapter.blocks.find((block) => block.type === "subtitle");
     if (subtitle?.romaji) return subtitle.romaji;
@@ -212,6 +226,18 @@
       .map((block, index) => renderBlock(block, index + blockOffset))
       .join("");
 
+    const note = CHAPTER_NOTES[chapter.id];
+    const noteHtml = note
+      ? `<a class="chapter-note" href="${note.href}">
+          <span class="chapter-note-icon" aria-hidden="true">解</span>
+          <span class="chapter-note-body">
+            <b>${escapeHtml(note.title)}</b>
+            <span>${escapeHtml(note.desc)}</span>
+          </span>
+          <span class="chapter-note-arrow" aria-hidden="true">→</span>
+        </a>`
+      : "";
+
     els.chapter.innerHTML = `
       <header class="chapter-header">
         <div class="chapter-kicker">BAB ${chapter.id} · ${chapter.blocks.length} bagian</div>
@@ -219,6 +245,7 @@
         ${romaji ? `<p class="chapter-title-romaji romaji">${escapeHtml(romaji)}</p>` : ""}
         <div class="source-pages">${sourcePages}</div>
       </header>
+      ${noteHtml}
       ${blocks}
     `;
 

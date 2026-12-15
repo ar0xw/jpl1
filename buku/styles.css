@@ -858,6 +858,45 @@ body.show-source .source-pages {
   text-align: center;
 }
 
+/* ---------- Pembahasan / catatan bab ---------- */
+.chapter-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 6px;
+  padding: 13px 15px;
+  border: 1px solid var(--nb-border);
+  border-left: 4px solid var(--nb-blue);
+  border-radius: 10px;
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.chapter-note:hover {
+  background: var(--nb-surface-alt);
+  border-color: var(--nb-blue);
+}
+.chapter-note-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--nb-border);
+  border-radius: 8px;
+  background: var(--nb-blue-soft);
+  color: var(--nb-blue-ink);
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+}
+.chapter-note-body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.chapter-note-body b { font-size: 13.5px; font-weight: 700; }
+.chapter-note-body span { font-size: 12px; line-height: 1.4; color: var(--nb-muted); }
+.chapter-note-arrow { flex: none; color: var(--nb-muted); font-size: 16px; }
+.chapter-note:hover .chapter-note-arrow { color: var(--nb-blue); }
+
 /* ---------- Blocks ---------- */
 
 .block {
