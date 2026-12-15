@@ -7,7 +7,7 @@
   if (!root) return;
 
   const KEY_STORE = 'jpl1_gemini_api_key_v1';
-  const MODEL = 'gemini-flash-latest';
+  const MODEL = 'gemini-3.5-flash-lite';
   const API = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
   const TASKS = [
@@ -100,11 +100,14 @@ Jawab ramah dan ringkas dalam bahasa Indonesia. Jangan membocorkan jawaban sebel
     const typing = addMessage('model', 'Gemini menulis…', 'is-typing');
 
     const contents = history.concat([{ role: 'user', parts: [{ text: prompt }] }]);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 45000);
 
     try {
       const res = await fetch(`${API}?key=${encodeURIComponent(key)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           system_instruction: { parts: [{ text: SYSTEM }] },
           contents,
@@ -128,8 +131,12 @@ Jawab ramah dan ringkas dalam bahasa Indonesia. Jangan membocorkan jawaban sebel
       if (history.length > 16) history.splice(0, history.length - 16);
     } catch (err) {
       typing.remove();
-      addMessage('error', err.message || 'Gagal menghubungi Gemini.');
+      const message = err.name === 'AbortError'
+        ? 'Gemini tidak merespons dalam 45 detik. Coba lagi.'
+        : (err.message || 'Gagal menghubungi Gemini.');
+      addMessage('error', message);
     } finally {
+      clearTimeout(timer);
       busy = false;
       sendBtn.disabled = false;
       input.focus();
