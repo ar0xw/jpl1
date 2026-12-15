@@ -1228,6 +1228,7 @@
     ui.panel.style.top = '';
     ui.panel.style.right = '';
     ui.panel.style.bottom = '';
+    ui.panel.style.width = '';
     try {
       localStorage.removeItem(PANEL_POS_KEY);
     } catch {}
@@ -1248,7 +1249,21 @@
     if (ui.panel.style.left) {
       const left = parseFloat(ui.panel.style.left) || 0;
       const top = parseFloat(ui.panel.style.top) || 0;
-      applyPanelPos(clampPanelPos(left, top));
+      if (min) {
+        if (!ui.panel.dataset.fullWidth) {
+          ui.panel.dataset.fullWidth = ui.panel.style.width || `${Math.round(ui.panel.offsetWidth || 340)}px`;
+        }
+        ui.panel.style.width = 'max-content';
+        applyPanelPos(clampPanelPos(left, top));
+      } else {
+        ui.panel.style.width = ui.panel.dataset.fullWidth || '';
+        const width = ui.panel.offsetWidth || 340;
+        const height = ui.panel.offsetHeight || 400;
+        applyPanelPos({
+          left: Math.max(8, Math.min(left, window.innerWidth - width - 8)),
+          top: Math.max(8, Math.min(top, window.innerHeight - Math.min(height, window.innerHeight - 16) - 8)),
+        });
+      }
     }
   }
 
