@@ -2291,7 +2291,7 @@
     }
   }
 
-  function exitEdit() {
+  function exitEdit(notify) {
     editing = false;
     removeNavDecorations();
     if (navDrag) {
