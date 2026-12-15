@@ -828,6 +828,50 @@
     ];
 
     // =========================================================================
+    // SUNTINGAN DATA KARTU (disimpan di server, bukan di kode)
+    // =========================================================================
+    const KANA_OVERRIDES_KEY = 'nihongo_kana_cards_v1';
+
+    function stampCardIds() {
+      [['hiragana', HIRAGANA_DATA], ['katakana', KATAKANA_DATA]].forEach(([system, list]) => {
+        list.forEach((item) => {
+          if (item._id) return;
+          item._id = item.char;
+          item._system = system;
+          item._orig = {
+            char: item.char,
+            romaji: item.romaji,
+            words: (item.words || []).map((w) => w.slice()),
+          };
+        });
+      });
+    }
+
+    function applyCardOverrides(overrides) {
+      stampCardIds();
+      const map = overrides && typeof overrides === 'object' ? overrides : {};
+      [['hiragana', HIRAGANA_DATA], ['katakana', KATAKANA_DATA]].forEach(([system, list]) => {
+        list.forEach((item) => {
+          const patch = map[`${system}:${item._id}`];
+          const src = patch && typeof patch === 'object' ? patch : item._orig;
+          const base = item._orig;
+          item.char = typeof src.char === 'string' && src.char.trim() ? src.char.trim() : base.char;
+          item.romaji = typeof src.romaji === 'string' && src.romaji.trim() ? src.romaji.trim() : base.romaji;
+          item.words = Array.isArray(src.words) && src.words.length
+            ? src.words.map((w) => [String(w[0] || ''), String(w[1] || ''), String(w[2] || '')])
+            : base.words.map((w) => w.slice());
+        });
+      });
+    }
+
+    stampCardIds();
+    // Cache dulu supaya tampilan pertama langsung memakai suntingan terakhir.
+    try {
+      const cachedOverrides = JSON.parse(localStorage.getItem(KANA_OVERRIDES_KEY) || '{}');
+      if (cachedOverrides && Object.keys(cachedOverrides).length) applyCardOverrides(cachedOverrides);
+    } catch (e) {}
+
+    // =========================================================================
     // STATE APLIKASI
     // =========================================================================
     let currentSystem = 'hiragana'; // 'hiragana' | 'katakana'

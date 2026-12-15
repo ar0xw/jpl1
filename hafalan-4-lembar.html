@@ -1619,7 +1619,7 @@
         });
       }
 
-      ['kerja', 'benda'].forEach((key) => {
+      Object.keys(DECKS).forEach((key) => {
         document.getElementById(`finish-${key}`).addEventListener('click', () => finishRound(key));
         document.getElementById(`reset-${key}`).addEventListener('click', () => resetDeck(key));
       });
