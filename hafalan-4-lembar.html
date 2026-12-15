@@ -495,6 +495,9 @@
     }
     .audio-hint b { color: var(--nb-ink); }
 
+    body.player-idle { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+    body.player-idle .toast { bottom: calc(68px + env(safe-area-inset-bottom)); }
+
     body.has-player { padding-bottom: 185px; }
 
     /* Penanda baca: tetap di tengah, tabel yang bergeser. */
@@ -540,6 +543,19 @@
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     }
     .audio-player[hidden] { display: none; }
+    /* Bar bawah ringkas saat audio belum diputar: hanya kontrol zoom tabel. */
+    .audio-player.is-idle .ap-inner { justify-content: center; }
+    .audio-player.is-idle .ap-now,
+    .audio-player.is-idle .ap-progress,
+    .audio-player.is-idle .ap-count { display: none; }
+    .audio-player.is-idle .ap-actions > :not(.zoom-ctl) { display: none; }
+    .zoom-cap {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--nb-muted);
+      white-space: nowrap;
+    }
+    .audio-player:not(.is-idle) .zoom-cap { display: none; }
     .ap-inner {
       max-width: 1600px;
       margin: 0 auto;
@@ -831,7 +847,7 @@
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col player-idle">
 
   <header class="border-b-2 px-4 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
     <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
@@ -895,11 +911,6 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
             <span>Bar atas</span>
           </button>
-          <span class="zoom-ctl" role="group" aria-label="Zoom tabel">
-            <button type="button" class="zoom-btn" data-zoom="-1" title="Perkecil tabel" aria-label="Perkecil tabel">A&minus;</button>
-            <b class="zoom-label" aria-live="polite">100%</b>
-            <button type="button" class="zoom-btn" data-zoom="1" title="Perbesar tabel" aria-label="Perbesar tabel">A+</button>
-          </span>
           <button type="button" class="play-all" data-deck="kerja">&#9654; Putar semua</button>
           <button type="button" class="finish-btn" id="finish-kerja">+1 Putaran</button>
         </div>
@@ -925,11 +936,6 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
             <span>Bar atas</span>
           </button>
-          <span class="zoom-ctl" role="group" aria-label="Zoom tabel">
-            <button type="button" class="zoom-btn" data-zoom="-1" title="Perkecil tabel" aria-label="Perkecil tabel">A&minus;</button>
-            <b class="zoom-label" aria-live="polite">100%</b>
-            <button type="button" class="zoom-btn" data-zoom="1" title="Perbesar tabel" aria-label="Perbesar tabel">A+</button>
-          </span>
           <button type="button" class="play-all" data-deck="benda">&#9654; Putar semua</button>
           <button type="button" class="finish-btn" id="finish-benda">+1 Putaran</button>
         </div>
@@ -955,11 +961,6 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
             <span>Bar atas</span>
           </button>
-          <span class="zoom-ctl" role="group" aria-label="Zoom tabel">
-            <button type="button" class="zoom-btn" data-zoom="-1" title="Perkecil tabel" aria-label="Perkecil tabel">A&minus;</button>
-            <b class="zoom-label" aria-live="polite">100%</b>
-            <button type="button" class="zoom-btn" data-zoom="1" title="Perbesar tabel" aria-label="Perbesar tabel">A+</button>
-          </span>
           <button type="button" class="play-all" data-deck="kotoba">&#9654; Putar semua</button>
           <button type="button" class="finish-btn" id="finish-kotoba">+1 Putaran</button>
         </div>
@@ -979,16 +980,22 @@
 
     <div id="readMarker" class="read-marker" aria-hidden="true"></div>
 
-    <div class="audio-player" id="audioPlayer" hidden aria-live="polite">
+    <div class="audio-player is-idle" id="audioPlayer" aria-live="polite">
       <div class="ap-inner">
-        <div class="ap-now">
+        <span class="ap-now">
           <span class="ap-kicker" id="apSheet">Audio</span>
           <b class="ap-word" id="apWord">—</b>
           <span class="ap-arti" id="apArti">—</span>
-        </div>
+        </span>
         <span class="ap-progress" id="apProgress">0 / 0</span>
         <span class="ap-count" id="apCount" aria-live="polite" title="Jumlah putaran"><b id="fcNum">0</b></span>
         <div class="ap-actions">
+          <span class="zoom-ctl" role="group" aria-label="Zoom tabel">
+            <span class="zoom-cap">Zoom tabel</span>
+            <button type="button" class="zoom-btn" data-zoom="-1" title="Perkecil tabel" aria-label="Perkecil tabel">A&minus;</button>
+            <b class="zoom-label" aria-live="polite">100%</b>
+            <button type="button" class="zoom-btn" data-zoom="1" title="Perbesar tabel" aria-label="Perbesar tabel">A+</button>
+          </span>
           <label class="ap-toggle"><input type="checkbox" id="apLoop" checked> Loop &#8734;</label>
           <label class="ap-toggle"><input type="checkbox" id="apArtiToggle" checked> Arti</label>
           <select id="apRate" class="ap-rate" aria-label="Kecepatan suara" title="Kecepatan suara">
@@ -1288,7 +1295,11 @@
 
       function showPlayer() {
         const el = document.getElementById('audioPlayer');
-        if (el) el.hidden = false;
+        if (el) {
+          el.hidden = false;
+          el.classList.remove('is-idle');
+        }
+        document.body.classList.remove('player-idle');
         document.body.classList.add('has-player');
         setPlayerMin(false);
         positionReadMarker();
@@ -1296,8 +1307,13 @@
 
       function hidePlayer() {
         const el = document.getElementById('audioPlayer');
-        if (el) el.hidden = true;
+        // Bar bawah tetap tampil dalam mode ringkas supaya zoom tabel selalu terjangkau.
+        if (el) {
+          el.hidden = false;
+          el.classList.add('is-idle');
+        }
         document.body.classList.remove('has-player');
+        document.body.classList.add('player-idle');
         setPlayerMin(false);
       }
 
