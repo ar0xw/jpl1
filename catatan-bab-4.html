@@ -240,6 +240,13 @@
       body { background: #FFFFFF; padding-bottom: 0; }
       .nb-card { box-shadow: none !important; }
     }
+    ruby { ruby-position: over; }
+    rt {
+      font-size: .5em;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--nb-muted);
+    }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
   <link rel="stylesheet" href="data/gemini-chat.css" />
@@ -315,11 +322,11 @@
       <div class="grid sm:grid-cols-2 gap-2.5">
         <div class="p-3 rounded-lg border-[1.5px]" style="border-color: var(--nb-border); background: var(--nb-mint); color: var(--nb-mint-ink);">
           <div class="text-xs font-extrabold uppercase">Pakai partikel に</div>
-          <p class="text-xs mt-1 leading-relaxed">Untuk <b>jam spesifik</b> (<span class="font-jp font-bold">7時に</span>, <span class="font-jp font-bold">何時に</span>) dan <b>nama hari</b> (<span class="font-jp font-bold">日曜日に</span>, <span class="font-jp font-bold">土曜日に</span>).</p>
+          <p class="text-xs mt-1 leading-relaxed">Untuk <b>jam spesifik</b> (<span class="font-jp font-bold">7<ruby>時<rt>じ</rt></ruby>に</span>, <span class="font-jp font-bold"><ruby>何時<rt>なんじ</rt></ruby>に</span>) dan <b>nama hari</b> (<span class="font-jp font-bold"><ruby>日曜日<rt>にちようび</rt></ruby>に</span>, <span class="font-jp font-bold"><ruby>土曜日<rt>どようび</rt></ruby>に</span>).</p>
         </div>
         <div class="p-3 rounded-lg border-[1.5px]" style="border-color: var(--nb-border); background: var(--nb-coral); color: var(--nb-coral-ink);">
           <div class="text-xs font-extrabold uppercase">JANGAN pakai に</div>
-          <p class="text-xs mt-1 leading-relaxed">Untuk waktu relatif: <span class="font-jp font-bold">今・きのう・きょう・あした・けさ・毎朝・毎日</span>.</p>
+          <p class="text-xs mt-1 leading-relaxed">Untuk waktu relatif: <span class="font-jp font-bold"><ruby>今<rt>いま</rt></ruby>・きのう・きょう・あした・けさ・<ruby>毎朝<rt>まいあさ</rt></ruby>・<ruby>毎日<rt>まいにち</rt></ruby></span>.</p>
         </div>
       </div>
     </section>
@@ -337,14 +344,14 @@
         <div class="point-head">
           <span class="point-num">1</span>
           <div>
-            <div class="point-title font-jp">～時です。</div>
-            <div class="point-sub">Menyatakan jam. Hati-hati bacaan khusus: <b>4時 (yo-ji)</b>, <b>7時 (shichi-ji)</b>, <b>9時 (ku-ji)</b>.</div>
+            <div class="point-title font-jp">～<ruby>時<rt>じ</rt></ruby>です。</div>
+            <div class="point-sub">Menyatakan jam. Hati-hati bacaan khusus: <b>4<ruby>時<rt>じ</rt></ruby> (yo-ji)</b>, <b>7<ruby>時<rt>じ</rt></ruby> (shichi-ji)</b>, <b>9<ruby>時<rt>じ</rt></ruby> (ku-ji)</b>.</div>
           </div>
         </div>
         <div class="fix">
           <button class="copy-btn" onclick="copyText('今、何時ですか。 → 7時です。')">Salin</button>
           <span class="fix-lbl">Contoh Buku</span>
-          <p class="fix-text jp">今、何時ですか。 → 7時です。</p>
+          <p class="fix-text jp"><ruby>今<rt>いま</rt></ruby>、<ruby>何時<rt>なんじ</rt></ruby>ですか。 → 7<ruby>時<rt>じ</rt></ruby>です。</p>
           <p class="fix-text" style="color: var(--nb-muted); font-size: .74rem;">Ima, nanji desu ka. → Shichi-ji desu.</p>
         </div>
       </article>
@@ -360,8 +367,8 @@
         <div class="fix">
           <button class="copy-btn" onclick="copyText('ダダンさんは毎日はたらきますか。 → はい、毎日はたらきます。')">Salin</button>
           <span class="fix-lbl">Contoh Buku</span>
-          <p class="fix-text jp">ダダンさんは毎日はたらきますか。 → はい、毎日はたらきます。</p>
-          <p class="fix-text jp">すずきさんは明日はたらきますか。 → いいえ、はたらきません。</p>
+          <p class="fix-text jp">ダダンさんは<ruby>毎日<rt>まいにち</rt></ruby>はたらきますか。 → はい、<ruby>毎日<rt>まいにち</rt></ruby>はたらきます。</p>
+          <p class="fix-text jp">すずきさんは<ruby>明日<rt>あした</rt></ruby>はたらきますか。 → いいえ、はたらきません。</p>
         </div>
       </article>
 
@@ -385,15 +392,15 @@
         <div class="point-head">
           <span class="point-num">4</span>
           <div>
-            <div class="point-title font-jp">〔時間〕に ～ます［ました］。</div>
+            <div class="point-title font-jp">〔<ruby>時間<rt>じかん</rt></ruby>〕に ～ます［ました］。</div>
             <div class="point-sub">Melakukan aktivitas pada jam tertentu (ditandai partikel <b>に</b>).</div>
           </div>
         </div>
         <div class="fix">
           <button class="copy-btn" onclick="copyText('アグスさんは毎朝何時におきますか。 → 4時におきます。')">Salin</button>
           <span class="fix-lbl">Contoh Buku</span>
-          <p class="fix-text jp">アグスさんは毎朝何時におきますか。 → 4時におきます。</p>
-          <p class="fix-text jp">ダダンさんはきのうの晩何時にねましたか。 → 10時にねました。</p>
+          <p class="fix-text jp">アグスさんは<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>何時<rt>なんじ</rt></ruby>におきますか。 → 4<ruby>時<rt>じ</rt></ruby>におきます。</p>
+          <p class="fix-text jp">ダダンさんはきのうの<ruby>晩<rt>ばん</rt></ruby><ruby>何時<rt>なんじ</rt></ruby>にねましたか。 → 10<ruby>時<rt>じ</rt></ruby>にねました。</p>
         </div>
       </article>
 
@@ -401,15 +408,15 @@
         <div class="point-head">
           <span class="point-num">5</span>
           <div>
-            <div class="point-title font-jp">〔曜日〕に ～ます［ました］。</div>
+            <div class="point-title font-jp">〔<ruby>曜日<rt>ようび</rt></ruby>〕に ～ます［ました］。</div>
             <div class="point-sub">Melakukan aktivitas pada hari tertentu dalam seminggu.</div>
           </div>
         </div>
         <div class="fix">
           <button class="copy-btn" onclick="copyText('わたしは日曜日に休みます。')">Salin</button>
           <span class="fix-lbl">Contoh Buku</span>
-          <p class="fix-text jp">わたしは日曜日に休みます。</p>
-          <p class="fix-text jp">きのうの土曜日にはたらきました。</p>
+          <p class="fix-text jp">わたしは<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>休<rt>やす</rt></ruby>みます。</p>
+          <p class="fix-text jp">きのうの<ruby>土曜日<rt>どようび</rt></ruby>にはたらきました。</p>
         </div>
       </article>
 
@@ -424,8 +431,8 @@
         <div class="fix">
           <button class="copy-btn" onclick="copyText('けさ、7時から9時半までべんきょうしました。')">Salin</button>
           <span class="fix-lbl">Contoh Buku</span>
-          <p class="fix-text jp">アグスさんは12時から1時まで休みます。</p>
-          <p class="fix-text jp">けさ、7時から9時半までべんきょうしました。</p>
+          <p class="fix-text jp">アグスさんは12<ruby>時<rt>じ</rt></ruby>から1<ruby>時<rt>じ</rt></ruby>まで<ruby>休<rt>やす</rt></ruby>みます。</p>
+          <p class="fix-text jp">けさ、7<ruby>時<rt>じ</rt></ruby>から9<ruby>時<rt>じ</rt></ruby><ruby>半<rt>はん</rt></ruby>までべんきょうしました。</p>
         </div>
       </article>
 
@@ -440,9 +447,9 @@
         <div class="fix">
           <button class="copy-btn" onclick="copyText('昼休みは何時から何時までですか。 → 12時から1時までです。')">Salin</button>
           <span class="fix-lbl">Contoh Buku</span>
-          <p class="fix-text jp">じゅぎょうは何時からですか。 → 9時からです。</p>
-          <p class="fix-text jp">しごとは何時までですか。 → 7時半までです。</p>
-          <p class="fix-text jp">昼休みは何時から何時までですか。 → 12時から1時までです。</p>
+          <p class="fix-text jp">じゅぎょうは<ruby>何時<rt>なんじ</rt></ruby>からですか。 → 9<ruby>時<rt>じ</rt></ruby>からです。</p>
+          <p class="fix-text jp">しごとは<ruby>何時<rt>なんじ</rt></ruby>までですか。 → 7<ruby>時<rt>じ</rt></ruby><ruby>半<rt>はん</rt></ruby>までです。</p>
+          <p class="fix-text jp"><ruby>昼休<rt>ひるやす</rt></ruby>みは<ruby>何時<rt>なんじ</rt></ruby>から<ruby>何時<rt>なんじ</rt></ruby>までですか。 → 12<ruby>時<rt>じ</rt></ruby>から1<ruby>時<rt>じ</rt></ruby>までです。</p>
         </div>
       </article>
     </section>
