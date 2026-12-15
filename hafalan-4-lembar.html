@@ -913,6 +913,7 @@
           </button>
           <button type="button" class="play-all" data-deck="kerja">&#9654; Putar semua</button>
           <button type="button" class="finish-btn" id="finish-kerja">+1 Putaran</button>
+          <span class="sheet-tools" id="sheetTools-kerja"></span>
         </div>
       </div>
       <div class="sheets-grid" id="sheets-kerja"></div>
@@ -938,6 +939,7 @@
           </button>
           <button type="button" class="play-all" data-deck="benda">&#9654; Putar semua</button>
           <button type="button" class="finish-btn" id="finish-benda">+1 Putaran</button>
+          <span class="sheet-tools" id="sheetTools-benda"></span>
         </div>
       </div>
       <div class="sheets-grid" id="sheets-benda"></div>
@@ -963,6 +965,7 @@
           </button>
           <button type="button" class="play-all" data-deck="kotoba">&#9654; Putar semua</button>
           <button type="button" class="finish-btn" id="finish-kotoba">+1 Putaran</button>
+          <span class="sheet-tools" id="sheetTools-kotoba"></span>
         </div>
       </div>
       <div class="sheets-grid" id="sheets-kotoba"></div>
@@ -1619,7 +1622,6 @@
               <b>Tabel lengkap</b>
               <small>${rangeLabel}</small>
             </div>
-            <div class="sheet-tools">${sheetButtons}</div>
           </header>
           <table>
             <thead><tr><th style="width:34px;">No</th><th style="width:38%;">Kata</th><th>Arti</th></tr></thead>
@@ -1636,6 +1638,8 @@
             </tbody>
           </table>
         </section>`;
+        const tools = document.getElementById(`sheetTools-${key}`);
+        if (tools) tools.innerHTML = sheetButtons;
       }
 
       function updateFloatingCounter() {
