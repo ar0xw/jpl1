@@ -1042,6 +1042,7 @@
 
   <script src="data/vocab.js"></script>
   <script src="data/imjapan.js"></script>
+  <script src="data/hafalan-audio.js"></script>
   <script>
     (function () {
       const STORE_KEY = 'nihongo_hafalan_4lembar_v1';
@@ -1179,7 +1180,44 @@
         };
       })();
 
-      function speakText(text, lang) {
+      // Klip MP3 hasil render (data/hafalan-audio.js). Dipakai lebih dulu supaya
+      // putaran tetap bersuara saat aplikasi lain dibuka atau layar dikunci.
+      // TTS bawaan browser berhenti begitu halaman tidak terlihat.
+      const audioMap = window.HAFALAN_AUDIO || {};
+      const mediaEl = new Audio();
+      mediaEl.preload = 'none';
+      mediaEl.setAttribute('playsinline', '');
+      document.body.appendChild(mediaEl);
+      let abortClip = null;
+
+      function clipUrl(text, lang) {
+        return audioMap[`${String(lang).slice(0, 2).toLowerCase()}|${text}`] || '';
+      }
+
+      function playClip(src) {
+        return new Promise((resolve) => {
+          let settled = false;
+          const finish = (status) => {
+            if (settled) return;
+            settled = true;
+            mediaEl.removeEventListener('ended', onEnded);
+            mediaEl.removeEventListener('error', onError);
+            if (abortClip === abort) abortClip = null;
+            resolve(status);
+          };
+          const abort = () => finish('skip');
+          const onEnded = () => finish('ok');
+          const onError = () => finish('fail');
+          abortClip = abort;
+          mediaEl.addEventListener('ended', onEnded);
+          mediaEl.addEventListener('error', onError);
+          mediaEl.src = src;
+          try { mediaEl.playbackRate = player.rate; } catch (e) {}
+          mediaEl.play().catch(() => finish('fail'));
+        });
+      }
+
+      function speakTTS(spoken, lang) {
         return new Promise((resolve) => {
           if (!supportsAudio) { resolve(); return; }
           let settled = false;
@@ -1188,7 +1226,7 @@
             settled = true;
             resolve();
           };
-          const limit = Math.max(3000, String(text).length * 320);
+          const limit = Math.max(3000, String(spoken).length * 320);
           const arm = () => {
             bgTimer(limit, () => {
               if (settled) return;
@@ -1198,9 +1236,6 @@
           };
           arm();
           try {
-            const spoken = String(lang).toLowerCase().startsWith('id')
-              ? String(text).replace(/\s*\/\s*/g, ', ').replace(/[()]/g, ' ')
-              : String(text);
             const u = new SpeechSynthesisUtterance(spoken);
             u.lang = lang;
             const voice = pickVoice(lang);
@@ -1213,6 +1248,17 @@
             finish();
           }
         });
+      }
+
+      function speakText(text, lang) {
+        const spoken = String(lang).toLowerCase().startsWith('id')
+          ? String(text).replace(/\s*\/\s*/g, ', ').replace(/[()]/g, ' ')
+          : String(text);
+        const clip = clipUrl(spoken, lang);
+        if (clip) {
+          return playClip(clip).then((status) => (status === 'fail' ? speakTTS(spoken, lang) : undefined));
+        }
+        return speakTTS(spoken, lang);
       }
 
       // Jeda yang ikut berhenti saat Pause.
