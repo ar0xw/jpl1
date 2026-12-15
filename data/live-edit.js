@@ -1192,6 +1192,11 @@
 
   function applyPanelPos(pos) {
     if (!ui || !ui.panel) return;
+    // Di HP, CSS memberi lebar otomatis. Kunci lebar dulu supaya panel tidak
+    // melebar saat digeser keluar layar.
+    if (!ui.panel.style.width) {
+      ui.panel.style.width = `${Math.round(ui.panel.offsetWidth || 340)}px`;
+    }
     ui.panel.style.left = `${Math.round(pos.left)}px`;
     ui.panel.style.top = `${Math.round(pos.top)}px`;
     ui.panel.style.right = 'auto';
@@ -1769,7 +1774,9 @@
     }
     .le-panel[hidden] { display: none; }
     .le-panel.is-min { width: max-content; max-width: calc(100vw - 24px); }
-    .le-panel.is-min .le-body { display: none; }
+    .le-panel.is-min .le-body,
+    .le-panel.is-min .le-foot,
+    .le-panel.is-min .le-status { display: none; }
     .le-panel.is-min .le-head { border-bottom: 0; }
     .le-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: #fde047; border-bottom: 2px solid #18181b; cursor: grab; touch-action: none; }
     .le-head.is-dragging { cursor: grabbing; }
