@@ -142,6 +142,26 @@
     .page-link code { font: 500 9.5px/1 "JetBrains Mono", monospace; color: var(--nb-muted); }
     .admin-main { min-width: 0; padding: 16px; background: var(--nb-surface-alt); overflow: hidden; }
     .frame-wrap { height: 100%; display: flex; justify-content: center; overflow: auto; }
+    #usageView { height: 100%; overflow: auto; }
+    .usage-card { max-width: 840px; margin: 0 auto; background: var(--nb-surface); border: 1px solid var(--nb-border); border-radius: 12px; overflow: hidden; }
+    .usage-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-bottom: 1px solid var(--nb-border); }
+    .usage-head .usub { color: var(--nb-muted); font-size: 13px; }
+    .usage-head .uspace { flex: 1; }
+    .usage-card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .usage-card th, .usage-card td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--nb-border); font-size: 13px; }
+    .usage-card th { font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: var(--nb-muted); }
+    .usage-card td.num { text-align: right; }
+    .usage-card td.slug { font-family: "JetBrains Mono", monospace; font-size: 12px; }
+    .usage-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .usage-pill.used { color: #0a7d43; background: rgba(10, 125, 67, .14); }
+    .usage-pill.rare { color: #b45309; background: rgba(180, 83, 9, .16); }
+    .usage-pill.zero { color: #b91c1c; background: rgba(185, 28, 28, .14); }
+    .usage-zero { padding: 10px 14px; font-size: 13px; color: var(--nb-muted); border-top: 1px solid var(--nb-border); line-height: 1.9; word-break: break-word; }
+    .usage-zero code { font-size: 12px; }
+    .usage-btn { width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; margin-bottom: 8px; padding: 7px 10px; border-radius: 8px; color: inherit; font: inherit; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .usage-btn:hover { background: var(--nb-surface-alt); }
+    .usage-btn[aria-current="page"] { background: var(--nb-yellow-soft); color: var(--nb-yellow-ink); font-weight: 600; }
+    .usage-btn code { font: 500 9.5px/1 "JetBrains Mono", monospace; color: var(--nb-muted); }
     .frame-shell {
       width: 100%;
       height: 100%;
@@ -209,12 +229,28 @@
   <div class="admin-shell" id="app" hidden>
     <aside class="admin-side" aria-label="Daftar halaman">
       <div class="side-head">Halaman</div>
+      <button type="button" class="usage-btn" id="usageLink"><span>Pemakaian halaman</span><code>stats</code></button>
       <nav id="pageList"></nav>
     </aside>
     <main class="admin-main">
-      <div class="frame-wrap">
+      <div class="frame-wrap" id="frameWrap">
         <div class="frame-shell" id="frameShell">
           <iframe id="previewFrame" title="Pratinjau halaman"></iframe>
+        </div>
+      </div>
+      <div id="usageView" hidden>
+        <div class="usage-card">
+          <div class="usage-head">
+            <strong>Pemakaian Halaman</strong>
+            <span class="usub" id="usageMeta"></span>
+            <span class="uspace"></span>
+            <button class="admin-btn" type="button" id="usageRefresh">Muat ulang</button>
+          </div>
+          <table>
+            <thead><tr><th>Halaman</th><th class="num">Kunjungan</th><th>Terakhir</th><th>Status</th></tr></thead>
+            <tbody id="usageRows"></tbody>
+          </table>
+          <div class="usage-zero" id="usageZero" hidden></div>
         </div>
       </div>
     </main>
