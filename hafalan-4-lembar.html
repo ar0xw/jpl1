@@ -1298,7 +1298,43 @@
         markSpeaking(item);
       }
 
-      function updatePauseButton() {        const btn = document.getElementById('apPause');
+      // Kontrol dari layar kunci / headset bila browser mendukung.
+      function updateMediaSession() {
+        if (!('mediaSession' in navigator)) return;
+        const item = player.items[player.index];
+        if (!item) return;
+        try {
+          if (typeof MediaMetadata === 'function') {
+            const kanji = item.kanji && item.kanji !== item.kana ? ` ${item.kanji}` : '';
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: player.artiFirst ? item.indonesian : `${item.kana}${kanji}`,
+              artist: player.artiFirst ? `${item.kana}${kanji}` : item.indonesian,
+              album: 'Hafalan 4 lembar',
+            });
+          }
+        } catch (e) {}
+      }
+
+      function bindMediaSession() {
+        if (!('mediaSession' in navigator) || !navigator.mediaSession.setActionHandler) return;
+        const safe = (name, fn) => {
+          try { navigator.mediaSession.setActionHandler(name, fn); } catch (e) {}
+        };
+        safe('play', () => { if (player.active) setPaused(false); });
+        safe('pause', () => { if (player.active) setPaused(true); });
+        safe('stop', () => stopAudio(true));
+      }
+
+      // Sebagian browser menjeda suara sendiri saat tab disembunyikan.
+      // Lanjutkan lagi begitu halaman terlihat, tanpa mengganggu Pause manual.
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) return;
+        if (!player.active || player.paused) return;
+        try { window.speechSynthesis.resume(); } catch (e) {}
+      });
+
+      function updatePauseButton() {
+        const btn = document.getElementById('apPause');
         if (!btn) return;
         btn.textContent = player.paused ? '\u25B6 Lanjut' : '\u275A\u275A Pause';
         btn.classList.toggle('paused', player.paused);
@@ -1572,6 +1608,7 @@
       });
       updateScrollButton();
       updateOrderButton();
+      bindMediaSession();
       document.getElementById('apOrder').addEventListener('click', () => {
         player.artiFirst = !player.artiFirst;
         try { localStorage.setItem(ORDER_KEY, player.artiFirst ? 'arti' : 'kana'); } catch (e) {}
