@@ -3032,6 +3032,15 @@
     'click',
     (event) => {
       if (!editing) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      if (target.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast, .le-nav-tools, [data-le-ui]')) return;
+      // Mode edit: klik memilih elemen, bukan menjalankan kontrol halaman
+      // (menu, tab deck, tombol audio, link).
+      if (target.closest('a, button, input, select, textarea, label, summary, [onclick], [role="button"]')) {
+        event.preventDefault();
+      }
+      event.stopPropagation();
       const additive = event.shiftKey || event.ctrlKey || event.metaKey;
       const img = event.target.closest('img[data-le-kind="img"]');
       if (img) {
@@ -3063,8 +3072,6 @@
         return;
       }
       // Elemen selain teks/gambar (kartu, tombol, section, div) dipilih untuk diatur gayanya.
-      const target = event.target instanceof Element ? event.target : null;
-      if (!target) return;
       if (target.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast, [data-le-ui]')) return;
       if (target === document.body || target === document.documentElement) return;
       if (isSkippedEl(target)) {
