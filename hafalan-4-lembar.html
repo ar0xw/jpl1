@@ -1309,9 +1309,11 @@
       function updatePlayButtons() {
         document.querySelectorAll('.sheet-play').forEach((btn) => {
           const on = player.active && btn.dataset.deck === player.deck && player.sheet !== null && Number(btn.dataset.sheet) === player.sheet;
+          const word = DECKS[btn.dataset.deck]?.sheetWord || 'Lembar';
+          const idx = Number(btn.dataset.sheet) + 1;
           btn.classList.toggle('playing', on);
-          btn.textContent = on ? '■ Stop' : '▶ Putar';
-          btn.title = on ? 'Stop audio' : `Putar audio Lembar ${Number(btn.dataset.sheet) + 1}`;
+          btn.textContent = on ? `■ ${word} ${idx}` : `▶ ${word} ${idx}`;
+          btn.title = on ? 'Stop audio' : `Putar audio ${word} ${idx}`;
         });
         document.querySelectorAll('.play-all').forEach((btn) => {
           const on = player.active && btn.dataset.deck === player.deck && player.sheet === null;
