@@ -417,6 +417,7 @@
       usageMeta.textContent = rows.length + ' halaman · ' + zeros.length + ' belum dipakai';
     }
     function showUsage() {
+      if (editing) stopEditing();
       usageView.hidden = false;
       frameWrap.style.display = 'none';
       usageLink.setAttribute('aria-current', 'page');
@@ -616,6 +617,5 @@
     checkAdmin();
   })();
   </script>
-  <script src="data/page-track.js" defer></script>
 </body>
 </html>
