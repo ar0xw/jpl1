@@ -2336,6 +2336,12 @@
 
     fab.addEventListener('click', enterEdit);
     panel.querySelector('[data-le="close"]').addEventListener('click', cancelEdit);
+    if (ui.min) {
+      ui.min.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setPanelMin(!ui.panel.classList.contains('is-min'));
+      });
+    }
     ui.head.addEventListener('pointerdown', startPanelDrag);
     ui.head.addEventListener('dblclick', (event) => {
       if (!event.target.closest('button')) resetPanelPos();
@@ -2613,6 +2619,7 @@
     ui.fab.hidden = true;
     ui.panel.hidden = false;
     loadPanelPos();
+    setPanelMin(false);
     ui.deleteEl.hidden = true;
     ui.float.hidden = true;
     pageOriginalPositions.clear();
