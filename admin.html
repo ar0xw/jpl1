@@ -422,7 +422,11 @@
     });
     btnSave.addEventListener('click', async () => {
       const editor = framePage();
-      if (!editor || !editor.isEditing()) { setEditing(false); return; }
+      if (!editor || !editor.isEditing()) {
+        setEditing(false);
+        setState('Mode edit sudah berhenti');
+        return;
+      }
       btnSave.disabled = true;
       setState('Menyimpan…');
       await editor.save();
