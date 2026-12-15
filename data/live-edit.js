@@ -2095,6 +2095,9 @@
       box-shadow: none;
     }
     .le-float-del, .le-nav-del { color: #B42318; border-color: #F2C4C0; background: #fff; }
+    @media (max-width: 520px) {
+      .le-panel { left: 8px; right: 8px; bottom: 8px; width: auto; }
+    }
     @media (prefers-color-scheme: dark) {
       .le-float { background: #fff; border-color: #D6DEE8; box-shadow: 0 8px 20px rgba(0, 37, 74, .16); }
       .le-float-grip, .le-float-move, .le-float-resize, .le-float-del { background: #F7F9FB; color: #00254A; border-color: #D6DEE8; }
