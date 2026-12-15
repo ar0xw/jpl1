@@ -1758,7 +1758,7 @@
     .le-head .le-head-grip { font: 700 14px/1 'JetBrains Mono', monospace; opacity: .55; margin-right: 2px; }
     .le-head b { font-size: 14px; font-weight: 800; }
     .le-head small { display: block; font: 600 10px/1.2 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .05em; opacity: .65; }
-    .le-x { width: 28px; height: 28px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff; font: 800 14px/1 sans-serif; cursor: pointer; }
+    .le-x, .le-min { width: 28px; height: 28px; border: 1.5px solid #18181b; border-radius: 6px; background: #fff; font: 800 14px/1 sans-serif; cursor: pointer; }
     .le-hist { display: flex; gap: 4px; margin-left: auto; margin-right: 6px; }
     .le-hist button {
       width: 28px; height: 28px; border: 1.5px solid #18181b; border-radius: 6px;
@@ -1969,14 +1969,14 @@
       text-transform: none;
     }
     .le-head-grip { color: #9DB4CC; }
-    .le-x, .le-hist button {
+    .le-x, .le-min, .le-hist button {
       border: 1px solid #D6DEE8;
       border-radius: 8px;
       background: #fff;
       color: #00254A;
       font-family: inherit;
     }
-    .le-x:hover, .le-hist button:hover { background: #F2F4F5; }
+    .le-x:hover, .le-min:hover, .le-hist button:hover { background: #F2F4F5; }
     .le-body { padding: 13px 14px; gap: 10px; }
     .le-hint { color: #4A5B6E; font-size: 11.5px; line-height: 1.5; }
     .le-selected {
