@@ -2548,15 +2548,20 @@
   }
 
   // Selaraskan kotak elemen (tiga titik per sumbu) ke sisi elemen lain.
+  // Dipilih titik dengan jarak terkecil supaya snap-nya paling masuk akal.
   function snapBox(rect, targets) {
-    return {
-      x: nearestEdge(rect.left, targets, 'x') ||
-        nearestEdge(rect.left + rect.width / 2, targets, 'x') ||
-        nearestEdge(rect.right, targets, 'x'),
-      y: nearestEdge(rect.top, targets, 'y') ||
-        nearestEdge(rect.top + rect.height / 2, targets, 'y') ||
-        nearestEdge(rect.bottom, targets, 'y'),
+    const bestFor = (axis) => {
+      const values = axis === 'x'
+        ? [rect.left, rect.left + rect.width / 2, rect.right]
+        : [rect.top, rect.top + rect.height / 2, rect.bottom];
+      let best = null;
+      values.forEach((value) => {
+        const found = nearestEdge(value, targets, axis);
+        if (found && (!best || Math.abs(found.delta) < Math.abs(best.delta))) best = found;
+      });
+      return best;
     };
+    return { x: bestFor('x'), y: bestFor('y') };
   }
 
   function showGuides(lines) {
