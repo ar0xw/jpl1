@@ -160,6 +160,32 @@
     'zIndex',
     'position',
   ];
+  // Properti tata letak disimpan per ukuran layar (desktop/HP), supaya
+  // penyesuaian di desktop tidak merusak susunan di HP. Properti warna dan
+  // huruf tetap berlaku di semua layar.
+  const LAYOUT_PROPS = new Set([
+    'fontSize',
+    'textAlign',
+    'translate',
+    'width',
+    'height',
+    'minHeight',
+    'paddingTop',
+    'paddingRight',
+    'paddingBottom',
+    'paddingLeft',
+    'zIndex',
+    'position',
+  ]);
+  const VIEWPORT_MQ = window.matchMedia('(min-width: 900px)');
+  const viewportSide = () => (VIEWPORT_MQ.matches ? 'd' : 'm');
+  const styleKeySide = (key) => {
+    const match = /^([dm]):/.exec(key.slice(STYLE_PREFIX.length));
+    return match ? match[1] : '';
+  };
+  const styleKeyPath = (key) => key.slice(STYLE_PREFIX.length).replace(/^[dm]:/, '');
+  const scopedStyleKey = (baseKey, side) =>
+    `${STYLE_PREFIX}${side || viewportSide()}:${baseKey.slice(STYLE_PREFIX.length)}`;
   const styleDefaults = new Map(); // key -> atribut style asli
   let styleDraft = new Map(); // key -> { el, original, baseline, props }
   let historyStack = [];
@@ -222,7 +248,7 @@
 
   function resolveOverrideEl(key) {
     if (!key) return null;
-    return resolveEl(key.startsWith(STYLE_PREFIX) ? key.slice(STYLE_PREFIX.length) : key);
+    return resolveEl(key.startsWith(STYLE_PREFIX) ? styleKeyPath(key) : key);
   }
 
   function styleKeyOf(el) {
@@ -247,9 +273,10 @@
     return props;
   }
 
-  function renderStyleProps(el, props) {
+  function renderStyleProps(el, props, only) {
     const map = props && typeof props === 'object' ? props : {};
     STYLE_PROPS.forEach((prop) => {
+      if (only && !only.has(prop)) return;
       el.style[prop] = map[prop] ? String(map[prop]) : '';
     });
   }
