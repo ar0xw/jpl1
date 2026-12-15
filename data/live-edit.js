@@ -2899,6 +2899,9 @@
       event.preventDefault();
       event.stopPropagation();
       selectElement(target, additive);
+      if (textLocked && !target.dataset.leKey) {
+        toast('Teks bagian ini dibuat skrip. Gaya, ukuran, posisi, sembunyi, dan hapus tetap bisa.');
+      }
     },
     true
   );
