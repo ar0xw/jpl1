@@ -1676,6 +1676,12 @@
     .le-ctx .le-ctx-label { padding: 6px 9px 4px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #71717a; }
     .le-resize-layer { position: fixed; inset: 0; z-index: 9997; pointer-events: none; }
     .le-resize-layer[hidden] { display: none !important; }
+    .le-guides { position: fixed; inset: 0; z-index: 9996; pointer-events: none; }
+    .le-guides[hidden] { display: none !important; }
+    .le-guide { position: fixed; background: #2563eb; opacity: .5; }
+    .le-guide--x { width: 1px; top: 0; bottom: 0; }
+    .le-guide--y { height: 1px; left: 0; right: 0; }
+    .le-guides.is-strong .le-guide { opacity: .8; background: #f59e0b; }
     .le-rh {
       position: absolute; width: 10px; height: 10px; margin: 0; padding: 0;
       border: 1.5px solid #2563eb; border-radius: 2px; background: #fff;
@@ -1884,8 +1890,7 @@
 
     const resizeLayer = document.createElement('div');
     resizeLayer.className = 'le-resize-layer';
-    resizeLayer.hidden = true;
-    ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach((dir) => {
+    resizeLayer.hidden = true;    ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach((dir) => {
       const handle = document.createElement('span');
       handle.className = 'le-rh';
       handle.dataset.dir = dir;
