@@ -1054,17 +1054,30 @@
 
   function onFreeMove(event) {
     if (!freeMoveDrag) return;
-    const dx = event.clientX - freeMoveDrag.x;
-    const dy = event.clientY - freeMoveDrag.y;
-    freeMoveDrag.starts.forEach((start, el) => {
+    let dx = event.clientX - freeMoveDrag.x;
+    let dy = event.clientY - freeMoveDrag.y;
+    const apply = () => freeMoveDrag.starts.forEach((start, el) => {
       applyDraftStyle(el, 'translate', `${start.x + dx}px ${start.y + dy}px`);
     });
+    apply();
+    // Selaraskan ke elemen lain. Tahan Alt untuk mematikan sementara.
+    if (selectedEl && !event.altKey && freeMoveDrag.starts.has(selectedEl)) {
+      const snap = snapBox(selectedEl.getBoundingClientRect(), snapTargetsFor(selectedEl));
+      const lines = [];
+      if (snap.x) { dx += snap.x.delta; lines.push({ axis: 'x', pos: snap.x.pos }); }
+      if (snap.y) { dy += snap.y.delta; lines.push({ axis: 'y', pos: snap.y.pos }); }
+      if (lines.length) apply();
+      showGuides(lines);
+    } else {
+      hideGuides();
+    }
     repositionFloatTools();
   }
 
   function endFreeMove() {
     if (!freeMoveDrag) return;
     freeMoveDrag = null;
+    hideGuides();
     document.removeEventListener('pointermove', onFreeMove);
     commitEditorHistory();
     setStatus('Posisi bebas diperbarui. Klik Simpan untuk menerbitkan.');
@@ -1265,6 +1278,38 @@
     if (dir.includes('w') || dir.includes('n')) {
       applyDraftStyle(resizeDrag.el, 'translate', `${Math.round(offsetX)}px ${Math.round(offsetY)}px`);
     }
+    // Selaraskan sisi yang sedang digeser ke elemen lain (Alt mematikan).
+    if (!event.altKey) {
+      const rect = resizeDrag.el.getBoundingClientRect();
+      const targets = snapTargetsFor(resizeDrag.el);
+      const lines = [];
+      if (dir.includes('e')) {
+        const s = nearestEdge(rect.right, targets, 'x');
+        if (s) { width += s.delta; lines.push({ axis: 'x', pos: s.pos }); }
+      }
+      if (dir.includes('w')) {
+        const s = nearestEdge(rect.left, targets, 'x');
+        if (s) { offsetX += s.delta; width -= s.delta; lines.push({ axis: 'x', pos: s.pos }); }
+      }
+      if (dir.includes('s')) {
+        const s = nearestEdge(rect.bottom, targets, 'y');
+        if (s) { height += s.delta; lines.push({ axis: 'y', pos: s.pos }); }
+      }
+      if (dir.includes('n')) {
+        const s = nearestEdge(rect.top, targets, 'y');
+        if (s) { offsetY += s.delta; height -= s.delta; lines.push({ axis: 'y', pos: s.pos }); }
+      }
+      if (lines.length) {
+        width = Math.max(24, width);
+        height = Math.max(16, height);
+        if (dir.includes('e') || dir.includes('w')) applyDraftStyle(resizeDrag.el, 'width', `${Math.round(width)}px`);
+        if (dir.includes('n') || dir.includes('s')) applyDraftStyle(resizeDrag.el, 'height', `${Math.round(height)}px`);
+        if (dir.includes('w') || dir.includes('n')) applyDraftStyle(resizeDrag.el, 'translate', `${Math.round(offsetX)}px ${Math.round(offsetY)}px`);
+      }
+      showGuides(lines);
+    } else {
+      hideGuides();
+    }
     syncBoxControls(resizeDrag.el);
     repositionFloatTools();
     updateResizeHandles();
@@ -1273,6 +1318,7 @@
   function endResizeDir() {
     if (!resizeDrag) return;
     resizeDrag = null;
+    hideGuides();
     document.removeEventListener('pointermove', onResizeDirMove);
     updateResizeHandles();
     commitEditorHistory();
@@ -2431,6 +2477,94 @@
   function parseTranslate(value) {
     const match = String(value || '').match(/^(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px$/);
     return match ? { x: Number(match[1]), y: Number(match[2]) } : { x: 0, y: 0 };
+  }
+
+  // =========================================================================
+  // Garis panduan sejajar (snap) saat menggeser / mengubah ukuran
+  // =========================================================================
+  const SNAP_PX = 6;
+
+  function snapTargetsFor(el) {
+    const targets = [];
+    const push = (rect) => {
+      if (rect && rect.width >= 0 && rect.height >= 0) targets.push(rect);
+    };
+    const parent = el.parentElement;
+    if (parent) {
+      push(parent.getBoundingClientRect());
+      Array.prototype.forEach.call(parent.children, (child) => {
+        if (child === el || child.contains(el) || el.contains(child)) return;
+        if (!child.getClientRects().length) return;
+        if (child.closest('.le-panel, .le-fab, .le-float, .le-resize-layer, .le-guides, .le-ctx, .le-toast, [data-le-ui]')) return;
+        push(child.getBoundingClientRect());
+      });
+    }
+    push({
+      left: 0,
+      top: 0,
+      right: window.innerWidth,
+      bottom: window.innerHeight,
+      width: window.innerWidth,
+      height: window.innerHeight,
+    });
+    return targets;
+  }
+
+  // Nilai sisi terdekat pada satu sumbu: sisi awal, tengah, atau akhir.
+  function edgesOn(target, axis) {
+    return axis === 'x'
+      ? [target.left, target.left + target.width / 2, target.right]
+      : [target.top, target.top + target.height / 2, target.bottom];
+  }
+
+  function nearestEdge(value, targets, axis) {
+    let best = null;
+    targets.forEach((target) => {
+      edgesOn(target, axis).forEach((edge) => {
+        const delta = edge - value;
+        if (Math.abs(delta) > SNAP_PX) return;
+        if (!best || Math.abs(delta) < Math.abs(best.delta)) best = { delta, pos: edge };
+      });
+    });
+    return best;
+  }
+
+  // Selaraskan kotak elemen (tiga titik per sumbu) ke sisi elemen lain.
+  function snapBox(rect, targets) {
+    return {
+      x: nearestEdge(rect.left, targets, 'x') ||
+        nearestEdge(rect.left + rect.width / 2, targets, 'x') ||
+        nearestEdge(rect.right, targets, 'x'),
+      y: nearestEdge(rect.top, targets, 'y') ||
+        nearestEdge(rect.top + rect.height / 2, targets, 'y') ||
+        nearestEdge(rect.bottom, targets, 'y'),
+    };
+  }
+
+  function showGuides(lines) {
+    if (!ui || !ui.guides) return;
+    const [xLine, yLine] = ui.guides.children;
+    let any = false;
+    lines.forEach((line) => {
+      const node = line.axis === 'x' ? xLine : yLine;
+      if (!node) return;
+      node.hidden = false;
+      node.style.transform = line.axis === 'x'
+        ? `translateX(${Math.round(line.pos)}px)`
+        : `translateY(${Math.round(line.pos)}px)`;
+      any = true;
+    });
+    if (!any) {
+      xLine.hidden = true;
+      yLine.hidden = true;
+    }
+    ui.guides.hidden = !any;
+  }
+
+  function hideGuides() {
+    if (!ui || !ui.guides) return;
+    ui.guides.hidden = true;
+    Array.prototype.forEach.call(ui.guides.children, (line) => { line.hidden = true; });
   }
 
   function nudgeSelection(dx, dy) {
