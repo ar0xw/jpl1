@@ -7,7 +7,7 @@
   if (!root) return;
 
   const KEY_STORE = 'jpl1_gemini_api_key_v1';
-  const MODEL = 'gemini-3.5-flash-lite';
+  const MODEL = 'gemini-4-hydrogen';
   const API = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
   const TASKS = [
@@ -80,6 +80,9 @@ Jawab ramah dan ringkas dalam bahasa Indonesia. Jangan membocorkan jawaban sebel
     if (status === 429) {
       return 'Kuota Gemini habis atau terlalu banyak permintaan. Coba lagi nanti.';
     }
+    if (status === 503) {
+      return 'Model Gemini 4 Hydrogen sedang penuh. Coba lagi sebentar lagi.';
+    }
     return `Gemini gagal menjawab: ${message}`;
   }
 
@@ -111,7 +114,11 @@ Jawab ramah dan ringkas dalam bahasa Indonesia. Jangan membocorkan jawaban sebel
         body: JSON.stringify({
           system_instruction: { parts: [{ text: SYSTEM }] },
           contents,
-          generationConfig: { temperature: 0.4, maxOutputTokens: 1400 },
+          generationConfig: {
+            temperature: 0.4,
+            maxOutputTokens: 2048,
+            thinkingConfig: { thinkingLevel: 'medium' },
+          },
         }),
       });
       const data = await res.json().catch(() => ({}));
