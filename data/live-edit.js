@@ -2139,7 +2139,7 @@
 
   function collectImageTargets() {
     return [...document.images].filter((img) => {
-      if (isSkippedEl(img)) return false;
+      if (isTextLocked(img)) return false;
       // Ambang kecil supaya ikon dan logo mini ikut bisa diganti.
       if (img.width < 16 || img.height < 16) return false;
       const src = img.getAttribute('src') || '';
@@ -2165,7 +2165,7 @@
     document.querySelectorAll('body *').forEach((el) => {
       if (el.dataset.leKey || el.dataset.leStyleKey) return;
       if (el.matches(TEXT_SELECTOR)) return;
-      if (isSkippedEl(el)) return;
+      if (isTextLocked(el)) return;
       if (!el.getClientRects().length) return;
       if (!ownText(el)) return;
       out.push(el);
@@ -2859,12 +2859,13 @@
       if (target.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast')) return;
       if (target === document.body || target === document.documentElement) return;
       if (isSkippedEl(target)) {
-        toast('Elemen ini dilindungi: bagian yang dibuat skrip atau lembar cetak.');
+        toast('Elemen ini bagian dari antarmuka editor atau kontrol form.');
         return;
       }
+      const textLocked = isTextLocked(target);
       // Gambar yang dimuat belakangan oleh skrip (mis. avatar) didaftarkan saat diklik.
       const rawImg = target.closest('img');
-      if (rawImg && !rawImg.dataset.leKey && !isSkippedEl(rawImg)) {
+      if (rawImg && !rawImg.dataset.leKey && !isSkippedEl(rawImg) && !textLocked) {
         const key = cssPath(rawImg);
         if (key) {
           rawImg.dataset.leKey = key;
@@ -2879,7 +2880,7 @@
         }
       }
       // Wadah teks murni (mis. <div>PREMIUM</div>) didaftarkan agar langsung bisa disunting.
-      if (!target.dataset.leKey && ownText(target)) {
+      if (!textLocked && !target.dataset.leKey && ownText(target)) {
         const key = cssPath(target);
         if (key) {
           target.dataset.leKey = key;
