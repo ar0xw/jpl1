@@ -1181,9 +1181,12 @@
   function clampPanelPos(left, top) {
     const width = (ui && ui.panel && ui.panel.offsetWidth) || 340;
     const height = (ui && ui.panel && ui.panel.offsetHeight) || 420;
+    // Boleh digeser hampir keluar layar asal sebagian header tetap terlihat,
+    // supaya panel bisa disingkirkan saat mengedit di HP.
+    const keep = 64;
     return {
-      left: Math.max(4, Math.min(left, window.innerWidth - width - 4)),
-      top: Math.max(4, Math.min(top, window.innerHeight - height - 4)),
+      left: Math.max(keep - width, Math.min(left, window.innerWidth - keep)),
+      top: Math.max(0, Math.min(top, window.innerHeight - keep)),
     };
   }
 
@@ -1747,6 +1750,9 @@
       font: 500 13px/1.4 'Archivo', system-ui, sans-serif;
     }
     .le-panel[hidden] { display: none; }
+    .le-panel.is-min { width: max-content; max-width: calc(100vw - 24px); }
+    .le-panel.is-min .le-body { display: none; }
+    .le-panel.is-min .le-head { border-bottom: 0; }
     .le-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: #fde047; border-bottom: 2px solid #18181b; cursor: grab; touch-action: none; }
     .le-head.is-dragging { cursor: grabbing; }
     .le-head .le-head-grip { font: 700 14px/1 'JetBrains Mono', monospace; opacity: .55; margin-right: 2px; }
