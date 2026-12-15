@@ -2340,6 +2340,13 @@
       if (ui.resizeLayer) ui.resizeLayer.hidden = true;
       setStatus('');
     }
+    // Beri tahu panel admin di parent supaya tombolnya tidak tertinggal
+    // menampilkan "Mode edit" padahal halaman sudah tidak bisa disunting.
+    if (notify !== false && window.parent !== window) {
+      try {
+        window.parent.postMessage({ type: 'nihongo-edit-exit', page: pageKey() }, location.origin);
+      } catch (e) {}
+    }
   }
 
   function toHexColor(value) {
@@ -2639,7 +2646,6 @@
     const count = Object.keys(pageOverrides).length + Object.keys(navOverrides).length;
     if (!count) {
       setStatus('Tidak ada perubahan.');
-      exitEdit();
       toast('Tidak ada perubahan.');
       return;
     }
@@ -2660,7 +2666,7 @@
         navApplied = Object.assign({}, navApplied, navOverrides);
         writeCache(NAV_PAGE, navApplied);
       }
-      exitEdit();
+      exitEdit(false);
       toast(`${count} perubahan disimpan.`);
       if (window.parent !== window) {
         window.parent.postMessage({ type: 'nihongo-edit-saved', page }, location.origin);
