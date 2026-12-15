@@ -1046,7 +1046,12 @@
       starts.set(el, parseTranslate(draft.props.translate));
     });
     if (!starts.size) return;
-    freeMoveDrag = { x: event.clientX, y: event.clientY, starts };
+    freeMoveDrag = {
+      x: event.clientX,
+      y: event.clientY,
+      starts,
+      targets: selectedEl ? snapTargetsFor(selectedEl, 320) : [],
+    };
     document.addEventListener('pointermove', onFreeMove);
     document.addEventListener('pointerup', endFreeMove, { once: true });
     document.addEventListener('pointercancel', endFreeMove, { once: true });
@@ -1062,7 +1067,7 @@
     apply();
     // Selaraskan ke elemen lain. Tahan Alt untuk mematikan sementara.
     if (selectedEl && !event.altKey && freeMoveDrag.starts.has(selectedEl)) {
-      const snap = snapBox(selectedEl.getBoundingClientRect(), snapTargetsFor(selectedEl));
+      const snap = snapBox(selectedEl.getBoundingClientRect(), freeMoveDrag.targets);
       const lines = [];
       if (snap.x) { dx += snap.x.delta; lines.push({ axis: 'x', pos: snap.x.pos }); }
       if (snap.y) { dy += snap.y.delta; lines.push({ axis: 'y', pos: snap.y.pos }); }
@@ -2502,7 +2507,7 @@
   // =========================================================================
   const SNAP_PX = 6;
 
-  function snapTargetsFor(el) {
+  function snapTargetsFor(el, pad = 0) {
     const targets = [];
     const push = (rect) => {
       if (rect && rect.width >= 0 && rect.height >= 0) targets.push(rect);
@@ -2524,6 +2529,29 @@
       bottom: window.innerHeight,
       width: window.innerWidth,
       height: window.innerHeight,
+    });
+    // Elemen lain di luar induk ikut jadi target supaya blok bisa menempel
+    // sejajar dengan kartu/baris di container sebelahnya.
+    if (pad <= 0) return targets;
+    const base = el.getBoundingClientRect();
+    const near = {
+      left: base.left - pad, top: base.top - pad,
+      right: base.right + pad, bottom: base.bottom + pad,
+    };
+    const skip = (node) => {
+      if (node === el || el.contains(node) || node.contains(el)) return true;
+      return [...selectedEls].some((sel) => sel === node || sel.contains(node) || node.contains(sel));
+    };
+    document.body.querySelectorAll('*').forEach((node) => {
+      if (skip(node)) return;
+      if (node.closest('.le-panel, .le-fab, .le-float, .le-resize-layer, .le-guides, .le-ctx, .le-toast, [data-le-ui]')) return;
+      if (!node.getClientRects().length) return;
+      const rect = node.getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 8) return;
+      if (rect.right < near.left || rect.left > near.right || rect.bottom < near.top || rect.top > near.bottom) return;
+      const display = getComputedStyle(node).display;
+      if (display === 'inline' || display === 'contents') return;
+      push(rect);
     });
     return targets;
   }
