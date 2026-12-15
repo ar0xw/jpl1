@@ -1254,14 +1254,13 @@
       ui.min.setAttribute('aria-label', label);
       ui.min.title = label;
     }
+    ui.panel.style.width = min ? 'max-content' : `${Math.round(panelBaseWidth())}px`;
     if (ui.panel.style.left) {
       const left = parseFloat(ui.panel.style.left) || 0;
       const top = parseFloat(ui.panel.style.top) || 0;
       if (min) {
-        ui.panel.style.width = 'max-content';
         applyPanelPos(clampPanelPos(left, top));
       } else {
-        ui.panel.style.width = `${Math.round(panelBaseWidth())}px`;
         const width = ui.panel.offsetWidth || panelBaseWidth();
         const height = ui.panel.offsetHeight || 400;
         applyPanelPos({
