@@ -365,6 +365,11 @@
       flex-wrap: wrap;
       gap: 7px;
     }
+    /* Semua tombol dalam satu bar: jangan biarkan grup lembar menyempit. */
+    .deck-actions .sheet-tools { flex: 0 0 auto; flex-wrap: nowrap; }
+    @media (max-width: 640px) {
+      .deck-actions .sheet-tools { flex: 1 1 100%; flex-wrap: wrap; }
+    }
     .sheet-play {
       display: inline-flex;
       align-items: center;
@@ -1130,8 +1135,9 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
       }
 
-      /* ================= AUDIO (TTS) ================= */
-      const supportsAudio = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+      /* ================= AUDIO (klip MP3 + TTS cadangan) ================= */
+      const hasClips = Boolean(window.HAFALAN_AUDIO && Object.keys(window.HAFALAN_AUDIO).length);
+      const supportsAudio = hasClips || ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window);
       let voices = [];
 
       function refreshVoices() {
@@ -1532,6 +1538,11 @@
       function setPaused(next) {
         if (!player.active) return;
         player.paused = next;
+        if (next) {
+          try { mediaEl.pause(); } catch (e) {}
+        } else if (mediaEl.src) {
+          mediaEl.play().catch(() => {});
+        }
         if (supportsAudio) {
           try {
             if (next) window.speechSynthesis.pause();
@@ -1568,6 +1579,12 @@
         player.active = false;
         player.paused = false;
         player.token += 1;
+        if (abortClip) abortClip();
+        try {
+          mediaEl.pause();
+          mediaEl.removeAttribute('src');
+          mediaEl.load();
+        } catch (e) {}
         if (supportsAudio) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
@@ -1865,6 +1882,7 @@
           const rate = Number(e.target.value);
           if (rate >= 0.5 && rate <= 2) {
             player.rate = rate;
+            try { mediaEl.playbackRate = rate; } catch (err) {}
             try { localStorage.setItem(RATE_KEY, String(rate)); } catch (err) {}
           }
         });

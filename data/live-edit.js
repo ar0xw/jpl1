@@ -157,6 +157,8 @@
     'borderStyle',
     'borderColor',
     'opacity',
+    'zIndex',
+    'position',
   ];
   const styleDefaults = new Map(); // key -> atribut style asli
   let styleDraft = new Map(); // key -> { el, original, baseline, props }
@@ -1907,6 +1909,13 @@
             <label>Opasitas <input type="range" class="le-style-opacity" min="0" max="100" step="1" /></label>
           </div>
           <div class="le-style-row">
+            <label>Lapisan (z-index) <input type="number" class="le-style-z" min="-99" max="9999" step="1" placeholder="auto" /></label>
+          </div>
+          <div class="le-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <button type="button" data-layer="front" title="Pindah ke lapisan paling depan">Ke depan</button>
+            <button type="button" data-layer="back" title="Pindah ke lapisan paling belakang">Ke belakang</button>
+          </div>
+          <div class="le-style-row">
             <label>Garis <input type="number" class="le-style-bw" min="0" max="12" step="1" placeholder="0" /></label>
             <label>Warna garis <input type="color" class="le-style-bc" /></label>
             <button type="button" class="le-style-noborder" title="Hapus garis">Tanpa garis</button>
@@ -2020,6 +2029,7 @@
       padL: panel.querySelector('.le-style-pl'),
       radius: panel.querySelector('.le-style-radius'),
       opacity: panel.querySelector('.le-style-opacity'),
+      styleZ: panel.querySelector('.le-style-z'),
       borderW: panel.querySelector('.le-style-bw'),
       borderC: panel.querySelector('.le-style-bc'),
       save: panel.querySelector('.le-save'),
@@ -2149,6 +2159,26 @@
     ui.opacity.addEventListener('input', () => {
       if (selectedEl) setStyleProp('opacity', String(Number(ui.opacity.value) / 100));
     });
+    ui.styleZ.addEventListener('change', () => {
+      if (!selectedEl) return;
+      const raw = ui.styleZ.value.trim();
+      setLayer(raw === '' ? '' : Number(raw));
+    });
+    panel.querySelectorAll('[data-layer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
+        const zs = [...selectedEl.parentElement.children]
+          .filter((el) => el !== selectedEl)
+          .map((el) => {
+            const n = parseInt(getComputedStyle(el).zIndex, 10);
+            return Number.isFinite(n) ? n : 0;
+          });
+        const front = btn.dataset.layer === 'front';
+        const next = (front ? (zs.length ? Math.max(...zs) : 0) + 1 : (zs.length ? Math.min(...zs) : 0) - 1);
+        setLayer(next);
+        ui.styleZ.value = String(next);
+      });
+    });
     ui.borderW.addEventListener('change', () => {
       if (!selectedEl) return;
       const width = Math.max(0, Number(ui.borderW.value) || 0);
@@ -2262,48 +2292,11 @@
   }
 
   let navWasOpen = false;
-  let navGroupState = null;
-
-  function openNavForEditing() {
-    const panel = document.getElementById('navBurgerPanel');
-    if (!panel) return;
-    navWasOpen = !panel.classList.contains('hidden');
-    navGroupState = new Map();
-    if (typeof window.toggleNavBurger === 'function') window.toggleNavBurger(true);
-    else panel.classList.remove('hidden');
-    panel.querySelectorAll('[data-burger-group]').forEach((group) => {
-      const key = group.dataset.burgerGroup;
-      navGroupState.set(key, !group.classList.contains('hidden'));
-      group.classList.remove('hidden');
-      const btn = document.getElementById(`btnBurgerGroup_${key}`);
-      if (btn) {
-        btn.setAttribute('aria-expanded', 'true');
-        const svg = btn.querySelector('svg');
-        if (svg) svg.classList.add('rotate-180');
-      }
-    });
-  }
 
   function closeNavAfterEditing() {
-    const panel = document.getElementById('navBurgerPanel');
-    if (!panel) return;
-    if (navGroupState) {
-      navGroupState.forEach((wasOpen, key) => {
-        const group = document.getElementById(`burgerGroup_${key}`);
-        if (!group) return;
-        group.classList.toggle('hidden', !wasOpen);
-        const btn = document.getElementById(`btnBurgerGroup_${key}`);
-        if (btn) {
-          btn.setAttribute('aria-expanded', String(wasOpen));
-          const svg = btn.querySelector('svg');
-          if (svg) svg.classList.toggle('rotate-180', wasOpen);
-        }
-      });
-    }
     if (!navWasOpen && typeof window.toggleNavBurger === 'function') {
       window.toggleNavBurger(false);
     }
-    navGroupState = null;
   }
 
   function collectNavTargets() {
@@ -2336,9 +2329,10 @@
     updateResetMenuButton();
     updatePageRestoreButton();
     setStatus('');
-    // Buka menu setelah event klik selesai, agar tidak langsung ditutup oleh
-    // listener "klik di luar menu" milik nav-menu.js.
-    setTimeout(openNavForEditing, 0);
+    // Menu tidak dibuka otomatis; admin bisa membukanya lewat tombol Menu
+    // saat ingin menyunting teks navigasi.
+    const navPanelNow = document.getElementById('navBurgerPanel');
+    navWasOpen = Boolean(navPanelNow && !navPanelNow.classList.contains('hidden'));
 
     const textTargets = collectTextTargets();
     textTargets.forEach((el) => {
@@ -2480,6 +2474,22 @@
       syncStyleState();
       setStatus('Gaya elemen diperbarui. Klik Simpan untuk menerbitkan.');
     }
+  }
+
+  // Atur lapisan (z-index). Elemen static diberi position relative supaya
+  // z-index benar-benar berlaku saat blok hasil geser saling menimpa.
+  function setLayer(value) {
+    if (!selectedEl || selectedEl.dataset.leScope === 'nav') return;
+    if (value === '' || value == null || Number.isNaN(Number(value))) {
+      applyDraftStyle(selectedEl, 'zIndex', '');
+      syncStyleState();
+      return;
+    }
+    if (getComputedStyle(selectedEl).position === 'static') {
+      setStyleProp('position', 'relative', true);
+    }
+    setStyleProp('zIndex', String(Math.round(Number(value))));
+    syncStyleState();
   }
 
   function toggleStyleProp(kind) {
@@ -2670,6 +2680,8 @@
     const size = Math.round(parseFloat(props.fontSize || computed.fontSize) || 16);
     ui.styleSize.value = String(Math.min(72, Math.max(10, size)));
     ui.styleSizeOut.value = `${size}px`;
+    const z = props.zIndex != null ? props.zIndex : (computed.zIndex === 'auto' ? '' : computed.zIndex);
+    if (ui.styleZ) ui.styleZ.value = z;
     syncStyleState();
     syncBoxControls(el);
   }
@@ -3035,8 +3047,10 @@
       const target = event.target instanceof Element ? event.target : null;
       if (!target) return;
       if (target.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast, .le-nav-tools, [data-le-ui]')) return;
+      // Menu dan akordeon navigasi tetap bisa dibuka/ditutup saat mode edit.
+      if (target.closest('#btnNavBurger, #navBurgerPanel button')) return;
       // Mode edit: klik memilih elemen, bukan menjalankan kontrol halaman
-      // (menu, tab deck, tombol audio, link).
+      // (tab deck, tombol audio, link).
       if (target.closest('a, button, input, select, textarea, label, summary, [onclick], [role="button"]')) {
         event.preventDefault();
       }
