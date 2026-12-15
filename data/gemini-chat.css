@@ -1,0 +1,227 @@
+/* Chat koreksi jawaban dengan Gemini — mengikuti token tema washi. */
+.gem-chat {
+  display: grid;
+  gap: 12px;
+}
+.gem-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.gem-kicker {
+  display: block;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--nb-muted);
+}
+.gem-head b {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--nb-ink);
+}
+.gem-head small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--nb-muted);
+}
+.gem-key-toggle,
+.gem-setup {
+  flex: none;
+  padding: 6px 10px;
+  border: 1.5px solid var(--nb-border);
+  border-radius: 7px;
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gem-key-toggle:hover,
+.gem-setup:hover {
+  background: var(--nb-surface-alt);
+}
+.gem-key {
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+  border: 1.5px dashed var(--nb-border);
+  border-radius: 9px;
+  background: var(--nb-surface-alt);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--nb-ink);
+}
+.gem-key[hidden] {
+  display: none;
+}
+.gem-key p {
+  margin: 0;
+  color: var(--nb-muted);
+}
+.gem-key a {
+  color: var(--nb-blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.gem-key-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gem-key-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1.5px solid var(--nb-border);
+  border-radius: 7px;
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  font: 500 12px/1.2 'Geist Mono', monospace;
+}
+.gem-key-row button {
+  padding: 7px 11px;
+  border: 1.5px solid var(--nb-border);
+  border-radius: 7px;
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gem-key-save {
+  background: var(--nb-blue) !important;
+  border-color: var(--nb-blue) !important;
+  color: #fff !important;
+}
+.gem-log {
+  display: grid;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 2px;
+  overscroll-behavior: contain;
+}
+.gem-empty {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 4px 0;
+  color: var(--nb-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.gem-empty p {
+  margin: 0;
+}
+.gem-msg {
+  max-width: 92%;
+  padding: 9px 11px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gem-msg.user {
+  justify-self: end;
+  background: var(--nb-blue);
+  border-color: var(--nb-blue);
+  color: #fff;
+}
+.gem-msg.model {
+  justify-self: start;
+  background: var(--nb-surface-alt);
+  border-color: var(--nb-border);
+  color: var(--nb-ink);
+}
+.gem-msg.error {
+  justify-self: start;
+  background: var(--nb-coral);
+  border-color: var(--nb-border);
+  color: var(--nb-coral-ink);
+}
+.gem-msg.is-typing {
+  opacity: .7;
+  font-style: italic;
+}
+.gem-form {
+  display: grid;
+  gap: 8px;
+}
+.gem-form textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 9px 11px;
+  border: 1.5px solid var(--nb-border);
+  border-radius: 8px;
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  font: 500 13px/1.5 'Geist', 'Noto Sans JP', system-ui, sans-serif;
+  resize: vertical;
+}
+.gem-form textarea:focus {
+  outline: 2px solid var(--nb-blue);
+  outline-offset: 1px;
+}
+.gem-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gem-actions button {
+  padding: 8px 12px;
+  border: 1.5px solid var(--nb-border);
+  border-radius: 7px;
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gem-send {
+  background: var(--nb-blue) !important;
+  border-color: var(--nb-blue) !important;
+  color: #fff !important;
+}
+.gem-send:disabled {
+  opacity: .5;
+  cursor: progress;
+}
+.gem-note {
+  margin-right: auto;
+  font-size: 10.5px;
+  color: var(--nb-muted);
+}
+.tugas-list {
+  margin: 4px 0 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.tugas-list li::marker {
+  color: var(--nb-blue);
+  font-weight: 800;
+}
+@media (max-width: 640px) {
+  .gem-log { max-height: 300px; }
+  .gem-msg { max-width: 96%; }
+}
+@media print {
+  .gem-chat { display: none !important; }
+}
