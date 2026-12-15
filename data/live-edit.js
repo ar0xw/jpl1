@@ -1181,14 +1181,9 @@
   function clampPanelPos(left, top) {
     const width = (ui && ui.panel && ui.panel.offsetWidth) || 340;
     const height = (ui && ui.panel && ui.panel.offsetHeight) || 420;
-    // Boleh digeser keluar layar, asal sebagian header tetap kelihatan supaya
-    // panel bisa ditarik balik. Di HP panel selebar layar, jadi ini caranya
-    // membebaskan konten yang tertutup.
-    const keepX = Math.min(72, Math.max(44, width * 0.4));
-    const keepY = Math.min(56, height);
     return {
-      left: Math.max(keepX - width, Math.min(left, window.innerWidth - keepX)),
-      top: Math.max(4, Math.min(top, Math.max(4, window.innerHeight - keepY))),
+      left: Math.max(4, Math.min(left, window.innerWidth - width - 4)),
+      top: Math.max(4, Math.min(top, window.innerHeight - height - 4)),
     };
   }
 
