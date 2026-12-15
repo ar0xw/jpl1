@@ -1785,7 +1785,7 @@
           <button type="button" class="le-undo" title="Undo (Ctrl+Z)" aria-label="Undo">&#8630;</button>
           <button type="button" class="le-redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">&#8631;</button>
         </div>
-        <button type="button" class="le-x" data-le="close" aria-label="Tutup panel">&times;</button>
+        <button type="button" class="le-x" data-le="close" aria-label="Selesai mengedit" title="Selesai mengedit">&times;</button>
       </div>
       <div class="le-body">
         <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik pilih beberapa. Panah / ✥ geser, ⤡ ubah ukuran, ⠿ urutan, × hapus. Panel bisa digeser dari header (⠿), klik dua kali header untuk reset.</p>
