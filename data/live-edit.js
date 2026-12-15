@@ -2138,6 +2138,7 @@
           <button type="button" class="le-undo" title="Undo (Ctrl+Z)" aria-label="Undo">&#8630;</button>
           <button type="button" class="le-redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">&#8631;</button>
         </div>
+        <button type="button" class="le-min" aria-expanded="true" aria-label="Ciutkan panel" title="Ciutkan panel">&minus;</button>
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel dan batalkan perubahan" title="Tutup panel dan batalkan perubahan">&times;</button>
       </div>
       <div class="le-body">
