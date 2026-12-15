@@ -1459,6 +1459,11 @@
         btn.textContent = player.paused ? '\u25B6 Lanjut' : '\u275A\u275A Pause';
         btn.classList.toggle('paused', player.paused);
         btn.setAttribute('aria-pressed', String(player.paused));
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.playbackState = !player.active ? 'none' : (player.paused ? 'paused' : 'playing');
+          } catch (e) {}
+        }
       }
 
       function updateOrderButton() {
@@ -1543,6 +1548,8 @@
         player.active = true;
         player.token += 1;
         showPlayer();
+        startKeepAlive();
+        acquireWakeLock();
         updatePlayButtons();
         updatePlayerUI();
         runPlaylist(player.token);
