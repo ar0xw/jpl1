@@ -1890,7 +1890,8 @@
 
     const resizeLayer = document.createElement('div');
     resizeLayer.className = 'le-resize-layer';
-    resizeLayer.hidden = true;    ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach((dir) => {
+    resizeLayer.hidden = true;
+    ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach((dir) => {
       const handle = document.createElement('span');
       handle.className = 'le-rh';
       handle.dataset.dir = dir;
@@ -1899,13 +1900,24 @@
       resizeLayer.appendChild(handle);
     });
 
+    // Garis panduan sejajar: muncul saat elemen digeser atau diubah ukurannya.
+    const guideLayer = document.createElement('div');
+    guideLayer.className = 'le-guides';
+    guideLayer.hidden = true;
+    ['x', 'y'].forEach((axis) => {
+      const line = document.createElement('span');
+      line.className = `le-guide le-guide--${axis}`;
+      line.hidden = true;
+      guideLayer.appendChild(line);
+    });
+
     const ctxEl = document.createElement('div');
     ctxEl.className = 'le-ctx';
     ctxEl.hidden = true;
     ctxEl.setAttribute('role', 'menu');
     ctxEl.setAttribute('aria-label', 'Menu elemen');
 
-    document.body.append(fab, panel, toastEl, floatEl, resizeLayer, ctxEl);
+    document.body.append(fab, panel, toastEl, floatEl, resizeLayer, guideLayer, ctxEl);
 
     ui = {
       fab,
@@ -1913,6 +1925,7 @@
       toast: toastEl,
       float: floatEl,
       resizeLayer,
+      guides: guideLayer,
       status: panel.querySelector('.le-status'),
       selected: panel.querySelector('.le-selected'),
       quick: panel.querySelector('.le-quick'),
