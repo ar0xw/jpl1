@@ -294,12 +294,40 @@
     return draft;
   }
 
+  function stableJSON(value) {
+    const obj = value && typeof value === 'object' ? value : {};
+    return JSON.stringify(Object.keys(obj).sort().reduce((out, key) => {
+      out[key] = obj[key];
+      return out;
+    }, {}));
+  }
+
   function collectStyleChanges() {
     const out = {};
-    styleDraft.forEach((draft, key) => {
+    const side = viewportSide();
+    styleDraft.forEach((draft, baseKey) => {
       if (!draft.el || !draft.el.isConnected) return;
-      if (JSON.stringify(draft.props) === draft.baseline) return;
-      out[key] = { kind: 'style', value: JSON.stringify(draft.props) };
+      const props = draft.props || {};
+      const baseline = parseStyleValue(draft.baseline || '{}');
+      if (stableJSON(props) === stableJSON(baseline)) return;
+      const visual = {};
+      const layout = {};
+      const visualBase = {};
+      const layoutBase = {};
+      Object.entries(props).forEach(([prop, value]) => {
+        (LAYOUT_PROPS.has(prop) ? layout : visual)[prop] = value;
+      });
+      Object.entries(baseline).forEach(([prop, value]) => {
+        (LAYOUT_PROPS.has(prop) ? layoutBase : visualBase)[prop] = value;
+      });
+      // Warna, huruf, dan garis berlaku di semua layar.
+      if (stableJSON(visual) !== stableJSON(visualBase)) {
+        out[baseKey] = { kind: 'style', value: stableJSON(visual) };
+      }
+      // Ukuran dan posisi hanya untuk layar yang sedang dipakai.
+      if (stableJSON(layout) !== stableJSON(layoutBase)) {
+        out[scopedStyleKey(baseKey, side)] = { kind: 'style', value: stableJSON(layout) };
+      }
     });
     return out;
   }
@@ -686,6 +714,7 @@
 
   function applyOverrides(overrides) {
     const map = overrides && typeof overrides === 'object' ? overrides : {};
+    const side = viewportSide();
 
     // Hapus overlay yang sudah tidak ada di server (mis. setelah Reset).
     siteDefaults.forEach((original, key) => {
@@ -697,14 +726,28 @@
 
     applyPageLayout(pageLayoutFromOverrides(map));
 
+    // Simpan gaya asli semua elemen lebih dulu, sebelum salah satu overlay
+    // diterapkan, supaya urutan pemulihan tidak saling menimpa.
+    Object.entries(map).forEach(([key, entry]) => {
+      if (key === '__layout' || !entry || entry.kind !== 'style') return;
+      const el = resolveOverrideEl(key);
+      if (!el || siteDefaults.has(key)) return;
+      siteDefaults.set(key, { kind: 'style', value: el.getAttribute('style') || '' });
+    });
+
     Object.entries(map).forEach(([key, entry]) => {
       if (key === '__layout' || !entry || typeof entry !== 'object') return;
+      let only = null;
+      if (key.startsWith(STYLE_PREFIX)) {
+        const keySide = styleKeySide(key);
+        // Ukuran/posisi hanya berlaku di layar tempat ia disimpan.
+        if (keySide && keySide !== side) return;
+        if (keySide) only = LAYOUT_PROPS;
+      }
       const el = resolveOverrideEl(key);
       if (!el) return;
       if (entry.kind === 'style') {
-        const value = el.getAttribute('style') || '';
-        if (!siteDefaults.has(key)) siteDefaults.set(key, { kind: 'style', value });
-        renderStyleProps(el, parseStyleValue(entry.value));
+        renderStyleProps(el, parseStyleValue(entry.value), only);
         return;
       }
       const kind = entry.kind === 'img' || entry.kind === 'href' ? entry.kind : 'text';
@@ -720,6 +763,20 @@
 
     applied = map;
   }
+
+  // Ganti ukuran layar: buang dulu gaya tata letak yang sedang aktif, lalu
+  // terapkan ulang supaya versi desktop/HP yang dipakai sesuai layarnya.
+  function refreshViewportStyles() {
+    siteDefaults.forEach((original, key) => {
+      if (original.kind !== 'style' || !styleKeySide(key)) return;
+      restoreKey(key, original);
+      siteDefaults.delete(key);
+    });
+    if (applied) applyOverrides(applied);
+  }
+  VIEWPORT_MQ.addEventListener('change', () => {
+    if (!editing) refreshViewportStyles();
+  });
 
   let navApplied = {};
   let navDefaults = new Map(); // data-nav-text id -> teks asli
@@ -1901,7 +1958,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel dan batalkan perubahan" title="Tutup panel dan batalkan perubahan">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik pilih beberapa. Panah / ✥ geser, ⤡ ubah ukuran, ⠿ urutan, × hapus. Saat digeser muncul garis panduan sejajar; tahan Alt untuk mematikannya. Panel bisa digeser dari header (⠿), klik dua kali header untuk reset.</p>
+        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik pilih beberapa. Panah / ✥ geser, ⤡ ubah ukuran, ⠿ urutan, × hapus. Ukuran &amp; posisi disimpan per layar (desktop/HP); teks, warna, dan gambar berlaku di semua layar. Panel bisa digeser dari header (⠿), klik dua kali header untuk reset.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
