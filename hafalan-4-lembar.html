@@ -144,6 +144,12 @@
     }
     .deck-switch-btn[data-panel-tab="kerja"] .ds-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
     .deck-switch-btn[data-panel-tab="benda"] .ds-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
+    .deck-switch-btn[data-panel-tab="kotoba"] .ds-icon { background: var(--nb-mint); color: var(--nb-mint-ink); }
+    .deck-switch-btn[data-panel-tab="kotoba"] { grid-column: 1 / -1; }
+    @media (min-width: 640px) {
+      .deck-switch { grid-template-columns: repeat(3, 1fr); }
+      .deck-switch-btn[data-panel-tab="kotoba"] { grid-column: auto; }
+    }
     .deck-switch-btn.active .ds-icon { background: var(--nb-surface); color: var(--nb-ink); }
     .deck-switch-btn b { display: block; font-size: 12.5px; line-height: 1.15; white-space: nowrap; }
     .deck-switch-btn small {
@@ -166,6 +172,7 @@
     }
     .deck-panel.kerja { border-left: 7px solid var(--nb-coral); }
     .deck-panel.benda { border-left: 7px solid var(--nb-lilac); }
+    .deck-panel.kotoba { border-left: 7px solid var(--nb-mint); }
 
     .deck-head {
       display: flex;
@@ -187,6 +194,7 @@
     }
     .kerja .deck-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
     .benda .deck-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
+    .kotoba .deck-icon { background: var(--nb-mint); color: var(--nb-mint-ink); }
     .deck-head h2 { margin: 0; }
     .deck-head p {
       margin: 2px 0 0;
@@ -819,6 +827,10 @@
         <span class="ds-icon" aria-hidden="true">名</span>
         <span><b>Kata Benda</b><small>#1–96</small></span>
       </button>
+      <button type="button" class="deck-switch-btn" data-panel-tab="kotoba" role="tab" aria-selected="false">
+        <span class="ds-icon" aria-hidden="true">語</span>
+        <span><b>Kotoba</b><small>Bab 1–4</small></span>
+      </button>
     </div>
 
     <p class="audio-hint">Tekan <b>▶ Putar semua</b> untuk membaca 4 lembar berurutan. Putaran bertambah <b>otomatis</b> setiap 4 lembar selesai. Loop menyala terus sampai di-Stop.</p>
@@ -875,6 +887,32 @@
       </div>
     </section>
 
+    <section class="deck-panel kotoba" id="panel-kotoba" data-deck-panel="kotoba" aria-labelledby="title-kotoba" hidden>
+      <div class="deck-head">
+        <span class="deck-icon" aria-hidden="true">語</span>
+        <div>
+          <h2 id="title-kotoba">Kotoba Bab 1–4</h2>
+          <p>4 bab &middot; 109 kata &middot; Tekisuto IM Japan</p>
+        </div>
+      </div>
+      <div class="deck-status">
+        <span class="status-text">Putar semua: putaran bertambah otomatis setelah 4 bab.</span>
+        <div class="deck-actions">
+          <span class="zoom-ctl" role="group" aria-label="Zoom tabel">
+            <button type="button" class="zoom-btn" data-zoom="-1" title="Perkecil tabel" aria-label="Perkecil tabel">A&minus;</button>
+            <b class="zoom-label" aria-live="polite">100%</b>
+            <button type="button" class="zoom-btn" data-zoom="1" title="Perbesar tabel" aria-label="Perbesar tabel">A+</button>
+          </span>
+          <button type="button" class="play-all" data-deck="kotoba">&#9654; Putar semua</button>
+          <button type="button" class="finish-btn" id="finish-kotoba">+1 Putaran</button>
+        </div>
+      </div>
+      <div class="sheets-grid" id="sheets-kotoba"></div>
+      <div class="deck-foot">
+        <button type="button" class="reset-btn" id="reset-kotoba">Reset counter</button>
+      </div>
+    </section>
+
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <div id="readMarker" class="read-marker" aria-hidden="true"></div>
@@ -927,6 +965,7 @@
   </main>
 
   <script src="data/vocab.js"></script>
+  <script src="data/imjapan.js"></script>
   <script>
     (function () {
       const STORE_KEY = 'nihongo_hafalan_4lembar_v1';
@@ -952,11 +991,36 @@
         },
       };
 
+      if (typeof IMJAPAN_VOCAB !== 'undefined') {
+        const kotobaItems = IMJAPAN_VOCAB
+          .filter((v) => v.bab >= 1 && v.bab <= 4)
+          .sort((a, b) => a.bab - b.bab || a.babNum - b.babNum)
+          .map((v, i) => ({ num: i + 1, kana: v.jp, kanji: '', indonesian: v.arti, bab: v.bab }));
+        DECKS.kotoba = {
+          label: 'Kotoba Bab 1–4',
+          items: kotobaItems,
+          sheetWord: 'Bab',
+          sheets: [1, 2, 3, 4].map((bab) => kotobaItems.filter((v) => v.bab === bab)),
+        };
+      }
+
+      Object.keys(DECKS).forEach((key) => {
+        const deck = DECKS[key];
+        if (!deck.sheets) {
+          deck.sheets = Array.from({ length: SHEET_COUNT }, (_, s) =>
+            deck.items.filter((v) => v.num >= s * SHEET_SIZE + 1 && v.num <= (s + 1) * SHEET_SIZE)
+          );
+        }
+        deck.sheetWord = deck.sheetWord || 'Lembar';
+      });
+
       function defaultState() {
-        return {
+        const base = {
           kerja: { count: 0 },
           benda: { count: 0 },
         };
+        if (DECKS.kotoba) base.kotoba = { count: 0 };
+        return base;
       }
 
       function loadState() {
@@ -964,7 +1028,7 @@
         try {
           const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
           if (raw && typeof raw === 'object') {
-            ['kerja', 'benda'].forEach((key) => {
+            Object.keys(DECKS).forEach((key) => {
               if (!raw[key]) return;
               state[key].count = Math.max(0, Number(raw[key].count) || 0);
             });
@@ -1194,7 +1258,7 @@
         const item = player.items[player.index];
         if (!item) return;
         const deckLabel = DECKS[player.deck] ? DECKS[player.deck].label : '';
-        const sheetLabel = player.sheet === null ? 'Semua' : `Lembar ${player.sheet + 1}`;
+        const sheetLabel = player.sheet === null ? 'Semua' : `${DECKS[player.deck]?.sheetWord || 'Lembar'} ${player.sheet + 1}`;
         const kanji = item.kanji && item.kanji !== item.kana ? `  ${item.kanji}` : '';
         document.getElementById('apSheet').textContent = `${deckLabel} · ${sheetLabel}`;
         if (player.artiFirst) {
@@ -1276,9 +1340,7 @@
         }
         const deck = DECKS[deckKey];
         if (!deck) return;
-        const start = sheetIndex === null ? 0 : sheetIndex * SHEET_SIZE + 1;
-        const end = sheetIndex === null ? 9999 : start + SHEET_SIZE - 1;
-        const items = deck.items.filter((v) => v.num >= start && v.num <= end);
+        const items = sheetIndex === null ? deck.items : (deck.sheets[sheetIndex] || []);
         if (!items.length) return;
 
         stopAudio(true);
@@ -1336,19 +1398,20 @@
         if (hint) hint.textContent = 'Browser ini tidak mendukung audio TTS.';
       }
 
-      function sheetStart(index) { return index * SHEET_SIZE + 1; }
-
       function renderSheets(key) {
+        const deck = DECKS[key];
         const wrap = document.getElementById(`sheets-${key}`);
-        const items = DECKS[key].items;
+        const items = deck.items;
         const first = items[0];
         const last = items[items.length - 1];
+        const word = deck.sheetWord || 'Lembar';
         const rangeLabel = first && last
           ? `#${first.num}\u2013#${last.num} \u00b7 ${esc(first.kana)} \u2192 ${esc(last.kana)}`
           : `#1\u2013${SHEET_SIZE * SHEET_COUNT}`;
-        const sheetButtons = Array.from({ length: SHEET_COUNT }, (_, s) =>
-          `<button type="button" class="sheet-play" data-deck="${key}" data-sheet="${s}" aria-label="Putar audio Lembar ${s + 1}" title="Putar audio Lembar ${s + 1}">&#9654; Lembar ${s + 1}</button>`
+        const sheetButtons = deck.sheets.map((sheet, s) =>
+          `<button type="button" class="sheet-play" data-deck="${key}" data-sheet="${s}" aria-label="Putar audio ${word} ${s + 1}" title="Putar audio ${word} ${s + 1}">&#9654; ${word} ${s + 1}</button>`
         ).join('');
+        const sheetStarts = new Set(deck.sheets.slice(1).map((sheet) => sheet[0] && sheet[0].num));
 
         wrap.innerHTML = `<section class="sheet" id="sheet-${key}-full">
           <header class="sheet-head">
@@ -1363,7 +1426,7 @@
             <tbody>
               ${items.map(v => {
                 const kanji = v.kanji && v.kanji !== v.kana ? `<span class="kj">${esc(v.kanji)}</span>` : '';
-                const sheetEdge = v.num > 1 && (v.num - 1) % SHEET_SIZE === 0 ? ' class="lembar-start"' : '';
+                const sheetEdge = sheetStarts.has(v.num) ? ' class="lembar-start"' : '';
                 return `<tr data-num="${v.num}"${sheetEdge}>
                   <td class="no">${v.num}</td>
                   <td class="jp">${esc(v.kana)}${kanji}</td>
@@ -1376,8 +1439,8 @@
       }
 
       function updateFloatingCounter() {
-        const key = activeDeck === 'benda' ? 'benda' : 'kerja';
-        const label = key === 'benda' ? 'Kata Benda' : 'Kata Kerja';
+        const key = DECKS[activeDeck] ? activeDeck : 'kerja';
+        const label = DECKS[key] ? DECKS[key].label : 'Kata Kerja';
         const count = state[key] ? state[key].count : 0;
         const numEl = document.getElementById('fcNum');
         const wrap = document.getElementById('apCount');
@@ -1400,7 +1463,7 @@
         saveState();
         updateDeck(key);
         showToast(auto
-          ? `${DECKS[key].label}: 4 lembar selesai — putaran ${s.count}.`
+          ? `${DECKS[key].label}: ${DECKS[key].sheetWord.toLowerCase()} 1–4 selesai — putaran ${s.count}.`
           : `${DECKS[key].label}: putaran ${s.count}.`);
       }
 
@@ -1416,14 +1479,18 @@
       const panels = {
         kerja: document.getElementById('panel-kerja'),
         benda: document.getElementById('panel-benda'),
+        kotoba: document.getElementById('panel-kotoba'),
       };
       const switchBtns = [...document.querySelectorAll('[data-panel-tab]')];
-      let activeDeck = new URLSearchParams(location.search).get('deck') === 'benda' ? 'benda' : 'kerja';
+      const requestedDeck = new URLSearchParams(location.search).get('deck');
+      let activeDeck = requestedDeck === 'benda' || (requestedDeck === 'kotoba' && DECKS.kotoba) ? requestedDeck : 'kerja';
 
       renderSheets('kerja');
       renderSheets('benda');
+      if (DECKS.kotoba) renderSheets('kotoba');
       updateDeck('kerja');
       updateDeck('benda');
+      if (DECKS.kotoba) updateDeck('kotoba');
 
       function showDeck(key, scroll) {
         activeDeck = key;
