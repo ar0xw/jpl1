@@ -1076,6 +1076,33 @@
         return voices.find((v) => String(v.lang || '').toLowerCase().startsWith(prefix)) || null;
       }
 
+      // Timer dari Web Worker: timer di main thread di-throttle browser saat tab
+      // tidak aktif (bisa jadi 1x/menit), worker tidak. Dipakai untuk jeda antar
+      // kotoba dan batas waktu ucapan supaya putaran tetap jalan di background.
+      const bgTimer = (() => {
+        let worker = null;
+        const pending = new Map();
+        let seq = 0;
+        try {
+          const src = 'onmessage=function(e){setTimeout(function(){postMessage(e.data)},e.data.ms)}';
+          worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'application/javascript' })));
+          worker.onmessage = (event) => {
+            const id = event.data && event.data.id;
+            const run = pending.get(id);
+            if (run) { pending.delete(id); run(); }
+          };
+        } catch (e) {
+          worker = null;
+        }
+        return function delay(ms, fn) {
+          if (!worker) return setTimeout(fn, ms);
+          const id = ++seq;
+          pending.set(id, fn);
+          worker.postMessage({ id, ms });
+          return id;
+        };
+      })();
+
       function speakText(text, lang) {
         return new Promise((resolve) => {
           if (!supportsAudio) { resolve(); return; }
@@ -1083,16 +1110,14 @@
           const finish = () => {
             if (settled) return;
             settled = true;
-            clearTimeout(timer);
             resolve();
           };
           const limit = Math.max(3000, String(text).length * 320);
-          let timer;
           const arm = () => {
-            timer = setTimeout(() => {
+            bgTimer(limit, () => {
               if (player.paused) { arm(); return; }
               finish();
-            }, limit);
+            });
           };
           arm();
           try {
@@ -1119,11 +1144,11 @@
           let left = ms;
           const step = () => {
             if (!player.active) { resolve(); return; }
-            if (player.paused) { setTimeout(step, 100); return; }
+            if (player.paused) { bgTimer(100, step); return; }
             const slice = Math.min(100, left);
             left -= slice;
             if (left <= 0) resolve();
-            else setTimeout(step, slice);
+            else bgTimer(slice, step);
           };
           step();
         });
@@ -1269,11 +1294,11 @@
           document.getElementById('apArti').textContent = item.indonesian;
         }
         document.getElementById('apProgress').textContent = `${player.index + 1} / ${player.items.length}`;
+        updateMediaSession();
         markSpeaking(item);
       }
 
-      function updatePauseButton() {
-        const btn = document.getElementById('apPause');
+      function updatePauseButton() {        const btn = document.getElementById('apPause');
         if (!btn) return;
         btn.textContent = player.paused ? '\u25B6 Lanjut' : '\u275A\u275A Pause';
         btn.classList.toggle('paused', player.paused);
