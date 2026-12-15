@@ -179,7 +179,7 @@
     4: {
       href: "../catatan-bab-4.html",
       title: "Pembahasan Bab 4",
-      desc: "7 pola kalimat, tabel ます / ました, partikel に, flashcard 44 kata, dan kuis.",
+      desc: "7 pola kalimat, tabel ます / ました, partikel に, flashcard, kuis, dan tugas dengan koreksi Gemini.",
     },
   };
 
