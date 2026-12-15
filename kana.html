@@ -1971,6 +1971,139 @@
       }
     }
 
+    // =========================================================================
+    // EDITOR DATA KARTU (tampil saat mode edit admin)
+    // =========================================================================
+    const kceEls = {
+      panel: document.getElementById('kanaCardEditor'),
+      char: document.getElementById('kceChar'),
+      romaji: document.getElementById('kceRomaji'),
+      save: document.getElementById('kceSave'),
+      reset: document.getElementById('kceReset'),
+      close: document.getElementById('kceClose'),
+      status: document.getElementById('kceStatus'),
+    };
+    const kceWordFields = [0, 1, 2].map((i) => ({
+      jp: document.getElementById(`kceW${i}Jp`),
+      rom: document.getElementById(`kceW${i}Rom`),
+      arti: document.getElementById(`kceW${i}Arti`),
+    }));
+
+    function currentCardItem() {
+      return deck[currentIndex] || null;
+    }
+
+    function kceOverrideKey(item) {
+      return item ? `${item._system}:${item._id}` : '';
+    }
+
+    function hasCardOverride(item) {
+      const cache = window.KanaCards ? window.KanaCards.readCache() : {};
+      return Boolean(item && cache[kceOverrideKey(item)]);
+    }
+
+    function setKceStatus(text) {
+      if (kceEls.status) kceEls.status.textContent = text || '';
+    }
+
+    function syncKanaCardEditor() {
+      if (!kceEls.panel || kceEls.panel.hidden) return;
+      const item = currentCardItem();
+      if (!item) return;
+      kceEls.char.value = item.char;
+      kceEls.romaji.value = item.romaji;
+      kceWordFields.forEach((f, i) => {
+        const w = item.words[i] || ['', '', ''];
+        f.jp.value = w[0] || '';
+        f.rom.value = w[1] || '';
+        f.arti.value = w[2] || '';
+      });
+      const systemLabel = item._system === 'hiragana' ? 'Hiragana' : 'Katakana';
+      setKceStatus(`${systemLabel} · kartu ${currentIndex + 1} dari ${deck.length}`);
+      kceEls.reset.disabled = !hasCardOverride(item);
+    }
+
+    function openKanaCardEditor() {
+      if (!kceEls.panel) return;
+      kceEls.panel.hidden = false;
+      syncKanaCardEditor();
+    }
+
+    function closeKanaCardEditor() {
+      if (!kceEls.panel) return;
+      kceEls.panel.hidden = true;
+    }
+
+    async function saveKanaCard() {
+      const item = currentCardItem();
+      if (!item || !window.KanaCards) return;
+      const words = kceWordFields
+        .map((f) => [f.jp.value.trim(), f.rom.value.trim(), f.arti.value.trim()])
+        .filter((w) => w[0] || w[1] || w[2]);
+      const data = {
+        char: kceEls.char.value.trim() || item._orig.char,
+        romaji: kceEls.romaji.value.trim() || item._orig.romaji,
+        words: words.length ? words : item._orig.words,
+      };
+      kceEls.save.disabled = true;
+      setKceStatus('Menyimpan…');
+      try {
+        await window.KanaCards.save({ [kceOverrideKey(item)]: data });
+        applyCardOverrides(window.KanaCards.readCache());
+        renderCard();
+        syncKanaCardEditor();
+        setKceStatus('Tersimpan.');
+        showToast('Kartu disimpan.');
+      } catch (e) {
+        setKceStatus(e.message || 'Gagal menyimpan.');
+      } finally {
+        kceEls.save.disabled = false;
+      }
+    }
+
+    async function resetKanaCard() {
+      const item = currentCardItem();
+      if (!item || !window.KanaCards) return;
+      if (!hasCardOverride(item)) {
+        setKceStatus('Kartu ini belum diubah.');
+        return;
+      }
+      kceEls.reset.disabled = true;
+      setKceStatus('Mengembalikan…');
+      try {
+        await window.KanaCards.remove(kceOverrideKey(item));
+        applyCardOverrides(window.KanaCards.readCache());
+        renderCard();
+        syncKanaCardEditor();
+        setKceStatus('Kembali ke teks asli.');
+      } catch (e) {
+        setKceStatus(e.message || 'Gagal mengembalikan.');
+      } finally {
+        kceEls.reset.disabled = false;
+      }
+    }
+
+    if (kceEls.panel) {
+      kceEls.save.addEventListener('click', saveKanaCard);
+      kceEls.reset.addEventListener('click', resetKanaCard);
+      kceEls.close.addEventListener('click', closeKanaCardEditor);
+      document.addEventListener('nihongo-edit-start', openKanaCardEditor);
+      document.addEventListener('nihongo-edit-end', closeKanaCardEditor);
+      if (window.NihongoEdit && window.NihongoEdit.isEditing && window.NihongoEdit.isEditing()) {
+        openKanaCardEditor();
+      }
+    }
+
+    async function loadCardOverrides() {
+      if (!window.KanaCards) return;
+      try {
+        const overrides = await window.KanaCards.load();
+        applyCardOverrides(overrides || {});
+        renderCard();
+        syncKanaCardEditor();
+      } catch (e) {}
+    }
+
     // Inisialisasi awal
     saveMastered(true);
     updatePrintLink();
