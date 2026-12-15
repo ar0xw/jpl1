@@ -8,6 +8,7 @@
 
   const KEY_STORE = 'jpl1_gemini_api_key_v1';
   const MODEL = 'gemini-4-hydrogen';
+  const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
   const API = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
   const TASKS = [
@@ -106,30 +107,45 @@ Jawab ramah dan ringkas dalam bahasa Indonesia. Jangan membocorkan jawaban sebel
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
 
-    try {
-      const res = await fetch(`${API}?key=${encodeURIComponent(key)}`, {
+    async function callModel(model, thinking) {
+      const generationConfig = { temperature: 0.4, maxOutputTokens: 2048 };
+      if (thinking) generationConfig.thinkingConfig = { thinkingLevel: 'medium' };
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
         body: JSON.stringify({
           system_instruction: { parts: [{ text: SYSTEM }] },
           contents,
-          generationConfig: {
-            temperature: 0.4,
-            maxOutputTokens: 2048,
-            thinkingConfig: { thinkingLevel: 'medium' },
-          },
+          generationConfig,
         }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(friendlyError(res.status, data?.error?.message || `HTTP ${res.status}`));
+        const err = new Error(friendlyError(res.status, data?.error?.message || `HTTP ${res.status}`));
+        err.status = res.status;
+        throw err;
       }
-      const reply = (data.candidates?.[0]?.content?.parts || [])
+      return (data.candidates?.[0]?.content?.parts || [])
         .map((part) => part.text || '')
         .join('\n')
         .trim();
+    }
+
+    try {
+      let reply;
+      let fallback = false;
+      try {
+        reply = await callModel(MODEL, true);
+      } catch (err) {
+        if (err.status !== 503) throw err;
+        reply = await callModel(FALLBACK_MODEL, false);
+        fallback = true;
+      }
       if (!reply) throw new Error('Gemini tidak mengirim jawaban. Coba lagi.');
+      if (fallback) {
+        reply += '\n\n— Gemini 3.5 Flash-Lite dipakai karena Hydrogen sedang penuh.';
+      }
 
       typing.remove();
       addMessage('model', reply);
