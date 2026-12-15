@@ -1031,6 +1031,10 @@
     <button type="button" class="ap-show" id="apShow" hidden title="Tampilkan menu" aria-label="Tampilkan menu">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
     </button>
+
+    <!-- Audio senyap 0,1 detik: menjaga tab tetap dianggap memutar media saat Chrome diminimize. -->
+    <audio id="apKeepAlive" loop playsinline preload="auto" aria-hidden="true"
+      src="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=="></audio>
   </main>
 
   <script src="data/vocab.js"></script>
@@ -1240,6 +1244,41 @@
         token: 0,
       };
 
+      /* Saat Chrome diminimize / layar mau terkunci: tahan layar tetap menyala
+         dan pertahankan tab sebagai pemutar media supaya putaran TTS tidak mati. */
+      const keepAliveEl = document.getElementById('apKeepAlive');
+      if (keepAliveEl) keepAliveEl.volume = 0.01;
+      let wakeLock = null;
+
+      async function acquireWakeLock() {
+        if (!('wakeLock' in navigator) || document.hidden) return;
+        if (wakeLock) return;
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeLock.addEventListener('release', () => { wakeLock = null; });
+        } catch (e) {
+          wakeLock = null;
+        }
+      }
+
+      function releaseWakeLock() {
+        if (!wakeLock) return;
+        try { wakeLock.release(); } catch (e) {}
+        wakeLock = null;
+      }
+
+      function startKeepAlive() {
+        if (!keepAliveEl) return;
+        try {
+          keepAliveEl.play().catch(() => {});
+        } catch (e) {}
+      }
+
+      function stopKeepAlive() {
+        if (!keepAliveEl) return;
+        try { keepAliveEl.pause(); } catch (e) {}
+      }
+
       const RATE_KEY = 'nihongo_hafalan_rate_v1';
       try {
         const savedRate = Number(localStorage.getItem(RATE_KEY));
@@ -1409,6 +1448,8 @@
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) return;
         if (!player.active || player.paused) return;
+        acquireWakeLock();
+        startKeepAlive();
         try { window.speechSynthesis.resume(); } catch (e) {}
       });
 
@@ -1443,6 +1484,13 @@
             else window.speechSynthesis.resume();
           } catch (e) {}
         }
+        if (next) {
+          stopKeepAlive();
+          releaseWakeLock();
+        } else {
+          startKeepAlive();
+          acquireWakeLock();
+        }
         updatePauseButton();
       }
 
@@ -1469,6 +1517,8 @@
         if (supportsAudio) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
+        stopKeepAlive();
+        releaseWakeLock();
         updatePauseButton();
         markSpeaking(null);
         if (hide) hidePlayer();
