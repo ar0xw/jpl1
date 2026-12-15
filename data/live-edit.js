@@ -1229,6 +1229,24 @@
     setStatus('Posisi panel dikembalikan.');
   }
 
+  // Ciutkan panel jadi tinggal header, supaya halaman di HP tidak tertutup.
+  function setPanelMin(min) {
+    if (!ui || !ui.panel) return;
+    ui.panel.classList.toggle('is-min', Boolean(min));
+    if (ui.min) {
+      ui.min.textContent = min ? '+' : '\u2212';
+      ui.min.setAttribute('aria-expanded', String(!min));
+      const label = min ? 'Buka panel' : 'Ciutkan panel';
+      ui.min.setAttribute('aria-label', label);
+      ui.min.title = label;
+    }
+    if (ui.panel.style.left) {
+      const left = parseFloat(ui.panel.style.left) || 0;
+      const top = parseFloat(ui.panel.style.top) || 0;
+      applyPanelPos(clampPanelPos(left, top));
+    }
+  }
+
   function startPanelDrag(event) {
     if (!ui || !ui.panel || event.target.closest('button')) return;
     event.preventDefault();
@@ -2287,6 +2305,7 @@
       upload: panel.querySelector('.le-upload'),
       styleTools: panel.querySelector('.le-style-tools'),
       head: panel.querySelector('.le-head'),
+      min: panel.querySelector('.le-min'),
       undo: panel.querySelector('.le-undo'),
       redo: panel.querySelector('.le-redo'),
       styleColor: panel.querySelector('.le-style-color'),
