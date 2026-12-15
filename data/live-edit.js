@@ -1928,6 +1928,180 @@
       .le-panel { right: 8px; left: 8px; bottom: 8px; width: auto; max-height: calc(100vh - 16px); }
     }
     @media print { .le-fab, .le-panel, .le-toast, .le-float, .le-nav-tools { display: none !important; } }
+
+    /* Tema web: putih/navy, tanpa bayangan keras, panel lebih ringkas. */
+    .le-fab {
+      border: 1px solid #D6DEE8;
+      border-radius: 10px;
+      background: #014A7C;
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(0, 37, 74, .2);
+      font-family: 'Geist', system-ui, sans-serif;
+      font-weight: 600;
+    }
+    .le-fab:hover { transform: none; box-shadow: 0 10px 26px rgba(0, 37, 74, .24); }
+    .le-panel {
+      width: min(352px, calc(100vw - 24px));
+      border: 1px solid #D6DEE8;
+      border-radius: 14px;
+      background: #fff;
+      color: #00254A;
+      box-shadow: 0 18px 46px rgba(0, 37, 74, .18);
+      font-family: 'Geist', system-ui, sans-serif;
+    }
+    .le-head {
+      background: #fff;
+      border-bottom: 1px solid #D6DEE8;
+      padding: 12px 14px;
+    }
+    .le-head b { color: #00254A; font-size: 14px; }
+    .le-head small {
+      color: #4A5B6E;
+      font-family: 'Geist Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .le-head-grip { color: #9DB4CC; }
+    .le-x, .le-hist button {
+      border: 1px solid #D6DEE8;
+      border-radius: 8px;
+      background: #fff;
+      color: #00254A;
+      font-family: inherit;
+    }
+    .le-x:hover, .le-hist button:hover { background: #F2F4F5; }
+    .le-body { padding: 13px 14px; gap: 10px; }
+    .le-hint { color: #4A5B6E; font-size: 11.5px; line-height: 1.5; }
+    .le-selected {
+      border: 1px dashed #D6DEE8;
+      background: #F7F9FB;
+      border-radius: 8px;
+    }
+    .le-selected .le-tag { background: #014A7C; border-radius: 4px; }
+    .le-selected code { color: #4A5B6E; }
+    .le-reset-menu, .le-restore-menu, .le-restore-page, .le-delete-el {
+      border-radius: 8px;
+      border: 1px solid #D6DEE8;
+      background: #fff;
+      color: #00254A;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 11px;
+      padding: 6px 9px;
+    }
+    .le-reset-menu, .le-delete-el { color: #B42318; border-color: #F2C4C0; }
+    .le-restore-menu, .le-restore-page { color: #014A7C; border-color: #C9DCF0; }
+    .le-quick { gap: 6px; }
+    .le-quick button, .le-row button, .le-style-noborder {
+      border: 1px solid #D6DEE8;
+      border-radius: 8px;
+      background: #fff;
+      color: #00254A;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 11px;
+      box-shadow: none;
+    }
+    .le-quick button:hover, .le-row button:hover { background: #F2F4F5; }
+    .le-style-tools {
+      border: 1px solid #D6DEE8;
+      border-radius: 10px;
+      background: #F7F9FB;
+      padding: 10px;
+      gap: 10px;
+    }
+    .le-style-tools label { font-size: 10.5px; font-weight: 600; color: #4A5B6E; }
+    .le-style-tools input[type="color"] {
+      height: 31px;
+      border: 1px solid #D6DEE8;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .le-style-tools input[type="number"], .le-style-tools input[type="text"] {
+      border: 1px solid #D6DEE8;
+      border-radius: 8px;
+      background: #fff;
+      color: #00254A;
+      font-family: 'Geist Mono', monospace;
+      font-size: 12px;
+    }
+    .le-style-size output { color: #4A5B6E; font-family: 'Geist Mono', monospace; }
+    .le-style-tools .le-row button[aria-pressed="true"] { background: #014A7C; border-color: #014A7C; color: #fff; }
+    .le-style-clear { color: #B42318 !important; border-color: #F2C4C0 !important; }
+    .le-more { margin-top: 2px; }
+    .le-more summary {
+      cursor: pointer;
+      padding: 7px 0 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #014A7C;
+      list-style: none;
+    }
+    .le-more summary::-webkit-details-marker { display: none; }
+    .le-more summary::before { content: '+ '; }
+    .le-more[open] summary::before { content: '− '; }
+    .le-more-body { display: grid; gap: 9px; padding-top: 6px; }
+    .le-foot {
+      background: #F7F9FB;
+      border-top: 1px solid #D6DEE8;
+      padding: 10px 14px;
+    }
+    .le-foot button {
+      border: 1px solid #D6DEE8;
+      border-radius: 8px;
+      background: #fff;
+      color: #00254A;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 11.5px;
+      padding: 8px 12px;
+    }
+    .le-foot .le-save { background: #014A7C; border-color: #014A7C; color: #fff; }
+    .le-foot .le-cancel { background: #fff; }
+    .le-foot .le-reset { color: #B42318; border-color: #F2C4C0; }
+    .le-status { color: #4A5B6E; }
+    .le-status[data-tone="error"] { color: #B42318; }
+    .le-status[data-tone="ok"] { color: #15803D; }
+    .le-toast {
+      background: #00254A;
+      border: 1px solid #00254A;
+      border-radius: 9px;
+      font-family: 'Geist', system-ui, sans-serif;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 37, 74, .25);
+    }
+    .le-ctx {
+      border: 1px solid #D6DEE8;
+      border-radius: 10px;
+      box-shadow: 0 14px 34px rgba(0, 37, 74, .16);
+      font-family: 'Geist', system-ui, sans-serif;
+      color: #00254A;
+    }
+    .le-ctx button:hover { background: #F2F4F5; }
+    .le-ctx .le-ctx-label { color: #4A5B6E; }
+    .le-float {
+      border: 1px solid #D6DEE8;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(0, 37, 74, .16);
+    }
+    .le-float-grip, .le-float-move, .le-float-resize, .le-float-del,
+    .le-nav-grip, .le-nav-del {
+      border: 1px solid #D6DEE8;
+      border-radius: 5px;
+      background: #F7F9FB;
+      color: #00254A;
+      box-shadow: none;
+    }
+    .le-float-del, .le-nav-del { color: #B42318; border-color: #F2C4C0; background: #fff; }
+    @media (prefers-color-scheme: dark) {
+      .le-float { background: #fff; border-color: #D6DEE8; box-shadow: 0 8px 20px rgba(0, 37, 74, .16); }
+      .le-float-grip, .le-float-move, .le-float-resize, .le-float-del { background: #F7F9FB; color: #00254A; border-color: #D6DEE8; }
+      .le-float-del { color: #B42318; border-color: #F2C4C0; background: #fff; }
+      .le-nav-grip, .le-nav-del { background: #F7F9FB; color: #00254A; border-color: #D6DEE8; box-shadow: none; }
+      .le-nav-del { color: #B42318; border-color: #F2C4C0; }
+    }
   `;
 
   function ensureUi() {
@@ -1958,7 +2132,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel dan batalkan perubahan" title="Tutup panel dan batalkan perubahan">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks/gambar untuk mengubah. Shift/Ctrl+klik pilih beberapa. Panah / ✥ geser, ⤡ ubah ukuran, ⠿ urutan, × hapus. Garis panduan muncul saat digeser; Alt mematikannya. Ukuran &amp; posisi disimpan per layar (desktop/HP); teks, warna, dan gambar berlaku di semua layar. Panel bisa digeser dari header (⠿), klik dua kali header untuk reset.</p>
+        <p class="le-hint">Klik teks atau gambar untuk mengubah. Shift/Ctrl+klik untuk pilih beberapa. Tarik header untuk memindah panel.</p>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
@@ -1978,32 +2152,6 @@
           <label class="le-style-size">Ukuran huruf
             <span class="le-style-row"><input type="range" class="le-style-size-input" min="10" max="72" step="1" /><output class="le-style-size-out"></output></span>
           </label>
-          <div class="le-style-row">
-            <label>Lebar <input type="text" class="le-style-w" placeholder="auto" /></label>
-            <label>Tinggi <input type="text" class="le-style-h" placeholder="auto" /></label>
-          </div>
-          <div class="le-style-row le-style-pads">
-            <label>Pad atas <input type="number" class="le-style-pt" min="0" max="240" step="1" placeholder="0" /></label>
-            <label>Pad kanan <input type="number" class="le-style-pr" min="0" max="240" step="1" placeholder="0" /></label>
-            <label>Pad bawah <input type="number" class="le-style-pb" min="0" max="240" step="1" placeholder="0" /></label>
-            <label>Pad kiri <input type="number" class="le-style-pl" min="0" max="240" step="1" placeholder="0" /></label>
-          </div>
-          <div class="le-style-row">
-            <label>Radius <input type="range" class="le-style-radius" min="0" max="48" step="1" /></label>
-            <label>Opasitas <input type="range" class="le-style-opacity" min="0" max="100" step="1" /></label>
-          </div>
-          <div class="le-style-row">
-            <label>Lapisan (z-index) <input type="number" class="le-style-z" min="-99" max="9999" step="1" placeholder="auto" /></label>
-          </div>
-          <div class="le-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-            <button type="button" data-layer="front" title="Pindah ke lapisan paling depan">Ke depan</button>
-            <button type="button" data-layer="back" title="Pindah ke lapisan paling belakang">Ke belakang</button>
-          </div>
-          <div class="le-style-row">
-            <label>Garis <input type="number" class="le-style-bw" min="0" max="12" step="1" placeholder="0" /></label>
-            <label>Warna garis <input type="color" class="le-style-bc" /></label>
-            <button type="button" class="le-style-noborder" title="Hapus garis">Tanpa garis</button>
-          </div>
           <div class="le-row le-style-align">
             <button type="button" data-style-align="left" title="Rata kiri">Kiri</button>
             <button type="button" data-style-align="center" title="Rata tengah">Tengah</button>
@@ -2015,6 +2163,37 @@
             <button type="button" data-style-toggle="underline" title="Garis bawah"><u>U</u></button>
             <button type="button" class="le-style-clear" title="Hapus gaya elemen">Hapus gaya</button>
           </div>
+          <details class="le-more">
+            <summary>Ukuran, jarak &amp; lapisan</summary>
+            <div class="le-more-body">
+              <div class="le-style-row">
+                <label>Lebar <input type="text" class="le-style-w" placeholder="auto" /></label>
+                <label>Tinggi <input type="text" class="le-style-h" placeholder="auto" /></label>
+              </div>
+              <div class="le-style-row le-style-pads">
+                <label>Pad atas <input type="number" class="le-style-pt" min="0" max="240" step="1" placeholder="0" /></label>
+                <label>Pad kanan <input type="number" class="le-style-pr" min="0" max="240" step="1" placeholder="0" /></label>
+                <label>Pad bawah <input type="number" class="le-style-pb" min="0" max="240" step="1" placeholder="0" /></label>
+                <label>Pad kiri <input type="number" class="le-style-pl" min="0" max="240" step="1" placeholder="0" /></label>
+              </div>
+              <div class="le-style-row">
+                <label>Radius <input type="range" class="le-style-radius" min="0" max="48" step="1" /></label>
+                <label>Opasitas <input type="range" class="le-style-opacity" min="0" max="100" step="1" /></label>
+              </div>
+              <div class="le-style-row">
+                <label>Lapisan (z-index) <input type="number" class="le-style-z" min="-99" max="9999" step="1" placeholder="auto" /></label>
+              </div>
+              <div class="le-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                <button type="button" data-layer="front" title="Pindah ke lapisan paling depan">Ke depan</button>
+                <button type="button" data-layer="back" title="Pindah ke lapisan paling belakang">Ke belakang</button>
+              </div>
+              <div class="le-style-row">
+                <label>Garis <input type="number" class="le-style-bw" min="0" max="12" step="1" placeholder="0" /></label>
+                <label>Warna garis <input type="color" class="le-style-bc" /></label>
+                <button type="button" class="le-style-noborder" title="Hapus garis">Tanpa garis</button>
+              </div>
+            </div>
+          </details>
         </div>
         <div class="le-img-tools" hidden>
           <label>URL gambar
