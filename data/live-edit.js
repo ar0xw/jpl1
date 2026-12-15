@@ -1190,12 +1190,18 @@
     };
   }
 
+  function panelBaseWidth() {
+    return Math.min(352, window.innerWidth - 16);
+  }
+
   function applyPanelPos(pos) {
     if (!ui || !ui.panel) return;
-    // Di HP, CSS memberi lebar otomatis. Kunci lebar dulu supaya panel tidak
-    // melebar saat digeser keluar layar.
-    if (!ui.panel.style.width) {
-      ui.panel.style.width = `${Math.round(ui.panel.offsetWidth || 340)}px`;
+    // Lebar eksplisit: tanpa ini, panel yang digeser keluar layar ikut melebar
+    // karena CSS memakai left+right otomatis di HP.
+    if (!ui.panel.classList.contains('is-min')) {
+      ui.panel.style.width = `${Math.round(panelBaseWidth())}px`;
+    } else {
+      ui.panel.style.width = 'max-content';
     }
     ui.panel.style.left = `${Math.round(pos.left)}px`;
     ui.panel.style.top = `${Math.round(pos.top)}px`;
@@ -1250,14 +1256,11 @@
       const left = parseFloat(ui.panel.style.left) || 0;
       const top = parseFloat(ui.panel.style.top) || 0;
       if (min) {
-        if (!ui.panel.dataset.fullWidth) {
-          ui.panel.dataset.fullWidth = ui.panel.style.width || `${Math.round(ui.panel.offsetWidth || 340)}px`;
-        }
         ui.panel.style.width = 'max-content';
         applyPanelPos(clampPanelPos(left, top));
       } else {
-        ui.panel.style.width = ui.panel.dataset.fullWidth || '';
-        const width = ui.panel.offsetWidth || 340;
+        ui.panel.style.width = `${Math.round(panelBaseWidth())}px`;
+        const width = ui.panel.offsetWidth || panelBaseWidth();
         const height = ui.panel.offsetHeight || 400;
         applyPanelPos({
           left: Math.max(8, Math.min(left, window.innerWidth - width - 8)),
