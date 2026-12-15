@@ -23,6 +23,7 @@
 
   const TEXT_SELECTOR =
     'h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,dt,dd,td,th,span,a,strong,em,label,button';
+  // Dilarang total: UI editor, skrip, kontrol form, chrome aplikasi.
   const SKIP_SELECTOR = [
     '.le-fab',
     '.le-panel',
@@ -55,6 +56,20 @@
     '.pdf-strip',
     '.print-modal',
     '#printModal',
+    '#headerCountBadge',
+    // Hanya tombol yang dibuat skrip menu burger yang dilindungi; tombol
+    // halaman (mis. #btnPrint, #btnFavCurrent) tetap bisa disunting.
+    '#navBurgerPanel [id^="btn"]',
+    // Menu aplikasi (strip Home/Timeline) tetap boleh disunting; menu situs
+    // yang dibuat skrip header tetap dilindungi.
+    'nav:not(.app-nav)',
+    '[data-nav-root]',
+    '.nav-menu',
+  ].join(',');
+
+  // Teksnya ditulis ulang skrip setiap render, jadi suntingan teks akan hilang.
+  // Elemen tetap bisa dipilih untuk gaya, ukuran, posisi, sembunyi, dan hapus.
+  const TEXT_LOCK_SELECTOR = [
     '#chapters',
     '#pagesContainer',
     '.a4-sheet',
@@ -71,23 +86,16 @@
     '#apProgress',
     '#fcNum',
     '#fcLabel',
-    '#headerCountBadge',
     '[id^="card"]',
     '[id^="grid"]',
     '[id^="sheets"]',
     '[id^="panel-"]',
     '[id^="fc"]',
     '[id^="float"]',
-    '[id^="print"]',
     '[id^="tab_"]',
-    // Hanya tombol yang dibuat skrip menu burger yang dilindungi; tombol
-    // halaman (mis. #btnPrint, #btnFavCurrent) tetap bisa disunting.
-    '#navBurgerPanel [id^="btn"]',
-    // Menu aplikasi (strip Home/Timeline) tetap boleh disunting; menu situs
-    // yang dibuat skrip header tetap dilindungi.
-    'nav:not(.app-nav)',
-    '[data-nav-root]',
-    '.nav-menu',
+    '#printCategory',
+    '#printCategoryWrap',
+    '#printScopeAllInfo',
   ].join(',');
 
   const BLOCKING_DESCENDANTS =
@@ -2094,8 +2102,15 @@
     return Boolean(el.closest(SKIP_SELECTOR));
   }
 
+  // Teks terkunci (dirender skrip), tapi elemennya masih boleh diatur gayanya.
+  function isTextLocked(el) {
+    if (el.closest('[data-le-editable]')) return false;
+    return Boolean(el.closest(TEXT_LOCK_SELECTOR));
+  }
+
   function isBlockedText(el) {
     if (isSkippedEl(el)) return true;
+    if (isTextLocked(el)) return true;
     if (!el.textContent.trim()) return true;
     if (!el.getClientRects().length) return true;
     if (el.querySelector(BLOCKING_DESCENDANTS)) return true;
