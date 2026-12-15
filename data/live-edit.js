@@ -2306,6 +2306,7 @@
         `${textCount} teks & ${imageTargets.length} gambar siap diedit. Klik elemen apa pun untuk mengatur gaya, ukuran, atau posisinya.`
       );
     }
+    document.dispatchEvent(new CustomEvent('nihongo-edit-start'));
   }
 
   function exitEdit(notify) {
@@ -2357,6 +2358,7 @@
       if (ui.resizeLayer) ui.resizeLayer.hidden = true;
       setStatus('');
     }
+    document.dispatchEvent(new CustomEvent('nihongo-edit-end'));
     // Beri tahu panel admin di parent supaya tombolnya tidak tertinggal
     // menampilkan "Mode edit" padahal halaman sudah tidak bisa disunting.
     if (notify !== false && window.parent !== window) {
