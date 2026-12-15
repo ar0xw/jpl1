@@ -427,6 +427,7 @@
       setState('Menyimpan…');
       await editor.save();
       if (!editor.isEditing()) {
+        setEditing(false);
         setState('Tersimpan');
       } else {
         setState('Gagal menyimpan');
@@ -451,8 +452,14 @@
     window.addEventListener('message', (event) => {
       if (event.origin !== location.origin) return;
       if (event.data && event.data.type === 'nihongo-edit-saved') {
+        setEditing(false);
         setState('Tersimpan');
         setTimeout(refreshPreview, 500);
+      }
+      // Halaman keluar dari mode edit sendiri (mis. tombol × panel atau Escape).
+      if (event.data && event.data.type === 'nihongo-edit-exit') {
+        setEditing(false);
+        setState('Mode edit berhenti');
       }
     });
     window.addEventListener('popstate', () => {
