@@ -3322,6 +3322,15 @@
       }
       event.stopPropagation();
       const additive = event.shiftKey || event.ctrlKey || event.metaKey;
+      // Tabel hafalan: klik sel mana pun memilih seluruh blok tabel,
+      // supaya bisa digeser/disunting sebagai satu kesatuan.
+      const sheetBlock = target.closest('.sheet');
+      if (sheetBlock && target.closest('table')) {
+        event.preventDefault();
+        event.stopPropagation();
+        selectElement(sheetBlock, additive);
+        return;
+      }
       const img = event.target.closest('img[data-le-kind="img"]');
       if (img) {
         event.preventDefault();
