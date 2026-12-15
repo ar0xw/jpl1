@@ -1205,8 +1205,10 @@
     }
     ui.panel.style.left = `${Math.round(pos.left)}px`;
     ui.panel.style.top = `${Math.round(pos.top)}px`;
-    ui.panel.style.right = 'auto';
-    ui.panel.style.bottom = 'auto';
+    // Tema aplikasi memakai bottom !important; timpa dengan prioritas yang sama
+    // supaya top+left yang dipakai dan tinggi panel tidak terjepit.
+    ui.panel.style.setProperty('right', 'auto', 'important');
+    ui.panel.style.setProperty('bottom', 'auto', 'important');
   }
 
   function loadPanelPos() {
@@ -1232,8 +1234,8 @@
     if (!ui || !ui.panel) return;
     ui.panel.style.left = '';
     ui.panel.style.top = '';
-    ui.panel.style.right = '';
-    ui.panel.style.bottom = '';
+    ui.panel.style.removeProperty('right');
+    ui.panel.style.removeProperty('bottom');
     ui.panel.style.width = '';
     try {
       localStorage.removeItem(PANEL_POS_KEY);
