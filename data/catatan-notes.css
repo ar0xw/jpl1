@@ -1,0 +1,115 @@
+/* Widget catatan pribadi: klik kanan pada bagian pembahasan. */
+.note-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  padding: .55rem .7rem;
+  border: 1.5px dashed var(--nb-border, #D6DEE8);
+  border-radius: 8px;
+  background: var(--nb-surface-alt, #F2F4F5);
+  font-size: .75rem;
+  line-height: 1.5;
+  color: var(--nb-muted, #4A5B6E);
+}
+.note-hint b { color: var(--nb-ink, #00254A); }
+.note-hint kbd {
+  font-family: 'Geist Mono', monospace;
+  font-size: .65rem;
+  border: 1px solid var(--nb-border, #D6DEE8);
+  border-radius: 4px;
+  padding: 1px 4px;
+  background: var(--nb-surface, #FFFFFF);
+  color: var(--nb-ink, #00254A);
+}
+.my-note {
+  margin-top: .9rem;
+  padding: .55rem .65rem;
+  border: 1.5px dashed var(--nb-border, #D6DEE8);
+  border-left: 4px solid var(--nb-yellow, #014A7C);
+  border-radius: 8px;
+  background: var(--nb-surface-alt, #F2F4F5);
+  font-size: .78rem;
+  line-height: 1.55;
+}
+.my-note[hidden] { display: none; }
+.my-note-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .2rem; }
+.my-note-label { font-family: 'Geist Mono', monospace; font-size: .6rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--nb-muted, #4A5B6E); }
+.my-note-actions { display: flex; gap: .3rem; }
+.my-note-btn {
+  border: 1px solid var(--nb-border, #D6DEE8);
+  border-radius: 4px;
+  background: var(--nb-surface, #FFFFFF);
+  color: var(--nb-ink, #00254A);
+  font-size: .62rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  cursor: pointer;
+}
+.my-note-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.note-pop {
+  position: fixed;
+  z-index: 90;
+  width: min(330px, calc(100vw - 20px));
+  padding: .65rem;
+  border: 2px solid var(--nb-border, #D6DEE8);
+  border-radius: 10px;
+  background: var(--nb-surface, #FFFFFF);
+  box-shadow: 4px 4px 0 var(--nb-shadow, rgba(0, 37, 74, 0.08));
+  color: var(--nb-ink, #00254A);
+}
+.note-pop[hidden] { display: none; }
+.note-pop-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem; }
+.note-pop-title { font-size: .72rem; font-weight: 800; }
+.note-pop-close { border: 0; background: transparent; color: var(--nb-muted, #4A5B6E); font-size: 1rem; line-height: 1; cursor: pointer; }
+.note-pop textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  border: 1.5px solid var(--nb-border, #D6DEE8);
+  border-radius: 6px;
+  padding: .45rem .5rem;
+  background: var(--nb-surface-alt, #F2F4F5);
+  color: var(--nb-ink, #00254A);
+  font: inherit;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.note-pop textarea:focus { outline: 2px solid var(--nb-blue, #1D55A2); outline-offset: 1px; }
+.note-pop-actions { display: flex; align-items: center; gap: .4rem; margin-top: .45rem; }
+.note-pop-actions .grow { flex: 1; }
+.note-pop-btn {
+  border: 1.5px solid var(--nb-border, #D6DEE8);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: .68rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: var(--nb-surface, #FFFFFF);
+  color: var(--nb-ink, #00254A);
+}
+.note-pop-btn.primary { background: var(--nb-blue, #1D55A2); color: #fff; }
+.note-pop-btn.danger { color: #B42318; }
+html.dark .note-pop-btn.danger { color: #FDA29B; }
+
+.note-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translate(-50%, 14px);
+  z-index: 100;
+  padding: 8px 14px;
+  border: 1.5px solid var(--nb-border, #D6DEE8);
+  border-radius: 7px;
+  background: var(--nb-ink, #00254A);
+  color: var(--nb-surface, #FFFFFF);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.note-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media print {
+  .note-pop, .my-note, .note-hint, .note-toast { display: none !important; }
+}
