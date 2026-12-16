@@ -562,7 +562,6 @@
       <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs mb-3 px-0.5">
         <div class="flex items-center gap-2">
           <span class="font-mono font-bold whitespace-nowrap" id="cardProgress">Kartu 1 dari 452</span>
-          <span id="cardBadgeCat" class="px-2 py-0.5 rounded border-[1.5px] font-bold text-xs whitespace-nowrap" style="background-color: var(--nb-surface-alt); border-color: var(--nb-ink);">Kata Sifat</span>
         </div>
         <div class="flex items-center gap-2.5">
           <button onclick="toggleIllustrationStyle()" id="btnStyleToggle" class="nb-btn px-2.5 py-1 text-xs font-bold flex items-center gap-1 whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Gaya Ilustrasi">
@@ -584,75 +583,65 @@
         <div class="card-inner" id="cardInner">
           
           <!-- SISI DEPAN -->
-          <div class="card-face card-front nb-card p-6 flex flex-col justify-between relative overflow-hidden select-none">
-            
-            <!-- Lubang Ring ala Flashcard Fisik -->
-            <span class="absolute top-5 left-5 w-5 h-5 rounded-full border-[1.5px] inline-block" style="background-color: var(--nb-bg); border-color: var(--nb-border);"></span>
+          <div class="card-face card-front nb-card px-6 pt-4 pb-9 flex flex-col justify-between relative overflow-hidden select-none">
+            <span id="cardBadgeCat" class="fc-level">Kata Sifat</span>
 
             <!-- Header Kartu Depan -->
-            <div class="flex justify-between items-center pl-8">
+            <div class="flex justify-end items-center gap-2">
               <span class="font-mono text-xs font-bold" style="color: var(--nb-muted);" id="cardFrontNum">NO. 1</span>
-              <button onclick="event.stopPropagation(); playCurrentAudio()" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Dengarkan Suara (Audio)">
+              <button onclick="event.stopPropagation(); playCurrentAudio()" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Dengarkan Suara (Audio)">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
 
             <!-- Ilustrasi Gambar / Space Kosong -->
-            <div class="flex-1 flex items-center justify-center my-3 w-full min-h-[190px]" id="cardFrontMediaContainer">
-              <img id="cardFrontImg" src="assets/images/sifat/1.webp" alt="Ilustrasi Kosakata" class="max-h-48 sm:max-h-52 max-w-full object-contain rounded-md bg-white p-1.5 hidden" />
-              <div id="cardFrontBlankSpace" class="w-full flex-1 flex items-center justify-center select-none min-h-[190px]"></div>
+            <div class="flex-1 flex items-center justify-center my-2 w-full min-h-[120px]" id="cardFrontMediaContainer">
+              <img id="cardFrontImg" src="assets/images/sifat/1.webp" alt="Ilustrasi Kosakata" class="max-h-32 sm:max-h-36 max-w-full object-contain rounded-md bg-white p-1.5 hidden" />
+              <div id="cardFrontBlankSpace" class="w-full flex-1 flex items-center justify-center select-none min-h-[120px]"></div>
             </div>
 
             <!-- Tulisan Jepang (Kanji + Furigana) -->
-            <div class="text-center pt-2 pb-1">
+            <div class="text-center pb-1">
               <div class="font-jp text-3xl sm:text-4xl font-black tracking-tight" id="cardFrontJp">
                 <!-- Ruby Furigana -->
               </div>
             </div>
 
-            <!-- Petunjuk Sentuh Bawah -->
-            <div class="text-center text-xs font-semibold flex items-center justify-center gap-1.5" style="color: var(--nb-muted);">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span>Ketuk kartu untuk balik</span>
-            </div>
-
+            <span class="fc-hint-bar">Ketuk kartu untuk balik</span>
           </div>
 
           <!-- SISI BELAKANG -->
-          <div class="card-face card-back nb-card p-6 flex flex-col justify-between select-none" style="background-color: #00182F; color: #FFFFFF;">
-            
-            <div class="flex justify-between items-center">
-              <span class="font-mono text-xs font-bold text-zinc-400" id="cardBackNum">NO. 1</span>
-              <button onclick="event.stopPropagation(); playCurrentAudio()" class="w-9 h-9 rounded-md border-[1.5px] border-white bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center transition">
+          <div class="card-face card-back nb-card px-6 pt-4 pb-9 flex flex-col justify-between select-none">
+
+            <div class="flex justify-end items-center gap-2">
+              <span class="font-mono text-xs font-bold" style="color: var(--nb-muted);" id="cardBackNum">NO. 1</span>
+              <button onclick="event.stopPropagation(); playCurrentAudio()" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
 
             <!-- Arti Indonesia Utama -->
-            <div class="text-center my-auto py-4">
-              <h2 class="text-3xl sm:text-4xl font-extrabold text-[#FEF08A] leading-snug" id="cardBackIndo">
+            <div class="text-center my-auto py-3">
+              <h2 class="text-3xl sm:text-4xl font-extrabold fc-answer leading-snug" id="cardBackIndo">
                 Cantik / Bersih
               </h2>
-              <span class="mt-2.5 inline-block px-3 py-1 rounded border border-zinc-600 text-xs font-mono font-bold bg-zinc-800 text-zinc-200" id="cardBackType">
+              <span class="fc-meta mt-2.5 inline-block px-3 py-1 text-xs font-mono font-bold" id="cardBackType">
                 Kata Sifat-na
               </span>
             </div>
 
             <!-- Contoh Frasa / Kalimat -->
-            <div class="py-3 px-2 text-center border-t border-zinc-700">
-              <div class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1">Contoh Frasa</div>
-              <div class="font-jp text-lg sm:text-xl font-bold text-white" id="cardBackExJp">
+            <div class="fc-rule py-3 px-2 text-center border-t">
+              <div class="text-xs font-mono uppercase tracking-wider mb-1" style="color: var(--nb-muted);">Contoh Frasa</div>
+              <div class="font-jp text-lg sm:text-xl font-bold" style="color: var(--nb-ink);" id="cardBackExJp">
                 <!-- Contoh frasa Jepang -->
               </div>
-              <div class="text-xs font-medium text-zinc-300 mt-1" id="cardBackExId">
+              <div class="text-xs font-medium mt-1" style="color: var(--nb-muted);" id="cardBackExId">
                 <!-- Arti frasa Indonesia -->
               </div>
             </div>
 
-            <div class="text-center text-xs font-semibold text-zinc-400 flex items-center justify-center gap-1 mt-2">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span>Ketuk untuk kembali ke depan</span>
-            </div>
+            <span class="fc-hint-bar">Ketuk untuk kembali ke depan</span>
 
           </div>
 
