@@ -7,9 +7,13 @@
   <title>Profil — Belajar JFT Basic</title>
   <meta name="description" content="Profil belajar: akun Google, jumlah latihan hafalan, progres timeline, tema, dan info aplikasi." />
   <script>
-    const urlTheme = new URLSearchParams(location.search).get('theme');
+    const urlParams = new URLSearchParams(location.search);
+    const urlTheme = urlParams.get('theme');
     if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
       document.documentElement.classList.add('dark');
+    }
+    if (urlParams.get('embed') === '1') {
+      document.documentElement.classList.add('pf-embed');
     }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -300,6 +304,15 @@
     }
 
     .pf-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Mode embed: dipakai panel profil mengambang di beranda desktop. */
+    html.pf-embed body { min-height: 0; }
+    html.pf-embed .pf-top { display: none; }
+    html.pf-embed .pf-wrap {
+      width: 100%;
+      max-width: none;
+      padding: 14px 14px 22px;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .pf-row, .pf-back, .pf-toast { transition: none; }

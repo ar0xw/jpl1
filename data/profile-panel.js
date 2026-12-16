@@ -65,6 +65,7 @@
     root.classList.remove('is-open');
     document.body.style.overflow = prevOverflow;
     window.setTimeout(() => {
+      if (root.classList.contains('is-open')) return;
       root.hidden = true;
       if (opener) opener.focus();
       if (window.__homeRefreshUser) window.__homeRefreshUser();

@@ -259,18 +259,39 @@
 
   renderStats(null);
 
-  if (!window.NihongoAuth || !hello) return;
-  window.NihongoAuth.init().then(function (user) {
-    if (!user) return;
+  function applyUser(user) {
+    if (!hello) return;
+    if (!user) {
+      hello.textContent = 'Halo!';
+      if (avatar) avatar.innerHTML = avatarIcon;
+      renderStats(null);
+      return;
+    }
     var name = (user.name || '').split(' ')[0] || 'kamu';
     hello.textContent = 'Halo, ' + name + '!';
     if (user.picture && avatar) {
       avatar.innerHTML = '<img src="' + String(user.picture).replace(/"/g, '&quot;') + '" alt="" referrerpolicy="no-referrer">';
+    } else if (avatar) {
+      avatar.innerHTML = avatarIcon;
     }
     renderStats(user);
-  }).catch(function () {});
+  }
+
+  function refreshUser() {
+    if (!window.NihongoAuth) {
+      renderStats(null);
+      return Promise.resolve();
+    }
+    return window.NihongoAuth.init().then(function (user) {
+      applyUser(user || null);
+    }).catch(function () {});
+  }
+
+  window.__homeRefreshUser = refreshUser;
+  refreshUser();
 })();
 </script>
+<script src="data/profile-panel.js" defer></script>
 <script src="data/live-edit.js" defer></script>
   <script src="data/site-runtime.js" defer></script>
   <script src="data/page-track.js" defer></script>
