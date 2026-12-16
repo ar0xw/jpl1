@@ -84,6 +84,14 @@
     .preset-art.two { grid-template-columns: 1fr 1fr; align-content: center; }
     .preset-art.three { grid-template-columns: repeat(3, 1fr); align-content: center; }
     .preset-art.three i { height: 24px; }
+    .preset-art.current { background: #ffffff; border: 1px solid #d6dee8; }
+    .preset-art.current i { background: #d6dee8; }
+    .preset-art.current i.tall { background: #00254a; }
+    .preset-art.current i.accent { background: #014a7c; }
+    .preset-art.editorial { background: #f7f4ed; border: 1px solid #ddd5c6; }
+    .preset-art.editorial i { background: #ddd5c6; }
+    .preset-art.editorial i.tall { background: #2b3742; }
+    .preset-art.editorial i.accent { background: #a23a2c; }
     .section-meta { font: 500 10.5px/1.5 "JetBrains Mono", monospace; color: var(--nb-muted); }
     @media (max-width: 720px) {
       .grid2 { grid-template-columns: 1fr; }
@@ -112,6 +120,12 @@
     </div>
 
     <section class="panel" id="panel-theme">
+      <div class="card">
+        <h2>Tema tampilan</h2>
+        <p class="lead">Tema sekarang tersimpan sebagai preset bawaan. Pilih tema lain untuk memuat CSS-nya ke editor di bawah, lalu klik <strong>Simpan tema</strong>.</p>
+        <div class="preset-grid" id="themePresetGrid"></div>
+        <div class="status" id="themePresetStatus"></div>
+      </div>
       <div class="card">
         <h2>Token desain</h2>
         <p class="lead">Warna, radius, dan font untuk seluruh situs (mode terang). Nilai ini menghasilkan variabel CSS yang dipakai halaman.</p>
@@ -279,6 +293,7 @@
     <a class="btn" href="index.html">Kembali ke beranda</a>
   </section>
 
+  <script src="data/theme-presets.js"></script>
   <script src="data/nihongo-auth.js"></script>
   <script>
   (() => {
@@ -588,6 +603,53 @@
           $('sectionImage').value = '';
           setStatus($('sectionStatus'), 'Template dimuat. Ubah isi lalu klik Tambah section.', 'ok');
           $('sectionTitle').focus();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    const THEME_PRESETS = window.THEME_PRESETS || [];
+    let activeThemePreset = '';
+
+    function themePresetArt(preset) {
+      const cls = preset.art === 'editorial' ? 'editorial' : 'current';
+      return `<span class="preset-art ${cls}"><i class="tall"></i><i class="w80"></i><i class="w60"></i><i class="accent w40"></i></span>`;
+    }
+
+    function markThemePreset(id) {
+      activeThemePreset = id || '';
+      document.querySelectorAll('#themePresetGrid [data-theme-preset]').forEach((el) => {
+        el.setAttribute('aria-pressed', String(el.dataset.themePreset === activeThemePreset));
+      });
+    }
+
+    function renderThemePresets() {
+      const grid = $('themePresetGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      THEME_PRESETS.forEach((preset) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset';
+        btn.dataset.themePreset = preset.id;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.innerHTML = `${themePresetArt(preset)}<b>${escapeHtml(preset.label)}</b><small>${escapeHtml(preset.hint)}</small>`;
+        btn.addEventListener('click', async () => {
+          try {
+            setStatus($('themePresetStatus'), 'Memuat tema…');
+            let css = preset.css || '';
+            if (preset.cssUrl) {
+              const res = await fetch(preset.cssUrl, { cache: 'no-store' });
+              if (!res.ok) throw new Error(`Gagal memuat ${preset.cssUrl}`);
+              css = await res.text();
+              preset.loadedCss = css;
+            }
+            $('themeCss').value = css;
+            markThemePreset(preset.id);
+            setStatus($('themePresetStatus'), `Tema "${preset.label}" dimuat. Klik Simpan tema untuk menerapkan.`, 'ok');
+          } catch (err) {
+            setStatus($('themePresetStatus'), err.message, 'error');
+          }
         });
         grid.appendChild(btn);
       });
