@@ -190,10 +190,9 @@
     .deck-switch-btn[data-panel-tab="kerja"] .ds-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
     .deck-switch-btn[data-panel-tab="benda"] .ds-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
     .deck-switch-btn[data-panel-tab="kotoba"] .ds-icon { background: var(--nb-mint); color: var(--nb-mint-ink); }
-    .deck-switch-btn[data-panel-tab="kotoba"] { grid-column: 1 / -1; }
+    .deck-switch-btn[data-panel-tab="kanji"] .ds-icon { background: var(--nb-blue-soft); color: var(--nb-blue-ink); }
     @media (min-width: 640px) {
-      .deck-switch { grid-template-columns: repeat(3, 1fr); }
-      .deck-switch-btn[data-panel-tab="kotoba"] { grid-column: auto; }
+      .deck-switch { grid-template-columns: repeat(4, 1fr); }
     }
     .deck-switch-btn.active .ds-icon { background: var(--nb-surface); color: var(--nb-ink); }
     .deck-switch-btn b { display: block; font-size: 12.5px; line-height: 1.15; white-space: nowrap; }
@@ -218,6 +217,7 @@
     .deck-panel.kerja { border-left: 7px solid var(--nb-coral); }
     .deck-panel.benda { border-left: 7px solid var(--nb-lilac); }
     .deck-panel.kotoba { border-left: 7px solid var(--nb-mint); }
+    .deck-panel.kanji { border-left: 7px solid var(--nb-blue); }
 
     .deck-head {
       display: flex;
@@ -240,6 +240,7 @@
     .kerja .deck-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
     .benda .deck-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
     .kotoba .deck-icon { background: var(--nb-mint); color: var(--nb-mint-ink); }
+    .kanji .deck-icon { background: var(--nb-blue-soft); color: var(--nb-blue-ink); }
     .deck-head h2 { margin: 0; }
     .deck-head p {
       margin: 2px 0 0;
@@ -811,6 +812,144 @@
       .sheet td.arti { font-size: 15px; }
     }
 
+    /* Flashcard kanji */
+    .kanji-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .kanji-levels { display: flex; flex-wrap: wrap; gap: 4px; }
+    .kanji-levels button,
+    .kanji-meta button,
+    .kanji-nav button {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 9px;
+      cursor: pointer;
+    }
+    .kanji-levels button.active { background: var(--nb-blue); border-color: var(--nb-blue); color: #fff; }
+    .kanji-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .kanji-meta #kanjiProgress {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--nb-muted);
+    }
+    .kanji-stage {
+      width: 100%;
+      max-width: 520px;
+      height: 340px;
+      margin: 16px auto 0;
+      perspective: 1200px;
+    }
+    .kanji-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform .45s cubic-bezier(.22,1,.36,1);
+      cursor: pointer;
+    }
+    .kanji-card.is-flipped { transform: rotateY(180deg); }
+    .kanji-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      border: 2px solid var(--nb-border);
+      border-radius: 14px;
+      background: var(--nb-surface);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .kanji-back { transform: rotateY(180deg); background: var(--nb-surface-alt); }
+    .kanji-level {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      padding: 3px 8px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-blue-soft);
+      color: var(--nb-blue-ink);
+      font-family: 'Geist Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .kanji-char {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 132px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--nb-ink);
+    }
+    .kanji-hint {
+      position: absolute;
+      bottom: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--nb-muted);
+    }
+    .kanji-read {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--nb-border);
+    }
+    .kanji-read span,
+    .kanji-mean span {
+      font-family: 'Geist Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--nb-muted);
+    }
+    .kanji-read b {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 18px;
+      text-align: right;
+    }
+    .kanji-mean {
+      width: 100%;
+      display: grid;
+      gap: 4px;
+      padding-top: 12px;
+      text-align: center;
+    }
+    .kanji-mean b { font-size: 20px; line-height: 1.3; }
+    .kanji-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      max-width: 520px;
+      margin: 14px auto 0;
+    }
+    .kanji-nav button { padding: 9px 14px; font-size: 12.5px; }
+    @media (max-width: 640px) {
+      .kanji-stage { height: 300px; }
+      .kanji-char { font-size: 110px; }
+      .kanji-read b { font-size: 16px; }
+      .kanji-mean b { font-size: 18px; }
+    }
+
     /* Zoom tabel: hanya teks/bagian tabel yang membesar, tombol panah tetap. */
     .zoom-ctl { display: inline-flex; align-items: center; gap: 4px; }
     .zoom-btn {
@@ -897,6 +1036,10 @@
         <span class="ds-icon" aria-hidden="true">語</span>
         <span><b>Kotoba</b><small>Bab 1–4</small></span>
       </button>
+      <button type="button" class="deck-switch-btn" data-panel-tab="kanji" role="tab" aria-selected="false">
+        <span class="ds-icon" aria-hidden="true">漢</span>
+        <span><b>Kanji</b><small>612 kartu</small></span>
+      </button>
     </div>
 
     <p class="audio-hint">Tekan <b>▶ Putar semua</b> untuk membaca 4 lembar berurutan. Putaran bertambah <b>otomatis</b> setiap 4 lembar selesai. Loop menyala terus sampai di-Stop. Selama audio jalan, layar ditahan menyala.</p>
@@ -979,6 +1122,51 @@
       </div>
     </section>
 
+    <section class="deck-panel kanji" id="panel-kanji" data-deck-panel="kanji" aria-labelledby="title-kanji" hidden>
+      <div class="deck-head">
+        <span class="deck-icon" aria-hidden="true">漢</span>
+        <div>
+          <h2 id="title-kanji">Flashcard Kanji</h2>
+          <p>612 kanji &middot; JLPT N5–N3 &middot; ketuk kartu untuk balik</p>
+        </div>
+      </div>
+      <div class="kanji-toolbar">
+        <div class="kanji-levels" role="group" aria-label="Filter level kanji">
+          <button type="button" data-kanji-level="all" class="active">Semua 612</button>
+          <button type="button" data-kanji-level="N5">N5 79</button>
+          <button type="button" data-kanji-level="N4">N4 166</button>
+          <button type="button" data-kanji-level="N3">N3 367</button>
+        </div>
+        <div class="kanji-meta">
+          <span id="kanjiProgress">1 / 612</span>
+          <button type="button" id="kanjiShuffle">Acak</button>
+          <button type="button" class="topbar-btn" data-topbar-hide title="Sembunyikan bar atas dan tab" aria-label="Sembunyikan bar atas dan tab">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
+            <span>Bar atas</span>
+          </button>
+        </div>
+      </div>
+      <div class="kanji-stage">
+        <div class="kanji-card" id="kanjiCard" role="button" tabindex="0" aria-label="Kartu kanji, ketuk untuk balik">
+          <div class="kanji-face kanji-front">
+            <span class="kanji-level" id="kanjiLevel">N5</span>
+            <b class="kanji-char" id="kanjiChar">日</b>
+            <span class="kanji-hint">Ketuk kartu untuk balik</span>
+          </div>
+          <div class="kanji-face kanji-back">
+            <span class="kanji-level" id="kanjiLevelBack">N5</span>
+            <div class="kanji-read"><span>On'yomi</span><b id="kanjiOn">—</b></div>
+            <div class="kanji-read"><span>Kun'yomi</span><b id="kanjiKun">—</b></div>
+            <div class="kanji-mean"><span>Arti</span><b id="kanjiArti">—</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="kanji-nav">
+        <button type="button" id="kanjiPrev">&lsaquo; Sebelumnya</button>
+        <button type="button" id="kanjiNext">Berikutnya &rsaquo;</button>
+      </div>
+    </section>
+
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <button type="button" id="topBarRestore" class="topbar-restore" title="Tampilkan bar atas" aria-label="Tampilkan bar atas">
@@ -1047,6 +1235,7 @@
 
   <script src="data/vocab.js"></script>
   <script src="data/imjapan.js"></script>
+  <script src="data/kanji-600.js"></script>
   <script src="data/hafalan-audio.js"></script>
   <script>
     (function () {
