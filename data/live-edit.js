@@ -2208,6 +2208,12 @@
       border-radius: 8px;
       background: #fff;
     }
+    .le-img-tools input[type="url"] {
+      border: 1px solid #D6DEE8;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: #00254A;
+    }
     .le-style-tools input[type="number"], .le-style-tools input[type="text"] {
       border: 1px solid #D6DEE8;
       border-radius: 8px;
