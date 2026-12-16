@@ -1,0 +1,162 @@
+/* Tema layar untuk halaman cetak: buang sisa neobrutalism.
+   Hanya berlaku di layar; lembar A4 dan hasil cetak tidak diubah. */
+@media screen {
+  body {
+    background: #F2F4F5 !important;
+    color: #00254A !important;
+    font-family: 'Geist', 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  }
+
+  .print-controls,
+  #side-menu {
+    background: #FFFFFF !important;
+    color: #00254A !important;
+    border: 1px solid #D6DEE8 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 16px 40px rgba(0, 37, 74, .12) !important;
+  }
+
+  .toolbar {
+    background: #FFFFFF !important;
+    color: #00254A !important;
+    border: 0 !important;
+    border-bottom: 1px solid #D6DEE8 !important;
+    box-shadow: 0 1px 2px rgba(0, 37, 74, .05) !important;
+  }
+
+  .toolbar .tb-title span,
+  .toolbar .chip,
+  .toolbar .spacer {
+    color: #4A5B6E !important;
+    opacity: 1 !important;
+  }
+
+  .toolbar .chip-group {
+    border-color: #D6DEE8 !important;
+    background: #F7F9FB !important;
+  }
+
+  .toolbar .chip.active,
+  .toolbar .chip[aria-pressed="true"] {
+    background: #014A7C !important;
+    color: #FFFFFF !important;
+    border-color: #014A7C !important;
+  }
+
+  .print-controls select,
+  #side-menu select,
+  .toolbar select,
+  .print-controls input[type="text"],
+  .print-controls input[type="number"],
+  .print-controls input[type="search"],
+  .toolbar input[type="text"],
+  .toolbar input[type="search"] {
+    background: #FFFFFF !important;
+    color: #00254A !important;
+    border: 1px solid #D6DEE8 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    font-family: inherit !important;
+  }
+
+  .print-controls .btn,
+  #side-menu button,
+  #side-menu a.btn-link,
+  #side-menu .btn-minimize,
+  #side-menu .btn-toggle,
+  #side-menu .btn-filter,
+  #side-menu .btn-lock,
+  .toolbar button,
+  .toolbar a,
+  .toolbar a.tb-link,
+  .toggle-sidebar-btn {
+    background: #FFFFFF !important;
+    color: #00254A !important;
+    border: 1px solid #D6DEE8 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    font-family: inherit !important;
+    font-weight: 600 !important;
+  }
+
+  .print-controls .btn:hover,
+  #side-menu button:hover,
+  #side-menu a.btn-link:hover,
+  .toolbar button:hover,
+  .toolbar a:hover,
+  .toggle-sidebar-btn:hover {
+    background: #F7F9FB !important;
+    border-color: #C9DCF0 !important;
+    box-shadow: 0 6px 16px rgba(0, 37, 74, .1) !important;
+    transform: none !important;
+  }
+
+  .print-controls .btn-primary,
+  .toolbar button.primary,
+  .toolbar a.tb-link,
+  #side-menu .btn-print,
+  .toggle-sidebar-btn {
+    background: #014A7C !important;
+    border-color: #014A7C !important;
+    color: #FFFFFF !important;
+  }
+
+  .print-controls .btn-primary:hover,
+  .toolbar button.primary:hover,
+  .toolbar a.tb-link:hover,
+  #side-menu .btn-print:hover,
+  .toggle-sidebar-btn:hover {
+    background: #06335E !important;
+    border-color: #06335E !important;
+  }
+
+  .print-controls .btn-secondary,
+  .print-controls .btn-surface {
+    background: #F2F4F5 !important;
+  }
+
+  #side-menu .btn-toggle.active,
+  #side-menu .btn-filter.active,
+  #side-menu .btn-lock.active {
+    background: #EAF1F8 !important;
+    border-color: #C9DCF0 !important;
+    color: #014A7C !important;
+  }
+
+  #side-menu .btn-minimize {
+    background: #F2F4F5 !important;
+    color: #00254A !important;
+  }
+
+  #side-menu .btn-minimize:hover {
+    background: #EAF1F8 !important;
+  }
+
+  .info-box,
+  .ringkasan,
+  .summary-box {
+    background: #F7F9FB !important;
+    border: 1px solid #D6DEE8 !important;
+    border-radius: 10px !important;
+    color: #4A5B6E !important;
+  }
+
+  .control-label,
+  .menu-section-label {
+    color: #4A5B6E !important;
+    font-weight: 600 !important;
+  }
+
+  .toggle-row {
+    color: #00254A !important;
+  }
+
+  .toggle-row input[type="checkbox"] {
+    accent-color: #014A7C !important;
+  }
+
+  h1 {
+    color: #00254A !important;
+  }
+}
