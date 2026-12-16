@@ -577,6 +577,14 @@ th {
   font-weight: 500;
 }
 
+.deck-switch-btn.active b {
+  color: var(--ed-paper) !important;
+}
+
+.deck-switch-btn.active small {
+  color: color-mix(in srgb, var(--ed-paper) 72%, transparent) !important;
+}
+
 .deck-panel {
   border-left: 1px solid var(--ed-line) !important;
 }
