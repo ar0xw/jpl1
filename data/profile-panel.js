@@ -11,7 +11,6 @@
   let panel = null;
   let frame = null;
   let opener = null;
-  let loaded = false;
 
   function build() {
     if (root) return;
@@ -56,10 +55,8 @@
     event.preventDefault();
     build();
     opener = event.currentTarget;
-    if (!loaded) {
-      frame.src = 'profile.html?embed=1';
-      loaded = true;
-    }
+    const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    frame.src = `profile.html?embed=1&theme=${theme}`;
     place();
     root.hidden = false;
     requestAnimationFrame(() => {
