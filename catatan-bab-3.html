@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pembahasan Bab 3 — Tempat, Arah & Harga</title>
+  <meta name="description" content="Pembahasan lengkap Bab 3: ここ・そこ・あそこ, どこ, こちら, いくら, 30 kosakata, dan latihan." />
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="data/tailwind-cdn.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Geist"', '"Noto Sans JP"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"Geist Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="data/pembahasan.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="border-b-2 px-4 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[1100px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="roadmap.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Timeline">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="index.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0 max-sm:hidden" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Beranda (Home)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></svg>
+        </a>
+        <div class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base shrink-0" style="background-color: var(--nb-lilac); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-lilac-ink);">
+          文
+        </div>
+        <span class="text-base sm:text-lg font-extrabold tracking-tight">Pembahasan Bab 3</span>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <div data-nav-root="catatan-bab-3" class="flex items-center gap-1.5 sm:gap-2 flex-wrap"></div>
+      </nav>
+    </div>
+  </header>
+  <script src="data/nav-menu.js"></script>
+
+  <main class="flex-1 w-full max-w-[1100px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7 space-y-4">
+
+    <section id="atas" class="nb-card p-4 sm:p-5 space-y-3" data-note="atas">
+      <div class="flex flex-wrap items-center gap-2"><span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 3 · 第３課</span>
+        <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">30 kosakata</span>
+        <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">8 pola</span></div>
+      <div>
+        <h1>Pembahasan Bab 3 — <span class="font-jp">Tempat, Arah &amp; Harga</span></h1>
+        <p class="mt-1.5 text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">Bab 3 memindahkan topik dari benda ke tempat, lalu menambahkan harga. Polanya tetap <span class="jp">A は B です</span>; yang berubah hanya kata B: tempat, lantai, atau angka. Halaman ini membedah 8 pola, 30 kosakata, dan latihan.</p>
+      </div>
+      <div class="toc-grid no-print">
+        <a class="toc-item" href="#bab3"><span class="toc-num">基</span>Pola inti</a>
+        <a class="toc-item" href="#kosakata"><span class="toc-num">語</span>Kosakata</a>
+        <a class="toc-item" href="#latihan"><span class="toc-num">✓</span>Latihan + jawaban</a>
+      </div>
+      <div class="note-hint" data-le-skip>
+        <span aria-hidden="true">✎</span>
+        <span><b>Catatan pribadi:</b> klik kanan pada bagian pembahasan mana pun untuk menambah catatan. Catatan tersimpan di browser ini, jadi tidak mengubah materi untuk pengguna lain.</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5 no-print"><a href="imjapan.html?bab=3" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Flashcard IM Japan &rarr;</a>
+        <a href="catatan-bab-2.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Bab 2</a>
+        <a href="catatan-bab-4.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Lanjut Bab 4</a>
+        <button type="button" onclick="window.print()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak pembahasan</button></div>
+    </section>
+
+<section id="bab3" class="space-y-3" data-note="bab3">
+      <div class="nb-card p-4 sm:p-5 space-y-3">
+        <div class="sec-head">
+          <div>
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 3 · 第３課</span>
+            <h2 class="sec-title mt-1.5">Tempat, Arah &amp; Harga</h2>
+            <p class="pattern-id">ここはわたしの会社です — “Di sini perusahaan saya.”</p>
+          </div>
+          <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">30 kosakata</span>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+          Bab 3 memindahkan topik dari benda ke <b>tempat</b>, lalu menambahkan <b>harga</b>. Polanya tetap <span class="jp">A は B です</span>, hanya kata B yang berubah menjadi tempat atau angka.
+        </p>
+        <div class="table-wrap">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">ここ・そこ・あそこは～です</span></td><td><span class="jp">ここは食堂です。</span></td><td>Di sini kantin.</td></tr>
+              <tr><td>2</td><td><span class="jp">～はここ・そこ・あそこです</span></td><td><span class="jp">トイレはあそこです。</span></td><td>Toilet di sana.</td></tr>
+              <tr><td>3</td><td><span class="jp">～はどこですか</span></td><td><span class="jp">事務所はどこですか。</span></td><td>Kantor di mana?</td></tr>
+              <tr><td>4</td><td><span class="jp">～はいくらですか</span></td><td><span class="jp">これはいくらですか。</span></td><td>Ini berapa harganya?</td></tr>
+              <tr><td>5</td><td><span class="jp">こちら・そちら・あちら・どちら</span></td><td><span class="jp">会社はどちらですか。</span></td><td>Perusahaan Anda di mana? (sopan)</td></tr>
+              <tr><td>6</td><td><span class="jp">～は～の～です</span></td><td><span class="jp">これは日本のカメラです。</span></td><td>Ini kamera Jepang.</td></tr>
+              <tr><td>7</td><td><span class="jp">何の～ですか</span></td><td><span class="jp">何の会社ですか。→ 電気の会社です。</span></td><td>Perusahaan apa? → Perusahaan listrik.</td></tr>
+              <tr><td>8</td><td><span class="jp">～をください</span></td><td><span class="jp">じゃ、これをください。</span></td><td>Kalau begitu, saya ambil ini.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="nb-card pattern" data-note="bab3-p1">
+        <div class="pattern-head">
+          <span class="pattern-no">1</span>
+          <div>
+            <div class="pattern-kicker">Tempat</div>
+            <h3 class="pattern-title"><span class="jp">ここ・そこ・あそこ・どこ</span></h3>
+            <p class="pattern-id">Sama seperti kore/sore/are, tetapi untuk lokasi.</p>
+          </div>
+        </div>
+        <div class="formula">ここ = sini · そこ = situ · あそこ = sana · どこ = di mana</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">ここはわたしの会社です。</div>
+            <div class="ex-romaji">Koko wa watashi no kaisha desu.</div>
+            <div class="ex-id">Di sini perusahaan saya.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">トイレはあそこです。</div>
+            <div class="ex-romaji">Toire wa asoko desu.</div>
+            <div class="ex-id">Toilet di sana.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">事務所はどこですか。 → ２かいです。</div>
+            <div class="ex-romaji">Jimusho wa doko desu ka. → Nikai desu.</div>
+            <div class="ex-id">Kantor di mana? → Lantai 2.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>ここは～です</b> = “tempat ini adalah …”. <b>～はここです</b> = “benda/orang itu ada di sini”.</li>
+          <li>Jangan tertukar: <span class="jp">トイレはどこですか</span> (toilet di mana?) vs <span class="jp">ここはどこですか</span> (tempat ini di mana?).</li>
+          <li>Untuk lantai, jawab dengan <b>～かい</b>: <span class="jp">２かいです</span>.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab3-p2">
+        <div class="pattern-head">
+          <span class="pattern-no">2</span>
+          <div>
+            <div class="pattern-kicker">Bentuk sopan</div>
+            <h3 class="pattern-title"><span class="jp">こちら・そちら・あちら・どちら</span></h3>
+            <p class="pattern-id">Dipakai untuk tempat, arah, orang, atau perusahaan.</p>
+          </div>
+        </div>
+        <div class="formula">こちら = sebelah sini · そちら = sebelah situ · あちら = sebelah sana · どちら = sebelah mana</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">こちらはお手あらいです。</div>
+            <div class="ex-romaji">Kochira wa otearai desu.</div>
+            <div class="ex-id">Di sini toilet. (sopan)</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">会社はどちらですか。 → 東京です。</div>
+            <div class="ex-romaji">Kaisha wa dochira desu ka. → Toukyou desu.</div>
+            <div class="ex-id">Perusahaan Anda di mana? → Tokyo.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">お国はどちらですか。 → インドネシアです。</div>
+            <div class="ex-romaji">Okuni wa dochira desu ka. → Indonesia desu.</div>
+            <div class="ex-id">Negara Anda mana? → Indonesia.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>こちら</b> lebih sopan daripada <b>ここ</b>. Untuk orang, <b>こちら</b> juga bisa berarti “orang ini”.</li>
+          <li><b>どちら</b> dipakai untuk negara/perusahaan; <b>どこ</b> cukup untuk tempat biasa.</li>
+          <li><b>こちら</b> tidak dipakai untuk benda seperti buku. Untuk benda tetap <b>これ</b>.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab3-p3">
+        <div class="pattern-head">
+          <span class="pattern-no">3</span>
+          <div>
+            <div class="pattern-kicker">Harga</div>
+            <h3 class="pattern-title"><span class="jp">いくらですか</span> — berapa harganya?</h3>
+            <p class="pattern-id">Angka Jepang memakai satuan 万 (man) untuk puluh ribu.</p>
+          </div>
+        </div>
+        <div class="formula">～はいくらですか。 → ～円です。</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">これはいくらですか。 → ３，８００円です。</div>
+            <div class="ex-romaji">Kore wa ikura desu ka. → Sanzen happyaku en desu.</div>
+            <div class="ex-id">Ini berapa? → 3.800 yen.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">この時計はいくらですか。 → １２，８００円です。</div>
+            <div class="ex-romaji">Kono tokei wa ikura desu ka. → Ichiman nisen happyaku en desu.</div>
+            <div class="ex-id">Jam ini berapa? → 12.800 yen.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">じゃ、これをください。</div>
+            <div class="ex-romaji">Ja, kore o kudasai.</div>
+            <div class="ex-id">Kalau begitu, saya ambil ini.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>100</b> = ひゃく, <b>300</b> = さんびゃく, <b>600</b> = ろっぴゃく, <b>800</b> = はっぴゃく.</li>
+          <li><b>1.000</b> = せん, <b>3.000</b> = さんぜん, <b>8.000</b> = はっせん.</li>
+          <li><b>10.000</b> = いちまん. Jadi 12.800 = いちまん にせん はっぴゃく.</li>
+          <li><b>いくら</b> hanya untuk harga. Untuk tempat pakai <b>どこ</b>, untuk pilihan pakai <b>どれ</b>.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab3-p4">
+        <div class="pattern-head">
+          <span class="pattern-no">4</span>
+          <div>
+            <div class="pattern-kicker">Asal &amp; jenis</div>
+            <h3 class="pattern-title"><span class="jp">どこの・何の</span> — dari mana / jenis apa</h3>
+            <p class="pattern-id">Sering muncul di percakapan toko dan perusahaan.</p>
+          </div>
+        </div>
+        <div class="formula">これは どこの カメラ ですか。 / これは 何の 会社 ですか。</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">これはどこのカメラですか。 → 日本のカメラです。</div>
+            <div class="ex-romaji">Kore wa doko no kamera desu ka. → Nihon no kamera desu.</div>
+            <div class="ex-id">Kamera ini dari mana? → Kamera Jepang.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">これは日本のカメラです。</div>
+            <div class="ex-romaji">Kore wa Nihon no kamera desu.</div>
+            <div class="ex-id">Ini kamera Jepang.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">何の会社ですか。 → 電気の会社です。</div>
+            <div class="ex-romaji">Nan no kaisha desu ka. → Denki no kaisha desu.</div>
+            <div class="ex-id">Perusahaan apa? → Perusahaan listrik.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>どこの</b> = dari/asal mana, dipakai untuk merek atau negara asal benda.</li>
+          <li><b>何の</b> = jenis/bidang apa; <b>何</b> dibaca <b>なん</b> sebelum <b>の</b>.</li>
+          <li>Urutan tetap <b>asal/jenis → の → benda</b>.</li>
+          <li>Untuk lantai: <b>１かい</b> (いっかい), <b>２かい</b> (にかい), <b>３かい</b> (さんがい).</li>
+        </ul>
+      </article>
+
+      <div class="nb-card p-4 sm:p-5 space-y-3" id="kosakata" data-note="bab3-vocab">
+        <div class="sec-head">
+          <div>
+            <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Kosakata</span>
+            <h3 class="sub-h">30 kata inti Bab 3</h3>
+          </div>
+          <a href="imjapan.html?bab=3" class="nb-btn px-2.5 py-1 text-xs font-bold no-print" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Latihan kartu &rarr;</a>
+        </div>
+        <div class="vocab-grid" id="vocab-bab-3"></div>
+      </div>
+    </section>
+
+    <!-- LATIHAN -->
+    
+
+    <section id="latihan" class="nb-card p-4 sm:p-5 space-y-3" data-note="latihan">
+      <div class="sec-head">
+        <div>
+          <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Latihan</span>
+          <h2 class="sec-title mt-1.5">6 soal Bab 3</h2>
+        </div>
+        <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Klik untuk buka jawaban</span>
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+        Kerjakan dulu tanpa membuka jawaban. Setelah itu, cek alasan di balik setiap bentuk.
+      </p>
+
+      <details class="qa">
+        <summary>1. <span class="jp">トイレはどこですか。</span> → jawab: di sana.</summary>
+        <div class="qa-body">
+          <div class="qa-jp">あそこです。</div>
+          <div class="qa-romaji">Asoko desu.</div>
+          <p class="qa-note"><b>どこ</b> menanyakan tempat. Jawaban bisa langsung <b>あそこです</b>, tanpa mengulang <b>トイレは</b>.</p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>2. Terjemahkan: <span class="jp">ここはわたしの会社です。</span></summary>
+        <div class="qa-body">
+          <div class="qa-jp">Ini perusahaan saya. / Di sini perusahaan saya.</div>
+          <div class="qa-romaji">Koko wa watashi no kaisha desu.</div>
+          <p class="qa-note"><b>ここ</b> = tempat ini. <b>わたしの会社</b> = perusahaan saya.</p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>3. <span class="jp">この時計はいくらですか。</span> (3.800 yen)</summary>
+        <div class="qa-body">
+          <div class="qa-jp">３，８００円です。</div>
+          <div class="qa-romaji">Sanzen happyaku en desu.</div>
+          <p class="qa-note">3.000 = <b>さんぜん</b>, 800 = <b>はっぴゃく</b>. Jadi <b>さんぜんはっぴゃくえん</b>.</p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>4. <span class="jp">会社はどちらですか。</span> → jawab: Tokyo.</summary>
+        <div class="qa-body">
+          <div class="qa-jp">東京です。</div>
+          <div class="qa-romaji">Toukyou desu.</div>
+          <p class="qa-note"><b>どちら</b> adalah bentuk sopan dari <b>どこ</b>. Cocok untuk perusahaan, negara, atau arah.</p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>5. <span class="jp">これは何の会社ですか。</span> → jawab: perusahaan listrik.</summary>
+        <div class="qa-body">
+          <div class="qa-jp">電気の会社です。</div>
+          <div class="qa-romaji">Denki no kaisha desu.</div>
+          <p class="qa-note"><b>何の</b> menanyakan jenis/bidang. Urutan: <b>bidang → の → 会社</b>.</p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>6. <span class="jp">事務所はどこですか。</span> (lantai 2)</summary>
+        <div class="qa-body">
+          <div class="qa-jp">２かいです。</div>
+          <div class="qa-romaji">Nikai desu.</div>
+          <p class="qa-note">Lantai memakai <b>～かい</b>. 2 = <b>にかい</b>, 3 = <b>さんがい</b>.</p>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <script src="data/imjapan.js"></script>
+  <script>
+    // Isi kosakata dari data utama agar tetap sinkron dengan halaman IM Japan.
+    (() => {
+      const esc = (value) => String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+      const target = document.getElementById('vocab-bab-3');
+      if (!target || typeof IMJAPAN_VOCAB === 'undefined') return;
+      target.innerHTML = IMJAPAN_VOCAB
+        .filter((item) => item.bab === 3)
+        .map((item) => `
+          <div class="vocab-item">
+            <span class="vocab-jp">${esc(item.jp)} <i>${esc(item.romaji)}</i></span>
+            <span class="vocab-arti">${esc(item.arti)}</span>
+          </div>`)
+        .join('');
+    })();
+  </script>
+  <script src="data/pembahasan-notes.js" defer></script>
+  <script src="data/site-runtime.js" defer></script>
+  <script src="data/live-edit.js" defer></script>
+  <script src="data/page-track.js" defer></script>
+</body>
+</html>
