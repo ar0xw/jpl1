@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Flashcard — one flat recipe for every deck page (screen only).
+   Load after washi-theme.css.
+   ========================================================================== */
+
+@media screen {
+  /* Card stage: same width and height everywhere. */
+  #cardStage,
+  .perspective-stage,
+  .kanji-stage,
+  .fc-card {
+    width: 100%;
+    max-width: 520px !important;
+    height: 340px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Card faces: paper, one hairline, 16px radius. */
+  .card-face,
+  .kanji-face,
+  .fc-face {
+    border: 1px solid var(--nb-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .03) !important;
+  }
+
+  /* Answer side: light paper, like the kanji card. */
+  .card-back,
+  #cardBackFace,
+  .kanji-back,
+  .fc-back {
+    background-color: var(--nb-surface-alt) !important;
+    color: var(--nb-ink) !important;
+  }
+
+  /* Level / category badge inside the card. */
+  .fc-level,
+  .kanji-level {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    z-index: 2;
+    padding: 3px 8px;
+    border: 1px solid var(--nb-border) !important;
+    border-radius: 4px;
+    background-color: var(--nb-surface) !important;
+    color: var(--nb-ink) !important;
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    pointer-events: none;
+  }
+
+  /* Tap hint at the bottom of every card. */
+  .fc-hint-bar,
+  .fc-hint,
+  .kanji-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--nb-muted) !important;
+    opacity: 1 !important;
+  }
+
+  /* Answer rows and chips on the light back. */
+  .card-back .fc-answer,
+  #cardBackFace .fc-answer,
+  .kanji-back .fc-answer {
+    color: var(--nb-blue) !important;
+  }
+  .card-back .fc-meta,
+  #cardBackFace .fc-meta,
+  .kanji-back .fc-meta {
+    border: 1px solid var(--nb-border) !important;
+    border-radius: 4px;
+    background-color: var(--nb-surface) !important;
+    color: var(--nb-muted) !important;
+  }
+  .card-back .fc-rule,
+  #cardBackFace .fc-rule,
+  .kanji-back .fc-rule {
+    border-color: var(--nb-border) !important;
+  }
+  .card-back .fc-back-row,
+  #cardBackFace .fc-back-row {
+    border-bottom: 1px solid var(--nb-border);
+    border-radius: 4px;
+  }
+  .card-back .fc-back-row:last-child,
+  #cardBackFace .fc-back-row:last-child {
+    border-bottom: 0;
+  }
+  .card-back .fc-back-row:hover,
+  #cardBackFace .fc-back-row:hover {
+    background-color: var(--nb-surface) !important;
+  }
+
+  /* Deck toolbar buttons: flat chips, one active blue. */
+  .kanji-levels button,
+  .kanji-meta button,
+  .kanji-nav button,
+  .fc-actions button {
+    border-width: 1px !important;
+    border-radius: 6px;
+    box-shadow: none !important;
+    font-weight: 500;
+  }
+  .kanji-levels button.active {
+    background-color: var(--nb-blue) !important;
+    border-color: var(--nb-blue) !important;
+    color: #FFFFFF !important;
+  }
+
+  /* flashcard-deck cards */
+  .fc-grid {
+    max-width: 520px !important;
+  }
+  .fc-top {
+    flex-direction: row-reverse;
+  }
+  .fc-badge {
+    border: 1px solid var(--nb-border) !important;
+    border-radius: 4px;
+    background-color: var(--nb-surface) !important;
+    color: var(--nb-ink) !important;
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  @media (max-width: 640px) {
+    #cardStage,
+    .perspective-stage,
+    .kanji-stage,
+    .fc-card {
+      height: 300px !important;
+    }
+  }
+}

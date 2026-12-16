@@ -220,6 +220,7 @@
     }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
+  <link rel="stylesheet" href="data/flashcard-ui.css" />
 </head>
 <body class="min-h-[100dvh] flex flex-col select-none">
 
@@ -323,53 +324,51 @@
         <div id="flashcard" class="card-inner cursor-pointer">
 
           <!-- SISI DEPAN -->
-          <div id="cardFrontFace" class="card-face nb-card px-5 py-4 flex items-center justify-between relative overflow-hidden">
-            <!-- Lubang Ring Kiri Atas -->
-            <span class="w-5 h-5 rounded-full border-[1.5px] absolute top-3.5 left-3.5 inline-block" style="background-color: var(--nb-bg); border-color: var(--nb-border);"></span>
+          <div id="cardFrontFace" class="card-face nb-card px-5 pt-4 pb-9 flex flex-col items-center relative overflow-hidden">
+            <span id="cardFrontBadge" class="fc-level">Hiragana &middot; Dasar</span>
 
             <!-- Tombol Audio Pelafalan Huruf -->
-            <button id="speakBtn" type="button" aria-label="Dengar pelafalan huruf" class="nb-btn absolute top-3 right-3 w-9 h-9 flex items-center justify-center z-10" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);" title="Dengar suara huruf">
+            <button id="speakBtn" type="button" aria-label="Dengar pelafalan huruf" class="nb-btn absolute top-3 right-3 w-9 h-9 flex items-center justify-center z-10" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Dengar suara huruf">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
               </svg>
             </button>
 
-            <!-- Kolom Kiri: Aksara Super Besar -->
-            <div class="w-[44%] h-full flex items-center justify-center pt-2">
-              <span id="frontChar" class="font-jp font-black leading-none select-none transition-all duration-200" style="font-size: 6.4rem; color: var(--nb-ink);">
+            <!-- Aksara Super Besar -->
+            <div class="flex-1 w-full flex items-center justify-center pt-2">
+              <span id="frontChar" class="font-jp font-black leading-none select-none transition-all duration-200" style="font-size: 6.8rem; color: var(--nb-ink);">
                 あ
               </span>
             </div>
 
-            <!-- Kolom Kanan: 3 Contoh Kata Jepang -->
-            <div id="frontWordsList" class="w-[56%] pl-2 pr-5 flex flex-col justify-center gap-1.5 text-base sm:text-lg font-jp font-bold">
+            <!-- 3 Contoh Kata Jepang -->
+            <div id="frontWordsList" class="w-full grid grid-cols-3 gap-1 text-[11px] sm:text-xs font-jp font-bold">
               <!-- Diisi via JavaScript -->
             </div>
 
-            <span class="absolute bottom-2.5 right-4 text-xs font-mono font-bold" style="color: var(--nb-muted);">Tap balik</span>
+            <span class="fc-hint-bar">Ketuk kartu untuk balik</span>
           </div>
 
           <!-- SISI BELAKANG -->
-          <div id="cardBackFace" class="card-face card-back nb-card px-5 py-4 flex items-center justify-between relative overflow-hidden" style="background-color: #00182F; color: #FFFFFF;">
-            <!-- Lubang Ring Kanan Atas -->
-            <span class="w-5 h-5 rounded-full border-[1.5px] border-white bg-zinc-800 absolute top-3.5 right-3.5 inline-block"></span>
+          <div id="cardBackFace" class="card-face card-back nb-card px-5 pt-4 pb-9 flex flex-col items-center justify-center relative overflow-hidden">
+            <span id="cardBackBadge" class="fc-level">Hiragana</span>
 
-            <!-- Kolom Kiri: Romaji Besar -->
-            <div class="w-[34%] h-full flex flex-col items-center justify-center border-r border-zinc-700 pr-2">
-              <span id="backRomaji" class="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#FEF08A]">
+            <!-- Romaji Besar -->
+            <div class="flex flex-col items-center justify-center gap-1">
+              <span id="backRomaji" class="text-5xl sm:text-6xl font-extrabold uppercase tracking-tight fc-answer">
                 A
               </span>
-              <span id="backTypeLabel" class="mt-2 text-xs font-mono font-bold uppercase px-2 py-0.5 rounded border border-zinc-600 bg-zinc-800 text-zinc-200">
+              <span id="backTypeLabel" class="fc-meta text-xs font-mono font-bold uppercase px-2 py-0.5">
                 Dasar
               </span>
             </div>
 
-            <!-- Kolom Kanan: Daftar 3 Contoh Kata -->
-            <div id="backMeaningsList" class="w-[66%] pl-3 pr-4 flex flex-col justify-center gap-2 text-xs sm:text-sm">
+            <!-- Daftar 3 Contoh Kata -->
+            <div id="backMeaningsList" class="w-full mt-3 flex flex-col gap-1 text-xs sm:text-sm">
               <!-- Diisi via JavaScript -->
             </div>
 
-            <span class="absolute bottom-2.5 left-4 text-xs font-mono font-bold text-zinc-400">Tap depan</span>
+            <span class="fc-hint-bar">Ketuk untuk kembali ke depan</span>
           </div>
 
         </div>
