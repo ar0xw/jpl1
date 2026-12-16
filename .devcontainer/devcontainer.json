@@ -1,0 +1,17 @@
+{
+  "name": "jpl1",
+  // Situs statis + skrip Node (gen-hafalan-audio.mjs, butuh edge-tts dari pip).
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {}
+  },
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "jpl1 preview",
+      "onAutoForward": "openPreview"
+    }
+  },
+  // Server statis untuk pratinjau; berhenti sendiri saat tab terminal ditutup.
+  "postAttachCommand": "python3 -m http.server 8080"
+}
