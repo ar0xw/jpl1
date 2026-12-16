@@ -2078,6 +2078,33 @@
       text-transform: uppercase;
       color: #4A5B6E;
     }
+    .le-hidden-tabs { display: flex; gap: 4px; }
+    .le-hidden-tab {
+      flex: 1 1 0;
+      padding: 5px 8px;
+      border: 1px solid #D6DEE8;
+      border-radius: 6px;
+      background: #fff;
+      color: #4A5B6E;
+      font: 700 10.5px/1.2 'Geist', system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .le-hidden-tab[aria-selected="true"] {
+      background: #014A7C;
+      border-color: #014A7C;
+      color: #fff;
+    }
+    .le-hidden-search {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #C9DCF0;
+      border-radius: 6px;
+      background: #fff;
+      color: #00254A;
+      font: 500 11.5px/1.2 'Geist', system-ui, sans-serif;
+    }
+    .le-hidden-search:focus { outline: 2px solid #014A7C; outline-offset: 1px; }
+    .le-hidden-search[hidden] { display: none; }
     .le-hidden-list { display: grid; gap: 5px; }
     .le-hidden-item {
       display: flex;
@@ -2675,6 +2702,10 @@
     ui.resetMenu.addEventListener('click', resetMenu);
     ui.restoreMenu.addEventListener('click', restoreHiddenNav);
     ui.restorePage.addEventListener('click', restorePageHidden);
+    ui.hiddenTabs.forEach((tab) => {
+      tab.addEventListener('click', () => setHiddenTab(tab.dataset.hiddenTab));
+    });
+    ui.hiddenSearch.addEventListener('input', renderHiddenList);
     if (ui.measureBtn) {
       ui.measureBtn.setAttribute('aria-pressed', String(measureOn));
       ui.measureBtn.addEventListener('click', () => {
