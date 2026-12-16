@@ -362,7 +362,7 @@
     .note-pop-btn.danger { color: #B42318; }
     html.dark .note-pop-btn.danger { color: #FDA29B; }
 
-    .toast {
+    .note-toast {
       position: fixed;
       left: 50%;
       bottom: 20px;
@@ -379,7 +379,7 @@
       pointer-events: none;
       transition: opacity .18s ease, transform .18s ease;
     }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .note-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     @media (max-width: 639px) {
       .rules { min-width: 560px; }
@@ -388,7 +388,7 @@
       .vocab-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     }
     @media print {
-      .no-print, .note-pop, .my-note, .note-hint, .toast { display: none !important; }
+      .no-print, .note-pop, .my-note, .note-hint, .note-toast { display: none !important; }
       body { background: #fff; color: #000; padding-bottom: 0; }
       .nb-card, .pattern { box-shadow: none; break-inside: avoid; }
       .rules { min-width: 0; }
