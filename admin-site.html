@@ -725,6 +725,13 @@
       const data = await api(`/api/content?page=${SITE_PAGE}`);
       state.overrides = data.overrides || {};
       $('themeCss').value = state.overrides.theme ? state.overrides.theme.value : '';
+      if (!state.overrides.theme) {
+        markThemePreset('sekarang');
+        setStatus($('themePresetStatus'), 'Tema bawaan aktif.', 'ok');
+      } else {
+        markThemePreset('');
+        setStatus($('themePresetStatus'), 'Tema kustom tersimpan aktif.', 'ok');
+      }
       let tokens = null;
       try { tokens = JSON.parse((state.overrides['theme:tokens'] || {}).value || 'null'); } catch {}
       fillTokens(tokens);
@@ -746,6 +753,7 @@
       app.hidden = false;
       renderPageSelects();
       renderPresets();
+      renderThemePresets();
       try {
         await loadAssets();
       } catch (err) {
