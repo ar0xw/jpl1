@@ -813,6 +813,10 @@
     }
 
     /* Flashcard kanji */
+    body.kanji-mode #audioPlayer,
+    body.kanji-mode #apShow,
+    body.kanji-mode #readMarker { display: none !important; }
+
     .kanji-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -2048,6 +2052,7 @@
 
       function showDeck(key, scroll) {
         activeDeck = key;
+        document.body.classList.toggle('kanji-mode', key === 'kanji');
         stopAudio(true);
         Object.entries(panels).forEach(([k, el]) => {
           if (el) el.hidden = k !== key;
