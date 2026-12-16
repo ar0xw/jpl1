@@ -198,22 +198,33 @@ header.border-b {
   margin: 0 0 34px;
 }
 
-.app-hero__hello {
-  color: var(--ed-red);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  margin-bottom: 18px;
+.app-hero__copy {
+  display: flex;
+  flex-direction: column;
 }
 
-.app-hero__title {
+.app-hero__copy .app-hero__hello {
+  order: 0;
   color: var(--ed-ink);
+  font-family: var(--ed-serif);
   font-size: clamp(2.6rem, 5.4vw, 4.8rem);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.02em;
+  text-transform: none;
   margin-bottom: 18px;
+}
+
+.app-hero__title {
+  order: -1;
+  color: var(--ed-red);
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
 }
 
 .app-hero p {
@@ -321,14 +332,15 @@ html.dark .app-btn--primary:hover {
 
 .app-cards {
   counter-reset: ed-card;
-  gap: 0;
+  gap: 0 28px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
 .app-card {
   counter-increment: ed-card;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 4px 14px;
   padding: 22px 0 24px;
@@ -379,15 +391,7 @@ html.dark .app-btn--primary:hover {
 }
 
 .app-card__arrow {
-  grid-column: 2;
-  grid-row: 2 / span 2;
-  align-self: center;
-  color: var(--ed-red);
-}
-
-.app-card:hover .app-card__arrow {
-  color: var(--ed-red);
-  transform: translateX(3px);
+  display: none;
 }
 
 /* Navigasi bawah / tab: garis, bukan pil penuh. */
