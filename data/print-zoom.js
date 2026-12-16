@@ -20,11 +20,11 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .pz-control{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#18181b;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.28);font-family:Archivo,system-ui,sans-serif}
+    .pz-control{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#FFFFFF;color:#00254A;border:1px solid #D6DEE8;box-shadow:0 8px 22px rgba(0, 37, 74, .16);font-family:Geist,system-ui,sans-serif}
     .pz-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
-    .pz-btn:hover,.pz-btn:focus-visible{background:rgba(255,255,255,.16);outline:none}
+    .pz-btn:hover,.pz-btn:focus-visible{background:#F2F4F5;outline:none}
     .pz-btn:disabled{opacity:.35;cursor:default}
-    .pz-value{min-width:44px;padding:0 2px;border:0;background:transparent;color:inherit;font:800 12px/1 Archivo,system-ui,sans-serif;cursor:pointer}
+    .pz-value{min-width:44px;padding:0 2px;border:0;background:transparent;color:inherit;font:700 12px/1 'Geist Mono',monospace;cursor:pointer}
     .pz-value:hover{text-decoration:underline}
     @media print{.pz-control{display:none !important}[data-pz-applied]{zoom:1 !important}}
   `;
