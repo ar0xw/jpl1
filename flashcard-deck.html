@@ -702,7 +702,7 @@
               <span class="fc-kana ${kanaClass(v.kana)}">${esc(v.kana)}</span>
               ${kanji}
             </div>
-            <div class="fc-hint">ketuk untuk arti &amp; konjugasi &#8635;</div>`;
+            <div class="fc-hint">Ketuk kartu untuk balik</div>`;
         }
         if (meta.kind === 'nouns') {
           return `
@@ -714,7 +714,7 @@
             <div class="fc-jp">
               <span class="fc-kana ${kanaClass(v.kana)}">${esc(v.kana)}</span>
             </div>
-            <div class="fc-hint">ketuk untuk arti &#8635;</div>`;
+            <div class="fc-hint">Ketuk kartu untuk balik</div>`;
         }
         const map = { 'na-adj': '（な）', 'no-adj': '（の）' };
         const suffix = map[v.type] || '';
@@ -727,7 +727,7 @@
           <div class="fc-jp">
             <span class="fc-kana ${kanaClass(v.kana + suffix)}">${esc(v.kana)}${esc(suffix)}</span>
           </div>
-          <div class="fc-hint">ketuk untuk arti &amp; contoh &#8635;</div>`;
+          <div class="fc-hint">Ketuk kartu untuk balik</div>`;
       }
 
       function backHtml(v, meta) {
@@ -742,7 +742,8 @@
               <div class="fc-row"><span>Sopan (&plusmn;)</span><b>${esc(c.masu)} / ${esc(c.masen)}</b></div>
               <div class="fc-row"><span>Te / Ta</span><b>${esc(c.te)} / ${esc(c.ta)}</b></div>
               <div class="fc-row"><span>Negatif (&plusmn;)</span><b>${esc(c.nai)} / ${esc(c.nakatta)}</b></div>
-            </div>`;
+            </div>
+            <span class="fc-hint">Ketuk untuk kembali ke depan</span>`;
         }
         if (meta.kind === 'nouns') {
           const kat = v.type === 'phrase' ? 'Ungkapan' : 'Kata Benda';
@@ -752,7 +753,8 @@
               <span class="fc-badge">${esc(FLASHCARD_NOUN_CATEGORIES[v.num] || 'Kata Benda')}</span>
             </div>
             <div class="fc-meaning ${v.indonesian.length > 20 ? 'long' : ''}">${esc(v.indonesian)}</div>
-            <div class="fc-subkana">${esc(v.kana)}</div>`;
+            <div class="fc-subkana">${esc(v.kana)}</div>
+            <span class="fc-hint">Ketuk untuk kembali ke depan</span>`;
         }
         const map = { 'i-adj': 'Kata Sifat-い', 'na-adj': 'Kata Sifat-な', 'no-adj': 'Kata Sifat-の', phrase: 'Kata Sifat-い' };
         const example = v.example_kana || v.example || '';
@@ -763,7 +765,8 @@
           </div>
           <div class="fc-meaning ${v.indonesian.length > 20 ? 'long' : ''}">${esc(v.indonesian)}</div>
           <div class="fc-example-label">CONTOH FRASA</div>
-          <div class="fc-example">${esc(example)}</div>`;
+          <div class="fc-example">${esc(example)}</div>
+          <span class="fc-hint">Ketuk untuk kembali ke depan</span>`;
       }
 
       function render() {

@@ -126,6 +126,18 @@
   .fc-grid {
     max-width: 520px !important;
   }
+  .fc-face {
+    padding-bottom: 38px !important;
+  }
+  .fc-media {
+    height: 128px !important;
+  }
+  .fc-bottom-nav,
+  .fc-toolbar {
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
   .fc-top {
     flex-direction: row-reverse;
   }
