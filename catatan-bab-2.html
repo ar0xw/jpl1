@@ -433,6 +433,7 @@
     }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
+  <link rel="stylesheet" href="data/catatan-notes.css" />
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -492,6 +493,10 @@
         <a href="tekisuto.html?bab=2" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Kosakata Bab 2</a>
         <a href="hafalan-4-lembar.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Hafalan 4 Lembar</a>
         <button type="button" onclick="window.print()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak catatan</button>
+      </div>
+      <div class="note-hint" data-le-skip>
+        <span aria-hidden="true">✎</span>
+        <span><b>Catatan pribadi:</b> klik kanan pada bagian pembahasan mana pun untuk menambah catatan. Catatan tersimpan di browser ini.</span>
       </div>
     </section>
 
@@ -1521,6 +1526,7 @@
       document.querySelectorAll('details.qa').forEach((d) => d.open = true);
     });
   </script>
+  <script src="data/pembahasan-notes.js" defer></script>
   <script src="data/site-runtime.js" defer></script>
   <script src="data/live-edit.js" defer></script>
   <script src="data/page-track.js" defer></script>
