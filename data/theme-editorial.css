@@ -173,6 +173,14 @@ header.border-b {
   font-weight: 500;
 }
 
+header .text-base.font-extrabold,
+header .text-lg.font-extrabold,
+header .text-xl.font-extrabold {
+  font-family: var(--ed-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
 .app-brand p {
   color: var(--ed-muted);
   letter-spacing: .04em;
