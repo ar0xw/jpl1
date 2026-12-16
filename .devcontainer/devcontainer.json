@@ -13,5 +13,7 @@
     }
   },
   // Server statis untuk pratinjau; berhenti sendiri saat tab terminal ditutup.
-  "postAttachCommand": "python3 -m http.server 8080"
+  "postAttachCommand": "python3 -m http.server 8080",
+  // OpenCode lewat npm supaya langsung ada di PATH tanpa atur ulang.
+  "postCreateCommand": "npm install -g @opencode/cli"
 }
