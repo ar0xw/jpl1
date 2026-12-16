@@ -627,6 +627,49 @@ th {
   .deck-panel {
     padding: 15px;
   }
+  .deck-status {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 3px;
+  }
+  .deck-status .status-text {
+    font-family: "Geist", "Noto Sans JP", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ed-muted);
+  }
+  .deck-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+  .deck-actions > button {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  .deck-actions .sheet-tools {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+  .deck-actions .sheet-play {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 3px;
+    box-shadow: none;
+  }
   .deck-panel .sheet table {
     font-size: calc(15.5px * var(--hf-zoom, 1));
   }

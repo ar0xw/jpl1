@@ -587,9 +587,9 @@ body.app .le-fab {
   flex-direction: column;
   width: min(420px, 100%);
   height: min(680px, 100%);
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--nb-border, var(--app-border));
   border-radius: 16px;
-  background: var(--app-surface);
+  background: var(--nb-surface, var(--app-surface));
   box-shadow: 0 24px 60px rgba(0, 37, 74, 0.28);
   overflow: hidden;
   opacity: 0;
@@ -608,8 +608,8 @@ body.app .le-fab {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px 10px 16px;
-  border-bottom: 1px solid var(--app-border);
-  background: var(--app-surface);
+  border-bottom: 1px solid var(--nb-border, var(--app-border));
+  background: var(--nb-surface, var(--app-surface));
   flex: none;
 }
 
@@ -617,7 +617,7 @@ body.app .le-fab {
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--app-ink);
+  color: var(--nb-ink, var(--app-ink));
 }
 
 .pfp__close {
