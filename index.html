@@ -34,7 +34,7 @@
         <svg class="app-theme__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         <svg class="app-theme__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
       </button>
-      <a class="app-user" id="appUser" href="profile.html" aria-label="Profil dan progres" title="Profil">
+      <a class="app-user" id="appUser" href="profile.html" data-profile-panel aria-label="Profil dan progres" title="Profil">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0"/></svg>
       </a>
     </div>
@@ -65,7 +65,7 @@
               <b id="homeRounds">0</b>
               <span>putaran hafalan</span>
             </div>
-            <a class="app-focus__profile" href="profile.html">Profil &amp; akun <span aria-hidden="true">→</span></a>
+            <a class="app-focus__profile" href="profile.html" data-profile-panel>Profil &amp; akun <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <p class="app-focus__hint" id="homeFocusHint">Selesaikan tugas timeline hari ini.</p>
@@ -216,6 +216,7 @@
   var ringEl = document.getElementById('homeRing');
   var hintEl = document.getElementById('homeFocusHint');
   var ctaEl = document.getElementById('homeFocusCta');
+  var avatarIcon = avatar ? avatar.innerHTML : '';
 
   // Jumlah tugas timeline; sama dengan total tugas di roadmap.html (DAYS.tasks).
   // shortcut: angka tetap 28, samakan bila daftar tugas di roadmap.html berubah.
