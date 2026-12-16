@@ -293,7 +293,6 @@
     <a class="btn" href="index.html">Kembali ke beranda</a>
   </section>
 
-  <script src="data/theme-presets.js"></script>
   <script src="data/nihongo-auth.js"></script>
   <script>
   (() => {
@@ -608,7 +607,10 @@
       });
     }
 
-    const THEME_PRESETS = window.THEME_PRESETS || [];
+    const THEME_PRESETS = [
+      { id: 'sekarang', label: 'Tema sekarang', hint: 'Putih · navy · biru JPF (bawaan)', art: 'current', css: '' },
+      { id: 'editorial', label: 'Editorial Kertas', hint: 'Krem · serif · garis tipis · aksen merah', art: 'editorial', cssUrl: 'data/theme-editorial.css' },
+    ];
     let activeThemePreset = '';
 
     function themePresetArt(preset) {
