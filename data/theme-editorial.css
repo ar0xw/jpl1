@@ -5,6 +5,8 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 
+@media screen {
+
 :root {
   --ed-paper: #F7F4ED;
   --ed-paper-2: #EFE9DD;
@@ -518,4 +520,5 @@ th {
   .app-focus {
     padding: 20px;
   }
+}
 }

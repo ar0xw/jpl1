@@ -164,12 +164,10 @@
     'zIndex',
     'position',
   ];
-  // Properti tata letak disimpan per ukuran layar (desktop/HP), supaya
-  // penyesuaian di desktop tidak merusak susunan di HP. Properti warna dan
-  // huruf tetap berlaku di semua layar.
+  // Hanya properti tata letak struktural yang disimpan per ukuran layar.
+  // Teks, warna, ukuran huruf, dan perataan berlaku di semua layar supaya
+  // perubahan desktop ikut terlihat di HP tanpa memaksa susunan desktop.
   const LAYOUT_PROPS = new Set([
-    'fontSize',
-    'textAlign',
     'translate',
     'width',
     'height',
@@ -324,7 +322,7 @@
       Object.entries(baseline).forEach(([prop, value]) => {
         (LAYOUT_PROPS.has(prop) ? layoutBase : visualBase)[prop] = value;
       });
-      // Warna, huruf, dan garis berlaku di semua layar.
+      // Warna, huruf, ukuran huruf, dan perataan berlaku di semua layar.
       if (stableJSON(visual) !== stableJSON(visualBase)) {
         out[baseKey] = { kind: 'style', value: stableJSON(visual) };
       }
@@ -2401,7 +2399,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel dan batalkan perubahan" title="Tutup panel dan batalkan perubahan">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks atau gambar untuk mengubah. Shift/Ctrl+klik untuk pilih beberapa. Tarik header untuk memindah panel; tombol &minus; menciutkannya.</p>
+        <p class="le-hint">Klik teks atau gambar untuk mengubah. Shift/Ctrl+klik untuk pilih beberapa. Ukuran huruf dan warna ikut ke HP; lebar, padding, dan posisi tetap per layar.</p>
         <div class="le-measure-row">
           <button type="button" class="le-measure-btn" aria-pressed="true">Panduan jarak</button>
           <span class="le-measure-read" aria-live="polite"><span class="le-mr-left">kiri —</span> · <span class="le-mr-right">kanan —</span></span>
