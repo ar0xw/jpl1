@@ -1,0 +1,512 @@
+/* ==========================================================================
+   Tema "Editorial Kertas" — krem, serif, garis tipis, aksen merah.
+   Dimuat lewat panel admin (CSS lanjutan), setelah stylesheet halaman.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+:root {
+  --ed-paper: #F7F4ED;
+  --ed-paper-2: #EFE9DD;
+  --ed-card: #F2ECDF;
+  --ed-ink: #1F1C18;
+  --ed-muted: #6E685D;
+  --ed-line: #DDD5C6;
+  --ed-red: #A23A2C;
+  --ed-slate: #2B3742;
+  --ed-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
+
+  --app-bg: var(--ed-paper);
+  --app-bg-2: var(--ed-paper-2);
+  --app-navy: transparent;
+  --app-navy-soft: transparent;
+  --app-surface: transparent;
+  --app-surface-2: var(--ed-card);
+  --app-soft: var(--ed-card);
+  --app-ink: var(--ed-ink);
+  --app-muted: var(--ed-muted);
+  --app-border: var(--ed-line);
+  --app-accent: var(--ed-red);
+  --app-accent-2: var(--ed-red);
+  --app-accent-ink: #FFFFFF;
+  --app-danger: #8A2A20;
+  --app-font: "Geist", "Noto Sans JP", system-ui, sans-serif;
+  --app-jp: "Noto Sans JP", "Geist", system-ui, sans-serif;
+
+  --nb-bg: var(--ed-paper);
+  --nb-surface: #FBF8F1;
+  --nb-surface-alt: var(--ed-card);
+  --nb-ink: var(--ed-ink);
+  --nb-muted: var(--ed-muted);
+  --nb-border: var(--ed-line);
+  --nb-shadow: transparent;
+  --nb-blue: var(--ed-slate);
+  --nb-blue-soft: var(--ed-card);
+  --nb-blue-ink: var(--ed-ink);
+  --nb-accent-text: var(--ed-red);
+  --nb-yellow: var(--ed-slate);
+  --nb-yellow-soft: var(--ed-card);
+  --nb-yellow-ink: #FFFFFF;
+  --nb-mint: var(--ed-card);
+  --nb-mint-ink: var(--ed-ink);
+  --nb-lilac: var(--ed-card);
+  --nb-lilac-ink: var(--ed-ink);
+  --nb-coral: var(--ed-card);
+  --nb-coral-ink: var(--ed-ink);
+  --nb-row-alt: var(--ed-paper-2);
+
+  --p-bg: var(--ed-paper);
+  --p-surface: #FBF8F1;
+  --p-card: var(--ed-card);
+  --p-ink: var(--ed-ink);
+  --p-muted: var(--ed-muted);
+  --p-border: var(--ed-line);
+  --p-accent: var(--ed-red);
+  --p-action: var(--ed-slate);
+  --p-action-ink: #FFFFFF;
+  --font-display: var(--ed-serif);
+  --font-text: "Geist", "Noto Sans JP", system-ui, sans-serif;
+}
+
+html.dark {
+  --ed-paper: #171410;
+  --ed-paper-2: #211D18;
+  --ed-card: #27221C;
+  --ed-ink: #F2EBDD;
+  --ed-muted: #B4AA9A;
+  --ed-line: #3D362E;
+  --ed-red: #D07A66;
+  --ed-slate: #D9C9B3;
+
+  --app-bg: var(--ed-paper);
+  --app-bg-2: var(--ed-paper-2);
+  --app-surface: transparent;
+  --app-surface-2: var(--ed-card);
+  --app-soft: var(--ed-card);
+  --app-ink: var(--ed-ink);
+  --app-muted: var(--ed-muted);
+  --app-border: var(--ed-line);
+  --app-accent: var(--ed-red);
+  --app-accent-2: var(--ed-red);
+
+  --nb-bg: var(--ed-paper);
+  --nb-surface: var(--ed-paper-2);
+  --nb-surface-alt: var(--ed-card);
+  --nb-ink: var(--ed-ink);
+  --nb-muted: var(--ed-muted);
+  --nb-border: var(--ed-line);
+  --nb-blue: var(--ed-slate);
+  --nb-blue-soft: var(--ed-card);
+  --nb-blue-ink: var(--ed-ink);
+  --nb-accent-text: var(--ed-red);
+  --nb-yellow: var(--ed-slate);
+  --nb-yellow-soft: var(--ed-card);
+  --nb-yellow-ink: var(--ed-paper);
+  --nb-mint: var(--ed-card);
+  --nb-mint-ink: var(--ed-ink);
+  --nb-lilac: var(--ed-card);
+  --nb-lilac-ink: var(--ed-ink);
+  --nb-coral: var(--ed-card);
+  --nb-coral-ink: var(--ed-ink);
+  --nb-row-alt: var(--ed-paper-2);
+
+  --p-bg: var(--ed-paper);
+  --p-surface: var(--ed-paper-2);
+  --p-card: var(--ed-card);
+  --p-ink: var(--ed-ink);
+  --p-muted: var(--ed-muted);
+  --p-border: var(--ed-line);
+  --p-accent: var(--ed-red);
+  --p-action: var(--ed-slate);
+  --p-action-ink: var(--ed-paper);
+}
+
+/* Tipografi ------------------------------------------------------------- */
+body,
+body.app {
+  background-color: var(--ed-paper) !important;
+  color: var(--ed-ink);
+  font-family: "Geist", "Noto Sans JP", system-ui, sans-serif;
+}
+
+h1, h2, h3,
+.app-brand h1,
+.app-hero__title,
+.app-section h2,
+.app-card h3,
+.nb-card h1,
+.nb-card h2,
+.hero h1 {
+  font-family: var(--ed-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.font-jp,
+[lang="ja"],
+.font-jp * {
+  font-family: "Noto Sans JP", "Geist", system-ui, sans-serif !important;
+}
+
+.app-hero__hello,
+.app-focus__kicker,
+.nb-kbd,
+.font-mono,
+code, pre, kbd, samp {
+  font-family: "Geist Mono", ui-monospace, monospace !important;
+}
+
+/* Masthead jadi kertas, bukan pita navy. */
+.app-top,
+header.border-b-2,
+header.border-b {
+  background: transparent !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--ed-line) !important;
+  box-shadow: none !important;
+}
+
+.app-brand h1 {
+  color: var(--ed-ink);
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.app-brand p {
+  color: var(--ed-muted);
+  letter-spacing: .04em;
+}
+
+.app-user,
+.app-theme {
+  border: 1px solid var(--ed-line);
+  background: transparent;
+  color: var(--ed-ink);
+}
+
+.app-user:hover,
+.app-theme:hover {
+  background: var(--ed-card);
+}
+
+/* Hero editorial -------------------------------------------------------- */
+.app-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 44px 0 38px;
+  margin: 0 0 34px;
+}
+
+.app-hero__hello {
+  color: var(--ed-red);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.app-hero__title {
+  color: var(--ed-ink);
+  font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+.app-hero p {
+  color: var(--ed-muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+  max-width: 54ch;
+}
+
+.app-hero__note {
+  color: var(--ed-muted) !important;
+  font-family: "Geist Mono", monospace;
+  font-size: 10.5px !important;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.app-actions {
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.app-btn,
+.nb-btn {
+  border: 1px solid var(--ed-line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ed-ink);
+  box-shadow: none;
+  font-weight: 500;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.app-btn:hover,
+.nb-btn:hover {
+  background: var(--ed-card);
+  border-color: var(--ed-muted);
+  box-shadow: none;
+  transform: none;
+  filter: none;
+}
+
+.app-btn--primary {
+  background: var(--ed-slate);
+  border-color: var(--ed-slate);
+  color: var(--ed-paper);
+}
+
+.app-btn--primary:hover {
+  background: var(--ed-ink);
+  border-color: var(--ed-ink);
+  color: var(--ed-paper);
+}
+
+html.dark .app-btn--primary,
+html.dark .app-btn--primary:hover {
+  color: var(--ed-paper);
+}
+
+/* Panel fokus: kartu kertas tipis. */
+.app-focus {
+  background: var(--ed-card);
+  border: 1px solid var(--ed-line);
+  border-radius: 2px;
+  padding: 26px;
+  gap: 18px;
+}
+
+.app-focus__kicker {
+  color: var(--ed-red);
+  font-size: 10px;
+  letter-spacing: .14em;
+}
+
+.app-ring {
+  background: conic-gradient(var(--ed-slate) var(--p), rgba(110, 104, 93, .18) 0);
+}
+
+.app-ring::after {
+  background: var(--ed-card);
+}
+
+.app-focus__stat b,
+.app-focus__profile {
+  color: var(--ed-ink);
+}
+
+.app-focus__stat span,
+.app-focus__hint {
+  color: var(--ed-muted);
+}
+
+/* Section + kartu bernomor --------------------------------------------- */
+.app-section {
+  border-top: 1px solid var(--ed-line);
+  padding-top: 26px;
+  margin-bottom: 34px;
+}
+
+.app-section h2 {
+  color: var(--ed-ink);
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  margin-bottom: 18px;
+}
+
+.app-cards {
+  counter-reset: ed-card;
+  gap: 0;
+}
+
+.app-card {
+  counter-increment: ed-card;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 14px;
+  padding: 22px 0 24px;
+  border: 0;
+  border-top: 1px solid var(--ed-line);
+  border-radius: 0;
+  background: transparent;
+  border-radius: 0 !important;
+}
+
+.app-card::before {
+  content: counter(ed-card, decimal-leading-zero);
+  grid-column: 1 / -1;
+  color: var(--ed-red);
+  font-family: "Geist Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  margin-bottom: 8px;
+}
+
+.app-card:hover {
+  background: transparent;
+  border-color: var(--ed-muted);
+  transform: none;
+  box-shadow: none;
+}
+
+.app-card__icon {
+  display: none;
+}
+
+.app-card__body {
+  grid-column: 1;
+}
+
+.app-card h3 {
+  color: var(--ed-ink);
+  font-size: 23px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.app-card p {
+  color: var(--ed-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.app-card__arrow {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: center;
+  color: var(--ed-red);
+}
+
+.app-card:hover .app-card__arrow {
+  color: var(--ed-red);
+  transform: translateX(3px);
+}
+
+/* Navigasi bawah / tab: garis, bukan pil penuh. */
+.app-nav {
+  background: transparent;
+  border-color: var(--ed-line);
+  border-radius: 2px;
+}
+
+.app-nav__item {
+  border-radius: 0;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.app-nav__item.is-active,
+body.app--timeline .app-nav__item.is-active {
+  background: var(--ed-slate);
+  border-color: var(--ed-slate);
+  color: var(--ed-paper);
+}
+
+/* Kartu umum di halaman washi. */
+.nb-card,
+.nb-card-sm {
+  background: var(--nb-surface);
+  border: 1px solid var(--ed-line);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.nb-card:hover,
+.nb-card-sm:hover {
+  box-shadow: none;
+  transform: none;
+  border-color: var(--ed-line);
+}
+
+/* Timeline / roadmap. */
+.hero,
+.tl-card,
+.tl-item,
+.box {
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  background: var(--nb-surface);
+}
+
+.hero {
+  background: var(--ed-card) !important;
+}
+
+.tl-phase,
+.tl-daytag,
+.tl-num,
+.tl-today-badge,
+.chip {
+  border-radius: 2px;
+}
+
+.tl-phase-pill,
+.tl-link,
+.text-red-600,
+.text-red-400 {
+  color: var(--ed-red) !important;
+}
+
+.tl-line,
+.tl-line-fill {
+  border-color: var(--ed-line);
+}
+
+/* Flashcard: tetap kertas, badge dan garis ikut tema. */
+.fc-level,
+.kanji-level,
+.fc-badge {
+  border-radius: 2px !important;
+  background: var(--nb-surface) !important;
+}
+
+.card-back,
+#cardBackFace,
+.kanji-back,
+.fc-back {
+  background-color: var(--ed-card) !important;
+}
+
+/* Form dan tabel. */
+input, textarea, select {
+  border-radius: 3px !important;
+  background: var(--ed-paper);
+  border-color: var(--ed-line);
+}
+
+th {
+  font-family: "Geist Mono", monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  color: var(--ed-muted);
+}
+
+/* Aksen garis merah di judul kecil. */
+.app-section h2::after,
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin-top: 10px;
+  background: var(--ed-red);
+}
+
+@media (max-width: 899px) {
+  .app-hero {
+    padding: 28px 0 26px;
+  }
+  .app-focus {
+    padding: 20px;
+  }
+}
