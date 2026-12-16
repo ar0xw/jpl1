@@ -5,7 +5,7 @@
 // Butuh `edge-tts` di PATH (atau set EDGE_TTS=/path/ke/edge-tts).
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -47,6 +47,20 @@ const add = (lang, raw) => {
 mkdirSync(outDir, { recursive: true });
 const voiceFor = (lang) => (lang === 'ja' ? 'ja-JP-NanamiNeural' : 'id-ID-GadisNeural');
 
+// edge-tts menambahkan jeda hening di awal/akhir klip (bisa >1 detik).
+// Potong supaya pergantian kata tidak terasa lambat.
+function trimSilence(file) {
+  return new Promise((resolve) => {
+    const tmp = file.replace(/\.mp3$/, '.trim.mp3');
+    const filter = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,'
+      + 'areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse';
+    execFile('ffmpeg', ['-v', 'error', '-y', '-i', file, '-af', filter, '-c:a', 'libmp3lame', '-q:a', '4', tmp], { timeout: 60000 }, (err) => {
+      if (err) { resolve(false); return; }
+      try { renameSync(tmp, file); resolve(true); } catch { resolve(false); }
+    });
+  });
+}
+
 function run(job) {
   return new Promise((resolve) => {
     const target = path.join(outDir, job.file);
@@ -54,8 +68,8 @@ function run(job) {
     let tries = 0;
     const attempt = () => {
       tries += 1;
-      execFile(ttsBin, ['--voice', voiceFor(job.lang), '--text', job.text, '--write-media', target], { timeout: 60000 }, (err) => {
-        if (!err) { resolve(true); return; }
+      execFile(ttsBin, ['--voice', voiceFor(job.lang), '--text', job.text, '--write-media', target], { timeout: 60000 }, async (err) => {
+        if (!err) { await trimSilence(target); resolve(true); return; }
         if (tries < 3) { attempt(); return; }
         console.warn('gagal', job.lang, job.text);
         resolve(false);
