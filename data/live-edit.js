@@ -131,6 +131,7 @@
   let textLockHinted = false;
   let selectedEl = null;
   let measureOn = true;
+  let hiddenTab = 'list';
   try {
     if (localStorage.getItem('nihongo_le_measure_v1') === '0') measureOn = false;
   } catch (e) {}
@@ -663,9 +664,19 @@
     ui.hiddenBox.hidden = !count;
     if (ui.hiddenCount) ui.hiddenCount.textContent = String(count);
     if (ui.emptyCount) ui.emptyCount.textContent = String(count);
+    if (ui.hiddenTabs) {
+      ui.hiddenTabs.forEach((tab) => {
+        tab.setAttribute('aria-selected', String(tab.dataset.hiddenTab === hiddenTab));
+      });
+    }
+    if (ui.hiddenSearch) ui.hiddenSearch.hidden = hiddenTab !== 'search';
     if (ui.hiddenList) {
+      const query = hiddenTab === 'search' ? (ui.hiddenSearch?.value || '').trim().toLowerCase() : '';
+      const matches = query
+        ? els.filter((el) => `${hiddenLabel(el)} ${el.dataset.leKey || ''} ${el.tagName}`.toLowerCase().includes(query))
+        : els;
       ui.hiddenList.replaceChildren();
-      els.slice(0, 30).forEach((el) => {
+      matches.slice(0, 30).forEach((el) => {
         const row = document.createElement('div');
         row.className = 'le-hidden-item';
         const label = document.createElement('span');
@@ -678,11 +689,16 @@
         row.append(label, btn);
         ui.hiddenList.appendChild(row);
       });
-      if (els.length > 30) {
+      if (matches.length > 30) {
         const more = document.createElement('p');
         more.className = 'le-hidden-more';
-        more.textContent = `+${els.length - 30} elemen lain`;
+        more.textContent = `+${matches.length - 30} elemen lain`;
         ui.hiddenList.appendChild(more);
+      } else if (query && !matches.length) {
+        const empty = document.createElement('p');
+        empty.className = 'le-hidden-more';
+        empty.textContent = 'Tidak ada elemen yang cocok.';
+        ui.hiddenList.appendChild(empty);
       }
     }
     if (ui.empty) {
@@ -690,6 +706,12 @@
       const isEmpty = editing && count > 0 && !(main.innerText || '').trim();
       ui.empty.hidden = !isEmpty;
     }
+  }
+
+  function setHiddenTab(tab) {
+    hiddenTab = tab === 'search' ? 'search' : 'list';
+    renderHiddenList();
+    if (hiddenTab === 'search' && ui && ui.hiddenSearch) ui.hiddenSearch.focus();
   }
 
   function showHiddenElement(el) {
@@ -2409,6 +2431,11 @@
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
         <div class="le-hidden-box" hidden>
           <p class="le-hidden-title">Disembunyikan di halaman ini (<span class="le-hidden-count">0</span>)</p>
+          <div class="le-hidden-tabs" role="tablist" aria-label="Daftar elemen tersembunyi">
+            <button type="button" role="tab" class="le-hidden-tab" data-hidden-tab="list" aria-selected="true">Daftar</button>
+            <button type="button" role="tab" class="le-hidden-tab" data-hidden-tab="search" aria-selected="false">Cari</button>
+          </div>
+          <input type="search" class="le-hidden-search" placeholder="Cari nama elemen…" aria-label="Cari elemen tersembunyi" hidden />
           <div class="le-hidden-list"></div>
         </div>
         <div class="le-selected" hidden><span class="le-tag"></span><code class="le-key"></code></div>
@@ -2604,6 +2631,8 @@
       restoreMenu: panel.querySelector('.le-restore-menu'),
       restorePage: panel.querySelector('.le-restore-page'),
       hiddenBox: panel.querySelector('.le-hidden-box'),
+      hiddenTabs: panel.querySelectorAll('.le-hidden-tab'),
+      hiddenSearch: panel.querySelector('.le-hidden-search'),
       hiddenList: panel.querySelector('.le-hidden-list'),
       hiddenCount: panel.querySelector('.le-hidden-count'),
       empty: emptyEl,
