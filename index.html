@@ -42,14 +42,35 @@
 
   <main>
     <section class="app-hero" aria-labelledby="homeHello" data-enter>
-      <p class="app-hero__hello" id="homeHello">Halo!</p>
-      <h2 class="app-hero__title" id="homeTitle">JFT-Basic</h2>
-      <p>Bahasa Jepang untuk hidup dan kerja sehari-hari.</p>
-      <p class="app-hero__note">Rencana 9 hari · hafalan 4 lembar</p>
-      <div class="app-actions">
-        <a class="app-btn app-btn--primary" href="hafalan-4-lembar.html">Mulai hafalan</a>
-        <a class="app-btn" href="roadmap.html">Lihat timeline</a>
+      <div class="app-hero__copy">
+        <p class="app-hero__hello" id="homeHello">Halo!</p>
+        <h2 class="app-hero__title" id="homeTitle">JFT-Basic</h2>
+        <p>Bahasa Jepang untuk hidup dan kerja sehari-hari.</p>
+        <p class="app-hero__note">Rencana 9 hari · hafalan 4 lembar</p>
+        <div class="app-actions">
+          <a class="app-btn app-btn--primary" href="hafalan-4-lembar.html">Mulai hafalan</a>
+          <a class="app-btn" href="roadmap.html">Lihat timeline</a>
+        </div>
       </div>
+
+      <aside class="app-focus" aria-labelledby="homeFocusTitle">
+        <p class="app-focus__kicker" id="homeFocusTitle">Fokus hari ini</p>
+        <div class="app-focus__row">
+          <div class="app-ring" id="homeRing" style="--p:0%">
+            <b id="homeTasks">0/28</b>
+            <span>tugas</span>
+          </div>
+          <div class="app-focus__stats">
+            <div class="app-focus__stat">
+              <b id="homeRounds">0</b>
+              <span>putaran hafalan</span>
+            </div>
+            <a class="app-focus__profile" href="profile.html">Profil &amp; akun <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <p class="app-focus__hint" id="homeFocusHint">Selesaikan tugas timeline hari ini.</p>
+        <a class="app-btn app-btn--primary" id="homeFocusCta" href="roadmap.html">Lanjut timeline</a>
+      </aside>
     </section>
 
     <section class="app-section" aria-labelledby="lanjutTitle">
@@ -161,23 +182,6 @@
       </div>
     </section>
 
-    <section class="app-section" aria-labelledby="progresTitle">
-      <h2 id="progresTitle">Progres kamu</h2>
-      <div class="app-stats">
-        <div class="app-stat">
-          <b id="homeRounds">0</b>
-          <span>Putaran hafalan</span>
-        </div>
-        <div class="app-stat">
-          <b id="homeTasks">0 / 28</b>
-          <span>Tugas timeline</span>
-        </div>
-        <a class="app-stat app-stat--link" href="profile.html">
-          <b>Profil <span aria-hidden="true">→</span></b>
-          <span>Akun, tema, dan keluar</span>
-        </a>
-      </div>
-    </section>
   </main>
 </div>
 
@@ -209,6 +213,9 @@
   var avatar = document.getElementById('appUser');
   var roundsEl = document.getElementById('homeRounds');
   var tasksEl = document.getElementById('homeTasks');
+  var ringEl = document.getElementById('homeRing');
+  var hintEl = document.getElementById('homeFocusHint');
+  var ctaEl = document.getElementById('homeFocusCta');
 
   // Jumlah tugas timeline; sama dengan total tugas di roadmap.html (DAYS.tasks).
   // shortcut: angka tetap 28, samakan bila daftar tugas di roadmap.html berubah.
@@ -235,7 +242,18 @@
     var done = state && state.done && typeof state.done === 'object' ? state.done : {};
     var count = Object.keys(done).filter(function (id) { return done[id]; }).length;
     if (count > TIMELINE_TOTAL) count = TIMELINE_TOTAL;
-    tasksEl.textContent = count + ' / ' + TIMELINE_TOTAL;
+    tasksEl.textContent = count + '/' + TIMELINE_TOTAL;
+    if (ringEl) {
+      ringEl.style.setProperty('--p', Math.round((count / TIMELINE_TOTAL) * 100) + '%');
+    }
+    if (hintEl && ctaEl) {
+      var doneAll = count >= TIMELINE_TOTAL;
+      hintEl.textContent = doneAll
+        ? 'Timeline selesai. Lanjut hafalan kotoba.'
+        : 'Selesaikan tugas timeline hari ini.';
+      ctaEl.textContent = doneAll ? 'Hafalan Kotoba' : 'Lanjut timeline';
+      ctaEl.href = doneAll ? 'hafalan-4-lembar.html?deck=kotoba' : 'roadmap.html';
+    }
   }
 
   renderStats(null);
