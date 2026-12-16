@@ -130,6 +130,10 @@
   let editStats = { text: 0, img: 0 };
   let textLockHinted = false;
   let selectedEl = null;
+  let measureOn = true;
+  try {
+    if (localStorage.getItem('nihongo_le_measure_v1') === '0') measureOn = false;
+  } catch (e) {}
   const selectedEls = new Set();
   let ui = null;
   let adminUser = null;
@@ -2333,6 +2337,7 @@
       </div>
       <div class="le-body">
         <p class="le-hint">Klik teks atau gambar untuk mengubah. Shift/Ctrl+klik untuk pilih beberapa. Tarik header untuk memindah panel; tombol &minus; menciutkannya.</p>
+        <button type="button" class="le-measure-btn" aria-pressed="true">Panduan jarak</button>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
@@ -2473,7 +2478,22 @@
         <button type="button" class="le-empty-close">Tutup</button>
       </div>`;
 
-    document.body.append(fab, panel, toastEl, floatEl, resizeLayer, guideLayer, ctxEl, emptyEl);
+    const measureEl = document.createElement('div');
+    measureEl.className = 'le-measure';
+    measureEl.hidden = true;
+    measureEl.innerHTML = `
+      <span class="le-m-edge" data-m="edge-l"></span>
+      <span class="le-m-edge" data-m="edge-r"></span>
+      <span class="le-m-tag" data-m="tag-l"></span>
+      <span class="le-m-tag" data-m="tag-r"></span>
+      <span class="le-m-tag" data-m="tag-w"></span>
+      <span class="le-m-line" data-m="sel-l"></span>
+      <span class="le-m-line" data-m="sel-r"></span>
+      <span class="le-m-tag le-m-tag--sel" data-m="sel-lt"></span>
+      <span class="le-m-tag le-m-tag--sel" data-m="sel-rt"></span>
+      <span class="le-m-tag le-m-tag--sel" data-m="sel-w"></span>`;
+
+    document.body.append(fab, panel, toastEl, floatEl, resizeLayer, guideLayer, ctxEl, emptyEl, measureEl);
 
     ui = {
       fab,
@@ -2522,6 +2542,18 @@
       hiddenCount: panel.querySelector('.le-hidden-count'),
       empty: emptyEl,
       emptyCount: emptyEl.querySelector('.le-empty-count'),
+      measure: measureEl,
+      measureBtn: panel.querySelector('.le-measure-btn'),
+      mEdgeL: measureEl.querySelector('[data-m="edge-l"]'),
+      mEdgeR: measureEl.querySelector('[data-m="edge-r"]'),
+      mTagL: measureEl.querySelector('[data-m="tag-l"]'),
+      mTagR: measureEl.querySelector('[data-m="tag-r"]'),
+      mTagW: measureEl.querySelector('[data-m="tag-w"]'),
+      mSelL: measureEl.querySelector('[data-m="sel-l"]'),
+      mSelR: measureEl.querySelector('[data-m="sel-r"]'),
+      mSelLT: measureEl.querySelector('[data-m="sel-lt"]'),
+      mSelRT: measureEl.querySelector('[data-m="sel-rt"]'),
+      mSelW: measureEl.querySelector('[data-m="sel-w"]'),
       deleteEl: panel.querySelector('.le-delete-el'),
       ctx: ctxEl,
     };
@@ -2546,6 +2578,15 @@
     ui.resetMenu.addEventListener('click', resetMenu);
     ui.restoreMenu.addEventListener('click', restoreHiddenNav);
     ui.restorePage.addEventListener('click', restorePageHidden);
+    if (ui.measureBtn) {
+      ui.measureBtn.setAttribute('aria-pressed', String(measureOn));
+      ui.measureBtn.addEventListener('click', () => {
+        measureOn = !measureOn;
+        try { localStorage.setItem('nihongo_le_measure_v1', measureOn ? '1' : '0'); } catch (e) {}
+        ui.measureBtn.setAttribute('aria-pressed', String(measureOn));
+        renderMeasure();
+      });
+    }
     emptyEl.querySelector('.le-empty-show').addEventListener('click', restorePageHidden);
     emptyEl.querySelector('.le-empty-close').addEventListener('click', () => { emptyEl.hidden = true; });
     ui.deleteEl.addEventListener('click', deleteSelectedElement);
