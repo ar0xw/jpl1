@@ -560,8 +560,72 @@ th {
 
 .pf-stat b,
 .pf-id b,
-.brand-text strong {
+.brand-text strong,
+.deck-switch-btn b,
+.deck-head h2,
+.sheet-head b {
   color: var(--ed-ink);
+  font-family: var(--ed-serif);
+  font-weight: 500;
+}
+
+.deck-panel {
+  border-left: 1px solid var(--ed-line) !important;
+}
+
+.deck-panel .sheet {
+  border-radius: 3px;
+}
+
+.deck-panel .sheet th {
+  background: var(--ed-card);
+  color: var(--ed-muted);
+  font-family: "Geist Mono", ui-monospace, monospace;
+}
+
+.deck-panel .sheet td.no {
+  color: var(--ed-red);
+  font-family: "Geist Mono", ui-monospace, monospace;
+}
+
+.deck-panel .sheet tr.lembar-start td {
+  border-top-color: var(--ed-line);
+}
+
+@media (max-width: 639px) {
+  .deck-switch {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .deck-switch::-webkit-scrollbar {
+    display: none;
+  }
+  .deck-switch-btn {
+    flex: 0 0 auto;
+    min-width: 148px;
+  }
+  .deck-panel {
+    padding: 15px;
+  }
+  .deck-panel .sheet table {
+    font-size: calc(15.5px * var(--hf-zoom, 1));
+  }
+  .deck-panel .sheet td.no {
+    font-size: calc(11.5px * var(--hf-zoom, 1));
+  }
+  .deck-panel .sheet td.jp {
+    font-size: calc(16.5px * var(--hf-zoom, 1));
+  }
+  .deck-panel .sheet td.jp .kj {
+    font-size: calc(12px * var(--hf-zoom, 1));
+  }
+  .deck-panel .sheet td.arti {
+    font-size: calc(14px * var(--hf-zoom, 1));
+  }
 }
 
 .pf-stat span,
