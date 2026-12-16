@@ -602,19 +602,27 @@ th {
 
 @media (max-width: 639px) {
   .deck-switch {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 8px;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-  .deck-switch::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
   }
   .deck-switch-btn {
-    flex: 0 0 auto;
-    min-width: 148px;
+    min-width: 0;
+    padding: 7px 5px;
+    gap: 0;
+    justify-content: center;
+  }
+  .deck-switch-btn .ds-icon {
+    display: none;
+  }
+  .deck-switch-btn b {
+    font-size: 10.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .deck-switch-btn small {
+    font-size: 8.5px;
   }
   .deck-panel {
     padding: 15px;
