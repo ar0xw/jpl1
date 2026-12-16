@@ -645,9 +645,63 @@
     return { hidden, moves: pageMoveLog.slice() };
   }
 
+  function hiddenLabel(el) {
+    const text = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (text) return text.slice(0, 64);
+    return el.getAttribute('aria-label') || el.dataset.leKey || el.tagName.toLowerCase();
+  }
+
+  function renderHiddenList() {
+    if (!ui || !ui.hiddenBox) return;
+    const els = [...document.querySelectorAll('[data-le-hidden="1"]')];
+    const count = els.length;
+    ui.hiddenBox.hidden = !count;
+    if (ui.hiddenCount) ui.hiddenCount.textContent = String(count);
+    if (ui.emptyCount) ui.emptyCount.textContent = String(count);
+    if (ui.hiddenList) {
+      ui.hiddenList.replaceChildren();
+      els.slice(0, 30).forEach((el) => {
+        const row = document.createElement('div');
+        row.className = 'le-hidden-item';
+        const label = document.createElement('span');
+        label.textContent = hiddenLabel(el);
+        label.title = label.textContent;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Tampilkan';
+        btn.addEventListener('click', () => showHiddenElement(el));
+        row.append(label, btn);
+        ui.hiddenList.appendChild(row);
+      });
+      if (els.length > 30) {
+        const more = document.createElement('p');
+        more.className = 'le-hidden-more';
+        more.textContent = `+${els.length - 30} elemen lain`;
+        ui.hiddenList.appendChild(more);
+      }
+    }
+    if (ui.empty) {
+      const main = document.querySelector('main') || document.body;
+      const isEmpty = editing && count > 0 && !(main.innerText || '').trim();
+      ui.empty.hidden = !isEmpty;
+    }
+  }
+
+  function showHiddenElement(el) {
+    if (!el) return;
+    el.style.display = '';
+    delete el.dataset.leHidden;
+    pageHiddenEls.delete(el);
+    updatePageRestoreButton();
+    renderHiddenList();
+    commitEditorHistory();
+    setStatus('Elemen ditampilkan lagi. Klik Simpan untuk menerbitkan.');
+  }
+
   function updatePageRestoreButton() {
     if (!ui || !ui.restorePage) return;
     ui.restorePage.hidden = document.querySelectorAll('[data-le-hidden="1"]').length === 0;
+    renderHiddenList();
   }
 
   function clearPageHidden() {
@@ -1979,6 +2033,87 @@
     }
     @media print { .le-fab, .le-panel, .le-toast, .le-float, .le-nav-tools { display: none !important; } }
 
+    .le-hidden-box {
+      display: grid;
+      gap: 7px;
+      padding: 9px;
+      border: 1px dashed #D6DEE8;
+      border-radius: 8px;
+      background: #F7F9FB;
+    }
+    .le-hidden-box[hidden] { display: none; }
+    .le-hidden-title {
+      margin: 0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: #4A5B6E;
+    }
+    .le-hidden-list { display: grid; gap: 5px; }
+    .le-hidden-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 7px;
+      border: 1px solid #D6DEE8;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 11.5px;
+      color: #00254A;
+    }
+    .le-hidden-item span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .le-hidden-item button {
+      flex: none;
+      padding: 4px 8px;
+      border: 1px solid #C9DCF0;
+      border-radius: 6px;
+      background: #EAF1F8;
+      color: #014A7C;
+      font: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .le-hidden-more { margin: 2px 0 0; font-size: 10px; color: #4A5B6E; }
+    .le-empty {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 8px;
+      padding: 24px;
+      background: rgba(247, 249, 251, .92);
+      backdrop-filter: blur(3px);
+      text-align: center;
+      color: #00254A;
+      font-family: 'Geist', system-ui, sans-serif;
+    }
+    .le-empty[hidden] { display: none; }
+    .le-empty b { font-size: 18px; font-weight: 600; }
+    .le-empty p { margin: 0; max-width: 320px; font-size: 13px; line-height: 1.5; color: #4A5B6E; }
+    .le-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+    .le-empty-actions button {
+      padding: 9px 13px;
+      border: 1px solid #D6DEE8;
+      border-radius: 8px;
+      background: #fff;
+      color: #00254A;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .le-empty .le-empty-show { background: #014A7C; border-color: #014A7C; color: #fff; }
+
     /* Tema web: putih/navy, tanpa bayangan keras, panel lebih ringkas. */
     .le-fab {
       border: 1px solid #D6DEE8;
@@ -2190,6 +2325,10 @@
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
+        <div class="le-hidden-box" hidden>
+          <p class="le-hidden-title">Disembunyikan di halaman ini (<span class="le-hidden-count">0</span>)</p>
+          <div class="le-hidden-list"></div>
+        </div>
         <div class="le-selected" hidden><span class="le-tag"></span><code class="le-key"></code></div>
         <div class="le-quick" hidden>
           <button type="button" data-quick="up" title="Pindah ke atas">↑ Naik</button>
@@ -2312,7 +2451,18 @@
     ctxEl.setAttribute('role', 'menu');
     ctxEl.setAttribute('aria-label', 'Menu elemen');
 
-    document.body.append(fab, panel, toastEl, floatEl, resizeLayer, guideLayer, ctxEl);
+    const emptyEl = document.createElement('div');
+    emptyEl.className = 'le-empty';
+    emptyEl.hidden = true;
+    emptyEl.innerHTML = `
+      <b>Halaman ini kosong</b>
+      <p><span class="le-empty-count">0</span> elemen disembunyikan. Tampilkan lagi untuk mulai mengedit.</p>
+      <div class="le-empty-actions">
+        <button type="button" class="le-empty-show">Tampilkan semua</button>
+        <button type="button" class="le-empty-close">Tutup</button>
+      </div>`;
+
+    document.body.append(fab, panel, toastEl, floatEl, resizeLayer, guideLayer, ctxEl, emptyEl);
 
     ui = {
       fab,
@@ -2356,6 +2506,11 @@
       resetMenu: panel.querySelector('.le-reset-menu'),
       restoreMenu: panel.querySelector('.le-restore-menu'),
       restorePage: panel.querySelector('.le-restore-page'),
+      hiddenBox: panel.querySelector('.le-hidden-box'),
+      hiddenList: panel.querySelector('.le-hidden-list'),
+      hiddenCount: panel.querySelector('.le-hidden-count'),
+      empty: emptyEl,
+      emptyCount: emptyEl.querySelector('.le-empty-count'),
       deleteEl: panel.querySelector('.le-delete-el'),
       ctx: ctxEl,
     };
@@ -2380,6 +2535,8 @@
     ui.resetMenu.addEventListener('click', resetMenu);
     ui.restoreMenu.addEventListener('click', restoreHiddenNav);
     ui.restorePage.addEventListener('click', restorePageHidden);
+    emptyEl.querySelector('.le-empty-show').addEventListener('click', restorePageHidden);
+    emptyEl.querySelector('.le-empty-close').addEventListener('click', () => { emptyEl.hidden = true; });
     ui.deleteEl.addEventListener('click', deleteSelectedElement);
     ui.quick.querySelectorAll('[data-quick]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2717,6 +2874,10 @@
 
   function exitEdit(notify) {
     editing = false;
+    if (ui) {
+      if (ui.hiddenBox) ui.hiddenBox.hidden = true;
+      if (ui.empty) ui.empty.hidden = true;
+    }
     removeNavDecorations();
     if (navDrag) {
       document.removeEventListener('pointermove', onNavDragMove);
