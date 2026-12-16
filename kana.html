@@ -1457,13 +1457,17 @@
 
       // Aksara besar
       frontCharEl.textContent = item.char;
-      frontCharEl.style.fontSize = sizeMode === 'max' ? '7.6rem' : '6.4rem';
+      frontCharEl.style.fontSize = sizeMode === 'max' ? '8rem' : '7rem';
+
+      // Badge jenis kartu
+      const cardLabel = `${currentSystem === 'hiragana' ? 'Hiragana' : 'Katakana'} · ${item.type === 'basic' ? 'Dasar' : 'Dakuten'}`;
+      document.getElementById('cardFrontBadge').textContent = cardLabel;
+      document.getElementById('cardBackBadge').textContent = cardLabel;
 
       // 3 Contoh kata di depan
       frontWordsListEl.innerHTML = item.words.map(([jp, rom]) => `
-        <div data-speak="${jp}" class="word-speak-item flex items-center justify-between gap-1 py-1 px-2 rounded border border-transparent hover:border-[var(--nb-ink)] transition cursor-pointer" title="Tap dengar kata">
-          <span class="leading-tight tracking-wide">${highlightTargetChar(jp, item.char)}</span>
-          <svg class="w-3.5 h-3.5 shrink-0 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+        <div data-speak="${jp}" class="fc-word word-speak-item flex items-center justify-center gap-1 py-1.5 px-1 rounded transition cursor-pointer" title="Tap dengar kata">
+          <span class="leading-tight tracking-wide truncate">${highlightTargetChar(jp, item.char)}</span>
         </div>
       `).join('');
 
@@ -1471,9 +1475,9 @@
       backRomajiEl.textContent = item.romaji.toUpperCase();
       backTypeLabelEl.textContent = item.type === 'basic' ? 'Dasar' : 'Dakuten';
       backMeaningsListEl.innerHTML = item.words.map(([jp, rom, meaning]) => `
-        <div data-speak="${jp}" class="word-speak-item flex items-center justify-between gap-2 border-b border-zinc-700 py-1 last:border-none last:pb-0 hover:bg-zinc-800 rounded px-1.5 transition cursor-pointer" title="Tap dengar kata">
-          <span class="font-mono font-bold text-[#FEF08A]">${rom}</span>
-          <span class="font-medium text-zinc-200 text-right">${meaning}</span>
+        <div data-speak="${jp}" class="fc-back-row word-speak-item flex items-center justify-between gap-2 py-1.5 px-2 transition cursor-pointer" title="Tap dengar kata">
+          <span class="font-mono font-bold fc-answer">${rom}</span>
+          <span class="font-medium text-right" style="color: var(--nb-ink);">${meaning}</span>
         </div>
       `).join('');
 
