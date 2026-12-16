@@ -106,7 +106,7 @@
     box.querySelector('.my-note-text').textContent = text;
   };
 
-  const renderAll = () => main.querySelectorAll('[data-note]').forEach(renderNote);
+  const renderAll = () => main.querySelectorAll('[data-note], section[id]').forEach(renderNote);
 
   const positionPop = (x, y) => {
     pop.hidden = false;
