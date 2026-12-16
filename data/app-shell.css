@@ -198,6 +198,95 @@ html.dark .app-theme__moon { display: none; }
   color: var(--app-muted) !important;
 }
 
+/* Fokus hari ini — mengisi sisi kanan hero di desktop. */
+.app-focus {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--app-border);
+}
+.app-focus__kicker {
+  margin: 0;
+  font-family: "Geist Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+}
+.app-focus__row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.app-ring {
+  --p: 0%;
+  position: relative;
+  flex: none;
+  width: 104px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--app-accent) var(--p), var(--app-bg-2) 0);
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.app-ring::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--app-surface);
+}
+.app-ring b,
+.app-ring span { position: relative; }
+.app-ring b {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-ink);
+}
+.app-ring span {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+}
+.app-focus__stats { display: grid; gap: 8px; }
+.app-focus__stat b {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-ink);
+}
+.app-focus__stat span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--app-muted);
+}
+.app-focus__profile {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--app-accent);
+  text-decoration: none;
+}
+.app-focus__profile:hover { text-decoration: underline; }
+.app-hero .app-focus__hint {
+  max-width: none;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--app-muted);
+}
+.app-focus .app-btn { justify-self: start; }
+
 /* Hero actions */
 .app-actions {
   display: flex;
@@ -583,7 +672,7 @@ body.app--timeline .app-nav {
   }
   .app-brand h1 { font-size: 30px; }
   .app-hero {
-    padding: 34px 32px;
+    padding: 34px 40px;
     margin: 4px 0 30px;
   }
   .app-hero .app-hero__hello { font-size: 32px; }
@@ -682,6 +771,22 @@ body.app--timeline .app-nav {
     background: var(--app-accent);
     border-color: var(--app-accent);
     color: #FFFFFF;
+  }
+}
+
+@media (min-width: 1000px) {
+  .app-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
+    gap: 44px;
+    align-items: center;
+  }
+  .app-focus {
+    margin: 0;
+    padding: 0 0 0 38px;
+    border-top: 0;
+    border-left: 1px solid var(--app-border);
+    align-content: center;
   }
 }
 
