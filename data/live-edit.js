@@ -2092,6 +2092,18 @@
       cursor: pointer;
     }
     .le-hidden-more { margin: 2px 0 0; font-size: 10px; color: #4A5B6E; }
+    .le-measure-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .le-measure-read {
+      font-family: 'Geist Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #4A5B6E;
+    }
     .le-measure-btn {
       justify-self: start;
       padding: 6px 9px;
@@ -2390,7 +2402,10 @@
       </div>
       <div class="le-body">
         <p class="le-hint">Klik teks atau gambar untuk mengubah. Shift/Ctrl+klik untuk pilih beberapa. Tarik header untuk memindah panel; tombol &minus; menciutkannya.</p>
-        <button type="button" class="le-measure-btn" aria-pressed="true">Panduan jarak</button>
+        <div class="le-measure-row">
+          <button type="button" class="le-measure-btn" aria-pressed="true">Panduan jarak</button>
+          <span class="le-measure-read" aria-live="polite"><span class="le-mr-left">kiri —</span> · <span class="le-mr-right">kanan —</span></span>
+        </div>
         <button type="button" class="le-restore-menu" hidden>Tampilkan menu yang dihapus</button>
         <button type="button" class="le-reset-menu" hidden>Reset teks menu ke asli</button>
         <button type="button" class="le-restore-page" hidden>Tampilkan elemen yang dihapus</button>
@@ -2597,6 +2612,8 @@
       emptyCount: emptyEl.querySelector('.le-empty-count'),
       measure: measureEl,
       measureBtn: panel.querySelector('.le-measure-btn'),
+      measureReadL: panel.querySelector('.le-mr-left'),
+      measureReadR: panel.querySelector('.le-mr-right'),
       mEdgeL: measureEl.querySelector('[data-m="edge-l"]'),
       mEdgeR: measureEl.querySelector('[data-m="edge-r"]'),
       mTagL: measureEl.querySelector('[data-m="tag-l"]'),
@@ -3301,6 +3318,8 @@
     if (!ui || !ui.measure) return;
     if (!editing || !measureOn) {
       ui.measure.hidden = true;
+      if (ui.measureReadL) ui.measureReadL.textContent = 'kiri —';
+      if (ui.measureReadR) ui.measureReadR.textContent = 'kanan —';
       return;
     }
     const box = measureContentBox();
@@ -3309,6 +3328,8 @@
       return;
     }
     ui.measure.hidden = false;
+    if (ui.measureReadL) ui.measureReadL.textContent = `kiri ${Math.round(box.left)}px`;
+    if (ui.measureReadR) ui.measureReadR.textContent = `kanan ${Math.round(window.innerWidth - box.right)}px`;
 
     const top = Math.max(8, Math.min(window.innerHeight - 34, box.top + 8));
     ui.mEdgeL.style.left = `${Math.round(box.left)}px`;
