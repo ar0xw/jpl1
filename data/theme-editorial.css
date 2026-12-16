@@ -513,6 +513,95 @@ th {
   background: var(--ed-red);
 }
 
+/* Header dan kartu halaman lain (profil, buku, timeline, latihan). */
+.pf-top,
+.topbar {
+  background: var(--ed-paper) !important;
+  border-bottom: 1px solid var(--ed-line) !important;
+  box-shadow: none !important;
+}
+
+.pf-card,
+.pf-stats,
+.pf-list,
+.sidebar,
+.site-menu-panel,
+.search-box input {
+  background: var(--nb-surface);
+  border-color: var(--ed-line) !important;
+  box-shadow: none !important;
+}
+
+.pf-card,
+.pf-list {
+  border-radius: 3px;
+}
+
+.pf-avatar {
+  border-color: var(--ed-line) !important;
+  border-radius: 2px !important;
+  background: var(--ed-card);
+  color: var(--ed-ink);
+}
+
+.pf-badge,
+.pf-stat,
+.icon-button,
+.toggle,
+.menu-btn {
+  border-radius: 3px !important;
+}
+
+.pf-badge {
+  background: var(--ed-card);
+  color: var(--ed-ink);
+  border-color: var(--ed-line);
+}
+
+.pf-stat b,
+.pf-id b,
+.brand-text strong {
+  color: var(--ed-ink);
+}
+
+.pf-stat span,
+.pf-id span,
+.brand-text small {
+  color: var(--ed-muted);
+}
+
+.pf-row:hover,
+.icon-button:hover,
+.site-menu-panel a:hover {
+  background: var(--ed-card) !important;
+}
+
+.menu-btn,
+.site-menu-panel a[aria-current="page"],
+.toggle:has(input:checked) {
+  background: var(--ed-slate) !important;
+  color: var(--ed-paper) !important;
+}
+
+.search-box input,
+.nb-input {
+  background: var(--ed-paper);
+  border-color: var(--ed-line);
+  border-radius: 3px;
+}
+
+.check-square,
+.thumb-img,
+.thumb-empty {
+  border-color: var(--ed-line) !important;
+  border-radius: 3px !important;
+}
+
+.thumb-empty {
+  background: var(--ed-card) !important;
+  color: var(--ed-muted) !important;
+}
+
 @media (max-width: 899px) {
   .app-hero {
     padding: 28px 0 26px;
