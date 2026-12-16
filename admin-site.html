@@ -799,7 +799,10 @@
           await saveOverrides({ theme: { kind: 'text', value: css } });
           state.overrides.theme = { kind: 'text', value: css };
         }
+        const match = THEME_PRESETS.find((preset) => (preset.loadedCss || preset.css || '') === css);
+        markThemePreset(css.trim() ? (match ? match.id : '') : 'sekarang');
         setStatus($('themeStatus'), 'Tema disimpan.', 'ok');
+        setStatus($('themePresetStatus'), css.trim() ? 'Tema kustom tersimpan aktif.' : 'Tema bawaan aktif.', 'ok');
       } catch (err) { setStatus($('themeStatus'), err.message, 'error'); }
     });
     $('clearTheme').addEventListener('click', async () => {
@@ -808,7 +811,9 @@
         await saveOverrides({}, ['theme']);
         delete state.overrides.theme;
         $('themeCss').value = '';
+        markThemePreset('sekarang');
         setStatus($('themeStatus'), 'Tema dihapus.', 'ok');
+        setStatus($('themePresetStatus'), 'Tema bawaan aktif.', 'ok');
       } catch (err) { setStatus($('themeStatus'), err.message, 'error'); }
     });
     ['tokBg', 'tokSurface', 'tokInk', 'tokMuted', 'tokAccent', 'tokAction', 'tokBorder', 'tokRadius', 'tokFont']
