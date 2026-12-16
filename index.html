@@ -288,6 +288,9 @@
     }).catch(function () {});
   }
 
+  var cachedUser = readStore('nihongo_user_v1');
+  if (cachedUser && cachedUser.name) applyUser(cachedUser);
+
   window.__homeRefreshUser = refreshUser;
   refreshUser();
 })();
