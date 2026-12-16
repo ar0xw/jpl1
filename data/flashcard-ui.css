@@ -98,8 +98,12 @@
     border-bottom: 0;
   }
   .card-back .fc-back-row:hover,
-  #cardBackFace .fc-back-row:hover {
+  #cardBackFace .fc-back-row:hover,
+  .fc-word:hover {
     background-color: var(--nb-surface) !important;
+  }
+  .fc-word {
+    min-width: 0;
   }
 
   /* Deck toolbar buttons: flat chips, one active blue. */
