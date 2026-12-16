@@ -2569,7 +2569,7 @@
 
     document.addEventListener('contextmenu', (event) => {
       if (!editing) return;
-      if (event.target.closest('.le-panel,.le-fab,.le-float,.le-ctx,.le-toast,[data-le-ui]')) return;
+      if (event.target.closest('.le-panel,.le-fab,.le-float,.le-ctx,.le-toast,.le-empty,.le-hidden-box,[data-le-ui]')) return;
       const target = event.target instanceof Element ? event.target : null;
       const el = target ? target.closest('[data-le-kind]') || (!isSkippedEl(target) ? target : null) : null;
       if (!el) return;
@@ -3015,7 +3015,7 @@
       Array.prototype.forEach.call(parent.children, (child) => {
         if (child === el || child.contains(el) || el.contains(child)) return;
         if (!child.getClientRects().length) return;
-        if (child.closest('.le-panel, .le-fab, .le-float, .le-resize-layer, .le-guides, .le-ctx, .le-toast, [data-le-ui]')) return;
+        if (child.closest('.le-panel, .le-fab, .le-float, .le-resize-layer, .le-guides, .le-ctx, .le-toast, .le-empty, .le-hidden-box, [data-le-ui]')) return;
         push(child.getBoundingClientRect());
       });
     }
@@ -3042,7 +3042,7 @@
     };
     document.body.querySelectorAll('*').forEach((node) => {
       if (skip(node)) return;
-      if (node.closest('.le-panel, .le-fab, .le-float, .le-resize-layer, .le-guides, .le-ctx, .le-toast, [data-le-ui]')) return;
+      if (node.closest('.le-panel, .le-fab, .le-float, .le-resize-layer, .le-guides, .le-ctx, .le-toast, .le-empty, .le-hidden-box, [data-le-ui]')) return;
       if (!node.getClientRects().length) return;
       const rect = node.getBoundingClientRect();
       if (rect.width < 8 || rect.height < 8) return;
@@ -3532,7 +3532,7 @@
       if (!editing) return;
       const target = event.target instanceof Element ? event.target : null;
       if (!target) return;
-      if (target.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast, .le-nav-tools, [data-le-ui]')) return;
+      if (target.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast, .le-nav-tools, .le-empty, .le-hidden-box, [data-le-ui]')) return;
       // Menu dan akordeon navigasi tetap bisa dibuka/ditutup saat mode edit.
       if (target.closest('#btnNavBurger, #navBurgerPanel button')) return;
       // Mode edit: klik memilih elemen, bukan menjalankan kontrol halaman
