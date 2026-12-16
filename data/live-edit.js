@@ -646,9 +646,12 @@
   }
 
   function hiddenLabel(el) {
-    const text = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    const heading = el.querySelector('h1, h2, h3, h4, h5, strong, b');
+    const text = (heading?.innerText || el.getAttribute('aria-label') || el.innerText || '')
+      .replace(/\s+/g, ' ')
+      .trim();
     if (text) return text.slice(0, 64);
-    return el.getAttribute('aria-label') || el.dataset.leKey || el.tagName.toLowerCase();
+    return el.dataset.leKey || el.tagName.toLowerCase();
   }
 
   function renderHiddenList() {
@@ -2064,6 +2067,8 @@
       color: #00254A;
     }
     .le-hidden-item span {
+      flex: 1 1 auto;
+      display: block;
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
