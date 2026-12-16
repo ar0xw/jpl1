@@ -1932,14 +1932,112 @@
         showToast(`${label}: counter direset.`);
       }
 
+      // Flashcard kanji 612 (JLPT N5–N3).
+      const KANJI_ALL = (typeof KANJI_600_DATA !== 'undefined') ? KANJI_600_DATA.slice() : [];
+      const KANJI_STORE = 'nihongo_kanji_flash_v1';
+      let kanjiLevelFilter = 'all';
+      let kanjiDeck = KANJI_ALL.slice();
+      let kanjiIndex = 0;
+
+      function kanjiDeckFor(level) {
+        return level === 'all' ? KANJI_ALL.slice() : KANJI_ALL.filter((k) => k.level === level);
+      }
+
+      function saveKanjiState() {
+        try {
+          localStorage.setItem(KANJI_STORE, JSON.stringify({ level: kanjiLevelFilter, index: kanjiIndex }));
+        } catch (e) {}
+      }
+
+      function renderKanji() {
+        const card = document.getElementById('kanjiCard');
+        if (!card || !kanjiDeck.length) return;
+        if (kanjiIndex < 0) kanjiIndex = 0;
+        if (kanjiIndex >= kanjiDeck.length) kanjiIndex = kanjiDeck.length - 1;
+        const k = kanjiDeck[kanjiIndex];
+        document.getElementById('kanjiChar').textContent = k.kanji;
+        document.getElementById('kanjiOn').textContent = k.on || '—';
+        document.getElementById('kanjiKun').textContent = k.kun || '—';
+        document.getElementById('kanjiArti').textContent = k.arti || '—';
+        document.getElementById('kanjiLevel').textContent = k.level;
+        document.getElementById('kanjiLevelBack').textContent = k.level;
+        document.getElementById('kanjiProgress').textContent = `${kanjiIndex + 1} / ${kanjiDeck.length}`;
+        card.classList.remove('is-flipped');
+      }
+
+      function kanjiGo(delta) {
+        if (!kanjiDeck.length) return;
+        kanjiIndex = (kanjiIndex + delta + kanjiDeck.length) % kanjiDeck.length;
+        renderKanji();
+        saveKanjiState();
+      }
+
+      function setKanjiLevel(level) {
+        kanjiLevelFilter = ['all', 'N5', 'N4', 'N3'].includes(level) ? level : 'all';
+        kanjiDeck = kanjiDeckFor(kanjiLevelFilter);
+        kanjiIndex = 0;
+        document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.kanjiLevel === kanjiLevelFilter);
+        });
+        renderKanji();
+        saveKanjiState();
+      }
+
+      const kanjiCardEl = document.getElementById('kanjiCard');
+      if (kanjiCardEl) {
+        kanjiCardEl.addEventListener('click', () => kanjiCardEl.classList.toggle('is-flipped'));
+        kanjiCardEl.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            kanjiCardEl.classList.toggle('is-flipped');
+          }
+        });
+      }
+      document.getElementById('kanjiPrev')?.addEventListener('click', () => kanjiGo(-1));
+      document.getElementById('kanjiNext')?.addEventListener('click', () => kanjiGo(1));
+      document.getElementById('kanjiShuffle')?.addEventListener('click', () => {
+        for (let i = kanjiDeck.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [kanjiDeck[i], kanjiDeck[j]] = [kanjiDeck[j], kanjiDeck[i]];
+        }
+        kanjiIndex = 0;
+        renderKanji();
+        saveKanjiState();
+        showToast('Kartu kanji diacak.');
+      });
+      document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
+        btn.addEventListener('click', () => setKanjiLevel(btn.dataset.kanjiLevel));
+      });
+      try {
+        const saved = JSON.parse(localStorage.getItem(KANJI_STORE) || 'null');
+        if (saved && ['all', 'N5', 'N4', 'N3'].includes(saved.level)) {
+          kanjiLevelFilter = saved.level;
+          kanjiDeck = kanjiDeckFor(kanjiLevelFilter);
+          const idx = Number(saved.index);
+          if (Number.isFinite(idx) && idx >= 0 && idx < kanjiDeck.length) kanjiIndex = idx;
+        }
+      } catch (e) {}
+      document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.kanjiLevel === kanjiLevelFilter);
+      });
+      renderKanji();
+
+      document.addEventListener('keydown', (event) => {
+        if (activeDeck !== 'kanji') return;
+        if (event.target && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+        if (event.key === 'ArrowLeft') kanjiGo(-1);
+        else if (event.key === 'ArrowRight') kanjiGo(1);
+      });
+
       const panels = {
         kerja: document.getElementById('panel-kerja'),
         benda: document.getElementById('panel-benda'),
         kotoba: document.getElementById('panel-kotoba'),
+        kanji: document.getElementById('panel-kanji'),
       };
       const switchBtns = [...document.querySelectorAll('[data-panel-tab]')];
       const requestedDeck = new URLSearchParams(location.search).get('deck');
-      let activeDeck = requestedDeck === 'benda' || (requestedDeck === 'kotoba' && DECKS.kotoba) ? requestedDeck : 'kerja';
+      let activeDeck = ['benda', 'kanji'].includes(requestedDeck) || (requestedDeck === 'kotoba' && DECKS.kotoba) ? requestedDeck : 'kerja';
 
       renderSheets('kerja');
       renderSheets('benda');
@@ -1962,6 +2060,7 @@
         const url = new URL(location.href);
         url.searchParams.set('deck', key);
         history.replaceState(null, '', url);
+        if (key === 'kanji') renderKanji();
         updateFloatingCounter();
         if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
