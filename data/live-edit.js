@@ -1138,6 +1138,7 @@
     ui.float.style.top = `${Math.max(4, top)}px`;
     ui.float.style.left = `${left}px`;
     updateResizeHandles();
+    renderMeasure();
   }
 
   function snapshotPagePosition(el) {
@@ -2091,6 +2092,58 @@
       cursor: pointer;
     }
     .le-hidden-more { margin: 2px 0 0; font-size: 10px; color: #4A5B6E; }
+    .le-measure-btn {
+      justify-self: start;
+      padding: 6px 9px;
+      border: 1px solid #D6DEE8;
+      border-radius: 7px;
+      background: #FFFFFF;
+      color: #00254A;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .le-measure-btn[aria-pressed="true"] {
+      background: #EAF1F8;
+      border-color: #C9DCF0;
+      color: #014A7C;
+    }
+    .le-measure {
+      position: fixed;
+      inset: 0;
+      z-index: 9996;
+      pointer-events: none;
+    }
+    .le-measure[hidden] { display: none; }
+    .le-m-edge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: 1px dashed rgba(1, 74, 124, .55);
+    }
+    .le-m-line {
+      position: absolute;
+      height: 0;
+      border-top: 1px solid #B42318;
+    }
+    .le-m-line[hidden] { display: none; }
+    .le-m-tag {
+      position: absolute;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #014A7C;
+      color: #FFFFFF;
+      font-family: 'Geist Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .le-m-tag[hidden] { display: none; }
+    .le-m-tag--sel { background: #B42318; }
+
     .le-empty {
       position: fixed;
       inset: 0;
@@ -2921,6 +2974,7 @@
         `${textCount} teks & ${imageTargets.length} gambar siap diedit. Klik elemen apa pun untuk mengatur gaya, ukuran, atau posisinya.`
       );
     }
+    renderMeasure();
     document.dispatchEvent(new CustomEvent('nihongo-edit-start'));
   }
 
@@ -2929,6 +2983,7 @@
     if (ui) {
       if (ui.hiddenBox) ui.hiddenBox.hidden = true;
       if (ui.empty) ui.empty.hidden = true;
+      if (ui.measure) ui.measure.hidden = true;
     }
     removeNavDecorations();
     if (navDrag) {
@@ -3224,6 +3279,99 @@
     syncBoxControls(el);
   }
 
+  function measureContentBox() {
+    const main = document.querySelector('main');
+    if (!main) return null;
+    const rect = main.getBoundingClientRect();
+    const cs = getComputedStyle(main);
+    const left = Math.max(0, rect.left + parseFloat(cs.paddingLeft || 0));
+    const right = Math.min(window.innerWidth, rect.right - parseFloat(cs.paddingRight || 0));
+    if (right - left < 40) return null;
+    return { left, right, width: right - left, top: rect.top };
+  }
+
+  function hideMeasureSelection() {
+    if (!ui) return;
+    [ui.mSelL, ui.mSelR, ui.mSelLT, ui.mSelRT, ui.mSelW].forEach((el) => {
+      if (el) el.hidden = true;
+    });
+  }
+
+  function renderMeasure() {
+    if (!ui || !ui.measure) return;
+    if (!editing || !measureOn) {
+      ui.measure.hidden = true;
+      return;
+    }
+    const box = measureContentBox();
+    if (!box) {
+      ui.measure.hidden = true;
+      return;
+    }
+    ui.measure.hidden = false;
+
+    const top = Math.max(8, Math.min(window.innerHeight - 34, box.top + 8));
+    ui.mEdgeL.style.left = `${Math.round(box.left)}px`;
+    ui.mEdgeR.style.left = `${Math.round(box.right)}px`;
+
+    ui.mTagL.textContent = `kiri ${Math.round(box.left)}px`;
+    ui.mTagL.style.left = `${Math.round(box.left) + 4}px`;
+    ui.mTagL.style.right = 'auto';
+    ui.mTagL.style.top = `${top}px`;
+
+    ui.mTagR.textContent = `kanan ${Math.round(window.innerWidth - box.right)}px`;
+    ui.mTagR.style.left = 'auto';
+    ui.mTagR.style.right = `${Math.round(window.innerWidth - box.right) + 4}px`;
+    ui.mTagR.style.top = `${top}px`;
+
+    ui.mTagW.textContent = `lebar ${Math.round(box.width)}px`;
+    ui.mTagW.style.left = `${Math.round(box.left + box.width / 2)}px`;
+    ui.mTagW.style.transform = 'translateX(-50%)';
+    ui.mTagW.style.top = `${top + 22}px`;
+
+    const el = selectedEl;
+    if (!el || el === document.querySelector('main') || !el.isConnected) {
+      hideMeasureSelection();
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    if (!rect.width && !rect.height) {
+      hideMeasureSelection();
+      return;
+    }
+    const mid = Math.max(24, Math.min(window.innerHeight - 24, rect.top + rect.height / 2));
+    const leftGap = Math.max(0, rect.left - box.left);
+    const rightGap = Math.max(0, box.right - rect.right);
+
+    ui.mSelL.hidden = false;
+    ui.mSelL.style.left = `${Math.round(box.left)}px`;
+    ui.mSelL.style.top = `${Math.round(mid)}px`;
+    ui.mSelL.style.width = `${Math.round(leftGap)}px`;
+
+    ui.mSelR.hidden = false;
+    ui.mSelR.style.left = `${Math.round(Math.min(box.right, rect.right))}px`;
+    ui.mSelR.style.top = `${Math.round(mid)}px`;
+    ui.mSelR.style.width = `${Math.round(rightGap)}px`;
+
+    ui.mSelLT.hidden = false;
+    ui.mSelLT.textContent = `kiri ${Math.round(leftGap)}px`;
+    ui.mSelLT.style.left = `${Math.round(box.left + leftGap / 2)}px`;
+    ui.mSelLT.style.transform = 'translateX(-50%)';
+    ui.mSelLT.style.top = `${Math.round(mid) - 20}px`;
+
+    ui.mSelRT.hidden = false;
+    ui.mSelRT.textContent = `kanan ${Math.round(rightGap)}px`;
+    ui.mSelRT.style.left = `${Math.round(Math.min(box.right, rect.right) + rightGap / 2)}px`;
+    ui.mSelRT.style.transform = 'translateX(-50%)';
+    ui.mSelRT.style.top = `${Math.round(mid) - 20}px`;
+
+    ui.mSelW.hidden = false;
+    ui.mSelW.textContent = `lebar ${Math.round(rect.width)}px`;
+    ui.mSelW.style.left = `${Math.round(rect.left + rect.width / 2)}px`;
+    ui.mSelW.style.transform = 'translateX(-50%)';
+    ui.mSelW.style.top = `${Math.max(8, Math.round(rect.top) - 22)}px`;
+  }
+
   function renderSelectionPanel() {
     if (!ui) return;
     const el = selectedEl;
@@ -3234,6 +3382,7 @@
       ui.imgUrl.value = '';
       if (ui.styleTools) ui.styleTools.hidden = true;
       ui.float.hidden = true;
+      renderMeasure();
       return;
     }
     const kind = el.dataset.leKind || 'block';
@@ -3269,6 +3418,7 @@
     if (resize) resize.hidden = count > 1;
     showFloatTools(el);
     updateResizeHandles();
+    renderMeasure();
   }
 
   function selectElement(el, additive) {
@@ -3774,6 +3924,7 @@
         if (editing) {
           repositionFloatTools();
           updateResizeHandles();
+          renderMeasure();
         }
       },
       true
@@ -3782,6 +3933,7 @@
       if (editing) {
         repositionFloatTools();
         updateResizeHandles();
+        renderMeasure();
       }
       if (ui && ui.panel && ui.panel.style.left) {
         applyPanelPos(clampPanelPos(parseFloat(ui.panel.style.left), parseFloat(ui.panel.style.top)));
