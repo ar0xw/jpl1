@@ -1953,6 +1953,10 @@
         } catch (e) {}
       }
 
+      function kanjiOnKatakana(value) {
+        return String(value || '').replace(/[\u3041-\u3096]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+      }
+
       function renderKanji() {
         const card = document.getElementById('kanjiCard');
         if (!card || !kanjiDeck.length) return;
@@ -1960,7 +1964,7 @@
         if (kanjiIndex >= kanjiDeck.length) kanjiIndex = kanjiDeck.length - 1;
         const k = kanjiDeck[kanjiIndex];
         document.getElementById('kanjiChar').textContent = k.kanji;
-        document.getElementById('kanjiOn').textContent = k.on || '—';
+        document.getElementById('kanjiOn').textContent = kanjiOnKatakana(k.on) || '—';
         document.getElementById('kanjiKun').textContent = k.kun || '—';
         document.getElementById('kanjiArti').textContent = k.arti || '—';
         document.getElementById('kanjiLevel').textContent = k.level;
