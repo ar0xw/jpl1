@@ -148,7 +148,6 @@ h1, h2, h3,
   font-family: "Noto Sans JP", "Geist", system-ui, sans-serif !important;
 }
 
-.app-hero__hello,
 .app-focus__kicker,
 .nb-kbd,
 .font-mono,
@@ -334,6 +333,12 @@ html.dark .app-btn--primary:hover {
   counter-reset: ed-card;
   gap: 0 28px;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+@media (min-width: 900px) {
+  .app-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .app-card {
