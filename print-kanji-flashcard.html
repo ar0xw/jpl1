@@ -568,12 +568,50 @@
           : 'kanji JFT-Basic A2 (N5 + N4)';
       }
 
-      const urlPaper = new URLSearchParams(location.search).get('paper');
+      function applySource(key) {
+        sourceKey = key === 'irodori' ? 'irodori' : 'jlpt';
+        if (els.source) els.source.value = sourceKey;
+        if (sourceKey === 'jlpt') {
+          DATA = JFT_DATA.slice();
+          render();
+          return;
+        }
+        if (IRODORI_DATA) {
+          DATA = IRODORI_DATA;
+          render();
+          return;
+        }
+        if (els.meta) els.meta.textContent = 'Memuat data Irodori…';
+        fetch('data/kanji-jft-irodori.json', { cache: 'no-store' })
+          .then((res) => res.ok ? res.json() : Promise.reject(new Error('Gagal memuat data')))
+          .then((json) => {
+            IRODORI_DATA = (json.items || []).map((item) => ({
+              kanji: item.kanji, level: 'A2', on: item.kana, kun: '', arti: item.arti,
+            }));
+            if (sourceKey === 'irodori') {
+              DATA = IRODORI_DATA;
+              render();
+            }
+          })
+          .catch(() => {
+            sourceKey = 'jlpt';
+            if (els.source) els.source.value = 'jlpt';
+            DATA = JFT_DATA.slice();
+            render();
+          });
+      }
+
+      const params = new URLSearchParams(location.search);
+      const urlPaper = params.get('paper');
       if (urlPaper === 'a3' || urlPaper === 'a4') paperKey = urlPaper;
       if (els.paper) {
         els.paper.addEventListener('change', () => applyPaper(els.paper.value));
       }
+      if (els.source) {
+        els.source.addEventListener('change', () => applySource(els.source.value));
+      }
       applyPaper(paperKey);
+      applySource(params.get('source') === 'irodori' ? 'irodori' : 'jlpt');
     })();
   </script>
   <script src="data/live-edit.js" defer></script>
