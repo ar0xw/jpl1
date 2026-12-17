@@ -1357,7 +1357,7 @@
         clearTimeout(voiceStartTimer);
         if (isVoiceActive && !isAdvancingVoice && !isSpeakingTTS) {
           clearTimeout(voiceRestartTimer);
-          voiceRestartTimer = setTimeout(() => startListeningSafe(), 10);
+          voiceRestartTimer = setTimeout(() => startListeningSafe(), 30);
         }
       };
 
@@ -1383,7 +1383,10 @@
           if (!isVoiceActive || isAdvancingVoice || !recRunning) return;
           recRunning = false;
           try { recognition.abort(); } catch (e) {}
-          startListeningSafe();
+          // onend akan memulai ulang; fallback kalau onend tidak datang.
+          setTimeout(() => {
+            if (isVoiceActive && !isAdvancingVoice && !recRunning) startListeningSafe();
+          }, 200);
         }, 1500);
       } catch (e) {
         recRunning = false;
