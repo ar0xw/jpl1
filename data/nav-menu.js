@@ -196,7 +196,17 @@
       ? `<a href="index.html" data-nav-item="home" class="block px-2 py-1 text-xs font-bold underline hover:opacity-75" style="color: var(--nb-muted);"><span data-nav-text="home">&larr; Kembali ke Beranda</span></a>`
       : '';
 
-    return `${homeMarkup}<div data-nav-groups class="space-y-2.5">${groupsMarkup}</div>${progressMarkup}`;
+    const printMarkup = `
+      <button type="button" id="navPrintBtn" onclick="window.toggleNavBurger(false); window.print()" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+          <span>Cetak halaman</span>
+        </span>
+        <span class="text-[11px] font-mono opacity-80">PDF &rarr;</span>
+      </button>
+    `;
+
+    return `${homeMarkup}<div data-nav-groups class="space-y-2.5">${groupsMarkup}</div>${printMarkup}${progressMarkup}`;
   }
 
   function fitPanelWithinViewport(panel) {
