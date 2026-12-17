@@ -160,6 +160,21 @@
     right: 0;
     border-top: .4mm dashed var(--cut);
   }
+  .vcuts {
+    position: absolute;
+    left: 4mm;
+    right: 4mm;
+    top: 4mm;
+    bottom: 4mm;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .vcuts span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: .4mm dashed var(--cut);
+  }
 
   .crop {
     position: absolute;
@@ -528,6 +543,7 @@
                     <span class="crop br" aria-hidden="true"></span>
                     <div class="grid">${pairs.map(pairHtml).join('')}</div>
                     <div class="hcuts" aria-hidden="true">${Array.from({ length: rows }, (_, i) => `<span style="top:${(i + 1) * 35}mm"></span>`).join('')}</div>
+                    <div class="vcuts" aria-hidden="true">${Array.from({ length: cfg.cols }, (_, i) => `<span style="left:${(i + 1) * 120}mm"></span>`).join('')}</div>
                   </div>
                 </section>`;
             }).join('')
