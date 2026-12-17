@@ -268,6 +268,10 @@
     letter-spacing: -.02em;
     white-space: nowrap;
   }
+  .kanji.len-5 { font-size: 26pt; }
+  .kanji.len-6 { font-size: 22pt; }
+  .kanji.len-7 { font-size: 19pt; }
+  .kanji.len-8 { font-size: 16pt; }
 
   /* Sisi belakang: on'yomi + kun'yomi + arti */
   .face.back {
@@ -512,13 +516,14 @@
       function pairHtml(card) {
         const levelClass = card.level === 'N4' ? 'n4' : 'n5';
         const isIrodori = sourceKey === 'irodori';
+        const lenClass = card.kanji.length >= 5 ? ` len-${Math.min(8, card.kanji.length)}` : '';
         return `
           <article class="pair ${levelClass}">
             <div class="face front">
               <span class="hole" aria-hidden="true"></span>
               <span class="tag">${esc(card.level)}</span>
               <div class="jp">
-                <div class="kanji">${esc(card.kanji)}</div>
+                <div class="kanji${lenClass}">${esc(card.kanji)}</div>
               </div>
             </div>
             <div class="face back">
