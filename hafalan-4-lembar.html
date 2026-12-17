@@ -842,6 +842,17 @@
     }
     .kanji-levels button.active { background: var(--nb-blue); border-color: var(--nb-blue); color: #fff; }
     .kanji-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .kanji-source {
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 8px;
+      border: 1px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      cursor: pointer;
+    }
     .kanji-meta #kanjiProgress {
       font-family: 'Geist Mono', monospace;
       font-size: 11px;
@@ -1144,6 +1155,10 @@
           <button type="button" data-kanji-level="N3">N3 367</button>
         </div>
         <div class="kanji-meta">
+          <select id="kanjiSource" class="kanji-source" aria-label="Sumber kartu kanji" title="Pilih sumber kartu">
+            <option value="jlpt">JLPT N5–N3 · 612</option>
+            <option value="irodori" disabled>JFT A2 + Irodori · memuat…</option>
+          </select>
           <span id="kanjiProgress">1 / 612</span>
           <button type="button" id="kanjiShuffle">Acak</button>
           <button type="button" class="topbar-btn" data-topbar-hide title="Sembunyikan bar atas dan tab" aria-label="Sembunyikan bar atas dan tab">
@@ -1161,8 +1176,8 @@
           </div>
           <div class="kanji-face kanji-back">
             <span class="kanji-level" id="kanjiLevelBack">N5</span>
-            <div class="kanji-read"><span>On'yomi</span><b id="kanjiOn">—</b></div>
-            <div class="kanji-read"><span>Kun'yomi</span><b id="kanjiKun">—</b></div>
+            <div class="kanji-read"><span id="kanjiOnLabel">On'yomi</span><b id="kanjiOn">—</b></div>
+            <div class="kanji-read" id="kanjiKunRow"><span>Kun'yomi</span><b id="kanjiKun">—</b></div>
             <div class="kanji-mean"><span>Arti</span><b id="kanjiArti">—</b></div>
           </div>
         </div>
@@ -1941,17 +1956,20 @@
       // Flashcard kanji 612 (JLPT N5–N3).
       const KANJI_ALL = (typeof KANJI_600_DATA !== 'undefined') ? KANJI_600_DATA.slice() : [];
       const KANJI_STORE = 'nihongo_kanji_flash_v1';
+      let KANJI_IRODORI_ALL = [];
+      let kanjiSource = 'jlpt';
       let kanjiLevelFilter = 'all';
       let kanjiDeck = KANJI_ALL.slice();
       let kanjiIndex = 0;
 
       function kanjiDeckFor(level) {
+        if (kanjiSource === 'irodori') return KANJI_IRODORI_ALL.slice();
         return level === 'all' ? KANJI_ALL.slice() : KANJI_ALL.filter((k) => k.level === level);
       }
 
       function saveKanjiState() {
         try {
-          localStorage.setItem(KANJI_STORE, JSON.stringify({ level: kanjiLevelFilter, index: kanjiIndex }));
+          localStorage.setItem(KANJI_STORE, JSON.stringify({ source: kanjiSource, level: kanjiLevelFilter, index: kanjiIndex }));
         } catch (e) {}
       }
 
@@ -1961,16 +1979,30 @@
 
       function renderKanji() {
         const card = document.getElementById('kanjiCard');
-        if (!card || !kanjiDeck.length) return;
+        if (!card) return;
+        if (!kanjiDeck.length) {
+          document.getElementById('kanjiChar').textContent = '—';
+          document.getElementById('kanjiOn').textContent = '—';
+          document.getElementById('kanjiKun').textContent = '—';
+          document.getElementById('kanjiArti').textContent = '—';
+          document.getElementById('kanjiLevel').textContent = '—';
+          document.getElementById('kanjiLevelBack').textContent = '—';
+          document.getElementById('kanjiProgress').textContent = '0 / 0';
+          return;
+        }
         if (kanjiIndex < 0) kanjiIndex = 0;
         if (kanjiIndex >= kanjiDeck.length) kanjiIndex = kanjiDeck.length - 1;
         const k = kanjiDeck[kanjiIndex];
+        const isIrodori = kanjiSource === 'irodori';
+        const badge = isIrodori ? 'A2' : k.level;
         document.getElementById('kanjiChar').textContent = k.kanji;
-        document.getElementById('kanjiOn').textContent = kanjiOnKatakana(k.on) || '—';
-        document.getElementById('kanjiKun').textContent = k.kun || '—';
+        document.getElementById('kanjiOnLabel').textContent = isIrodori ? 'Bacaan' : "On'yomi";
+        document.getElementById('kanjiKunRow').style.display = isIrodori ? 'none' : '';
+        document.getElementById('kanjiOn').textContent = isIrodori ? (k.kana || '—') : (kanjiOnKatakana(k.on) || '—');
+        document.getElementById('kanjiKun').textContent = isIrodori ? '' : (k.kun || '—');
         document.getElementById('kanjiArti').textContent = k.arti || '—';
-        document.getElementById('kanjiLevel').textContent = k.level;
-        document.getElementById('kanjiLevelBack').textContent = k.level;
+        document.getElementById('kanjiLevel').textContent = badge;
+        document.getElementById('kanjiLevelBack').textContent = badge;
         document.getElementById('kanjiProgress').textContent = `${kanjiIndex + 1} / ${kanjiDeck.length}`;
         card.classList.remove('is-flipped');
       }
