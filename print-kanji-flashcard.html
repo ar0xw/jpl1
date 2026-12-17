@@ -376,6 +376,12 @@
   <div class="toolbar no-print">
     <strong>Flashcard Kanji JFT A2 Lipat <span id="meta">245 kanji · 6 × 3,5 cm</span></strong>
     <div class="spacer"></div>
+    <label class="paper-pick">Data
+      <select id="dataSource" aria-label="Sumber data kanji">
+        <option value="jlpt">JFT A2 · 245 kanji</option>
+        <option value="irodori">JFT A2 + Irodori · 613 kata</option>
+      </select>
+    </label>
     <label class="paper-pick">Kertas
       <select id="paperSize" aria-label="Ukuran kertas">
         <option value="a4">A4 landscape · 10/lembar</option>
@@ -396,7 +402,7 @@
     <ol>
       <li>Gunakan skala <strong>100%</strong>, margin tambahan <strong>0</strong>, dan kertas <b id="noticePaper">A4</b> landscape.</li>
       <li>Lubangi lingkaran <strong>3 mm</strong> di pojok kiri depan, menembus kedua lapisan, untuk ring.</li>
-      <li><span id="noticeCards">10 kartu lipat per lembar (2 pasang × 5 baris)</span>. Total <strong id="noticeTotal">245</strong> kanji JFT-Basic A2 (N5 + N4).</li>
+      <li><span id="noticeCards">10 kartu lipat per lembar (2 pasang × 5 baris)</span>. Total <strong id="noticeTotal">245</strong> <span id="noticeKind">kanji JFT-Basic A2 (N5 + N4)</span>.</li>
     </ol>
   </div>
 
@@ -407,7 +413,10 @@
     (function () {
       'use strict';
 
-      const DATA = typeof KANJI_JFT_DATA !== 'undefined' ? KANJI_JFT_DATA : [];
+      const JFT_DATA = typeof KANJI_JFT_DATA !== 'undefined' ? KANJI_JFT_DATA : [];
+      let DATA = JFT_DATA.slice();
+      let sourceKey = 'jlpt';
+      let IRODORI_DATA = null;
       const SIZES = {
         a4: {
           perPage: 10,
@@ -441,8 +450,10 @@
         meta: document.getElementById('meta'),
         total: document.getElementById('noticeTotal'),
         paper: document.getElementById('paperSize'),
+        source: document.getElementById('dataSource'),
         noticePaper: document.getElementById('noticePaper'),
         noticeCards: document.getElementById('noticeCards'),
+        noticeKind: document.getElementById('noticeKind'),
         pageSizeStyle: document.getElementById('pageSizeStyle'),
       };
 
@@ -500,6 +511,7 @@
 
       function pairHtml(card) {
         const levelClass = card.level === 'N4' ? 'n4' : 'n5';
+        const isIrodori = sourceKey === 'irodori';
         return `
           <article class="pair ${levelClass}">
             <div class="face front">
@@ -510,8 +522,8 @@
               </div>
             </div>
             <div class="face back">
-              ${readRow('音', card.on)}
-              ${readRow('訓', card.kun)}
+              ${readRow(isIrodori ? '読' : '音', card.on)}
+              ${isIrodori ? '' : readRow('訓', card.kun)}
               <div class="rule"></div>
               <div class="arti">${esc(card.arti)}</div>
             </div>
@@ -549,8 +561,11 @@
             }).join('')
           : '<div class="page"><p class="empty">Tidak ada kartu untuk ditampilkan.</p></div>';
 
-        if (els.meta) els.meta.textContent = `${DATA.length} kanji · 6 × 3,5 cm · ${pages.length} lembar ${cfg.paper}`;
+        if (els.meta) els.meta.textContent = `${DATA.length} ${sourceKey === 'irodori' ? 'kata' : 'kanji'} · 6 × 3,5 cm · ${pages.length} lembar ${cfg.paper}`;
         if (els.total) els.total.textContent = String(DATA.length);
+        if (els.noticeKind) els.noticeKind.textContent = sourceKey === 'irodori'
+          ? 'kata kanji JFT A2 + Irodori'
+          : 'kanji JFT-Basic A2 (N5 + N4)';
       }
 
       const urlPaper = new URLSearchParams(location.search).get('paper');

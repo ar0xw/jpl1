@@ -909,6 +909,8 @@
     let isSpeakingTTS = false;
     let recRunning = false;
     let voiceRestartTimer = null;
+    let voiceStartTimer = null;
+    let lastInterimUi = 0;
     let startAttempts = 0;
     let audioCtx = null;
 
@@ -1250,11 +1252,17 @@
       rec.lang = 'ja-JP';
       rec.continuous = true;
       rec.interimResults = true;
-      rec.maxAlternatives = 8;
+      rec.maxAlternatives = 4;
 
       rec.onstart = () => {
         recRunning = true;
         startAttempts = 0;
+        clearTimeout(voiceStartTimer);
+        if (isVoiceActive && !isAdvancingVoice) updateVoiceUI();
+      };
+
+      rec.onspeechstart = () => {
+        if (isVoiceActive && !isAdvancingVoice) updateVoiceUI('Suara terdeteksi…');
       };
 
       rec.onresult = (event) => {
@@ -1302,12 +1310,16 @@
               updateVoiceUI();
               startListeningSafe();
             }
-          }, 520);
+          }, 360);
         } else if (hasFinal) {
           // Hasil sementara jangan bikin status berkedip; tunggu kalimat selesai.
           updateVoiceUI(`Dengar: "${primaryHeard}" — ulangi`);
         } else {
-          updateVoiceUI(`Mendengar: "${primaryHeard}"…`);
+          const now = Date.now();
+          if (now - lastInterimUi > 90) {
+            lastInterimUi = now;
+            updateVoiceUI(`Mendengar: "${primaryHeard}"…`);
+          }
         }
       };
 
@@ -1334,13 +1346,18 @@
           showToast('Pengenalan suara Jepang belum didukung browser ini');
         }
         // 'no-speech' / 'aborted' / 'network' biarkan onend yang memulai ulang.
+        if (err === 'no-speech' || err === 'aborted' || err === 'network') {
+          recRunning = false;
+          clearTimeout(voiceStartTimer);
+        }
       };
 
       rec.onend = () => {
         recRunning = false;
+        clearTimeout(voiceStartTimer);
         if (isVoiceActive && !isAdvancingVoice && !isSpeakingTTS) {
           clearTimeout(voiceRestartTimer);
-          voiceRestartTimer = setTimeout(() => startListeningSafe(), 70);
+          voiceRestartTimer = setTimeout(() => startListeningSafe(), 10);
         }
       };
 
@@ -1360,12 +1377,20 @@
         recognition.start();
         recRunning = true;
         startAttempts = 0;
+        clearTimeout(voiceStartTimer);
+        // Kalau onstart tidak kunjung datang, reset supaya mic tidak macet.
+        voiceStartTimer = setTimeout(() => {
+          if (!isVoiceActive || isAdvancingVoice || !recRunning) return;
+          recRunning = false;
+          try { recognition.abort(); } catch (e) {}
+          startListeningSafe();
+        }, 1500);
       } catch (e) {
         recRunning = false;
         startAttempts += 1;
-        if (startAttempts <= 2) {
+        if (startAttempts <= 4) {
           clearTimeout(voiceRestartTimer);
-          voiceRestartTimer = setTimeout(() => startListeningSafe(), 260);
+          voiceRestartTimer = setTimeout(() => startListeningSafe(), 120);
         }
       }
     }
@@ -1373,6 +1398,7 @@
     function stopListening() {
       isAdvancingVoice = false;
       clearTimeout(voiceRestartTimer);
+      clearTimeout(voiceStartTimer);
       if (recognition) {
         try { recognition.abort(); } catch (e) {}
         try { recognition.stop(); } catch (e) {}
@@ -1386,7 +1412,7 @@
       if (isVoiceActive) {
         isAdvancingVoice = false;
         startAttempts = 0;
-        updateVoiceUI();
+        updateVoiceUI('Menyiapkan mikrofon…');
         startListeningSafe();
       } else {
         stopListening();
