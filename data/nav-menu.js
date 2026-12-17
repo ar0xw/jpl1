@@ -178,7 +178,7 @@
       kosakata: { href: autoPrintHref('print.html'), label: 'Cetak kosakata A4' },
       imjapan: { href: autoPrintHref('print-imjapan.html'), label: 'Cetak kotoba A4' },
       tekisuto: { href: autoPrintHref('print-imjapan.html'), label: 'Cetak tekisuto A4' },
-      flashcard: { href: autoPrintHref('print.html'), label: 'Cetak flashcard A4' },
+      flashcard: { href: autoPrintHref('print.html?layout=flashcard'), label: 'Cetak flashcard A4' },
     };
     return targets[activePage] || targets[path] || null;
   }
