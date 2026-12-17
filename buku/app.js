@@ -258,6 +258,7 @@
     els.chapter.dataset.note = `buku-bab-${id}`;
     els.chapter.hidden = false;
     if (window.PembahasanNotes) window.PembahasanNotes.refresh();
+    document.dispatchEvent(new CustomEvent('nihongo-chapter-rendered'));
     els.searchResults.hidden = true;
     els.chapterNav.hidden = false;
     renderChapterNav(chapter);
