@@ -130,28 +130,32 @@
     }).join('');
   }
 
+  function autoPrintHref(href) {
+    return `${href}${href.includes('?') ? '&' : '?'}print=1`;
+  }
+
   function getPrintTarget(activePage) {
     const path = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
     const deck = new URLSearchParams(location.search).get('deck') || '';
 
     if (path === 'hafalan-4-lembar') {
-      if (deck === 'kanji') return { href: 'print-kanji-flashcard.html', label: 'Cetak kanji lipat' };
-      if (deck === 'kerja') return { href: 'print-kata-kerja.html', label: 'Cetak kata kerja' };
-      if (deck === 'benda' || deck === 'kotoba') return { href: 'print-imjapan.html', label: 'Cetak kotoba' };
-      return { href: 'print-imjapan.html', label: 'Cetak materi' };
+      if (deck === 'kanji') return { href: autoPrintHref('print-kanji-flashcard.html'), label: 'Cetak kanji lipat' };
+      if (deck === 'kerja') return { href: autoPrintHref('print-kata-kerja.html'), label: 'Cetak kata kerja' };
+      if (deck === 'benda' || deck === 'kotoba') return { href: autoPrintHref('print-imjapan.html'), label: 'Cetak kotoba' };
+      return { href: autoPrintHref('print-imjapan.html'), label: 'Cetak materi' };
     }
     if (path === 'flashcard-deck') {
-      if (deck === 'kerja') return { href: 'print-kata-kerja-flashcard.html', label: 'Cetak kata kerja lipat' };
-      return { href: 'print.html', label: 'Cetak kosakata' };
+      if (deck === 'kerja') return { href: autoPrintHref('print-kata-kerja-flashcard.html'), label: 'Cetak kata kerja lipat' };
+      return { href: autoPrintHref('print.html'), label: 'Cetak kosakata' };
     }
 
     const targets = {
-      kana: { href: 'print-kana.html', label: 'Cetak kana A4' },
-      'mengenal-kana': { href: 'print-kana.html', label: 'Cetak kana A4' },
-      kosakata: { href: 'print.html', label: 'Cetak kosakata A4' },
-      imjapan: { href: 'print-imjapan.html', label: 'Cetak kotoba A4' },
-      tekisuto: { href: 'print-imjapan.html', label: 'Cetak tekisuto A4' },
-      flashcard: { href: 'print.html', label: 'Cetak flashcard A4' },
+      kana: { href: autoPrintHref('print-kana.html'), label: 'Cetak kana A4' },
+      'mengenal-kana': { href: autoPrintHref('print-kana.html'), label: 'Cetak kana A4' },
+      kosakata: { href: autoPrintHref('print.html'), label: 'Cetak kosakata A4' },
+      imjapan: { href: autoPrintHref('print-imjapan.html'), label: 'Cetak kotoba A4' },
+      tekisuto: { href: autoPrintHref('print-imjapan.html'), label: 'Cetak tekisuto A4' },
+      flashcard: { href: autoPrintHref('print.html'), label: 'Cetak flashcard A4' },
     };
     return targets[activePage] || targets[path] || null;
   }
