@@ -912,6 +912,13 @@
       line-height: 1;
       color: var(--nb-ink);
     }
+    .kanji-char.word-2 { font-size: 108px; }
+    .kanji-char.word-3 { font-size: 86px; }
+    .kanji-char.word-4 { font-size: 68px; }
+    .kanji-char.word-5 { font-size: 56px; }
+    .kanji-char.word-6 { font-size: 48px; }
+    .kanji-char.word-7 { font-size: 42px; }
+    .kanji-char.word-8 { font-size: 36px; }
     .kanji-hint {
       position: absolute;
       bottom: 12px;
@@ -961,6 +968,13 @@
     @media (max-width: 640px) {
       .kanji-stage { height: 300px; }
       .kanji-char { font-size: 110px; }
+      .kanji-char.word-2 { font-size: 92px; }
+      .kanji-char.word-3 { font-size: 74px; }
+      .kanji-char.word-4 { font-size: 58px; }
+      .kanji-char.word-5 { font-size: 48px; }
+      .kanji-char.word-6 { font-size: 42px; }
+      .kanji-char.word-7 { font-size: 36px; }
+      .kanji-char.word-8 { font-size: 32px; }
       .kanji-read b { font-size: 16px; }
       .kanji-mean b { font-size: 18px; }
     }
@@ -1981,7 +1995,9 @@
         const card = document.getElementById('kanjiCard');
         if (!card) return;
         if (!kanjiDeck.length) {
-          document.getElementById('kanjiChar').textContent = '—';
+          const emptyChar = document.getElementById('kanjiChar');
+          emptyChar.className = 'kanji-char';
+          emptyChar.textContent = '—';
           document.getElementById('kanjiOn').textContent = '—';
           document.getElementById('kanjiKun').textContent = '—';
           document.getElementById('kanjiArti').textContent = '—';
@@ -1995,7 +2011,9 @@
         const k = kanjiDeck[kanjiIndex];
         const isIrodori = kanjiSource === 'irodori';
         const badge = isIrodori ? 'A2' : k.level;
-        document.getElementById('kanjiChar').textContent = k.kanji;
+        const charEl = document.getElementById('kanjiChar');
+        charEl.textContent = k.kanji;
+        charEl.className = 'kanji-char' + (isIrodori && k.kanji.length > 1 ? ` word-${Math.min(8, k.kanji.length)}` : '');
         document.getElementById('kanjiOnLabel').textContent = isIrodori ? 'Bacaan' : "On'yomi";
         document.getElementById('kanjiKunRow').style.display = isIrodori ? 'none' : '';
         document.getElementById('kanjiOn').textContent = isIrodori ? (k.kana || '—') : (kanjiOnKatakana(k.on) || '—');
