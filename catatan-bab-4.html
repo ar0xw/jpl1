@@ -250,7 +250,6 @@
     }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
-  <link rel="stylesheet" href="data/gemini-chat.css" />
   <link rel="stylesheet" href="data/catatan-notes.css" />
 <script src="data/site-runtime.js"></script>
 </head>
@@ -567,39 +566,6 @@
       </ol>
     </section>
 
-    <!-- Chat Gemini -->
-    <section id="gemini-chat" class="nb-card p-4 sm:p-5 gem-chat no-print" data-gemini-chat aria-labelledby="gemTitle">
-      <div class="gem-head">
-        <div>
-          <span class="gem-kicker">Pembahasan Bab 4</span>
-          <b id="gemTitle">Tanya Gemini</b>
-          <small>Gemini 4 Hydrogen &middot; Medium. Kirim jawabanmu, Gemini koreksi partikel, bentuk kata kerja, dan urutannya.</small>
-        </div>
-        <button type="button" class="gem-key-toggle">API key</button>
-      </div>
-      <div class="gem-key" hidden>
-        <p><b>API key Gemini</b> &mdash; dapatkan di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Disimpan hanya di browser ini.</p>
-        <div class="gem-key-row">
-          <input type="password" class="gem-key-input" placeholder="AIza..." autocomplete="off" spellcheck="false" aria-label="API key Gemini" />
-          <button type="button" class="gem-key-save">Simpan</button>
-          <button type="button" class="gem-key-clear">Hapus</button>
-        </div>
-      </div>
-      <div class="gem-log" aria-live="polite">
-        <div class="gem-empty">
-          <p>Tulis jawaban tugas di atas atau pertanyaan tentang Bab 4. Gemini akan mengoreksi, bukan langsung memberi kunci.</p>
-          <button type="button" class="gem-setup">Atur API key Gemini</button>
-        </div>
-      </div>
-      <form class="gem-form">
-        <textarea class="gem-input" rows="3" placeholder="Contoh: 1. アリさんはいつ休みますか。…"></textarea>
-        <div class="gem-actions">
-          <span class="gem-note">Enter kirim &middot; Shift+Enter baris baru</span>
-          <button type="button" class="gem-reset">Reset</button>
-          <button type="submit" class="gem-send">Kirim</button>
-        </div>
-      </form>
-    </section>
   </main>
 
   <script>
@@ -756,7 +722,6 @@
     renderQuiz();
   </script>
   <script src="data/pembahasan-notes.js" defer></script>
-  <script src="data/gemini-chat.js" defer></script>
   <script src="data/live-edit.js" defer></script>
   <script src="data/page-track.js" defer></script>
 </body>
