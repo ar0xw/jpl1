@@ -179,7 +179,12 @@
     4: {
       href: "../catatan-bab-4.html",
       title: "Pembahasan Bab 4",
-      desc: "7 pola kalimat, tabel ます / ました, partikel に, flashcard, kuis, dan tugas dengan koreksi Gemini.",
+      desc: "7 pola kalimat, tabel ます / ました, partikel に, flashcard, kuis, dan tugas.",
+    },
+    5: {
+      href: "../catatan-bab-5.html",
+      title: "Pembahasan Bab 5",
+      desc: "5 pola kalimat, partikel へ・に・で・と, transportasi, kalender, flashcard, dan kuis.",
     },
   };
 
@@ -244,12 +249,15 @@
         <h1 class="chapter-title-jp">${escapeHtml(title)}${kana ? `<span class="kana">${escapeHtml(kana)}</span>` : ""}</h1>
         ${romaji ? `<p class="chapter-title-romaji romaji">${escapeHtml(romaji)}</p>` : ""}
         <div class="source-pages">${sourcePages}</div>
+        <p class="chapter-note-hint">Klik kanan pada teks untuk menambah catatan pribadi.</p>
       </header>
       ${noteHtml}
       ${blocks}
     `;
 
+    els.chapter.dataset.note = `buku-bab-${id}`;
     els.chapter.hidden = false;
+    if (window.PembahasanNotes) window.PembahasanNotes.refresh();
     els.searchResults.hidden = true;
     els.chapterNav.hidden = false;
     renderChapterNav(chapter);

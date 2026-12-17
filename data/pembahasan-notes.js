@@ -203,4 +203,6 @@
   });
 
   renderAll();
+  window.PembahasanNotes = { refresh: renderAll };
+  document.addEventListener('nihongo-chapter-rendered', renderAll);
 })();

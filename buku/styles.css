@@ -897,6 +897,12 @@ body.show-source .source-pages {
 .chapter-note-arrow { flex: none; color: var(--nb-muted); font-size: 16px; }
 .chapter-note:hover .chapter-note-arrow { color: var(--nb-blue); }
 
+.chapter-note-hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--nb-muted);
+}
+
 /* ---------- Blocks ---------- */
 
 .block {
