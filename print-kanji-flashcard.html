@@ -137,6 +137,22 @@
     padding: 4mm;
   }
 
+  .hcuts {
+    position: absolute;
+    left: 4mm;
+    right: 4mm;
+    top: 4mm;
+    bottom: 4mm;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .hcuts span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: .4mm dashed var(--cut);
+  }
+
   .crop {
     position: absolute;
     width: 4mm;
@@ -411,6 +427,7 @@
                     <span class="crop bl" aria-hidden="true"></span>
                     <span class="crop br" aria-hidden="true"></span>
                     <div class="grid">${pairs.map(pairHtml).join('')}</div>
+                    <div class="hcuts" aria-hidden="true">${Array.from({ length: rows }, (_, i) => `<span style="top:${(i + 1) * 35}mm"></span>`).join('')}</div>
                   </div>
                 </section>`;
             }).join('')
