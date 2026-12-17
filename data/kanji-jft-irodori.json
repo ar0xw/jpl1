@@ -1,0 +1,3685 @@
+{
+  "title": "Kanji JFT A2 + Tambahan Kanji Irodori",
+  "source": "KANJI JFT A2 +TAMBAHAN KANJI IRODORI-1.pdf",
+  "count": 613,
+  "items": [
+    {
+      "no": 1,
+      "kanji": "魚",
+      "kana": "さかな",
+      "arti": "Ikan"
+    },
+    {
+      "no": 2,
+      "kanji": "肉",
+      "kana": "にく",
+      "arti": "Daging"
+    },
+    {
+      "no": 3,
+      "kanji": "卵",
+      "kana": "たまご",
+      "arti": "Telur"
+    },
+    {
+      "no": 4,
+      "kanji": "水",
+      "kana": "みず",
+      "arti": "Air"
+    },
+    {
+      "no": 5,
+      "kanji": "食べます",
+      "kana": "たべます",
+      "arti": "Makan"
+    },
+    {
+      "no": 6,
+      "kanji": "飲みます",
+      "kana": "のみます",
+      "arti": "Minum"
+    },
+    {
+      "no": 7,
+      "kanji": "大きい",
+      "kana": "おおきい",
+      "arti": "Besar"
+    },
+    {
+      "no": 8,
+      "kanji": "小さい",
+      "kana": "ちいさい",
+      "arti": "Kecil"
+    },
+    {
+      "no": 9,
+      "kanji": "新しい",
+      "kana": "あたらしい",
+      "arti": "Baru"
+    },
+    {
+      "no": 10,
+      "kanji": "古い",
+      "kana": "ふるい",
+      "arti": "Lama, usang"
+    },
+    {
+      "no": 11,
+      "kanji": "～時",
+      "kana": "～じ",
+      "arti": "~ jam"
+    },
+    {
+      "no": 12,
+      "kanji": "～分",
+      "kana": "～ふん、ぷん、ぶん",
+      "arti": "~ menit"
+    },
+    {
+      "no": 13,
+      "kanji": "～半",
+      "kana": "～はん",
+      "arti": "~ setengah"
+    },
+    {
+      "no": 14,
+      "kanji": "月曜日",
+      "kana": "げつようび",
+      "arti": "Senin"
+    },
+    {
+      "no": 15,
+      "kanji": "火曜日",
+      "kana": "かようび",
+      "arti": "Selasa"
+    },
+    {
+      "no": 16,
+      "kanji": "水曜日",
+      "kana": "すいようび",
+      "arti": "Rabu"
+    },
+    {
+      "no": 17,
+      "kanji": "木曜日",
+      "kana": "もくようび",
+      "arti": "Kamis"
+    },
+    {
+      "no": 18,
+      "kanji": "金曜日",
+      "kana": "きんようび",
+      "arti": "Jumat"
+    },
+    {
+      "no": 19,
+      "kanji": "土曜日",
+      "kana": "どようび",
+      "arti": "Sabtu"
+    },
+    {
+      "no": 20,
+      "kanji": "日曜日",
+      "kana": "にちようび",
+      "arti": "Minggu"
+    },
+    {
+      "no": 21,
+      "kanji": "言います",
+      "kana": "いいます",
+      "arti": "Berkata"
+    },
+    {
+      "no": 22,
+      "kanji": "話します",
+      "kana": "はなします",
+      "arti": "Berbicara"
+    },
+    {
+      "no": 23,
+      "kanji": "読みます",
+      "kana": "よみます",
+      "arti": "Membaca"
+    },
+    {
+      "no": 24,
+      "kanji": "見ます",
+      "kana": "みます",
+      "arti": "Melihat"
+    },
+    {
+      "no": 25,
+      "kanji": "聞きます",
+      "kana": "ききます",
+      "arti": "Mendengarkan"
+    },
+    {
+      "no": 26,
+      "kanji": "書きます",
+      "kana": "かきます",
+      "arti": "Menulis"
+    },
+    {
+      "no": 27,
+      "kanji": "一",
+      "kana": "いち",
+      "arti": "Satu"
+    },
+    {
+      "no": 28,
+      "kanji": "二",
+      "kana": "に",
+      "arti": "Dua"
+    },
+    {
+      "no": 29,
+      "kanji": "三",
+      "kana": "さん",
+      "arti": "Tiga"
+    },
+    {
+      "no": 30,
+      "kanji": "四",
+      "kana": "よん、し",
+      "arti": "Empat"
+    },
+    {
+      "no": 31,
+      "kanji": "五",
+      "kana": "ご",
+      "arti": "Lima"
+    },
+    {
+      "no": 32,
+      "kanji": "六",
+      "kana": "ろく",
+      "arti": "Enam"
+    },
+    {
+      "no": 33,
+      "kanji": "七",
+      "kana": "なな、しち",
+      "arti": "Tujuh"
+    },
+    {
+      "no": 34,
+      "kanji": "八",
+      "kana": "はち",
+      "arti": "Delapan"
+    },
+    {
+      "no": 35,
+      "kanji": "九",
+      "kana": "きゅう",
+      "arti": "Sembilan"
+    },
+    {
+      "no": 36,
+      "kanji": "十",
+      "kana": "じゅう",
+      "arti": "Sepuluh"
+    },
+    {
+      "no": 37,
+      "kanji": "～年",
+      "kana": "～ねん",
+      "arti": "~ tahun"
+    },
+    {
+      "no": 38,
+      "kanji": "～月",
+      "kana": "～がつ",
+      "arti": "~ bulan"
+    },
+    {
+      "no": 39,
+      "kanji": "～日",
+      "kana": "～にち",
+      "arti": "~ tanggal"
+    },
+    {
+      "no": 40,
+      "kanji": "東",
+      "kana": "ひがし",
+      "arti": "Timur"
+    },
+    {
+      "no": 41,
+      "kanji": "西",
+      "kana": "にし",
+      "arti": "Barat"
+    },
+    {
+      "no": 42,
+      "kanji": "南",
+      "kana": "みなみ",
+      "arti": "Selatan"
+    },
+    {
+      "no": 43,
+      "kanji": "北",
+      "kana": "きた",
+      "arti": "Utara"
+    },
+    {
+      "no": 44,
+      "kanji": "～口",
+      "kana": "～ぐち",
+      "arti": "~ pintu"
+    },
+    {
+      "no": 45,
+      "kanji": "東口",
+      "kana": "ひがしぐち",
+      "arti": "Pintu timur"
+    },
+    {
+      "no": 46,
+      "kanji": "西口",
+      "kana": "にしぐち",
+      "arti": "Pintu barat"
+    },
+    {
+      "no": 47,
+      "kanji": "南口",
+      "kana": "みなみぐち",
+      "arti": "Pintu selatan"
+    },
+    {
+      "no": 48,
+      "kanji": "北口",
+      "kana": "きたぐち",
+      "arti": "Pintu utara"
+    },
+    {
+      "no": 49,
+      "kanji": "買います",
+      "kana": "かいます",
+      "arti": "Membeli"
+    },
+    {
+      "no": 50,
+      "kanji": "買い物",
+      "kana": "かいもの",
+      "arti": "Belanja"
+    },
+    {
+      "no": 51,
+      "kanji": "お金",
+      "kana": "おかね",
+      "arti": "Uang"
+    },
+    {
+      "no": 52,
+      "kanji": "～円",
+      "kana": "～えん",
+      "arti": "~ yen"
+    },
+    {
+      "no": 53,
+      "kanji": "百",
+      "kana": "ひゃく",
+      "arti": "100"
+    },
+    {
+      "no": 54,
+      "kanji": "千",
+      "kana": "せん",
+      "arti": "1000"
+    },
+    {
+      "no": 55,
+      "kanji": "万",
+      "kana": "まん",
+      "arti": "10000"
+    },
+    {
+      "no": 56,
+      "kanji": "百円",
+      "kana": "ひゃくえん",
+      "arti": "100 yen"
+    },
+    {
+      "no": 57,
+      "kanji": "千円",
+      "kana": "せんえん",
+      "arti": "1000 yen"
+    },
+    {
+      "no": 58,
+      "kanji": "一万円",
+      "kana": "いちまんえん",
+      "arti": "10000 yen"
+    },
+    {
+      "no": 59,
+      "kanji": "行きます",
+      "kana": "いきます",
+      "arti": "Pergi"
+    },
+    {
+      "no": 60,
+      "kanji": "来ます",
+      "kana": "きます",
+      "arti": "Datang"
+    },
+    {
+      "no": 61,
+      "kanji": "会います",
+      "kana": "あいます",
+      "arti": "Bertemu"
+    },
+    {
+      "no": 62,
+      "kanji": "休みます",
+      "kana": "やすみます",
+      "arti": "Libur, istirahat"
+    },
+    {
+      "no": 63,
+      "kanji": "日本",
+      "kana": "にほん",
+      "arti": "Jepang"
+    },
+    {
+      "no": 64,
+      "kanji": "東京",
+      "kana": "とうきょう",
+      "arti": "Tokyo"
+    },
+    {
+      "no": 65,
+      "kanji": "私",
+      "kana": "わたし",
+      "arti": "Saya"
+    },
+    {
+      "no": 66,
+      "kanji": "父",
+      "kana": "ちち",
+      "arti": "Ayah"
+    },
+    {
+      "no": 67,
+      "kanji": "母",
+      "kana": "はは",
+      "arti": "Ibu"
+    },
+    {
+      "no": 68,
+      "kanji": "子供",
+      "kana": "こども",
+      "arti": "Anak"
+    },
+    {
+      "no": 69,
+      "kanji": "男",
+      "kana": "おとこ",
+      "arti": "Laki-laki"
+    },
+    {
+      "no": 70,
+      "kanji": "女",
+      "kana": "おんな",
+      "arti": "Perempuan"
+    },
+    {
+      "no": 71,
+      "kanji": "人",
+      "kana": "ひと",
+      "arti": "Orang"
+    },
+    {
+      "no": 72,
+      "kanji": "お父さん",
+      "kana": "おとうさん",
+      "arti": "Ayah (orang lain)"
+    },
+    {
+      "no": 73,
+      "kanji": "お母さん",
+      "kana": "おかあさん",
+      "arti": "Ibu (orang lain)"
+    },
+    {
+      "no": 74,
+      "kanji": "何人",
+      "kana": "なんにん",
+      "arti": "Berapa orang?"
+    },
+    {
+      "no": 75,
+      "kanji": "国",
+      "kana": "くに",
+      "arti": "Negara"
+    },
+    {
+      "no": 76,
+      "kanji": "外国",
+      "kana": "がいこく",
+      "arti": "Luar negeri"
+    },
+    {
+      "no": 77,
+      "kanji": "～語",
+      "kana": "～ご",
+      "arti": "~ Bahasa"
+    },
+    {
+      "no": 78,
+      "kanji": "日本語",
+      "kana": "にほんご",
+      "arti": "Bahasa Jepang"
+    },
+    {
+      "no": 79,
+      "kanji": "英語",
+      "kana": "えいご",
+      "arti": "Bahasa Inggris"
+    },
+    {
+      "no": 80,
+      "kanji": "中国語",
+      "kana": "ちゅうごくご",
+      "arti": "Bahasa Cina"
+    },
+    {
+      "no": 81,
+      "kanji": "～人",
+      "kana": "～じん／～にん",
+      "arti": "~ orang"
+    },
+    {
+      "no": 82,
+      "kanji": "日本人",
+      "kana": "にほんじん",
+      "arti": "Orang Jepang"
+    },
+    {
+      "no": 83,
+      "kanji": "好き",
+      "kana": "すき",
+      "arti": "Suka"
+    },
+    {
+      "no": 84,
+      "kanji": "本",
+      "kana": "ほん",
+      "arti": "Buku"
+    },
+    {
+      "no": 85,
+      "kanji": "読書",
+      "kana": "どくしょ",
+      "arti": "Bacaan"
+    },
+    {
+      "no": 86,
+      "kanji": "何",
+      "kana": "なに",
+      "arti": "Apa?"
+    },
+    {
+      "no": 87,
+      "kanji": "春",
+      "kana": "はる",
+      "arti": "Musim semi"
+    },
+    {
+      "no": 88,
+      "kanji": "夏",
+      "kana": "なつ",
+      "arti": "Musim panas"
+    },
+    {
+      "no": 89,
+      "kanji": "秋",
+      "kana": "あき",
+      "arti": "Musim gugur"
+    },
+    {
+      "no": 90,
+      "kanji": "冬",
+      "kana": "ふゆ",
+      "arti": "Musim dingin"
+    },
+    {
+      "no": 91,
+      "kanji": "今",
+      "kana": "いま",
+      "arti": "Sekarang"
+    },
+    {
+      "no": 92,
+      "kanji": "花",
+      "kana": "はな",
+      "arti": "Bunga"
+    },
+    {
+      "no": 93,
+      "kanji": "海",
+      "kana": "うみ",
+      "arti": "Laut"
+    },
+    {
+      "no": 94,
+      "kanji": "山",
+      "kana": "やま",
+      "arti": "Gunung"
+    },
+    {
+      "no": 95,
+      "kanji": "川",
+      "kana": "かわ",
+      "arti": "Sungai"
+    },
+    {
+      "no": 96,
+      "kanji": "今日",
+      "kana": "きょう",
+      "arti": "Hari ini"
+    },
+    {
+      "no": 97,
+      "kanji": "天気",
+      "kana": "てんき",
+      "arti": "Cuaca"
+    },
+    {
+      "no": 98,
+      "kanji": "晴れ",
+      "kana": "はれ",
+      "arti": "Cerah"
+    },
+    {
+      "no": 99,
+      "kanji": "雨",
+      "kana": "あめ",
+      "arti": "Hujan"
+    },
+    {
+      "no": 100,
+      "kanji": "雪",
+      "kana": "ゆき",
+      "arti": "Salju"
+    },
+    {
+      "no": 101,
+      "kanji": "雲",
+      "kana": "くも",
+      "arti": "Mendung"
+    },
+    {
+      "no": 102,
+      "kanji": "風",
+      "kana": "かぜ",
+      "arti": "Angin"
+    },
+    {
+      "no": 103,
+      "kanji": "空",
+      "kana": "そら",
+      "arti": "Langit"
+    },
+    {
+      "no": 104,
+      "kanji": "町",
+      "kana": "まち",
+      "arti": "Kota"
+    },
+    {
+      "no": 105,
+      "kanji": "店",
+      "kana": "みせ",
+      "arti": "Toko"
+    },
+    {
+      "no": 106,
+      "kanji": "人気",
+      "kana": "にんき",
+      "arti": "Popularitas, ketenaran"
+    },
+    {
+      "no": 107,
+      "kanji": "多い",
+      "kana": "おおい",
+      "arti": "Banyak"
+    },
+    {
+      "no": 108,
+      "kanji": "少ない",
+      "kana": "すくない",
+      "arti": "Sedikit"
+    },
+    {
+      "no": 109,
+      "kanji": "高い",
+      "kana": "たかい",
+      "arti": "Mahal"
+    },
+    {
+      "no": 110,
+      "kanji": "安い",
+      "kana": "やすい",
+      "arti": "Murah"
+    },
+    {
+      "no": 111,
+      "kanji": "広い",
+      "kana": "ひろい",
+      "arti": "Luas"
+    },
+    {
+      "no": 112,
+      "kanji": "道",
+      "kana": "みち",
+      "arti": "Jalan"
+    },
+    {
+      "no": 113,
+      "kanji": "通り",
+      "kana": "とおり",
+      "arti": "Jalan"
+    },
+    {
+      "no": 114,
+      "kanji": "右",
+      "kana": "みぎ",
+      "arti": "Kanan"
+    },
+    {
+      "no": 115,
+      "kanji": "左",
+      "kana": "ひだり",
+      "arti": "Kiri"
+    },
+    {
+      "no": 116,
+      "kanji": "一つ",
+      "kana": "ひとつ",
+      "arti": "Satu buah"
+    },
+    {
+      "no": 117,
+      "kanji": "二つ",
+      "kana": "ふたつ",
+      "arti": "Dua buah"
+    },
+    {
+      "no": 118,
+      "kanji": "赤い",
+      "kana": "あかい",
+      "arti": "Merah"
+    },
+    {
+      "no": 119,
+      "kanji": "青い",
+      "kana": "あおい",
+      "arti": "Biru"
+    },
+    {
+      "no": 120,
+      "kanji": "黒い",
+      "kana": "くろい",
+      "arti": "Hitam"
+    },
+    {
+      "no": 121,
+      "kanji": "白い",
+      "kana": "しろい",
+      "arti": "Putih"
+    },
+    {
+      "no": 122,
+      "kanji": "時間",
+      "kana": "じかん",
+      "arti": "Waktu"
+    },
+    {
+      "no": 123,
+      "kanji": "場所",
+      "kana": "ばしょ",
+      "arti": "Tempat"
+    },
+    {
+      "no": 124,
+      "kanji": "駅",
+      "kana": "えき",
+      "arti": "Stasiun"
+    },
+    {
+      "no": 125,
+      "kanji": "日",
+      "kana": "ひ",
+      "arti": "Matahari"
+    },
+    {
+      "no": 126,
+      "kanji": "出かけます",
+      "kana": "でかけます",
+      "arti": "Meninggalkan rumah"
+    },
+    {
+      "no": 127,
+      "kanji": "待ちます",
+      "kana": "まちます",
+      "arti": "Menunggu"
+    },
+    {
+      "no": 128,
+      "kanji": "止まります",
+      "kana": "とまります",
+      "arti": "Berhenti"
+    },
+    {
+      "no": 129,
+      "kanji": "食事",
+      "kana": "しょくじ",
+      "arti": "Makan bersama"
+    },
+    {
+      "no": 130,
+      "kanji": "仕事",
+      "kana": "しごと",
+      "arti": "Pekerjaan"
+    },
+    {
+      "no": 131,
+      "kanji": "前",
+      "kana": "まえ",
+      "arti": "Sebelum"
+    },
+    {
+      "no": 132,
+      "kanji": "後",
+      "kana": "あと",
+      "arti": "Setelah"
+    },
+    {
+      "no": 133,
+      "kanji": "朝",
+      "kana": "あさ",
+      "arti": "Pagi"
+    },
+    {
+      "no": 134,
+      "kanji": "昼",
+      "kana": "ひる",
+      "arti": "Siang"
+    },
+    {
+      "no": 135,
+      "kanji": "夜",
+      "kana": "よる",
+      "arti": "Malam"
+    },
+    {
+      "no": 136,
+      "kanji": "乗ります",
+      "kana": "のります",
+      "arti": "Naik"
+    },
+    {
+      "no": 137,
+      "kanji": "学校",
+      "kana": "がっこう",
+      "arti": "Sekolahan"
+    },
+    {
+      "no": 138,
+      "kanji": "小学校",
+      "kana": "しょうがっこう",
+      "arti": "SD"
+    },
+    {
+      "no": 139,
+      "kanji": "中学校",
+      "kana": "ちゅうがっこう",
+      "arti": "SMP"
+    },
+    {
+      "no": 140,
+      "kanji": "高校",
+      "kana": "こうこう",
+      "arti": "SMA"
+    },
+    {
+      "no": 141,
+      "kanji": "大学",
+      "kana": "だいがく",
+      "arti": "Universitas"
+    },
+    {
+      "no": 142,
+      "kanji": "先生",
+      "kana": "せんせい",
+      "arti": "Guru"
+    },
+    {
+      "no": 143,
+      "kanji": "学生",
+      "kana": "がくせい",
+      "arti": "Murid, siswa"
+    },
+    {
+      "no": 144,
+      "kanji": "～年生",
+      "kana": "～ねんせい",
+      "arti": "Kelas ~"
+    },
+    {
+      "no": 145,
+      "kanji": "勉強",
+      "kana": "べんきょう",
+      "arti": "Pelajaran"
+    },
+    {
+      "no": 146,
+      "kanji": "文化",
+      "kana": "ぶんか",
+      "arti": "Kebudayaan"
+    },
+    {
+      "no": 147,
+      "kanji": "音楽",
+      "kana": "おんがく",
+      "arti": "Musik"
+    },
+    {
+      "no": 148,
+      "kanji": "旅行",
+      "kana": "りょこう",
+      "arti": "Wisata"
+    },
+    {
+      "no": 149,
+      "kanji": "留学",
+      "kana": "りゅうがく",
+      "arti": "Belajar di luar negeri"
+    },
+    {
+      "no": 150,
+      "kanji": "友達",
+      "kana": "ともだち",
+      "arti": "Teman"
+    },
+    {
+      "no": 151,
+      "kanji": "楽しい",
+      "kana": "たのしい",
+      "arti": "Gembira"
+    },
+    {
+      "no": 152,
+      "kanji": "週",
+      "kana": "しゅう",
+      "arti": "Minggu"
+    },
+    {
+      "no": 153,
+      "kanji": "～回",
+      "kana": "～かい",
+      "arti": "~ kali"
+    },
+    {
+      "no": 154,
+      "kanji": "食べ物",
+      "kana": "たべもの",
+      "arti": "Makanan"
+    },
+    {
+      "no": 155,
+      "kanji": "飲物",
+      "kana": "のみもの",
+      "arti": "Minuman"
+    },
+    {
+      "no": 156,
+      "kanji": "お茶",
+      "kana": "おちゃ",
+      "arti": "Teh hijau"
+    },
+    {
+      "no": 157,
+      "kanji": "お酒",
+      "kana": "おさけ",
+      "arti": "Sake"
+    },
+    {
+      "no": 158,
+      "kanji": "作ります",
+      "kana": "つくります",
+      "arti": "Membuat"
+    },
+    {
+      "no": 159,
+      "kanji": "持っていきます",
+      "kana": "もっていきます",
+      "arti": "Membawa pergi"
+    },
+    {
+      "no": 160,
+      "kanji": "お願いします",
+      "kana": "おねがいします",
+      "arti": "Tolong"
+    },
+    {
+      "no": 161,
+      "kanji": "料理",
+      "kana": "りょうり",
+      "arti": "Masakan"
+    },
+    {
+      "no": 162,
+      "kanji": "味",
+      "kana": "あじ",
+      "arti": "Rasa"
+    },
+    {
+      "no": 163,
+      "kanji": "色",
+      "kana": "いろ",
+      "arti": "Warna"
+    },
+    {
+      "no": 164,
+      "kanji": "野菜",
+      "kana": "やさい",
+      "arti": "Sayuran"
+    },
+    {
+      "no": 165,
+      "kanji": "少し",
+      "kana": "すこし",
+      "arti": "Sedikit"
+    },
+    {
+      "no": 166,
+      "kanji": "中",
+      "kana": "なか",
+      "arti": "Dalam"
+    },
+    {
+      "no": 167,
+      "kanji": "入っています",
+      "kana": "はいっています",
+      "arti": "Masuk"
+    },
+    {
+      "no": 168,
+      "kanji": "会社",
+      "kana": "かいしゃ",
+      "arti": "Perusahaan"
+    },
+    {
+      "no": 169,
+      "kanji": "本社",
+      "kana": "ほんしゃ",
+      "arti": "Kantor pusat"
+    },
+    {
+      "no": 170,
+      "kanji": "支社",
+      "kana": "ししゃ",
+      "arti": "Kantor cabang"
+    },
+    {
+      "no": 171,
+      "kanji": "出張",
+      "kana": "しゅっちょう",
+      "arti": "Dinas luar kota"
+    },
+    {
+      "no": 172,
+      "kanji": "空港",
+      "kana": "くうこう",
+      "arti": "Bandara"
+    },
+    {
+      "no": 173,
+      "kanji": "出発",
+      "kana": "しゅっぱつ",
+      "arti": "Keberangkatan"
+    },
+    {
+      "no": 174,
+      "kanji": "到着",
+      "kana": "とうちゃく",
+      "arti": "Kedatangan"
+    },
+    {
+      "no": 175,
+      "kanji": "午前",
+      "kana": "ごぜん",
+      "arti": "AM"
+    },
+    {
+      "no": 176,
+      "kanji": "午後",
+      "kana": "ごご",
+      "arti": "PM"
+    },
+    {
+      "no": 177,
+      "kanji": "自分",
+      "kana": "じぶん",
+      "arti": "Sendiri"
+    },
+    {
+      "no": 178,
+      "kanji": "電話",
+      "kana": "でんわ",
+      "arti": "Telepon"
+    },
+    {
+      "no": 179,
+      "kanji": "電気",
+      "kana": "でんき",
+      "arti": "Listrik"
+    },
+    {
+      "no": 180,
+      "kanji": "電車",
+      "kana": "でんしゃ",
+      "arti": "Kereta"
+    },
+    {
+      "no": 181,
+      "kanji": "車",
+      "kana": "くるま",
+      "arti": "Mobil"
+    },
+    {
+      "no": 182,
+      "kanji": "送ります",
+      "kana": "おくります",
+      "arti": "Mengirim"
+    },
+    {
+      "no": 183,
+      "kanji": "使います",
+      "kana": "つかいます",
+      "arti": "Menggunakan"
+    },
+    {
+      "no": 184,
+      "kanji": "借ります",
+      "kana": "かります",
+      "arti": "Meminjam"
+    },
+    {
+      "no": 185,
+      "kanji": "体",
+      "kana": "からだ",
+      "arti": "Badan"
+    },
+    {
+      "no": 186,
+      "kanji": "頭",
+      "kana": "あたま",
+      "arti": "Kepala"
+    },
+    {
+      "no": 187,
+      "kanji": "目",
+      "kana": "め",
+      "arti": "Mata"
+    },
+    {
+      "no": 188,
+      "kanji": "口",
+      "kana": "くち",
+      "arti": "Mulut"
+    },
+    {
+      "no": 189,
+      "kanji": "耳",
+      "kana": "みみ",
+      "arti": "Telinga"
+    },
+    {
+      "no": 190,
+      "kanji": "手",
+      "kana": "て",
+      "arti": "Tangan"
+    },
+    {
+      "no": 191,
+      "kanji": "足",
+      "kana": "あし",
+      "arti": "Kaki"
+    },
+    {
+      "no": 192,
+      "kanji": "上",
+      "kana": "うえ",
+      "arti": "Atas"
+    },
+    {
+      "no": 193,
+      "kanji": "下",
+      "kana": "した",
+      "arti": "Bawah"
+    },
+    {
+      "no": 194,
+      "kanji": "毎～",
+      "kana": "まい～",
+      "arti": "~ setiap"
+    },
+    {
+      "no": 195,
+      "kanji": "毎朝",
+      "kana": "まいあさ",
+      "arti": "Setiap pagi"
+    },
+    {
+      "no": 196,
+      "kanji": "毎日",
+      "kana": "まいにち",
+      "arti": "Setiap hari"
+    },
+    {
+      "no": 197,
+      "kanji": "週末",
+      "kana": "しゅうまつ",
+      "arti": "Akhir pekan"
+    },
+    {
+      "no": 198,
+      "kanji": "元気",
+      "kana": "げんき",
+      "arti": "Sehat"
+    },
+    {
+      "no": 199,
+      "kanji": "外",
+      "kana": "そと",
+      "arti": "Luar"
+    },
+    {
+      "no": 200,
+      "kanji": "起きます",
+      "kana": "おきます",
+      "arti": "Bangun tidur"
+    },
+    {
+      "no": 201,
+      "kanji": "歩きます",
+      "kana": "あるきます",
+      "arti": "Berjalan"
+    },
+    {
+      "no": 202,
+      "kanji": "走ります",
+      "kana": "はしります",
+      "arti": "Berlari"
+    },
+    {
+      "no": 203,
+      "kanji": "泳ぎます",
+      "kana": "およぎます",
+      "arti": "Berenang"
+    },
+    {
+      "no": 204,
+      "kanji": "お祝い",
+      "kana": "おいわい",
+      "arti": "Perayaan"
+    },
+    {
+      "no": 205,
+      "kanji": "誕生日",
+      "kana": "たんじょうび",
+      "arti": "Ulang tahun"
+    },
+    {
+      "no": 206,
+      "kanji": "結婚",
+      "kana": "けっこん",
+      "arti": "Pernikahan"
+    },
+    {
+      "no": 207,
+      "kanji": "絵",
+      "kana": "え",
+      "arti": "Gambar, lukisan"
+    },
+    {
+      "no": 208,
+      "kanji": "写真",
+      "kana": "しゃしん",
+      "arti": "Foto"
+    },
+    {
+      "no": 209,
+      "kanji": "時計",
+      "kana": "とけい",
+      "arti": "Jam"
+    },
+    {
+      "no": 210,
+      "kanji": "着ます",
+      "kana": "きます",
+      "arti": "Memakai pakaian"
+    },
+    {
+      "no": 211,
+      "kanji": "先～",
+      "kana": "せん～",
+      "arti": "~ lalu"
+    },
+    {
+      "no": 212,
+      "kanji": "先週",
+      "kana": "せんしゅう",
+      "arti": "Minggu lalu"
+    },
+    {
+      "no": 213,
+      "kanji": "今月",
+      "kana": "こんげつ",
+      "arti": "Bulan ini"
+    },
+    {
+      "no": 214,
+      "kanji": "来年",
+      "kana": "らいねん",
+      "arti": "Tahun depan"
+    },
+    {
+      "no": 215,
+      "kanji": "今年",
+      "kana": "ことし",
+      "arti": "Tahun ini"
+    },
+    {
+      "no": 216,
+      "kanji": "去年",
+      "kana": "きょねん",
+      "arti": "Tahun lalu"
+    },
+    {
+      "no": 217,
+      "kanji": "家",
+      "kana": "いえ",
+      "arti": "Rumah"
+    },
+    {
+      "no": 218,
+      "kanji": "思います",
+      "kana": "おもいます",
+      "arti": "Mengira"
+    },
+    {
+      "no": 219,
+      "kanji": "自己紹介",
+      "kana": "じこしょうかい",
+      "arti": "Perkenalan"
+    },
+    {
+      "no": 220,
+      "kanji": "名前",
+      "kana": "なまえ",
+      "arti": "Nama"
+    },
+    {
+      "no": 221,
+      "kanji": "意味",
+      "kana": "いみ",
+      "arti": "Arti"
+    },
+    {
+      "no": 222,
+      "kanji": "本屋",
+      "kana": "ほんや",
+      "arti": "Toko buku"
+    },
+    {
+      "no": 223,
+      "kanji": "近く",
+      "kana": "ちかく",
+      "arti": "Dekat"
+    },
+    {
+      "no": 224,
+      "kanji": "住みます",
+      "kana": "すみます",
+      "arti": "Tinggal"
+    },
+    {
+      "no": 225,
+      "kanji": "働きます",
+      "kana": "はたらきます",
+      "arti": "Bekerja"
+    },
+    {
+      "no": 226,
+      "kanji": "～番目",
+      "kana": "～ばんめ",
+      "arti": "Urutan yang ~"
+    },
+    {
+      "no": 227,
+      "kanji": "兄",
+      "kana": "あに",
+      "arti": "Kakak laki-laki (sendiri)"
+    },
+    {
+      "no": 228,
+      "kanji": "兄いさん",
+      "kana": "おにいさん",
+      "arti": "Kakak laki-laki (orang lain)"
+    },
+    {
+      "no": 229,
+      "kanji": "姉",
+      "kana": "あね",
+      "arti": "Kakak perempuan (sendiri)"
+    },
+    {
+      "no": 230,
+      "kanji": "お姉さん",
+      "kana": "おねえさん",
+      "arti": "Kakak perempuan (orang lain)"
+    },
+    {
+      "no": 231,
+      "kanji": "弟",
+      "kana": "おとうと",
+      "arti": "Adik laki-laki (sendiri)"
+    },
+    {
+      "no": 232,
+      "kanji": "妹",
+      "kana": "いもうと",
+      "arti": "Adik perempuan (sendiri)"
+    },
+    {
+      "no": 233,
+      "kanji": "家族",
+      "kana": "かぞく",
+      "arti": "Keluarga"
+    },
+    {
+      "no": 234,
+      "kanji": "長い",
+      "kana": "ながい",
+      "arti": "Panjang"
+    },
+    {
+      "no": 235,
+      "kanji": "短い",
+      "kana": "みじかい",
+      "arti": "Pendek"
+    },
+    {
+      "no": 236,
+      "kanji": "低い",
+      "kana": "ひくい",
+      "arti": "Rendah"
+    },
+    {
+      "no": 237,
+      "kanji": "上手",
+      "kana": "じょうず",
+      "arti": "Pandai"
+    },
+    {
+      "no": 238,
+      "kanji": "歌",
+      "kana": "うた",
+      "arti": "Lagu"
+    },
+    {
+      "no": 239,
+      "kanji": "歌います",
+      "kana": "うたいます",
+      "arti": "Menyanyi"
+    },
+    {
+      "no": 240,
+      "kanji": "客",
+      "kana": "きゃく",
+      "arti": "Tamu"
+    },
+    {
+      "no": 241,
+      "kanji": "注文",
+      "kana": "ちゅうもん",
+      "arti": "Pesanan"
+    },
+    {
+      "no": 242,
+      "kanji": "洋食",
+      "kana": "ようしょく",
+      "arti": "Makanan barat"
+    },
+    {
+      "no": 243,
+      "kanji": "和食",
+      "kana": "わしょく",
+      "arti": "Makanan Jepang"
+    },
+    {
+      "no": 244,
+      "kanji": "牛肉",
+      "kana": "ぎゅうにく",
+      "arti": "Daging sapi"
+    },
+    {
+      "no": 245,
+      "kanji": "地方",
+      "kana": "ちほう",
+      "arti": "Daerah, wilayah"
+    },
+    {
+      "no": 246,
+      "kanji": "有名",
+      "kana": "ゆうめい",
+      "arti": "Terkenal"
+    },
+    {
+      "no": 247,
+      "kanji": "生",
+      "kana": "なま",
+      "arti": "Mentah"
+    },
+    {
+      "no": 248,
+      "kanji": "冷たい",
+      "kana": "つめたい",
+      "arti": "Dingin (benda)"
+    },
+    {
+      "no": 249,
+      "kanji": "ご飯",
+      "kana": "ごはん",
+      "arti": "Nasi"
+    },
+    {
+      "no": 250,
+      "kanji": "塩",
+      "kana": "しお",
+      "arti": "Garam"
+    },
+    {
+      "no": 251,
+      "kanji": "全部",
+      "kana": "ぜんぶ",
+      "arti": "Semua"
+    },
+    {
+      "no": 252,
+      "kanji": "～方",
+      "kana": "～かた",
+      "arti": "Cara~"
+    },
+    {
+      "no": 253,
+      "kanji": "食べ方",
+      "kana": "たべかた",
+      "arti": "Cara makan"
+    },
+    {
+      "no": 254,
+      "kanji": "熱い",
+      "kana": "あつい",
+      "arti": "Panas"
+    },
+    {
+      "no": 255,
+      "kanji": "苦手",
+      "kana": "にがて",
+      "arti": "Susah, berat, tidak begitu suka"
+    },
+    {
+      "no": 256,
+      "kanji": "入れます",
+      "kana": "いれます",
+      "arti": "Memasukkan"
+    },
+    {
+      "no": 257,
+      "kanji": "木",
+      "kana": "き",
+      "arti": "Pohon"
+    },
+    {
+      "no": 258,
+      "kanji": "森",
+      "kana": "もり",
+      "arti": "Hutan"
+    },
+    {
+      "no": 259,
+      "kanji": "島",
+      "kana": "しま",
+      "arti": "Pulau"
+    },
+    {
+      "no": 260,
+      "kanji": "自然",
+      "kana": "しぜん",
+      "arti": "Alam"
+    },
+    {
+      "no": 261,
+      "kanji": "船",
+      "kana": "ふね",
+      "arti": "Kapal"
+    },
+    {
+      "no": 262,
+      "kanji": "暑い",
+      "kana": "あつい",
+      "arti": "Panas"
+    },
+    {
+      "no": 263,
+      "kanji": "帰ります",
+      "kana": "かえります",
+      "arti": "Pulang"
+    },
+    {
+      "no": 264,
+      "kanji": "予約します",
+      "kana": "よやくします",
+      "arti": "Memesan"
+    },
+    {
+      "no": 265,
+      "kanji": "運転します",
+      "kana": "うんてんします",
+      "arti": "Menyetir"
+    },
+    {
+      "no": 266,
+      "kanji": "～中",
+      "kana": "～ちゅう ／～じゅう",
+      "arti": "Sedang/dalam ~"
+    },
+    {
+      "no": 267,
+      "kanji": "旅行中",
+      "kana": "りょこうちゅう",
+      "arti": "Sedang wisata"
+    },
+    {
+      "no": 268,
+      "kanji": "観光地",
+      "kana": "かんこうち",
+      "arti": "Tempat wisata"
+    },
+    {
+      "no": 269,
+      "kanji": "女性",
+      "kana": "じょせい",
+      "arti": "Wanita"
+    },
+    {
+      "no": 270,
+      "kanji": "男性",
+      "kana": "だんせい",
+      "arti": "Pria"
+    },
+    {
+      "no": 271,
+      "kanji": "動物",
+      "kana": "どうぶつ",
+      "arti": "Hewan"
+    },
+    {
+      "no": 272,
+      "kanji": "空気",
+      "kana": "くうき",
+      "arti": "Udara"
+    },
+    {
+      "no": 273,
+      "kanji": "料金",
+      "kana": "りょうきん",
+      "arti": "Biaya/tarif"
+    },
+    {
+      "no": 274,
+      "kanji": "無料",
+      "kana": "むりょう",
+      "arti": "Gratis"
+    },
+    {
+      "no": 275,
+      "kanji": "明るい",
+      "kana": "あかるい",
+      "arti": "Terang"
+    },
+    {
+      "no": 276,
+      "kanji": "便利",
+      "kana": "べんり",
+      "arti": "Praktis"
+    },
+    {
+      "no": 277,
+      "kanji": "一年中",
+      "kana": "いちねんじゅう",
+      "arti": "Dalam satu tahun"
+    },
+    {
+      "no": 278,
+      "kanji": "受付",
+      "kana": "うけつけ",
+      "arti": "Penerima tamu"
+    },
+    {
+      "no": 279,
+      "kanji": "広場",
+      "kana": "ひろば",
+      "arti": "Lapangan"
+    },
+    {
+      "no": 280,
+      "kanji": "問題",
+      "kana": "もんだい",
+      "arti": "Soal, masalah"
+    },
+    {
+      "no": 281,
+      "kanji": "同じ",
+      "kana": "おなじ",
+      "arti": "Sama"
+    },
+    {
+      "no": 282,
+      "kanji": "集まります",
+      "kana": "あつまります",
+      "arti": "Berkumpul"
+    },
+    {
+      "no": 283,
+      "kanji": "始まります",
+      "kana": "はじまります",
+      "arti": "Mulai"
+    },
+    {
+      "no": 284,
+      "kanji": "終わります",
+      "kana": "おわります",
+      "arti": "Selesai"
+    },
+    {
+      "no": 285,
+      "kanji": "中止します",
+      "kana": "ちゅうしします",
+      "arti": "Mengurungkan, membatalkan"
+    },
+    {
+      "no": 286,
+      "kanji": "教えます",
+      "kana": "おしえます",
+      "arti": "Memberitahu"
+    },
+    {
+      "no": 287,
+      "kanji": "祭り",
+      "kana": "まつり",
+      "arti": "Perayaan"
+    },
+    {
+      "no": 288,
+      "kanji": "日本祭り",
+      "kana": "にほんまつり",
+      "arti": "Perayaan Jepang"
+    },
+    {
+      "no": 289,
+      "kanji": "会場",
+      "kana": "かいじょう",
+      "arti": "Ruang pertemuan"
+    },
+    {
+      "no": 290,
+      "kanji": "入場料",
+      "kana": "にゅうじょうりょう",
+      "arti": "Tarif masuk"
+    },
+    {
+      "no": 291,
+      "kanji": "参加者",
+      "kana": "さんかしゃ",
+      "arti": "Peserta"
+    },
+    {
+      "no": 292,
+      "kanji": "急ぎます",
+      "kana": "いそぎます",
+      "arti": "Buru-buru"
+    },
+    {
+      "no": 293,
+      "kanji": "決めます",
+      "kana": "きめます",
+      "arti": "Menentukan"
+    },
+    {
+      "no": 294,
+      "kanji": "知ります",
+      "kana": "しります",
+      "arti": "Kenal, tahu"
+    },
+    {
+      "no": 295,
+      "kanji": "正月",
+      "kana": "しょうがつ",
+      "arti": "Tahun baru"
+    },
+    {
+      "no": 296,
+      "kanji": "年末",
+      "kana": "ねんまつ",
+      "arti": "Akhir tahun"
+    },
+    {
+      "no": 297,
+      "kanji": "年始",
+      "kana": "ねんし",
+      "arti": "Awal tahun"
+    },
+    {
+      "no": 298,
+      "kanji": "親",
+      "kana": "おや",
+      "arti": "Orang tua"
+    },
+    {
+      "no": 299,
+      "kanji": "忙しい",
+      "kana": "いそがしい",
+      "arti": "Sibuk"
+    },
+    {
+      "no": 300,
+      "kanji": "特別",
+      "kana": "とくべつ",
+      "arti": "Istimewa, special"
+    },
+    {
+      "no": 301,
+      "kanji": "帰国",
+      "kana": "きこく",
+      "arti": "Pulang ke negara"
+    },
+    {
+      "no": 302,
+      "kanji": "喜びます",
+      "kana": "よろこびます",
+      "arti": "Merasa senang/gembira"
+    },
+    {
+      "no": 303,
+      "kanji": "幸せ",
+      "kana": "しあわせ",
+      "arti": "Bahagia"
+    },
+    {
+      "no": 304,
+      "kanji": "成長",
+      "kana": "せいちょう",
+      "arti": "Pertumbuhan, perkembangan"
+    },
+    {
+      "no": 305,
+      "kanji": "長生き",
+      "kana": "ながいき",
+      "arti": "Umur panjang, hidup lama"
+    },
+    {
+      "no": 306,
+      "kanji": "願い事",
+      "kana": "ねがいこと",
+      "arti": "Keinginan, kemauan, harapan"
+    },
+    {
+      "no": 307,
+      "kanji": "合格",
+      "kana": "ごうかく",
+      "arti": "Lulus"
+    },
+    {
+      "no": 308,
+      "kanji": "試験",
+      "kana": "しけん",
+      "arti": "Ujian"
+    },
+    {
+      "no": 309,
+      "kanji": "大人",
+      "kana": "おとな",
+      "arti": "Orang Dewasa"
+    },
+    {
+      "no": 310,
+      "kanji": "～式（成人式）",
+      "kana": "～しき（せいじんしき）",
+      "arti": "Upacara ~ (upacara kedewasaan)"
+    },
+    {
+      "no": 311,
+      "kanji": "～市（さいたま市）",
+      "kana": "～し（さいたまし）",
+      "arti": "Kota ~ (kota Saitama)"
+    },
+    {
+      "no": 312,
+      "kanji": "商品",
+      "kana": "しょうひん",
+      "arti": "Barang dagangan"
+    },
+    {
+      "no": 313,
+      "kanji": "電気製品",
+      "kana": "でんきせいひん",
+      "arti": "Peralatan listrik"
+    },
+    {
+      "no": 314,
+      "kanji": "電子レンジ",
+      "kana": "でんしレンジ",
+      "arti": "Oven"
+    },
+    {
+      "no": 315,
+      "kanji": "～機（そうじ機）",
+      "kana": "～き（そうじき）",
+      "arti": "Mesin ~ (mesin penyedot debu)"
+    },
+    {
+      "no": 316,
+      "kanji": "店員",
+      "kana": "てんいん",
+      "arti": "Penjaga toko"
+    },
+    {
+      "no": 317,
+      "kanji": "調子",
+      "kana": "ちょうし",
+      "arti": "Keadaan, kondisi"
+    },
+    {
+      "no": 318,
+      "kanji": "悪い",
+      "kana": "わるい",
+      "arti": "Jelek"
+    },
+    {
+      "no": 319,
+      "kanji": "動きます",
+      "kana": "うごきます",
+      "arti": "Bergerak"
+    },
+    {
+      "no": 320,
+      "kanji": "考えます",
+      "kana": "かんがえます",
+      "arti": "Berfikir"
+    },
+    {
+      "no": 321,
+      "kanji": "音",
+      "kana": "おと",
+      "arti": "Suara"
+    },
+    {
+      "no": 322,
+      "kanji": "出ます",
+      "kana": "でます",
+      "arti": "Keluar"
+    },
+    {
+      "no": 323,
+      "kanji": "機能",
+      "kana": "きのう",
+      "arti": "Fungsi"
+    },
+    {
+      "no": 324,
+      "kanji": "省エネ",
+      "kana": "しょうエネ",
+      "arti": "Penghematan energy"
+    },
+    {
+      "no": 325,
+      "kanji": "日本製",
+      "kana": "にほんせい",
+      "arti": "Produk/buatan Jepang"
+    },
+    {
+      "no": 326,
+      "kanji": "重い",
+      "kana": "おもい",
+      "arti": "Berat"
+    },
+    {
+      "no": 327,
+      "kanji": "軽い",
+      "kana": "かるい",
+      "arti": "Ringan"
+    },
+    {
+      "no": 328,
+      "kanji": "静か",
+      "kana": "しずか",
+      "arti": "Tenang"
+    },
+    {
+      "no": 329,
+      "kanji": "早く",
+      "kana": "はやく",
+      "arti": "Cepat"
+    },
+    {
+      "no": 330,
+      "kanji": "方（こっちの方）",
+      "kana": "ほう（こっちのほう）",
+      "arti": "Arah (arah sini)"
+    },
+    {
+      "no": 331,
+      "kanji": "洗います",
+      "kana": "あらいます",
+      "arti": "Mencuci"
+    },
+    {
+      "no": 332,
+      "kanji": "満足します",
+      "kana": "まんぞくします",
+      "arti": "Puas, merasa puas"
+    },
+    {
+      "no": 333,
+      "kanji": "京都",
+      "kana": "きょうと",
+      "arti": "Kyoto"
+    },
+    {
+      "no": 334,
+      "kanji": "神社",
+      "kana": "じんじゃ",
+      "arti": "Kuil sinto"
+    },
+    {
+      "no": 335,
+      "kanji": "お寺",
+      "kana": "おてら",
+      "arti": "Kuil"
+    },
+    {
+      "no": 336,
+      "kanji": "仏教",
+      "kana": "ぶっきょう",
+      "arti": "Agama budha"
+    },
+    {
+      "no": 337,
+      "kanji": "歴史",
+      "kana": "れきし",
+      "arti": "Sejarah"
+    },
+    {
+      "no": 338,
+      "kanji": "世界",
+      "kana": "せかい",
+      "arti": "Dunia"
+    },
+    {
+      "no": 339,
+      "kanji": "中心",
+      "kana": "ちゅうしん",
+      "arti": "Pusat"
+    },
+    {
+      "no": 340,
+      "kanji": "～世紀（８世紀）",
+      "kana": "～せいき（はっせいき）",
+      "arti": "Abad~"
+    },
+    {
+      "no": 341,
+      "kanji": "～的",
+      "kana": "～てき",
+      "arti": "Bersifat ~/gaya ~"
+    },
+    {
+      "no": 342,
+      "kanji": "日本的",
+      "kana": "にほんてき",
+      "arti": "Khas Jepang"
+    },
+    {
+      "no": 343,
+      "kanji": "歴史的",
+      "kana": "れきしてき",
+      "arti": "Bersejarah"
+    },
+    {
+      "no": 344,
+      "kanji": "飲食",
+      "kana": "いんしょく",
+      "arti": "Makan minum"
+    },
+    {
+      "no": 345,
+      "kanji": "禁止",
+      "kana": "きんし",
+      "arti": "Larangan"
+    },
+    {
+      "no": 346,
+      "kanji": "説明",
+      "kana": "せつめい",
+      "arti": "Penjelasan"
+    },
+    {
+      "no": 347,
+      "kanji": "道具",
+      "kana": "どうぐ",
+      "arti": "Peralatan"
+    },
+    {
+      "no": 348,
+      "kanji": "博物館",
+      "kana": "はくぶつかん",
+      "arti": "Museum"
+    },
+    {
+      "no": 349,
+      "kanji": "必要",
+      "kana": "ひつよう",
+      "arti": "Keperluan, kebutuhan"
+    },
+    {
+      "no": 350,
+      "kanji": "～階（２階）",
+      "kana": "～かい（にかい）",
+      "arti": "Lantai ~ (lantai 2)"
+    },
+    {
+      "no": 351,
+      "kanji": "油",
+      "kana": "あぶら",
+      "arti": "Minyak, oli"
+    },
+    {
+      "no": 352,
+      "kanji": "紙",
+      "kana": "かみ",
+      "arti": "Kertas"
+    },
+    {
+      "no": 353,
+      "kanji": "温度",
+      "kana": "おんど",
+      "arti": "Suhu, derajat"
+    },
+    {
+      "no": 354,
+      "kanji": "活動",
+      "kana": "かつどう",
+      "arti": "Kegiatan, aktivitas"
+    },
+    {
+      "no": 355,
+      "kanji": "会議室",
+      "kana": "かいぎしつ",
+      "arti": "Ruang rapat"
+    },
+    {
+      "no": 356,
+      "kanji": "寒い",
+      "kana": "さむい",
+      "arti": "Dingin (suhu)"
+    },
+    {
+      "no": 357,
+      "kanji": "出します",
+      "kana": "だします",
+      "arti": "Mengeluarkan, mengirim (surat)"
+    },
+    {
+      "no": 358,
+      "kanji": "～度（２８度）",
+      "kana": "～ど（にじゅうはちど）",
+      "arti": "~ derajat (28 derajat)"
+    },
+    {
+      "no": 359,
+      "kanji": "～点（１００点）",
+      "kana": "～てん（１００てん）",
+      "arti": "Nilai ~ (nilai 100)"
+    },
+    {
+      "no": 360,
+      "kanji": "服",
+      "kana": "ふく",
+      "arti": "Baju, pakaian"
+    },
+    {
+      "no": 361,
+      "kanji": "自転車",
+      "kana": "じてんしゃ",
+      "arti": "Sepeda"
+    },
+    {
+      "no": 362,
+      "kanji": "自動車",
+      "kana": "じどうしゃ",
+      "arti": "Mobil"
+    },
+    {
+      "no": 363,
+      "kanji": "売ります",
+      "kana": "うります",
+      "arti": "Menjual"
+    },
+    {
+      "no": 364,
+      "kanji": "貸します",
+      "kana": "かします",
+      "arti": "Meminjamkan"
+    },
+    {
+      "no": 365,
+      "kanji": "返します",
+      "kana": "かえします",
+      "arti": "Mengembalikan"
+    },
+    {
+      "no": 366,
+      "kanji": "変わります",
+      "kana": "かわります",
+      "arti": "Mengganti"
+    },
+    {
+      "no": 367,
+      "kanji": "～用",
+      "kana": "～よう",
+      "arti": "Urusan, keperluan ~"
+    },
+    {
+      "no": 368,
+      "kanji": "子供用",
+      "kana": "こどもよう",
+      "arti": "Urusan anak"
+    },
+    {
+      "no": 369,
+      "kanji": "人生",
+      "kana": "じんせい",
+      "arti": "Kehidupan"
+    },
+    {
+      "no": 370,
+      "kanji": "歌手",
+      "kana": "かしゅ",
+      "arti": "Penyanyi"
+    },
+    {
+      "no": 371,
+      "kanji": "選手",
+      "kana": "せんしゅ",
+      "arti": "Atlit, pemain"
+    },
+    {
+      "no": 372,
+      "kanji": "画家",
+      "kana": "がか",
+      "arti": "Pelukis"
+    },
+    {
+      "no": 373,
+      "kanji": "作家",
+      "kana": "さっか",
+      "arti": "Pengarang"
+    },
+    {
+      "no": 374,
+      "kanji": "入学",
+      "kana": "にゅうがく",
+      "arti": "Masuk sekolah"
+    },
+    {
+      "no": 375,
+      "kanji": "卒業",
+      "kana": "そつぎょう",
+      "arti": "Lulus"
+    },
+    {
+      "no": 376,
+      "kanji": "病気",
+      "kana": "びょうき",
+      "arti": "Sakit"
+    },
+    {
+      "no": 377,
+      "kanji": "若い",
+      "kana": "わかい",
+      "arti": "Muda"
+    },
+    {
+      "no": 378,
+      "kanji": "生まれます",
+      "kana": "うまれます",
+      "arti": "Lahir"
+    },
+    {
+      "no": 379,
+      "kanji": "思い出",
+      "kana": "おもいで",
+      "arti": "Kenang-kenangan, kenangan"
+    },
+    {
+      "no": 380,
+      "kanji": "生活",
+      "kana": "せいかつ",
+      "arti": "Kehidupan"
+    },
+    {
+      "no": 381,
+      "kanji": "映画",
+      "kana": "えいが",
+      "arti": "Film"
+    },
+    {
+      "no": 382,
+      "kanji": "夫",
+      "kana": "おっと",
+      "arti": "Suami (sendiri)"
+    },
+    {
+      "no": 383,
+      "kanji": "妻",
+      "kana": "つま",
+      "arti": "Istri (sendiri)"
+    },
+    {
+      "no": 384,
+      "kanji": "両親",
+      "kana": "りょうしん",
+      "arti": "Orang tua"
+    },
+    {
+      "no": 385,
+      "kanji": "不便",
+      "kana": "ふべん",
+      "arti": "Tidak praktis"
+    },
+    {
+      "no": 386,
+      "kanji": "選びます",
+      "kana": "えらびます",
+      "arti": "Memilih"
+    },
+    {
+      "no": 387,
+      "kanji": "寝ます",
+      "kana": "ねます",
+      "arti": "Tidur"
+    },
+    {
+      "no": 388,
+      "kanji": "サッカー場",
+      "kana": "サッカーじょう",
+      "arti": "Lapangan sepak bola"
+    },
+    {
+      "no": 389,
+      "kanji": "試合",
+      "kana": "しあい",
+      "arti": "Pertandingan"
+    },
+    {
+      "no": 390,
+      "kanji": "日曜日",
+      "kana": "にちようび",
+      "arti": "Minggu"
+    },
+    {
+      "no": 391,
+      "kanji": "強い",
+      "kana": "つよい",
+      "arti": "Kuat"
+    },
+    {
+      "no": 392,
+      "kanji": "弱い",
+      "kana": "よわい",
+      "arti": "Lemah"
+    },
+    {
+      "no": 393,
+      "kanji": "勝ちます",
+      "kana": "かちます",
+      "arti": "Menang"
+    },
+    {
+      "no": 394,
+      "kanji": "負けます",
+      "kana": "まけます",
+      "arti": "Kalah"
+    },
+    {
+      "no": 395,
+      "kanji": "～対～（２対１）",
+      "kana": "～たい～（にたいいち）",
+      "arti": "~ lawan ~ (2 lawan 1)"
+    },
+    {
+      "no": 396,
+      "kanji": "庭",
+      "kana": "にわ",
+      "arti": "Halaman"
+    },
+    {
+      "no": 397,
+      "kanji": "公園",
+      "kana": "こうえん",
+      "arti": "Taman"
+    },
+    {
+      "no": 398,
+      "kanji": "病院",
+      "kana": "びょういん",
+      "arti": "Rumah sakit"
+    },
+    {
+      "no": 399,
+      "kanji": "交通",
+      "kana": "こうつう",
+      "arti": "Lalu lintas"
+    },
+    {
+      "no": 400,
+      "kanji": "通勤",
+      "kana": "つうきん",
+      "arti": "Perjalanan ke kantor"
+    },
+    {
+      "no": 401,
+      "kanji": "安全",
+      "kana": "あんぜん",
+      "arti": "Keselamatan"
+    },
+    {
+      "no": 402,
+      "kanji": "危ない",
+      "kana": "あぶない",
+      "arti": "Bahaya"
+    },
+    {
+      "no": 403,
+      "kanji": "遠い",
+      "kana": "とおい",
+      "arti": "Jauh"
+    },
+    {
+      "no": 404,
+      "kanji": "努めます",
+      "kana": "つとめます",
+      "arti": "Bekerja"
+    },
+    {
+      "no": 405,
+      "kanji": "～以上（２時間以上）",
+      "kana": "～いじょう（にじかんいじょう）",
+      "arti": "~ lebih (2 jam lebih)"
+    },
+    {
+      "no": 406,
+      "kanji": "～以下（６万円以下）",
+      "kana": "～いか（ろくまんえんいか）",
+      "arti": "~ kurang (kurang dari 60.000 yen)"
+    },
+    {
+      "no": 407,
+      "kanji": "海外",
+      "kana": "かいがい",
+      "arti": "Luar negeri"
+    },
+    {
+      "no": 408,
+      "kanji": "食生活",
+      "kana": "しょくせいかつ",
+      "arti": "Susunan makanan"
+    },
+    {
+      "no": 409,
+      "kanji": "健康",
+      "kana": "けんこう",
+      "arti": "Kesehatan"
+    },
+    {
+      "no": 410,
+      "kanji": "家庭料理",
+      "kana": "かていりょうり",
+      "arti": "Masakan rumah tangga"
+    },
+    {
+      "no": 411,
+      "kanji": "材料",
+      "kana": "ざいりょう",
+      "arti": "Bahan"
+    },
+    {
+      "no": 412,
+      "kanji": "量",
+      "kana": "りょう",
+      "arti": "Jumlah, kuantitas, banyaknya"
+    },
+    {
+      "no": 413,
+      "kanji": "米",
+      "kana": "こめ",
+      "arti": "Beras"
+    },
+    {
+      "no": 414,
+      "kanji": "～食",
+      "kana": "～しょく",
+      "arti": "Makan ~"
+    },
+    {
+      "no": 415,
+      "kanji": "朝食",
+      "kana": "ちょうしょく",
+      "arti": "Makan pagi"
+    },
+    {
+      "no": 416,
+      "kanji": "昼食",
+      "kana": "ちゅうしょく",
+      "arti": "Makan siang"
+    },
+    {
+      "no": 417,
+      "kanji": "夕食",
+      "kana": "ゆうしょく",
+      "arti": "Makan malam"
+    },
+    {
+      "no": 418,
+      "kanji": "外食",
+      "kana": "がいしょく",
+      "arti": "Makan di luar"
+    },
+    {
+      "no": 419,
+      "kanji": "定食",
+      "kana": "ていしょく",
+      "arti": "Makanan dengan menu tetap"
+    },
+    {
+      "no": 420,
+      "kanji": "住所",
+      "kana": "じゅうしょ",
+      "arti": "Alamat"
+    },
+    {
+      "no": 421,
+      "kanji": "訪問",
+      "kana": "ほうもん",
+      "arti": "Kunjungan"
+    },
+    {
+      "no": 422,
+      "kanji": "経験",
+      "kana": "けいけん",
+      "arti": "Pengalaman"
+    },
+    {
+      "no": 423,
+      "kanji": "親切",
+      "kana": "しんせつ",
+      "arti": "Ramah"
+    },
+    {
+      "no": 424,
+      "kanji": "座ります",
+      "kana": "すわります",
+      "arti": "Duduk"
+    },
+    {
+      "no": 425,
+      "kanji": "立ちます",
+      "kana": "たちます",
+      "arti": "Berdiri"
+    },
+    {
+      "no": 426,
+      "kanji": "～観（人生観）",
+      "kana": "～かん（じんせいかん）",
+      "arti": "Pandangan ~ (pandangan hidup)"
+    },
+    {
+      "no": 427,
+      "kanji": "約～（約６年間）",
+      "kana": "やく～（やくろくねんかん）",
+      "arti": "Kira-kira, sekitar (sekitar 6 tahun)"
+    },
+    {
+      "no": 428,
+      "kanji": "計画",
+      "kana": "けいかく",
+      "arti": "Rencana, program"
+    },
+    {
+      "no": 429,
+      "kanji": "自信",
+      "kana": "じしん",
+      "arti": "Percaya diri"
+    },
+    {
+      "no": 430,
+      "kanji": "方法",
+      "kana": "ほうほう",
+      "arti": "Cara"
+    },
+    {
+      "no": 431,
+      "kanji": "目的",
+      "kana": "もくてき",
+      "arti": "Tujuan"
+    },
+    {
+      "no": 432,
+      "kanji": "難しい",
+      "kana": "むずかしい",
+      "arti": "Sulit"
+    },
+    {
+      "no": 433,
+      "kanji": "通じます",
+      "kana": "",
+      "arti": "つうじます"
+    },
+    {
+      "no": 434,
+      "kanji": "習います",
+      "kana": "ならいます",
+      "arti": "Belajar kepada"
+    },
+    {
+      "no": 435,
+      "kanji": "学びます",
+      "kana": "まなびます",
+      "arti": "Belajar"
+    },
+    {
+      "no": 436,
+      "kanji": "～級",
+      "kana": "～きゅう",
+      "arti": "Kelas, tingkat ~"
+    },
+    {
+      "no": 437,
+      "kanji": "初級",
+      "kana": "しょきゅう",
+      "arti": "Kelas dasar"
+    },
+    {
+      "no": 438,
+      "kanji": "中級",
+      "kana": "ちゅうきゅう",
+      "arti": "Kelas menengah"
+    },
+    {
+      "no": 439,
+      "kanji": "上級",
+      "kana": "じょうきゅう",
+      "arti": "Kelas atas"
+    },
+    {
+      "no": 440,
+      "kanji": "相手",
+      "kana": "あいて",
+      "arti": "Pasangan, lawan"
+    },
+    {
+      "no": 441,
+      "kanji": "気持ち",
+      "kana": "きもち",
+      "arti": "Perasaan enak"
+    },
+    {
+      "no": 442,
+      "kanji": "恋人",
+      "kana": "こいびと",
+      "arti": "Pacar"
+    },
+    {
+      "no": 443,
+      "kanji": "出会い",
+      "kana": "であい",
+      "arti": "Pertemuan"
+    },
+    {
+      "no": 444,
+      "kanji": "最近",
+      "kana": "さいきん",
+      "arti": "Akhir-akhir ini"
+    },
+    {
+      "no": 445,
+      "kanji": "最高",
+      "kana": "さいこう",
+      "arti": "Teratas, tertinggi"
+    },
+    {
+      "no": 446,
+      "kanji": "出席",
+      "kana": "しゅっせき",
+      "arti": "Kehadiran"
+    },
+    {
+      "no": 447,
+      "kanji": "招待",
+      "kana": "しょうたい",
+      "arti": "Undangan"
+    },
+    {
+      "no": 448,
+      "kanji": "～合う（知り合う）",
+      "kana": "～あう（しりあう）",
+      "arti": "Saling ~ (saling mengenal)"
+    },
+    {
+      "no": 449,
+      "kanji": "社会人",
+      "kana": "しゃかいじん",
+      "arti": "Anggota masyarakat"
+    },
+    {
+      "no": 450,
+      "kanji": "職場",
+      "kana": "しょくば",
+      "arti": "Tempat kerja"
+    },
+    {
+      "no": 451,
+      "kanji": "給料",
+      "kana": "きゅうりょう",
+      "arti": "Gaji"
+    },
+    {
+      "no": 452,
+      "kanji": "人間関係",
+      "kana": "にんげんかんけい",
+      "arti": "Hubungan antar manusia"
+    },
+    {
+      "no": 453,
+      "kanji": "親友",
+      "kana": "しんゆう",
+      "arti": "Teman karib"
+    },
+    {
+      "no": 454,
+      "kanji": "恋愛",
+      "kana": "れんあい",
+      "arti": "Percintaan, asmara"
+    },
+    {
+      "no": 455,
+      "kanji": "相談",
+      "kana": "そうだん",
+      "arti": "Musyawarah"
+    },
+    {
+      "no": 456,
+      "kanji": "心",
+      "kana": "こころ",
+      "arti": "Hati"
+    },
+    {
+      "no": 457,
+      "kanji": "心配",
+      "kana": "しんぱい",
+      "arti": "Khawatir"
+    },
+    {
+      "no": 458,
+      "kanji": "不安",
+      "kana": "ふあん",
+      "arti": "Kegelisahan, kekhawatiran"
+    },
+    {
+      "no": 459,
+      "kanji": "お客様",
+      "kana": "おきゃくさま",
+      "arti": "Tamu"
+    },
+    {
+      "no": 460,
+      "kanji": "手続き",
+      "kana": "てつづき",
+      "arti": "Prosedur"
+    },
+    {
+      "no": 461,
+      "kanji": "飛行機",
+      "kana": "ひこうき",
+      "arti": "Pesawat terbang"
+    },
+    {
+      "no": 462,
+      "kanji": "変更",
+      "kana": "へんこう",
+      "arti": "Perubahan"
+    },
+    {
+      "no": 463,
+      "kanji": "予定",
+      "kana": "よてい",
+      "arti": "Rencana"
+    },
+    {
+      "no": 464,
+      "kanji": "利用",
+      "kana": "りよう",
+      "arti": "Penggunaan, pemakaian"
+    },
+    {
+      "no": 465,
+      "kanji": "忘れ物",
+      "kana": "わすれもの",
+      "arti": "Benda yang tertinggal"
+    },
+    {
+      "no": 466,
+      "kanji": "助けます",
+      "kana": "たすけます",
+      "arti": "Menolong"
+    },
+    {
+      "no": 467,
+      "kanji": "～航空（ＪＦ航空）",
+      "kana": "～こうくう（ＪＦこうくう）",
+      "arti": "Penerbangan ~ (penerbangan JF)"
+    },
+    {
+      "no": 468,
+      "kanji": "～便（１１５便）",
+      "kana": "～びん（ひゃくじゅうごびん）",
+      "arti": "Penerbangan, pos (pos 115)"
+    },
+    {
+      "no": 469,
+      "kanji": "体力",
+      "kana": "たいりょく",
+      "arti": "Kekuatan"
+    },
+    {
+      "no": 470,
+      "kanji": "協力",
+      "kana": "きょうりょく",
+      "arti": "Kerjasama"
+    },
+    {
+      "no": 471,
+      "kanji": "担当",
+      "kana": "たんとう",
+      "arti": "Petugas"
+    },
+    {
+      "no": 472,
+      "kanji": "報告",
+      "kana": "ほうこく",
+      "arti": "Melapor"
+    },
+    {
+      "no": 473,
+      "kanji": "連絡",
+      "kana": "れんらく",
+      "arti": "Menghubungi"
+    },
+    {
+      "no": 474,
+      "kanji": "募集",
+      "kana": "ぼしゅう",
+      "arti": "Penerimaan, perekrutan"
+    },
+    {
+      "no": 475,
+      "kanji": "輸出",
+      "kana": "ゆしゅつ",
+      "arti": "Ekspor"
+    },
+    {
+      "no": 476,
+      "kanji": "輸入",
+      "kana": "ゆにゅう",
+      "arti": "Impor"
+    },
+    {
+      "no": 477,
+      "kanji": "会話",
+      "kana": "かいわ",
+      "arti": "Percakapan"
+    },
+    {
+      "no": 478,
+      "kanji": "形",
+      "kana": "かたち",
+      "arti": "Bentuk"
+    },
+    {
+      "no": 479,
+      "kanji": "漢字",
+      "kana": "かんじ",
+      "arti": "Kanji"
+    },
+    {
+      "no": 480,
+      "kanji": "答え",
+      "kana": "こたえ",
+      "arti": "Jawaban"
+    },
+    {
+      "no": 481,
+      "kanji": "質問",
+      "kana": "しつもん",
+      "arti": "Pertanyaan"
+    },
+    {
+      "no": 482,
+      "kanji": "正しい",
+      "kana": "ただしい",
+      "arti": "Benar"
+    },
+    {
+      "no": 483,
+      "kanji": "読解",
+      "kana": "どっかい",
+      "arti": "Bacaan"
+    },
+    {
+      "no": 484,
+      "kanji": "表現",
+      "kana": "ひょうげん",
+      "arti": "Pengucapan"
+    },
+    {
+      "no": 485,
+      "kanji": "文",
+      "kana": "ぶん",
+      "arti": "Kalimat"
+    },
+    {
+      "no": 486,
+      "kanji": "文型",
+      "kana": "ぶんけい",
+      "arti": "Pola kalimat"
+    },
+    {
+      "no": 487,
+      "kanji": "文法",
+      "kana": "ぶんぽう",
+      "arti": "Tata Bahasa"
+    },
+    {
+      "no": 488,
+      "kanji": "もう一度",
+      "kana": "もういちど",
+      "arti": "Sekali lagi"
+    },
+    {
+      "no": 489,
+      "kanji": "例",
+      "kana": "れい",
+      "arti": "Contoh"
+    },
+    {
+      "no": 490,
+      "kanji": "練習",
+      "kana": "れんしゅう",
+      "arti": "Latihan"
+    },
+    {
+      "no": 491,
+      "kanji": "～枚",
+      "kana": "～まい",
+      "arti": "~ lembar"
+    },
+    {
+      "no": 492,
+      "kanji": "今週",
+      "kana": "こんしゅう",
+      "arti": "Minggu ini"
+    },
+    {
+      "no": 493,
+      "kanji": "今度",
+      "kana": "こんど",
+      "arti": "Lain kali, yang akan datang"
+    },
+    {
+      "no": 494,
+      "kanji": "横",
+      "kana": "よこ",
+      "arti": "Sebelah"
+    },
+    {
+      "no": 495,
+      "kanji": "押します",
+      "kana": "おします",
+      "arti": "Menekan, mendorong"
+    },
+    {
+      "no": 496,
+      "kanji": "引きます",
+      "kana": "ひきます",
+      "arti": "Menarik"
+    },
+    {
+      "no": 497,
+      "kanji": "温泉",
+      "kana": "おんせん",
+      "arti": "Pemandian air panas"
+    },
+    {
+      "no": 498,
+      "kanji": "来週",
+      "kana": "らいしゅう",
+      "arti": "Minggu depan"
+    },
+    {
+      "no": 499,
+      "kanji": "犬",
+      "kana": "いぬ",
+      "arti": "Anjing"
+    },
+    {
+      "no": 500,
+      "kanji": "夕方",
+      "kana": "ゆうがた",
+      "arti": "Sore"
+    },
+    {
+      "no": 501,
+      "kanji": "季節",
+      "kana": "きせつ",
+      "arti": "Musim"
+    },
+    {
+      "no": 502,
+      "kanji": "昨日",
+      "kana": "きのう",
+      "arti": "Kemarin"
+    },
+    {
+      "no": 503,
+      "kanji": "明日",
+      "kana": "あした",
+      "arti": "Besok"
+    },
+    {
+      "no": 504,
+      "kanji": "食堂",
+      "kana": "しょくどう",
+      "arti": "Kantin"
+    },
+    {
+      "no": 505,
+      "kanji": "銀行",
+      "kana": "ぎんこう",
+      "arti": "Bank"
+    },
+    {
+      "no": 506,
+      "kanji": "受付",
+      "kana": "うけつけ",
+      "arti": "Resepsionis"
+    },
+    {
+      "no": 507,
+      "kanji": "門",
+      "kana": "もん",
+      "arti": "Pintu gerbang"
+    },
+    {
+      "no": 508,
+      "kanji": "登ります",
+      "kana": "のぼります",
+      "arti": "Mendaki"
+    },
+    {
+      "no": 509,
+      "kanji": "教科書",
+      "kana": "きょうかしょ",
+      "arti": "Buku panduan"
+    },
+    {
+      "no": 510,
+      "kanji": "教室",
+      "kana": "きょうしつ",
+      "arti": "Ruang kelas"
+    },
+    {
+      "no": 511,
+      "kanji": "参加します",
+      "kana": "さんかします",
+      "arti": "Berpartisipasi"
+    },
+    {
+      "no": 512,
+      "kanji": "用意します",
+      "kana": "よういします",
+      "arti": "Menyiapkan"
+    },
+    {
+      "no": 513,
+      "kanji": "牛肉",
+      "kana": "ぎゅうにく",
+      "arti": "Daging sapi"
+    },
+    {
+      "no": 514,
+      "kanji": "豚肉",
+      "kana": "ぶたにく",
+      "arti": "Daging babi"
+    },
+    {
+      "no": 515,
+      "kanji": "皿",
+      "kana": "さら",
+      "arti": "Piring"
+    },
+    {
+      "no": 516,
+      "kanji": "お湯",
+      "kana": "おゆ",
+      "arti": "Air panas"
+    },
+    {
+      "no": 517,
+      "kanji": "調理方法",
+      "kana": "ちょうりほうほう",
+      "arti": "Cara memasak"
+    },
+    {
+      "no": 518,
+      "kanji": "甘い",
+      "kana": "あまい",
+      "arti": "Manis"
+    },
+    {
+      "no": 519,
+      "kanji": "辛い",
+      "kana": "からい",
+      "arti": "Pedas"
+    },
+    {
+      "no": 520,
+      "kanji": "数字",
+      "kana": "すうじ",
+      "arti": "Angka, bilangan"
+    },
+    {
+      "no": 521,
+      "kanji": "机",
+      "kana": "つくえ",
+      "arti": "Meja"
+    },
+    {
+      "no": 522,
+      "kanji": "都合",
+      "kana": "つごう",
+      "arti": "Keadaan"
+    },
+    {
+      "no": 523,
+      "kanji": "用事",
+      "kana": "ようじ",
+      "arti": "Keperluan"
+    },
+    {
+      "no": 524,
+      "kanji": "氏名",
+      "kana": "しめい",
+      "arti": "Nama lengkap"
+    },
+    {
+      "no": 525,
+      "kanji": "理由",
+      "kana": "りゆう",
+      "arti": "Alasan"
+    },
+    {
+      "no": 526,
+      "kanji": "別に",
+      "kana": "べつに",
+      "arti": "Terpisah, khusus"
+    },
+    {
+      "no": 527,
+      "kanji": "連絡先",
+      "kana": "れんらくさき",
+      "arti": "Alamat yang dapat dihubungi"
+    },
+    {
+      "no": 528,
+      "kanji": "吸います",
+      "kana": "すいます",
+      "arti": "Mengisap"
+    },
+    {
+      "no": 529,
+      "kanji": "取ります",
+      "kana": "とります",
+      "arti": "Mengambil"
+    },
+    {
+      "no": 530,
+      "kanji": "伝えます",
+      "kana": "つたえます",
+      "arti": "Menyampaikan"
+    },
+    {
+      "no": 531,
+      "kanji": "熱",
+      "kana": "ねつ",
+      "arti": "Demam"
+    },
+    {
+      "no": 532,
+      "kanji": "薬",
+      "kana": "くすり",
+      "arti": "Obat"
+    },
+    {
+      "no": 533,
+      "kanji": "医者",
+      "kana": "いしゃ",
+      "arti": "Dokter"
+    },
+    {
+      "no": 534,
+      "kanji": "～才",
+      "kana": "～さい",
+      "arti": "~ tahun (umur)"
+    },
+    {
+      "no": 535,
+      "kanji": "眠い",
+      "kana": "ねむい",
+      "arti": "Ngantuk"
+    },
+    {
+      "no": 536,
+      "kanji": "記入します",
+      "kana": "きにゅうします",
+      "arti": "Mengisi di kertas"
+    },
+    {
+      "no": 537,
+      "kanji": "顔",
+      "kana": "かお",
+      "arti": "Wajah"
+    },
+    {
+      "no": 538,
+      "kanji": "泣きます",
+      "kana": "なきます",
+      "arti": "Menangis"
+    },
+    {
+      "no": 539,
+      "kanji": "会計",
+      "kana": "かいけい",
+      "arti": "Pembayaran"
+    },
+    {
+      "no": 540,
+      "kanji": "電話番号",
+      "kana": "でんわばんごう",
+      "arti": "Nomor telepon"
+    },
+    {
+      "no": 541,
+      "kanji": "牛乳",
+      "kana": "ぎゅうにゅう",
+      "arti": "Susu sapi"
+    },
+    {
+      "no": 542,
+      "kanji": "禁煙",
+      "kana": "きんえん",
+      "arti": "Larangan merokok"
+    },
+    {
+      "no": 543,
+      "kanji": "自由",
+      "kana": "じゆう",
+      "arti": "Bebas"
+    },
+    {
+      "no": 544,
+      "kanji": "切ります",
+      "kana": "きります",
+      "arti": "Memotong"
+    },
+    {
+      "no": 545,
+      "kanji": "焼きます",
+      "kana": "やきます",
+      "arti": "Memanggang"
+    },
+    {
+      "no": 546,
+      "kanji": "旅館",
+      "kana": "りょかん",
+      "arti": "Penginapan"
+    },
+    {
+      "no": 547,
+      "kanji": "遊びます",
+      "kana": "あそびます",
+      "arti": "Bermain"
+    },
+    {
+      "no": 548,
+      "kanji": "調べます",
+      "kana": "しらべます",
+      "arti": "Memeriksa"
+    },
+    {
+      "no": 549,
+      "kanji": "事故",
+      "kana": "じこ",
+      "arti": "Kecelakaan"
+    },
+    {
+      "no": 550,
+      "kanji": "故障",
+      "kana": "こしょう",
+      "arti": "Kerusakan"
+    },
+    {
+      "no": 551,
+      "kanji": "指定席",
+      "kana": "していせき",
+      "arti": "Tempat duduk yang ditetapkan"
+    },
+    {
+      "no": 552,
+      "kanji": "光ります",
+      "kana": "ひかります",
+      "arti": "Bercahaya, bersinar"
+    },
+    {
+      "no": 553,
+      "kanji": "お知らせ",
+      "kana": "おしらせ",
+      "arti": "Pengumuman"
+    },
+    {
+      "no": 554,
+      "kanji": "水道",
+      "kana": "すいどう",
+      "arti": "Ledeng"
+    },
+    {
+      "no": 555,
+      "kanji": "工事",
+      "kana": "こうじ",
+      "arti": "Konstruksi"
+    },
+    {
+      "no": 556,
+      "kanji": "場合",
+      "kana": "ばあい",
+      "arti": "Keadaan, kasus"
+    },
+    {
+      "no": 557,
+      "kanji": "条件",
+      "kana": "じょうけん",
+      "arti": "Syarat-syarat, kondisi"
+    },
+    {
+      "no": 558,
+      "kanji": "開きます",
+      "kana": "ひらきます",
+      "arti": "Membuka"
+    },
+    {
+      "no": 559,
+      "kanji": "生産します",
+      "kana": "せいさんします",
+      "arti": "Memproduksi"
+    },
+    {
+      "no": 560,
+      "kanji": "体験",
+      "kana": "たいけん",
+      "arti": "Pengalaman"
+    },
+    {
+      "no": 561,
+      "kanji": "国際交流",
+      "kana": "こくさいこうりゅう",
+      "arti": "Pertukaran budaya internasional"
+    },
+    {
+      "no": 562,
+      "kanji": "申し込みます",
+      "kana": "もうしこみます",
+      "arti": "Melamar (pekerjaan)"
+    },
+    {
+      "no": 563,
+      "kanji": "昨年",
+      "kana": "さくねん",
+      "arti": "Tahun lalu"
+    },
+    {
+      "no": 564,
+      "kanji": "毎年",
+      "kana": "まいとし",
+      "arti": "Setiap tahun"
+    },
+    {
+      "no": 565,
+      "kanji": "袋",
+      "kana": "ふくろ",
+      "arti": "Kantong"
+    },
+    {
+      "no": 566,
+      "kanji": "店長",
+      "kana": "てんちょう",
+      "arti": "Manajer toko"
+    },
+    {
+      "no": 567,
+      "kanji": "全員",
+      "kana": "ぜんいん",
+      "arti": "Semuanya"
+    },
+    {
+      "no": 568,
+      "kanji": "習慣",
+      "kana": "しゅうかん",
+      "arti": "Kebiasaan"
+    },
+    {
+      "no": 569,
+      "kanji": "普通",
+      "kana": "ふつう",
+      "arti": "Biasa"
+    },
+    {
+      "no": 570,
+      "kanji": "暗い",
+      "kana": "くらい",
+      "arti": "Gelap"
+    },
+    {
+      "no": 571,
+      "kanji": "怒ります",
+      "kana": "おこります",
+      "arti": "Marah"
+    },
+    {
+      "no": 572,
+      "kanji": "入院します",
+      "kana": "にゅういんします",
+      "arti": "Masuk rumah sakit"
+    },
+    {
+      "no": 573,
+      "kanji": "退院します",
+      "kana": "たいいんします",
+      "arti": "Keluar rumah sakit"
+    },
+    {
+      "no": 574,
+      "kanji": "急に",
+      "kana": "きゅうに",
+      "arti": "Tiba-tiba"
+    },
+    {
+      "no": 575,
+      "kanji": "営業します",
+      "kana": "えいぎょうします",
+      "arti": "Beroperasi (usaha)"
+    },
+    {
+      "no": 576,
+      "kanji": "案内します",
+      "kana": "あんないします",
+      "arti": "Memandu"
+    },
+    {
+      "no": 577,
+      "kanji": "値段",
+      "kana": "ねだん",
+      "arti": "Harga"
+    },
+    {
+      "no": 578,
+      "kanji": "価格",
+      "kana": "かかく",
+      "arti": "Harga"
+    },
+    {
+      "no": 579,
+      "kanji": "消費税",
+      "kana": "しょうひぜい",
+      "arti": "Pajak konsumen"
+    },
+    {
+      "no": 580,
+      "kanji": "税別",
+      "kana": "ぜいべつ",
+      "arti": "Harga belum termasuk pajak"
+    },
+    {
+      "no": 581,
+      "kanji": "図書館",
+      "kana": "としょかん",
+      "arti": "Perpustakaan"
+    },
+    {
+      "no": 582,
+      "kanji": "開きます",
+      "kana": "あきます",
+      "arti": "Terbuka"
+    },
+    {
+      "no": 583,
+      "kanji": "閉まります",
+      "kana": "しまります",
+      "arti": "Tertutup"
+    },
+    {
+      "no": 584,
+      "kanji": "利用します",
+      "kana": "りようします",
+      "arti": "Menggunakan"
+    },
+    {
+      "no": 585,
+      "kanji": "窓口",
+      "kana": "まどぐち",
+      "arti": "Loket"
+    },
+    {
+      "no": 586,
+      "kanji": "郵便局",
+      "kana": "ゆうびんきょく",
+      "arti": "Kantor pos"
+    },
+    {
+      "no": 587,
+      "kanji": "近所",
+      "kana": "きんじょ",
+      "arti": "Tetangga"
+    },
+    {
+      "no": 588,
+      "kanji": "自動",
+      "kana": "じどう",
+      "arti": "Otomatis"
+    },
+    {
+      "no": 589,
+      "kanji": "危険",
+      "kana": "きけん",
+      "arti": "Bahaya"
+    },
+    {
+      "no": 590,
+      "kanji": "～種類",
+      "kana": "～しゅるい",
+      "arti": "~ macam, jenis"
+    },
+    {
+      "no": 591,
+      "kanji": "消します",
+      "kana": "けします",
+      "arti": "Memadamkan"
+    },
+    {
+      "no": 592,
+      "kanji": "捨てます",
+      "kana": "すてます",
+      "arti": "Membuang"
+    },
+    {
+      "no": 593,
+      "kanji": "分けます",
+      "kana": "わけます",
+      "arti": "Membagi"
+    },
+    {
+      "no": 594,
+      "kanji": "燃えます",
+      "kana": "もえます",
+      "arti": "Terbakar"
+    },
+    {
+      "no": 595,
+      "kanji": "設定します",
+      "kana": "せっていします",
+      "arti": "Mengeset, menyeting"
+    },
+    {
+      "no": 596,
+      "kanji": "地震",
+      "kana": "じしん",
+      "arti": "Gempa"
+    },
+    {
+      "no": 597,
+      "kanji": "台風",
+      "kana": "たいふう",
+      "arti": "Angin topan"
+    },
+    {
+      "no": 598,
+      "kanji": "声",
+      "kana": "こえ",
+      "arti": "Suara (benda hidup)"
+    },
+    {
+      "no": 599,
+      "kanji": "大切な",
+      "kana": "たいせつな",
+      "arti": "Penting"
+    },
+    {
+      "no": 600,
+      "kanji": "進みます",
+      "kana": "すすみます",
+      "arti": "Maju"
+    },
+    {
+      "no": 601,
+      "kanji": "授業",
+      "kana": "じゅぎょう",
+      "arti": "Pelajaran"
+    },
+    {
+      "no": 602,
+      "kanji": "大変な",
+      "kana": "たいへんな",
+      "arti": "Berat (perasaan)"
+    },
+    {
+      "no": 603,
+      "kanji": "困ります",
+      "kana": "こまります",
+      "arti": "Susah"
+    },
+    {
+      "no": 604,
+      "kanji": "違います",
+      "kana": "ちがいます",
+      "arti": "Salah, berbeda"
+    },
+    {
+      "no": 605,
+      "kanji": "慣れます",
+      "kana": "なれます",
+      "arti": "Terbiasa"
+    },
+    {
+      "no": 606,
+      "kanji": "増えます",
+      "kana": "ふえます",
+      "arti": "Bertambah"
+    },
+    {
+      "no": 607,
+      "kanji": "笑います",
+      "kana": "わらいます",
+      "arti": "Tertawa"
+    },
+    {
+      "no": 608,
+      "kanji": "苦労します",
+      "kana": "くろうします",
+      "arti": "Berjuang keras"
+    },
+    {
+      "no": 609,
+      "kanji": "希望",
+      "kana": "きぼう",
+      "arti": "Harapan, keinginan"
+    },
+    {
+      "no": 610,
+      "kanji": "特に",
+      "kana": "とくに",
+      "arti": "Terutama"
+    },
+    {
+      "no": 611,
+      "kanji": "建てます",
+      "kana": "たてます",
+      "arti": "Mendirikan"
+    },
+    {
+      "no": 612,
+      "kanji": "続けます",
+      "kana": "つづけます",
+      "arti": "Melanjutkan"
+    },
+    {
+      "no": 613,
+      "kanji": "役に立ちます",
+      "kana": "やくにたちます",
+      "arti": "Bermanfaat"
+    }
+  ]
+}
