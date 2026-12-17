@@ -2,6 +2,7 @@
 // Catatan disimpan di localStorage browser, bukan di server.
 (() => {
   'use strict';
+  window.__notesRan = (window.__notesRan || 0) + 1;
 
   const main = document.querySelector('main');
   if (!main) return;
@@ -202,7 +203,8 @@
     }
   });
 
-  renderAll();
+  try { renderAll(); } catch (e) { window.__notesError = String(e && e.stack || e); }
   window.PembahasanNotes = { refresh: renderAll };
   document.addEventListener('nihongo-chapter-rendered', renderAll);
+  window.__notesDone = true;
 })();
