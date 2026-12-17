@@ -139,14 +139,37 @@
     const deck = new URLSearchParams(location.search).get('deck') || '';
 
     if (path === 'hafalan-4-lembar') {
-      if (deck === 'kanji') return { href: autoPrintHref('print-kanji-flashcard.html'), label: 'Cetak kanji lipat' };
-      if (deck === 'kerja') return { href: autoPrintHref('print-kata-kerja.html'), label: 'Cetak kata kerja' };
-      if (deck === 'benda' || deck === 'kotoba') return { href: autoPrintHref('print-imjapan.html'), label: 'Cetak kotoba' };
-      return { href: autoPrintHref('print-imjapan.html'), label: 'Cetak materi' };
+      if (deck === 'kanji') return { href: autoPrintHref('print-kanji-flashcard.html'), label: 'Cetak flashcard kanji A4' };
+      if (deck === 'kerja') {
+        return {
+          href: autoPrintHref('print-kata-kerja.html'),
+          label: 'Cetak tabel kata kerja A4',
+          flash: { href: autoPrintHref('print-kata-kerja-flashcard.html'), label: 'Cetak flashcard kata kerja A4' },
+        };
+      }
+      if (deck === 'benda' || deck === 'kotoba') {
+        return {
+          href: autoPrintHref('print-imjapan.html?mode=sheet_table'),
+          label: 'Cetak tabel kotoba A4',
+          flash: { href: autoPrintHref('print-imjapan.html?mode=flashcard_1side'), label: 'Cetak flashcard kotoba A4' },
+        };
+      }
+      return { href: autoPrintHref('print-imjapan.html?mode=flashcard_1side'), label: 'Cetak flashcard A4' };
     }
     if (path === 'flashcard-deck') {
-      if (deck === 'kerja') return { href: autoPrintHref('print-kata-kerja-flashcard.html'), label: 'Cetak kata kerja lipat' };
-      return { href: autoPrintHref('print.html'), label: 'Cetak kosakata' };
+      if (deck === 'kerja') {
+        return {
+          href: autoPrintHref('print-kata-kerja.html'),
+          label: 'Cetak tabel kata kerja A4',
+          flash: { href: autoPrintHref('print-kata-kerja-flashcard.html'), label: 'Cetak flashcard kata kerja A4' },
+        };
+      }
+      const filter = deck === 'benda' || deck === 'sifat' ? `?filter=${deck}` : '';
+      return {
+        href: autoPrintHref(`print.html${filter}`),
+        label: 'Cetak kosakata A4',
+        flash: { href: autoPrintHref(`print.html${filter}${filter ? '&' : '?'}layout=flashcard`), label: 'Cetak flashcard A4' },
+      };
     }
 
     const targets = {
@@ -238,7 +261,14 @@
           <span class="text-[11px] font-mono opacity-80">PDF &rarr;</span>
         </button>`;
 
-    return `${homeMarkup}<div data-nav-groups class="space-y-2.5">${groupsMarkup}</div>${printMarkup}${progressMarkup}`;
+    const flashMarkup = printTarget && printTarget.flash
+      ? `<a href="${printTarget.flash.href}" target="_blank" rel="noopener" data-nav-item="print-flash" onclick="window.toggleNavBurger(false)" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background: var(--nb-blue-soft); color: var(--nb-blue-ink);">
+          <span class="inline-flex items-center gap-1.5">${printIcon}<span data-nav-text="print-flash">${printTarget.flash.label}</span></span>
+          <span class="text-[11px] font-mono opacity-80">A4 &rarr;</span>
+        </a>`
+      : '';
+
+    return `${homeMarkup}<div data-nav-groups class="space-y-2.5">${groupsMarkup}</div>${printMarkup}${flashMarkup}${progressMarkup}`;
   }
 
   function fitPanelWithinViewport(panel) {
