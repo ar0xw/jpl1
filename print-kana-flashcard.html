@@ -383,6 +383,7 @@
     ke belakang di garis putus-putus tengah dengan <strong>sisi cetak di luar</strong>, lalu potong di garis luar.
     Setelah dilipat, tiap kartu berukuran <span class="pill">6 × 3,5 cm</span> dengan depan (kana)
     dan belakang (romaji + contoh kata).
+    <p style="margin:8px 0 0;"><b>Garis putus-putus gelap = potong. Garis tengah = lipat. Tanda sudut = bantu potong lurus.</b></p>
     <ol>
       <li>Gunakan skala <strong>100%</strong>, margin tambahan <strong>0</strong>, dan kertas A4 landscape.</li>
       <li>Lubangi lingkaran <strong>3 mm</strong> di pojok kiri depan, menembus kedua lapisan, untuk ring.</li>
@@ -492,7 +493,13 @@
               const style = partial ? ` style="--rows:${rows}"` : '';
               return `
                 <section class="${cls}" aria-label="Lembar ${index + 1} dari ${pages.length}"${style}>
-                  <div class="grid">${pairs.map(pairHtml).join('')}</div>
+                  <div class="sheet-wrap">
+                    <span class="crop tl" aria-hidden="true"></span>
+                    <span class="crop tr" aria-hidden="true"></span>
+                    <span class="crop bl" aria-hidden="true"></span>
+                    <span class="crop br" aria-hidden="true"></span>
+                    <div class="grid">${pairs.map(pairHtml).join('')}</div>
+                  </div>
                 </section>`;
             }).join('')
           : '<div class="page"><p class="empty">Tidak ada kartu untuk ditampilkan.</p></div>';
