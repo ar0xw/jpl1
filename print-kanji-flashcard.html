@@ -393,14 +393,81 @@
       'use strict';
 
       const DATA = typeof KANJI_JFT_DATA !== 'undefined' ? KANJI_JFT_DATA : [];
-      const PER_PAGE = 10;
-      const COLS = 2;
+      const SIZES = {
+        a4: {
+          perPage: 10,
+          cols: 2,
+          rows: 5,
+          paper: 'A4',
+          pageW: '297mm',
+          pageH: '210mm',
+          pagePad: '6mm',
+          sheetW: '248mm',
+          gridW: '240mm',
+          margin: '6mm',
+        },
+        a3: {
+          perPage: 24,
+          cols: 3,
+          rows: 8,
+          paper: 'A3',
+          pageW: '420mm',
+          pageH: '297mm',
+          pagePad: '0mm',
+          sheetW: '368mm',
+          gridW: '360mm',
+          margin: '4mm',
+        },
+      };
+      let paperKey = 'a4';
 
       const els = {
         pages: document.getElementById('pages'),
         meta: document.getElementById('meta'),
         total: document.getElementById('noticeTotal'),
+        paper: document.getElementById('paperSize'),
+        noticePaper: document.getElementById('noticePaper'),
+        noticeCards: document.getElementById('noticeCards'),
+        pageSizeStyle: document.getElementById('pageSizeStyle'),
       };
+
+      function applyPaper(key, renderNow = true) {
+        paperKey = SIZES[key] ? key : 'a4';
+        const s = SIZES[paperKey];
+        const root = document.documentElement.style;
+        root.setProperty('--page-w', s.pageW);
+        root.setProperty('--page-h', s.pageH);
+        root.setProperty('--page-pad', s.pagePad);
+        root.setProperty('--sheet-w', s.sheetW);
+        root.setProperty('--grid-w', s.gridW);
+        root.setProperty('--grid-cols', String(s.cols));
+        root.setProperty('--rows', String(s.rows));
+        if (els.pageSizeStyle) {
+          els.pageSizeStyle.textContent = `@page {
+            size: ${s.paper} landscape;
+            margin: ${s.margin};
+            @bottom-left {
+              content: "jpl1.my.id/kanji-jft";
+              font-family: 'Archivo', sans-serif;
+              font-size: 6pt;
+              color: #71717a;
+            }
+            @bottom-right {
+              content: "Halaman " counter(page) " / " counter(pages);
+              font-family: 'Archivo', sans-serif;
+              font-size: 6pt;
+              color: #71717a;
+            }
+          }`;
+        }
+        document.title = `Flashcard Kanji JFT A2 Lipat 6 × 3,5 cm — ${s.paper} Lanskap`;
+        if (els.paper) els.paper.value = paperKey;
+        if (els.noticePaper) els.noticePaper.textContent = s.paper;
+        if (els.noticeCards) {
+          els.noticeCards.textContent = `${s.perPage} kartu lipat per lembar (${s.cols} pasang × ${s.rows} baris)`;
+        }
+        if (renderNow) render();
+      }
 
       function esc(str) {
         return String(str == null ? '' : str)
@@ -443,12 +510,13 @@
       }
 
       function render() {
-        const pages = chunk(DATA, PER_PAGE);
+        const cfg = SIZES[paperKey];
+        const pages = chunk(DATA, cfg.perPage);
 
         els.pages.innerHTML = pages.length
           ? pages.map((pairs, index) => {
-              const partial = pairs.length < PER_PAGE;
-              const rows = Math.ceil(pairs.length / COLS);
+              const partial = pairs.length < cfg.perPage;
+              const rows = Math.ceil(pairs.length / cfg.cols);
               const cls = partial ? 'page partial' : 'page';
               const style = partial ? ` style="--rows:${rows}"` : '';
               return `
@@ -465,11 +533,16 @@
             }).join('')
           : '<div class="page"><p class="empty">Tidak ada kartu untuk ditampilkan.</p></div>';
 
-        if (els.meta) els.meta.textContent = `${DATA.length} kanji · 6 × 3,5 cm · ${pages.length} lembar`;
+        if (els.meta) els.meta.textContent = `${DATA.length} kanji · 6 × 3,5 cm · ${pages.length} lembar ${cfg.paper}`;
         if (els.total) els.total.textContent = String(DATA.length);
       }
 
-      render();
+      const urlPaper = new URLSearchParams(location.search).get('paper');
+      if (urlPaper === 'a3' || urlPaper === 'a4') paperKey = urlPaper;
+      if (els.paper) {
+        els.paper.addEventListener('change', () => applyPaper(els.paper.value));
+      }
+      applyPaper(paperKey);
     })();
   </script>
   <script src="data/live-edit.js" defer></script>
