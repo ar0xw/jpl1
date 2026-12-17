@@ -1144,7 +1144,7 @@
         <span class="deck-icon" aria-hidden="true">漢</span>
         <div>
           <h2 id="title-kanji">Flashcard Kanji</h2>
-          <p>612 kanji &middot; JLPT N5–N3 &middot; ketuk kartu untuk balik</p>
+          <p id="kanjiSubtitle">612 kanji &middot; JLPT N5–N3 &middot; ketuk kartu untuk balik</p>
         </div>
       </div>
       <div class="kanji-toolbar">
@@ -2030,10 +2030,16 @@
         const select = document.getElementById('kanjiSource');
         if (select) select.value = kanjiSource;
         const levels = document.querySelector('.kanji-levels');
-        if (levels) levels.hidden = kanjiSource === 'irodori';
+        if (levels) levels.style.display = kanjiSource === 'irodori' ? 'none' : '';
         kanjiLevelFilter = 'all';
         kanjiDeck = kanjiDeckFor('all');
         kanjiIndex = Number.isFinite(startIndex) ? Math.max(0, Math.min(startIndex, kanjiDeck.length - 1)) : 0;
+        const subtitle = document.getElementById('kanjiSubtitle');
+        if (subtitle) {
+          subtitle.innerHTML = kanjiSource === 'irodori'
+            ? `${kanjiDeck.length} kata kanji &middot; JFT A2 + Irodori &middot; ketuk kartu untuk balik`
+            : '612 kanji &middot; JLPT N5–N3 &middot; ketuk kartu untuk balik';
+        }
         document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.kanjiLevel === 'all');
         });
