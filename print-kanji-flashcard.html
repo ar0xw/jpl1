@@ -79,6 +79,24 @@
   .toolbar button:hover { background: #facc15; }
   .toolbar a:hover { background: rgba(255,255,255,.1); }
 
+  .paper-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .paper-pick select {
+    padding: 5px 7px;
+    border: 1px solid #d4d4d8;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 10.5px;
+  }
+
   .notice {
     width: calc(100% - 32px);
     max-width: 1320px;
@@ -343,6 +361,12 @@
   <div class="toolbar no-print">
     <strong>Flashcard Kanji JFT A2 Lipat <span id="meta">245 kanji · 6 × 3,5 cm</span></strong>
     <div class="spacer"></div>
+    <label class="paper-pick">Kertas
+      <select id="paperSize" aria-label="Ukuran kertas">
+        <option value="a4">A4 landscape · 10/lembar</option>
+        <option value="a3">A3 landscape · 48/lembar</option>
+      </select>
+    </label>
     <a href="flashcard.html">&larr; Flashcard</a>
     <a href="index.html">&#8962; Beranda</a>
     <button type="button" onclick="window.print()">Cetak / Simpan PDF</button>
@@ -355,9 +379,9 @@
     dan belakang (cara baca + arti).
     <p style="margin:8px 0 0;"><b>Garis putus-putus gelap = potong. Garis tengah = lipat. Tanda sudut = bantu potong lurus.</b></p>
     <ol>
-      <li>Gunakan skala <strong>100%</strong>, margin tambahan <strong>0</strong>, dan kertas A4 landscape.</li>
+      <li>Gunakan skala <strong>100%</strong>, margin tambahan <strong>0</strong>, dan kertas <b id="noticePaper">A4</b> landscape.</li>
       <li>Lubangi lingkaran <strong>3 mm</strong> di pojok kiri depan, menembus kedua lapisan, untuk ring.</li>
-      <li>10 kartu lipat per lembar (2 pasang × 5 baris). Total <strong id="noticeTotal">245</strong> kanji JFT-Basic A2 (N5 + N4).</li>
+      <li><span id="noticeCards">10 kartu lipat per lembar (2 pasang × 5 baris)</span>. Total <strong id="noticeTotal">245</strong> kanji JFT-Basic A2 (N5 + N4).</li>
     </ol>
   </div>
 
