@@ -12,6 +12,20 @@
   color: var(--nb-muted, #4A5B6E);
 }
 .note-hint b { color: var(--nb-ink, #00254A); }
+.note-hint-btn {
+  margin-left: auto;
+  flex: none;
+  padding: 5px 9px;
+  border: 1px solid var(--nb-border, #D6DEE8);
+  border-radius: 7px;
+  background: var(--nb-surface, #FFFFFF);
+  color: var(--nb-ink, #00254A);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.note-hint-btn:hover { background: var(--nb-surface-alt, #F2F4F5); }
 .note-hint kbd {
   font-family: 'Geist Mono', monospace;
   font-size: .65rem;
