@@ -2025,6 +2025,22 @@
         saveKanjiState();
       }
 
+      function setKanjiSource(source, startIndex) {
+        kanjiSource = source === 'irodori' ? 'irodori' : 'jlpt';
+        const select = document.getElementById('kanjiSource');
+        if (select) select.value = kanjiSource;
+        const levels = document.querySelector('.kanji-levels');
+        if (levels) levels.hidden = kanjiSource === 'irodori';
+        kanjiLevelFilter = 'all';
+        kanjiDeck = kanjiDeckFor('all');
+        kanjiIndex = Number.isFinite(startIndex) ? Math.max(0, Math.min(startIndex, kanjiDeck.length - 1)) : 0;
+        document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.kanjiLevel === 'all');
+        });
+        renderKanji();
+        saveKanjiState();
+      }
+
       const kanjiCardEl = document.getElementById('kanjiCard');
       if (kanjiCardEl) {
         kanjiCardEl.addEventListener('click', () => kanjiCardEl.classList.toggle('is-flipped'));
@@ -2050,12 +2066,16 @@
       document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
         btn.addEventListener('click', () => setKanjiLevel(btn.dataset.kanjiLevel));
       });
+      document.getElementById('kanjiSource')?.addEventListener('change', (event) => {
+        setKanjiSource(event.target.value);
+      });
+      let savedKanjiState = null;
       try {
-        const saved = JSON.parse(localStorage.getItem(KANJI_STORE) || 'null');
-        if (saved && ['all', 'N5', 'N4', 'N3'].includes(saved.level)) {
-          kanjiLevelFilter = saved.level;
+        savedKanjiState = JSON.parse(localStorage.getItem(KANJI_STORE) || 'null');
+        if (savedKanjiState && savedKanjiState.source !== 'irodori' && ['all', 'N5', 'N4', 'N3'].includes(savedKanjiState.level)) {
+          kanjiLevelFilter = savedKanjiState.level;
           kanjiDeck = kanjiDeckFor(kanjiLevelFilter);
-          const idx = Number(saved.index);
+          const idx = Number(savedKanjiState.index);
           if (Number.isFinite(idx) && idx >= 0 && idx < kanjiDeck.length) kanjiIndex = idx;
         }
       } catch (e) {}
@@ -2063,6 +2083,24 @@
         btn.classList.toggle('active', btn.dataset.kanjiLevel === kanjiLevelFilter);
       });
       renderKanji();
+
+      fetch('data/kanji-jft-irodori.json', { cache: 'no-store' })
+        .then((res) => res.ok ? res.json() : Promise.reject(new Error('Gagal memuat data')))
+        .then((data) => {
+          KANJI_IRODORI_ALL = (data.items || []).map((item) => Object.assign({}, item, { level: 'A2' }));
+          const opt = document.querySelector('#kanjiSource option[value="irodori"]');
+          if (opt) {
+            opt.disabled = false;
+            opt.textContent = `JFT A2 + Irodori · ${KANJI_IRODORI_ALL.length}`;
+          }
+          if (savedKanjiState && savedKanjiState.source === 'irodori') {
+            setKanjiSource('irodori', Number(savedKanjiState.index));
+          }
+        })
+        .catch(() => {
+          const opt = document.querySelector('#kanjiSource option[value="irodori"]');
+          if (opt) opt.textContent = 'JFT A2 + Irodori · gagal dimuat';
+        });
 
       document.addEventListener('keydown', (event) => {
         if (activeDeck !== 'kanji') return;
