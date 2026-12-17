@@ -935,6 +935,7 @@
       const params = new URLSearchParams(location.search);
       const orient = params.get('orientation');
       const filterParam = params.get('filter');
+      const layoutParam = params.get('layout');
 
       let favIds = [];
       try {
@@ -958,6 +959,10 @@
         if (cf && [...cf.options].some(o => o.value === filterParam)) {
           cf.value = filterParam;
         }
+      }
+      if (layoutParam) {
+        const lm = document.getElementById('layoutMode');
+        if (lm && [...lm.options].some(o => o.value === layoutParam)) lm.value = layoutParam;
       }
       toggleOrientation();
       renderPrintPages();
