@@ -249,7 +249,10 @@
         <h1 class="chapter-title-jp">${escapeHtml(title)}${kana ? `<span class="kana">${escapeHtml(kana)}</span>` : ""}</h1>
         ${romaji ? `<p class="chapter-title-romaji romaji">${escapeHtml(romaji)}</p>` : ""}
         <div class="source-pages">${sourcePages}</div>
-        <p class="chapter-note-hint">Klik kanan pada teks untuk menambah catatan pribadi.</p>
+        <div class="chapter-note-row">
+          <p class="chapter-note-hint">Klik kanan pada teks atau tombol Catatan untuk menulis catatan pribadi.</p>
+          <button type="button" class="chapter-note-btn" data-note-open>Catatan</button>
+        </div>
       </header>
       ${noteHtml}
       ${blocks}

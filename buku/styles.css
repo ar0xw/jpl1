@@ -897,11 +897,31 @@ body.show-source .source-pages {
 .chapter-note-arrow { flex: none; color: var(--nb-muted); font-size: 16px; }
 .chapter-note:hover .chapter-note-arrow { color: var(--nb-blue); }
 
+.chapter-note-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
 .chapter-note-hint {
-  margin: 8px 0 0;
+  margin: 0;
   font-size: 11px;
   color: var(--nb-muted);
 }
+.chapter-note-btn {
+  padding: 6px 10px;
+  border: 1px solid var(--nb-border);
+  border-radius: 7px;
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chapter-note-btn:hover { background: var(--nb-surface-alt); }
 
 /* ---------- Blocks ---------- */
 

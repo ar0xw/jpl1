@@ -202,7 +202,25 @@
     }
   });
 
+  function openFor(target) {
+    const anchor = typeof target === 'string' ? document.querySelector(target) : target;
+    if (!anchor) return;
+    const rect = anchor.getBoundingClientRect();
+    openPop(anchor, Math.min(window.innerWidth - 20, rect.left + 16), Math.min(window.innerHeight - 20, rect.top + 40));
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-note-open]');
+    if (!button) return;
+    event.preventDefault();
+    const selector = button.dataset.noteOpen;
+    const anchor = selector
+      ? document.querySelector(selector)
+      : button.closest('[data-note], section[id]');
+    if (anchor) openFor(anchor);
+  });
+
   renderAll();
-  window.PembahasanNotes = { refresh: renderAll };
+  window.PembahasanNotes = { refresh: renderAll, open: openFor };
   document.addEventListener('nihongo-chapter-rendered', renderAll);
 })();
