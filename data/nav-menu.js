@@ -129,56 +129,51 @@
       return `<a href="${href}"${targetAttr}${closeAttr} data-nav-item="${navId}" class="block px-3 py-1.5 rounded-md text-xs ${extraClass} hover:opacity-80" style="${style}"><span data-nav-text="${navId}">${item.label}</span>${activeBadge}</a>`;
     }).join('');
   }
-
-  function autoPrintHref(href) {
-    return `${href}${href.includes('?') ? '&' : '?'}print=1`;
-  }
-
   function getPrintTarget(activePage) {
     const path = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
     const deck = new URLSearchParams(location.search).get('deck') || '';
 
     if (path === 'hafalan-4-lembar') {
-      if (deck === 'kanji') return { href: autoPrintHref('print-kanji-flashcard.html'), label: 'Cetak flashcard kanji A4' };
+      if (deck === 'kanji') return { href: 'print-kanji-flashcard.html', label: 'Cetak flashcard kanji A4' };
       if (deck === 'kerja') {
         return {
-          href: autoPrintHref('print-kata-kerja.html'),
+          href: 'print-kata-kerja.html',
           label: 'Cetak tabel kata kerja A4',
-          flash: { href: autoPrintHref('print-kata-kerja-flashcard.html'), label: 'Cetak flashcard kata kerja A4' },
+          flash: { href: 'print-kata-kerja-flashcard.html', label: 'Cetak flashcard kata kerja A4' },
         };
       }
       if (deck === 'benda' || deck === 'kotoba') {
         return {
-          href: autoPrintHref('print-imjapan.html?mode=sheet_table'),
+          href: 'print-imjapan.html?mode=sheet_table',
           label: 'Cetak tabel kotoba A4',
-          flash: { href: autoPrintHref('print-imjapan.html?mode=flashcard_1side'), label: 'Cetak flashcard kotoba A4' },
+          flash: { href: 'print-imjapan.html?mode=flashcard_1side', label: 'Cetak flashcard kotoba A4' },
         };
       }
-      return { href: autoPrintHref('print-imjapan.html?mode=flashcard_1side'), label: 'Cetak flashcard A4' };
+      return { href: 'print-imjapan.html?mode=flashcard_1side', label: 'Cetak flashcard A4' };
     }
     if (path === 'flashcard-deck') {
       if (deck === 'kerja') {
         return {
-          href: autoPrintHref('print-kata-kerja.html'),
+          href: 'print-kata-kerja.html',
           label: 'Cetak tabel kata kerja A4',
-          flash: { href: autoPrintHref('print-kata-kerja-flashcard.html'), label: 'Cetak flashcard kata kerja A4' },
+          flash: { href: 'print-kata-kerja-flashcard.html', label: 'Cetak flashcard kata kerja A4' },
         };
       }
       const filter = deck === 'benda' || deck === 'sifat' ? `?filter=${deck}` : '';
       return {
-        href: autoPrintHref(`print.html${filter}`),
+        href: `print.html${filter}`,
         label: 'Cetak kosakata A4',
-        flash: { href: autoPrintHref(`print.html${filter}${filter ? '&' : '?'}layout=flashcard`), label: 'Cetak flashcard A4' },
+        flash: { href: `print.html${filter}${filter ? '&' : '?'}layout=flashcard`, label: 'Cetak flashcard A4' },
       };
     }
 
     const targets = {
-      kana: { href: autoPrintHref('print-kana.html'), label: 'Cetak kana A4' },
-      'mengenal-kana': { href: autoPrintHref('print-kana.html'), label: 'Cetak kana A4' },
-      kosakata: { href: autoPrintHref('print.html'), label: 'Cetak kosakata A4' },
-      imjapan: { href: autoPrintHref('print-imjapan.html'), label: 'Cetak kotoba A4' },
-      tekisuto: { href: autoPrintHref('print-imjapan.html'), label: 'Cetak tekisuto A4' },
-      flashcard: { href: autoPrintHref('print.html?layout=flashcard'), label: 'Cetak flashcard A4' },
+      kana: { href: 'print-kana.html', label: 'Cetak kana A4' },
+      'mengenal-kana': { href: 'print-kana.html', label: 'Cetak kana A4' },
+      kosakata: { href: 'print.html', label: 'Cetak kosakata A4' },
+      imjapan: { href: 'print-imjapan.html', label: 'Cetak kotoba A4' },
+      tekisuto: { href: 'print-imjapan.html', label: 'Cetak tekisuto A4' },
+      flashcard: { href: 'print.html?layout=flashcard', label: 'Cetak flashcard A4' },
     };
     return targets[activePage] || targets[path] || null;
   }

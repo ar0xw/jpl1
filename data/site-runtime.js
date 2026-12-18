@@ -251,10 +251,4 @@
   } else {
     start();
   }
-
-  if (new URLSearchParams(location.search).get('print') === '1') {
-    window.addEventListener('load', () => {
-      setTimeout(() => window.print(), 700);
-    }, { once: true });
-  }
 })();
