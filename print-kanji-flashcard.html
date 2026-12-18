@@ -226,18 +226,33 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 5mm 2mm 2mm;
+    padding: 1.5mm 2mm 4.5mm;
     border-right: .35mm dashed var(--fold);
   }
 
   .hole {
     position: absolute;
-    top: 7mm;
-    left: 7mm;
+    top: 50%;
+    left: 5mm;
+    transform: translateY(-50%);
     width: 3mm;
     height: 3mm;
     border: .35mm solid var(--muted);
     border-radius: 50%;
+  }
+
+  .card-code {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.5mm;
+    text-align: center;
+    font-family: 'Archivo', sans-serif;
+    font-size: 4.4pt;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #71717a;
   }
 
   .tag {
@@ -279,9 +294,20 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 2.4mm 2.4mm 1.6mm;
+    padding: 2mm 2.4mm 4.5mm;
     text-align: center;
   }
+
+  .reading {
+    font-family: 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+    font-size: 18pt;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.2mm;
+    white-space: nowrap;
+  }
+  .reading.long { font-size: 13pt; }
+  .reading.xlong { font-size: 10pt; }
   .read {
     width: 100%;
     display: flex;
@@ -517,20 +543,28 @@
         const levelClass = card.level === 'N4' ? 'n4' : 'n5';
         const isIrodori = sourceKey === 'irodori';
         const lenClass = card.kanji.length >= 5 ? ` len-${Math.min(8, card.kanji.length)}` : '';
+        const code = isIrodori ? 'JFT A2 · Irodori' : `JFT A2 · ${card.level}`;
+        const readingLen = String(card.on || '').length;
+        const readingClass = readingLen > 10 ? ' xlong' : (readingLen > 7 ? ' long' : '');
+        const backBody = isIrodori
+          ? `<div class="reading${readingClass}">${esc(card.on)}</div>
+             <div class="arti">${esc(card.arti)}</div>`
+          : `${readRow('音', card.on)}
+             ${readRow('訓', card.kun)}
+             <div class="rule"></div>
+             <div class="arti">${esc(card.arti)}</div>`;
         return `
           <article class="pair ${levelClass}">
             <div class="face front">
               <span class="hole" aria-hidden="true"></span>
-              <span class="tag">${esc(card.level)}</span>
               <div class="jp">
                 <div class="kanji${lenClass}">${esc(card.kanji)}</div>
               </div>
+              <span class="card-code">${esc(code)}</span>
             </div>
             <div class="face back">
-              ${readRow(isIrodori ? '読' : '音', card.on)}
-              ${isIrodori ? '' : readRow('訓', card.kun)}
-              <div class="rule"></div>
-              <div class="arti">${esc(card.arti)}</div>
+              ${backBody}
+              <span class="card-code">${esc(code)}</span>
             </div>
           </article>`;
       }
