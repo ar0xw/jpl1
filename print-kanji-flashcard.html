@@ -561,8 +561,9 @@
       };
 
       function applyPaper(key, renderNow = true) {
-        paperKey = SIZES[key] ? key : 'a4';
-        const s = SIZES[paperKey];
+        const table = printMode === 'duplex' ? DUPLEX_SIZES : FOLD_SIZES;
+        paperKey = table[key] ? key : 'a4';
+        const s = table[paperKey];
         const root = document.documentElement.style;
         root.setProperty('--page-w', s.pageW);
         root.setProperty('--page-h', s.pageH);
@@ -589,11 +590,15 @@
             }
           }`;
         }
-        document.title = `Flashcard Kanji JFT A2 Lipat 6 × 3,5 cm — ${s.paper} Lanskap`;
+        document.title = `Flashcard Kanji JFT A2 ${printMode === 'duplex' ? 'Bolak-balik' : 'Lipat'} 6 × 3,5 cm — ${s.paper} Lanskap`;
         if (els.paper) els.paper.value = paperKey;
+        if (els.mode) els.mode.value = printMode;
         if (els.noticePaper) els.noticePaper.textContent = s.paper;
+        if (els.duplexNote) els.duplexNote.hidden = printMode !== 'duplex';
         if (els.noticeCards) {
-          els.noticeCards.textContent = `${s.perPage} kartu lipat per lembar (${s.cols} pasang × ${s.rows} baris)`;
+          els.noticeCards.textContent = printMode === 'duplex'
+            ? `${s.perPage} kartu per lembar (${s.cols} × ${s.rows}), dua halaman per set`
+            : `${s.perPage} kartu lipat per lembar (${s.cols} pasang × ${s.rows} baris)`;
         }
         if (renderNow) render();
       }
