@@ -222,7 +222,7 @@
     border-right: .5mm solid #3f3f46;
     border-bottom: .5mm solid #3f3f46;
     border-radius: 0;
-    padding: 3mm 3.2mm 2.8mm;
+    padding: 2.2mm 2.4mm 2mm;
     background: #fff;
     break-inside: avoid;
     page-break-inside: avoid;
@@ -233,8 +233,8 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 3mm;
-    padding-bottom: 1mm;
-    margin-bottom: 1mm;
+    padding-bottom: .7mm;
+    margin-bottom: .7mm;
     border-bottom: .5mm solid #3f3f46;
     font-size: 7.8pt;
     font-weight: 800;
@@ -246,15 +246,17 @@
     font-size: 6.8pt;
     color: #52525b;
   }
-  .cut-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .cut-table col.c-no { width: 7mm; }
-  .cut-table col.c-kanji { width: 29mm; }
-  .cut-table col.c-kana { width: 27mm; }
+  .cut-table { width: 100%; border-collapse: collapse; table-layout: auto; }
   .cut-table td {
-    padding: .55mm 1mm;
+    padding: .4mm .65mm;
     border-bottom: .3mm dotted #d4d4d8;
     vertical-align: top;
     line-height: 1.16;
+    white-space: nowrap;
+  }
+  .cut-table td.arti {
+    width: 100%;
+    white-space: normal;
   }
   .cut-table tr:last-child td { border-bottom: 0; }
   .cut-table td.no {
