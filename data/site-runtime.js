@@ -85,6 +85,21 @@
     `;
   }
 
+  function ensureSiteSerif() {
+    const page = PAGE_KEY;
+    if (page === 'print'
+      || page === 'auth-bridge'
+      || page === 'modul'
+      || page.startsWith('admin')
+      || /(^|\/)(print-|cetak-)/.test(page)) return;
+    if (document.getElementById('nihongoSiteSerif')) return;
+    const link = document.createElement('link');
+    link.id = 'nihongoSiteSerif';
+    link.rel = 'stylesheet';
+    link.href = `${page.startsWith('buku/') ? '../' : ''}data/site-serif.css`;
+    document.head.appendChild(link);
+  }
+
   function applyTheme(css) {
     let style = document.getElementById('nihongoSiteTheme');
     if (!css) {
@@ -213,6 +228,8 @@
     applySections(assets.sections || []);
     runScripts(assets.js || []);
   }
+
+  ensureSiteSerif();
 
   const cached = readCache();
   if (cached && cached.tokens) applyTokens(cached.tokens);
