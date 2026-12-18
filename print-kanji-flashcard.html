@@ -646,6 +646,59 @@
           </article>`;
       }
 
+      function cardCode(card) {
+        return sourceKey === 'irodori' ? 'JFT A2 · Irodori' : `JFT A2 · ${card.level}`;
+      }
+
+      function backBodyHtml(card) {
+        if (sourceKey === 'irodori') {
+          const readingLen = String(card.on || '').length;
+          const readingClass = readingLen > 10 ? ' xlong' : (readingLen > 7 ? ' long' : '');
+          return `<div class="reading${readingClass}">${esc(card.on)}</div>
+                  <div class="arti">${esc(card.arti)}</div>`;
+        }
+        return `${readRow('音', card.on)}
+                ${readRow('訓', card.kun)}
+                <div class="arti">${esc(card.arti)}</div>`;
+      }
+
+      function duplexFrontHtml(card) {
+        const lenClass = card.kanji.length >= 3 ? ` len-${Math.min(8, card.kanji.length)}` : '';
+        return `<article class="duplex-card front">
+          <span class="hole" aria-hidden="true"></span>
+          <div class="kanji${lenClass}">${esc(card.kanji)}</div>
+          <span class="card-code">${esc(cardCode(card))}</span>
+        </article>`;
+      }
+
+      function duplexBackHtml(card) {
+        return `<article class="duplex-card back">
+          <span class="hole back-hole" aria-hidden="true"></span>
+          ${backBodyHtml(card)}
+          <span class="card-code">${esc(cardCode(card))}</span>
+        </article>`;
+      }
+
+      function mirrorByRow(list, cols) {
+        const out = [];
+        for (let i = 0; i < list.length; i += cols) out.push(...list.slice(i, i + cols).reverse());
+        return out;
+      }
+
+      function duplexPageHtml(cards, role, pageNo, cfg) {
+        const rows = Math.max(1, Math.ceil(cards.length / cfg.cols));
+        return `<section class="page duplex-page" aria-label="Halaman ${pageNo} · ${role}" style="--rows:${rows}">
+          <span class="page-role">${role}</span>
+          <div class="sheet-wrap">
+            <span class="crop tl" aria-hidden="true"></span>
+            <span class="crop tr" aria-hidden="true"></span>
+            <span class="crop bl" aria-hidden="true"></span>
+            <span class="crop br" aria-hidden="true"></span>
+            <div class="grid duplex-grid">${cards.map(role === 'depan' ? duplexFrontHtml : duplexBackHtml).join('')}</div>
+          </div>
+        </section>`;
+      }
+
       function chunk(list, size) {
         const out = [];
         for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
