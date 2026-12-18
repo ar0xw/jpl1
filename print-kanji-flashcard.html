@@ -706,31 +706,41 @@
       }
 
       function render() {
-        const cfg = SIZES[paperKey];
+        const table = printMode === 'duplex' ? DUPLEX_SIZES : FOLD_SIZES;
+        const cfg = table[paperKey];
         const pages = chunk(DATA, cfg.perPage);
+        let totalPages = pages.length;
 
-        els.pages.innerHTML = pages.length
-          ? pages.map((pairs, index) => {
-              const partial = pairs.length < cfg.perPage;
-              const rows = Math.ceil(pairs.length / cfg.cols);
-              const cls = partial ? 'page partial' : 'page';
-              const style = partial ? ` style="--rows:${rows}"` : '';
-              return `
-                <section class="${cls}" aria-label="Lembar ${index + 1} dari ${pages.length}"${style}>
-                  <div class="sheet-wrap">
-                    <span class="crop tl" aria-hidden="true"></span>
-                    <span class="crop tr" aria-hidden="true"></span>
-                    <span class="crop bl" aria-hidden="true"></span>
-                    <span class="crop br" aria-hidden="true"></span>
-                    <div class="grid">${pairs.map(pairHtml).join('')}</div>
-                    <div class="hcuts" aria-hidden="true">${Array.from({ length: rows }, (_, i) => `<span style="top:${(i + 1) * 35}mm"></span>`).join('')}</div>
-                    <div class="vcuts" aria-hidden="true">${Array.from({ length: cfg.cols }, (_, i) => `<span style="left:${(i + 1) * 120}mm"></span>`).join('')}</div>
-                  </div>
-                </section>`;
-            }).join('')
-          : '<div class="page"><p class="empty">Tidak ada kartu untuk ditampilkan.</p></div>';
+        if (printMode === 'duplex') {
+          totalPages = pages.length * 2;
+          els.pages.innerHTML = pages.length
+            ? pages.map((cards, index) => duplexPageHtml(cards, 'depan', index * 2 + 1, cfg)
+              + duplexPageHtml(mirrorByRow(cards, cfg.cols), 'belakang', index * 2 + 2, cfg)).join('')
+            : '<div class="page"><p class="empty">Tidak ada kartu untuk ditampilkan.</p></div>';
+        } else {
+          els.pages.innerHTML = pages.length
+            ? pages.map((pairs, index) => {
+                const partial = pairs.length < cfg.perPage;
+                const rows = Math.ceil(pairs.length / cfg.cols);
+                const cls = partial ? 'page partial' : 'page';
+                const style = partial ? ` style="--rows:${rows}"` : '';
+                return `
+                  <section class="${cls}" aria-label="Lembar ${index + 1} dari ${pages.length}"${style}>
+                    <div class="sheet-wrap">
+                      <span class="crop tl" aria-hidden="true"></span>
+                      <span class="crop tr" aria-hidden="true"></span>
+                      <span class="crop bl" aria-hidden="true"></span>
+                      <span class="crop br" aria-hidden="true"></span>
+                      <div class="grid">${pairs.map(pairHtml).join('')}</div>
+                      <div class="hcuts" aria-hidden="true">${Array.from({ length: rows }, (_, i) => `<span style="top:${(i + 1) * 35}mm"></span>`).join('')}</div>
+                      <div class="vcuts" aria-hidden="true">${Array.from({ length: cfg.cols }, (_, i) => `<span style="left:${(i + 1) * 120}mm"></span>`).join('')}</div>
+                    </div>
+                  </section>`;
+              }).join('')
+            : '<div class="page"><p class="empty">Tidak ada kartu untuk ditampilkan.</p></div>';
+        }
 
-        if (els.meta) els.meta.textContent = `${DATA.length} ${sourceKey === 'irodori' ? 'kata' : 'kanji'} · 6 × 3,5 cm · ${pages.length} lembar ${cfg.paper}`;
+        if (els.meta) els.meta.textContent = `${DATA.length} ${sourceKey === 'irodori' ? 'kata' : 'kanji'} · 6 × 3,5 cm · ${totalPages} halaman ${cfg.paper}`;
         if (els.total) els.total.textContent = String(DATA.length);
         if (els.noticeKind) els.noticeKind.textContent = sourceKey === 'irodori'
           ? 'kata kanji JFT A2 + Irodori'
@@ -773,6 +783,14 @@
       const params = new URLSearchParams(location.search);
       const urlPaper = params.get('paper');
       if (urlPaper === 'a3' || urlPaper === 'a4') paperKey = urlPaper;
+      if (params.get('mode') === 'duplex') printMode = 'duplex';
+      if (els.mode) {
+        els.mode.value = printMode;
+        els.mode.addEventListener('change', () => {
+          printMode = els.mode.value === 'duplex' ? 'duplex' : 'fold';
+          applyPaper(paperKey);
+        });
+      }
       if (els.paper) {
         els.paper.addEventListener('change', () => applyPaper(els.paper.value));
       }
