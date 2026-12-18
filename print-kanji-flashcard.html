@@ -236,7 +236,6 @@
     overflow: hidden;
   }
   .duplex-card.front { padding-left: 8mm; }
-  .duplex-card .hole.back-hole { left: auto; right: 5mm; }
   .page-role {
     position: absolute;
     top: 3mm;
@@ -674,7 +673,6 @@
 
       function duplexBackHtml(card) {
         return `<article class="duplex-card back">
-          <span class="hole back-hole" aria-hidden="true"></span>
           ${backBodyHtml(card)}
           <span class="card-code">${esc(cardCode(card))}</span>
         </article>`;
