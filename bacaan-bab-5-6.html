@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Bacaan Bab 5 &amp; 6 — Tekisuto IM Japan</title>
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="data/tailwind-cdn.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Geist"', '"Noto Sans JP"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"Geist Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --nb-bg: #FFFFFF;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #F2F4F5;
+      --nb-ink: #00254A;
+      --nb-border: #D6DEE8;
+      --nb-muted: #4A5B6E;
+      --nb-shadow: rgba(0, 37, 74, 0.08);
+      --nb-yellow: #014A7C;
+      --nb-yellow-ink: #FFFFFF;
+      --nb-blue: #1D55A2;
+      --nb-blue-soft: #EAF1F8;
+      --nb-blue-ink: #00254A;
+      --nb-mint: #EAF1F8;
+      --nb-mint-ink: #00254A;
+      --nb-lilac: #EEF2F7;
+      --nb-lilac-ink: #00254A;
+      --nb-coral: #EEF2F7;
+      --nb-coral-ink: #00254A;
+      --nb-yellow-soft: #EAF1F8;
+      --nb-yellow-soft-ink: #00254A;
+      --nb-row-alt: #F7F9FB;
+    }
+    html.dark {
+      --nb-bg: #00182F;
+      --nb-surface: #00254A;
+      --nb-surface-alt: #06335E;
+      --nb-ink: #EDF3FA;
+      --nb-border: #2E4F73;
+      --nb-muted: #9DB4CC;
+      --nb-shadow: rgba(0, 0, 0, 0.35);
+      --nb-yellow: #2B6CAE;
+      --nb-yellow-ink: #FFFFFF;
+      --nb-blue: #2B6CAE;
+      --nb-blue-soft: #0A3558;
+      --nb-blue-ink: #CFE3F7;
+      --nb-mint: #0A3558;
+      --nb-mint-ink: #CFE3F7;
+      --nb-lilac: #0A3558;
+      --nb-lilac-ink: #CFE3F7;
+      --nb-coral: #0A3558;
+      --nb-coral-ink: #CFE3F7;
+      --nb-yellow-soft: #0A3558;
+      --nb-yellow-soft-ink: #CFE3F7;
+      --nb-row-alt: #02203D;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Geist', 'Noto Sans JP', system-ui, sans-serif;
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
+      padding-bottom: 56px;
+    }
+    h1 { font-size: 1.55rem; line-height: 1.18; font-weight: 800; }
+    [id] { scroll-margin-top: 16px; }
+    .nb-card {
+      background-color: var(--nb-surface);
+      border: 2px solid var(--nb-border);
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+    .nb-btn {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform .1s ease, box-shadow .1s ease, background-color .12s ease;
+      cursor: pointer;
+    }
+    .nb-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--nb-shadow); }
+    .nb-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--nb-shadow); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .point-card { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .75rem; }
+    .point-head { display: flex; align-items: flex-start; gap: .65rem; }
+    .point-num {
+      flex: 0 0 auto;
+      width: 2rem;
+      height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-lilac);
+      color: var(--nb-lilac-ink);
+      font-family: 'Geist Mono', monospace;
+      font-size: .8rem;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+    }
+    .point-title { font-size: .95rem; font-weight: 800; line-height: 1.3; }
+    .point-sub { font-size: .74rem; color: var(--nb-muted); margin-top: 2px; }
+
+    .fix {
+      position: relative;
+      padding: .7rem .75rem;
+      padding-right: 4.1rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface-alt);
+      display: grid;
+      gap: .28rem;
+    }
+    .fix-lbl {
+      font-family: 'Geist Mono', monospace;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--nb-muted);
+    }
+    .fix-text { margin: 0; font-size: .82rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+    .fix-text.jp { font-family: 'Noto Sans JP', sans-serif; font-size: .92rem; }
+    .copy-btn {
+      position: absolute;
+      top: .6rem;
+      right: .6rem;
+      padding: .32rem .5rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font: inherit;
+      font-size: .64rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+    }
+
+    .rules { width: 100%; border-collapse: collapse; font-size: .78rem; }
+    .rules th, .rules td { border: 1.5px solid var(--nb-border); padding: .48rem .6rem; text-align: left; vertical-align: top; }
+    .rules th { background: var(--nb-yellow); color: var(--nb-yellow-ink); font-size: .66rem; text-transform: uppercase; letter-spacing: .04em; }
+    .rules .jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 700; }
+    .table-wrap { overflow-x: auto; border-radius: 8px; }
+
+    .flashcard-box {
+      border: 2px solid var(--nb-border);
+      border-radius: 12px;
+      background: var(--nb-surface-alt);
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .12s ease;
+    }
+    .flashcard-box:hover { transform: translateY(-2px); }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: .65rem .85rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .12s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { background: var(--nb-blue-soft); }
+    .quiz-opt.correct { background: var(--nb-mint); color: var(--nb-mint-ink); border-color: var(--nb-mint-ink); }
+    .quiz-opt.wrong { background: var(--nb-coral); color: var(--nb-coral-ink); border-color: var(--nb-coral-ink); }
+
+    details.qa {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface-alt);
+      overflow: hidden;
+    }
+    details.qa summary {
+      padding: .65rem .85rem;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.qa .qa-body {
+      border-top: 1.5px dashed var(--nb-border);
+      padding: .65rem .85rem;
+      background: var(--nb-surface);
+    }
+    .qa-jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 800; font-size: .92rem; }
+    .qa-romaji { font-family: 'Geist Mono', monospace; font-size: .74rem; color: var(--nb-muted); margin-top: 2px; }
+    .qa-note { font-size: .76rem; color: var(--nb-muted); margin-top: 6px; line-height: 1.45; }
+
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #FFFFFF; padding-bottom: 0; }
+      .nb-card { box-shadow: none !important; }
+    }
+    ruby { ruby-position: over; }
+    rt {
+      font-size: .62em;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0;
+      color: var(--nb-muted);
+    }
+
+    /* Bab 6: active recall + tracker */
+    .recall-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-height: 230px;
+      padding: 1.5rem 1rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 10px;
+      background: var(--nb-surface-alt);
+      text-align: center;
+      position: relative;
+    }
+    .recall-count {
+      position: absolute;
+      top: .7rem;
+      left: .8rem;
+      font-family: 'Geist Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--nb-muted);
+    }
+    .recall-jp {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    .recall-romaji { font-size: .85rem; color: var(--nb-muted); }
+    .recall-arti {
+      font-size: clamp(1.1rem, 4vw, 1.5rem);
+      font-weight: 600;
+      color: var(--nb-accent-text);
+      line-height: 1.35;
+    }
+    .recall-arti.hidden { visibility: hidden; }
+    .recall-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .recall-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .recall-status button {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      padding: 9px 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .recall-status button[data-status="red"] { border-color: #dc2626; color: #b91c1c; }
+    .recall-status button[data-status="yellow"] { border-color: #ca8a04; color: #a16207; }
+    .recall-status button[data-status="green"] { border-color: #16a34a; color: #15803d; }
+    .recall-status button.active[data-status="red"] { background: #dc2626; color: #fff; }
+    .recall-status button.active[data-status="yellow"] { background: #ca8a04; color: #fff; }
+    .recall-status button.active[data-status="green"] { background: #16a34a; color: #fff; }
+    .recall-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 10.5px;
+      color: var(--nb-muted);
+    }
+    .srs-table { width: 100%; border-collapse: collapse; font-size: .78rem; }
+    .srs-table th, .srs-table td { border: 1.5px solid var(--nb-border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+    .srs-table th { background: var(--nb-yellow); color: var(--nb-yellow-ink); font-size: .66rem; text-transform: uppercase; letter-spacing: .04em; }
+
+    .bacaan-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .bacaan-tab {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      padding: 7px 12px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .bacaan-tab.active { background: var(--nb-blue); border-color: var(--nb-blue); color: #fff; }
+    .reading-text {
+      font-family: 'Noto Serif JP', serif !important;
+      font-size: 1.02rem;
+      line-height: 2.05;
+      color: var(--nb-ink);
+    }
+    .reading-text p { margin: .55rem 0; }
+    .reading-text .furi { cursor: pointer; }
+    .reading-text .furi rt { visibility: hidden; opacity: 0; }
+    .reading-text .furi.show rt,
+    .reading-text .furi:focus-visible rt { visibility: visible; opacity: 1; }
+    .reading-text .furi.show { background: var(--nb-blue-soft); border-radius: 4px; }
+    .dialogue {
+      display: grid;
+      gap: .35rem;
+      padding: .8rem .9rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface-alt);
+    }
+    .dialogue b { color: var(--nb-accent-text); }
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+    .vocab-item {
+      display: grid;
+      gap: 1px;
+      padding: .55rem .65rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface-alt);
+    }
+    .vocab-item b { font-family: 'Noto Serif JP', serif !important; font-size: .95rem; }
+    .vocab-item span { font-size: .68rem; font-family: 'Geist Mono', monospace; color: var(--nb-muted); }
+    .vocab-item small { font-size: .74rem; line-height: 1.35; }
+    .pattern-list { display: grid; gap: 8px; }
+    .pattern-item {
+      padding: .7rem .8rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface-alt);
+    }
+    .pattern-item b { display: block; font-family: 'Noto Serif JP', serif !important; font-size: .95rem; }
+    .pattern-item .ex { display: block; margin-top: .2rem; font-size: .8rem; line-height: 1.5; }
+    .pattern-item .rom { display: block; font-size: .72rem; color: var(--nb-muted); }
+  </style>
+  <link rel="stylesheet" href="data/washi-theme.css" />
+  <link rel="stylesheet" href="data/catatan-notes.css?v=2" />
+<script src="data/site-runtime.js"></script>
+</head>
+<body>
+  <header class="border-b-2 px-4 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[960px] mx-auto flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="progress.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Timeline">&larr;</a>
+        <a href="index.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Beranda (Home)">&#8962;</a>
+        <div class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base shrink-0" style="background-color: var(--nb-yellow); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-yellow-ink);">読</div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-extrabold truncate">Bacaan Bab 5 &amp; 6</div>
+          <div class="text-[11px] truncate" style="color: var(--nb-muted);">Tekisuto IM Japan · furigana klik</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">&#9790;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[960px] mx-auto px-4 sm:px-6 pt-5 space-y-5">
+
+    <section class="nb-card p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap gap-1.5">
+        <span class="badge" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Bacaan</span>
+        <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Bab 5 + Bab 6</span>
+        <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Semua kotoba bab</span>
+        <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Pola kalimat</span>
+      </div>
+      <div>
+        <h1>Bacaan Bab 5 &amp; 6</h1>
+        <p class="mt-1.5 text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+          Baca cerita, lalu klik kata berkanji yang lupa untuk memunculkan furigana. Di bawah bacaan ada daftar <b>semua kotoba bab</b> dan pola kalimat yang dipakai.
+        </p>
+      </div>
+      <div class="bacaan-tabs" role="tablist" aria-label="Pilih bab">
+        <button type="button" class="bacaan-tab active" data-bab="5" role="tab" aria-selected="true">Bab 5 · Perjalanan</button>
+        <button type="button" class="bacaan-tab" data-bab="6" role="tab" aria-selected="false">Bab 6 · Aktivitas</button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="furiAll" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Tampilkan semua furigana</button>
+        <a href="catatan-bab-5.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Catatan Bab 5</a>
+        <a href="catatan-bab-6.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Catatan Bab 6</a>
+      </div>
+    </section>
+
+    <section id="bab5" class="space-y-5">
+      <article class="nb-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Bab 5</span>
+            <h2 class="text-base font-extrabold">Perjalanan &amp; Transportasi</h2>
+          </div>
+          <span class="text-[11px] font-mono" style="color: var(--nb-muted);">Klik kanji untuk furigana</span>
+        </div>
+        <div class="reading-text" id="reading5"></div>
+      </article>
+
+      <article class="nb-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Kotoba</span>
+          <h2 class="text-base font-extrabold">Semua Kotoba Bab 5</h2>
+        </div>
+        <div class="vocab-grid" id="vocab5"></div>
+      </article>
+
+      <article class="nb-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Pola</span>
+          <h2 class="text-base font-extrabold">Pola Kalimat Bab 5</h2>
+        </div>
+        <div class="pattern-list" id="pola5"><p class="text-xs" style="color: var(--nb-muted);">Memuat pola…</p></div>
+      </article>
+    </section>
+
+    <section id="bab6" class="space-y-5" hidden>
+      <article class="nb-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Bab 6</span>
+            <h2 class="text-base font-extrabold">Aktivitas Sehari-hari</h2>
+          </div>
+          <span class="text-[11px] font-mono" style="color: var(--nb-muted);">Klik kanji untuk furigana</span>
+        </div>
+        <div class="reading-text" id="reading6"></div>
+      </article>
+
+      <article class="nb-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Kotoba</span>
+          <h2 class="text-base font-extrabold">Semua Kotoba Bab 6</h2>
+        </div>
+        <div class="vocab-grid" id="vocab6"></div>
+      </article>
+
+      <article class="nb-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Pola</span>
+          <h2 class="text-base font-extrabold">Pola Kalimat Bab 6</h2>
+        </div>
+        <div class="pattern-list" id="pola6"><p class="text-xs" style="color: var(--nb-muted);">Memuat pola…</p></div>
+      </article>
+    </section>
+
+  </main>
+
+  <script src="data/imjapan.js"></script>
+  <script>
+    function toggleSiteTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+    (function () {
+      const reading5 = [
+        'わたしは インドネシアから {来ました|きました}。{今年|ことし}の 4{月|がつ}に {日本|にほん}へ {来ました|きました}。まいあさ、{自転車|じてんしゃ}で {学校|がっこう}へ {行きます|いきます}。{友だち|ともだち}は {歩いて|あるいて} {駅|えき}へ {来ます|きます}。{駅|えき}に {人|ひと}が たくさん います。',
+        '{先週|せんしゅう}の {日曜日|にちようび}、{家族|かぞく}と {京都|きょうと}へ {行きました|いきました}。{東京駅|とうきょうえき}から {新幹線|しんかんせん}に {乗りました|のりました}。でんしゃと {地下鉄|ちかてつ}と バスと タクシーも あります。{去年|きょねん}、{彼|かれ}は {飛行機|ひこうき}で {北海道|ほっかいどう}へ {行きました|いきました}。{彼女|かのじょ}は {船|ふね}で {行きました|いきました}。',
+        '{今週|こんしゅう}の {金曜日|きんようび}に {友だち|ともだち}が {来ます|きます}。{来週|らいしゅう}の {月曜日|げつようび}に、わたしは {一人で|ひとりで} {大阪|おおさか}へ {行きます|いきます}。{今月|こんげつ}は いそがしいです。{先月|せんげつ}は ひまでした。{来月|らいげつ}、{来年|らいねん}、{国|くに}へ {帰ります|かえります}。',
+        'わたしの {誕生日|たんじょうび}は {来月|らいげつ}の 7{日|にち}です。アグスさんの {誕生日|たんじょうび}は {いつ|いつ}ですか。',
+      ];
+      const dialogue5 = [
+        ['A', 'すみません、{次|つぎ}の {特急|とっきゅう}は {何番線|なんばんせん}ですか。'],
+        ['B', '3{番線|ばんせん}です。{急行|きゅうこう}と {普通|ふつう}は 1{番線|ばんせん}です。'],
+        ['A', 'どうも ありがとう ございます。'],
+        ['B', 'どういたしまして。'],
+      ];
+      const reading6 = [
+        'わたしは まいあさ 7{時|じ}に {朝ごはん|あさごはん}を {食べます|たべます}。パンと たまごと {魚|さかな}を {食べます|たべます}。{水|みず}と {お茶|おちゃ}と {牛乳|ぎゅうにゅう}を {飲みます|のみます}。{紅茶|こうちゃ}も {飲みます|のみます}。',
+        '{昼ごはん|ひるごはん}は 会社で {食べます|たべます}。{晩ごはん|ばんごはん}は {家|うち}で {家族|かぞく}と {食べます|たべます}。スーパーで {肉|にく}と {野菜|やさい}と {果物|くだもの}を {買います|かいます}。ときどき ジュースを {飲みます|のみます}。ビールと お{酒|さけ}は {飲みません|のみません}。たばこを {吸います|すいます}か。→ いいえ、{吸いません|すいません}。',
+        '{夜|よる}、テレビで {映画|えいが}を {見ます|みます}。おんがくを {聞きます|ききます}。{本|ほん}を {読みます|よみます}。{手紙|てがみ}と レポートを {書きます|かきます}。スーパーで {写真|しゃしん}を {撮ります|とります}。{宿題|しゅくだい}を します。{庭|にわ}で {友だち|ともだち}に {会います|あいます}。{店|みせ}で パンを {買います|かいます}。',
+        '{一緒に|いっしょに} {店|みせ}へ {行きません|いきません}か。ちょっと {待って|まって}ください。いつも 7{時|じ}に {起きます|おきます}。ときどき {庭|にわ}で {写真|しゃしん}を {撮ります|とります}。それから、{宿題|しゅくだい}を します。',
+        'あした {何|なに}を しますか。→ {何も|なにも} しません。',
+      ];
+      const dialogue6 = [
+        ['A', 'こんばん {一緒|いっしょ}に {晩ごはん|ばんごはん}を {食べません|たべません}か。'],
+        ['B', 'はい、{食べましょう|たべましょう}。'],
+      ];
+
+      function furi(text) {
+        return text.replace(/\{([^|{}]+)\|([^|{}]+)\}/g, (_, k, r) =>
+          `<ruby class="furi" tabindex="0" role="button" aria-label="${k}, ${r}">${k}<rt>${r}</rt></ruby>`);
+      }
+
+      function renderReading(el, paragraphs, dialogue) {
+        const ps = paragraphs.map((p) => `<p>${furi(p)}</p>`).join('');
+        const d = dialogue
+          ? `<div class="dialogue">${dialogue.map(([who, line]) => `<div><b>${who}:</b> ${furi(line)}</div>`).join('')}</div>`
+          : '';
+        el.innerHTML = ps + d;
+      }
+
+      function renderVocab(id, bab) {
+        const grid = document.getElementById(id);
+        const list = (typeof IMJAPAN_VOCAB !== 'undefined' ? IMJAPAN_VOCAB : []).filter((v) => v.bab === bab);
+        grid.innerHTML = list.map((v) => `
+          <div class="vocab-item">
+            <b>${v.jp}</b>
+            <span>${v.romaji}</span>
+            <small>${v.arti}</small>
+          </div>`).join('');
+      }
+
+      function renderPatterns(id, bab) {
+        const el = document.getElementById(id);
+        fetch('buku/data/book.json', { cache: 'no-store' })
+          .then((res) => res.ok ? res.json() : Promise.reject(new Error('Gagal memuat pola')))
+          .then((data) => {
+            const ch = (data.chapters || []).find((c) => String(c.id) === String(bab));
+            if (!ch) throw new Error('Bab tidak ditemukan');
+            const groups = [];
+            let current = null;
+            ch.blocks.forEach((b) => {
+              if (b.type === 'pattern') {
+                current = { jp: b.jp, romaji: b.romaji, examples: [] };
+                groups.push(current);
+              } else if (b.type === 'example' && current) {
+                current.examples.push({ jp: b.jp, romaji: b.romaji });
+              }
+            });
+            el.innerHTML = groups.map((g) => `
+              <div class="pattern-item">
+                <b>${g.jp}</b>
+                ${g.romaji ? `<span class="rom">${g.romaji}</span>` : ''}
+                ${g.examples.map((ex) => `<span class="ex">${ex.jp}</span>`).join('')}
+              </div>`).join('') || '<p class="text-xs" style="color: var(--nb-muted);">Pola belum tersedia.</p>';
+          })
+          .catch(() => { el.innerHTML = '<p class="text-xs" style="color: var(--nb-muted);">Gagal memuat pola.</p>'; });
+      }
+
+      function toggleAll() {
+        const anyHidden = document.querySelector('.reading-text rt') && getComputedStyle(document.querySelector('.reading-text rt')).visibility === 'hidden';
+        document.querySelectorAll('.reading-text .furi').forEach((el) => el.classList.toggle('show', anyHidden));
+        document.getElementById('furiAll').textContent = anyHidden ? 'Sembunyikan semua furigana' : 'Tampilkan semua furigana';
+      }
+
+      // Semua kanji disembunyikan; klik per kata untuk membuka.
+      document.addEventListener('click', (event) => {
+        const r = event.target.closest('.reading-text .furi');
+        if (r) r.classList.toggle('show');
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const r = event.target.closest('.reading-text .furi');
+        if (r) { event.preventDefault(); r.classList.toggle('show'); }
+      });
+      document.getElementById('furiAll').addEventListener('click', toggleAll);
+
+      renderReading(document.getElementById('reading5'), reading5, dialogue5);
+      renderReading(document.getElementById('reading6'), reading6, dialogue6);
+      renderVocab('vocab5', 5);
+      renderVocab('vocab6', 6);
+      renderPatterns('pola5', 5);
+      renderPatterns('pola6', 6);
+
+      // Tab Bab 5 / 6
+      const tabs = document.querySelectorAll('.bacaan-tab');
+      function showBab(bab) {
+        document.getElementById('bab5').hidden = bab !== '5';
+        document.getElementById('bab6').hidden = bab !== '6';
+        tabs.forEach((t) => {
+          const on = t.dataset.bab === bab;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+      }
+      tabs.forEach((t) => t.addEventListener('click', () => showBab(t.dataset.bab)));
+      const hash = location.hash.replace('#bab-', '');
+      if (hash === '6') showBab('6');
+    })();
+  </script>
+  <script src="data/live-edit.js" defer></script>
+  <script src="data/page-track.js" defer></script>
+</body>
+</html>
