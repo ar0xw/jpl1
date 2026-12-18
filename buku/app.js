@@ -171,10 +171,20 @@
 
   // Halaman pembahasan/penjelasan tambahan per bab.
   const CHAPTER_NOTES = {
+    1: {
+      href: "../catatan-bab-1.html",
+      title: "Pembahasan Bab 1",
+      desc: "Pola dasar ～は～です, kata tunjuk, dan latihan Bab 1.",
+    },
     2: {
       href: "../catatan-bab-2.html",
       title: "Pembahasan Bab 2",
       desc: "Pola kalimat, kata tunjuk, dan latihan Bab 2.",
+    },
+    3: {
+      href: "../catatan-bab-3.html",
+      title: "Pembahasan Bab 3",
+      desc: "Tempat, arah, harga, dan partikel に・へ・で.",
     },
     4: {
       href: "../catatan-bab-4.html",
@@ -185,6 +195,11 @@
       href: "../catatan-bab-5.html",
       title: "Pembahasan Bab 5",
       desc: "5 pola kalimat, partikel へ・に・で・と, transportasi, kalender, flashcard, dan kuis.",
+    },
+    6: {
+      href: "../catatan-bab-6.html",
+      title: "Pembahasan Bab 6",
+      desc: "Active recall, partikel を・で, ajakan ～ませんか / ～ましょう, dan interleaving Bab 5.",
     },
   };
 
