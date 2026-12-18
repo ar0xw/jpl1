@@ -283,10 +283,12 @@
     letter-spacing: .02em;
     white-space: nowrap;
   }
-  .kanji.len-5 { font-size: 26pt; }
-  .kanji.len-6 { font-size: 22pt; }
-  .kanji.len-7 { font-size: 19pt; }
-  .kanji.len-8 { font-size: 16pt; }
+  .kanji.len-3 { font-size: 26pt; }
+  .kanji.len-4 { font-size: 22pt; }
+  .kanji.len-5 { font-size: 18pt; }
+  .kanji.len-6 { font-size: 16pt; }
+  .kanji.len-7 { font-size: 14pt; }
+  .kanji.len-8 { font-size: 12pt; }
 
   /* Sisi belakang: on'yomi + kun'yomi + arti */
   .face.back {
@@ -544,7 +546,7 @@
       function pairHtml(card) {
         const levelClass = card.level === 'N4' ? 'n4' : 'n5';
         const isIrodori = sourceKey === 'irodori';
-        const lenClass = card.kanji.length >= 5 ? ` len-${Math.min(8, card.kanji.length)}` : '';
+        const lenClass = card.kanji.length >= 3 ? ` len-${Math.min(8, card.kanji.length)}` : '';
         const code = isIrodori ? 'JFT A2 · Irodori' : `JFT A2 · ${card.level}`;
         const readingLen = String(card.on || '').length;
         const readingClass = readingLen > 10 ? ' xlong' : (readingLen > 7 ? ' long' : '');
