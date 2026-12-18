@@ -419,9 +419,10 @@
       <span id="tbMeta">878 kata</span>
     </div>
 
-    <div class="seg" role="group" aria-label="Orientasi kertas">
-      <button type="button" data-orient="portrait" class="active" aria-pressed="true">A4 Portrait</button>
-      <button type="button" data-orient="landscape" aria-pressed="false">A4 Lanskap</button>
+    <div class="seg" role="group" aria-label="Orientasi dan layout kertas">
+      <button type="button" data-orient="portrait" data-layout="table" class="active" aria-pressed="true">A4 Portrait</button>
+      <button type="button" data-orient="landscape" data-layout="cut" aria-pressed="false">Lanskap · Potong 10</button>
+      <button type="button" data-orient="landscape" data-layout="table" aria-pressed="false">Lanskap · Tabel</button>
     </div>
 
     <label class="tb-field">Bab
@@ -484,6 +485,8 @@
       const FAV_KEY = 'tekisuto_favs_v1';
 
       let orient = params.get('orient') === 'landscape' ? 'landscape' : 'portrait';
+      let layout = params.get('layout') === 'table' ? 'table' : 'cut';
+      if (orient === 'portrait') layout = 'table';
       let babFilter = params.get('bab') || (params.get('fav') === '1' ? 'fav' : 'all');
       if (/^\d+$/.test(babFilter)) babFilter = 'bab_' + babFilter;
       let query = (params.get('q') || '').trim();
