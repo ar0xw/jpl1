@@ -324,7 +324,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 6pt;
     font-weight: 700;
-    color: var(--accent);
+    color: var(--muted);
     width: 3.5mm;
     text-align: left;
   }
@@ -344,6 +344,7 @@
   }
   .arti {
     width: 100%;
+    margin-top: 1.2mm;
     font-size: 8pt;
     font-weight: 800;
     line-height: 1.18;
@@ -551,7 +552,6 @@
              <div class="arti">${esc(card.arti)}</div>`
           : `${readRow('音', card.on)}
              ${readRow('訓', card.kun)}
-             <div class="rule"></div>
              <div class="arti">${esc(card.arti)}</div>`;
         return `
           <article class="pair ${levelClass}">
