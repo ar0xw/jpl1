@@ -147,7 +147,7 @@ h1, h2, h3,
 .font-jp,
 [lang="ja"],
 .font-jp * {
-  font-family: "Noto Sans JP", "Geist", system-ui, sans-serif !important;
+  font-family: var(--site-serif-jp, "Noto Serif JP", "Noto Serif", serif) !important;
 }
 
 .app-focus__kicker,

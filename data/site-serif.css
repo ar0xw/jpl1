@@ -28,10 +28,10 @@
     font-family: var(--site-serif) !important;
   }
 
-  .font-jp,
-  .font-jp *,
-  [lang="ja"],
-  [lang="ja"] * {
+  html body .font-jp,
+  html body .font-jp *,
+  html body [lang="ja"],
+  html body [lang="ja"] * {
     font-family: var(--site-serif-jp) !important;
   }
 
