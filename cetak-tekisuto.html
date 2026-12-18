@@ -214,6 +214,7 @@
     gap: 0;
     align-content: start;
     border: .5mm solid #3f3f46;
+    border-bottom: 0;
   }
   .cut-block {
     position: relative;
@@ -227,7 +228,6 @@
     page-break-inside: avoid;
   }
   .cut-block:nth-child(2n) { border-right: 0; }
-  .cut-block:nth-last-child(-n+2) { border-bottom: 0; }
   .cut-head {
     display: flex;
     align-items: baseline;
@@ -276,10 +276,7 @@
   .cut-table td.arti { font-size: 7.4pt; font-weight: 600; }
   @media screen and (max-width: 900px) {
     .cut-grid { grid-template-columns: 1fr; }
-    .cut-block { border-right: 0; }
-    .cut-block:nth-child(2n) { border-right: 0; }
-    .cut-block:nth-last-child(-n+2) { border-bottom: .5mm solid #3f3f46; }
-    .cut-block:last-child { border-bottom: 0; }
+    .cut-block, .cut-block:nth-child(2n) { border-right: 0; }
   }
 
   .vocab { width: 100%; border-collapse: collapse; }
