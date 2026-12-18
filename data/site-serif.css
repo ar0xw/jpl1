@@ -1,0 +1,43 @@
+/* Font situs: samakan dengan kartu cetak kanji (Noto Serif / Noto Serif JP). */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif:wght@400;500;600;700&display=swap');
+
+@media screen {
+  :root {
+    --site-serif: "Noto Serif", "Noto Serif JP", Georgia, "Times New Roman", serif;
+    --site-serif-jp: "Noto Serif JP", "Noto Serif", serif;
+    --app-font: var(--site-serif);
+    --app-jp: var(--site-serif-jp);
+    --ui: var(--site-serif);
+    --jp: var(--site-serif-jp);
+    --ed-serif: var(--site-serif);
+    --font-display: var(--site-serif);
+    --font-text: var(--site-serif);
+  }
+
+  html,
+  body,
+  body.app,
+  button,
+  input,
+  select,
+  textarea,
+  h1, h2, h3, h4, h5, h6,
+  p, a, span, div, li, td, th,
+  label, strong, b, em, small,
+  .font-sans {
+    font-family: var(--site-serif) !important;
+  }
+
+  .font-jp,
+  .font-jp *,
+  [lang="ja"],
+  [lang="ja"] * {
+    font-family: var(--site-serif-jp) !important;
+  }
+
+  .font-mono,
+  [class*="font-mono"],
+  code, pre, kbd, samp {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+  }
+}
