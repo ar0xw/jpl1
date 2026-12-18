@@ -213,6 +213,38 @@
   .pair.n5 { --accent: var(--n5); --accent-soft: var(--n5-soft); }
   .pair.n4 { --accent: var(--n4); --accent-soft: var(--n4-soft); }
 
+  /* Mode bolak-balik: satu kartu 60 x 35 mm per sel. */
+  .grid.duplex-grid {
+    grid-template-columns: repeat(var(--grid-cols), 60mm);
+  }
+  .duplex-card {
+    position: relative;
+    width: 60mm;
+    height: 35mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5mm 3mm 4.5mm;
+    background: #fff;
+    border-right: .4mm dashed var(--cut);
+    border-bottom: .4mm dashed var(--cut);
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .duplex-card.front { padding-left: 8mm; }
+  .duplex-card .hole.back-hole { left: auto; right: 5mm; }
+  .page-role {
+    position: absolute;
+    top: 3mm;
+    right: 4mm;
+    font: 600 5.5pt/1 'JetBrains Mono', monospace;
+    letter-spacing: .08em;
+    color: #71717a;
+    text-transform: uppercase;
+  }
+
   .face {
     position: relative;
     width: 60mm;
@@ -410,6 +442,12 @@
   <div class="toolbar no-print">
     <strong>Flashcard Kanji JFT A2 Lipat <span id="meta">245 kanji · 6 × 3,5 cm</span></strong>
     <div class="spacer"></div>
+    <label class="paper-pick">Model
+      <select id="printMode" aria-label="Model cetak">
+        <option value="fold">Lipat · 1 sisi</option>
+        <option value="duplex">Bolak-balik · duplex</option>
+      </select>
+    </label>
     <label class="paper-pick">Data
       <select id="dataSource" aria-label="Sumber data kanji">
         <option value="jlpt">JFT A2 · 245 kanji</option>
@@ -418,8 +456,8 @@
     </label>
     <label class="paper-pick">Kertas
       <select id="paperSize" aria-label="Ukuran kertas">
-        <option value="a4">A4 landscape · 10/lembar</option>
-        <option value="a3">A3 landscape · 24/lembar</option>
+        <option value="a4">A4 landscape</option>
+        <option value="a3">A3 landscape</option>
       </select>
     </label>
     <a href="flashcard.html">&larr; Flashcard</a>
@@ -438,6 +476,7 @@
       <li>Lubangi lingkaran <strong>3 mm</strong> di pojok kiri depan, menembus kedua lapisan, untuk ring.</li>
       <li><span id="noticeCards">10 kartu lipat per lembar (2 pasang × 5 baris)</span>. Total <strong id="noticeTotal">245</strong> <span id="noticeKind">kanji JFT-Basic A2 (N5 + N4)</span>.</li>
     </ol>
+    <p id="duplexNote" hidden style="margin:8px 0 0;"><b>Mode bolak-balik:</b> cetak duplex, pilih <b>flip sisi pendek (short edge)</b>, lalu potong tiap kartu. Halaman belakang sudah dicerminkan agar posisi kartu pas.</p>
   </div>
 
   <main class="pages" id="pages"></main>
