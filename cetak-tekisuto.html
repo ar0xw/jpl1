@@ -651,6 +651,55 @@
         els.chapters.innerHTML = html;
       }
 
+      function renderCut(items) {
+        if (!items.length) {
+          els.chapters.innerHTML = '<p class="empty-row">Tidak ada kosakata yang cocok dengan pilihan ini.</p>';
+          return;
+        }
+
+        const byBab = new Map();
+        items.forEach((item) => {
+          if (!byBab.has(item.bab)) byBab.set(item.bab, []);
+          byBab.get(item.bab).push(item);
+        });
+
+        const blocks = [];
+        byBab.forEach((chapterItems, bab) => {
+          const title = chapterItems[0].babTitle || TEKISUTO_CHAPTERS.find((c) => c.bab === bab)?.title || '';
+          for (let start = 0; start < chapterItems.length; start += 10) {
+            blocks.push({ bab, title, start, items: chapterItems.slice(start, start + 10) });
+          }
+        });
+
+        const sheets = [];
+        for (let i = 0; i < blocks.length; i += 6) sheets.push(blocks.slice(i, i + 6));
+
+        els.chapters.innerHTML = sheets.map((sheetBlocks) => `
+          <section class="cut-sheet">
+            <div class="cut-grid">
+              ${sheetBlocks.map((block) => {
+                const rows = block.items.map((item, idx) => {
+                  const word = splitWord(item.jp);
+                  return `<tr>
+                    <td class="no">${block.start + idx + 1}</td>
+                    <td class="kanji">${esc(word.kanji)}</td>
+                    <td class="kana${word.kana ? '' : ' empty'}">${word.kana ? esc(word.kana) : '&mdash;'}</td>
+                    <td class="arti">${esc(item.arti)}</td>
+                  </tr>`;
+                }).join('');
+                const range = `${block.start + 1}&ndash;${block.start + block.items.length}`;
+                return `<article class="cut-block">
+                  <div class="cut-head"><b>Bab ${block.bab} &middot; ${esc(block.title)}</b><span>${range}</span></div>
+                  <table class="cut-table">
+                    <colgroup><col class="c-no" /><col class="c-kanji" /><col class="c-kana" /></colgroup>
+                    <tbody>${rows}</tbody>
+                  </table>
+                </article>`;
+              }).join('')}
+            </div>
+          </section>`).join('');
+      }
+
       function updateMeta(items) {
         const count = items.length;
 
@@ -666,7 +715,7 @@
           scope = `Bab ${babFilter.slice(4)}`;
         }
         els.subtitle.innerHTML = `IM Japan Tekisuto &middot; ${scope}`;
-        els.badge.textContent = `A4 ${orient.toUpperCase()} \u00b7 ${count} KATA`;
+        els.badge.textContent = `A4 ${orient.toUpperCase()}${layout === 'cut' ? ' \u00b7 POTONG 10' : ''} \u00b7 ${count} KATA`;
 
         const selected = els.bab.selectedOptions[0];
         const label = selected
@@ -722,7 +771,8 @@
 
       function render() {
         const items = getItems();
-        renderChapters(items);
+        if (layout === 'cut' && orient === 'landscape') renderCut(items);
+        else renderChapters(items);
         updateMeta(items);
         syncUrl();
       }
