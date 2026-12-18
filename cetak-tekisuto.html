@@ -732,6 +732,7 @@
       function applyOrientation() {
         document.body.classList.toggle('orient-portrait', orient === 'portrait');
         document.body.classList.toggle('orient-landscape', orient === 'landscape');
+        document.body.classList.toggle('layout-cut', layout === 'cut' && orient === 'landscape');
 
         let style = document.getElementById('pageSizeStyle');
         if (!style) {
@@ -754,7 +755,7 @@
             }`;
 
         document.querySelectorAll('[data-orient]').forEach((btn) => {
-          const active = btn.dataset.orient === orient;
+          const active = btn.dataset.orient === orient && (btn.dataset.layout || 'table') === layout;
           btn.classList.toggle('active', active);
           btn.setAttribute('aria-pressed', String(active));
         });
@@ -763,6 +764,7 @@
       function syncUrl() {
         const next = new URLSearchParams();
         if (orient !== 'portrait') next.set('orient', orient);
+        if (orient === 'landscape' && layout === 'table') next.set('layout', 'table');
         if (babFilter !== 'all') next.set('bab', babFilter);
         if (query) next.set('q', query);
         const qs = next.toString();
@@ -790,6 +792,7 @@
       document.querySelectorAll('[data-orient]').forEach((btn) => {
         btn.addEventListener('click', () => {
           orient = btn.dataset.orient;
+          layout = orient === 'portrait' ? 'table' : (btn.dataset.layout || 'cut');
           applyOrientation();
           render();
         });
