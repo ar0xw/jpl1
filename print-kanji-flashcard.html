@@ -490,8 +490,9 @@
       const JFT_DATA = typeof KANJI_JFT_DATA !== 'undefined' ? KANJI_JFT_DATA : [];
       let DATA = JFT_DATA.slice();
       let sourceKey = 'jlpt';
+      let printMode = 'fold';
       let IRODORI_DATA = null;
-      const SIZES = {
+      const FOLD_SIZES = {
         a4: {
           perPage: 10,
           cols: 2,
@@ -517,6 +518,32 @@
           margin: '4mm',
         },
       };
+      const DUPLEX_SIZES = {
+        a4: {
+          perPage: 20,
+          cols: 4,
+          rows: 5,
+          paper: 'A4',
+          pageW: '297mm',
+          pageH: '210mm',
+          pagePad: '6mm',
+          sheetW: '248mm',
+          gridW: '240mm',
+          margin: '6mm',
+        },
+        a3: {
+          perPage: 48,
+          cols: 6,
+          rows: 8,
+          paper: 'A3',
+          pageW: '420mm',
+          pageH: '297mm',
+          pagePad: '0mm',
+          sheetW: '368mm',
+          gridW: '360mm',
+          margin: '4mm',
+        },
+      };
       let paperKey = 'a4';
 
       const els = {
@@ -524,10 +551,12 @@
         meta: document.getElementById('meta'),
         total: document.getElementById('noticeTotal'),
         paper: document.getElementById('paperSize'),
+        mode: document.getElementById('printMode'),
         source: document.getElementById('dataSource'),
         noticePaper: document.getElementById('noticePaper'),
         noticeCards: document.getElementById('noticeCards'),
         noticeKind: document.getElementById('noticeKind'),
+        duplexNote: document.getElementById('duplexNote'),
         pageSizeStyle: document.getElementById('pageSizeStyle'),
       };
 
