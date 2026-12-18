@@ -206,6 +206,84 @@
   .vocab-wrap { display: block; }
   body.orient-landscape .vocab-wrap { column-count: 2; column-gap: 8mm; }
 
+  /* Lanskap siap potong: tiap blok 10 kotoba, 2 x 3 blok per lembar. */
+  .cut-sheet { margin: 0; }
+  .cut-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6mm 7mm;
+    align-content: start;
+  }
+  .cut-block {
+    position: relative;
+    border: .5mm dashed #3f3f46;
+    border-radius: 2mm;
+    padding: 2mm 2.2mm 1.8mm;
+    background: #fff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .cut-block::before {
+    content: "✂";
+    position: absolute;
+    top: -2.4mm;
+    right: 2.4mm;
+    padding: 0 1mm;
+    background: #fff;
+    font-size: 8pt;
+    line-height: 1;
+    color: #52525b;
+  }
+  .cut-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 3mm;
+    padding-bottom: 1mm;
+    margin-bottom: 1mm;
+    border-bottom: .5mm solid #3f3f46;
+    font-size: 7.8pt;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .cut-head span {
+    flex: 0 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.8pt;
+    color: #52525b;
+  }
+  .cut-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .cut-table col.c-no { width: 7mm; }
+  .cut-table col.c-kanji { width: 29mm; }
+  .cut-table col.c-kana { width: 27mm; }
+  .cut-table td {
+    padding: .55mm 1mm;
+    border-bottom: .3mm dotted #d4d4d8;
+    vertical-align: top;
+    line-height: 1.16;
+  }
+  .cut-table tr:last-child td { border-bottom: 0; }
+  .cut-table td.no {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: #71717a;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .cut-table td.kanji,
+  .cut-table td.kana {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+  }
+  .cut-table td.kanji { font-size: 8pt; }
+  .cut-table td.kana { font-size: 7.4pt; font-weight: 600; color: #52525b; }
+  .cut-table td.kana.empty { opacity: .5; }
+  .cut-table td.arti { font-size: 7.4pt; font-weight: 600; }
+  @media screen and (max-width: 900px) {
+    .cut-grid { grid-template-columns: 1fr; }
+  }
+
   .vocab { width: 100%; border-collapse: collapse; }
   .vocab col.c-no { width: 11mm; }
   .vocab col.c-kanji { width: 55mm; }
@@ -324,6 +402,9 @@
     /* Tiap bab mulai di halaman baru; sisa halaman dibiarkan kosong. */
     .chapter + .chapter { break-before: page; page-break-before: always; }
     .chapter-title { break-after: avoid; page-break-after: avoid; }
+    .cut-sheet { break-after: page; page-break-after: always; }
+    .cut-sheet:last-child { break-after: auto; page-break-after: auto; }
+    .cut-block { border-color: #3f3f46 !important; }
   }
 </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
