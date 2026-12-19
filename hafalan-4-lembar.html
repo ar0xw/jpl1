@@ -899,7 +899,7 @@
       </button>
     </div>
 
-    <p class="audio-hint">Tekan <b>▶ Putar semua</b> untuk membaca 4 lembar berurutan. Putaran bertambah <b>otomatis</b> setiap 4 lembar selesai. Loop menyala terus sampai di-Stop. Selama audio jalan, layar ditahan menyala.</p>
+    <p class="audio-hint">Tekan <b>▶ Putar semua</b> untuk membaca daftar berurutan. Putaran bertambah <b>otomatis</b> setelah daftar selesai. Loop menyala terus sampai di-Stop. Selama audio jalan, layar ditahan menyala.</p>
 
     <section class="deck-panel kerja" id="panel-kerja" data-deck-panel="kerja" aria-labelledby="title-kerja">
       <div class="deck-head">
@@ -932,11 +932,11 @@
         <span class="deck-icon" aria-hidden="true">名</span>
         <div>
           <h2 id="title-benda">Kata Benda</h2>
-          <p>4 lembar &middot; #1–96 &middot; sampai <b>ばんごはん</b></p>
+          <p>96 kata &middot; #1–96 &middot; sampai <b>ばんごはん</b></p>
         </div>
       </div>
       <div class="deck-status">
-        <span class="status-text">Putar semua: putaran bertambah otomatis setelah 4 lembar.</span>
+        <span class="status-text">Putar semua: putaran bertambah otomatis setelah daftar selesai.</span>
         <div class="deck-actions">
           <button type="button" class="topbar-btn" data-topbar-hide title="Sembunyikan bar atas dan tab" aria-label="Sembunyikan bar atas dan tab">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
@@ -1077,6 +1077,7 @@
           items: VOCAB_DATA.filter(v => v.category === 'benda' && v.num <= 96).sort((a, b) => a.num - b.num),
         },
       };
+      DECKS.benda.sheets = [DECKS.benda.items];
 
       if (typeof IMJAPAN_VOCAB !== 'undefined') {
         const kotobaItems = IMJAPAN_VOCAB
