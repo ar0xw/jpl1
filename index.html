@@ -45,7 +45,7 @@
     <section class="app-hero" aria-labelledby="homeHello" data-enter>
       <div class="app-hero__copy">
         <p class="app-hero__hello" id="homeHello">Halo!</p>
-        <h2 class="app-hero__title" id="homeTitle">JFT-Basic</h2>
+        <h2 class="app-hero__title" id="homeTitle">Konnichiwa</h2>
         <p>Bahasa Jepang untuk hidup dan kerja sehari-hari.</p>
         <p class="app-hero__note">Rencana 9 hari · hafalan 4 lembar</p>
         <div class="app-actions">
@@ -229,6 +229,19 @@
   var hintEl = document.getElementById('homeFocusHint');
   var ctaEl = document.getElementById('homeFocusCta');
   var avatarIcon = avatar ? avatar.innerHTML : '';
+
+  var homeTitleEl = document.getElementById('homeTitle');
+  function homeGreeting(hour) {
+    if (hour >= 5 && hour < 11) return 'Ohayou';
+    if (hour >= 11 && hour < 18) return 'Konnichiwa';
+    if (hour >= 18 && hour < 23) return 'Konbanwa';
+    return 'Oyasumi';
+  }
+  function updateHomeGreeting() {
+    if (homeTitleEl) homeTitleEl.textContent = homeGreeting(new Date().getHours());
+  }
+  updateHomeGreeting();
+  setInterval(updateHomeGreeting, 60000);
 
   // Jumlah tugas timeline; sama dengan total tugas di roadmap.html (DAYS.tasks).
   // shortcut: angka tetap 28, samakan bila daftar tugas di roadmap.html berubah.
