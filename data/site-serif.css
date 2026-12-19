@@ -255,6 +255,10 @@
     color: var(--nb-bg) !important;
   }
 
+  @media (max-width: 639px) {
+    html body .deck-switch { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  }
+
   html body #btnFavCurrent { color: var(--nb-muted) !important; }
   html body #btnFavCurrent.text-amber-400 { color: var(--nb-accent-text) !important; }
 }

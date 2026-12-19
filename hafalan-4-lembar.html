@@ -190,9 +190,8 @@
     .deck-switch-btn[data-panel-tab="kerja"] .ds-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
     .deck-switch-btn[data-panel-tab="benda"] .ds-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
     .deck-switch-btn[data-panel-tab="kotoba"] .ds-icon { background: var(--nb-mint); color: var(--nb-mint-ink); }
-    .deck-switch-btn[data-panel-tab="kanji"] .ds-icon { background: var(--nb-blue-soft); color: var(--nb-blue-ink); }
     @media (min-width: 640px) {
-      .deck-switch { grid-template-columns: repeat(4, 1fr); }
+      .deck-switch { grid-template-columns: repeat(3, 1fr); }
     }
     .deck-switch-btn.active .ds-icon { background: var(--nb-surface); color: var(--nb-ink); }
     .deck-switch-btn b { display: block; font-size: 12.5px; line-height: 1.15; white-space: nowrap; }
@@ -217,7 +216,6 @@
     .deck-panel.kerja { border-left: 7px solid var(--nb-coral); }
     .deck-panel.benda { border-left: 7px solid var(--nb-lilac); }
     .deck-panel.kotoba { border-left: 7px solid var(--nb-mint); }
-    .deck-panel.kanji { border-left: 7px solid var(--nb-blue); }
 
     .deck-head {
       display: flex;
@@ -240,7 +238,6 @@
     .kerja .deck-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
     .benda .deck-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
     .kotoba .deck-icon { background: var(--nb-mint); color: var(--nb-mint-ink); }
-    .kanji .deck-icon { background: var(--nb-blue-soft); color: var(--nb-blue-ink); }
     .deck-head h2 { margin: 0; }
     .deck-head p {
       margin: 2px 0 0;
@@ -812,173 +809,6 @@
       .sheet td.arti { font-size: 15px; }
     }
 
-    /* Flashcard kanji */
-    body.kanji-mode #audioPlayer,
-    body.kanji-mode #apShow,
-    body.kanji-mode #readMarker { display: none !important; }
-
-    .kanji-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .kanji-levels { display: flex; flex-wrap: wrap; gap: 4px; }
-    .kanji-levels button,
-    .kanji-meta button,
-    .kanji-nav button {
-      border: 1.5px solid var(--nb-border);
-      border-radius: 6px;
-      background: var(--nb-surface);
-      color: var(--nb-ink);
-      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
-      font: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 6px 9px;
-      cursor: pointer;
-    }
-    .kanji-levels button.active { background: var(--nb-blue); border-color: var(--nb-blue); color: #fff; }
-    .kanji-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .kanji-source {
-      font: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 6px 8px;
-      border: 1px solid var(--nb-border);
-      border-radius: 6px;
-      background: var(--nb-surface);
-      color: var(--nb-ink);
-      cursor: pointer;
-    }
-    .kanji-meta #kanjiProgress {
-      font-family: 'Geist Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--nb-muted);
-    }
-    .kanji-stage {
-      width: 100%;
-      max-width: 520px;
-      height: 340px;
-      margin: 16px auto 0;
-      perspective: 1200px;
-    }
-    .kanji-card {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform .45s cubic-bezier(.22,1,.36,1);
-      cursor: pointer;
-    }
-    .kanji-card.is-flipped { transform: rotateY(180deg); }
-    .kanji-face {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      border: 2px solid var(--nb-border);
-      border-radius: 14px;
-      background: var(--nb-surface);
-      box-shadow: 3px 3px 0 var(--nb-shadow);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      overflow: hidden;
-    }
-    .kanji-back { transform: rotateY(180deg); background: var(--nb-surface-alt); }
-    .kanji-level {
-      position: absolute;
-      top: 12px;
-      left: 14px;
-      padding: 3px 8px;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 6px;
-      background: var(--nb-blue-soft);
-      color: var(--nb-blue-ink);
-      font-family: 'Geist Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-    }
-    .kanji-char {
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 132px;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--nb-ink);
-    }
-    .kanji-char.word-2 { font-size: 108px; }
-    .kanji-char.word-3 { font-size: 86px; }
-    .kanji-char.word-4 { font-size: 68px; }
-    .kanji-char.word-5 { font-size: 56px; }
-    .kanji-char.word-6 { font-size: 48px; }
-    .kanji-char.word-7 { font-size: 42px; }
-    .kanji-char.word-8 { font-size: 36px; }
-    .kanji-hint {
-      position: absolute;
-      bottom: 12px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--nb-muted);
-    }
-    .kanji-read {
-      width: 100%;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--nb-border);
-    }
-    .kanji-read span,
-    .kanji-mean span {
-      font-family: 'Geist Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      color: var(--nb-muted);
-    }
-    .kanji-read b {
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 18px;
-      text-align: right;
-    }
-    .kanji-mean {
-      width: 100%;
-      display: grid;
-      gap: 4px;
-      padding-top: 12px;
-      text-align: center;
-    }
-    .kanji-mean b { font-size: 20px; line-height: 1.3; }
-    .kanji-nav {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      max-width: 520px;
-      margin: 14px auto 0;
-    }
-    .kanji-nav button { padding: 9px 14px; font-size: 12.5px; }
-    @media (max-width: 640px) {
-      .kanji-stage { height: 300px; }
-      .kanji-char { font-size: 110px; }
-      .kanji-char.word-2 { font-size: 92px; }
-      .kanji-char.word-3 { font-size: 74px; }
-      .kanji-char.word-4 { font-size: 58px; }
-      .kanji-char.word-5 { font-size: 48px; }
-      .kanji-char.word-6 { font-size: 42px; }
-      .kanji-char.word-7 { font-size: 36px; }
-      .kanji-char.word-8 { font-size: 32px; }
-      .kanji-read b { font-size: 16px; }
-      .kanji-mean b { font-size: 18px; }
-    }
-
     /* Zoom tabel: hanya teks/bagian tabel yang membesar, tombol panah tetap. */
     .zoom-ctl { display: inline-flex; align-items: center; gap: 4px; }
     .zoom-btn {
@@ -1067,10 +897,6 @@
         <span class="ds-icon" aria-hidden="true">語</span>
         <span><b>Kotoba</b><small>Bab 1–4</small></span>
       </button>
-      <button type="button" class="deck-switch-btn" data-panel-tab="kanji" role="tab" aria-selected="false">
-        <span class="ds-icon" aria-hidden="true">漢</span>
-        <span><b>Kanji</b><small>612 kartu</small></span>
-      </button>
     </div>
 
     <p class="audio-hint">Tekan <b>▶ Putar semua</b> untuk membaca 4 lembar berurutan. Putaran bertambah <b>otomatis</b> setiap 4 lembar selesai. Loop menyala terus sampai di-Stop. Selama audio jalan, layar ditahan menyala.</p>
@@ -1153,54 +979,6 @@
       </div>
     </section>
 
-    <section class="deck-panel kanji" id="panel-kanji" data-deck-panel="kanji" aria-labelledby="title-kanji" hidden>
-      <div class="deck-head">
-        <span class="deck-icon" aria-hidden="true">漢</span>
-        <div>
-          <h2 id="title-kanji">Flashcard Kanji</h2>
-          <p id="kanjiSubtitle">612 kanji &middot; JLPT N5–N3 &middot; ketuk kartu untuk balik</p>
-        </div>
-      </div>
-      <div class="kanji-toolbar">
-        <div class="kanji-levels" role="group" aria-label="Filter level kanji">
-          <button type="button" data-kanji-level="all" class="active">Semua 612</button>
-          <button type="button" data-kanji-level="N5">N5 79</button>
-          <button type="button" data-kanji-level="N4">N4 166</button>
-          <button type="button" data-kanji-level="N3">N3 367</button>
-        </div>
-        <div class="kanji-meta">
-          <select id="kanjiSource" class="kanji-source" aria-label="Sumber kartu kanji" title="Pilih sumber kartu">
-            <option value="jlpt">JLPT N5–N3 · 612</option>
-            <option value="irodori" disabled>JFT A2 + Irodori · memuat…</option>
-          </select>
-          <span id="kanjiProgress">1 / 612</span>
-          <button type="button" id="kanjiShuffle">Acak</button>
-          <button type="button" class="topbar-btn" data-topbar-hide title="Sembunyikan bar atas dan tab" aria-label="Sembunyikan bar atas dan tab">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
-            <span>Bar atas</span>
-          </button>
-        </div>
-      </div>
-      <div class="kanji-stage">
-        <div class="kanji-card" id="kanjiCard" role="button" tabindex="0" aria-label="Kartu kanji, ketuk untuk balik">
-          <div class="kanji-face kanji-front">
-            <span class="kanji-level" id="kanjiLevel">N5</span>
-            <b class="kanji-char" id="kanjiChar">日</b>
-            <span class="kanji-hint">Ketuk kartu untuk balik</span>
-          </div>
-          <div class="kanji-face kanji-back">
-            <span class="kanji-level" id="kanjiLevelBack">N5</span>
-            <div class="kanji-read"><span id="kanjiOnLabel">On'yomi</span><b id="kanjiOn">—</b></div>
-            <div class="kanji-read" id="kanjiKunRow"><span>Kun'yomi</span><b id="kanjiKun">—</b></div>
-            <div class="kanji-mean"><span>Arti</span><b id="kanjiArti">—</b></div>
-          </div>
-        </div>
-      </div>
-      <div class="kanji-nav">
-        <button type="button" id="kanjiPrev">&lsaquo; Sebelumnya</button>
-        <button type="button" id="kanjiNext">Berikutnya &rsaquo;</button>
-      </div>
-    </section>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1270,10 +1048,13 @@
 
   <script src="data/vocab.js"></script>
   <script src="data/imjapan.js"></script>
-  <script src="data/kanji-600.js"></script>
   <script src="data/hafalan-audio.js"></script>
   <script>
     (function () {
+      if (new URLSearchParams(location.search).get('deck') === 'kanji') {
+        location.replace('kana.html?kind=kanji');
+        return;
+      }
       const STORE_KEY = 'nihongo_hafalan_4lembar_v1';
       const SHEET_SIZE = 24;
       const SHEET_COUNT = 4;
@@ -1967,181 +1748,14 @@
         showToast(`${label}: counter direset.`);
       }
 
-      // Flashcard kanji 612 (JLPT N5–N3).
-      const KANJI_ALL = (typeof KANJI_600_DATA !== 'undefined') ? KANJI_600_DATA.slice() : [];
-      const KANJI_STORE = 'nihongo_kanji_flash_v1';
-      let KANJI_IRODORI_ALL = [];
-      let kanjiSource = 'jlpt';
-      let kanjiLevelFilter = 'all';
-      let kanjiDeck = KANJI_ALL.slice();
-      let kanjiIndex = 0;
-
-      function kanjiDeckFor(level) {
-        if (kanjiSource === 'irodori') return KANJI_IRODORI_ALL.slice();
-        return level === 'all' ? KANJI_ALL.slice() : KANJI_ALL.filter((k) => k.level === level);
-      }
-
-      function saveKanjiState() {
-        try {
-          localStorage.setItem(KANJI_STORE, JSON.stringify({ source: kanjiSource, level: kanjiLevelFilter, index: kanjiIndex }));
-        } catch (e) {}
-      }
-
-      function kanjiOnKatakana(value) {
-        return String(value || '').replace(/[\u3041-\u3096]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x60));
-      }
-
-      function renderKanji() {
-        const card = document.getElementById('kanjiCard');
-        if (!card) return;
-        if (!kanjiDeck.length) {
-          const emptyChar = document.getElementById('kanjiChar');
-          emptyChar.className = 'kanji-char';
-          emptyChar.textContent = '—';
-          document.getElementById('kanjiOn').textContent = '—';
-          document.getElementById('kanjiKun').textContent = '—';
-          document.getElementById('kanjiArti').textContent = '—';
-          document.getElementById('kanjiLevel').textContent = '—';
-          document.getElementById('kanjiLevelBack').textContent = '—';
-          document.getElementById('kanjiProgress').textContent = '0 / 0';
-          return;
-        }
-        if (kanjiIndex < 0) kanjiIndex = 0;
-        if (kanjiIndex >= kanjiDeck.length) kanjiIndex = kanjiDeck.length - 1;
-        const k = kanjiDeck[kanjiIndex];
-        const isIrodori = kanjiSource === 'irodori';
-        const badge = isIrodori ? 'A2' : k.level;
-        const charEl = document.getElementById('kanjiChar');
-        charEl.textContent = k.kanji;
-        charEl.className = 'kanji-char' + (isIrodori && k.kanji.length > 1 ? ` word-${Math.min(8, k.kanji.length)}` : '');
-        document.getElementById('kanjiOnLabel').textContent = isIrodori ? 'Bacaan' : "On'yomi";
-        document.getElementById('kanjiKunRow').style.display = isIrodori ? 'none' : '';
-        document.getElementById('kanjiOn').textContent = isIrodori ? (k.kana || '—') : (kanjiOnKatakana(k.on) || '—');
-        document.getElementById('kanjiKun').textContent = isIrodori ? '' : (k.kun || '—');
-        document.getElementById('kanjiArti').textContent = k.arti || '—';
-        document.getElementById('kanjiLevel').textContent = badge;
-        document.getElementById('kanjiLevelBack').textContent = badge;
-        document.getElementById('kanjiProgress').textContent = `${kanjiIndex + 1} / ${kanjiDeck.length}`;
-        card.classList.remove('is-flipped');
-      }
-
-      function kanjiGo(delta) {
-        if (!kanjiDeck.length) return;
-        kanjiIndex = (kanjiIndex + delta + kanjiDeck.length) % kanjiDeck.length;
-        renderKanji();
-        saveKanjiState();
-      }
-
-      function setKanjiLevel(level) {
-        kanjiLevelFilter = ['all', 'N5', 'N4', 'N3'].includes(level) ? level : 'all';
-        kanjiDeck = kanjiDeckFor(kanjiLevelFilter);
-        kanjiIndex = 0;
-        document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.kanjiLevel === kanjiLevelFilter);
-        });
-        renderKanji();
-        saveKanjiState();
-      }
-
-      function setKanjiSource(source, startIndex) {
-        kanjiSource = source === 'irodori' ? 'irodori' : 'jlpt';
-        const select = document.getElementById('kanjiSource');
-        if (select) select.value = kanjiSource;
-        const levels = document.querySelector('.kanji-levels');
-        if (levels) levels.style.display = kanjiSource === 'irodori' ? 'none' : '';
-        kanjiLevelFilter = 'all';
-        kanjiDeck = kanjiDeckFor('all');
-        kanjiIndex = Number.isFinite(startIndex) ? Math.max(0, Math.min(startIndex, kanjiDeck.length - 1)) : 0;
-        const subtitle = document.getElementById('kanjiSubtitle');
-        if (subtitle) {
-          subtitle.innerHTML = kanjiSource === 'irodori'
-            ? `${kanjiDeck.length} kata kanji &middot; JFT A2 + Irodori &middot; ketuk kartu untuk balik`
-            : '612 kanji &middot; JLPT N5–N3 &middot; ketuk kartu untuk balik';
-        }
-        document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.kanjiLevel === 'all');
-        });
-        renderKanji();
-        saveKanjiState();
-      }
-
-      const kanjiCardEl = document.getElementById('kanjiCard');
-      if (kanjiCardEl) {
-        kanjiCardEl.addEventListener('click', () => kanjiCardEl.classList.toggle('is-flipped'));
-        kanjiCardEl.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            kanjiCardEl.classList.toggle('is-flipped');
-          }
-        });
-      }
-      document.getElementById('kanjiPrev')?.addEventListener('click', () => kanjiGo(-1));
-      document.getElementById('kanjiNext')?.addEventListener('click', () => kanjiGo(1));
-      document.getElementById('kanjiShuffle')?.addEventListener('click', () => {
-        for (let i = kanjiDeck.length - 1; i > 0; i -= 1) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [kanjiDeck[i], kanjiDeck[j]] = [kanjiDeck[j], kanjiDeck[i]];
-        }
-        kanjiIndex = 0;
-        renderKanji();
-        saveKanjiState();
-        showToast('Kartu kanji diacak.');
-      });
-      document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
-        btn.addEventListener('click', () => setKanjiLevel(btn.dataset.kanjiLevel));
-      });
-      document.getElementById('kanjiSource')?.addEventListener('change', (event) => {
-        setKanjiSource(event.target.value);
-      });
-      let savedKanjiState = null;
-      try {
-        savedKanjiState = JSON.parse(localStorage.getItem(KANJI_STORE) || 'null');
-        if (savedKanjiState && savedKanjiState.source !== 'irodori' && ['all', 'N5', 'N4', 'N3'].includes(savedKanjiState.level)) {
-          kanjiLevelFilter = savedKanjiState.level;
-          kanjiDeck = kanjiDeckFor(kanjiLevelFilter);
-          const idx = Number(savedKanjiState.index);
-          if (Number.isFinite(idx) && idx >= 0 && idx < kanjiDeck.length) kanjiIndex = idx;
-        }
-      } catch (e) {}
-      document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.kanjiLevel === kanjiLevelFilter);
-      });
-      renderKanji();
-
-      fetch('data/kanji-jft-irodori.json', { cache: 'no-store' })
-        .then((res) => res.ok ? res.json() : Promise.reject(new Error('Gagal memuat data')))
-        .then((data) => {
-          KANJI_IRODORI_ALL = (data.items || []).map((item) => Object.assign({}, item, { level: 'A2' }));
-          const opt = document.querySelector('#kanjiSource option[value="irodori"]');
-          if (opt) {
-            opt.disabled = false;
-            opt.textContent = `JFT A2 + Irodori · ${KANJI_IRODORI_ALL.length}`;
-          }
-          if (savedKanjiState && savedKanjiState.source === 'irodori') {
-            setKanjiSource('irodori', Number(savedKanjiState.index));
-          }
-        })
-        .catch(() => {
-          const opt = document.querySelector('#kanjiSource option[value="irodori"]');
-          if (opt) opt.textContent = 'JFT A2 + Irodori · gagal dimuat';
-        });
-
-      document.addEventListener('keydown', (event) => {
-        if (activeDeck !== 'kanji') return;
-        if (event.target && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
-        if (event.key === 'ArrowLeft') kanjiGo(-1);
-        else if (event.key === 'ArrowRight') kanjiGo(1);
-      });
-
       const panels = {
         kerja: document.getElementById('panel-kerja'),
         benda: document.getElementById('panel-benda'),
         kotoba: document.getElementById('panel-kotoba'),
-        kanji: document.getElementById('panel-kanji'),
       };
       const switchBtns = [...document.querySelectorAll('[data-panel-tab]')];
       const requestedDeck = new URLSearchParams(location.search).get('deck');
-      let activeDeck = ['benda', 'kanji'].includes(requestedDeck) || (requestedDeck === 'kotoba' && DECKS.kotoba) ? requestedDeck : 'kerja';
+      let activeDeck = requestedDeck === 'benda' || (requestedDeck === 'kotoba' && DECKS.kotoba) ? requestedDeck : 'kerja';
 
       renderSheets('kerja');
       renderSheets('benda');
@@ -2152,7 +1766,6 @@
 
       function showDeck(key, scroll) {
         activeDeck = key;
-        document.body.classList.toggle('kanji-mode', key === 'kanji');
         stopAudio(true);
         Object.entries(panels).forEach(([k, el]) => {
           if (el) el.hidden = k !== key;
@@ -2165,7 +1778,6 @@
         const url = new URL(location.href);
         url.searchParams.set('deck', key);
         history.replaceState(null, '', url);
-        if (key === 'kanji') renderKanji();
         updateFloatingCounter();
         if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
