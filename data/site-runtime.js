@@ -96,7 +96,7 @@
     const link = document.createElement('link');
     link.id = 'nihongoSiteSerif';
     link.rel = 'stylesheet';
-    link.href = `${page.startsWith('buku/') ? '../' : ''}data/site-serif.css`;
+    link.href = `${page === 'buku' || page.startsWith('buku/') ? '../' : ''}data/site-serif.css`;
     document.head.appendChild(link);
   }
 
