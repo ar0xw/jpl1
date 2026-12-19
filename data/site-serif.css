@@ -161,6 +161,7 @@
   .tl-phase-pill[style*="--nb-lilac-ink"] { color: var(--nb-lilac-ink) !important; }
 
   /* Teks ring Home: menang atas edit gaya lama berwarna putih. */
+  .app-ring::before { background: var(--ed-card, var(--nb-surface)) !important; }
   .app-ring b { color: var(--ed-ink, var(--nb-ink)) !important; }
   .app-ring span { color: var(--ed-muted, var(--nb-muted)) !important; }
 
