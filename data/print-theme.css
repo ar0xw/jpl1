@@ -62,6 +62,10 @@ html.dark {
     font-family: 'Noto Serif', 'Noto Serif JP', Georgia, serif !important;
   }
 
+  .font-jp, [lang="ja"], #nbSiteHeader .nbsh-logo {
+    font-family: 'Noto Serif JP', 'Noto Serif', serif !important;
+  }
+
   .toolbar .chip, .toolbar .pill, .toolbar strong span, .toolbar .tb-title span,
   .tb-title span, .print-controls .chip, #side-menu .chip, #side-menu .pill,
   .pz-value, .pz-control text,
@@ -242,7 +246,8 @@ html.dark {
   .info-box,
   .ringkasan,
   .summary-box,
-  .notice {
+  .notice,
+  .intro {
     background: var(--nb-surface) !important;
     border: 1px solid var(--nb-border) !important;
     border-radius: 3px !important;
@@ -250,9 +255,12 @@ html.dark {
     box-shadow: none !important;
   }
 
-  .notice, .notice * {
+  .notice, .notice *,
+  .intro, .intro * {
     color: var(--nb-ink) !important;
   }
+  .intro { color: var(--nb-muted) !important; }
+  .intro strong { color: var(--nb-ink) !important; }
   .notice .pill {
     background: var(--nb-surface-alt) !important;
     border-color: var(--nb-border) !important;
@@ -278,6 +286,10 @@ html.dark {
   }
 
   /* Tema gelap: menang atas aturan gelap lama yang tersimpan di halaman cetak. */
+  html.dark body .intro {
+    background: var(--nb-surface) !important;
+    border-color: var(--nb-border) !important;
+  }
   html.dark body .print-controls {
     background: var(--nb-surface) !important;
     color: var(--nb-ink) !important;
