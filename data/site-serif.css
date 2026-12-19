@@ -253,4 +253,7 @@
   html body .note-pop-btn.primary {
     color: var(--nb-bg) !important;
   }
+
+  html body #btnFavCurrent { color: var(--nb-muted) !important; }
+  html body #btnFavCurrent.text-amber-400 { color: var(--nb-accent-text) !important; }
 }
