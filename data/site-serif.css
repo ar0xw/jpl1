@@ -40,4 +40,41 @@
   code, pre, kbd, samp {
     font-family: "Geist Mono", ui-monospace, monospace !important;
   }
+
+  /* Ikon header seragam di semua halaman: tile kertas 36px, garis tipis, glyph sejajar. */
+  header .brand-mark,
+  header #systemIconBadge,
+  header [class*="font-jp"][class*="rounded"],
+  header [class*="font-jp"][style*="background-color: var(--nb-"] {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid var(--nb-border, #D6DEE8) !important;
+    border-radius: 8px !important;
+    background-color: var(--nb-surface, #FFFFFF) !important;
+    color: var(--nb-ink, #00254A) !important;
+    box-shadow: none !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+  }
+
+  header .nb-btn.w-8,
+  header .nb-btn.w-9,
+  header .nb-btn.w-10 {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px;
+    padding: 0 !important;
+  }
+
+  .pf-back,
+  .pf-theme {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 8px !important;
+  }
 }
