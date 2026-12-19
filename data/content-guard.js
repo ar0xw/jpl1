@@ -156,18 +156,19 @@
 
   const page = pageKey();
   const pageCache = readCache(page);
-  const snapshotHidden = SNAPSHOT[page] || [];
-  const hiddenKeys = pageCache && pageCache.overrides
-    ? hiddenFromOverrides(pageCache.overrides)
-    : snapshotHidden;
-  const pageRules = hiddenKeys.map(selectorFor).filter(Boolean).map((s) => `${s}{display:none!important;}`);
+  const hiddenKeys = new Set(SNAPSHOT[page] || []);
+  if (pageCache && pageCache.overrides) {
+    hiddenFromOverrides(pageCache.overrides).forEach((key) => hiddenKeys.add(key));
+  }
+  const pageRules = [...hiddenKeys].map(selectorFor).filter(Boolean).map((s) => `${s}{display:none!important;}`);
   const pageStyle = makeStyle('le-early-guard-page', pageRules);
 
   const navCache = readCache(NAV_PAGE);
-  const navHidden = navCache && navCache.overrides
-    ? navHiddenFromOverrides(navCache.overrides)
-    : NAV_HIDDEN;
-  const navRules = navHidden.map(navSelector).filter(Boolean).map((s) => `${s}{display:none!important;}`);
+  const navHidden = new Set(NAV_HIDDEN);
+  if (navCache && navCache.overrides) {
+    navHiddenFromOverrides(navCache.overrides).forEach((id) => navHidden.add(id));
+  }
+  const navRules = [...navHidden].map(navSelector).filter(Boolean).map((s) => `${s}{display:none!important;}`);
   const navStyle = makeStyle('le-early-guard-nav', navRules);
 
   window.__leGuard = {

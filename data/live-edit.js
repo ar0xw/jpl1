@@ -3028,8 +3028,8 @@
   }
 
   function enterEdit() {
-    clearEarlyGuard();
     if (editing || !adminUser) return;
+    clearEarlyGuard();
     ensureUi();
     editing = true;
     textLockHinted = false;
