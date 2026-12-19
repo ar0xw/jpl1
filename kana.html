@@ -216,7 +216,52 @@
       #nbFullscreenFab { display: none !important; }
     }
     @media (min-width: 1024px) {
-      header, section, main, footer { max-width: 760px !important; }
+      body {
+        display: grid !important;
+        grid-template-columns: minmax(280px, 360px) minmax(0, 640px);
+        justify-content: center;
+        align-content: start;
+        column-gap: 40px;
+        padding: 0 24px 32px;
+      }
+      header, section, main, footer {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      header {
+        grid-column: 1 / -1 !important;
+        max-width: 1040px !important;
+        margin-inline: auto !important;
+        padding-top: 20px;
+      }
+      section {
+        grid-column: 1 !important;
+        grid-row: 2 / span 2 !important;
+        max-width: 360px !important;
+        align-self: start;
+        position: sticky;
+        top: 20px;
+        padding-top: 8px;
+      }
+      main {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        max-width: 640px !important;
+        padding-top: 8px;
+      }
+      footer {
+        grid-column: 2 !important;
+        grid-row: 3 !important;
+        max-width: 640px !important;
+        padding-top: 4px;
+        padding-bottom: 0;
+      }
+      body #cardStage {
+        max-width: 100% !important;
+        height: 400px !important;
+      }
+      #testCardBox { height: 300px !important; }
     }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
@@ -1481,13 +1526,27 @@
       });
     }
 
+    function isWideKana() {
+      return window.matchMedia('(min-width: 1024px)').matches;
+    }
+    function frontCharSize() {
+      const wide = isWideKana();
+      if (sizeMode === 'max') return wide ? '10.5rem' : '8rem';
+      return wide ? '9rem' : '7rem';
+    }
+    function testCharSize() {
+      const wide = isWideKana();
+      if (sizeMode === 'max') return wide ? '9.5rem' : '8rem';
+      return wide ? '8rem' : '6.8rem';
+    }
+
     function renderCard() {
       if (!deck.length) return;
       const item = deck[currentIndex];
 
       // Aksara besar
       frontCharEl.textContent = item.char;
-      frontCharEl.style.fontSize = sizeMode === 'max' ? '8rem' : '7rem';
+      frontCharEl.style.fontSize = frontCharSize();
 
       // Badge jenis kartu
       const cardLabel = `${currentSystem === 'hiragana' ? 'Hiragana' : 'Katakana'} · ${item.type === 'basic' ? 'Dasar' : 'Dakuten'}`;
@@ -1684,7 +1743,7 @@
 
       testCardBox.classList.remove('card-correct-glow', 'anim-shake');
       testCharEl.textContent = item.char;
-      testCharEl.style.fontSize = sizeMode === 'max' ? '8rem' : '6.8rem';
+      testCharEl.style.fontSize = testCharSize();
       testTypeBadge.textContent = item.type === 'basic' ? 'Dasar \u00B7 Acak' : 'Dakuten \u00B7 Acak';
       testFeedbackLabel.textContent = 'Pilih Romaji atau ucapkan suaranya';
       testFeedbackLabel.className = 'absolute bottom-2.5 text-xs font-bold';
@@ -1880,7 +1939,7 @@
       sizeMode = sizeMode === 'jumbo' ? 'max' : 'jumbo';
       sizeToggleBtn.textContent = sizeMode === 'max' ? 'Ukuran: Max' : 'Ukuran: Jumbo';
       if (appMode === 'test') {
-        testCharEl.style.fontSize = sizeMode === 'max' ? '8rem' : '6.8rem';
+        testCharEl.style.fontSize = testCharSize();
       } else {
         renderCard();
       }
