@@ -1779,6 +1779,12 @@
     if (editing) decorateNavEditing();
   }
 
+  function clearEarlyGuard(which) {
+    try {
+      if (window.__leGuard) window.__leGuard.clear(which);
+    } catch {}
+  }
+
   async function fetchContent(pageId) {
     try {
       const res = await fetch(apiUrl(`/api/content?page=${encodeURIComponent(pageId)}`), {
@@ -1790,9 +1796,11 @@
       if (pageId === NAV_PAGE) {
         applyNavOverrides(data.overrides);
         writeCache(NAV_PAGE, data.overrides);
+        clearEarlyGuard('nav');
       } else {
         applyOverrides(data.overrides);
         writeCache(pageId, data.overrides);
+        clearEarlyGuard('page');
       }
     } catch {}
   }
@@ -3020,6 +3028,7 @@
   }
 
   function enterEdit() {
+    clearEarlyGuard();
     if (editing || !adminUser) return;
     ensureUi();
     editing = true;
@@ -4144,9 +4153,15 @@
   // =========================================================================
   function init() {
     const cached = readCache(page);
-    if (cached && cached.overrides) applyOverrides(cached.overrides);
+    if (cached && cached.overrides) {
+      applyOverrides(cached.overrides);
+      clearEarlyGuard('page');
+    }
     const cachedNav = readCache(NAV_PAGE);
-    if (cachedNav && cachedNav.overrides) applyNavOverrides(cachedNav.overrides);
+    if (cachedNav && cachedNav.overrides) {
+      applyNavOverrides(cachedNav.overrides);
+      clearEarlyGuard('nav');
+    }
 
     // Beberapa halaman memanggil mountSiteNav() ulang setelah login/progres,
     // yang menimpa teks menu. Bungkus agar override diterapkan lagi.
