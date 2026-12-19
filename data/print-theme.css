@@ -70,6 +70,15 @@ html.dark {
     font-family: 'Geist Mono', ui-monospace, monospace !important;
   }
 
+  .print-controls, .print-controls * {
+    color: var(--nb-ink) !important;
+  }
+  .print-controls option,
+  .print-controls optgroup {
+    background: var(--nb-surface);
+    color: var(--nb-ink);
+  }
+
   .print-controls,
   #side-menu {
     background: var(--nb-surface) !important;
@@ -222,10 +231,13 @@ html.dark {
     box-shadow: none !important;
   }
 
+  .notice, .notice * {
+    color: var(--nb-ink) !important;
+  }
   .notice .pill {
-    background: var(--nb-surface-alt);
-    border-color: var(--nb-border);
-    color: var(--nb-ink);
+    background: var(--nb-surface-alt) !important;
+    border-color: var(--nb-border) !important;
+    color: var(--nb-ink) !important;
   }
 
   .control-label,
