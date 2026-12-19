@@ -263,7 +263,7 @@
   header.innerHTML = `
     <div class="nbsh-inner">
       <a class="nbsh-brand" href="index.html" aria-label="Belajar JFT Basic — Beranda">
-        <span class="nbsh-logo" aria-hidden="true">日</span>
+        <span class="nbsh-logo font-jp" aria-hidden="true">日</span>
         <span class="nbsh-title">Belajar JFT Basic</span>
       </a>
       <nav class="nbsh-actions" aria-label="Navigasi utama">
