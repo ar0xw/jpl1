@@ -187,7 +187,6 @@
   </main>
 
   <script>
-    const urlTheme = new URLSearchParams(location.search).get('theme');
     if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
       document.documentElement.classList.add('dark');
     } else {
