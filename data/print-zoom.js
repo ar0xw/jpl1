@@ -20,11 +20,12 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .pz-control{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#FFFFFF;color:#00254A;border:1px solid #D6DEE8;box-shadow:0 8px 22px rgba(0, 37, 74, .16);font-family:Geist,system-ui,sans-serif}
-    .pz-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
-    .pz-btn:hover,.pz-btn:focus-visible{background:#F2F4F5;outline:none}
+    .pz-control,.pz-control *{box-sizing:border-box}
+    .pz-control{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:2px;padding:3px;border-radius:3px;background:var(--nb-surface,#FBF8F1);color:var(--nb-ink,#1F1C18);border:1px solid var(--nb-border,#DDD5C6);box-shadow:none;font-family:var(--site-serif,'Noto Serif',Georgia,serif)}
+    .pz-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:2px;background:transparent;color:inherit;cursor:pointer}
+    .pz-btn:hover,.pz-btn:focus-visible{background:var(--nb-surface-alt,#F2ECDF);outline:none}
     .pz-btn:disabled{opacity:.35;cursor:default}
-    .pz-value{min-width:44px;padding:0 2px;border:0;background:transparent;color:inherit;font:700 12px/1 'Geist Mono',monospace;cursor:pointer}
+    .pz-value{width:44px;height:28px;padding:0 2px;border:0;border-radius:2px;background:transparent;color:inherit;font:600 12px/1 'Geist Mono',ui-monospace,monospace;cursor:pointer}
     .pz-value:hover{text-decoration:underline}
     @media print{.pz-control{display:none !important}[data-pz-applied]{zoom:1 !important}}
   `;
@@ -38,14 +39,14 @@
     <button type="button" class="pz-btn" data-pz="out" title="Perkecil teks" aria-label="Perkecil teks">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
-        <text x="12" y="15.5" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="9" font-weight="800" fill="currentColor" stroke="none">A</text>
+        <text x="12" y="15.5" text-anchor="middle" font-family="Noto Serif,serif" font-size="9" font-weight="800" fill="currentColor" stroke="none">A</text>
       </svg>
     </button>
     <button type="button" class="pz-value" data-pz="reset" title="Kembalikan ke 100%">100%</button>
     <button type="button" class="pz-btn" data-pz="in" title="Perbesar teks" aria-label="Perbesar teks">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
-        <text x="12" y="16.5" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="12.5" font-weight="800" fill="currentColor" stroke="none">A</text>
+        <text x="12" y="16.5" text-anchor="middle" font-family="Noto Serif,serif" font-size="12.5" font-weight="800" fill="currentColor" stroke="none">A</text>
       </svg>
     </button>
   `;

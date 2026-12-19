@@ -7,18 +7,18 @@
       position: fixed;
       top: auto;
       left: auto;
-      right: 18px;
-      bottom: 18px;
+      right: 16px;
+      bottom: 16px;
       z-index: 950;
-      width: 44px;
-      height: 44px;
+      width: 36px;
+      height: 36px;
       padding: 0;
       margin: 0;
-      border-radius: 12px;
-      border: 1px solid var(--nb-border, #E3E6EF);
-      background-color: var(--nb-surface, #FFFFFF);
-      color: var(--nb-ink, #161B3B);
-      box-shadow: 0 2px 8px var(--nb-shadow, rgba(22, 27, 59, 0.10));
+      border-radius: 3px;
+      border: 1px solid var(--nb-border, #DDD5C6);
+      background-color: var(--nb-surface, #FBF8F1);
+      color: var(--nb-ink, #1F1C18);
+      box-shadow: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -26,16 +26,21 @@
       transition: transform 0.12s ease, box-shadow 0.14s ease, background-color 0.15s ease;
     }
     #nbFullscreenFab:hover {
-      background-color: var(--nb-surface-alt, #F5F5F5);
-      box-shadow: 0 4px 12px var(--nb-shadow, rgba(22, 27, 59, 0.14));
+      background-color: var(--nb-surface-alt, #F2ECDF);
+      box-shadow: none;
     }
     #nbFullscreenFab:active {
-      transform: scale(0.96);
+      transform: none;
       box-shadow: none;
     }
     #nbFullscreenFab.is-active {
-      background-color: var(--nb-yellow, #1E3A8A);
+      background-color: var(--nb-yellow, #2B3742);
       color: var(--nb-yellow-ink, #FFFFFF);
+    }
+    /* Berdampingan dengan kontrol zoom cetak, bukan menumpuk. */
+    body:has(.pz-control) #nbFullscreenFab {
+      right: 136px;
+      bottom: 16px;
     }
     @media print {
       #nbFullscreenFab {
@@ -46,12 +51,12 @@
   document.head.appendChild(style);
 
   const ENTER_SVG = `
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
     </svg>
   `;
   const EXIT_SVG = `
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
     </svg>
   `;

@@ -48,16 +48,19 @@
   style.id = 'nbSiteHeaderStyle';
   style.textContent = `
     #nbSiteHeader {
-      --nbsh-bg: var(--nb-surface, #FFFFFF);
-      --nbsh-ink: var(--nb-ink, #12245C);
-      --nbsh-border: var(--nb-border, #CFDAEC);
-      --nbsh-shadow: var(--nb-shadow, rgba(18, 36, 92, 0.14));
-      --nbsh-yellow: var(--nb-yellow, #1E3A8A);
+      --nbsh-bg: var(--nb-bg, #F7F4ED);
+      --nbsh-ink: var(--nb-ink, #1F1C18);
+      --nbsh-border: var(--nb-border, #DDD5C6);
+      --nbsh-shadow: var(--nb-shadow, transparent);
+      --nbsh-yellow: var(--nb-yellow, #2B3742);
       --nbsh-yellow-ink: var(--nb-yellow-ink, #FFFFFF);
-      --nbsh-muted: var(--nb-muted, #5B6C92);
-      --nbsh-surface-alt: var(--nb-surface-alt, #EEF2F9);
-      --nbsh-blue-soft: var(--nb-blue-soft, #E3EBFB);
-      --nbsh-blue-ink: var(--nb-blue-ink, #1E3A8A);
+      --nbsh-muted: var(--nb-muted, #6E685D);
+      --nbsh-surface-alt: var(--nb-surface-alt, #F2ECDF);
+      --nbsh-blue-soft: var(--nb-blue-soft, #F2ECDF);
+      --nbsh-blue-ink: var(--nb-blue-ink, #1F1C18);
+      --nbsh-surface: var(--nb-surface, #FBF8F1);
+      --nbsh-serif: var(--site-serif, 'Noto Serif', 'Noto Serif JP', Georgia, serif);
+      --nbsh-serif-jp: var(--site-serif-jp, 'Noto Serif JP', 'Noto Serif', serif);
 
       position: fixed;
       top: 0;
@@ -67,9 +70,9 @@
       background-color: var(--nbsh-bg);
       color: var(--nbsh-ink);
       border-bottom: 1px solid var(--nbsh-border);
-      box-shadow: 0 1px 2px var(--nbsh-shadow);
-      font-family: 'Geist', 'Noto Sans JP', system-ui, sans-serif;
-      padding: 9px 16px;
+      box-shadow: none;
+      font-family: var(--nbsh-serif);
+      padding: 10px 16px;
       box-sizing: border-box;
     }
     #nbSiteHeader *,
@@ -100,18 +103,18 @@
       align-items: center;
       justify-content: center;
       border: 1px solid var(--nbsh-border);
-      border-radius: 10px;
-      background-color: var(--nbsh-bg);
+      border-radius: 3px;
+      background-color: var(--nbsh-surface);
       color: var(--nbsh-ink);
       box-shadow: none;
-      font-family: 'Noto Sans JP', sans-serif;
-      font-weight: 700;
-      font-size: 17px;
+      font-family: var(--nbsh-serif-jp);
+      font-weight: 500;
+      font-size: 18px;
       line-height: 1;
     }
     #nbSiteHeader .nbsh-title {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: -0.015em;
       white-space: nowrap;
       overflow: hidden;
@@ -131,13 +134,13 @@
       height: 36px;
       padding: 0 12px;
       border: 1px solid var(--nbsh-border);
-      border-radius: 9px;
-      background-color: var(--nbsh-bg);
+      border-radius: 3px;
+      background-color: var(--nbsh-surface);
       color: var(--nbsh-ink);
-      box-shadow: 0 1px 2px var(--nbsh-shadow);
+      box-shadow: none;
       font: inherit;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 500;
       text-decoration: none;
       cursor: pointer;
       transition: transform 0.1s ease, box-shadow 0.14s ease, background-color 0.14s ease;
@@ -145,10 +148,10 @@
     }
     #nbSiteHeader .nbsh-btn:hover {
       background-color: var(--nbsh-surface-alt);
-      box-shadow: 0 2px 6px var(--nbsh-shadow);
+      box-shadow: none;
     }
     #nbSiteHeader .nbsh-btn:active {
-      transform: scale(0.98);
+      transform: none;
       box-shadow: none;
     }
     #nbSiteHeader .nbsh-btn.nbsh-icon-btn {
@@ -171,10 +174,10 @@
       overflow-y: auto;
       padding: 12px;
       border: 1px solid var(--nbsh-border);
-      border-radius: 12px;
-      background-color: var(--nbsh-bg);
+      border-radius: 3px;
+      background-color: var(--nbsh-surface);
       color: var(--nbsh-ink);
-      box-shadow: 0 12px 28px rgba(28, 25, 21, 0.14);
+      box-shadow: 0 8px 22px rgba(28, 25, 21, 0.10);
     }
     #nbSiteHeader .nbsh-panel[hidden] { display: none; }
     #nbSiteHeader .nbsh-group + .nbsh-group { margin-top: 10px; }
@@ -189,7 +192,7 @@
     #nbSiteHeader .nbsh-link {
       display: block;
       padding: 7px 10px;
-      border-radius: 6px;
+      border-radius: 2px;
       color: var(--nbsh-ink);
       font-size: 12.5px;
       font-weight: 700;
@@ -206,7 +209,7 @@
     }
     #nbSiteHeader .nbsh-link.is-active::after {
       content: ' · Aktif';
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Geist Mono', ui-monospace, monospace;
       font-size: 10px;
       opacity: 0.8;
     }
@@ -214,7 +217,7 @@
       display: block;
       margin-bottom: 8px;
       padding: 7px 10px;
-      border-radius: 6px;
+      border-radius: 2px;
       background-color: var(--nbsh-blue-soft);
       color: var(--nbsh-blue-ink);
       font-size: 12.5px;
