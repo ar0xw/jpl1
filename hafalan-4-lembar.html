@@ -895,7 +895,7 @@
       </button>
       <button type="button" class="deck-switch-btn" data-panel-tab="kotoba" role="tab" aria-selected="false">
         <span class="ds-icon" aria-hidden="true">語</span>
-        <span><b>Kotoba</b><small>Bab 1–4</small></span>
+        <span><b>Kotoba</b><small>109 kata</small></span>
       </button>
     </div>
 
@@ -957,12 +957,12 @@
       <div class="deck-head">
         <span class="deck-icon" aria-hidden="true">語</span>
         <div>
-          <h2 id="title-kotoba">Kotoba Bab 1–4</h2>
-          <p>4 bab &middot; 109 kata &middot; Tekisuto IM Japan</p>
+          <h2 id="title-kotoba">Kotoba</h2>
+          <p>109 kata &middot; Tekisuto IM Japan</p>
         </div>
       </div>
       <div class="deck-status">
-        <span class="status-text">Putar semua: putaran bertambah otomatis setelah 4 bab.</span>
+        <span class="status-text">Putar semua: putaran bertambah otomatis setelah daftar selesai.</span>
         <div class="deck-actions">
           <button type="button" class="topbar-btn" data-topbar-hide title="Sembunyikan bar atas dan tab" aria-label="Sembunyikan bar atas dan tab">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
@@ -1084,10 +1084,10 @@
           .sort((a, b) => a.bab - b.bab || a.babNum - b.babNum)
           .map((v, i) => ({ num: i + 1, kana: v.jp, kanji: '', indonesian: v.arti, bab: v.bab }));
         DECKS.kotoba = {
-          label: 'Kotoba Bab 1–4',
+          label: 'Kotoba',
           items: kotobaItems,
-          sheetWord: 'Bab',
-          sheets: [1, 2, 3, 4].map((bab) => kotobaItems.filter((v) => v.bab === bab)),
+          sheetWord: 'Daftar',
+          sheets: [kotobaItems],
         };
       }
 
@@ -1679,9 +1679,9 @@
         const rangeLabel = first && last
           ? `#${first.num}\u2013#${last.num} \u00b7 ${esc(first.kana)} \u2192 ${esc(last.kana)}`
           : `#1\u2013${SHEET_SIZE * SHEET_COUNT}`;
-        const sheetButtons = deck.sheets.map((sheet, s) =>
+        const sheetButtons = deck.sheets.length > 1 ? deck.sheets.map((sheet, s) =>
           `<button type="button" class="sheet-play" data-deck="${key}" data-sheet="${s}" aria-label="Putar audio ${word} ${s + 1}" title="Putar audio ${word} ${s + 1}">&#9654; ${word} ${s + 1}</button>`
-        ).join('');
+        ).join('') : '';
         const sheetStarts = new Set(deck.sheets.slice(1).map((sheet) => sheet[0] && sheet[0].num));
 
         wrap.innerHTML = `<section class="sheet" id="sheet-${key}-full">
@@ -1734,8 +1734,11 @@
         s.count += 1;
         saveState();
         updateDeck(key);
+        const sheetDone = DECKS[key].sheets.length > 1
+          ? `${DECKS[key].sheetWord.toLowerCase()} 1–4 selesai`
+          : 'daftar selesai';
         showToast(auto
-          ? `${DECKS[key].label}: ${DECKS[key].sheetWord.toLowerCase()} 1–4 selesai — putaran ${s.count}.`
+          ? `${DECKS[key].label}: ${sheetDone} — putaran ${s.count}.`
           : `${DECKS[key].label}: putaran ${s.count}.`);
       }
 
