@@ -1,10 +1,12 @@
 /* Tema layar untuk halaman cetak: buang sisa neobrutalism.
    Hanya berlaku di layar; lembar A4 dan hasil cetak tidak diubah. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+
 @media screen {
   body {
     background: var(--nb-bg, #F2F4F5) !important;
     color: var(--nb-ink, #00254A) !important;
-    font-family: 'Geist', 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    font-family: 'Noto Serif', 'Noto Serif JP', Georgia, serif !important;
   }
 
   .print-controls,
