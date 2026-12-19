@@ -3231,31 +3231,31 @@
   // =========================================================================
   // Garis panduan sejajar (snap) saat menggeser / mengubah ukuran
   // =========================================================================
-  const SNAP_PX = 6;
+  const SNAP_PX = 4;
+  const LE_UI_SELECTOR = '.le-panel, .le-fab, .le-float, .le-resize-layer, .le-guides, .le-gap-layer, .le-ctx, .le-toast, .le-empty, .le-hidden-box, [data-le-ui]';
 
   function snapTargetsFor(el, pad = 0) {
     const targets = [];
+    const seen = new Set();
     const push = (rect) => {
-      if (rect && rect.width >= 0 && rect.height >= 0) targets.push(rect);
+      if (!rect || rect.width < 1 || rect.height < 1) return;
+      const key = [rect.left, rect.top, rect.right, rect.bottom].map((v) => Math.round(v)).join(',');
+      if (seen.has(key)) return;
+      seen.add(key);
+      targets.push(rect);
     };
     const parent = el.parentElement;
-    if (parent) {
+    if (parent && parent !== document.body && parent !== document.documentElement) {
       push(parent.getBoundingClientRect());
+    }
+    if (parent) {
       Array.prototype.forEach.call(parent.children, (child) => {
         if (child === el || child.contains(el) || el.contains(child)) return;
         if (!child.getClientRects().length) return;
-        if (child.closest('.le-panel, .le-fab, .le-float, .le-resize-layer, .le-guides, .le-ctx, .le-toast, .le-empty, .le-hidden-box, [data-le-ui]')) return;
+        if (child.closest(LE_UI_SELECTOR)) return;
         push(child.getBoundingClientRect());
       });
     }
-    push({
-      left: 0,
-      top: 0,
-      right: window.innerWidth,
-      bottom: window.innerHeight,
-      width: window.innerWidth,
-      height: window.innerHeight,
-    });
     // Elemen lain di luar induk ikut jadi target supaya blok bisa menempel
     // sejajar dengan kartu/baris di container sebelahnya.
     if (pad <= 0) return targets;
@@ -3271,10 +3271,12 @@
     };
     document.body.querySelectorAll('*').forEach((node) => {
       if (skip(node)) return;
-      if (node.closest('.le-panel, .le-fab, .le-float, .le-resize-layer, .le-guides, .le-ctx, .le-toast, .le-empty, .le-hidden-box, [data-le-ui]')) return;
+      if (node.matches('span, svg, path, use, br, script, style')) return;
+      if (node.closest(LE_UI_SELECTOR)) return;
       if (!node.getClientRects().length) return;
       const rect = node.getBoundingClientRect();
-      if (rect.width < 8 || rect.height < 8) return;
+      if (rect.width < 12 || rect.height < 12) return;
+      if (rect.width * rect.height > window.innerWidth * window.innerHeight * 0.6) return;
       if (rect.right < near.left || rect.left > near.right || rect.bottom < near.top || rect.top > near.bottom) return;
       const display = getComputedStyle(node).display;
       if (display === 'inline' || display === 'contents') return;
