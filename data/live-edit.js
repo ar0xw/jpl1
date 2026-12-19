@@ -1221,6 +1221,7 @@
       rect: selectedEl ? selectedEl.getBoundingClientRect() : null,
       targets: selectedEl ? snapTargetsFor(selectedEl, 320) : [],
     };
+    if (selectedEl) gapNeighborCache = { el: selectedEl, rects: freeMoveDrag.targets };
     document.addEventListener('pointermove', onFreeMove);
     document.addEventListener('pointerup', endFreeMove, { once: true });
     document.addEventListener('pointercancel', endFreeMove, { once: true });
@@ -1262,10 +1263,12 @@
     if (!freeMoveDrag) return;
     freeMoveDrag = null;
     hideGuides();
+    gapNeighborCache = { el: null, rects: [] };
     document.removeEventListener('pointermove', onFreeMove);
     commitEditorHistory();
     setStatus('Posisi bebas diperbarui. Klik Simpan untuk menerbitkan.');
     if (selectedEl) syncBoxControls(selectedEl);
+    renderMeasure();
   }
 
   const PANEL_POS_KEY = 'nihongo_le_panel_pos_v1';
@@ -3179,6 +3182,7 @@
     if (value) draft.props[prop] = String(value);
     else delete draft.props[prop];
     el.style[prop] = value ? String(value) : '';
+    if (!freeMoveDrag && !resizeDrag) gapNeighborCache = { el: null, rects: [] };
     scheduleEditorHistory();
   }
 
@@ -3347,6 +3351,113 @@
     Array.prototype.forEach.call(ui.guides.children, (line) => { line.hidden = true; });
   }
 
+  let gapNeighborCache = { el: null, rects: [] };
+  function measureNeighborsFor(el) {
+    if (!el) return [];
+    if (gapNeighborCache.el === el) return gapNeighborCache.rects;
+    const rects = snapTargetsFor(el, 360);
+    gapNeighborCache = { el, rects };
+    return rects;
+  }
+
+  function hideGapGuides() {
+    if (!ui || !ui.gaps) return;
+    ui.gaps.hidden = true;
+    ui.gaps.querySelectorAll('[data-gap-line], [data-gap-tag]').forEach((node) => { node.hidden = true; });
+  }
+
+  // Perkiraan jarak ke bentuk/bidang terdekat di kiri, kanan, atas, bawah.
+  function showGapGuides(el, neighborRects) {
+    if (!ui || !ui.gaps) return;
+    if (!editing || !measureOn || !el || !el.isConnected) {
+      hideGapGuides();
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 1 || rect.height < 1) {
+      hideGapGuides();
+      return;
+    }
+    const MAX_GAP = 200;
+    const best = { left: null, right: null, top: null, bottom: null };
+    (neighborRects || []).forEach((r) => {
+      if (!r || r.width < 1 || r.height < 1) return;
+      if (r.left <= rect.left && r.right >= rect.right && r.top <= rect.top && r.bottom >= rect.bottom) return;
+      const overlapY = Math.min(rect.bottom, r.bottom) - Math.max(rect.top, r.top);
+      const overlapX = Math.min(rect.right, r.right) - Math.max(rect.left, r.left);
+      if (r.right <= rect.left + 1 && overlapY > 2) {
+        const gap = rect.left - r.right;
+        if (gap >= 0 && gap <= MAX_GAP && (!best.left || gap < best.left.gap)) best.left = { gap, r, overlap: overlapY };
+      }
+      if (r.left >= rect.right - 1 && overlapY > 2) {
+        const gap = r.left - rect.right;
+        if (gap >= 0 && gap <= MAX_GAP && (!best.right || gap < best.right.gap)) best.right = { gap, r, overlap: overlapY };
+      }
+      if (r.bottom <= rect.top + 1 && overlapX > 2) {
+        const gap = rect.top - r.bottom;
+        if (gap >= 0 && gap <= MAX_GAP && (!best.top || gap < best.top.gap)) best.top = { gap, r, overlap: overlapX };
+      }
+      if (r.top >= rect.bottom - 1 && overlapX > 2) {
+        const gap = r.top - rect.bottom;
+        if (gap >= 0 && gap <= MAX_GAP && (!best.bottom || gap < best.bottom.gap)) best.bottom = { gap, r, overlap: overlapX };
+      }
+    });
+    const setLine = (dir, line, tag) => {
+      const lineNode = ui.gaps.querySelector(`[data-gap-line="${dir}"]`);
+      const tagNode = ui.gaps.querySelector(`[data-gap-tag="${dir}"]`);
+      if (!lineNode || !tagNode) return;
+      lineNode.hidden = false;
+      tagNode.hidden = false;
+      lineNode.style.left = `${Math.round(line.left)}px`;
+      lineNode.style.top = `${Math.round(line.top)}px`;
+      lineNode.style.width = `${Math.max(1, Math.round(line.width))}px`;
+      lineNode.style.height = `${Math.max(1, Math.round(line.height))}px`;
+      tagNode.textContent = `${Math.round(tag.gap)}px`;
+      tagNode.style.left = `${Math.round(tag.left)}px`;
+      tagNode.style.top = `${Math.round(tag.top)}px`;
+    };
+    const nodes = ui.gaps.querySelectorAll('[data-gap-line], [data-gap-tag]');
+    nodes.forEach((node) => { node.hidden = true; });
+    let any = false;
+    if (best.left) {
+      const y1 = Math.max(rect.top, best.left.r.top);
+      const y2 = Math.min(rect.bottom, best.left.r.bottom);
+      const y = (y1 + y2) / 2;
+      setLine('left',
+        { left: best.left.r.right, top: y, width: rect.left - best.left.r.right, height: 1 },
+        { gap: best.left.gap, left: (best.left.r.right + rect.left) / 2, top: Math.max(10, y - 11) });
+      any = true;
+    }
+    if (best.right) {
+      const y1 = Math.max(rect.top, best.right.r.top);
+      const y2 = Math.min(rect.bottom, best.right.r.bottom);
+      const y = (y1 + y2) / 2;
+      setLine('right',
+        { left: rect.right, top: y, width: best.right.r.left - rect.right, height: 1 },
+        { gap: best.right.gap, left: (rect.right + best.right.r.left) / 2, top: Math.max(10, y - 11) });
+      any = true;
+    }
+    if (best.top) {
+      const x1 = Math.max(rect.left, best.top.r.left);
+      const x2 = Math.min(rect.right, best.top.r.right);
+      const x = (x1 + x2) / 2;
+      setLine('top',
+        { left: x, top: best.top.r.bottom, width: 1, height: rect.top - best.top.r.bottom },
+        { gap: best.top.gap, left: x, top: (best.top.r.bottom + rect.top) / 2 });
+      any = true;
+    }
+    if (best.bottom) {
+      const x1 = Math.max(rect.left, best.bottom.r.left);
+      const x2 = Math.min(rect.right, best.bottom.r.right);
+      const x = (x1 + x2) / 2;
+      setLine('bottom',
+        { left: x, top: rect.bottom, width: 1, height: best.bottom.r.top - rect.bottom },
+        { gap: best.bottom.gap, left: x, top: (rect.bottom + best.bottom.r.top) / 2 });
+      any = true;
+    }
+    ui.gaps.hidden = !any;
+  }
+
   function nudgeSelection(dx, dy) {
     if (!selectedEls.size) return;
     let moved = 0;
@@ -3425,6 +3536,7 @@
     if (!ui || !ui.measure) return;
     if (!editing || !measureOn) {
       ui.measure.hidden = true;
+      hideGapGuides();
       if (ui.measureReadL) ui.measureReadL.textContent = 'kiri —';
       if (ui.measureReadR) ui.measureReadR.textContent = 'kanan —';
       return;
@@ -3432,6 +3544,7 @@
     const box = measureContentBox();
     if (!box) {
       ui.measure.hidden = true;
+      hideGapGuides();
       return;
     }
     ui.measure.hidden = false;
@@ -3460,11 +3573,13 @@
     const el = selectedEl;
     if (!el || el === document.querySelector('main') || !el.isConnected) {
       hideMeasureSelection();
+      hideGapGuides();
       return;
     }
     const rect = el.getBoundingClientRect();
     if (!rect.width && !rect.height) {
       hideMeasureSelection();
+      hideGapGuides();
       return;
     }
     const mid = Math.max(24, Math.min(window.innerHeight - 24, rect.top + rect.height / 2));
@@ -3498,6 +3613,7 @@
     ui.mSelW.style.left = `${Math.round(rect.left + rect.width / 2)}px`;
     ui.mSelW.style.transform = 'translateX(-50%)';
     ui.mSelW.style.top = `${Math.max(8, Math.round(rect.top) - 22)}px`;
+    showGapGuides(el, measureNeighborsFor(el));
   }
 
   function renderSelectionPanel() {
