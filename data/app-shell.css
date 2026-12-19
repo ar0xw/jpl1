@@ -644,28 +644,8 @@ body.app .le-panel {
   bottom: 84px !important;
 }
 
-/* Timeline page: reuse the old roadmap markup with the app tokens. */
+/* Timeline page: reuse the old roadmap markup with the active theme tokens. */
 body.app--timeline {
-  --nb-bg: #FFFFFF;
-  --nb-surface: #FFFFFF;
-  --nb-surface-alt: #F2F4F5;
-  --nb-ink: #00254A;
-  --nb-border: #D6DEE8;
-  --nb-muted: #4A5B6E;
-  --nb-shadow: rgba(0, 37, 74, 0.08);
-  --nb-yellow: #014A7C;
-  --nb-yellow-ink: #FFFFFF;
-  --nb-blue: #1D55A2;
-  --nb-accent-text: #014A7C;
-  --nb-blue-soft: #EAF1F8;
-  --nb-blue-ink: #00254A;
-  --nb-mint: #EAF1F8;
-  --nb-mint-ink: #00254A;
-  --nb-lilac: #EEF2F7;
-  --nb-lilac-ink: #00254A;
-  --nb-coral: #EEF2F7;
-  --nb-coral-ink: #00254A;
-  --nb-row-alt: #F7F9FB;
   padding-bottom: 92px;
 }
 
@@ -687,30 +667,6 @@ body.app--timeline main {
 
 body.app--timeline [data-nav-root] {
   display: none !important;
-}
-
-/* Dark timeline reuses the washi navy palette. */
-html.dark body.app--timeline {
-  --nb-bg: #00182F;
-  --nb-surface: #00254A;
-  --nb-surface-alt: #06335E;
-  --nb-ink: #EDF3FA;
-  --nb-border: #2E4F73;
-  --nb-muted: #9DB4CC;
-  --nb-shadow: rgba(0, 0, 0, 0.35);
-  --nb-yellow: #2B6CAE;
-  --nb-yellow-ink: #FFFFFF;
-  --nb-blue: #2B6CAE;
-  --nb-accent-text: #8FBBE8;
-  --nb-blue-soft: #0A3558;
-  --nb-blue-ink: #CFE3F7;
-  --nb-mint: #0A3558;
-  --nb-mint-ink: #CFE3F7;
-  --nb-lilac: #0A3558;
-  --nb-lilac-ink: #CFE3F7;
-  --nb-coral: #0A3558;
-  --nb-coral-ink: #CFE3F7;
-  --nb-row-alt: #02203D;
 }
 
 body.app--timeline #nbFullscreenFab {
