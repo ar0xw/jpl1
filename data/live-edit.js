@@ -1218,6 +1218,7 @@
       x: event.clientX,
       y: event.clientY,
       starts,
+      rect: selectedEl ? selectedEl.getBoundingClientRect() : null,
       targets: selectedEl ? snapTargetsFor(selectedEl, 320) : [],
     };
     document.addEventListener('pointermove', onFreeMove);
@@ -1229,21 +1230,31 @@
     if (!freeMoveDrag) return;
     let dx = event.clientX - freeMoveDrag.x;
     let dy = event.clientY - freeMoveDrag.y;
-    const apply = () => freeMoveDrag.starts.forEach((start, el) => {
-      applyDraftStyle(el, 'translate', `${start.x + dx}px ${start.y + dy}px`);
-    });
-    apply();
-    // Selaraskan ke elemen lain. Tahan Alt untuk mematikan sementara.
+    // Selaraskan ke elemen lain dari posisi mentah pointer, bukan posisi hasil
+    // snap sebelumnya, supaya elemen tidak tertahan di satu sisi.
     if (selectedEl && !event.altKey && freeMoveDrag.starts.has(selectedEl)) {
-      const snap = snapBox(selectedEl.getBoundingClientRect(), freeMoveDrag.targets);
-      const lines = [];
-      if (snap.x) { dx += snap.x.delta; lines.push({ axis: 'x', pos: snap.x.pos }); }
-      if (snap.y) { dy += snap.y.delta; lines.push({ axis: 'y', pos: snap.y.pos }); }
-      if (lines.length) apply();
-      showGuides(lines);
+      const base = freeMoveDrag.rect;
+      const raw = {
+        left: base.left + dx, top: base.top + dy,
+        right: base.right + dx, bottom: base.bottom + dy,
+        width: base.width, height: base.height,
+      };
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+        const snap = snapBox(raw, freeMoveDrag.targets);
+        const lines = [];
+        if (snap.x) { dx += snap.x.delta; lines.push({ axis: 'x', pos: snap.x.pos }); }
+        if (snap.y) { dy += snap.y.delta; lines.push({ axis: 'y', pos: snap.y.pos }); }
+        showGuides(lines);
+      } else {
+        hideGuides();
+      }
     } else {
       hideGuides();
     }
+    freeMoveDrag.starts.forEach((start, el) => {
+      applyDraftStyle(el, 'translate', `${start.x + dx}px ${start.y + dy}px`);
+    });
+    showGapGuides(selectedEl, freeMoveDrag.targets);
     repositionFloatTools();
   }
 
@@ -1969,6 +1980,25 @@
     .le-guide--x { width: 1px; top: 0; bottom: 0; }
     .le-guide--y { height: 1px; left: 0; right: 0; }
     .le-guides.is-strong .le-guide { opacity: .8; background: #f59e0b; }
+    .le-gap-layer { position: fixed; inset: 0; z-index: 9998; pointer-events: none; }
+    .le-gap-layer[hidden] { display: none !important; }
+    .le-gap-line { position: fixed; background: #B42318; opacity: .9; }
+    .le-gap-line[data-gap-line="left"],
+    .le-gap-line[data-gap-line="right"] { height: 1px; }
+    .le-gap-line[data-gap-line="top"],
+    .le-gap-line[data-gap-line="bottom"] { width: 1px; }
+    .le-gap-line[hidden], .le-gap-tag[hidden] { display: none !important; }
+    .le-gap-tag {
+      position: fixed;
+      transform: translate(-50%, -50%);
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #B42318;
+      color: #FFFFFF;
+      font: 600 9.5px/1.4 'Geist Mono', ui-monospace, monospace;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+    }
     .le-rh {
       position: absolute; width: 10px; height: 10px; margin: 0; padding: 0;
       border: 1.5px solid #2563eb; border-radius: 2px; background: #fff;
@@ -2581,6 +2611,21 @@
       guideLayer.appendChild(line);
     });
 
+    const gapLayer = document.createElement('div');
+    gapLayer.className = 'le-gap-layer';
+    gapLayer.hidden = true;
+    ['left', 'right', 'top', 'bottom'].forEach((dir) => {
+      const line = document.createElement('span');
+      line.className = 'le-gap-line';
+      line.dataset.gapLine = dir;
+      line.hidden = true;
+      const tag = document.createElement('span');
+      tag.className = 'le-gap-tag';
+      tag.dataset.gapTag = dir;
+      tag.hidden = true;
+      gapLayer.append(line, tag);
+    });
+
     const ctxEl = document.createElement('div');
     ctxEl.className = 'le-ctx';
     ctxEl.hidden = true;
@@ -2613,7 +2658,7 @@
       <span class="le-m-tag le-m-tag--sel" data-m="sel-rt"></span>
       <span class="le-m-tag le-m-tag--sel" data-m="sel-w"></span>`;
 
-    document.body.append(fab, panel, toastEl, floatEl, resizeLayer, guideLayer, ctxEl, emptyEl, measureEl);
+    document.body.append(fab, panel, toastEl, floatEl, resizeLayer, guideLayer, gapLayer, ctxEl, emptyEl, measureEl);
 
     ui = {
       fab,
@@ -2622,6 +2667,7 @@
       float: floatEl,
       resizeLayer,
       guides: guideLayer,
+      gaps: gapLayer,
       status: panel.querySelector('.le-status'),
       selected: panel.querySelector('.le-selected'),
       quick: panel.querySelector('.le-quick'),
@@ -3106,6 +3152,7 @@
       if (ui.styleTools) ui.styleTools.hidden = true;
       ui.float.hidden = true;
       if (ui.resizeLayer) ui.resizeLayer.hidden = true;
+      if (ui.gaps) ui.gaps.hidden = true;
       setStatus('');
     }
     document.dispatchEvent(new CustomEvent('nihongo-edit-end'));
