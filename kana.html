@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <title>Kana Flashcard Interaktif - Hiragana & Katakana</title>
+  <title>Flashcard Kana &amp; Kanji — JFT Basic</title>
   <script src="data/site-theme.js"></script>
   <script src="data/tailwind-cdn.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -211,6 +211,10 @@
       scrollbar-width: none;
     }
 
+    .kanji-level-btn.active { background-color: var(--nb-blue) !important; border-color: var(--nb-blue) !important; color: var(--nb-bg) !important; }
+    #kanjiStage { width: 100%; height: 340px; perspective: 1200px; }
+    #kanjiChar { font-size: 7rem; }
+
     /* Tombol fullscreen global diganti tombol kecil di baris kartu. */
     @media screen {
       #nbFullscreenFab { display: none !important; }
@@ -262,6 +266,8 @@
         height: 400px !important;
       }
       #testCardBox { height: 300px !important; }
+      #kanjiStage { height: 400px; }
+      #kanjiChar { font-size: 9rem; }
     }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
@@ -320,8 +326,14 @@
 
   <!-- KONTROL MODE, FILTER DECK & PROGRES -->
   <section class="w-full max-w-lg mx-auto px-4 pt-1">
+    <!-- Pilih jenis flashcard: Kana atau Kanji -->
+    <div class="grid grid-cols-2 gap-2 mb-2.5" id="flashKindSwitch" role="tablist" aria-label="Pilih jenis flashcard">
+      <button type="button" id="kindKanaBtn" role="tab" aria-selected="true" class="nb-btn py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Kana</button>
+      <button type="button" id="kindKanjiBtn" role="tab" aria-selected="false" class="nb-btn py-2 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">Kanji 612</button>
+    </div>
+
     <!-- Switcher Mode Belajar vs Mode Test Acak -->
-    <div class="grid grid-cols-2 gap-2 mb-2.5">
+    <div class="grid grid-cols-2 gap-2 mb-2.5" id="kanaModeRow">
       <button id="modeStudyBtn" class="nb-btn py-2 text-xs font-extrabold" style="background-color: var(--nb-yellow); color: #FFFFFF;">
         Belajar Kartu
       </button>
@@ -339,7 +351,7 @@
     </div>
 
     <!-- Info Nomor Kartu + Ukuran + Acak -->
-    <div class="flex items-center justify-between text-xs mt-1.5 mb-1.5">
+    <div class="flex items-center justify-between text-xs mt-1.5 mb-1.5" id="kanaInfoRow">
       <span id="cardCounter" class="font-mono font-bold">Kartu 1 / 46</span>
       <div class="flex items-center gap-3">
         <button id="sizeToggleBtn" class="font-bold underline" style="color: var(--nb-accent-text);">Ukuran: Jumbo</button>
@@ -356,8 +368,28 @@
         </button>
       </div>
     </div>
-    <div class="w-full h-2 border-[1.5px] rounded-sm overflow-hidden" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="w-full h-2 border-[1.5px] rounded-sm overflow-hidden" id="kanaProgressWrap" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
       <div id="progressBar" class="h-full transition-all duration-300" style="width: 2%; background-color: var(--nb-blue);"></div>
+    </div>
+
+    <!-- Kontrol khusus Kanji -->
+    <div id="kanjiControls" style="display: none;">
+      <div class="grid grid-cols-4 gap-1 py-1" id="kanjiLevelTabs" role="group" aria-label="Filter level kanji">
+        <button type="button" data-kanji-level="all" class="kanji-level-btn nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap active">Semua 612</button>
+        <button type="button" data-kanji-level="N5" class="kanji-level-btn nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap">N5 79</button>
+        <button type="button" data-kanji-level="N4" class="kanji-level-btn nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap">N4 166</button>
+        <button type="button" data-kanji-level="N3" class="kanji-level-btn nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap">N3 367</button>
+      </div>
+      <div class="flex items-center justify-between text-xs mt-1.5 mb-1.5">
+        <span id="kanjiCounter" class="font-mono font-bold">1 / 612</span>
+        <button type="button" id="kanjiShuffleBtn" class="flex items-center gap-1 font-bold hover:underline">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>Acak</span>
+        </button>
+      </div>
+      <div class="w-full h-2 border-[1.5px] rounded-sm overflow-hidden" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+        <div id="kanjiProgressBar" class="h-full transition-all duration-300" style="width: 0%; background-color: var(--nb-blue);"></div>
+      </div>
     </div>
   </section>
 
@@ -484,8 +516,39 @@
       </div>
     </div>
 
-    <!-- ==================== 3. PANEL SUARA (VOICE CHECK) ==================== -->
-    <div class="w-full mt-3.5 flex flex-col items-center gap-1.5">
+    <!-- ==================== 3. FLASHCARD KANJI ==================== -->
+    <div id="kanjiView" class="w-full flex-col items-center" style="display: none;">
+      <div id="kanjiStage">
+        <div id="kanjiCard" class="card-inner cursor-pointer" role="button" tabindex="0" aria-label="Kartu kanji, ketuk untuk balik">
+          <div class="card-face nb-card px-5 pt-4 pb-9 flex flex-col items-center justify-center relative overflow-hidden">
+            <span class="fc-level" id="kanjiLevel">N5</span>
+            <span id="kanjiChar" class="font-jp font-black leading-none select-none transition-all duration-200" style="color: var(--nb-ink);">日</span>
+            <span class="fc-hint-bar">Ketuk kartu untuk balik</span>
+          </div>
+          <div class="card-face card-back nb-card px-6 pt-4 pb-10 flex flex-col items-center justify-center relative overflow-hidden">
+            <span class="fc-level" id="kanjiLevelBack">N5</span>
+            <div class="w-full flex flex-col gap-2 text-center">
+              <div>
+                <div class="font-mono text-[10px] font-bold uppercase tracking-wide" style="color: var(--nb-muted);">On'yomi</div>
+                <div id="kanjiOn" class="font-jp text-base sm:text-lg font-bold leading-snug" style="color: var(--nb-ink);">—</div>
+              </div>
+              <div id="kanjiKunRow">
+                <div class="font-mono text-[10px] font-bold uppercase tracking-wide" style="color: var(--nb-muted);">Kun'yomi</div>
+                <div id="kanjiKun" class="font-jp text-base sm:text-lg font-bold leading-snug" style="color: var(--nb-ink);">—</div>
+              </div>
+              <div>
+                <div class="font-mono text-[10px] font-bold uppercase tracking-wide" style="color: var(--nb-muted);">Arti</div>
+                <div id="kanjiArti" class="text-sm sm:text-base font-semibold leading-snug" style="color: var(--nb-ink);">—</div>
+              </div>
+            </div>
+            <span class="fc-hint-bar">Ketuk untuk kembali ke depan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. PANEL SUARA (VOICE CHECK) ==================== -->
+    <div id="voicePanel" class="w-full mt-3.5 flex flex-col items-center gap-1.5">
       <button id="voiceToggleBtn" type="button" class="nb-btn w-full py-2.5 px-3.5 flex items-center justify-between" style="background-color: var(--nb-surface); color: var(--nb-ink);">
         <div class="flex items-center gap-3 text-left min-w-0">
           <div id="micIconWrap" class="w-9 h-9 shrink-0 rounded border-[1.5px] flex items-center justify-center transition-colors" style="background-color: var(--nb-surface-alt); border-color: var(--nb-ink); color: var(--nb-ink);">
@@ -512,7 +575,7 @@
 
   <!-- FOOTER KONTROL BELAJAR -->
   <footer id="studyFooter" class="w-full max-w-lg mx-auto px-4 pb-4 pt-1">
-    <div class="grid grid-cols-3 gap-2.5">
+    <div id="kanaFooterNav" class="grid grid-cols-3 gap-2.5">
       <button id="prevBtn" class="nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" style="background-color: var(--nb-surface); color: var(--nb-ink);">
         <span>&larr;</span> Sebelumnya
       </button>
@@ -523,6 +586,14 @@
 
       <button id="nextBtn" class="nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" style="background-color: var(--nb-blue); color: #FFFFFF;">
         Selanjutnya <span>&rarr;</span>
+      </button>
+    </div>
+    <div id="kanjiFooterNav" class="grid-cols-2 gap-2.5" style="display: none;">
+      <button id="kanjiPrevBtn" class="nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+        <span>&larr;</span> Sebelumnya
+      </button>
+      <button id="kanjiNextBtn" class="nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" style="background-color: var(--nb-blue); color: #FFFFFF;">
+        Berikutnya <span>&rarr;</span>
       </button>
     </div>
   </footer>
@@ -694,6 +765,7 @@
 
   <script src="data/nihongo-auth.js"></script>
   <script src="data/kana-cards.js"></script>
+  <script src="data/kanji-600.js"></script>
   <script>
     // =========================================================================
     // DATABASE HIRAGANA (71 KARAKTER)
@@ -935,6 +1007,14 @@
     let isShuffled = false;
     let sizeMode = 'jumbo'; // 'jumbo' | 'max'
 
+    // State Flashcard Kanji (digabung ke halaman ini)
+    const KANJI_ALL = (typeof KANJI_600_DATA !== 'undefined') ? KANJI_600_DATA.slice() : [];
+    const KANJI_STORE = 'nihongo_kanji_flash_v1';
+    let flashKind = 'kana'; // 'kana' | 'kanji'
+    let kanjiLevelFilter = 'all';
+    let kanjiDeck = KANJI_ALL.slice();
+    let kanjiIndex = 0;
+
     let hiraganaMastered = new Set();
     let katakanaMastered = new Set();
 
@@ -985,6 +1065,31 @@
     const shuffleBtnEl = document.getElementById('shuffleBtn');
     const shuffleLabelEl = document.getElementById('shuffleLabel');
     const toastBoxEl = document.getElementById('toastBox');
+
+    const kindKanaBtn = document.getElementById('kindKanaBtn');
+    const kindKanjiBtn = document.getElementById('kindKanjiBtn');
+    const kanaModeRow = document.getElementById('kanaModeRow');
+    const deckTabsEl = document.getElementById('deckTabs');
+    const kanaInfoRow = document.getElementById('kanaInfoRow');
+    const kanaProgressWrap = document.getElementById('kanaProgressWrap');
+    const kanjiControls = document.getElementById('kanjiControls');
+    const kanjiView = document.getElementById('kanjiView');
+    const voicePanel = document.getElementById('voicePanel');
+    const kanaFooterNav = document.getElementById('kanaFooterNav');
+    const kanjiFooterNav = document.getElementById('kanjiFooterNav');
+    const kanjiCardEl = document.getElementById('kanjiCard');
+    const kanjiCharEl = document.getElementById('kanjiChar');
+    const kanjiLevelEl = document.getElementById('kanjiLevel');
+    const kanjiLevelBackEl = document.getElementById('kanjiLevelBack');
+    const kanjiOnEl = document.getElementById('kanjiOn');
+    const kanjiKunEl = document.getElementById('kanjiKun');
+    const kanjiKunRowEl = document.getElementById('kanjiKunRow');
+    const kanjiArtiEl = document.getElementById('kanjiArti');
+    const kanjiCounterEl = document.getElementById('kanjiCounter');
+    const kanjiProgressBarEl = document.getElementById('kanjiProgressBar');
+    const kanjiShuffleBtn = document.getElementById('kanjiShuffleBtn');
+    const kanjiPrevBtn = document.getElementById('kanjiPrevBtn');
+    const kanjiNextBtn = document.getElementById('kanjiNextBtn');
 
     const modeStudyBtn = document.getElementById('modeStudyBtn');
     const modeTestBtn = document.getElementById('modeTestBtn');
@@ -1909,6 +2014,181 @@
       renderCard();
     });
 
+    // =========================================================================
+    // FLASHCARD KANJI
+    // =========================================================================
+    function kanjiOnKatakana(value) {
+      return String(value || '').replace(/[\u3041-\u3096]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+    }
+
+    function kanjiDeckFor(level) {
+      if (!KANJI_ALL.length) return [];
+      return level === 'all' ? KANJI_ALL.slice() : KANJI_ALL.filter((k) => k.level === level);
+    }
+
+    function saveKanjiState() {
+      try {
+        localStorage.setItem(KANJI_STORE, JSON.stringify({ level: kanjiLevelFilter, index: kanjiIndex }));
+      } catch (e) {}
+    }
+
+    function renderKanji() {
+      if (!kanjiCounterEl) return;
+      if (!kanjiDeck.length) {
+        kanjiCharEl.textContent = '—';
+        kanjiOnEl.textContent = '—';
+        kanjiKunEl.textContent = '—';
+        kanjiArtiEl.textContent = '—';
+        kanjiLevelEl.textContent = '—';
+        kanjiLevelBackEl.textContent = '—';
+        kanjiCounterEl.textContent = '0 / 0';
+        kanjiProgressBarEl.style.width = '0%';
+        return;
+      }
+      if (kanjiIndex < 0) kanjiIndex = 0;
+      if (kanjiIndex >= kanjiDeck.length) kanjiIndex = kanjiDeck.length - 1;
+      const k = kanjiDeck[kanjiIndex];
+      kanjiCharEl.textContent = k.kanji;
+      kanjiLevelEl.textContent = k.level;
+      kanjiLevelBackEl.textContent = k.level;
+      kanjiOnEl.textContent = kanjiOnKatakana(k.on) || '—';
+      kanjiKunEl.textContent = k.kun || '—';
+      kanjiKunRowEl.style.display = k.kun ? '' : 'none';
+      kanjiArtiEl.textContent = k.arti || '—';
+      kanjiCounterEl.textContent = `${kanjiIndex + 1} / ${kanjiDeck.length}`;
+      kanjiProgressBarEl.style.width = `${((kanjiIndex + 1) / kanjiDeck.length) * 100}%`;
+      kanjiCardEl.classList.remove('is-flipped');
+    }
+
+    function kanjiGo(delta) {
+      if (flashKind !== 'kanji' || !kanjiDeck.length) return;
+      kanjiIndex = (kanjiIndex + delta + kanjiDeck.length) % kanjiDeck.length;
+      renderKanji();
+      saveKanjiState();
+    }
+
+    function setKanjiLevel(level) {
+      kanjiLevelFilter = ['all', 'N5', 'N4', 'N3'].includes(level) ? level : 'all';
+      kanjiDeck = kanjiDeckFor(kanjiLevelFilter);
+      kanjiIndex = 0;
+      document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.kanjiLevel === kanjiLevelFilter);
+      });
+      renderKanji();
+      saveKanjiState();
+    }
+
+    function setFlashKind(next) {
+      flashKind = next === 'kanji' ? 'kanji' : 'kana';
+      const isKanji = flashKind === 'kanji';
+      const kanaActive = !isKanji;
+      kindKanaBtn.setAttribute('aria-selected', String(kanaActive));
+      kindKanjiBtn.setAttribute('aria-selected', String(isKanji));
+      kindKanaBtn.className = kanaActive ? 'nb-btn py-2 text-xs font-extrabold' : 'nb-btn py-2 text-xs font-bold';
+      kindKanaBtn.style.backgroundColor = kanaActive ? 'var(--nb-blue)' : 'var(--nb-surface)';
+      kindKanaBtn.style.color = kanaActive ? '#FFFFFF' : 'var(--nb-ink)';
+      kindKanjiBtn.className = isKanji ? 'nb-btn py-2 text-xs font-extrabold' : 'nb-btn py-2 text-xs font-bold';
+      kindKanjiBtn.style.backgroundColor = isKanji ? 'var(--nb-blue)' : 'var(--nb-surface)';
+      kindKanjiBtn.style.color = isKanji ? '#FFFFFF' : 'var(--nb-ink)';
+
+      [kanaModeRow, deckTabsEl, kanaInfoRow, kanaProgressWrap, voicePanel].forEach((el) => {
+        if (el) el.style.display = isKanji ? 'none' : '';
+      });
+      kanjiControls.style.display = isKanji ? 'block' : 'none';
+      systemToggleBtn.style.display = isKanji ? 'none' : '';
+      printKanaLink.style.display = isKanji ? 'none' : '';
+      openGridBtn.style.display = isKanji ? 'none' : '';
+
+      if (isKanji) {
+        if (isVoiceActive) {
+          isVoiceActive = false;
+          stopListening();
+          updateVoiceUI();
+        }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        studyViewEl.style.display = 'none';
+        testViewEl.style.display = 'none';
+        kanjiView.style.display = 'flex';
+        studyFooterEl.classList.remove('hidden');
+        kanaFooterNav.style.display = 'none';
+        kanjiFooterNav.style.display = 'grid';
+        systemIconBadge.textContent = '漢';
+        appTitleText.textContent = 'Flashcard Kanji';
+        masteredSummaryEl.textContent = `${KANJI_ALL.length} kanji · JLPT N5–N3`;
+        renderKanji();
+      } else {
+        kanjiView.style.display = 'none';
+        studyViewEl.style.display = '';
+        testViewEl.style.display = '';
+        kanaFooterNav.style.display = '';
+        kanjiFooterNav.style.display = 'none';
+        systemIconBadge.textContent = currentSystem === 'hiragana' ? 'ひ' : 'カ';
+        appTitleText.textContent = currentSystem === 'hiragana' ? 'Hiragana Flashcard' : 'Katakana Flashcard';
+        saveMastered(true);
+        setAppMode(appMode);
+      }
+
+      const url = new URL(location.href);
+      if (isKanji) url.searchParams.set('kind', 'kanji');
+      else url.searchParams.delete('kind');
+      url.searchParams.delete('deck');
+      history.replaceState(null, '', url);
+    }
+
+    kindKanaBtn.addEventListener('click', () => {
+      triggerHaptic(15);
+      setFlashKind('kana');
+    });
+    kindKanjiBtn.addEventListener('click', () => {
+      triggerHaptic(15);
+      setFlashKind('kanji');
+    });
+    document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        triggerHaptic(15);
+        setKanjiLevel(btn.dataset.kanjiLevel);
+      });
+    });
+    kanjiShuffleBtn.addEventListener('click', () => {
+      if (!kanjiDeck.length) return;
+      triggerHaptic(15);
+      shuffleArray(kanjiDeck);
+      kanjiIndex = 0;
+      renderKanji();
+      saveKanjiState();
+      showToast('Kartu kanji diacak.');
+    });
+    kanjiPrevBtn.addEventListener('click', () => kanjiGo(-1));
+    kanjiNextBtn.addEventListener('click', () => kanjiGo(1));
+    kanjiCardEl.addEventListener('click', () => kanjiCardEl.classList.toggle('is-flipped'));
+    kanjiCardEl.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        event.stopPropagation();
+        kanjiCardEl.classList.toggle('is-flipped');
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (flashKind !== 'kanji') return;
+      if (event.target && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+      if (event.key === 'ArrowRight') kanjiGo(1);
+      else if (event.key === 'ArrowLeft') kanjiGo(-1);
+    });
+
+    try {
+      const savedKanji = JSON.parse(localStorage.getItem(KANJI_STORE) || 'null');
+      if (savedKanji && ['all', 'N5', 'N4', 'N3'].includes(savedKanji.level)) {
+        kanjiLevelFilter = savedKanji.level;
+        kanjiDeck = kanjiDeckFor(kanjiLevelFilter);
+        const idx = Number(savedKanji.index);
+        if (Number.isFinite(idx) && idx >= 0 && idx < kanjiDeck.length) kanjiIndex = idx;
+      }
+    } catch (e) {}
+    document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.kanjiLevel === kanjiLevelFilter);
+    });
+    renderKanji();
+
     // Tab Deck (Dasar / Dakuten / Semua / Belum Hafal)
     document.getElementById('deckTabs').addEventListener('click', (e) => {
       const tab = e.target.closest('.deck-tab');
@@ -2031,7 +2311,7 @@
 
     // Dukungan Keyboard PC
     document.addEventListener('keydown', (e) => {
-      if (appMode !== 'study') return;
+      if (flashKind !== 'kana' || appMode !== 'study') return;
       if (e.key === 'ArrowRight') nextCard();
       else if (e.key === 'ArrowLeft') prevCard();
       else if (e.key === ' ' || e.key === 'Enter') {
@@ -2215,6 +2495,9 @@
     buildDeck('basic');
     initAuth();
     loadCardOverrides();
+    const initParams = new URLSearchParams(location.search);
+    const initialKind = (initParams.get('kind') === 'kanji' || initParams.get('deck') === 'kanji') ? 'kanji' : 'kana';
+    setFlashKind(initialKind);
   </script>
   <script src="data/fullscreen-fab.js"></script>
   <script src="data/live-edit.js" defer></script>
