@@ -423,7 +423,7 @@ const VOCAB_DATA = [
     "example_id": "Acara TV yang menarik",
     "image": "assets/images/sifat/25.webp",
     "classic_image": "assets/images_classic/sifat/25.webp",
-    "ai_image": "assets/images/sifat/25.webp"
+    "ai_image": "assets/images_ai/sifat/25.webp"
   },
   {
     "id": "sifat_26",
@@ -440,7 +440,7 @@ const VOCAB_DATA = [
     "example_id": "Acara TV yang membosankan",
     "image": "assets/images/sifat/26.webp",
     "classic_image": "assets/images_classic/sifat/26.webp",
-    "ai_image": "assets/images/sifat/26.webp"
+    "ai_image": "assets/images_ai/sifat/26.webp"
   },
   {
     "id": "sifat_27",
@@ -457,7 +457,7 @@ const VOCAB_DATA = [
     "example_id": "Masakan yang lezat",
     "image": "assets/images/sifat/27.webp",
     "classic_image": "assets/images_classic/sifat/27.webp",
-    "ai_image": "assets/images/sifat/27.webp"
+    "ai_image": "assets/images_ai/sifat/27.webp"
   },
   {
     "id": "sifat_28",
@@ -474,7 +474,7 @@ const VOCAB_DATA = [
     "example_id": "Masakan yang tidak enak",
     "image": "assets/images/sifat/28.webp",
     "classic_image": "assets/images_classic/sifat/28.webp",
-    "ai_image": "assets/images/sifat/28.webp"
+    "ai_image": "assets/images_ai/sifat/28.webp"
   },
   {
     "id": "sifat_29",
@@ -491,7 +491,7 @@ const VOCAB_DATA = [
     "example_id": "Pena yang putih",
     "image": "assets/images/sifat/29.webp",
     "classic_image": "assets/images_classic/sifat/29.webp",
-    "ai_image": "assets/images/sifat/29.webp"
+    "ai_image": "assets/images_ai/sifat/29.webp"
   },
   {
     "id": "sifat_30",
@@ -508,7 +508,7 @@ const VOCAB_DATA = [
     "example_id": "Pensil yang hitam",
     "image": "assets/images/sifat/30.webp",
     "classic_image": "assets/images_classic/sifat/30.webp",
-    "ai_image": "assets/images/sifat/30.webp"
+    "ai_image": "assets/images_ai/sifat/30.webp"
   },
   {
     "id": "sifat_31",
@@ -525,7 +525,7 @@ const VOCAB_DATA = [
     "example_id": "Spidol yang merah",
     "image": "assets/images/sifat/31.webp",
     "classic_image": "assets/images_classic/sifat/31.webp",
-    "ai_image": "assets/images/sifat/31.webp"
+    "ai_image": "assets/images_ai/sifat/31.webp"
   },
   {
     "id": "sifat_32",
@@ -542,7 +542,7 @@ const VOCAB_DATA = [
     "example_id": "Pulpen yang biru",
     "image": "assets/images/sifat/32.webp",
     "classic_image": "assets/images_classic/sifat/32.webp",
-    "ai_image": "assets/images/sifat/32.webp"
+    "ai_image": "assets/images_ai/sifat/32.webp"
   },
   {
     "id": "sifat_33",
@@ -559,7 +559,7 @@ const VOCAB_DATA = [
     "example_id": "Benda/hal yang disukai",
     "image": "assets/images/sifat/33.webp",
     "classic_image": "assets/images_classic/sifat/33.webp",
-    "ai_image": "assets/images/sifat/33.webp"
+    "ai_image": "assets/images_ai/sifat/33.webp"
   },
   {
     "id": "sifat_34",
@@ -576,7 +576,7 @@ const VOCAB_DATA = [
     "example_id": "Benda/hal yang dibenci",
     "image": "assets/images/sifat/34.webp",
     "classic_image": "assets/images_classic/sifat/34.webp",
-    "ai_image": "assets/images/sifat/34.webp"
+    "ai_image": "assets/images_ai/sifat/34.webp"
   },
   {
     "id": "sifat_35",
@@ -593,7 +593,7 @@ const VOCAB_DATA = [
     "example_id": "Nyanyian yang pandai/merdu",
     "image": "assets/images/sifat/35.webp",
     "classic_image": "assets/images_classic/sifat/35.webp",
-    "ai_image": "assets/images/sifat/35.webp"
+    "ai_image": "assets/images_ai/sifat/35.webp"
   },
   {
     "id": "sifat_36",
@@ -610,7 +610,7 @@ const VOCAB_DATA = [
     "example_id": "Nyanyian yang belum mahir",
     "image": "assets/images/sifat/36.webp",
     "classic_image": "assets/images_classic/sifat/36.webp",
-    "ai_image": "assets/images/sifat/36.webp"
+    "ai_image": "assets/images_ai/sifat/36.webp"
   },
   {
     "id": "sifat_37",
@@ -627,7 +627,7 @@ const VOCAB_DATA = [
     "example_id": "Rumah yang dekat",
     "image": "assets/images/sifat/37.webp",
     "classic_image": "assets/images_classic/sifat/37.webp",
-    "ai_image": "assets/images/sifat/37.webp"
+    "ai_image": "assets/images_ai/sifat/37.webp"
   },
   {
     "id": "sifat_38",
@@ -644,7 +644,7 @@ const VOCAB_DATA = [
     "example_id": "Rumah yang jauh",
     "image": "assets/images/sifat/38.webp",
     "classic_image": "assets/images_classic/sifat/38.webp",
-    "ai_image": "assets/images/sifat/38.webp"
+    "ai_image": "assets/images_ai/sifat/38.webp"
   },
   {
     "id": "sifat_39",
@@ -661,7 +661,7 @@ const VOCAB_DATA = [
     "example_id": "Kendaraan yang cepat",
     "image": "assets/images/sifat/39.webp",
     "classic_image": "assets/images_classic/sifat/39.webp",
-    "ai_image": "assets/images/sifat/39.webp"
+    "ai_image": "assets/images_ai/sifat/39.webp"
   },
   {
     "id": "sifat_40",
@@ -678,7 +678,7 @@ const VOCAB_DATA = [
     "example_id": "Kendaraan yang lambat",
     "image": "assets/images/sifat/40.webp",
     "classic_image": "assets/images_classic/sifat/40.webp",
-    "ai_image": "assets/images/sifat/40.webp"
+    "ai_image": "assets/images_ai/sifat/40.webp"
   },
   {
     "id": "sifat_41",
@@ -695,7 +695,7 @@ const VOCAB_DATA = [
     "example_id": "Tempat yang banyak orang",
     "image": "assets/images/sifat/41.webp",
     "classic_image": "assets/images_classic/sifat/41.webp",
-    "ai_image": "assets/images/sifat/41.webp"
+    "ai_image": "assets/images_ai/sifat/41.webp"
   },
   {
     "id": "sifat_42",
@@ -712,7 +712,7 @@ const VOCAB_DATA = [
     "example_id": "Tempat yang sedikit orang",
     "image": "assets/images/sifat/42.webp",
     "classic_image": "assets/images_classic/sifat/42.webp",
-    "ai_image": "assets/images/sifat/42.webp"
+    "ai_image": "assets/images_ai/sifat/42.webp"
   },
   {
     "id": "sifat_43",
@@ -746,7 +746,7 @@ const VOCAB_DATA = [
     "example_id": "Kamar yang sejuk",
     "image": "assets/images/sifat/44.webp",
     "classic_image": "assets/images_classic/sifat/44.webp",
-    "ai_image": "assets/images/sifat/44.webp"
+    "ai_image": "assets/images_ai/sifat/44.webp"
   },
   {
     "id": "sifat_45",
@@ -763,7 +763,7 @@ const VOCAB_DATA = [
     "example_id": "Pensil yang panjang",
     "image": "assets/images/sifat/45.webp",
     "classic_image": "assets/images_classic/sifat/45.webp",
-    "ai_image": "assets/images/sifat/45.webp"
+    "ai_image": "assets/images_ai/sifat/45.webp"
   },
   {
     "id": "sifat_46",
@@ -780,7 +780,7 @@ const VOCAB_DATA = [
     "example_id": "Pensil yang pendek",
     "image": "assets/images/sifat/46.webp",
     "classic_image": "assets/images_classic/sifat/46.webp",
-    "ai_image": "assets/images/sifat/46.webp"
+    "ai_image": "assets/images_ai/sifat/46.webp"
   },
   {
     "id": "sifat_47",
@@ -797,7 +797,7 @@ const VOCAB_DATA = [
     "example_id": "Tas yang berat",
     "image": "assets/images/sifat/47.webp",
     "classic_image": "assets/images_classic/sifat/47.webp",
-    "ai_image": "assets/images/sifat/47.webp"
+    "ai_image": "assets/images_ai/sifat/47.webp"
   },
   {
     "id": "sifat_48",
@@ -814,7 +814,7 @@ const VOCAB_DATA = [
     "example_id": "Tas yang ringan",
     "image": "assets/images/sifat/48.webp",
     "classic_image": "assets/images_classic/sifat/48.webp",
-    "ai_image": "assets/images/sifat/48.webp"
+    "ai_image": "assets/images_ai/sifat/48.webp"
   },
   {
     "id": "sifat_49",
@@ -831,7 +831,7 @@ const VOCAB_DATA = [
     "example_id": "Kue/camilan yang manis",
     "image": "assets/images/sifat/49.webp",
     "classic_image": "assets/images_classic/sifat/49.webp",
-    "ai_image": "assets/images/sifat/49.webp"
+    "ai_image": "assets/images_ai/sifat/49.webp"
   },
   {
     "id": "sifat_50",
@@ -848,7 +848,7 @@ const VOCAB_DATA = [
     "example_id": "Makanan yang pedas",
     "image": "assets/images/sifat/50.webp",
     "classic_image": "assets/images_classic/sifat/50.webp",
-    "ai_image": "assets/images/sifat/50.webp"
+    "ai_image": "assets/images_ai/sifat/50.webp"
   },
   {
     "id": "sifat_51",
@@ -865,7 +865,7 @@ const VOCAB_DATA = [
     "example_id": "Orang yang senggang/ada waktu",
     "image": "assets/images/sifat/51.webp",
     "classic_image": "assets/images_classic/sifat/51.webp",
-    "ai_image": "assets/images/sifat/51.webp"
+    "ai_image": "assets/images_ai/sifat/51.webp"
   },
   {
     "id": "sifat_52",
@@ -882,7 +882,7 @@ const VOCAB_DATA = [
     "example_id": "Orang yang sibuk",
     "image": "assets/images/sifat/52.webp",
     "classic_image": "assets/images_classic/sifat/52.webp",
-    "ai_image": "assets/images/sifat/52.webp"
+    "ai_image": "assets/images_ai/sifat/52.webp"
   },
   {
     "id": "sifat_53",
@@ -899,7 +899,7 @@ const VOCAB_DATA = [
     "example_id": "Orang yang muda",
     "image": "assets/images/sifat/53.webp",
     "classic_image": "assets/images_classic/sifat/53.webp",
-    "ai_image": "assets/images/sifat/53.webp"
+    "ai_image": "assets/images_ai/sifat/53.webp"
   },
   {
     "id": "sifat_54",
@@ -916,7 +916,7 @@ const VOCAB_DATA = [
     "example_id": "Orang yang lebih tua",
     "image": "assets/images/sifat/54.webp",
     "classic_image": "assets/images_classic/sifat/54.webp",
-    "ai_image": "assets/images/sifat/54.webp"
+    "ai_image": "assets/images_ai/sifat/54.webp"
   },
   {
     "id": "sifat_55",
@@ -933,7 +933,7 @@ const VOCAB_DATA = [
     "example_id": "Benda yang berharga/penting",
     "image": "assets/images/sifat/55.webp",
     "classic_image": "assets/images_classic/sifat/55.webp",
-    "ai_image": "assets/images/sifat/55.webp"
+    "ai_image": "assets/images_ai/sifat/55.webp"
   },
   {
     "id": "sifat_56",
@@ -950,7 +950,7 @@ const VOCAB_DATA = [
     "example_id": "Kamera yang diinginkan",
     "image": "assets/images/sifat/56.webp",
     "classic_image": "assets/images_classic/sifat/56.webp",
-    "ai_image": "assets/images/sifat/56.webp"
+    "ai_image": "assets/images_ai/sifat/56.webp"
   },
   {
     "id": "sifat_57",
@@ -967,7 +967,7 @@ const VOCAB_DATA = [
     "example_id": "Kamar yang terang",
     "image": "assets/images/sifat/57.webp",
     "classic_image": "assets/images_classic/sifat/57.webp",
-    "ai_image": "assets/images/sifat/57.webp"
+    "ai_image": "assets/images_ai/sifat/57.webp"
   },
   {
     "id": "sifat_58",
@@ -984,7 +984,7 @@ const VOCAB_DATA = [
     "example_id": "Kamar yang gelap",
     "image": "assets/images/sifat/58.webp",
     "classic_image": "assets/images_classic/sifat/58.webp",
-    "ai_image": "assets/images/sifat/58.webp"
+    "ai_image": "assets/images_ai/sifat/58.webp"
   },
   {
     "id": "sifat_59",
@@ -1001,7 +1001,7 @@ const VOCAB_DATA = [
     "example_id": "Kamar yang luas",
     "image": "assets/images/sifat/59.webp",
     "classic_image": "assets/images_classic/sifat/59.webp",
-    "ai_image": "assets/images/sifat/59.webp"
+    "ai_image": "assets/images_ai/sifat/59.webp"
   },
   {
     "id": "sifat_60",
@@ -1018,7 +1018,7 @@ const VOCAB_DATA = [
     "example_id": "Kamar yang sempit",
     "image": "assets/images/sifat/60.webp",
     "classic_image": "assets/images_classic/sifat/60.webp",
-    "ai_image": "assets/images/sifat/60.webp"
+    "ai_image": "assets/images_ai/sifat/60.webp"
   },
   {
     "id": "sifat_61",
@@ -1035,7 +1035,7 @@ const VOCAB_DATA = [
     "example_id": "Kalkulator yang praktis",
     "image": "assets/images/sifat/61.webp",
     "classic_image": "assets/images_classic/sifat/61.webp",
-    "ai_image": "assets/images/sifat/61.webp"
+    "ai_image": "assets/images_ai/sifat/61.webp"
   },
   {
     "id": "sifat_62",
@@ -1052,7 +1052,7 @@ const VOCAB_DATA = [
     "example_id": "Cara yang tidak praktis",
     "image": "assets/images/sifat/62.webp",
     "classic_image": "assets/images_classic/sifat/62.webp",
-    "ai_image": "assets/images/sifat/62.webp"
+    "ai_image": "assets/images_ai/sifat/62.webp"
   },
   {
     "id": "sifat_63",
@@ -1069,7 +1069,7 @@ const VOCAB_DATA = [
     "example_id": "Kamera yang sederhana/mudah",
     "image": "assets/images/sifat/63.webp",
     "classic_image": "assets/images_classic/sifat/63.webp",
-    "ai_image": "assets/images/sifat/63.webp"
+    "ai_image": "assets/images_ai/sifat/63.webp"
   },
   {
     "id": "sifat_64",
@@ -1086,7 +1086,7 @@ const VOCAB_DATA = [
     "example_id": "Kamera yang rumit",
     "image": "assets/images/sifat/64.webp",
     "classic_image": "assets/images_classic/sifat/64.webp",
-    "ai_image": "assets/images/sifat/64.webp"
+    "ai_image": "assets/images_ai/sifat/64.webp"
   },
   {
     "id": "sifat_65",
@@ -1103,7 +1103,7 @@ const VOCAB_DATA = [
     "example_id": "Orang yang berbadan tinggi",
     "image": "assets/images/sifat/65.webp",
     "classic_image": "assets/images_classic/sifat/65.webp",
-    "ai_image": "assets/images/sifat/65.webp"
+    "ai_image": "assets/images_ai/sifat/65.webp"
   },
   {
     "id": "sifat_66",
@@ -1120,7 +1120,7 @@ const VOCAB_DATA = [
     "example_id": "Orang yang berbadan pendek",
     "image": "assets/images/sifat/66.webp",
     "classic_image": "assets/images_classic/sifat/66.webp",
-    "ai_image": "assets/images/sifat/66.webp"
+    "ai_image": "assets/images_ai/sifat/66.webp"
   },
   {
     "id": "sifat_67",
@@ -1137,7 +1137,7 @@ const VOCAB_DATA = [
     "example_id": "Tempat yang berbahaya",
     "image": "assets/images/sifat/67.webp",
     "classic_image": "assets/images_classic/sifat/67.webp",
-    "ai_image": "assets/images/sifat/67.webp"
+    "ai_image": "assets/images_ai/sifat/67.webp"
   },
   {
     "id": "sifat_68",
@@ -1154,7 +1154,7 @@ const VOCAB_DATA = [
     "example_id": "Perasaan yang gembira/senang",
     "image": "assets/images/sifat/68.webp",
     "classic_image": "assets/images_classic/sifat/68.webp",
-    "ai_image": "assets/images/sifat/68.webp"
+    "ai_image": "assets/images_ai/sifat/68.webp"
   },
   {
     "id": "sifat_69",
@@ -1171,7 +1171,7 @@ const VOCAB_DATA = [
     "example_id": "Perasaan yang sedih",
     "image": "assets/images/sifat/69.webp",
     "classic_image": "assets/images_classic/sifat/69.webp",
-    "ai_image": "assets/images/sifat/69.webp"
+    "ai_image": "assets/images_ai/sifat/69.webp"
   },
   {
     "id": "sifat_70",
@@ -1188,7 +1188,7 @@ const VOCAB_DATA = [
     "example_id": "Perasaan yang kesepian",
     "image": "assets/images/sifat/70.webp",
     "classic_image": "assets/images_classic/sifat/70.webp",
-    "ai_image": "assets/images/sifat/70.webp"
+    "ai_image": "assets/images_ai/sifat/70.webp"
   },
   {
     "id": "sifat_71",
@@ -1205,7 +1205,7 @@ const VOCAB_DATA = [
     "example_id": "Waktu yang mengantuk",
     "image": "assets/images/sifat/71.webp",
     "classic_image": "assets/images_classic/sifat/71.webp",
-    "ai_image": "assets/images/sifat/71.webp"
+    "ai_image": "assets/images_ai/sifat/71.webp"
   },
   {
     "id": "kerja_1",
