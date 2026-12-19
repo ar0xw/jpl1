@@ -5,12 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Login Google · JFT Basic</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="data/site-theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="data/site-serif.css" />
+  <script src="data/site-runtime.js"></script>
   <style>
-    :root { color-scheme: light; }
+    :root {
+      --ab-paper: var(--nb-bg, #F7F4ED);
+      --ab-surface: var(--nb-surface, #FBF8F1);
+      --ab-card: var(--nb-surface-alt, #F2ECDF);
+      --ab-ink: var(--nb-ink, #1F1C18);
+      --ab-muted: var(--nb-muted, #6E685D);
+      --ab-line: var(--nb-border, #DDD5C6);
+      --ab-accent: var(--nb-accent-text, #A23A2C);
+      --ab-serif: var(--site-serif, "Noto Serif", Georgia, serif);
+      --ab-serif-jp: var(--site-serif-jp, "Noto Serif JP", serif);
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -18,47 +30,58 @@
       display: grid;
       place-items: center;
       padding: 22px;
-      background: #ffffff;
-      color: #161B3B;
-      font: 15px/1.55 'Geist', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+      background: var(--ab-paper);
+      color: var(--ab-ink);
+      font: 15px/1.6 var(--ab-serif);
     }
     .card {
       width: 100%;
-      max-width: 390px;
-      background: #fff;
-      border: 1px solid #e3e6ef;
-      border-radius: 12px;
-      box-shadow: 0 14px 34px rgba(0,0,0,.08);
-      padding: 24px;
+      max-width: 400px;
+      background: var(--ab-surface);
+      border: 1px solid var(--ab-line);
+      border-radius: 3px;
+      box-shadow: none;
+      padding: 26px;
       text-align: center;
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 16px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 500;
       letter-spacing: .06em;
       text-transform: uppercase;
-      color: #52525b;
+      color: var(--ab-muted);
     }
-    .brand span.dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #1e3a8a; border: 1px solid #12245c;
+    .brand .mark {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--ab-line);
+      border-radius: 3px;
+      background: var(--ab-surface);
+      color: var(--ab-ink);
+      font-family: var(--ab-serif-jp);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0;
+      text-transform: none;
     }
-    h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.2; }
-    p { margin: 0 0 18px; color: #52525b; font-size: 13.5px; }
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
+    p { margin: 0 0 18px; color: var(--ab-muted); font-size: 13.5px; }
     #gbtn { display: flex; justify-content: center; min-height: 44px; }
     #err {
       margin: 16px 0 0;
       padding: 10px 12px;
-      border: 1.5px solid #b91c1c;
-      border-radius: 7px;
-      background: #fef2f2;
-      color: #991b1b;
+      border: 1px solid color-mix(in srgb, var(--ab-accent) 40%, var(--ab-line));
+      border-radius: 3px;
+      background: color-mix(in srgb, var(--ab-accent) 9%, var(--ab-paper));
+      color: var(--ab-accent);
       font-size: 12.5px;
       text-align: left;
     }
@@ -66,33 +89,21 @@
     .success {
       margin-top: 16px;
       padding: 12px;
-      border: 1.5px solid #15803d;
-      border-radius: 7px;
-      background: #f0fdf4;
-      color: #166534;
-      font-weight: 700;
+      border: 1px solid var(--ab-line);
+      border-radius: 3px;
+      background: var(--ab-card);
+      color: var(--ab-ink);
+      font-weight: 600;
       font-size: 13px;
     }
     .success[hidden] { display: none; }
-    .foot { margin: 18px 0 0; font-size: 11.5px; color: #71717a; }
-    a { color: #161B3B; }
-
-    html.dark body { background: #0d0d0d; color: #f5f5f5; }
-    html.dark .card {
-      background: #161616;
-      border-color: #2a2a2a;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, .5);
-    }
-    html.dark .brand,
-    html.dark p,
-    html.dark .foot { color: #a3a3a3; }
-    html.dark a { color: #f5f5f5; }
-    html.dark .brand span.dot { border-color: #f5f5f5; }
+    .foot { margin: 18px 0 0; font-size: 11.5px; color: var(--ab-muted); }
+    a { color: var(--ab-accent); text-underline-offset: .2em; }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="brand"><span class="dot"></span> JFT Basic · Login</div>
+    <div class="brand"><span class="mark" aria-hidden="true">日</span> JFT Basic · Login</div>
     <h1>Masuk dengan Google</h1>
     <p>Jendela ini hanya untuk menyelesaikan login. Setelah berhasil, kamu akan kembali otomatis ke halaman sebelumnya.</p>
     <div id="gbtn"></div>

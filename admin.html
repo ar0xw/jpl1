@@ -6,10 +6,13 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <title>Panel Admin — JFT Basic</title>
+  <script src="data/site-theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="data/washi-theme.css" />
+  <link rel="stylesheet" href="data/site-serif.css" />
+  <script src="data/site-runtime.js"></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -17,17 +20,17 @@
       min-height: 100vh;
       background: var(--nb-bg);
       color: var(--nb-ink);
-      font-family: "Geist", "Noto Sans JP", system-ui, sans-serif;
+      font-family: var(--site-serif, "Noto Serif", Georgia, serif);
     }
     button, a { font: inherit; }
     .admin-top {
-      height: 56px;
+      min-height: 56px;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 0 16px;
+      padding: 8px 16px;
       border-bottom: 1px solid var(--nb-border);
-      background: var(--nb-surface);
+      background: var(--nb-bg);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -38,23 +41,26 @@
       gap: 8px;
       color: var(--nb-ink);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 500;
       white-space: nowrap;
     }
     .brand .mark {
-      width: 28px;
-      height: 28px;
-      display: inline-grid;
-      place-items: center;
-      border-radius: 8px;
-      background: var(--nb-mint);
-      color: var(--nb-mint-ink);
-      font-family: "Noto Sans JP", sans-serif;
-      font-size: 15px;
-      font-weight: 700;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--nb-border);
+      border-radius: 3px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font-family: var(--site-serif-jp, "Noto Serif JP", serif);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1;
     }
     .brand small {
-      font: 600 10px/1 "JetBrains Mono", monospace;
+      font: 600 10px/1 "Geist Mono", ui-monospace, monospace !important;
       text-transform: uppercase;
       letter-spacing: .06em;
       color: var(--nb-muted);
@@ -67,10 +73,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 34px;
-      padding: 0 11px;
+      min-height: 36px;
+      padding: 0 12px;
       border: 1px solid var(--nb-border);
-      border-radius: 8px;
+      border-radius: 3px;
       background: var(--nb-surface);
       color: var(--nb-ink);
       text-decoration: none;
@@ -80,21 +86,21 @@
       white-space: nowrap;
     }
     .admin-btn:hover { background: var(--nb-surface-alt); }
-    .admin-btn.primary { background: var(--nb-blue); border-color: var(--nb-blue); color: #fff; }
-    .admin-btn.primary:hover { filter: brightness(1.05); }
+    .admin-btn.primary { background: var(--nb-blue); border-color: var(--nb-blue); color: var(--nb-bg); }
+    .admin-btn.primary:hover { filter: brightness(1.05); color: var(--nb-bg); }
     .admin-btn:disabled { opacity: .45; cursor: default; }
     .device-switch {
       display: inline-flex;
       padding: 2px;
       border: 1px solid var(--nb-border);
-      border-radius: 8px;
+      border-radius: 3px;
       background: var(--nb-surface-alt);
     }
     .device-switch button {
       min-height: 28px;
       padding: 0 10px;
       border: 0;
-      border-radius: 6px;
+      border-radius: 2px;
       background: transparent;
       color: var(--nb-muted);
       font-size: 12px;
@@ -105,7 +111,7 @@
       background: var(--nb-surface);
       color: var(--nb-ink);
     }
-    .state { font: 600 11px/1 "JetBrains Mono", monospace; color: var(--nb-muted); min-width: 90px; text-align: right; }
+    .state { font: 600 11px/1 "Geist Mono", ui-monospace, monospace !important; color: var(--nb-muted); min-width: 90px; text-align: right; }
     .admin-shell {
       display: grid;
       grid-template-columns: 248px minmax(0, 1fr);
@@ -113,12 +119,12 @@
     }
     .admin-side {
       border-right: 1px solid var(--nb-border);
-      background: var(--nb-surface);
+      background: var(--nb-bg);
       overflow-y: auto;
       padding: 14px 10px 24px;
     }
     .side-head {
-      font: 600 10.5px/1 "JetBrains Mono", monospace;
+      font: 600 10.5px/1 "Geist Mono", ui-monospace, monospace !important;
       text-transform: uppercase;
       letter-spacing: .07em;
       color: var(--nb-muted);
@@ -131,7 +137,7 @@
       justify-content: space-between;
       gap: 8px;
       padding: 7px 9px;
-      border-radius: 6px;
+      border-radius: 3px;
       color: var(--nb-ink);
       text-decoration: none;
       font-size: 13px;
@@ -139,11 +145,11 @@
     }
     .page-link:hover { background: var(--nb-surface-alt); }
     .page-link[aria-current="page"] { background: var(--nb-yellow-soft); color: var(--nb-yellow-ink); font-weight: 600; }
-    .page-link code { font: 500 9.5px/1 "JetBrains Mono", monospace; color: var(--nb-muted); }
-    .admin-main { min-width: 0; padding: 16px; background: var(--nb-surface-alt); overflow: hidden; }
+    .page-link code { font: 500 9.5px/1 "Geist Mono", ui-monospace, monospace !important; color: var(--nb-muted); }
+    .admin-main { min-width: 0; padding: 16px; background: var(--nb-bg); overflow: hidden; }
     .frame-wrap { height: 100%; display: flex; justify-content: center; overflow: auto; }
     #usageView { height: 100%; overflow: auto; }
-    .usage-card { max-width: 840px; margin: 0 auto; background: var(--nb-surface); border: 1px solid var(--nb-border); border-radius: 12px; overflow: hidden; }
+    .usage-card { max-width: 840px; margin: 0 auto; background: var(--nb-surface); border: 1px solid var(--nb-border); border-radius: 3px; overflow: hidden; }
     .usage-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-bottom: 1px solid var(--nb-border); }
     .usage-head .usub { color: var(--nb-muted); font-size: 13px; }
     .usage-head .uspace { flex: 1; }
@@ -151,50 +157,50 @@
     .usage-card th, .usage-card td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--nb-border); font-size: 13px; }
     .usage-card th { font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: var(--nb-muted); }
     .usage-card td.num { text-align: right; }
-    .usage-card td.slug { font-family: "JetBrains Mono", monospace; font-size: 12px; }
-    .usage-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .usage-pill.used { color: #0a7d43; background: rgba(10, 125, 67, .14); }
-    .usage-pill.rare { color: #b45309; background: rgba(180, 83, 9, .16); }
-    .usage-pill.zero { color: #b91c1c; background: rgba(185, 28, 28, .14); }
+    .usage-card td.slug { font-family: "Geist Mono", ui-monospace, monospace !important; font-size: 12px; }
+    .usage-pill { display: inline-block; padding: 1px 8px; border: 1px solid var(--nb-border); border-radius: 2px; font-size: 11px; font-weight: 600; background: var(--nb-surface-alt); color: var(--nb-ink); }
+    .usage-pill.used { color: var(--nb-ink); background: var(--nb-surface-alt); }
+    .usage-pill.rare { color: var(--nb-accent-text); background: var(--nb-surface-alt); }
+    .usage-pill.zero { color: var(--nb-accent-text); background: color-mix(in srgb, var(--nb-accent-text) 10%, transparent); }
     .usage-zero { padding: 10px 14px; font-size: 13px; color: var(--nb-muted); border-top: 1px solid var(--nb-border); line-height: 1.9; word-break: break-word; }
-    .usage-zero code { font-size: 12px; }
-    .usage-btn { width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; margin-bottom: 8px; padding: 7px 10px; border-radius: 8px; color: inherit; font: inherit; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .usage-zero code { font-size: 12px; font-family: "Geist Mono", ui-monospace, monospace !important; }
+    .usage-btn { width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; margin-bottom: 8px; padding: 7px 10px; border-radius: 3px; color: inherit; font: inherit; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .usage-btn:hover { background: var(--nb-surface-alt); }
     .usage-btn[aria-current="page"] { background: var(--nb-yellow-soft); color: var(--nb-yellow-ink); font-weight: 600; }
-    .usage-btn code { font: 500 9.5px/1 "JetBrains Mono", monospace; color: var(--nb-muted); }
+    .usage-btn code { font: 500 9.5px/1 "Geist Mono", ui-monospace, monospace !important; color: var(--nb-muted); }
     .frame-shell {
       width: 100%;
       height: 100%;
       margin: auto;
-      background: #fff;
+      background: var(--nb-surface);
       border: 1px solid var(--nb-border);
-      border-radius: 12px;
+      border-radius: 3px;
       overflow: hidden;
-      box-shadow: 0 8px 28px rgba(22, 27, 59, .08);
+      box-shadow: none;
       transition: width .18s ease, height .18s ease;
     }
     .frame-shell.is-mobile {
       width: 412px;
       height: min(915px, 100%);
       max-width: 100%;
-      border-radius: 20px;
-      border-width: 2px;
+      border-radius: 3px;
+      border-width: 1px;
     }
-    #previewFrame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+    #previewFrame { display: block; width: 100%; height: 100%; border: 0; background: var(--nb-bg); }
     .admin-gate {
       max-width: 440px;
       margin: 12vh auto 0;
       padding: 24px;
       border: 1px solid var(--nb-border);
-      border-radius: 14px;
+      border-radius: 3px;
       background: var(--nb-surface);
       display: grid;
       gap: 14px;
     }
     .admin-gate h1 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
     .admin-gate p { margin: 0; color: var(--nb-muted); font-size: 14px; line-height: 1.5; }
-    .admin-gate .error { color: #b42318; font-size: 12px; font-weight: 600; }
-    .gate-back { font-size: 13px; color: var(--nb-blue); text-decoration: underline; text-underline-offset: 3px; }
+    .admin-gate .error { color: var(--nb-accent-text); font-size: 12px; font-weight: 600; }
+    .gate-back { font-size: 13px; color: var(--nb-accent-text); text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 860px) {
       .admin-top { flex-wrap: wrap; height: auto; padding: 8px 12px; }
       .admin-top .brand { flex: 1; }
