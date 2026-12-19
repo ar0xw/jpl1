@@ -1094,6 +1094,10 @@
 
     const kindKanaBtn = document.getElementById('kindKanaBtn');
     const kindKanjiBtn = document.getElementById('kindKanjiBtn');
+    const panelIcon = document.getElementById('panelIcon');
+    const panelTitle = document.getElementById('panelTitle');
+    const panelSubtitle = document.getElementById('panelSubtitle');
+    const kanaControls = document.getElementById('kanaControls');
     const kanaModeRow = document.getElementById('kanaModeRow');
     const deckTabsEl = document.getElementById('deckTabs');
     const kanaInfoRow = document.getElementById('kanaInfoRow');
@@ -1754,16 +1758,15 @@
       if (currentSystem === 'hiragana') {
         currentSystem = 'katakana';
         systemIconBadge.textContent = 'カ';
-        appTitleText.textContent = 'Katakana Flashcard';
         systemToggleLabel.textContent = 'ひらがな Hiragana';
         modalGridTitle.textContent = 'Daftar 71 Katakana';
       } else {
         currentSystem = 'hiragana';
         systemIconBadge.textContent = 'ひ';
-        appTitleText.textContent = 'Hiragana Flashcard';
         systemToggleLabel.textContent = 'カタカナ Katakana';
         modalGridTitle.textContent = 'Daftar 71 Hiragana';
       }
+      updatePanelHead();
       updatePrintLink();
       buildDeck(currentDeckType);
       showToast(`Beralih ke mode ${currentSystem === 'hiragana' ? 'Hiragana' : 'Katakana'}!`);
@@ -2105,26 +2108,32 @@
       saveKanjiState();
     }
 
+    function updatePanelHead() {
+      const isKanji = flashKind === 'kanji';
+      if (isKanji) {
+        panelIcon.textContent = '漢';
+        panelTitle.textContent = 'Flashcard Kanji';
+        panelSubtitle.textContent = '612 kanji · JLPT N5–N3 · ketuk kartu untuk balik';
+        return;
+      }
+      const isHira = currentSystem === 'hiragana';
+      panelIcon.textContent = isHira ? 'ひ' : 'カ';
+      panelTitle.textContent = isHira ? 'Flashcard Hiragana' : 'Flashcard Katakana';
+      panelSubtitle.textContent = '71 kartu · Hiragana & Katakana · ketuk kartu untuk balik';
+    }
+
     function setFlashKind(next) {
       flashKind = next === 'kanji' ? 'kanji' : 'kana';
       const isKanji = flashKind === 'kanji';
       const kanaActive = !isKanji;
       kindKanaBtn.setAttribute('aria-selected', String(kanaActive));
       kindKanjiBtn.setAttribute('aria-selected', String(isKanji));
-      kindKanaBtn.className = kanaActive ? 'nb-btn py-2 text-xs font-extrabold' : 'nb-btn py-2 text-xs font-bold';
-      kindKanaBtn.style.backgroundColor = kanaActive ? 'var(--nb-blue)' : 'var(--nb-surface)';
-      kindKanaBtn.style.color = kanaActive ? '#FFFFFF' : 'var(--nb-ink)';
-      kindKanjiBtn.className = isKanji ? 'nb-btn py-2 text-xs font-extrabold' : 'nb-btn py-2 text-xs font-bold';
-      kindKanjiBtn.style.backgroundColor = isKanji ? 'var(--nb-blue)' : 'var(--nb-surface)';
-      kindKanjiBtn.style.color = isKanji ? '#FFFFFF' : 'var(--nb-ink)';
-
-      [kanaModeRow, deckTabsEl, kanaInfoRow, kanaProgressWrap, voicePanel].forEach((el) => {
-        if (el) el.style.display = isKanji ? 'none' : '';
-      });
+      kindKanaBtn.className = kanaActive ? 'flash-kind-tab active' : 'flash-kind-tab';
+      kindKanjiBtn.className = isKanji ? 'flash-kind-tab active' : 'flash-kind-tab';
+      kanaControls.style.display = isKanji ? 'none' : '';
       kanjiControls.style.display = isKanji ? 'block' : 'none';
-      systemToggleBtn.style.display = isKanji ? 'none' : '';
-      printKanaLink.style.display = isKanji ? 'none' : '';
-      openGridBtn.style.display = isKanji ? 'none' : '';
+      voicePanel.style.display = isKanji ? 'none' : '';
+      updatePanelHead();
 
       if (isKanji) {
         if (isVoiceActive) {
@@ -2138,9 +2147,8 @@
         kanjiView.style.display = 'flex';
         studyFooterEl.classList.remove('hidden');
         kanaFooterNav.style.display = 'none';
-        kanjiFooterNav.style.display = 'grid';
+        kanjiFooterNav.style.display = 'flex';
         systemIconBadge.textContent = '漢';
-        appTitleText.textContent = 'Flashcard Kanji';
         masteredSummaryEl.textContent = `${KANJI_ALL.length} kanji · JLPT N5–N3`;
         renderKanji();
       } else {
@@ -2150,7 +2158,6 @@
         kanaFooterNav.style.display = '';
         kanjiFooterNav.style.display = 'none';
         systemIconBadge.textContent = currentSystem === 'hiragana' ? 'ひ' : 'カ';
-        appTitleText.textContent = currentSystem === 'hiragana' ? 'Hiragana Flashcard' : 'Katakana Flashcard';
         saveMastered(true);
         setAppMode(appMode);
       }
