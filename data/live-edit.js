@@ -1405,6 +1405,7 @@
       width: Math.round(rect.width),
       height: Math.round(rect.height),
     };
+    gapNeighborCache = { el, rects: snapTargetsFor(el, 360) };
     document.addEventListener('pointermove', onResizeMove);
     document.addEventListener('pointerup', endResize, { once: true });
     document.addEventListener('pointercancel', endResize, { once: true });
@@ -1441,9 +1442,11 @@
     if (!resizeDrag) return;
     resizeDrag = null;
     hideGuides();
+    gapNeighborCache = { el: null, rects: [] };
     document.removeEventListener('pointermove', onResizeMove);
     commitEditorHistory();
     setStatus('Ukuran diperbarui. Klik Simpan untuk menerbitkan.');
+    renderMeasure();
   }
 
   function updateResizeHandles() {
@@ -1492,6 +1495,7 @@
       height: rect.height,
       offset: parseTranslate(draft.props.translate),
     };
+    gapNeighborCache = { el, rects: snapTargetsFor(el, 360) };
     document.addEventListener('pointermove', onResizeDirMove);
     document.addEventListener('pointerup', endResizeDir, { once: true });
     document.addEventListener('pointercancel', endResizeDir, { once: true });
@@ -1568,10 +1572,12 @@
     if (!resizeDrag) return;
     resizeDrag = null;
     hideGuides();
+    gapNeighborCache = { el: null, rects: [] };
     document.removeEventListener('pointermove', onResizeDirMove);
     updateResizeHandles();
     commitEditorHistory();
     setStatus('Ukuran diperbarui. Klik Simpan untuk menerbitkan.');
+    renderMeasure();
   }
 
   function normalizeSizeValue(raw) {
@@ -3667,6 +3673,7 @@
 
   function selectElement(el, additive) {
     if (!el) return;
+    gapNeighborCache = { el: null, rects: [] };
     if (additive) {
       if (selectedEls.has(el)) {
         selectedEls.delete(el);
