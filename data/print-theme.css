@@ -351,3 +351,10 @@ html.dark {
     border-color: var(--nb-border) !important;
   }
 }
+
+@media print {
+  html body {
+    background: #FFFFFF !important;
+    color: #1F1C18 !important;
+  }
+}
