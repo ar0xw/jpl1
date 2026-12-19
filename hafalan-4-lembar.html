@@ -189,9 +189,10 @@
     }
     .deck-switch-btn[data-panel-tab="kerja"] .ds-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
     .deck-switch-btn[data-panel-tab="benda"] .ds-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
+    .deck-switch-btn[data-panel-tab="sifat"] .ds-icon { background: var(--nb-blue-soft); color: var(--nb-blue-ink); }
     .deck-switch-btn[data-panel-tab="kotoba"] .ds-icon { background: var(--nb-mint); color: var(--nb-mint-ink); }
     @media (min-width: 640px) {
-      .deck-switch { grid-template-columns: repeat(3, 1fr); }
+      .deck-switch { grid-template-columns: repeat(4, 1fr); }
     }
     .deck-switch-btn.active .ds-icon { background: var(--nb-surface); color: var(--nb-ink); }
     .deck-switch-btn b { display: block; font-size: 12.5px; line-height: 1.15; white-space: nowrap; }
@@ -215,6 +216,7 @@
     }
     .deck-panel.kerja { border-left: 7px solid var(--nb-coral); }
     .deck-panel.benda { border-left: 7px solid var(--nb-lilac); }
+    .deck-panel.sifat { border-left: 7px solid var(--nb-blue); }
     .deck-panel.kotoba { border-left: 7px solid var(--nb-mint); }
 
     .deck-head {
@@ -237,6 +239,7 @@
     }
     .kerja .deck-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
     .benda .deck-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
+    .sifat .deck-icon { background: var(--nb-blue-soft); color: var(--nb-blue-ink); }
     .kotoba .deck-icon { background: var(--nb-mint); color: var(--nb-mint-ink); }
     .deck-head h2 { margin: 0; }
     .deck-head p {
@@ -893,6 +896,10 @@
         <span class="ds-icon" aria-hidden="true">名</span>
         <span><b>Kata Benda</b><small>#1–96</small></span>
       </button>
+      <button type="button" class="deck-switch-btn" data-panel-tab="sifat" role="tab" aria-selected="false">
+        <span class="ds-icon" aria-hidden="true">形</span>
+        <span><b>Kata Sifat</b><small>#1–71</small></span>
+      </button>
       <button type="button" class="deck-switch-btn" data-panel-tab="kotoba" role="tab" aria-selected="false">
         <span class="ds-icon" aria-hidden="true">語</span>
         <span><b>Kotoba</b><small>109 kata</small></span>
@@ -950,6 +957,32 @@
       <div class="sheets-grid" id="sheets-benda"></div>
       <div class="deck-foot">
         <button type="button" class="reset-btn" id="reset-benda">Reset counter</button>
+      </div>
+    </section>
+
+    <section class="deck-panel sifat" id="panel-sifat" data-deck-panel="sifat" aria-labelledby="title-sifat" hidden>
+      <div class="deck-head">
+        <span class="deck-icon" aria-hidden="true">形</span>
+        <div>
+          <h2 id="title-sifat">Kata Sifat</h2>
+          <p>71 kata &middot; #1–71 &middot; sampai <b>ねむい</b></p>
+        </div>
+      </div>
+      <div class="deck-status">
+        <span class="status-text">Putar semua: putaran bertambah otomatis setelah daftar selesai.</span>
+        <div class="deck-actions">
+          <button type="button" class="topbar-btn" data-topbar-hide title="Sembunyikan bar atas dan tab" aria-label="Sembunyikan bar atas dan tab">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
+            <span>Bar atas</span>
+          </button>
+          <button type="button" class="play-all" data-deck="sifat">&#9654; Putar semua</button>
+          <button type="button" class="finish-btn" id="finish-sifat">+1 Putaran</button>
+          <span class="sheet-tools" id="sheetTools-sifat"></span>
+        </div>
+      </div>
+      <div class="sheets-grid" id="sheets-sifat"></div>
+      <div class="deck-foot">
+        <button type="button" class="reset-btn" id="reset-sifat">Reset counter</button>
       </div>
     </section>
 
@@ -1076,8 +1109,13 @@
           label: 'Kata Benda',
           items: VOCAB_DATA.filter(v => v.category === 'benda' && v.num <= 96).sort((a, b) => a.num - b.num),
         },
+        sifat: {
+          label: 'Kata Sifat',
+          items: VOCAB_DATA.filter(v => v.category === 'sifat').sort((a, b) => a.num - b.num),
+        },
       };
       DECKS.benda.sheets = [DECKS.benda.items];
+      DECKS.sifat.sheets = [DECKS.sifat.items];
 
       if (typeof IMJAPAN_VOCAB !== 'undefined') {
         const kotobaItems = IMJAPAN_VOCAB
@@ -1106,6 +1144,7 @@
         const base = {
           kerja: { count: 0 },
           benda: { count: 0 },
+          sifat: { count: 0 },
         };
         if (DECKS.kotoba) base.kotoba = { count: 0 };
         return base;
@@ -1755,17 +1794,20 @@
       const panels = {
         kerja: document.getElementById('panel-kerja'),
         benda: document.getElementById('panel-benda'),
+        sifat: document.getElementById('panel-sifat'),
         kotoba: document.getElementById('panel-kotoba'),
       };
       const switchBtns = [...document.querySelectorAll('[data-panel-tab]')];
       const requestedDeck = new URLSearchParams(location.search).get('deck');
-      let activeDeck = requestedDeck === 'benda' || (requestedDeck === 'kotoba' && DECKS.kotoba) ? requestedDeck : 'kerja';
+      let activeDeck = requestedDeck && DECKS[requestedDeck] ? requestedDeck : 'kerja';
 
       renderSheets('kerja');
       renderSheets('benda');
+      renderSheets('sifat');
       if (DECKS.kotoba) renderSheets('kotoba');
       updateDeck('kerja');
       updateDeck('benda');
+      updateDeck('sifat');
       if (DECKS.kotoba) updateDeck('kotoba');
 
       function showDeck(key, scroll) {
