@@ -235,4 +235,22 @@
   .app-theme svg { width: 18px !important; height: 18px !important; }
   .pf-theme svg { width: 18px !important; height: 18px !important; }
   .app-top__actions { gap: 8px !important; }
+
+  /* Tombol primer: teks selalu kontras dengan latar aksi di terang maupun gelap. */
+  html body [style*="background-color: var(--nb-blue)"],
+  html body [style*="background: var(--nb-blue)"],
+  html body #btnNavBurger {
+    color: var(--nb-bg) !important;
+  }
+
+  html body .chapter-link.is-active,
+  html body .chapter-link.is-active .chapter-number,
+  html body .chapter-link.is-active .chapter-meta,
+  html body .chapter-link.is-active .chapter-meta small,
+  html body .kana-switch button.is-active,
+  html body .bacaan-tab.active,
+  html body .kanji-levels button.active,
+  html body .note-pop-btn.primary {
+    color: var(--nb-bg) !important;
+  }
 }
