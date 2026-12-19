@@ -1757,12 +1757,10 @@
       triggerHaptic(25);
       if (currentSystem === 'hiragana') {
         currentSystem = 'katakana';
-        systemIconBadge.textContent = 'カ';
         systemToggleLabel.textContent = 'ひらがな Hiragana';
         modalGridTitle.textContent = 'Daftar 71 Katakana';
       } else {
         currentSystem = 'hiragana';
-        systemIconBadge.textContent = 'ひ';
         systemToggleLabel.textContent = 'カタカナ Katakana';
         modalGridTitle.textContent = 'Daftar 71 Hiragana';
       }
@@ -2148,8 +2146,7 @@
         studyFooterEl.classList.remove('hidden');
         kanaFooterNav.style.display = 'none';
         kanjiFooterNav.style.display = 'flex';
-        systemIconBadge.textContent = '漢';
-        masteredSummaryEl.textContent = `${KANJI_ALL.length} kanji · JLPT N5–N3`;
+        masteredSummaryEl.textContent = `${KANJI_ALL.length} kanji · N5–N3`;
         renderKanji();
       } else {
         kanjiView.style.display = 'none';
@@ -2157,7 +2154,6 @@
         testViewEl.style.display = '';
         kanaFooterNav.style.display = '';
         kanjiFooterNav.style.display = 'none';
-        systemIconBadge.textContent = currentSystem === 'hiragana' ? 'ひ' : 'カ';
         saveMastered(true);
         setAppMode(appMode);
       }
