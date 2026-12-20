@@ -645,7 +645,7 @@
           return `
             <tr>
               <td class="num">${v.num}</td>
-              ${imgsOn ? `<td class="thumb-cell"><img class="thumb" src="${esc(v.image)}" alt="" loading="eager"></td>` : ''}
+              ${imgsOn ? `<td class="thumb-cell"><img class="thumb" src="${esc(v.ai_image || v.image)}" alt="" loading="eager"></td>` : ''}
               <td class="kotoba"><span class="kana">${esc(v.kana)}</span>${kanji}</td>
               <td class="arti">${esc(v.indonesian)}</td>
               <td class="gol ${g.cls}">${g.label}</td>
@@ -677,7 +677,7 @@
             <article class="vcard ${g.cls}">
               <div class="vc-head">
                 <span class="vc-no">#${v.num}</span>
-                ${imgsOn ? `<img class="vc-thumb" src="${esc(v.image)}" alt="" loading="eager">` : ''}
+                ${imgsOn ? `<img class="vc-thumb" src="${esc(v.ai_image || v.image)}" alt="" loading="eager">` : ''}
                 <span class="vc-kotoba">${esc(v.kana)}${kanji}</span>
                 <span class="vc-gol ${g.cls}">Gol ${g.label}</span>
               </div>
