@@ -982,13 +982,20 @@
       .deck-actions .topbar-btn,
       .deck-actions .play-all,
       .deck-actions .finish-btn { width: 100%; justify-content: center; }
+      .deck-actions .play-all { order: -1; grid-column: 1 / -1; }
       .deck-actions .sheet-tools {
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         width: 100%;
+        gap: 0;
       }
-      .sheet-tools .sheet-play { justify-content: center; padding: 6px 4px; }
+      .sheet-tools .sheet-play {
+        justify-content: center;
+        padding: 6px 2px;
+        font-size: 10.5px;
+        white-space: nowrap;
+      }
       .sheet th:nth-child(2),
       .sheet td.jp { width: 46%; }
       .sheet table { font-size: 15.5px; }
