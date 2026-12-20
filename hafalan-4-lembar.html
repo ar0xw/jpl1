@@ -892,11 +892,13 @@
       line-height: 1.5;
     }
 
-    .deck-panel {
+    #hafalanMain .deck-panel {
       margin-top: 0;
       padding: 16px;
-      border-left-width: 4px;
+      border: 2px solid var(--nb-border) !important;
     }
+    /* Semua tab memakai tampilan yang sama: cukup Putar semua + +1 Putaran. */
+    #hafalanMain .deck-actions .sheet-tools { display: none !important; }
     .deck-head {
       align-items: center;
       gap: 12px;
