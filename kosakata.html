@@ -568,7 +568,7 @@
       <!-- Sub-Bar Info & Shortcut -->
       <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs mb-3 px-0.5">
         <div class="flex items-center gap-2">
-          <span class="font-mono font-bold whitespace-nowrap" id="cardProgress">Kartu 1 dari 452</span>
+          <span class="font-mono font-bold whitespace-nowrap" id="cardProgress">Kartu 1 dari 893</span>
         </div>
         <div class="flex items-center gap-2.5">
           <button onclick="toggleIllustrationStyle()" id="btnStyleToggle" class="nb-btn px-2.5 py-1 text-xs font-bold flex items-center gap-1 whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Gaya Ilustrasi">
@@ -691,7 +691,7 @@
           <svg class="w-4 h-4 absolute left-3.5 top-3.5" style="color: var(--nb-muted);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </div>
         <div class="text-xs font-mono font-bold" style="color: var(--nb-muted);">
-          Menampilkan <span id="gridResultCount" style="color: var(--nb-accent-text);">452</span> kata
+          Menampilkan <span id="gridResultCount" style="color: var(--nb-accent-text);">893</span> kata
         </div>
       </div>
 
@@ -719,7 +719,7 @@
           </button>
 
           <div id="flipToolbarControls" class="hidden flex-wrap items-center gap-1.5">
-            <span id="flipOpenCount" class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">0 / 452</span>
+            <span id="flipOpenCount" class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">0 / 893</span>
             <button type="button" onclick="revealAllTableRows()" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
               Buka Semua
             </button>
@@ -736,7 +736,7 @@
             <svg class="w-3.5 h-3.5 absolute left-2.5 top-2" style="color: var(--nb-muted);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </div>
           <span class="text-xs font-mono font-bold whitespace-nowrap" style="color: var(--nb-muted);">
-            <span id="tableResultCount" style="color: var(--nb-accent-text);">452</span> kata
+            <span id="tableResultCount" style="color: var(--nb-accent-text);">893</span> kata
           </span>
         </div>
       </div>
@@ -823,7 +823,7 @@
           <input type="radio" name="printScope" id="printScopeAll" value="all" checked>
           <span>
             <b>Semua kosakata</b>
-            <small id="printScopeAllInfo">452 kata · 20 lembar</small>
+            <small id="printScopeAllInfo">893 kata · 39 lembar</small>
           </span>
         </label>
         <label class="print-option">
@@ -1110,7 +1110,7 @@
             Favorit (<span id="favCount">0</span>)
           </button>
           <a href="kosakata.html" class="nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">
-            Lihat Semua (${VOCAB_DATA.length})
+            Lihat Semua (${VOCAB_DATA.filter(item => item.category !== 'pertanian').length})
           </a>
         `;
       }
