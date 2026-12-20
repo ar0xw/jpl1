@@ -122,6 +122,7 @@
   let siteDefaults = new Map(); // key -> original value sebelum overlay
   let editOriginals = new Map(); // key -> nilai saat mode edit dimulai
   let pageHiddenEls = new Map();
+  let pageUnlinkedEls = new Map();
   let pageLayoutBaseline = '';
   let pageMoveLog = [];
   let pageOriginalPositions = new Map();
@@ -374,6 +375,7 @@
       elements,
       parents: [...parentOrders.entries()],
       moves: collectPageLayout().moves.slice(),
+      unlinked: collectPageLayout().unlinked.slice(),
       navTexts: navElements().map((el) => [el, el.textContent]),
       navLayout: collectNavLayout(),
     };
@@ -423,6 +425,7 @@
       });
 
       pageMoveLog = state.moves.slice();
+      applyPageUnlinked(state.unlinked || []);
       state.navTexts.forEach(([el, text]) => {
         if (el && el.isConnected) el.textContent = text;
       });
@@ -623,9 +626,10 @@
         raw = null;
       }
     }
-    const out = { hidden: [], moves: [] };
+    const out = { hidden: [], moves: [], unlinked: [] };
     if (!raw || typeof raw !== 'object') return out;
     if (Array.isArray(raw.hidden)) out.hidden = raw.hidden.map(String).filter(Boolean);
+    if (Array.isArray(raw.unlinked)) out.unlinked = raw.unlinked.map(String).filter(Boolean);
     if (Array.isArray(raw.moves)) {
       out.moves = raw.moves
         .filter((move) => move && typeof move === 'object' && move.key)
@@ -636,7 +640,7 @@
 
   function pageLayoutFromOverrides(map) {
     const entry = map && map['__layout'];
-    return entry ? normalizePageLayout(entry.value) : { hidden: [], moves: [] };
+    return entry ? normalizePageLayout(entry.value) : { hidden: [], moves: [], unlinked: [] };
   }
 
   function collectPageLayout() {
@@ -645,7 +649,12 @@
       const key = el.dataset.leKey;
       if (key && !hidden.includes(key)) hidden.push(key);
     });
-    return { hidden, moves: pageMoveLog.slice() };
+    const unlinked = [];
+    document.querySelectorAll('[data-le-unlinked="1"]').forEach((el) => {
+      const key = el.dataset.leLinkKey;
+      if (key && !unlinked.includes(key)) unlinked.push(key);
+    });
+    return { hidden, moves: pageMoveLog.slice(), unlinked };
   }
 
   function hiddenLabel(el) {
@@ -757,6 +766,29 @@
     });
   }
 
+  function clearPageUnlinked() {
+    pageUnlinkedEls.forEach((original, el) => {
+      if (!el || !el.isConnected) return;
+      if (original.href == null) el.removeAttribute('href');
+      else el.setAttribute('href', original.href);
+      delete el.dataset.leUnlinked;
+      delete el.dataset.leLinkKey;
+    });
+    pageUnlinkedEls.clear();
+  }
+
+  function applyPageUnlinked(keys) {
+    clearPageUnlinked();
+    (keys || []).forEach((key) => {
+      const el = resolveMoveKey(key);
+      if (!el || !el.hasAttribute('href')) return;
+      pageUnlinkedEls.set(el, { href: el.getAttribute('href') });
+      el.removeAttribute('href');
+      el.dataset.leUnlinked = '1';
+      el.dataset.leLinkKey = key;
+    });
+  }
+
   function moveKey(el) {
     if (el && el.dataset && el.dataset.leBlock) return `block:${el.dataset.leBlock}`;
     return el ? cssPath(el) : '';
@@ -782,6 +814,7 @@
       el.dataset.leKey = key;
     });
     applyPageMoves(layout && layout.moves);
+    applyPageUnlinked(layout && layout.unlinked);
     if (!editing) pageMoveLog = ((layout && layout.moves) || []).slice();
     updatePageRestoreButton();
   }
@@ -1944,6 +1977,11 @@
       background: #fff; color: #b91c1c; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer;
     }
     .le-delete-el[hidden] { display: none; }
+    .le-link-toggle {
+      justify-self: start; padding: 5px 8px; border: 1.5px solid #2563eb; border-radius: 5px;
+      background: #fff; color: #1d4ed8; font: 700 10.5px/1 'Archivo', sans-serif; cursor: pointer;
+    }
+    .le-link-toggle[hidden] { display: none; }
     .le-editing [data-nav-item].le-nav-movable,
     .le-editing [data-nav-group] > button.le-nav-movable { position: relative !important; padding-right: 48px !important; }
     .le-editing [data-nav-group] > button.le-nav-movable { padding-right: 52px !important; }
@@ -2333,7 +2371,7 @@
     }
     .le-selected .le-tag { background: #014A7C; border-radius: 4px; }
     .le-selected code { color: #4A5B6E; }
-    .le-reset-menu, .le-restore-menu, .le-restore-page, .le-delete-el {
+    .le-reset-menu, .le-restore-menu, .le-restore-page, .le-delete-el, .le-link-toggle {
       border-radius: 8px;
       border: 1px solid #D6DEE8;
       background: #fff;
@@ -2344,7 +2382,7 @@
       padding: 6px 9px;
     }
     .le-reset-menu, .le-delete-el { color: #B42318; border-color: #F2C4C0; }
-    .le-restore-menu, .le-restore-page { color: #014A7C; border-color: #C9DCF0; }
+    .le-restore-menu, .le-restore-page, .le-link-toggle { color: #014A7C; border-color: #C9DCF0; }
     .le-quick { gap: 6px; }
     .le-quick button, .le-row button, .le-style-noborder {
       border: 1px solid #D6DEE8;
@@ -2495,7 +2533,7 @@
         <button type="button" class="le-x" data-le="close" aria-label="Tutup panel dan batalkan perubahan" title="Tutup panel dan batalkan perubahan">&times;</button>
       </div>
       <div class="le-body">
-        <p class="le-hint">Klik teks atau gambar untuk mengubah. Shift/Ctrl+klik untuk pilih beberapa. Ukuran huruf dan warna ikut ke HP; lebar, padding, dan posisi tetap per layar.</p>
+        <p class="le-hint">Klik teks, gambar, atau ikon untuk mengubah. Seret ⠿ untuk mengubah urutan; sembunyikan ikon agar sisanya mengisi ruang. Shift/Ctrl+klik untuk pilih beberapa. Ukuran huruf dan warna ikut ke HP; lebar, padding, dan posisi tetap per layar.</p>
         <div class="le-measure-row">
           <button type="button" class="le-measure-btn" aria-pressed="true">Panduan jarak</button>
           <span class="le-measure-read" aria-live="polite"><span class="le-mr-left">kiri —</span> · <span class="le-mr-right">kanan —</span></span>
@@ -2520,6 +2558,7 @@
           <button type="button" data-quick="noline" class="le-quick-line" title="Hapus garis pada elemen ini" hidden>Hapus garis samar</button>
         </div>
         <button type="button" class="le-delete-el" hidden>Hapus elemen ini</button>
+        <button type="button" class="le-link-toggle" hidden>Hapus fungsi link</button>
         <div class="le-style-tools" hidden>
           <div class="le-style-row">
             <label>Warna teks <input type="color" class="le-style-color" /></label>
@@ -2742,6 +2781,7 @@
       mSelRT: measureEl.querySelector('[data-m="sel-rt"]'),
       mSelW: measureEl.querySelector('[data-m="sel-w"]'),
       deleteEl: panel.querySelector('.le-delete-el'),
+      linkToggle: panel.querySelector('.le-link-toggle'),
       ctx: ctxEl,
     };
 
@@ -2781,6 +2821,7 @@
     emptyEl.querySelector('.le-empty-show').addEventListener('click', restorePageHidden);
     emptyEl.querySelector('.le-empty-close').addEventListener('click', () => { emptyEl.hidden = true; });
     ui.deleteEl.addEventListener('click', deleteSelectedElement);
+    ui.linkToggle.addEventListener('click', toggleSelectedLink);
     ui.quick.querySelectorAll('[data-quick]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (!selectedEl) return;
@@ -2812,10 +2853,9 @@
 
     document.addEventListener('contextmenu', (event) => {
       if (!editing) return;
-      if (event.target.closest('.le-panel,.le-fab,.le-float,.le-ctx,.le-toast,.le-empty,.le-hidden-box,[data-le-ui]')) return;
-      const target = event.target instanceof Element ? event.target : null;
-      const el = target ? target.closest('[data-le-kind]') || (!isSkippedEl(target) ? target : null) : null;
-      if (!el) return;
+      const target = resolveSelectableTarget(event.target);
+      if (!target) return;
+      const el = target.closest('[data-le-kind]') || target;
       event.preventDefault();
       selectElement(el);
       openContextMenu(event.clientX, event.clientY, el);
@@ -2942,6 +2982,18 @@
     // (mis. panel kontrol cetak di print-kana).
     if (el.closest('[data-le-editable]')) return false;
     return Boolean(el.closest(SKIP_SELECTOR));
+  }
+
+  // Ikon SVG tidak bisa dipilih langsung, jadi klik pada ikon memilih
+  // tombol atau tautan pemiliknya agar bisa digeser atau dihapus.
+  function resolveSelectableTarget(rawTarget) {
+    if (!(rawTarget instanceof Element)) return null;
+    if (rawTarget.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast, .le-nav-tools, .le-empty, .le-hidden-box, [data-le-ui]')) return null;
+    if (rawTarget.closest('svg')) {
+      const host = rawTarget.closest('a, button, [role="button"]');
+      if (host && !isSkippedEl(host)) return host;
+    }
+    return rawTarget;
   }
 
   // Teks terkunci (dirender skrip), tapi elemennya masih boleh diatur gayanya.
@@ -3992,11 +4044,12 @@
     'click',
     (event) => {
       if (!editing) return;
-      const target = event.target instanceof Element ? event.target : null;
-      if (!target) return;
-      if (target.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast, .le-nav-tools, .le-empty, .le-hidden-box, [data-le-ui]')) return;
+      const rawTarget = event.target instanceof Element ? event.target : null;
+      if (!rawTarget) return;
+      if (rawTarget.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast, .le-nav-tools, .le-empty, .le-hidden-box, [data-le-ui]')) return;
       // Menu dan akordeon navigasi tetap bisa dibuka/ditutup saat mode edit.
-      if (target.closest('#btnNavBurger, #navBurgerPanel button')) return;
+      if (rawTarget.closest('#btnNavBurger, #navBurgerPanel button')) return;
+      const target = resolveSelectableTarget(rawTarget) || rawTarget;
       // Mode edit: klik memilih elemen, bukan menjalankan kontrol halaman
       // (tab deck, tombol audio, link).
       if (target.closest('a, button, input, select, textarea, label, summary, [onclick], [role="button"]')) {
