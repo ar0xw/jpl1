@@ -727,7 +727,7 @@
             <span class="fc-no">#${String(v.num).padStart(3, '0')}</span>
             <span class="fc-badge">${esc(badge.text)}</span>
           </div>
-          <div class="fc-media">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</div>
+          <div class="fc-media">${v.ai_image || v.image ? `<img src="${esc(v.ai_image || v.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</div>
           <div class="fc-jp">
             <span class="fc-kana ${kanaClass(v.kana + suffix)}">${esc(v.kana)}${esc(suffix)}</span>
           </div>
