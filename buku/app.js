@@ -51,6 +51,10 @@
     }[char]));
 
   const chapterById = (id) => book.chapters.find((chapter) => chapter.id === id);
+  const chapterLabel = (chapter) => {
+    if (!chapter) return "";
+    return String(chapter.label || "").startsWith("第") ? `BAB ${chapter.id}` : (chapter.label || `BAB ${chapter.id}`);
+  };
   const pad = (number) => String(number).padStart(2, "0");
   const sourcePath = (page) => `assets/pages/page-${pad(page)}.jpg`;
 
@@ -110,7 +114,7 @@
     const rows = block.rows || [];
     if (!rows.length) return "";
 
-    const headerWords = /BENTUK|Barang|Orang|Kendaraan|Minuman|Binatang|Buku|Sepatu|Hari|Minggu|Bulan|Tahun|POSITIF|NEGATIF|Tinggi|Rendah|ふつう|ていねい|けいようし/i;
+    const headerWords = /BENTUK|Barang|Orang|Kendaraan|Minuman|Binatang|Buku|Sepatu|Hari|Minggu|Bulan|Tahun|POSITIF|NEGATIF|Tinggi|Rendah|ふつう|ていねい|けいようし|Angka|Keterangan|Setiap|Jam|Menit|Durasi|Tanggal|Cara baca|Jepang|Romaji/i;
     const first = rows[0];
     const isHeader =
       first.some((cell) => headerWords.test(cell || "")) ||
@@ -260,7 +264,7 @@
 
     els.chapter.innerHTML = `
       <header class="chapter-header">
-        <div class="chapter-kicker">BAB ${chapter.id} · ${chapter.blocks.length} bagian</div>
+        <div class="chapter-kicker">${escapeHtml(chapterLabel(chapter))} · ${chapter.blocks.length} bagian</div>
         <h1 class="chapter-title-jp">${escapeHtml(title)}${kana ? `<span class="kana">${escapeHtml(kana)}</span>` : ""}</h1>
         ${romaji ? `<p class="chapter-title-romaji romaji">${escapeHtml(romaji)}</p>` : ""}
         <div class="source-pages">${sourcePages}</div>
@@ -306,11 +310,11 @@
     els.chapterNav.innerHTML = `
       <button type="button" data-go="${previous ? previous.id : ""}" ${previous ? "" : "disabled"}>
         <span>← Sebelumnya</span>
-        <strong>${previous ? `BAB ${previous.id} · ${escapeHtml(previous.title || "ぶんけい")}` : "Awal"}</strong>
+        <strong>${previous ? `${escapeHtml(chapterLabel(previous))} · ${escapeHtml(previous.title || "ぶんけい")}` : "Awal"}</strong>
       </button>
       <button type="button" data-go="${next ? next.id : ""}" ${next ? "" : "disabled"}>
         <span>Berikutnya →</span>
-        <strong>${next ? `BAB ${next.id} · ${escapeHtml(next.title || "ぶんけい")}` : "Akhir"}</strong>
+        <strong>${next ? `${escapeHtml(chapterLabel(next))} · ${escapeHtml(next.title || "ぶんけい")}` : "Akhir"}</strong>
       </button>
     `;
     els.chapterNav.querySelectorAll("button[data-go]").forEach((button) => {
@@ -327,7 +331,7 @@
         (chapter) => `<button class="chapter-link" type="button" data-chapter="${chapter.id}">
           <span class="chapter-number">${chapter.id}</span>
           <span class="chapter-meta">
-            <strong>${escapeHtml(chapter.label.startsWith("第") ? `BAB ${chapter.id}` : chapter.label)}</strong>
+            <strong>${escapeHtml(chapterLabel(chapter))}</strong>
             <small>${escapeHtml(chapter.title || "ぶんけい")}</small>
           </span>
         </button>`
@@ -403,7 +407,7 @@
       <div class="result-list">${results
         .map(
           (result) => `<button class="result-item" type="button" data-chapter="${result.chapter.id}" data-block="${result.index}">
-            <small>BAB ${result.chapter.id} · ${escapeHtml(result.chapter.title || "ぶんけい")}</small>
+            <small>${escapeHtml(chapterLabel(result.chapter))} · ${escapeHtml(result.chapter.title || "ぶんけい")}</small>
             <strong>${escapeHtml(result.text).slice(0, 220)}</strong>
             ${result.block.romaji ? `<em>${escapeHtml(result.block.romaji).slice(0, 220)}</em>` : ""}
           </button>`
