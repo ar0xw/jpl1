@@ -1222,7 +1222,7 @@ const VOCAB_DATA = [
     "example_id": "Bangun jam 6 pagi",
     "image": "assets/images/kerja/1.webp",
     "classic_image": "assets/images_classic/kerja/1.webp",
-    "ai_image": "assets/images/kerja/1.webp"
+    "ai_image": "assets/images_ai/kerja/1.webp"
   },
   {
     "id": "kerja_2",
@@ -1239,7 +1239,7 @@ const VOCAB_DATA = [
     "example_id": "Tidur jam 11 malam",
     "image": "assets/images/kerja/2.webp",
     "classic_image": "assets/images_classic/kerja/2.webp",
-    "ai_image": "assets/images/kerja/2.webp"
+    "ai_image": "assets/images_ai/kerja/2.webp"
   },
   {
     "id": "kerja_3",
@@ -1256,7 +1256,7 @@ const VOCAB_DATA = [
     "example_id": "Bekerja di perusahaan",
     "image": "assets/images/kerja/3.webp",
     "classic_image": "assets/images_classic/kerja/3.webp",
-    "ai_image": "assets/images/kerja/3.webp"
+    "ai_image": "assets/images_ai/kerja/3.webp"
   },
   {
     "id": "kerja_4",
@@ -1273,7 +1273,7 @@ const VOCAB_DATA = [
     "example_id": "Istirahat sebentar",
     "image": "assets/images/kerja/4.webp",
     "classic_image": "assets/images_classic/kerja/4.webp",
-    "ai_image": "assets/images/kerja/4.webp"
+    "ai_image": "assets/images_ai/kerja/4.webp"
   },
   {
     "id": "kerja_5",
@@ -1290,7 +1290,7 @@ const VOCAB_DATA = [
     "example_id": "Belajar bahasa Jepang",
     "image": "assets/images/kerja/5.webp",
     "classic_image": "assets/images_classic/kerja/5.webp",
-    "ai_image": "assets/images/kerja/5.webp"
+    "ai_image": "assets/images_ai/kerja/5.webp"
   },
   {
     "id": "kerja_6",
@@ -1307,7 +1307,7 @@ const VOCAB_DATA = [
     "example_id": "Pergi ke Tokyo",
     "image": "assets/images/kerja/6.webp",
     "classic_image": "assets/images_classic/kerja/6.webp",
-    "ai_image": "assets/images/kerja/6.webp"
+    "ai_image": "assets/images_ai/kerja/6.webp"
   },
   {
     "id": "kerja_7",
@@ -1324,7 +1324,7 @@ const VOCAB_DATA = [
     "example_id": "Datang ke Jepang",
     "image": "assets/images/kerja/7.webp",
     "classic_image": "assets/images_classic/kerja/7.webp",
-    "ai_image": "assets/images/kerja/7.webp"
+    "ai_image": "assets/images_ai/kerja/7.webp"
   },
   {
     "id": "kerja_8",
@@ -1341,7 +1341,7 @@ const VOCAB_DATA = [
     "example_id": "Pulang ke rumah",
     "image": "assets/images/kerja/8.webp",
     "classic_image": "assets/images_classic/kerja/8.webp",
-    "ai_image": "assets/images/kerja/8.webp"
+    "ai_image": "assets/images_ai/kerja/8.webp"
   },
   {
     "id": "kerja_9",
@@ -1375,7 +1375,7 @@ const VOCAB_DATA = [
     "example_id": "Minum air",
     "image": "assets/images/kerja/10.webp",
     "classic_image": "assets/images_classic/kerja/10.webp",
-    "ai_image": "assets/images/kerja/10.webp"
+    "ai_image": "assets/images_ai/kerja/10.webp"
   },
   {
     "id": "kerja_11",
@@ -1392,7 +1392,7 @@ const VOCAB_DATA = [
     "example_id": "Merokok",
     "image": "assets/images/kerja/11.webp",
     "classic_image": "assets/images_classic/kerja/11.webp",
-    "ai_image": "assets/images/kerja/11.webp"
+    "ai_image": "assets/images_ai/kerja/11.webp"
   },
   {
     "id": "kerja_12",
@@ -1409,7 +1409,7 @@ const VOCAB_DATA = [
     "example_id": "Membaca buku",
     "image": "assets/images/kerja/12.webp",
     "classic_image": "assets/images_classic/kerja/12.webp",
-    "ai_image": "assets/images/kerja/12.webp"
+    "ai_image": "assets/images_ai/kerja/12.webp"
   },
   {
     "id": "kerja_13",
@@ -1426,7 +1426,7 @@ const VOCAB_DATA = [
     "example_id": "Menonton TV",
     "image": "assets/images/kerja/13.webp",
     "classic_image": "assets/images_classic/kerja/13.webp",
-    "ai_image": "assets/images/kerja/13.webp"
+    "ai_image": "assets/images_ai/kerja/13.webp"
   },
   {
     "id": "kerja_14",
@@ -1443,7 +1443,7 @@ const VOCAB_DATA = [
     "example_id": "Mendengarkan radio",
     "image": "assets/images/kerja/14.webp",
     "classic_image": "assets/images_classic/kerja/14.webp",
-    "ai_image": "assets/images/kerja/14.webp"
+    "ai_image": "assets/images_ai/kerja/14.webp"
   },
   {
     "id": "kerja_15",
@@ -1460,7 +1460,7 @@ const VOCAB_DATA = [
     "example_id": "Menulis surat",
     "image": "assets/images/kerja/15.webp",
     "classic_image": "assets/images_classic/kerja/15.webp",
-    "ai_image": "assets/images/kerja/15.webp"
+    "ai_image": "assets/images_ai/kerja/15.webp"
   },
   {
     "id": "kerja_16",
@@ -1477,7 +1477,7 @@ const VOCAB_DATA = [
     "example_id": "Membeli roti",
     "image": "assets/images/kerja/16.webp",
     "classic_image": "assets/images_classic/kerja/16.webp",
-    "ai_image": "assets/images/kerja/16.webp"
+    "ai_image": "assets/images_ai/kerja/16.webp"
   },
   {
     "id": "kerja_17",
@@ -1494,7 +1494,7 @@ const VOCAB_DATA = [
     "example_id": "Mengambil foto",
     "image": "assets/images/kerja/17.webp",
     "classic_image": "assets/images_classic/kerja/17.webp",
-    "ai_image": "assets/images/kerja/17.webp"
+    "ai_image": "assets/images_ai/kerja/17.webp"
   },
   {
     "id": "kerja_18",
@@ -1511,7 +1511,7 @@ const VOCAB_DATA = [
     "example_id": "Praktek di pabrik",
     "image": "assets/images/kerja/18.webp",
     "classic_image": "assets/images_classic/kerja/18.webp",
-    "ai_image": "assets/images/kerja/18.webp"
+    "ai_image": "assets/images_ai/kerja/18.webp"
   },
   {
     "id": "kerja_19",
@@ -1528,7 +1528,7 @@ const VOCAB_DATA = [
     "example_id": "Bermain pingpong dengan teman",
     "image": "assets/images/kerja/19.webp",
     "classic_image": "assets/images_classic/kerja/19.webp",
-    "ai_image": "assets/images/kerja/19.webp"
+    "ai_image": "assets/images_ai/kerja/19.webp"
   },
   {
     "id": "kerja_20",
@@ -1545,7 +1545,7 @@ const VOCAB_DATA = [
     "example_id": "Memulai pelajaran",
     "image": "assets/images/kerja/20.webp",
     "classic_image": "assets/images_classic/kerja/20.webp",
-    "ai_image": "assets/images/kerja/20.webp"
+    "ai_image": "assets/images_ai/kerja/20.webp"
   },
   {
     "id": "kerja_21",
@@ -1562,7 +1562,7 @@ const VOCAB_DATA = [
     "example_id": "Pekerjaan selesai",
     "image": "assets/images/kerja/21.webp",
     "classic_image": "assets/images_classic/kerja/21.webp",
-    "ai_image": "assets/images/kerja/21.webp"
+    "ai_image": "assets/images_ai/kerja/21.webp"
   },
   {
     "id": "kerja_22",
@@ -1579,7 +1579,7 @@ const VOCAB_DATA = [
     "example_id": "Memerlukan waktu",
     "image": "assets/images/kerja/22.webp",
     "classic_image": "assets/images_classic/kerja/22.webp",
-    "ai_image": "assets/images/kerja/22.webp"
+    "ai_image": "assets/images_ai/kerja/22.webp"
   },
   {
     "id": "kerja_23",
@@ -1596,7 +1596,7 @@ const VOCAB_DATA = [
     "example_id": "Memotong apel",
     "image": "assets/images/kerja/23.webp",
     "classic_image": "assets/images_classic/kerja/23.webp",
-    "ai_image": "assets/images/kerja/23.webp"
+    "ai_image": "assets/images_ai/kerja/23.webp"
   },
   {
     "id": "kerja_24",
@@ -1613,7 +1613,7 @@ const VOCAB_DATA = [
     "example_id": "Memperbaiki mobil",
     "image": "assets/images/kerja/24.webp",
     "classic_image": "assets/images_classic/kerja/24.webp",
-    "ai_image": "assets/images/kerja/24.webp"
+    "ai_image": "assets/images_ai/kerja/24.webp"
   },
   {
     "id": "kerja_25",
@@ -1630,7 +1630,7 @@ const VOCAB_DATA = [
     "example_id": "Memberi hadiah",
     "image": "assets/images/kerja/25.webp",
     "classic_image": "assets/images_classic/kerja/25.webp",
-    "ai_image": "assets/images/kerja/25.webp"
+    "ai_image": "assets/images_ai/kerja/25.webp"
   },
   {
     "id": "kerja_26",
@@ -1647,7 +1647,7 @@ const VOCAB_DATA = [
     "example_id": "Menerima hadiah",
     "image": "assets/images/kerja/26.webp",
     "classic_image": "assets/images_classic/kerja/26.webp",
-    "ai_image": "assets/images/kerja/26.webp"
+    "ai_image": "assets/images_ai/kerja/26.webp"
   },
   {
     "id": "kerja_27",
@@ -1664,7 +1664,7 @@ const VOCAB_DATA = [
     "example_id": "Meminjamkan buku",
     "image": "assets/images/kerja/27.webp",
     "classic_image": "assets/images_classic/kerja/27.webp",
-    "ai_image": "assets/images/kerja/27.webp"
+    "ai_image": "assets/images_ai/kerja/27.webp"
   },
   {
     "id": "kerja_28",
@@ -1681,7 +1681,7 @@ const VOCAB_DATA = [
     "example_id": "Meminjam buku",
     "image": "assets/images/kerja/28.webp",
     "classic_image": "assets/images_classic/kerja/28.webp",
-    "ai_image": "assets/images/kerja/28.webp"
+    "ai_image": "assets/images_ai/kerja/28.webp"
   },
   {
     "id": "kerja_29",
@@ -1698,7 +1698,7 @@ const VOCAB_DATA = [
     "example_id": "Mengajar bahasa Inggris",
     "image": "assets/images/kerja/29.webp",
     "classic_image": "assets/images_classic/kerja/29.webp",
-    "ai_image": "assets/images/kerja/29.webp"
+    "ai_image": "assets/images_ai/kerja/29.webp"
   },
   {
     "id": "kerja_30",
@@ -1715,7 +1715,7 @@ const VOCAB_DATA = [
     "example_id": "Belajar bahasa Jepang",
     "image": "assets/images/kerja/30.webp",
     "classic_image": "assets/images_classic/kerja/30.webp",
-    "ai_image": "assets/images/kerja/30.webp"
+    "ai_image": "assets/images_ai/kerja/30.webp"
   },
   {
     "id": "kerja_31",
@@ -1732,7 +1732,7 @@ const VOCAB_DATA = [
     "example_id": "Mengirim barang/paket",
     "image": "assets/images/kerja/31.webp",
     "classic_image": "assets/images_classic/kerja/31.webp",
-    "ai_image": "assets/images/kerja/31.webp"
+    "ai_image": "assets/images_ai/kerja/31.webp"
   },
   {
     "id": "kerja_32",
@@ -1749,7 +1749,7 @@ const VOCAB_DATA = [
     "example_id": "Tiba di stasiun",
     "image": "assets/images/kerja/32.webp",
     "classic_image": "assets/images_classic/kerja/32.webp",
-    "ai_image": "assets/images/kerja/32.webp"
+    "ai_image": "assets/images_ai/kerja/32.webp"
   },
   {
     "id": "kerja_33",
@@ -1766,7 +1766,7 @@ const VOCAB_DATA = [
     "example_id": "Menelepon",
     "image": "assets/images/kerja/33.webp",
     "classic_image": "assets/images_classic/kerja/33.webp",
-    "ai_image": "assets/images/kerja/33.webp"
+    "ai_image": "assets/images_ai/kerja/33.webp"
   },
   {
     "id": "kerja_34",
@@ -1783,7 +1783,7 @@ const VOCAB_DATA = [
     "example_id": "Bertemu teman",
     "image": "assets/images/kerja/34.webp",
     "classic_image": "assets/images_classic/kerja/34.webp",
-    "ai_image": "assets/images/kerja/34.webp"
+    "ai_image": "assets/images_ai/kerja/34.webp"
   },
   {
     "id": "kerja_35",
@@ -1800,7 +1800,7 @@ const VOCAB_DATA = [
     "example_id": "Punya/ada mobil",
     "image": "assets/images/kerja/35.webp",
     "classic_image": "assets/images_classic/kerja/35.webp",
-    "ai_image": "assets/images/kerja/35.webp"
+    "ai_image": "assets/images_ai/kerja/35.webp"
   },
   {
     "id": "kerja_36",
@@ -1817,7 +1817,7 @@ const VOCAB_DATA = [
     "example_id": "Mengerti bahasa Jepang",
     "image": "assets/images/kerja/36.webp",
     "classic_image": "assets/images_classic/kerja/36.webp",
-    "ai_image": "assets/images/kerja/36.webp"
+    "ai_image": "assets/images_ai/kerja/36.webp"
   },
   {
     "id": "kerja_37",
@@ -1834,7 +1834,7 @@ const VOCAB_DATA = [
     "example_id": "Ada anak kecil",
     "image": "assets/images/kerja/37.webp",
     "classic_image": "assets/images_classic/kerja/37.webp",
-    "ai_image": "assets/images/kerja/37.webp"
+    "ai_image": "assets/images_ai/kerja/37.webp"
   },
   {
     "id": "kerja_38",
@@ -1851,7 +1851,7 @@ const VOCAB_DATA = [
     "example_id": "Ada buku di atas meja",
     "image": "assets/images/kerja/38.webp",
     "classic_image": "assets/images_classic/kerja/38.webp",
-    "ai_image": "assets/images/kerja/38.webp"
+    "ai_image": "assets/images_ai/kerja/38.webp"
   },
   {
     "id": "kerja_39",
@@ -1868,7 +1868,7 @@ const VOCAB_DATA = [
     "example_id": "Berada di Jepang",
     "image": "assets/images/kerja/39.webp",
     "classic_image": "assets/images_classic/kerja/39.webp",
-    "ai_image": "assets/images/kerja/39.webp"
+    "ai_image": "assets/images_ai/kerja/39.webp"
   },
   {
     "id": "kerja_40",
@@ -1885,7 +1885,7 @@ const VOCAB_DATA = [
     "example_id": "Mencuci pakaian",
     "image": "assets/images/kerja/40.webp",
     "classic_image": "assets/images_classic/kerja/40.webp",
-    "ai_image": "assets/images/kerja/40.webp"
+    "ai_image": "assets/images_ai/kerja/40.webp"
   },
   {
     "id": "kerja_41",
@@ -1902,7 +1902,7 @@ const VOCAB_DATA = [
     "example_id": "Membersihkan kamar",
     "image": "assets/images/kerja/41.webp",
     "classic_image": "assets/images_classic/kerja/41.webp",
-    "ai_image": "assets/images/kerja/41.webp"
+    "ai_image": "assets/images_ai/kerja/41.webp"
   },
   {
     "id": "kerja_42",
@@ -1919,7 +1919,7 @@ const VOCAB_DATA = [
     "example_id": "Membuat masakan",
     "image": "assets/images/kerja/42.webp",
     "classic_image": "assets/images_classic/kerja/42.webp",
-    "ai_image": "assets/images/kerja/42.webp"
+    "ai_image": "assets/images_ai/kerja/42.webp"
   },
   {
     "id": "kerja_43",
@@ -1936,7 +1936,7 @@ const VOCAB_DATA = [
     "example_id": "Mengirimkan surat",
     "image": "assets/images/kerja/43.webp",
     "classic_image": "assets/images_classic/kerja/43.webp",
-    "ai_image": "assets/images/kerja/43.webp"
+    "ai_image": "assets/images_ai/kerja/43.webp"
   },
   {
     "id": "kerja_44",
@@ -1953,7 +1953,7 @@ const VOCAB_DATA = [
     "example_id": "Menukar uang",
     "image": "assets/images/kerja/44.webp",
     "classic_image": "assets/images_classic/kerja/44.webp",
-    "ai_image": "assets/images/kerja/44.webp"
+    "ai_image": "assets/images_ai/kerja/44.webp"
   },
   {
     "id": "kerja_45",
@@ -1970,7 +1970,7 @@ const VOCAB_DATA = [
     "example_id": "Bermain di taman",
     "image": "assets/images/kerja/45.webp",
     "classic_image": "assets/images_classic/kerja/45.webp",
-    "ai_image": "assets/images/kerja/45.webp"
+    "ai_image": "assets/images_ai/kerja/45.webp"
   },
   {
     "id": "kerja_46",
@@ -1987,7 +1987,7 @@ const VOCAB_DATA = [
     "example_id": "Jalan-jalan di taman",
     "image": "assets/images/kerja/46.webp",
     "classic_image": "assets/images_classic/kerja/46.webp",
-    "ai_image": "assets/images/kerja/46.webp"
+    "ai_image": "assets/images_ai/kerja/46.webp"
   },
   {
     "id": "kerja_47",
@@ -2004,7 +2004,7 @@ const VOCAB_DATA = [
     "example_id": "Berbelanja di toserba",
     "image": "assets/images/kerja/47.webp",
     "classic_image": "assets/images_classic/kerja/47.webp",
-    "ai_image": "assets/images/kerja/47.webp"
+    "ai_image": "assets/images_ai/kerja/47.webp"
   },
   {
     "id": "kerja_48",
@@ -2021,7 +2021,7 @@ const VOCAB_DATA = [
     "example_id": "Berwisata melihat Kyoto",
     "image": "assets/images/kerja/48.webp",
     "classic_image": "assets/images_classic/kerja/48.webp",
-    "ai_image": "assets/images/kerja/48.webp"
+    "ai_image": "assets/images_ai/kerja/48.webp"
   },
   {
     "id": "kerja_49",
@@ -2038,7 +2038,7 @@ const VOCAB_DATA = [
     "example_id": "Kunjungan studi di pabrik",
     "image": "assets/images/kerja/49.webp",
     "classic_image": "assets/images_classic/kerja/49.webp",
-    "ai_image": "assets/images/kerja/49.webp"
+    "ai_image": "assets/images_ai/kerja/49.webp"
   },
   {
     "id": "kerja_50",
@@ -2055,7 +2055,7 @@ const VOCAB_DATA = [
     "example_id": "Menikah dengannya",
     "image": "assets/images/kerja/50.webp",
     "classic_image": "assets/images_classic/kerja/50.webp",
-    "ai_image": "assets/images/kerja/50.webp"
+    "ai_image": "assets/images_ai/kerja/50.webp"
   },
   {
     "id": "kerja_51",
@@ -2072,7 +2072,7 @@ const VOCAB_DATA = [
     "example_id": "Masuk ke kamar",
     "image": "assets/images/kerja/51.webp",
     "classic_image": "assets/images_classic/kerja/51.webp",
-    "ai_image": "assets/images/kerja/51.webp"
+    "ai_image": "assets/images_ai/kerja/51.webp"
   },
   {
     "id": "kerja_52",
@@ -2089,7 +2089,7 @@ const VOCAB_DATA = [
     "example_id": "Keluar dari kamar",
     "image": "assets/images/kerja/52.webp",
     "classic_image": "assets/images_classic/kerja/52.webp",
-    "ai_image": "assets/images/kerja/52.webp"
+    "ai_image": "assets/images_ai/kerja/52.webp"
   },
   {
     "id": "kerja_53",
@@ -2106,7 +2106,7 @@ const VOCAB_DATA = [
     "example_id": "Berbicara dalam bahasa Jepang",
     "image": "assets/images/kerja/53.webp",
     "classic_image": "assets/images_classic/kerja/53.webp",
-    "ai_image": "assets/images/kerja/53.webp"
+    "ai_image": "assets/images_ai/kerja/53.webp"
   },
   {
     "id": "kerja_54",
@@ -2123,7 +2123,7 @@ const VOCAB_DATA = [
     "example_id": "Mengatakan 'terima kasih'",
     "image": "assets/images/kerja/54.webp",
     "classic_image": "assets/images_classic/kerja/54.webp",
-    "ai_image": "assets/images/kerja/54.webp"
+    "ai_image": "assets/images_ai/kerja/54.webp"
   },
   {
     "id": "kerja_55",
@@ -2140,7 +2140,7 @@ const VOCAB_DATA = [
     "example_id": "Menunggu bus",
     "image": "assets/images/kerja/55.webp",
     "classic_image": "assets/images_classic/kerja/55.webp",
-    "ai_image": "assets/images/kerja/55.webp"
+    "ai_image": "assets/images_ai/kerja/55.webp"
   },
   {
     "id": "kerja_56",
@@ -2157,7 +2157,7 @@ const VOCAB_DATA = [
     "example_id": "Pergi bergegas",
     "image": "assets/images/kerja/56.webp",
     "classic_image": "assets/images_classic/kerja/56.webp",
-    "ai_image": "assets/images/kerja/56.webp"
+    "ai_image": "assets/images_ai/kerja/56.webp"
   },
   {
     "id": "kerja_57",
@@ -2174,7 +2174,7 @@ const VOCAB_DATA = [
     "example_id": "Memanggil taksi",
     "image": "assets/images/kerja/57.webp",
     "classic_image": "assets/images_classic/kerja/57.webp",
-    "ai_image": "assets/images/kerja/57.webp"
+    "ai_image": "assets/images_ai/kerja/57.webp"
   },
   {
     "id": "kerja_58",
@@ -2191,7 +2191,7 @@ const VOCAB_DATA = [
     "example_id": "Memperlihatkan foto",
     "image": "assets/images/kerja/58.webp",
     "classic_image": "assets/images_classic/kerja/58.webp",
-    "ai_image": "assets/images/kerja/58.webp"
+    "ai_image": "assets/images_ai/kerja/58.webp"
   },
   {
     "id": "kerja_59",
@@ -2208,7 +2208,7 @@ const VOCAB_DATA = [
     "example_id": "Memberitahu jalan",
     "image": "assets/images/kerja/59.webp",
     "classic_image": "assets/images_classic/kerja/59.webp",
-    "ai_image": "assets/images/kerja/59.webp"
+    "ai_image": "assets/images_ai/kerja/59.webp"
   },
   {
     "id": "kerja_60",
@@ -2225,7 +2225,7 @@ const VOCAB_DATA = [
     "example_id": "Menghafal kosakata",
     "image": "assets/images/kerja/60.webp",
     "classic_image": "assets/images_classic/kerja/60.webp",
-    "ai_image": "assets/images/kerja/60.webp"
+    "ai_image": "assets/images_ai/kerja/60.webp"
   },
   {
     "id": "kerja_61",
@@ -2242,7 +2242,7 @@ const VOCAB_DATA = [
     "example_id": "Hujan turun",
     "image": "assets/images/kerja/61.webp",
     "classic_image": "assets/images_classic/kerja/61.webp",
-    "ai_image": "assets/images/kerja/61.webp"
+    "ai_image": "assets/images_ai/kerja/61.webp"
   },
   {
     "id": "kerja_62",
@@ -2259,7 +2259,7 @@ const VOCAB_DATA = [
     "example_id": "Mengambilkan garam",
     "image": "assets/images/kerja/62.webp",
     "classic_image": "assets/images_classic/kerja/62.webp",
-    "ai_image": "assets/images/kerja/62.webp"
+    "ai_image": "assets/images_ai/kerja/62.webp"
   },
   {
     "id": "kerja_63",
@@ -2276,7 +2276,7 @@ const VOCAB_DATA = [
     "example_id": "Berdiri dari kursi",
     "image": "assets/images/kerja/63.webp",
     "classic_image": "assets/images_classic/kerja/63.webp",
-    "ai_image": "assets/images/kerja/63.webp"
+    "ai_image": "assets/images_ai/kerja/63.webp"
   },
   {
     "id": "kerja_64",
@@ -2293,7 +2293,7 @@ const VOCAB_DATA = [
     "example_id": "Duduk di kursi",
     "image": "assets/images/kerja/64.webp",
     "classic_image": "assets/images_classic/kerja/64.webp",
-    "ai_image": "assets/images/kerja/64.webp"
+    "ai_image": "assets/images_ai/kerja/64.webp"
   },
   {
     "id": "kerja_65",
@@ -2310,7 +2310,7 @@ const VOCAB_DATA = [
     "example_id": "Menaruh di atas meja",
     "image": "assets/images/kerja/65.webp",
     "classic_image": "assets/images_classic/kerja/65.webp",
-    "ai_image": "assets/images/kerja/65.webp"
+    "ai_image": "assets/images_ai/kerja/65.webp"
   },
   {
     "id": "kerja_66",
@@ -2327,7 +2327,7 @@ const VOCAB_DATA = [
     "example_id": "Membawa barang",
     "image": "assets/images/kerja/66.webp",
     "classic_image": "assets/images_classic/kerja/66.webp",
-    "ai_image": "assets/images/kerja/66.webp"
+    "ai_image": "assets/images_ai/kerja/66.webp"
   },
   {
     "id": "kerja_67",
@@ -2344,7 +2344,7 @@ const VOCAB_DATA = [
     "example_id": "Menyalakan lampu",
     "image": "assets/images/kerja/67.webp",
     "classic_image": "assets/images_classic/kerja/67.webp",
-    "ai_image": "assets/images/kerja/67.webp"
+    "ai_image": "assets/images_ai/kerja/67.webp"
   },
   {
     "id": "kerja_68",
@@ -2361,7 +2361,7 @@ const VOCAB_DATA = [
     "example_id": "Mematikan lampu",
     "image": "assets/images/kerja/68.webp",
     "classic_image": "assets/images_classic/kerja/68.webp",
-    "ai_image": "assets/images/kerja/68.webp"
+    "ai_image": "assets/images_ai/kerja/68.webp"
   },
   {
     "id": "kerja_69",
@@ -2378,7 +2378,7 @@ const VOCAB_DATA = [
     "example_id": "Membuka pintu",
     "image": "assets/images/kerja/69.webp",
     "classic_image": "assets/images_classic/kerja/69.webp",
-    "ai_image": "assets/images/kerja/69.webp"
+    "ai_image": "assets/images_ai/kerja/69.webp"
   },
   {
     "id": "kerja_70",
@@ -2395,7 +2395,7 @@ const VOCAB_DATA = [
     "example_id": "Menutup pintu",
     "image": "assets/images/kerja/70.webp",
     "classic_image": "assets/images_classic/kerja/70.webp",
-    "ai_image": "assets/images/kerja/70.webp"
+    "ai_image": "assets/images_ai/kerja/70.webp"
   },
   {
     "id": "kerja_71",
@@ -2412,7 +2412,7 @@ const VOCAB_DATA = [
     "example_id": "Membantu pekerjaan",
     "image": "assets/images/kerja/71.webp",
     "classic_image": "assets/images_classic/kerja/71.webp",
-    "ai_image": "assets/images/kerja/71.webp"
+    "ai_image": "assets/images_ai/kerja/71.webp"
   },
   {
     "id": "kerja_72",
@@ -2429,7 +2429,7 @@ const VOCAB_DATA = [
     "example_id": "Menggunakan sumpit",
     "image": "assets/images/kerja/72.webp",
     "classic_image": "assets/images_classic/kerja/72.webp",
-    "ai_image": "assets/images/kerja/72.webp"
+    "ai_image": "assets/images_ai/kerja/72.webp"
   },
   {
     "id": "kerja_73",
@@ -2446,7 +2446,7 @@ const VOCAB_DATA = [
     "example_id": "Tahu/kenal orang itu",
     "image": "assets/images/kerja/73.webp",
     "classic_image": "assets/images_classic/kerja/73.webp",
-    "ai_image": "assets/images/kerja/73.webp"
+    "ai_image": "assets/images_ai/kerja/73.webp"
   },
   {
     "id": "kerja_74",
@@ -2463,7 +2463,7 @@ const VOCAB_DATA = [
     "example_id": "Tinggal di Tokyo",
     "image": "assets/images/kerja/74.webp",
     "classic_image": "assets/images_classic/kerja/74.webp",
-    "ai_image": "assets/images/kerja/74.webp"
+    "ai_image": "assets/images_ai/kerja/74.webp"
   },
   {
     "id": "kerja_75",
@@ -2480,7 +2480,7 @@ const VOCAB_DATA = [
     "example_id": "Menjual mobil",
     "image": "assets/images/kerja/75.webp",
     "classic_image": "assets/images_classic/kerja/75.webp",
-    "ai_image": "assets/images/kerja/75.webp"
+    "ai_image": "assets/images_ai/kerja/75.webp"
   },
   {
     "id": "kerja_76",
@@ -2497,7 +2497,7 @@ const VOCAB_DATA = [
     "example_id": "Memakai kemeja",
     "image": "assets/images/kerja/76.webp",
     "classic_image": "assets/images_classic/kerja/76.webp",
-    "ai_image": "assets/images/kerja/76.webp"
+    "ai_image": "assets/images_ai/kerja/76.webp"
   },
   {
     "id": "kerja_77",
@@ -2514,7 +2514,7 @@ const VOCAB_DATA = [
     "example_id": "Mengembalikan buku",
     "image": "assets/images/kerja/77.webp",
     "classic_image": "assets/images_classic/kerja/77.webp",
-    "ai_image": "assets/images/kerja/77.webp"
+    "ai_image": "assets/images_ai/kerja/77.webp"
   },
   {
     "id": "kerja_78",
@@ -2531,7 +2531,7 @@ const VOCAB_DATA = [
     "example_id": "Membayar uang",
     "image": "assets/images/kerja/78.webp",
     "classic_image": "assets/images_classic/kerja/78.webp",
-    "ai_image": "assets/images/kerja/78.webp"
+    "ai_image": "assets/images_ai/kerja/78.webp"
   },
   {
     "id": "kerja_79",
@@ -2548,7 +2548,7 @@ const VOCAB_DATA = [
     "example_id": "Naik kereta listrik",
     "image": "assets/images/kerja/79.webp",
     "classic_image": "assets/images_classic/kerja/79.webp",
-    "ai_image": "assets/images/kerja/79.webp"
+    "ai_image": "assets/images_ai/kerja/79.webp"
   },
   {
     "id": "kerja_80",
@@ -2565,7 +2565,7 @@ const VOCAB_DATA = [
     "example_id": "Turun dari kereta",
     "image": "assets/images/kerja/80.webp",
     "classic_image": "assets/images_classic/kerja/80.webp",
-    "ai_image": "assets/images/kerja/80.webp"
+    "ai_image": "assets/images_ai/kerja/80.webp"
   },
   {
     "id": "kerja_81",
@@ -2582,7 +2582,7 @@ const VOCAB_DATA = [
     "example_id": "Mobil berhenti",
     "image": "assets/images/kerja/81.webp",
     "classic_image": "assets/images_classic/kerja/81.webp",
-    "ai_image": "assets/images/kerja/81.webp"
+    "ai_image": "assets/images_ai/kerja/81.webp"
   },
   {
     "id": "kerja_82",
@@ -2599,7 +2599,7 @@ const VOCAB_DATA = [
     "example_id": "Pergi dengan jalan kaki",
     "image": "assets/images/kerja/82.webp",
     "classic_image": "assets/images_classic/kerja/82.webp",
-    "ai_image": "assets/images/kerja/82.webp"
+    "ai_image": "assets/images_ai/kerja/82.webp"
   },
   {
     "id": "kerja_83",
@@ -2616,7 +2616,7 @@ const VOCAB_DATA = [
     "example_id": "Buku yang bermanfaat",
     "image": "assets/images/kerja/83.webp",
     "classic_image": "assets/images_classic/kerja/83.webp",
-    "ai_image": "assets/images/kerja/83.webp"
+    "ai_image": "assets/images_ai/kerja/83.webp"
   },
   {
     "id": "kerja_84",
@@ -2633,7 +2633,7 @@ const VOCAB_DATA = [
     "example_id": "Perlu visa",
     "image": "assets/images/kerja/84.webp",
     "classic_image": "assets/images_classic/kerja/84.webp",
-    "ai_image": "assets/images/kerja/84.webp"
+    "ai_image": "assets/images_ai/kerja/84.webp"
   },
   {
     "id": "kerja_85",
@@ -2650,7 +2650,7 @@ const VOCAB_DATA = [
     "example_id": "Bingung tersesat jalan",
     "image": "assets/images/kerja/85.webp",
     "classic_image": "assets/images_classic/kerja/85.webp",
-    "ai_image": "assets/images/kerja/85.webp"
+    "ai_image": "assets/images_ai/kerja/85.webp"
   },
   {
     "id": "kerja_86",
@@ -2667,7 +2667,7 @@ const VOCAB_DATA = [
     "example_id": "Menghilangkan kunci",
     "image": "assets/images/kerja/86.webp",
     "classic_image": "assets/images_classic/kerja/86.webp",
-    "ai_image": "assets/images/kerja/86.webp"
+    "ai_image": "assets/images_ai/kerja/86.webp"
   },
   {
     "id": "kerja_87",
@@ -2684,7 +2684,7 @@ const VOCAB_DATA = [
     "example_id": "Melepas sepatu",
     "image": "assets/images/kerja/87.webp",
     "classic_image": "assets/images_classic/kerja/87.webp",
-    "ai_image": "assets/images/kerja/87.webp"
+    "ai_image": "assets/images_ai/kerja/87.webp"
   },
   {
     "id": "kerja_88",
@@ -2701,7 +2701,7 @@ const VOCAB_DATA = [
     "example_id": "Menyentuh mesin",
     "image": "assets/images/kerja/88.webp",
     "classic_image": "assets/images_classic/kerja/88.webp",
-    "ai_image": "assets/images/kerja/88.webp"
+    "ai_image": "assets/images_ai/kerja/88.webp"
   },
   {
     "id": "kerja_89",
@@ -2718,7 +2718,7 @@ const VOCAB_DATA = [
     "example_id": "Tertawa dengan suara keras",
     "image": "assets/images/kerja/89.webp",
     "classic_image": "assets/images_classic/kerja/89.webp",
-    "ai_image": "assets/images/kerja/89.webp"
+    "ai_image": "assets/images_ai/kerja/89.webp"
   },
   {
     "id": "kerja_90",
@@ -2735,7 +2735,7 @@ const VOCAB_DATA = [
     "example_id": "Lupa pekerjaan rumah",
     "image": "assets/images/kerja/90.webp",
     "classic_image": "assets/images_classic/kerja/90.webp",
-    "ai_image": "assets/images/kerja/90.webp"
+    "ai_image": "assets/images_ai/kerja/90.webp"
   },
   {
     "id": "kerja_91",
@@ -2752,7 +2752,7 @@ const VOCAB_DATA = [
     "example_id": "Memasukkan gula",
     "image": "assets/images/kerja/91.webp",
     "classic_image": "assets/images_classic/kerja/91.webp",
-    "ai_image": "assets/images/kerja/91.webp"
+    "ai_image": "assets/images_ai/kerja/91.webp"
   },
   {
     "id": "kerja_92",
@@ -2769,7 +2769,7 @@ const VOCAB_DATA = [
     "example_id": "Mengeluarkan uang",
     "image": "assets/images/kerja/92.webp",
     "classic_image": "assets/images_classic/kerja/92.webp",
-    "ai_image": "assets/images/kerja/92.webp"
+    "ai_image": "assets/images_ai/kerja/92.webp"
   },
   {
     "id": "kerja_93",
@@ -2786,7 +2786,7 @@ const VOCAB_DATA = [
     "example_id": "Menghentikan mobil",
     "image": "assets/images/kerja/93.webp",
     "classic_image": "assets/images_classic/kerja/93.webp",
-    "ai_image": "assets/images/kerja/93.webp"
+    "ai_image": "assets/images_ai/kerja/93.webp"
   },
   {
     "id": "kerja_94",
@@ -2803,7 +2803,7 @@ const VOCAB_DATA = [
     "example_id": "Mengkhawatirkan keluarga",
     "image": "assets/images/kerja/94.webp",
     "classic_image": "assets/images_classic/kerja/94.webp",
-    "ai_image": "assets/images/kerja/94.webp"
+    "ai_image": "assets/images_ai/kerja/94.webp"
   },
   {
     "id": "kerja_95",
@@ -2820,7 +2820,7 @@ const VOCAB_DATA = [
     "example_id": "Berhati-hati pada mobil",
     "image": "assets/images/kerja/95.webp",
     "classic_image": "assets/images_classic/kerja/95.webp",
-    "ai_image": "assets/images/kerja/95.webp"
+    "ai_image": "assets/images_ai/kerja/95.webp"
   },
   {
     "id": "kerja_96",
@@ -2837,7 +2837,7 @@ const VOCAB_DATA = [
     "example_id": "Membawa payung pergi",
     "image": "assets/images/kerja/96.webp",
     "classic_image": "assets/images_classic/kerja/96.webp",
-    "ai_image": "assets/images/kerja/96.webp"
+    "ai_image": "assets/images_ai/kerja/96.webp"
   },
   {
     "id": "kerja_97",
@@ -2854,7 +2854,7 @@ const VOCAB_DATA = [
     "example_id": "Membawa dokumen kemari",
     "image": "assets/images/kerja/97.webp",
     "classic_image": "assets/images_classic/kerja/97.webp",
-    "ai_image": "assets/images/kerja/97.webp"
+    "ai_image": "assets/images_ai/kerja/97.webp"
   },
   {
     "id": "kerja_98",
@@ -2871,7 +2871,7 @@ const VOCAB_DATA = [
     "example_id": "Flu sembuh",
     "image": "assets/images/kerja/98.webp",
     "classic_image": "assets/images_classic/kerja/98.webp",
-    "ai_image": "assets/images/kerja/98.webp"
+    "ai_image": "assets/images_ai/kerja/98.webp"
   },
   {
     "id": "kerja_99",
@@ -2888,7 +2888,7 @@ const VOCAB_DATA = [
     "example_id": "Membetulkan jam",
     "image": "assets/images/kerja/99.webp",
     "classic_image": "assets/images_classic/kerja/99.webp",
-    "ai_image": "assets/images/kerja/99.webp"
+    "ai_image": "assets/images_ai/kerja/99.webp"
   },
   {
     "id": "kerja_100",
@@ -2905,7 +2905,7 @@ const VOCAB_DATA = [
     "example_id": "Bermain piano",
     "image": "assets/images/kerja/100.webp",
     "classic_image": "assets/images_classic/kerja/100.webp",
-    "ai_image": "assets/images/kerja/100.webp"
+    "ai_image": "assets/images_ai/kerja/100.webp"
   },
   {
     "id": "kerja_101",
@@ -2922,7 +2922,7 @@ const VOCAB_DATA = [
     "example_id": "Menyanyikan lagu",
     "image": "assets/images/kerja/101.webp",
     "classic_image": "assets/images_classic/kerja/101.webp",
-    "ai_image": "assets/images/kerja/101.webp"
+    "ai_image": "assets/images_ai/kerja/101.webp"
   },
   {
     "id": "kerja_102",
@@ -2939,7 +2939,7 @@ const VOCAB_DATA = [
     "example_id": "Berenang di kolam renang",
     "image": "assets/images/kerja/102.webp",
     "classic_image": "assets/images_classic/kerja/102.webp",
-    "ai_image": "assets/images/kerja/102.webp"
+    "ai_image": "assets/images_ai/kerja/102.webp"
   },
   {
     "id": "kerja_103",
@@ -2956,7 +2956,7 @@ const VOCAB_DATA = [
     "example_id": "Menyetir mobil",
     "image": "assets/images/kerja/103.webp",
     "classic_image": "assets/images_classic/kerja/103.webp",
-    "ai_image": "assets/images/kerja/103.webp"
+    "ai_image": "assets/images_ai/kerja/103.webp"
   },
   {
     "id": "kerja_104",
@@ -2973,7 +2973,7 @@ const VOCAB_DATA = [
     "example_id": "Meminjam payung",
     "image": "assets/images/kerja/104.webp",
     "classic_image": "assets/images_classic/kerja/104.webp",
-    "ai_image": "assets/images/kerja/104.webp"
+    "ai_image": "assets/images_ai/kerja/104.webp"
   },
   {
     "id": "kerja_105",
@@ -2990,7 +2990,7 @@ const VOCAB_DATA = [
     "example_id": "Mencuci tangan",
     "image": "assets/images/kerja/105.webp",
     "classic_image": "assets/images_classic/kerja/105.webp",
-    "ai_image": "assets/images/kerja/105.webp"
+    "ai_image": "assets/images_ai/kerja/105.webp"
   },
   {
     "id": "kerja_106",
@@ -3007,7 +3007,7 @@ const VOCAB_DATA = [
     "example_id": "Mandi shower",
     "image": "assets/images/kerja/106.webp",
     "classic_image": "assets/images_classic/kerja/106.webp",
-    "ai_image": "assets/images/kerja/106.webp"
+    "ai_image": "assets/images_ai/kerja/106.webp"
   },
   {
     "id": "kerja_107",
@@ -3024,7 +3024,7 @@ const VOCAB_DATA = [
     "example_id": "Pergi keluar bersama teman",
     "image": "assets/images/kerja/107.webp",
     "classic_image": "assets/images_classic/kerja/107.webp",
-    "ai_image": "assets/images/kerja/107.webp"
+    "ai_image": "assets/images_ai/kerja/107.webp"
   },
   {
     "id": "kerja_108",
@@ -3041,7 +3041,7 @@ const VOCAB_DATA = [
     "example_id": "Mengetuk pintu",
     "image": "assets/images/kerja/108.webp",
     "classic_image": "assets/images_classic/kerja/108.webp",
-    "ai_image": "assets/images/kerja/108.webp"
+    "ai_image": "assets/images_ai/kerja/108.webp"
   },
   {
     "id": "kerja_109",
@@ -3058,7 +3058,7 @@ const VOCAB_DATA = [
     "example_id": "Mesin rusak",
     "image": "assets/images/kerja/109.webp",
     "classic_image": "assets/images_classic/kerja/109.webp",
-    "ai_image": "assets/images/kerja/109.webp"
+    "ai_image": "assets/images_ai/kerja/109.webp"
   },
   {
     "id": "kerja_110",
@@ -3075,7 +3075,7 @@ const VOCAB_DATA = [
     "example_id": "Bertanya kepada guru",
     "image": "assets/images/kerja/110.webp",
     "classic_image": "assets/images_classic/kerja/110.webp",
-    "ai_image": "assets/images/kerja/110.webp"
+    "ai_image": "assets/images_ai/kerja/110.webp"
   },
   {
     "id": "kerja_111",
@@ -3092,7 +3092,7 @@ const VOCAB_DATA = [
     "example_id": "Menginap di hotel",
     "image": "assets/images/kerja/111.webp",
     "classic_image": "assets/images_classic/kerja/111.webp",
-    "ai_image": "assets/images/kerja/111.webp"
+    "ai_image": "assets/images_ai/kerja/111.webp"
   },
   {
     "id": "kerja_112",
@@ -3109,7 +3109,7 @@ const VOCAB_DATA = [
     "example_id": "Berhenti bekerja",
     "image": "assets/images/kerja/112.webp",
     "classic_image": "assets/images_classic/kerja/112.webp",
-    "ai_image": "assets/images/kerja/112.webp"
+    "ai_image": "assets/images_ai/kerja/112.webp"
   },
   {
     "id": "kerja_113",
@@ -3126,7 +3126,7 @@ const VOCAB_DATA = [
     "example_id": "Berpikir begitu",
     "image": "assets/images/kerja/113.webp",
     "classic_image": "assets/images_classic/kerja/113.webp",
-    "ai_image": "assets/images/kerja/113.webp"
+    "ai_image": "assets/images_ai/kerja/113.webp"
   },
   {
     "id": "kerja_114",
@@ -3143,7 +3143,7 @@ const VOCAB_DATA = [
     "example_id": "Menyeberangi jembatan",
     "image": "assets/images/kerja/114.webp",
     "classic_image": "assets/images_classic/kerja/114.webp",
-    "ai_image": "assets/images/kerja/114.webp"
+    "ai_image": "assets/images_ai/kerja/114.webp"
   },
   {
     "id": "kerja_115",
@@ -3160,7 +3160,7 @@ const VOCAB_DATA = [
     "example_id": "Belok ke kanan",
     "image": "assets/images/kerja/115.webp",
     "classic_image": "assets/images_classic/kerja/115.webp",
-    "ai_image": "assets/images/kerja/115.webp"
+    "ai_image": "assets/images_ai/kerja/115.webp"
   },
   {
     "id": "kerja_116",
@@ -3177,7 +3177,7 @@ const VOCAB_DATA = [
     "example_id": "Memperhatikan kendaraan",
     "image": "assets/images/kerja/116.webp",
     "classic_image": "assets/images_classic/kerja/116.webp",
-    "ai_image": "assets/images/kerja/116.webp"
+    "ai_image": "assets/images_ai/kerja/116.webp"
   },
   {
     "id": "kerja_117",
@@ -3194,7 +3194,7 @@ const VOCAB_DATA = [
     "example_id": "Ganti kereta",
     "image": "assets/images/kerja/117.webp",
     "classic_image": "assets/images_classic/kerja/117.webp",
-    "ai_image": "assets/images/kerja/117.webp"
+    "ai_image": "assets/images_ai/kerja/117.webp"
   },
   {
     "id": "kerja_118",
@@ -3211,7 +3211,7 @@ const VOCAB_DATA = [
     "example_id": "Lahir di Jepang",
     "image": "assets/images/kerja/118.webp",
     "classic_image": "assets/images_classic/kerja/118.webp",
-    "ai_image": "assets/images/kerja/118.webp"
+    "ai_image": "assets/images_ai/kerja/118.webp"
   },
   {
     "id": "kerja_119",
@@ -3228,7 +3228,7 @@ const VOCAB_DATA = [
     "example_id": "Mengajukan pertanyaan pada guru",
     "image": "assets/images/kerja/119.webp",
     "classic_image": "assets/images_classic/kerja/119.webp",
-    "ai_image": "assets/images/kerja/119.webp"
+    "ai_image": "assets/images_ai/kerja/119.webp"
   },
   {
     "id": "kerja_120",
@@ -3245,7 +3245,7 @@ const VOCAB_DATA = [
     "example_id": "Melukis gambar",
     "image": "assets/images/kerja/120.webp",
     "classic_image": "assets/images_classic/kerja/120.webp",
-    "ai_image": "assets/images/kerja/120.webp"
+    "ai_image": "assets/images_ai/kerja/120.webp"
   },
   {
     "id": "kerja_121",
@@ -3262,7 +3262,7 @@ const VOCAB_DATA = [
     "example_id": "Merakit perabot",
     "image": "assets/images/kerja/121.webp",
     "classic_image": "assets/images_classic/kerja/121.webp",
-    "ai_image": "assets/images/kerja/121.webp"
+    "ai_image": "assets/images_ai/kerja/121.webp"
   },
   {
     "id": "kerja_122",
@@ -3279,7 +3279,7 @@ const VOCAB_DATA = [
     "example_id": "Membongkar mesin",
     "image": "assets/images/kerja/122.webp",
     "classic_image": "assets/images_classic/kerja/122.webp",
-    "ai_image": "assets/images/kerja/122.webp"
+    "ai_image": "assets/images_ai/kerja/122.webp"
   },
   {
     "id": "kerja_123",
@@ -3296,7 +3296,7 @@ const VOCAB_DATA = [
     "example_id": "Menjelaskan cara penggunaan",
     "image": "assets/images/kerja/123.webp",
     "classic_image": "assets/images_classic/kerja/123.webp",
-    "ai_image": "assets/images/kerja/123.webp"
+    "ai_image": "assets/images_ai/kerja/123.webp"
   },
   {
     "id": "kerja_124",
@@ -3313,7 +3313,7 @@ const VOCAB_DATA = [
     "example_id": "Mencari di kamus",
     "image": "assets/images/kerja/124.webp",
     "classic_image": "assets/images_classic/kerja/124.webp",
-    "ai_image": "assets/images/kerja/124.webp"
+    "ai_image": "assets/images_ai/kerja/124.webp"
   },
   {
     "id": "kerja_125",
@@ -3330,7 +3330,7 @@ const VOCAB_DATA = [
     "example_id": "Berpikir baik-baik",
     "image": "assets/images/kerja/125.webp",
     "classic_image": "assets/images_classic/kerja/125.webp",
-    "ai_image": "assets/images/kerja/125.webp"
+    "ai_image": "assets/images_ai/kerja/125.webp"
   },
   {
     "id": "kerja_126",
@@ -3347,7 +3347,7 @@ const VOCAB_DATA = [
     "example_id": "Mesin bergerak",
     "image": "assets/images/kerja/126.webp",
     "classic_image": "assets/images_classic/kerja/126.webp",
-    "ai_image": "assets/images/kerja/126.webp"
+    "ai_image": "assets/images_ai/kerja/126.webp"
   },
   {
     "id": "kerja_127",
@@ -3364,7 +3364,7 @@ const VOCAB_DATA = [
     "example_id": "Menekan tombol",
     "image": "assets/images/kerja/127.webp",
     "classic_image": "assets/images_classic/kerja/127.webp",
-    "ai_image": "assets/images/kerja/127.webp"
+    "ai_image": "assets/images_ai/kerja/127.webp"
   },
   {
     "id": "kerja_128",
@@ -3381,7 +3381,7 @@ const VOCAB_DATA = [
     "example_id": "Menarik tali",
     "image": "assets/images/kerja/128.webp",
     "classic_image": "assets/images_classic/kerja/128.webp",
-    "ai_image": "assets/images/kerja/128.webp"
+    "ai_image": "assets/images_ai/kerja/128.webp"
   },
   {
     "id": "kerja_129",
@@ -3398,7 +3398,7 @@ const VOCAB_DATA = [
     "example_id": "Lampu menyala",
     "image": "assets/images/kerja/129.webp",
     "classic_image": "assets/images_classic/kerja/129.webp",
-    "ai_image": "assets/images/kerja/129.webp"
+    "ai_image": "assets/images_ai/kerja/129.webp"
   },
   {
     "id": "kerja_130",
@@ -3415,7 +3415,7 @@ const VOCAB_DATA = [
     "example_id": "Lampu padam",
     "image": "assets/images/kerja/130.webp",
     "classic_image": "assets/images_classic/kerja/130.webp",
-    "ai_image": "assets/images/kerja/130.webp"
+    "ai_image": "assets/images_ai/kerja/130.webp"
   },
   {
     "id": "kerja_131",
@@ -3432,7 +3432,7 @@ const VOCAB_DATA = [
     "example_id": "Gunung Fuji terlihat",
     "image": "assets/images/kerja/131.webp",
     "classic_image": "assets/images_classic/kerja/131.webp",
-    "ai_image": "assets/images/kerja/131.webp"
+    "ai_image": "assets/images_ai/kerja/131.webp"
   },
   {
     "id": "kerja_132",
@@ -3449,7 +3449,7 @@ const VOCAB_DATA = [
     "example_id": "Suara terdengar",
     "image": "assets/images/kerja/132.webp",
     "classic_image": "assets/images_classic/kerja/132.webp",
-    "ai_image": "assets/images/kerja/132.webp"
+    "ai_image": "assets/images_ai/kerja/132.webp"
   },
   {
     "id": "kerja_133",
@@ -3466,7 +3466,7 @@ const VOCAB_DATA = [
     "example_id": "Gedung selesai dibangun",
     "image": "assets/images/kerja/133.webp",
     "classic_image": "assets/images_classic/kerja/133.webp",
-    "ai_image": "assets/images/kerja/133.webp"
+    "ai_image": "assets/images_ai/kerja/133.webp"
   },
   {
     "id": "kerja_134",
@@ -3483,7 +3483,7 @@ const VOCAB_DATA = [
     "example_id": "Menyetel volume suara",
     "image": "assets/images/kerja/134.webp",
     "classic_image": "assets/images_classic/kerja/134.webp",
-    "ai_image": "assets/images/kerja/134.webp"
+    "ai_image": "assets/images_ai/kerja/134.webp"
   },
   {
     "id": "kerja_135",
@@ -3500,7 +3500,7 @@ const VOCAB_DATA = [
     "example_id": "Mengoperasikan mesin",
     "image": "assets/images/kerja/135.webp",
     "classic_image": "assets/images_classic/kerja/135.webp",
-    "ai_image": "assets/images/kerja/135.webp"
+    "ai_image": "assets/images_ai/kerja/135.webp"
   },
   {
     "id": "kerja_136",
@@ -3517,7 +3517,7 @@ const VOCAB_DATA = [
     "example_id": "Makan bersama keluarga",
     "image": "assets/images/kerja/136.webp",
     "classic_image": "assets/images_classic/kerja/136.webp",
-    "ai_image": "assets/images/kerja/136.webp"
+    "ai_image": "assets/images_ai/kerja/136.webp"
   },
   {
     "id": "kerja_137",
@@ -3534,7 +3534,7 @@ const VOCAB_DATA = [
     "example_id": "Hewan peliharaan mati",
     "image": "assets/images/kerja/137.webp",
     "classic_image": "assets/images_classic/kerja/137.webp",
-    "ai_image": "assets/images/kerja/137.webp"
+    "ai_image": "assets/images_ai/kerja/137.webp"
   },
   {
     "id": "benda_1",
@@ -3551,7 +3551,7 @@ const VOCAB_DATA = [
     "example_id": "Negara-negara di dunia",
     "image": "assets/images/benda/1.webp",
     "classic_image": "assets/images_classic/benda/1.webp",
-    "ai_image": "assets/images/benda/1.webp"
+    "ai_image": "assets/images_ai/benda/1.webp"
   },
   {
     "id": "benda_2",
@@ -3568,7 +3568,7 @@ const VOCAB_DATA = [
     "example_id": "Negara Asia",
     "image": "assets/images/benda/2.webp",
     "classic_image": "assets/images_classic/benda/2.webp",
-    "ai_image": "assets/images/benda/2.webp"
+    "ai_image": "assets/images_ai/benda/2.webp"
   },
   {
     "id": "benda_3",
@@ -3585,7 +3585,7 @@ const VOCAB_DATA = [
     "example_id": "Wisata ke Eropa",
     "image": "assets/images/benda/3.webp",
     "classic_image": "assets/images_classic/benda/3.webp",
-    "ai_image": "assets/images/benda/3.webp"
+    "ai_image": "assets/images_ai/benda/3.webp"
   },
   {
     "id": "benda_4",
@@ -3602,7 +3602,7 @@ const VOCAB_DATA = [
     "example_id": "Benua Afrika",
     "image": "assets/images/benda/4.webp",
     "classic_image": "assets/images_classic/benda/4.webp",
-    "ai_image": "assets/images/benda/4.webp"
+    "ai_image": "assets/images_ai/benda/4.webp"
   },
   {
     "id": "benda_5",
@@ -3619,7 +3619,7 @@ const VOCAB_DATA = [
     "example_id": "Budaya Jepang",
     "image": "assets/images/benda/5.webp",
     "classic_image": "assets/images_classic/benda/5.webp",
-    "ai_image": "assets/images/benda/5.webp"
+    "ai_image": "assets/images_ai/benda/5.webp"
   },
   {
     "id": "benda_6",
@@ -3636,7 +3636,7 @@ const VOCAB_DATA = [
     "example_id": "Orang Indonesia",
     "image": "assets/images/benda/6.webp",
     "classic_image": "assets/images_classic/benda/6.webp",
-    "ai_image": "assets/images/benda/6.webp"
+    "ai_image": "assets/images_ai/benda/6.webp"
   },
   {
     "id": "benda_7",
@@ -3653,7 +3653,7 @@ const VOCAB_DATA = [
     "example_id": "Bahasa Mandarin",
     "image": "assets/images/benda/7.webp",
     "classic_image": "assets/images_classic/benda/7.webp",
-    "ai_image": "assets/images/benda/7.webp"
+    "ai_image": "assets/images_ai/benda/7.webp"
   },
   {
     "id": "benda_8",
@@ -3670,7 +3670,7 @@ const VOCAB_DATA = [
     "example_id": "Masakan Korea",
     "image": "assets/images/benda/8.webp",
     "classic_image": "assets/images_classic/benda/8.webp",
-    "ai_image": "assets/images/benda/8.webp"
+    "ai_image": "assets/images_ai/benda/8.webp"
   },
   {
     "id": "benda_9",
@@ -3687,7 +3687,7 @@ const VOCAB_DATA = [
     "example_id": "Datang dari Malaysia",
     "image": "assets/images/benda/9.webp",
     "classic_image": "assets/images_classic/benda/9.webp",
-    "ai_image": "assets/images/benda/9.webp"
+    "ai_image": "assets/images_ai/benda/9.webp"
   },
   {
     "id": "benda_10",
@@ -3704,7 +3704,7 @@ const VOCAB_DATA = [
     "example_id": "Masakan Thailand",
     "image": "assets/images/benda/10.webp",
     "classic_image": "assets/images_classic/benda/10.webp",
-    "ai_image": "assets/images/benda/10.webp"
+    "ai_image": "assets/images_ai/benda/10.webp"
   },
   {
     "id": "benda_11",
@@ -3721,7 +3721,7 @@ const VOCAB_DATA = [
     "example_id": "Kepulauan Filipina",
     "image": "assets/images/benda/11.webp",
     "classic_image": "assets/images_classic/benda/11.webp",
-    "ai_image": "assets/images/benda/11.webp"
+    "ai_image": "assets/images_ai/benda/11.webp"
   },
   {
     "id": "benda_12",
@@ -3738,7 +3738,7 @@ const VOCAB_DATA = [
     "example_id": "Kopi Vietnam",
     "image": "assets/images/benda/12.webp",
     "classic_image": "assets/images_classic/benda/12.webp",
-    "ai_image": "assets/images/benda/12.webp"
+    "ai_image": "assets/images_ai/benda/12.webp"
   },
   {
     "id": "benda_13",
@@ -3755,7 +3755,7 @@ const VOCAB_DATA = [
     "example_id": "Kota Singapura",
     "image": "assets/images/benda/13.webp",
     "classic_image": "assets/images_classic/benda/13.webp",
-    "ai_image": "assets/images/benda/13.webp"
+    "ai_image": "assets/images_ai/benda/13.webp"
   },
   {
     "id": "benda_14",
@@ -3772,7 +3772,7 @@ const VOCAB_DATA = [
     "example_id": "Kerajaan Brunei",
     "image": "assets/images/benda/14.webp",
     "classic_image": "assets/images_classic/benda/14.webp",
-    "ai_image": "assets/images/benda/14.webp"
+    "ai_image": "assets/images_ai/benda/14.webp"
   },
   {
     "id": "benda_15",
@@ -3789,7 +3789,7 @@ const VOCAB_DATA = [
     "example_id": "Pemandangan malam Hong Kong",
     "image": "assets/images/benda/15.webp",
     "classic_image": "assets/images_classic/benda/15.webp",
-    "ai_image": "assets/images/benda/15.webp"
+    "ai_image": "assets/images_ai/benda/15.webp"
   },
   {
     "id": "benda_16",
@@ -3806,7 +3806,7 @@ const VOCAB_DATA = [
     "example_id": "Kari India",
     "image": "assets/images/benda/16.webp",
     "classic_image": "assets/images_classic/benda/16.webp",
-    "ai_image": "assets/images/benda/16.webp"
+    "ai_image": "assets/images_ai/benda/16.webp"
   },
   {
     "id": "benda_17",
@@ -3823,7 +3823,7 @@ const VOCAB_DATA = [
     "example_id": "Gurun Arab Saudi",
     "image": "assets/images/benda/17.webp",
     "classic_image": "assets/images_classic/benda/17.webp",
-    "ai_image": "assets/images/benda/17.webp"
+    "ai_image": "assets/images_ai/benda/17.webp"
   },
   {
     "id": "benda_18",
@@ -3840,7 +3840,7 @@ const VOCAB_DATA = [
     "example_id": "Wisata ke Australia",
     "image": "assets/images/benda/18.webp",
     "classic_image": "assets/images_classic/benda/18.webp",
-    "ai_image": "assets/images/benda/18.webp"
+    "ai_image": "assets/images_ai/benda/18.webp"
   },
   {
     "id": "benda_19",
@@ -3857,7 +3857,7 @@ const VOCAB_DATA = [
     "example_id": "Mobil Inggris",
     "image": "assets/images/benda/19.webp",
     "classic_image": "assets/images_classic/benda/19.webp",
-    "ai_image": "assets/images/benda/19.webp"
+    "ai_image": "assets/images_ai/benda/19.webp"
   },
   {
     "id": "benda_20",
@@ -3874,7 +3874,7 @@ const VOCAB_DATA = [
     "example_id": "Bahasa Jerman",
     "image": "assets/images/benda/20.webp",
     "classic_image": "assets/images_classic/benda/20.webp",
-    "ai_image": "assets/images/benda/20.webp"
+    "ai_image": "assets/images_ai/benda/20.webp"
   },
   {
     "id": "benda_21",
@@ -3891,7 +3891,7 @@ const VOCAB_DATA = [
     "example_id": "Masakan Prancis",
     "image": "assets/images/benda/21.webp",
     "classic_image": "assets/images_classic/benda/21.webp",
-    "ai_image": "assets/images/benda/21.webp"
+    "ai_image": "assets/images_ai/benda/21.webp"
   },
   {
     "id": "benda_22",
@@ -3908,7 +3908,7 @@ const VOCAB_DATA = [
     "example_id": "Masakan Italia",
     "image": "assets/images/benda/22.webp",
     "classic_image": "assets/images_classic/benda/22.webp",
-    "ai_image": "assets/images/benda/22.webp"
+    "ai_image": "assets/images_ai/benda/22.webp"
   },
   {
     "id": "benda_23",
@@ -3925,7 +3925,7 @@ const VOCAB_DATA = [
     "example_id": "Bunga tulip Belanda",
     "image": "assets/images/benda/23.webp",
     "classic_image": "assets/images_classic/benda/23.webp",
-    "ai_image": "assets/images/benda/23.webp"
+    "ai_image": "assets/images_ai/benda/23.webp"
   },
   {
     "id": "benda_24",
@@ -3942,7 +3942,7 @@ const VOCAB_DATA = [
     "example_id": "Bahasa Spanyol",
     "image": "assets/images/benda/24.webp",
     "classic_image": "assets/images_classic/benda/24.webp",
-    "ai_image": "assets/images/benda/24.webp"
+    "ai_image": "assets/images_ai/benda/24.webp"
   },
   {
     "id": "benda_25",
@@ -3959,7 +3959,7 @@ const VOCAB_DATA = [
     "example_id": "Musim dingin Rusia",
     "image": "assets/images/benda/25.webp",
     "classic_image": "assets/images_classic/benda/25.webp",
-    "ai_image": "assets/images/benda/25.webp"
+    "ai_image": "assets/images_ai/benda/25.webp"
   },
   {
     "id": "benda_26",
@@ -3976,7 +3976,7 @@ const VOCAB_DATA = [
     "example_id": "Orang Amerika",
     "image": "assets/images/benda/26.webp",
     "classic_image": "assets/images_classic/benda/26.webp",
-    "ai_image": "assets/images/benda/26.webp"
+    "ai_image": "assets/images_ai/benda/26.webp"
   },
   {
     "id": "benda_27",
@@ -3993,7 +3993,7 @@ const VOCAB_DATA = [
     "example_id": "Alam Kanada",
     "image": "assets/images/benda/27.webp",
     "classic_image": "assets/images_classic/benda/27.webp",
-    "ai_image": "assets/images/benda/27.webp"
+    "ai_image": "assets/images_ai/benda/27.webp"
   },
   {
     "id": "benda_28",
@@ -4010,7 +4010,7 @@ const VOCAB_DATA = [
     "example_id": "Buku bahasa Jepang",
     "image": "assets/images/benda/28.webp",
     "classic_image": "assets/images_classic/benda/28.webp",
-    "ai_image": "assets/images/benda/28.webp"
+    "ai_image": "assets/images_ai/benda/28.webp"
   },
   {
     "id": "benda_29",
@@ -4027,7 +4027,7 @@ const VOCAB_DATA = [
     "example_id": "Kamus elektronik",
     "image": "assets/images/benda/29.webp",
     "classic_image": "assets/images_classic/benda/29.webp",
-    "ai_image": "assets/images/benda/29.webp"
+    "ai_image": "assets/images_ai/benda/29.webp"
   },
   {
     "id": "benda_30",
@@ -4044,7 +4044,7 @@ const VOCAB_DATA = [
     "example_id": "Koran harian",
     "image": "assets/images/benda/30.webp",
     "classic_image": "assets/images_classic/benda/30.webp",
-    "ai_image": "assets/images/benda/30.webp"
+    "ai_image": "assets/images_ai/benda/30.webp"
   },
   {
     "id": "benda_31",
@@ -4061,7 +4061,7 @@ const VOCAB_DATA = [
     "example_id": "Majalah fashion",
     "image": "assets/images/benda/31.webp",
     "classic_image": "assets/images_classic/benda/31.webp",
-    "ai_image": "assets/images/benda/31.webp"
+    "ai_image": "assets/images_ai/benda/31.webp"
   },
   {
     "id": "benda_32",
@@ -4078,7 +4078,7 @@ const VOCAB_DATA = [
     "example_id": "Kotak kardus",
     "image": "assets/images/benda/32.webp",
     "classic_image": "assets/images_classic/benda/32.webp",
-    "ai_image": "assets/images/benda/32.webp"
+    "ai_image": "assets/images_ai/benda/32.webp"
   },
   {
     "id": "benda_33",
@@ -4095,7 +4095,7 @@ const VOCAB_DATA = [
     "example_id": "Tas kulit",
     "image": "assets/images/benda/33.webp",
     "classic_image": "assets/images_classic/benda/33.webp",
-    "ai_image": "assets/images/benda/33.webp"
+    "ai_image": "assets/images_ai/benda/33.webp"
   },
   {
     "id": "benda_34",
@@ -4112,7 +4112,7 @@ const VOCAB_DATA = [
     "example_id": "Kunci kamar",
     "image": "assets/images/benda/34.webp",
     "classic_image": "assets/images_classic/benda/34.webp",
-    "ai_image": "assets/images/benda/34.webp"
+    "ai_image": "assets/images_ai/benda/34.webp"
   },
   {
     "id": "benda_35",
@@ -4129,7 +4129,7 @@ const VOCAB_DATA = [
     "example_id": "Pensil hitam",
     "image": "assets/images/benda/35.webp",
     "classic_image": "assets/images_classic/benda/35.webp",
-    "ai_image": "assets/images/benda/35.webp"
+    "ai_image": "assets/images_ai/benda/35.webp"
   },
   {
     "id": "benda_36",
@@ -4146,7 +4146,7 @@ const VOCAB_DATA = [
     "example_id": "Bolpoin biru",
     "image": "assets/images/benda/36.webp",
     "classic_image": "assets/images_classic/benda/36.webp",
-    "ai_image": "assets/images/benda/36.webp"
+    "ai_image": "assets/images_ai/benda/36.webp"
   },
   {
     "id": "benda_37",
@@ -4163,7 +4163,7 @@ const VOCAB_DATA = [
     "example_id": "Pena dan bulpen",
     "image": "assets/images/benda/37.webp",
     "classic_image": "assets/images_classic/benda/37.webp",
-    "ai_image": "assets/images/benda/37.webp"
+    "ai_image": "assets/images_ai/benda/37.webp"
   },
   {
     "id": "benda_38",
@@ -4180,7 +4180,7 @@ const VOCAB_DATA = [
     "example_id": "Buku catatan pelajaran",
     "image": "assets/images/benda/38.webp",
     "classic_image": "assets/images_classic/benda/38.webp",
-    "ai_image": "assets/images/benda/38.webp"
+    "ai_image": "assets/images_ai/benda/38.webp"
   },
   {
     "id": "benda_39",
@@ -4197,7 +4197,7 @@ const VOCAB_DATA = [
     "example_id": "Kertas putih",
     "image": "assets/images/benda/39.webp",
     "classic_image": "assets/images_classic/benda/39.webp",
-    "ai_image": "assets/images/benda/39.webp"
+    "ai_image": "assets/images_ai/benda/39.webp"
   },
   {
     "id": "benda_40",
@@ -4214,7 +4214,7 @@ const VOCAB_DATA = [
     "example_id": "Merokok",
     "image": "assets/images/benda/40.webp",
     "classic_image": "assets/images_classic/benda/40.webp",
-    "ai_image": "assets/images/benda/40.webp"
+    "ai_image": "assets/images_ai/benda/40.webp"
   },
   {
     "id": "benda_41",
@@ -4231,7 +4231,7 @@ const VOCAB_DATA = [
     "example_id": "Menyalakan korek api batang",
     "image": "assets/images/benda/41.webp",
     "classic_image": "assets/images_classic/benda/41.webp",
-    "ai_image": "assets/images/benda/41.webp"
+    "ai_image": "assets/images_ai/benda/41.webp"
   },
   {
     "id": "benda_42",
@@ -4248,7 +4248,7 @@ const VOCAB_DATA = [
     "example_id": "Asbak di atas meja",
     "image": "assets/images/benda/42.webp",
     "classic_image": "assets/images_classic/benda/42.webp",
-    "ai_image": "assets/images/benda/42.webp"
+    "ai_image": "assets/images_ai/benda/42.webp"
   },
   {
     "id": "benda_43",
@@ -4265,7 +4265,7 @@ const VOCAB_DATA = [
     "example_id": "Korek gas",
     "image": "assets/images/benda/43.webp",
     "classic_image": "assets/images_classic/benda/43.webp",
-    "ai_image": "assets/images/benda/43.webp"
+    "ai_image": "assets/images_ai/benda/43.webp"
   },
   {
     "id": "benda_44",
@@ -4282,7 +4282,7 @@ const VOCAB_DATA = [
     "example_id": "Meja belajar kayu",
     "image": "assets/images/benda/44.webp",
     "classic_image": "assets/images_classic/benda/44.webp",
-    "ai_image": "assets/images/benda/44.webp"
+    "ai_image": "assets/images_ai/benda/44.webp"
   },
   {
     "id": "benda_45",
@@ -4299,7 +4299,7 @@ const VOCAB_DATA = [
     "example_id": "Kursi yang nyaman diduduki",
     "image": "assets/images/benda/45.webp",
     "classic_image": "assets/images_classic/benda/45.webp",
-    "ai_image": "assets/images/benda/45.webp"
+    "ai_image": "assets/images_ai/benda/45.webp"
   },
   {
     "id": "benda_46",
@@ -4316,7 +4316,7 @@ const VOCAB_DATA = [
     "example_id": "Membuka jendela",
     "image": "assets/images/benda/46.webp",
     "classic_image": "assets/images_classic/benda/46.webp",
-    "ai_image": "assets/images/benda/46.webp"
+    "ai_image": "assets/images_ai/benda/46.webp"
   },
   {
     "id": "benda_47",
@@ -4333,7 +4333,7 @@ const VOCAB_DATA = [
     "example_id": "Menyalakan lampu listrik",
     "image": "assets/images/benda/47.webp",
     "classic_image": "assets/images_classic/benda/47.webp",
-    "ai_image": "assets/images/benda/47.webp"
+    "ai_image": "assets/images_ai/benda/47.webp"
   },
   {
     "id": "benda_48",
@@ -4350,7 +4350,7 @@ const VOCAB_DATA = [
     "example_id": "Menghidupkan saklar",
     "image": "assets/images/benda/48.webp",
     "classic_image": "assets/images_classic/benda/48.webp",
-    "ai_image": "assets/images/benda/48.webp"
+    "ai_image": "assets/images_ai/benda/48.webp"
   },
   {
     "id": "benda_49",
@@ -4367,7 +4367,7 @@ const VOCAB_DATA = [
     "example_id": "Mengetuk pintu",
     "image": "assets/images/benda/49.webp",
     "classic_image": "assets/images_classic/benda/49.webp",
-    "ai_image": "assets/images/benda/49.webp"
+    "ai_image": "assets/images_ai/benda/49.webp"
   },
   {
     "id": "benda_50",
@@ -4384,7 +4384,7 @@ const VOCAB_DATA = [
     "example_id": "Menonton televisi",
     "image": "assets/images/benda/50.webp",
     "classic_image": "assets/images_classic/benda/50.webp",
-    "ai_image": "assets/images/benda/50.webp"
+    "ai_image": "assets/images_ai/benda/50.webp"
   },
   {
     "id": "benda_51",
@@ -4401,7 +4401,7 @@ const VOCAB_DATA = [
     "example_id": "Mendengarkan radio",
     "image": "assets/images/benda/51.webp",
     "classic_image": "assets/images_classic/benda/51.webp",
-    "ai_image": "assets/images/benda/51.webp"
+    "ai_image": "assets/images_ai/benda/51.webp"
   },
   {
     "id": "benda_52",
@@ -4418,7 +4418,7 @@ const VOCAB_DATA = [
     "example_id": "Jam dinding",
     "image": "assets/images/benda/52.webp",
     "classic_image": "assets/images_classic/benda/52.webp",
-    "ai_image": "assets/images/benda/52.webp"
+    "ai_image": "assets/images_ai/benda/52.webp"
   },
   {
     "id": "benda_53",
@@ -4435,7 +4435,7 @@ const VOCAB_DATA = [
     "example_id": "Kamera baru",
     "image": "assets/images/benda/53.webp",
     "classic_image": "assets/images_classic/benda/53.webp",
-    "ai_image": "assets/images/benda/53.webp"
+    "ai_image": "assets/images_ai/benda/53.webp"
   },
   {
     "id": "benda_54",
@@ -4452,7 +4452,7 @@ const VOCAB_DATA = [
     "example_id": "Mobil Jepang",
     "image": "assets/images/benda/54.webp",
     "classic_image": "assets/images_classic/benda/54.webp",
-    "ai_image": "assets/images/benda/54.webp"
+    "ai_image": "assets/images_ai/benda/54.webp"
   },
   {
     "id": "benda_55",
@@ -4469,7 +4469,7 @@ const VOCAB_DATA = [
     "example_id": "Rumah saya",
     "image": "assets/images/benda/55.webp",
     "classic_image": "assets/images_classic/benda/55.webp",
-    "ai_image": "assets/images/benda/55.webp"
+    "ai_image": "assets/images_ai/benda/55.webp"
   },
   {
     "id": "benda_56",
@@ -4486,7 +4486,7 @@ const VOCAB_DATA = [
     "example_id": "Halaman yang luas",
     "image": "assets/images/benda/56.webp",
     "classic_image": "assets/images_classic/benda/56.webp",
-    "ai_image": "assets/images/benda/56.webp"
+    "ai_image": "assets/images_ai/benda/56.webp"
   },
   {
     "id": "benda_57",
@@ -4503,7 +4503,7 @@ const VOCAB_DATA = [
     "example_id": "Perusahaan otomotif",
     "image": "assets/images/benda/57.webp",
     "classic_image": "assets/images_classic/benda/57.webp",
-    "ai_image": "assets/images/benda/57.webp"
+    "ai_image": "assets/images_ai/benda/57.webp"
   },
   {
     "id": "benda_58",
@@ -4520,7 +4520,7 @@ const VOCAB_DATA = [
     "example_id": "Kantor perusahaan",
     "image": "assets/images/benda/58.webp",
     "classic_image": "assets/images_classic/benda/58.webp",
-    "ai_image": "assets/images/benda/58.webp"
+    "ai_image": "assets/images_ai/benda/58.webp"
   },
   {
     "id": "benda_59",
@@ -4537,7 +4537,7 @@ const VOCAB_DATA = [
     "example_id": "Resepsionis hotel",
     "image": "assets/images/benda/59.webp",
     "classic_image": "assets/images_classic/benda/59.webp",
-    "ai_image": "assets/images/benda/59.webp"
+    "ai_image": "assets/images_ai/benda/59.webp"
   },
   {
     "id": "benda_60",
@@ -4554,7 +4554,7 @@ const VOCAB_DATA = [
     "example_id": "Lobi hotel",
     "image": "assets/images/benda/60.webp",
     "classic_image": "assets/images_classic/benda/60.webp",
-    "ai_image": "assets/images/benda/60.webp"
+    "ai_image": "assets/images_ai/benda/60.webp"
   },
   {
     "id": "benda_61",
@@ -4571,7 +4571,7 @@ const VOCAB_DATA = [
     "example_id": "Kamar yang terang",
     "image": "assets/images/benda/61.webp",
     "classic_image": "assets/images_classic/benda/61.webp",
-    "ai_image": "assets/images/benda/61.webp"
+    "ai_image": "assets/images_ai/benda/61.webp"
   },
   {
     "id": "benda_62",
@@ -4588,7 +4588,7 @@ const VOCAB_DATA = [
     "example_id": "Toilet yang bersih",
     "image": "assets/images/benda/62.webp",
     "classic_image": "assets/images_classic/benda/62.webp",
-    "ai_image": "assets/images/benda/62.webp"
+    "ai_image": "assets/images_ai/benda/62.webp"
   },
   {
     "id": "benda_63",
@@ -4605,7 +4605,7 @@ const VOCAB_DATA = [
     "example_id": "Ruang kelas bahasa Jepang",
     "image": "assets/images/benda/63.webp",
     "classic_image": "assets/images_classic/benda/63.webp",
-    "ai_image": "assets/images/benda/63.webp"
+    "ai_image": "assets/images_ai/benda/63.webp"
   },
   {
     "id": "benda_64",
@@ -4622,7 +4622,7 @@ const VOCAB_DATA = [
     "example_id": "Kantin perusahaan",
     "image": "assets/images/benda/64.webp",
     "classic_image": "assets/images_classic/benda/64.webp",
-    "ai_image": "assets/images/benda/64.webp"
+    "ai_image": "assets/images_ai/benda/64.webp"
   },
   {
     "id": "benda_65",
@@ -4639,7 +4639,7 @@ const VOCAB_DATA = [
     "example_id": "Bidang keahlian kuliah",
     "image": "assets/images/benda/65.webp",
     "classic_image": "assets/images_classic/benda/65.webp",
-    "ai_image": "assets/images/benda/65.webp"
+    "ai_image": "assets/images_ai/benda/65.webp"
   },
   {
     "id": "benda_66",
@@ -4656,7 +4656,7 @@ const VOCAB_DATA = [
     "example_id": "Membayar tagihan listrik",
     "image": "assets/images/benda/66.webp",
     "classic_image": "assets/images_classic/benda/66.webp",
-    "ai_image": "assets/images/benda/66.webp"
+    "ai_image": "assets/images_ai/benda/66.webp"
   },
   {
     "id": "benda_67",
@@ -4673,7 +4673,7 @@ const VOCAB_DATA = [
     "example_id": "Mesin pabrik",
     "image": "assets/images/benda/67.webp",
     "classic_image": "assets/images_classic/benda/67.webp",
-    "ai_image": "assets/images/benda/67.webp"
+    "ai_image": "assets/images_ai/benda/67.webp"
   },
   {
     "id": "benda_68",
@@ -4690,7 +4690,7 @@ const VOCAB_DATA = [
     "example_id": "Menggunakan komputer",
     "image": "assets/images/benda/68.webp",
     "classic_image": "assets/images_classic/benda/68.webp",
-    "ai_image": "assets/images/benda/68.webp"
+    "ai_image": "assets/images_ai/benda/68.webp"
   },
   {
     "id": "benda_69",
@@ -4707,7 +4707,7 @@ const VOCAB_DATA = [
     "example_id": "Pagi yang segar",
     "image": "assets/images/benda/69.webp",
     "classic_image": "assets/images_classic/benda/69.webp",
-    "ai_image": "assets/images/benda/69.webp"
+    "ai_image": "assets/images_ai/benda/69.webp"
   },
   {
     "id": "benda_70",
@@ -4724,7 +4724,7 @@ const VOCAB_DATA = [
     "example_id": "Jam 12 siang",
     "image": "assets/images/benda/70.webp",
     "classic_image": "assets/images_classic/benda/70.webp",
-    "ai_image": "assets/images/benda/70.webp"
+    "ai_image": "assets/images_ai/benda/70.webp"
   },
   {
     "id": "benda_71",
@@ -4741,7 +4741,7 @@ const VOCAB_DATA = [
     "example_id": "Makan malam nanti malam",
     "image": "assets/images/benda/71.webp",
     "classic_image": "assets/images_classic/benda/71.webp",
-    "ai_image": "assets/images/benda/71.webp"
+    "ai_image": "assets/images_ai/benda/71.webp"
   },
   {
     "id": "benda_72",
@@ -4758,7 +4758,7 @@ const VOCAB_DATA = [
     "example_id": "Jam 9 pagi (AM)",
     "image": "assets/images/benda/72.webp",
     "classic_image": "assets/images_classic/benda/72.webp",
-    "ai_image": "assets/images/benda/72.webp"
+    "ai_image": "assets/images_ai/benda/72.webp"
   },
   {
     "id": "benda_73",
@@ -4775,7 +4775,7 @@ const VOCAB_DATA = [
     "example_id": "Jam 3 sore (PM)",
     "image": "assets/images/benda/73.webp",
     "classic_image": "assets/images_classic/benda/73.webp",
-    "ai_image": "assets/images/benda/73.webp"
+    "ai_image": "assets/images_ai/benda/73.webp"
   },
   {
     "id": "benda_74",
@@ -4792,7 +4792,7 @@ const VOCAB_DATA = [
     "example_id": "Stasiun kereta",
     "image": "assets/images/benda/74.webp",
     "classic_image": "assets/images_classic/benda/74.webp",
-    "ai_image": "assets/images/benda/74.webp"
+    "ai_image": "assets/images_ai/benda/74.webp"
   },
   {
     "id": "benda_75",
@@ -4809,7 +4809,7 @@ const VOCAB_DATA = [
     "example_id": "Pabrik mobil",
     "image": "assets/images/benda/75.webp",
     "classic_image": "assets/images_classic/benda/75.webp",
-    "ai_image": "assets/images/benda/75.webp"
+    "ai_image": "assets/images_ai/benda/75.webp"
   },
   {
     "id": "benda_76",
@@ -4826,7 +4826,7 @@ const VOCAB_DATA = [
     "example_id": "Mengambil uang di bank",
     "image": "assets/images/benda/76.webp",
     "classic_image": "assets/images_classic/benda/76.webp",
-    "ai_image": "assets/images/benda/76.webp"
+    "ai_image": "assets/images_ai/benda/76.webp"
   },
   {
     "id": "benda_77",
@@ -4843,7 +4843,7 @@ const VOCAB_DATA = [
     "example_id": "Rumah sakit besar",
     "image": "assets/images/benda/77.webp",
     "classic_image": "assets/images_classic/benda/77.webp",
-    "ai_image": "assets/images/benda/77.webp"
+    "ai_image": "assets/images_ai/benda/77.webp"
   },
   {
     "id": "benda_78",
@@ -4860,7 +4860,7 @@ const VOCAB_DATA = [
     "example_id": "Belanja di toserba",
     "image": "assets/images/benda/78.webp",
     "classic_image": "assets/images_classic/benda/78.webp",
-    "ai_image": "assets/images/benda/78.webp"
+    "ai_image": "assets/images_ai/benda/78.webp"
   },
   {
     "id": "benda_79",
@@ -4877,7 +4877,7 @@ const VOCAB_DATA = [
     "example_id": "Toko buku depan stasiun",
     "image": "assets/images/benda/79.webp",
     "classic_image": "assets/images_classic/benda/79.webp",
-    "ai_image": "assets/images/benda/79.webp"
+    "ai_image": "assets/images_ai/benda/79.webp"
   },
   {
     "id": "benda_80",
@@ -4894,7 +4894,7 @@ const VOCAB_DATA = [
     "example_id": "Potong rambut di tempat cukur",
     "image": "assets/images/benda/80.webp",
     "classic_image": "assets/images_classic/benda/80.webp",
-    "ai_image": "assets/images/benda/80.webp"
+    "ai_image": "assets/images_ai/benda/80.webp"
   },
   {
     "id": "benda_81",
@@ -4911,7 +4911,7 @@ const VOCAB_DATA = [
     "example_id": "Selamat ulang tahun",
     "image": "assets/images/benda/81.webp",
     "classic_image": "assets/images_classic/benda/81.webp",
-    "ai_image": "assets/images/benda/81.webp"
+    "ai_image": "assets/images_ai/benda/81.webp"
   },
   {
     "id": "benda_82",
@@ -4928,7 +4928,7 @@ const VOCAB_DATA = [
     "example_id": "Pesawat Jepang",
     "image": "assets/images/benda/82.webp",
     "classic_image": "assets/images_classic/benda/82.webp",
-    "ai_image": "assets/images/benda/82.webp"
+    "ai_image": "assets/images_ai/benda/82.webp"
   },
   {
     "id": "benda_83",
@@ -4945,7 +4945,7 @@ const VOCAB_DATA = [
     "example_id": "Naik Shinkansen",
     "image": "assets/images/benda/83.webp",
     "classic_image": "assets/images_classic/benda/83.webp",
-    "ai_image": "assets/images/benda/83.webp"
+    "ai_image": "assets/images_ai/benda/83.webp"
   },
   {
     "id": "benda_84",
@@ -4962,7 +4962,7 @@ const VOCAB_DATA = [
     "example_id": "Kereta listrik penuh sesak",
     "image": "assets/images/benda/84.webp",
     "classic_image": "assets/images_classic/benda/84.webp",
-    "ai_image": "assets/images/benda/84.webp"
+    "ai_image": "assets/images_ai/benda/84.webp"
   },
   {
     "id": "benda_85",
@@ -4979,7 +4979,7 @@ const VOCAB_DATA = [
     "example_id": "Kereta bawah tanah Tokyo",
     "image": "assets/images/benda/85.webp",
     "classic_image": "assets/images_classic/benda/85.webp",
-    "ai_image": "assets/images/benda/85.webp"
+    "ai_image": "assets/images_ai/benda/85.webp"
   },
   {
     "id": "benda_86",
@@ -4996,7 +4996,7 @@ const VOCAB_DATA = [
     "example_id": "Pergi naik taksi",
     "image": "assets/images/benda/86.webp",
     "classic_image": "assets/images_classic/benda/86.webp",
-    "ai_image": "assets/images/benda/86.webp"
+    "ai_image": "assets/images_ai/benda/86.webp"
   },
   {
     "id": "benda_87",
@@ -5013,7 +5013,7 @@ const VOCAB_DATA = [
     "example_id": "Menunggu di halte bus",
     "image": "assets/images/benda/87.webp",
     "classic_image": "assets/images_classic/benda/87.webp",
-    "ai_image": "assets/images/benda/87.webp"
+    "ai_image": "assets/images_ai/benda/87.webp"
   },
   {
     "id": "benda_88",
@@ -5030,7 +5030,7 @@ const VOCAB_DATA = [
     "example_id": "Mengendarai sepeda",
     "image": "assets/images/benda/88.webp",
     "classic_image": "assets/images_classic/benda/88.webp",
-    "ai_image": "assets/images/benda/88.webp"
+    "ai_image": "assets/images_ai/benda/88.webp"
   },
   {
     "id": "benda_89",
@@ -5047,7 +5047,7 @@ const VOCAB_DATA = [
     "example_id": "Pergi jalan kaki ke stasiun",
     "image": "assets/images/benda/89.webp",
     "classic_image": "assets/images_classic/benda/89.webp",
-    "ai_image": "assets/images/benda/89.webp"
+    "ai_image": "assets/images_ai/benda/89.webp"
   },
   {
     "id": "benda_90",
@@ -5064,7 +5064,7 @@ const VOCAB_DATA = [
     "example_id": "Kapal laut yang besar",
     "image": "assets/images/benda/90.webp",
     "classic_image": "assets/images_classic/benda/90.webp",
-    "ai_image": "assets/images/benda/90.webp"
+    "ai_image": "assets/images_ai/benda/90.webp"
   },
   {
     "id": "benda_91",
@@ -5081,7 +5081,7 @@ const VOCAB_DATA = [
     "example_id": "Bepergian sendirian",
     "image": "assets/images/benda/91.webp",
     "classic_image": "assets/images_classic/benda/91.webp",
-    "ai_image": "assets/images/benda/91.webp"
+    "ai_image": "assets/images_ai/benda/91.webp"
   },
   {
     "id": "benda_92",
@@ -5098,7 +5098,7 @@ const VOCAB_DATA = [
     "example_id": "Bermain bersama teman",
     "image": "assets/images/benda/92.webp",
     "classic_image": "assets/images_classic/benda/92.webp",
-    "ai_image": "assets/images/benda/92.webp"
+    "ai_image": "assets/images_ai/benda/92.webp"
   },
   {
     "id": "benda_93",
@@ -5115,7 +5115,7 @@ const VOCAB_DATA = [
     "example_id": "Kencan bersama kekasih",
     "image": "assets/images/benda/93.webp",
     "classic_image": "assets/images_classic/benda/93.webp",
-    "ai_image": "assets/images/benda/93.webp"
+    "ai_image": "assets/images_ai/benda/93.webp"
   },
   {
     "id": "benda_94",
@@ -5132,7 +5132,7 @@ const VOCAB_DATA = [
     "example_id": "Makan pagi setiap hari",
     "image": "assets/images/benda/94.webp",
     "classic_image": "assets/images_classic/benda/94.webp",
-    "ai_image": "assets/images/benda/94.webp"
+    "ai_image": "assets/images_ai/benda/94.webp"
   },
   {
     "id": "benda_95",
@@ -5149,7 +5149,7 @@ const VOCAB_DATA = [
     "example_id": "Makan siang yang lezat",
     "image": "assets/images/benda/95.webp",
     "classic_image": "assets/images_classic/benda/95.webp",
-    "ai_image": "assets/images/benda/95.webp"
+    "ai_image": "assets/images_ai/benda/95.webp"
   },
   {
     "id": "benda_96",
@@ -5166,7 +5166,7 @@ const VOCAB_DATA = [
     "example_id": "Makan malam bersama keluarga",
     "image": "assets/images/benda/96.webp",
     "classic_image": "assets/images_classic/benda/96.webp",
-    "ai_image": "assets/images/benda/96.webp"
+    "ai_image": "assets/images_ai/benda/96.webp"
   },
   {
     "id": "benda_97",
@@ -5183,7 +5183,7 @@ const VOCAB_DATA = [
     "example_id": "Makanan enak",
     "image": "assets/images/benda/97.webp",
     "classic_image": "assets/images_classic/benda/97.webp",
-    "ai_image": "assets/images/benda/97.webp"
+    "ai_image": "assets/images_ai/benda/97.webp"
   },
   {
     "id": "benda_98",
@@ -5200,7 +5200,7 @@ const VOCAB_DATA = [
     "example_id": "Nasi hangat",
     "image": "assets/images/benda/98.webp",
     "classic_image": "assets/images_classic/benda/98.webp",
-    "ai_image": "assets/images/benda/98.webp"
+    "ai_image": "assets/images_ai/benda/98.webp"
   },
   {
     "id": "benda_99",
@@ -5217,7 +5217,7 @@ const VOCAB_DATA = [
     "example_id": "Roti panggang baru",
     "image": "assets/images/benda/99.webp",
     "classic_image": "assets/images_classic/benda/99.webp",
-    "ai_image": "assets/images/benda/99.webp"
+    "ai_image": "assets/images_ai/benda/99.webp"
   },
   {
     "id": "benda_100",
@@ -5234,7 +5234,7 @@ const VOCAB_DATA = [
     "example_id": "Daging segar",
     "image": "assets/images/benda/100.webp",
     "classic_image": "assets/images_classic/benda/100.webp",
-    "ai_image": "assets/images/benda/100.webp"
+    "ai_image": "assets/images_ai/benda/100.webp"
   },
   {
     "id": "benda_101",
@@ -5251,7 +5251,7 @@ const VOCAB_DATA = [
     "example_id": "Ikan mentah (sashimi)",
     "image": "assets/images/benda/101.webp",
     "classic_image": "assets/images_classic/benda/101.webp",
-    "ai_image": "assets/images/benda/101.webp"
+    "ai_image": "assets/images_ai/benda/101.webp"
   },
   {
     "id": "benda_102",
@@ -5268,7 +5268,7 @@ const VOCAB_DATA = [
     "example_id": "Telur rebus",
     "image": "assets/images/benda/102.webp",
     "classic_image": "assets/images_classic/benda/102.webp",
-    "ai_image": "assets/images/benda/102.webp"
+    "ai_image": "assets/images_ai/benda/102.webp"
   },
   {
     "id": "benda_103",
@@ -5285,7 +5285,7 @@ const VOCAB_DATA = [
     "example_id": "Sayuran segar",
     "image": "assets/images/benda/103.webp",
     "classic_image": "assets/images_classic/benda/103.webp",
-    "ai_image": "assets/images/benda/103.webp"
+    "ai_image": "assets/images_ai/benda/103.webp"
   },
   {
     "id": "benda_104",
@@ -5302,7 +5302,7 @@ const VOCAB_DATA = [
     "example_id": "Buah yang manis",
     "image": "assets/images/benda/104.webp",
     "classic_image": "assets/images_classic/benda/104.webp",
-    "ai_image": "assets/images/benda/104.webp"
+    "ai_image": "assets/images_ai/benda/104.webp"
   },
   {
     "id": "benda_105",
@@ -5319,7 +5319,7 @@ const VOCAB_DATA = [
     "example_id": "Apel merah",
     "image": "assets/images/benda/105.webp",
     "classic_image": "assets/images_classic/benda/105.webp",
-    "ai_image": "assets/images/benda/105.webp"
+    "ai_image": "assets/images_ai/benda/105.webp"
   },
   {
     "id": "benda_106",
@@ -5336,7 +5336,7 @@ const VOCAB_DATA = [
     "example_id": "Jeruk manis",
     "image": "assets/images/benda/106.webp",
     "classic_image": "assets/images_classic/benda/106.webp",
-    "ai_image": "assets/images/benda/106.webp"
+    "ai_image": "assets/images_ai/benda/106.webp"
   },
   {
     "id": "benda_107",
@@ -5353,7 +5353,7 @@ const VOCAB_DATA = [
     "example_id": "Pisang kuning",
     "image": "assets/images/benda/107.webp",
     "classic_image": "assets/images_classic/benda/107.webp",
-    "ai_image": "assets/images/benda/107.webp"
+    "ai_image": "assets/images_ai/benda/107.webp"
   },
   {
     "id": "benda_108",
@@ -5370,7 +5370,7 @@ const VOCAB_DATA = [
     "example_id": "Anggur ungu",
     "image": "assets/images/benda/108.webp",
     "classic_image": "assets/images_classic/benda/108.webp",
-    "ai_image": "assets/images/benda/108.webp"
+    "ai_image": "assets/images_ai/benda/108.webp"
   },
   {
     "id": "benda_109",
@@ -5387,7 +5387,7 @@ const VOCAB_DATA = [
     "example_id": "Nanas asam manis",
     "image": "assets/images/benda/109.webp",
     "classic_image": "assets/images_classic/benda/109.webp",
-    "ai_image": "assets/images/benda/109.webp"
+    "ai_image": "assets/images_ai/benda/109.webp"
   },
   {
     "id": "benda_110",
@@ -5404,7 +5404,7 @@ const VOCAB_DATA = [
     "example_id": "Semangka dingin",
     "image": "assets/images/benda/110.webp",
     "classic_image": "assets/images_classic/benda/110.webp",
-    "ai_image": "assets/images/benda/110.webp"
+    "ai_image": "assets/images_ai/benda/110.webp"
   },
   {
     "id": "benda_111",
@@ -5421,7 +5421,7 @@ const VOCAB_DATA = [
     "example_id": "Minuman dingin",
     "image": "assets/images/benda/111.webp",
     "classic_image": "assets/images_classic/benda/111.webp",
-    "ai_image": "assets/images/benda/111.webp"
+    "ai_image": "assets/images_ai/benda/111.webp"
   },
   {
     "id": "benda_112",
@@ -5438,7 +5438,7 @@ const VOCAB_DATA = [
     "example_id": "Kopi hitam",
     "image": "assets/images/benda/112.webp",
     "classic_image": "assets/images_classic/benda/112.webp",
-    "ai_image": "assets/images/benda/112.webp"
+    "ai_image": "assets/images_ai/benda/112.webp"
   },
   {
     "id": "benda_113",
@@ -5455,7 +5455,7 @@ const VOCAB_DATA = [
     "example_id": "Teh lemon / teh hitam",
     "image": "assets/images/benda/113.webp",
     "classic_image": "assets/images_classic/benda/113.webp",
-    "ai_image": "assets/images/benda/113.webp"
+    "ai_image": "assets/images_ai/benda/113.webp"
   },
   {
     "id": "benda_114",
@@ -5472,7 +5472,7 @@ const VOCAB_DATA = [
     "example_id": "Teh hijau hangat",
     "image": "assets/images/benda/114.webp",
     "classic_image": "assets/images_classic/benda/114.webp",
-    "ai_image": "assets/images/benda/114.webp"
+    "ai_image": "assets/images_ai/benda/114.webp"
   },
   {
     "id": "benda_115",
@@ -5489,7 +5489,7 @@ const VOCAB_DATA = [
     "example_id": "Susu sapi segar",
     "image": "assets/images/benda/115.webp",
     "classic_image": "assets/images_classic/benda/115.webp",
-    "ai_image": "assets/images/benda/115.webp"
+    "ai_image": "assets/images_ai/benda/115.webp"
   },
   {
     "id": "benda_116",
@@ -5506,7 +5506,7 @@ const VOCAB_DATA = [
     "example_id": "Jus jeruk",
     "image": "assets/images/benda/116.webp",
     "classic_image": "assets/images_classic/benda/116.webp",
-    "ai_image": "assets/images/benda/116.webp"
+    "ai_image": "assets/images_ai/benda/116.webp"
   },
   {
     "id": "benda_117",
@@ -5523,7 +5523,7 @@ const VOCAB_DATA = [
     "example_id": "Bir dingin",
     "image": "assets/images/benda/117.webp",
     "classic_image": "assets/images_classic/benda/117.webp",
-    "ai_image": "assets/images/benda/117.webp"
+    "ai_image": "assets/images_ai/benda/117.webp"
   },
   {
     "id": "benda_118",
@@ -5540,7 +5540,7 @@ const VOCAB_DATA = [
     "example_id": "Wiski on the rocks",
     "image": "assets/images/benda/118.webp",
     "classic_image": "assets/images_classic/benda/118.webp",
-    "ai_image": "assets/images/benda/118.webp"
+    "ai_image": "assets/images_ai/benda/118.webp"
   },
   {
     "id": "benda_119",
@@ -5557,7 +5557,7 @@ const VOCAB_DATA = [
     "example_id": "Sake Jepang",
     "image": "assets/images/benda/119.webp",
     "classic_image": "assets/images_classic/benda/119.webp",
-    "ai_image": "assets/images/benda/119.webp"
+    "ai_image": "assets/images_ai/benda/119.webp"
   },
   {
     "id": "benda_120",
@@ -5574,7 +5574,7 @@ const VOCAB_DATA = [
     "example_id": "Air dingin",
     "image": "assets/images/benda/120.webp",
     "classic_image": "assets/images_classic/benda/120.webp",
-    "ai_image": "assets/images/benda/120.webp"
+    "ai_image": "assets/images_ai/benda/120.webp"
   },
   {
     "id": "benda_121",
@@ -5591,7 +5591,7 @@ const VOCAB_DATA = [
     "example_id": "Kemeja putih",
     "image": "assets/images/benda/121.webp",
     "classic_image": "assets/images_classic/benda/121.webp",
-    "ai_image": "assets/images/benda/121.webp"
+    "ai_image": "assets/images_ai/benda/121.webp"
   },
   {
     "id": "benda_122",
@@ -5608,7 +5608,7 @@ const VOCAB_DATA = [
     "example_id": "Memakai dasi",
     "image": "assets/images/benda/122.webp",
     "classic_image": "assets/images_classic/benda/122.webp",
-    "ai_image": "assets/images/benda/122.webp"
+    "ai_image": "assets/images_ai/benda/122.webp"
   },
   {
     "id": "benda_123",
@@ -5625,7 +5625,7 @@ const VOCAB_DATA = [
     "example_id": "Sepatu kulit hitam",
     "image": "assets/images/benda/123.webp",
     "classic_image": "assets/images_classic/benda/123.webp",
-    "ai_image": "assets/images/benda/123.webp"
+    "ai_image": "assets/images_ai/benda/123.webp"
   },
   {
     "id": "benda_124",
@@ -5642,7 +5642,7 @@ const VOCAB_DATA = [
     "example_id": "Obat flu",
     "image": "assets/images/benda/124.webp",
     "classic_image": "assets/images_classic/benda/124.webp",
-    "ai_image": "assets/images/benda/124.webp"
+    "ai_image": "assets/images_ai/benda/124.webp"
   },
   {
     "id": "benda_125",
@@ -5659,7 +5659,7 @@ const VOCAB_DATA = [
     "example_id": "Bunga yang indah",
     "image": "assets/images/benda/125.webp",
     "classic_image": "assets/images_classic/benda/125.webp",
-    "ai_image": "assets/images/benda/125.webp"
+    "ai_image": "assets/images_ai/benda/125.webp"
   },
   {
     "id": "benda_126",
@@ -5676,7 +5676,7 @@ const VOCAB_DATA = [
     "example_id": "Surat untuk keluarga",
     "image": "assets/images/benda/126.webp",
     "classic_image": "assets/images_classic/benda/126.webp",
-    "ai_image": "assets/images/benda/126.webp"
+    "ai_image": "assets/images_ai/benda/126.webp"
   },
   {
     "id": "benda_127",
@@ -5693,7 +5693,7 @@ const VOCAB_DATA = [
     "example_id": "Perangko peringatan",
     "image": "assets/images/benda/127.webp",
     "classic_image": "assets/images_classic/benda/127.webp",
-    "ai_image": "assets/images/benda/127.webp"
+    "ai_image": "assets/images_ai/benda/127.webp"
   },
   {
     "id": "benda_128",
@@ -5710,7 +5710,7 @@ const VOCAB_DATA = [
     "example_id": "Amplop surat",
     "image": "assets/images/benda/128.webp",
     "classic_image": "assets/images_classic/benda/128.webp",
-    "ai_image": "assets/images/benda/128.webp"
+    "ai_image": "assets/images_ai/benda/128.webp"
   },
   {
     "id": "benda_129",
@@ -5727,7 +5727,7 @@ const VOCAB_DATA = [
     "example_id": "Mengirim via pos udara",
     "image": "assets/images/benda/129.webp",
     "classic_image": "assets/images_classic/benda/129.webp",
-    "ai_image": "assets/images/benda/129.webp"
+    "ai_image": "assets/images_ai/benda/129.webp"
   },
   {
     "id": "benda_130",
@@ -5744,7 +5744,7 @@ const VOCAB_DATA = [
     "example_id": "Kartu pos tahun baru",
     "image": "assets/images/benda/130.webp",
     "classic_image": "assets/images_classic/benda/130.webp",
-    "ai_image": "assets/images/benda/130.webp"
+    "ai_image": "assets/images_ai/benda/130.webp"
   },
   {
     "id": "benda_131",
@@ -5761,7 +5761,7 @@ const VOCAB_DATA = [
     "example_id": "Kartu pos bergambar Gn. Fuji",
     "image": "assets/images/benda/131.webp",
     "classic_image": "assets/images_classic/benda/131.webp",
-    "ai_image": "assets/images/benda/131.webp"
+    "ai_image": "assets/images_ai/benda/131.webp"
   },
   {
     "id": "benda_132",
@@ -5778,7 +5778,7 @@ const VOCAB_DATA = [
     "example_id": "Tiket kereta",
     "image": "assets/images/benda/132.webp",
     "classic_image": "assets/images_classic/benda/132.webp",
-    "ai_image": "assets/images/benda/132.webp"
+    "ai_image": "assets/images_ai/benda/132.webp"
   },
   {
     "id": "benda_133",
@@ -5795,7 +5795,7 @@ const VOCAB_DATA = [
     "example_id": "Nonton bioskop",
     "image": "assets/images/benda/133.webp",
     "classic_image": "assets/images_classic/benda/133.webp",
-    "ai_image": "assets/images/benda/133.webp"
+    "ai_image": "assets/images_ai/benda/133.webp"
   },
   {
     "id": "benda_134",
@@ -5812,7 +5812,7 @@ const VOCAB_DATA = [
     "example_id": "Kuliah umum universitas",
     "image": "assets/images/benda/134.webp",
     "classic_image": "assets/images_classic/benda/134.webp",
-    "ai_image": "assets/images/benda/134.webp"
+    "ai_image": "assets/images_ai/benda/134.webp"
   },
   {
     "id": "benda_135",
@@ -5829,7 +5829,7 @@ const VOCAB_DATA = [
     "example_id": "Makan dengan sumpit",
     "image": "assets/images/benda/135.webp",
     "classic_image": "assets/images_classic/benda/135.webp",
-    "ai_image": "assets/images/benda/135.webp"
+    "ai_image": "assets/images_ai/benda/135.webp"
   },
   {
     "id": "benda_136",
@@ -5846,7 +5846,7 @@ const VOCAB_DATA = [
     "example_id": "Sendok kari",
     "image": "assets/images/benda/136.webp",
     "classic_image": "assets/images_classic/benda/136.webp",
-    "ai_image": "assets/images/benda/136.webp"
+    "ai_image": "assets/images_ai/benda/136.webp"
   },
   {
     "id": "benda_137",
@@ -5863,7 +5863,7 @@ const VOCAB_DATA = [
     "example_id": "Garpu dan pisau",
     "image": "assets/images/benda/137.webp",
     "classic_image": "assets/images_classic/benda/137.webp",
-    "ai_image": "assets/images/benda/137.webp"
+    "ai_image": "assets/images_ai/benda/137.webp"
   },
   {
     "id": "benda_138",
@@ -5880,7 +5880,7 @@ const VOCAB_DATA = [
     "example_id": "Pisau buah",
     "image": "assets/images/benda/138.webp",
     "classic_image": "assets/images_classic/benda/138.webp",
-    "ai_image": "assets/images/benda/138.webp"
+    "ai_image": "assets/images_ai/benda/138.webp"
   },
   {
     "id": "benda_139",
@@ -5897,7 +5897,7 @@ const VOCAB_DATA = [
     "example_id": "Obeng plus",
     "image": "assets/images/benda/139.webp",
     "classic_image": "assets/images_classic/benda/139.webp",
-    "ai_image": "assets/images/benda/139.webp"
+    "ai_image": "assets/images_ai/benda/139.webp"
   },
   {
     "id": "benda_140",
@@ -5914,7 +5914,7 @@ const VOCAB_DATA = [
     "example_id": "Kunci pas baut",
     "image": "assets/images/benda/140.webp",
     "classic_image": "assets/images_classic/benda/140.webp",
-    "ai_image": "assets/images/benda/140.webp"
+    "ai_image": "assets/images_ai/benda/140.webp"
   },
   {
     "id": "benda_141",
@@ -5931,7 +5931,7 @@ const VOCAB_DATA = [
     "example_id": "Tang pemotong kawat",
     "image": "assets/images/benda/141.webp",
     "classic_image": "assets/images_classic/benda/141.webp",
-    "ai_image": "assets/images/benda/141.webp"
+    "ai_image": "assets/images_ai/benda/141.webp"
   },
   {
     "id": "benda_142",
@@ -5948,7 +5948,7 @@ const VOCAB_DATA = [
     "example_id": "Gunting pemotong kertas",
     "image": "assets/images/benda/142.webp",
     "classic_image": "assets/images_classic/benda/142.webp",
-    "ai_image": "assets/images/benda/142.webp"
+    "ai_image": "assets/images_ai/benda/142.webp"
   },
   {
     "id": "benda_143",
@@ -5965,7 +5965,7 @@ const VOCAB_DATA = [
     "example_id": "Pisau lipat saku",
     "image": "assets/images/benda/143.webp",
     "classic_image": "assets/images_classic/benda/143.webp",
-    "ai_image": "assets/images/benda/143.webp"
+    "ai_image": "assets/images_ai/benda/143.webp"
   },
   {
     "id": "benda_144",
@@ -5982,7 +5982,7 @@ const VOCAB_DATA = [
     "example_id": "Keluarga saya",
     "image": "assets/images/benda/144.webp",
     "classic_image": "assets/images_classic/benda/144.webp",
-    "ai_image": "assets/images/benda/144.webp"
+    "ai_image": "assets/images_ai/benda/144.webp"
   },
   {
     "id": "benda_145",
@@ -5999,7 +5999,7 @@ const VOCAB_DATA = [
     "example_id": "Tiga bersaudara",
     "image": "assets/images/benda/145.webp",
     "classic_image": "assets/images_classic/benda/145.webp",
-    "ai_image": "assets/images/benda/145.webp"
+    "ai_image": "assets/images_ai/benda/145.webp"
   },
   {
     "id": "benda_146",
@@ -6016,7 +6016,7 @@ const VOCAB_DATA = [
     "example_id": "Ayah dari teman",
     "image": "assets/images/benda/146.webp",
     "classic_image": "assets/images_classic/benda/146.webp",
-    "ai_image": "assets/images/benda/146.webp"
+    "ai_image": "assets/images_ai/benda/146.webp"
   },
   {
     "id": "benda_147",
@@ -6033,7 +6033,7 @@ const VOCAB_DATA = [
     "example_id": "Ibu yang baik hati",
     "image": "assets/images/benda/147.webp",
     "classic_image": "assets/images_classic/benda/147.webp",
-    "ai_image": "assets/images/benda/147.webp"
+    "ai_image": "assets/images_ai/benda/147.webp"
   },
   {
     "id": "benda_148",
@@ -6050,7 +6050,7 @@ const VOCAB_DATA = [
     "example_id": "Kakak laki-laki yang tinggi",
     "image": "assets/images/benda/148.webp",
     "classic_image": "assets/images_classic/benda/148.webp",
-    "ai_image": "assets/images/benda/148.webp"
+    "ai_image": "assets/images_ai/benda/148.webp"
   },
   {
     "id": "benda_149",
@@ -6067,7 +6067,7 @@ const VOCAB_DATA = [
     "example_id": "Kakak perempuan yang cantik",
     "image": "assets/images/benda/149.webp",
     "classic_image": "assets/images_classic/benda/149.webp",
-    "ai_image": "assets/images/benda/149.webp"
+    "ai_image": "assets/images_ai/benda/149.webp"
   },
   {
     "id": "benda_150",
@@ -6084,7 +6084,7 @@ const VOCAB_DATA = [
     "example_id": "Adik laki-laki yang sehat",
     "image": "assets/images/benda/150.webp",
     "classic_image": "assets/images_classic/benda/150.webp",
-    "ai_image": "assets/images/benda/150.webp"
+    "ai_image": "assets/images_ai/benda/150.webp"
   },
   {
     "id": "benda_151",
@@ -6101,7 +6101,7 @@ const VOCAB_DATA = [
     "example_id": "Adik perempuan yang manis",
     "image": "assets/images/benda/151.webp",
     "classic_image": "assets/images_classic/benda/151.webp",
-    "ai_image": "assets/images/benda/151.webp"
+    "ai_image": "assets/images_ai/benda/151.webp"
   },
   {
     "id": "benda_152",
@@ -6118,7 +6118,7 @@ const VOCAB_DATA = [
     "example_id": "Barang yang berat",
     "image": "assets/images/benda/152.webp",
     "classic_image": "assets/images_classic/benda/152.webp",
-    "ai_image": "assets/images/benda/152.webp"
+    "ai_image": "assets/images_ai/benda/152.webp"
   },
   {
     "id": "benda_153",
@@ -6135,7 +6135,7 @@ const VOCAB_DATA = [
     "example_id": "Katalog produk",
     "image": "assets/images/benda/153.webp",
     "classic_image": "assets/images_classic/benda/153.webp",
-    "ai_image": "assets/images/benda/153.webp"
+    "ai_image": "assets/images_ai/benda/153.webp"
   },
   {
     "id": "benda_154",
@@ -6152,7 +6152,7 @@ const VOCAB_DATA = [
     "example_id": "Laporan tugas",
     "image": "assets/images/benda/154.webp",
     "classic_image": "assets/images_classic/benda/154.webp",
-    "ai_image": "assets/images/benda/154.webp"
+    "ai_image": "assets/images_ai/benda/154.webp"
   },
   {
     "id": "benda_155",
@@ -6169,7 +6169,7 @@ const VOCAB_DATA = [
     "example_id": "Menabung uang",
     "image": "assets/images/benda/155.webp",
     "classic_image": "assets/images_classic/benda/155.webp",
-    "ai_image": "assets/images/benda/155.webp"
+    "ai_image": "assets/images_ai/benda/155.webp"
   },
   {
     "id": "benda_156",
@@ -6186,7 +6186,7 @@ const VOCAB_DATA = [
     "example_id": "Gunung Fuji",
     "image": "assets/images/benda/156.webp",
     "classic_image": "assets/images_classic/benda/156.webp",
-    "ai_image": "assets/images/benda/156.webp"
+    "ai_image": "assets/images_ai/benda/156.webp"
   },
   {
     "id": "benda_157",
@@ -6203,7 +6203,7 @@ const VOCAB_DATA = [
     "example_id": "Sungai yang jernih",
     "image": "assets/images/benda/157.webp",
     "classic_image": "assets/images_classic/benda/157.webp",
-    "ai_image": "assets/images/benda/157.webp"
+    "ai_image": "assets/images_ai/benda/157.webp"
   },
   {
     "id": "benda_158",
@@ -6220,7 +6220,7 @@ const VOCAB_DATA = [
     "example_id": "Kota yang ramai",
     "image": "assets/images/benda/158.webp",
     "classic_image": "assets/images_classic/benda/158.webp",
-    "ai_image": "assets/images/benda/158.webp"
+    "ai_image": "assets/images_ai/benda/158.webp"
   },
   {
     "id": "benda_159",
@@ -6237,7 +6237,7 @@ const VOCAB_DATA = [
     "example_id": "Laut yang biru",
     "image": "assets/images/benda/159.webp",
     "classic_image": "assets/images_classic/benda/159.webp",
-    "ai_image": "assets/images/benda/159.webp"
+    "ai_image": "assets/images_ai/benda/159.webp"
   },
   {
     "id": "benda_160",
@@ -6254,7 +6254,7 @@ const VOCAB_DATA = [
     "example_id": "Tumis jahe daging babi",
     "image": "assets/images/benda/160.webp",
     "classic_image": "assets/images_classic/benda/160.webp",
-    "ai_image": "assets/images/benda/160.webp"
+    "ai_image": "assets/images_ai/benda/160.webp"
   },
   {
     "id": "benda_161",
@@ -6271,7 +6271,7 @@ const VOCAB_DATA = [
     "example_id": "Sate ayam & daging ayam",
     "image": "assets/images/benda/161.webp",
     "classic_image": "assets/images_classic/benda/161.webp",
-    "ai_image": "assets/images/benda/161.webp"
+    "ai_image": "assets/images_ai/benda/161.webp"
   },
   {
     "id": "benda_162",
@@ -6288,7 +6288,7 @@ const VOCAB_DATA = [
     "example_id": "Daging sapi untuk sukiyaki",
     "image": "assets/images/benda/162.webp",
     "classic_image": "assets/images_classic/benda/162.webp",
-    "ai_image": "assets/images/benda/162.webp"
+    "ai_image": "assets/images_ai/benda/162.webp"
   },
   {
     "id": "benda_163",
@@ -6305,7 +6305,7 @@ const VOCAB_DATA = [
     "example_id": "Masakan buatan ibu",
     "image": "assets/images/benda/163.webp",
     "classic_image": "assets/images_classic/benda/163.webp",
-    "ai_image": "assets/images/benda/163.webp"
+    "ai_image": "assets/images_ai/benda/163.webp"
   },
   {
     "id": "benda_164",
@@ -6322,7 +6322,7 @@ const VOCAB_DATA = [
     "example_id": "Olahraga akhir pekan",
     "image": "assets/images/benda/164.webp",
     "classic_image": "assets/images_classic/benda/164.webp",
-    "ai_image": "assets/images/benda/164.webp"
+    "ai_image": "assets/images_ai/benda/164.webp"
   },
   {
     "id": "benda_165",
@@ -6339,7 +6339,7 @@ const VOCAB_DATA = [
     "example_id": "Permainan tenis meja",
     "image": "assets/images/benda/165.webp",
     "classic_image": "assets/images_classic/benda/165.webp",
-    "ai_image": "assets/images/benda/165.webp"
+    "ai_image": "assets/images_ai/benda/165.webp"
   },
   {
     "id": "benda_166",
@@ -6356,7 +6356,7 @@ const VOCAB_DATA = [
     "example_id": "Lapangan tenis",
     "image": "assets/images/benda/166.webp",
     "classic_image": "assets/images_classic/benda/166.webp",
-    "ai_image": "assets/images/benda/166.webp"
+    "ai_image": "assets/images_ai/benda/166.webp"
   },
   {
     "id": "benda_167",
@@ -6373,7 +6373,7 @@ const VOCAB_DATA = [
     "example_id": "Pertandingan sepak bola",
     "image": "assets/images/benda/167.webp",
     "classic_image": "assets/images_classic/benda/167.webp",
-    "ai_image": "assets/images/benda/167.webp"
+    "ai_image": "assets/images_ai/benda/167.webp"
   },
   {
     "id": "benda_168",
@@ -6390,7 +6390,7 @@ const VOCAB_DATA = [
     "example_id": "Pergi main ski ke salju",
     "image": "assets/images/benda/168.webp",
     "classic_image": "assets/images_classic/benda/168.webp",
-    "ai_image": "assets/images/benda/168.webp"
+    "ai_image": "assets/images_ai/benda/168.webp"
   },
   {
     "id": "benda_169",
@@ -6407,7 +6407,7 @@ const VOCAB_DATA = [
     "example_id": "Pertandingan pro baseball",
     "image": "assets/images/benda/169.webp",
     "classic_image": "assets/images_classic/benda/169.webp",
-    "ai_image": "assets/images/benda/169.webp"
+    "ai_image": "assets/images_ai/benda/169.webp"
   },
   {
     "id": "benda_170",
@@ -6424,7 +6424,7 @@ const VOCAB_DATA = [
     "example_id": "Musik klasik",
     "image": "assets/images/benda/170.webp",
     "classic_image": "assets/images_classic/benda/170.webp",
-    "ai_image": "assets/images/benda/170.webp"
+    "ai_image": "assets/images_ai/benda/170.webp"
   },
   {
     "id": "benda_171",
@@ -6441,7 +6441,7 @@ const VOCAB_DATA = [
     "example_id": "Lagu Jepang",
     "image": "assets/images/benda/171.webp",
     "classic_image": "assets/images_classic/benda/171.webp",
-    "ai_image": "assets/images/benda/171.webp"
+    "ai_image": "assets/images_ai/benda/171.webp"
   },
   {
     "id": "benda_172",
@@ -6458,7 +6458,7 @@ const VOCAB_DATA = [
     "example_id": "Gitar akustik",
     "image": "assets/images/benda/172.webp",
     "classic_image": "assets/images_classic/benda/172.webp",
-    "ai_image": "assets/images/benda/172.webp"
+    "ai_image": "assets/images_ai/benda/172.webp"
   },
   {
     "id": "benda_173",
@@ -6475,7 +6475,7 @@ const VOCAB_DATA = [
     "example_id": "Dansa berpasangan",
     "image": "assets/images/benda/173.webp",
     "classic_image": "assets/images_classic/benda/173.webp",
-    "ai_image": "assets/images/benda/173.webp"
+    "ai_image": "assets/images_ai/benda/173.webp"
   },
   {
     "id": "benda_174",
@@ -6492,7 +6492,7 @@ const VOCAB_DATA = [
     "example_id": "Menghafal huruf kanji",
     "image": "assets/images/benda/174.webp",
     "classic_image": "assets/images_classic/benda/174.webp",
-    "ai_image": "assets/images/benda/174.webp"
+    "ai_image": "assets/images_ai/benda/174.webp"
   },
   {
     "id": "benda_175",
@@ -6509,7 +6509,7 @@ const VOCAB_DATA = [
     "example_id": "Menulis hiragana",
     "image": "assets/images/benda/175.webp",
     "classic_image": "assets/images_classic/benda/175.webp",
-    "ai_image": "assets/images/benda/175.webp"
+    "ai_image": "assets/images_ai/benda/175.webp"
   },
   {
     "id": "benda_176",
@@ -6526,7 +6526,7 @@ const VOCAB_DATA = [
     "example_id": "Kosakata katakana",
     "image": "assets/images/benda/176.webp",
     "classic_image": "assets/images_classic/benda/176.webp",
-    "ai_image": "assets/images/benda/176.webp"
+    "ai_image": "assets/images_ai/benda/176.webp"
   },
   {
     "id": "benda_177",
@@ -6543,7 +6543,7 @@ const VOCAB_DATA = [
     "example_id": "Menulis dalam romaji",
     "image": "assets/images/benda/177.webp",
     "classic_image": "assets/images_classic/benda/177.webp",
-    "ai_image": "assets/images/benda/177.webp"
+    "ai_image": "assets/images_ai/benda/177.webp"
   },
   {
     "id": "benda_178",
@@ -6560,7 +6560,7 @@ const VOCAB_DATA = [
     "example_id": "Pergi ke kantor pos",
     "image": "assets/images/benda/178.webp",
     "classic_image": "assets/images_classic/benda/178.webp",
-    "ai_image": "assets/images/benda/178.webp"
+    "ai_image": "assets/images_ai/benda/178.webp"
   },
   {
     "id": "benda_179",
@@ -6577,7 +6577,7 @@ const VOCAB_DATA = [
     "example_id": "Memasukkan surat ke bis surat",
     "image": "assets/images/benda/179.webp",
     "classic_image": "assets/images_classic/benda/179.webp",
-    "ai_image": "assets/images/benda/179.webp"
+    "ai_image": "assets/images_ai/benda/179.webp"
   },
   {
     "id": "benda_180",
@@ -6594,7 +6594,7 @@ const VOCAB_DATA = [
     "example_id": "Restoran mewah",
     "image": "assets/images/benda/180.webp",
     "classic_image": "assets/images_classic/benda/180.webp",
-    "ai_image": "assets/images/benda/180.webp"
+    "ai_image": "assets/images_ai/benda/180.webp"
   },
   {
     "id": "benda_181",
@@ -6611,7 +6611,7 @@ const VOCAB_DATA = [
     "example_id": "Sekolah dasar dan menengah",
     "image": "assets/images/benda/181.webp",
     "classic_image": "assets/images_classic/benda/181.webp",
-    "ai_image": "assets/images/benda/181.webp"
+    "ai_image": "assets/images_ai/benda/181.webp"
   },
   {
     "id": "benda_182",
@@ -6628,7 +6628,7 @@ const VOCAB_DATA = [
     "example_id": "Kedutaan Besar Jepang",
     "image": "assets/images/benda/182.webp",
     "classic_image": "assets/images_classic/benda/182.webp",
-    "ai_image": "assets/images/benda/182.webp"
+    "ai_image": "assets/images_ai/benda/182.webp"
   },
   {
     "id": "benda_183",
@@ -6645,7 +6645,7 @@ const VOCAB_DATA = [
     "example_id": "Perpanjangan paspor",
     "image": "assets/images/benda/183.webp",
     "classic_image": "assets/images_classic/benda/183.webp",
-    "ai_image": "assets/images/benda/183.webp"
+    "ai_image": "assets/images_ai/benda/183.webp"
   },
   {
     "id": "benda_184",
@@ -6662,7 +6662,7 @@ const VOCAB_DATA = [
     "example_id": "Taman hijau",
     "image": "assets/images/benda/184.webp",
     "classic_image": "assets/images_classic/benda/184.webp",
-    "ai_image": "assets/images/benda/184.webp"
+    "ai_image": "assets/images_ai/benda/184.webp"
   },
   {
     "id": "benda_185",
@@ -6679,7 +6679,7 @@ const VOCAB_DATA = [
     "example_id": "Gedung pencakar langit",
     "image": "assets/images/benda/185.webp",
     "classic_image": "assets/images_classic/benda/185.webp",
-    "ai_image": "assets/images/benda/185.webp"
+    "ai_image": "assets/images_ai/benda/185.webp"
   },
   {
     "id": "benda_186",
@@ -6696,7 +6696,7 @@ const VOCAB_DATA = [
     "example_id": "Pria yang ramah",
     "image": "assets/images/benda/186.webp",
     "classic_image": "assets/images_classic/benda/186.webp",
-    "ai_image": "assets/images/benda/186.webp"
+    "ai_image": "assets/images_ai/benda/186.webp"
   },
   {
     "id": "benda_187",
@@ -6713,7 +6713,7 @@ const VOCAB_DATA = [
     "example_id": "Wanita yang lembut",
     "image": "assets/images/benda/187.webp",
     "classic_image": "assets/images_classic/benda/187.webp",
-    "ai_image": "assets/images/benda/187.webp"
+    "ai_image": "assets/images_ai/benda/187.webp"
   },
   {
     "id": "benda_188",
@@ -6730,7 +6730,7 @@ const VOCAB_DATA = [
     "example_id": "Di atas meja",
     "image": "assets/images/benda/188.webp",
     "classic_image": "assets/images_classic/benda/188.webp",
-    "ai_image": "assets/images/benda/188.webp"
+    "ai_image": "assets/images_ai/benda/188.webp"
   },
   {
     "id": "benda_189",
@@ -6747,7 +6747,7 @@ const VOCAB_DATA = [
     "example_id": "Di bawah meja",
     "image": "assets/images/benda/189.webp",
     "classic_image": "assets/images_classic/benda/189.webp",
-    "ai_image": "assets/images/benda/189.webp"
+    "ai_image": "assets/images_ai/benda/189.webp"
   },
   {
     "id": "benda_190",
@@ -6764,7 +6764,7 @@ const VOCAB_DATA = [
     "example_id": "Di depan stasiun",
     "image": "assets/images/benda/190.webp",
     "classic_image": "assets/images_classic/benda/190.webp",
-    "ai_image": "assets/images/benda/190.webp"
+    "ai_image": "assets/images_ai/benda/190.webp"
   },
   {
     "id": "benda_191",
@@ -6781,7 +6781,7 @@ const VOCAB_DATA = [
     "example_id": "Di belakang mobil",
     "image": "assets/images/benda/191.webp",
     "classic_image": "assets/images_classic/benda/191.webp",
-    "ai_image": "assets/images/benda/191.webp"
+    "ai_image": "assets/images_ai/benda/191.webp"
   },
   {
     "id": "benda_192",
@@ -6798,7 +6798,7 @@ const VOCAB_DATA = [
     "example_id": "Tangan kanan / sebelah kanan",
     "image": "assets/images/benda/192.webp",
     "classic_image": "assets/images_classic/benda/192.webp",
-    "ai_image": "assets/images/benda/192.webp"
+    "ai_image": "assets/images_ai/benda/192.webp"
   },
   {
     "id": "benda_193",
@@ -6815,7 +6815,7 @@ const VOCAB_DATA = [
     "example_id": "Berjalan di sisi kiri",
     "image": "assets/images/benda/193.webp",
     "classic_image": "assets/images_classic/benda/193.webp",
-    "ai_image": "assets/images/benda/193.webp"
+    "ai_image": "assets/images_ai/benda/193.webp"
   },
   {
     "id": "benda_194",
@@ -6832,7 +6832,7 @@ const VOCAB_DATA = [
     "example_id": "Di dalam kotak",
     "image": "assets/images/benda/194.webp",
     "classic_image": "assets/images_classic/benda/194.webp",
-    "ai_image": "assets/images/benda/194.webp"
+    "ai_image": "assets/images_ai/benda/194.webp"
   },
   {
     "id": "benda_195",
@@ -6849,7 +6849,7 @@ const VOCAB_DATA = [
     "example_id": "Di luar kamar",
     "image": "assets/images/benda/195.webp",
     "classic_image": "assets/images_classic/benda/195.webp",
-    "ai_image": "assets/images/benda/195.webp"
+    "ai_image": "assets/images_ai/benda/195.webp"
   },
   {
     "id": "benda_196",
@@ -6866,7 +6866,7 @@ const VOCAB_DATA = [
     "example_id": "Di antara stasiun dan bank",
     "image": "assets/images/benda/196.webp",
     "classic_image": "assets/images_classic/benda/196.webp",
-    "ai_image": "assets/images/benda/196.webp"
+    "ai_image": "assets/images_ai/benda/196.webp"
   },
   {
     "id": "benda_197",
@@ -6883,7 +6883,7 @@ const VOCAB_DATA = [
     "example_id": "Cuaca bagus hari ini",
     "image": "assets/images/benda/197.webp",
     "classic_image": "assets/images_classic/benda/197.webp",
-    "ai_image": "assets/images/benda/197.webp"
+    "ai_image": "assets/images_ai/benda/197.webp"
   },
   {
     "id": "benda_198",
@@ -6900,7 +6900,7 @@ const VOCAB_DATA = [
     "example_id": "Besok cerah",
     "image": "assets/images/benda/198.webp",
     "classic_image": "assets/images_classic/benda/198.webp",
-    "ai_image": "assets/images/benda/198.webp"
+    "ai_image": "assets/images_ai/benda/198.webp"
   },
   {
     "id": "benda_199",
@@ -6917,7 +6917,7 @@ const VOCAB_DATA = [
     "example_id": "Cuaca mendung",
     "image": "assets/images/benda/199.webp",
     "classic_image": "assets/images_classic/benda/199.webp",
-    "ai_image": "assets/images/benda/199.webp"
+    "ai_image": "assets/images_ai/benda/199.webp"
   },
   {
     "id": "benda_200",
@@ -6934,7 +6934,7 @@ const VOCAB_DATA = [
     "example_id": "Hujan deras turun",
     "image": "assets/images/benda/200.webp",
     "classic_image": "assets/images_classic/benda/200.webp",
-    "ai_image": "assets/images/benda/200.webp"
+    "ai_image": "assets/images_ai/benda/200.webp"
   },
   {
     "id": "benda_201",
@@ -6951,7 +6951,7 @@ const VOCAB_DATA = [
     "example_id": "Boneka salju putih",
     "image": "assets/images/benda/201.webp",
     "classic_image": "assets/images_classic/benda/201.webp",
-    "ai_image": "assets/images/benda/201.webp"
+    "ai_image": "assets/images_ai/benda/201.webp"
   },
   {
     "id": "benda_202",
@@ -6968,7 +6968,7 @@ const VOCAB_DATA = [
     "example_id": "Wisata perjalanan ke Kyoto",
     "image": "assets/images/benda/202.webp",
     "classic_image": "assets/images_classic/benda/202.webp",
-    "ai_image": "assets/images/benda/202.webp"
+    "ai_image": "assets/images_ai/benda/202.webp"
   },
   {
     "id": "benda_203",
@@ -6985,7 +6985,7 @@ const VOCAB_DATA = [
     "example_id": "Oleh-oleh khas Jepang",
     "image": "assets/images/benda/203.webp",
     "classic_image": "assets/images_classic/benda/203.webp",
-    "ai_image": "assets/images/benda/203.webp"
+    "ai_image": "assets/images_ai/benda/203.webp"
   },
   {
     "id": "benda_204",
@@ -7002,7 +7002,7 @@ const VOCAB_DATA = [
     "example_id": "Pekerjaan sehari-hari",
     "image": "assets/images/benda/204.webp",
     "classic_image": "assets/images_classic/benda/204.webp",
-    "ai_image": "assets/images/benda/204.webp"
+    "ai_image": "assets/images_ai/benda/204.webp"
   },
   {
     "id": "benda_205",
@@ -7019,7 +7019,7 @@ const VOCAB_DATA = [
     "example_id": "Guru bahasa Jepang",
     "image": "assets/images/benda/205.webp",
     "classic_image": "assets/images_classic/benda/205.webp",
-    "ai_image": "assets/images/benda/205.webp"
+    "ai_image": "assets/images_ai/benda/205.webp"
   },
   {
     "id": "benda_206",
@@ -7036,7 +7036,7 @@ const VOCAB_DATA = [
     "example_id": "Pekerja kantoran Jepang",
     "image": "assets/images/benda/206.webp",
     "classic_image": "assets/images_classic/benda/206.webp",
-    "ai_image": "assets/images/benda/206.webp"
+    "ai_image": "assets/images_ai/benda/206.webp"
   },
   {
     "id": "benda_207",
@@ -7053,7 +7053,7 @@ const VOCAB_DATA = [
     "example_id": "Pak polisi di pos koban",
     "image": "assets/images/benda/207.webp",
     "classic_image": "assets/images_classic/benda/207.webp",
-    "ai_image": "assets/images/benda/207.webp"
+    "ai_image": "assets/images_ai/benda/207.webp"
   },
   {
     "id": "benda_208",
@@ -7070,7 +7070,7 @@ const VOCAB_DATA = [
     "example_id": "Dokter di rumah sakit",
     "image": "assets/images/benda/208.webp",
     "classic_image": "assets/images_classic/benda/208.webp",
-    "ai_image": "assets/images/benda/208.webp"
+    "ai_image": "assets/images_ai/benda/208.webp"
   },
   {
     "id": "benda_209",
@@ -7087,7 +7087,7 @@ const VOCAB_DATA = [
     "example_id": "Insinyur mesin",
     "image": "assets/images/benda/209.webp",
     "classic_image": "assets/images_classic/benda/209.webp",
-    "ai_image": "assets/images/benda/209.webp"
+    "ai_image": "assets/images_ai/benda/209.webp"
   },
   {
     "id": "benda_210",
@@ -7104,7 +7104,7 @@ const VOCAB_DATA = [
     "example_id": "Radio kaset antik",
     "image": "assets/images/benda/210.webp",
     "classic_image": "assets/images_classic/benda/210.webp",
-    "ai_image": "assets/images/benda/210.webp"
+    "ai_image": "assets/images_ai/benda/210.webp"
   },
   {
     "id": "benda_211",
@@ -7121,7 +7121,7 @@ const VOCAB_DATA = [
     "example_id": "Garam dapur untuk memasak",
     "image": "assets/images/benda/211.webp",
     "classic_image": "assets/images_classic/benda/211.webp",
-    "ai_image": "assets/images/benda/211.webp"
+    "ai_image": "assets/images_ai/benda/211.webp"
   },
   {
     "id": "benda_212",
@@ -7138,7 +7138,7 @@ const VOCAB_DATA = [
     "example_id": "Gula pasir manis",
     "image": "assets/images/benda/212.webp",
     "classic_image": "assets/images_classic/benda/212.webp",
-    "ai_image": "assets/images/benda/212.webp"
+    "ai_image": "assets/images_ai/benda/212.webp"
   },
   {
     "id": "benda_213",
@@ -7155,7 +7155,7 @@ const VOCAB_DATA = [
     "example_id": "Kecap asin shoyu",
     "image": "assets/images/benda/213.webp",
     "classic_image": "assets/images_classic/benda/213.webp",
-    "ai_image": "assets/images/benda/213.webp"
+    "ai_image": "assets/images_ai/benda/213.webp"
   },
   {
     "id": "benda_214",
@@ -7172,7 +7172,7 @@ const VOCAB_DATA = [
     "example_id": "Sabun mandi wangi",
     "image": "assets/images/benda/214.webp",
     "classic_image": "assets/images_classic/benda/214.webp",
-    "ai_image": "assets/images/benda/214.webp"
+    "ai_image": "assets/images_ai/benda/214.webp"
   },
   {
     "id": "benda_215",
@@ -7189,7 +7189,7 @@ const VOCAB_DATA = [
     "example_id": "Handuk bersih",
     "image": "assets/images/benda/215.webp",
     "classic_image": "assets/images_classic/benda/215.webp",
-    "ai_image": "assets/images/benda/215.webp"
+    "ai_image": "assets/images_ai/benda/215.webp"
   },
   {
     "id": "benda_216",
@@ -7206,7 +7206,7 @@ const VOCAB_DATA = [
     "example_id": "Memakai pasta gigi",
     "image": "assets/images/benda/216.webp",
     "classic_image": "assets/images_classic/benda/216.webp",
-    "ai_image": "assets/images/benda/216.webp"
+    "ai_image": "assets/images_ai/benda/216.webp"
   },
   {
     "id": "benda_217",
@@ -7223,7 +7223,7 @@ const VOCAB_DATA = [
     "example_id": "Sikat gigi baru",
     "image": "assets/images/benda/217.webp",
     "classic_image": "assets/images_classic/benda/217.webp",
-    "ai_image": "assets/images/benda/217.webp"
+    "ai_image": "assets/images_ai/benda/217.webp"
   },
   {
     "id": "benda_218",
@@ -7240,7 +7240,7 @@ const VOCAB_DATA = [
     "example_id": "Sampo pencuci rambut",
     "image": "assets/images/benda/218.webp",
     "classic_image": "assets/images_classic/benda/218.webp",
-    "ai_image": "assets/images/benda/218.webp"
+    "ai_image": "assets/images_ai/benda/218.webp"
   },
   {
     "id": "benda_219",
@@ -7257,7 +7257,7 @@ const VOCAB_DATA = [
     "example_id": "Payung di hari hujan",
     "image": "assets/images/benda/219.webp",
     "classic_image": "assets/images_classic/benda/219.webp",
-    "ai_image": "assets/images/benda/219.webp"
+    "ai_image": "assets/images_ai/benda/219.webp"
   },
   {
     "id": "benda_220",
@@ -7274,7 +7274,7 @@ const VOCAB_DATA = [
     "example_id": "Baju baru",
     "image": "assets/images/benda/220.webp",
     "classic_image": "assets/images_classic/benda/220.webp",
-    "ai_image": "assets/images/benda/220.webp"
+    "ai_image": "assets/images_ai/benda/220.webp"
   },
   {
     "id": "benda_221",
@@ -7291,7 +7291,7 @@ const VOCAB_DATA = [
     "example_id": "Baju adat tradisional kimono",
     "image": "assets/images/benda/221.webp",
     "classic_image": "assets/images_classic/benda/221.webp",
-    "ai_image": "assets/images/benda/221.webp"
+    "ai_image": "assets/images_ai/benda/221.webp"
   },
   {
     "id": "benda_222",
@@ -7308,7 +7308,7 @@ const VOCAB_DATA = [
     "example_id": "Wajah tersenyum",
     "image": "assets/images/benda/222.webp",
     "classic_image": "assets/images_classic/benda/222.webp",
-    "ai_image": "assets/images/benda/222.webp"
+    "ai_image": "assets/images_ai/benda/222.webp"
   },
   {
     "id": "benda_223",
@@ -7325,7 +7325,7 @@ const VOCAB_DATA = [
     "example_id": "Rambut hitam",
     "image": "assets/images/benda/223.webp",
     "classic_image": "assets/images_classic/benda/223.webp",
-    "ai_image": "assets/images/benda/223.webp"
+    "ai_image": "assets/images_ai/benda/223.webp"
   },
   {
     "id": "benda_224",
@@ -7342,7 +7342,7 @@ const VOCAB_DATA = [
     "example_id": "Mata yang besar",
     "image": "assets/images/benda/224.webp",
     "classic_image": "assets/images_classic/benda/224.webp",
-    "ai_image": "assets/images/benda/224.webp"
+    "ai_image": "assets/images_ai/benda/224.webp"
   },
   {
     "id": "benda_225",
@@ -7359,7 +7359,7 @@ const VOCAB_DATA = [
     "example_id": "Mendengarkan telinga",
     "image": "assets/images/benda/225.webp",
     "classic_image": "assets/images_classic/benda/225.webp",
-    "ai_image": "assets/images/benda/225.webp"
+    "ai_image": "assets/images_ai/benda/225.webp"
   },
   {
     "id": "benda_226",
@@ -7376,7 +7376,7 @@ const VOCAB_DATA = [
     "example_id": "Hidung mancung",
     "image": "assets/images/benda/226.webp",
     "classic_image": "assets/images_classic/benda/226.webp",
-    "ai_image": "assets/images/benda/226.webp"
+    "ai_image": "assets/images_ai/benda/226.webp"
   },
   {
     "id": "benda_227",
@@ -7393,7 +7393,7 @@ const VOCAB_DATA = [
     "example_id": "Membuka mulut",
     "image": "assets/images/benda/227.webp",
     "classic_image": "assets/images_classic/benda/227.webp",
-    "ai_image": "assets/images/benda/227.webp"
+    "ai_image": "assets/images_ai/benda/227.webp"
   },
   {
     "id": "benda_228",
@@ -7410,7 +7410,7 @@ const VOCAB_DATA = [
     "example_id": "Gigi yang putih",
     "image": "assets/images/benda/228.webp",
     "classic_image": "assets/images_classic/benda/228.webp",
-    "ai_image": "assets/images/benda/228.webp"
+    "ai_image": "assets/images_ai/benda/228.webp"
   },
   {
     "id": "benda_229",
@@ -7427,7 +7427,7 @@ const VOCAB_DATA = [
     "example_id": "Tangan yang bersih",
     "image": "assets/images/benda/229.webp",
     "classic_image": "assets/images_classic/benda/229.webp",
-    "ai_image": "assets/images/benda/229.webp"
+    "ai_image": "assets/images_ai/benda/229.webp"
   },
   {
     "id": "benda_230",
@@ -7444,7 +7444,7 @@ const VOCAB_DATA = [
     "example_id": "Kaki yang jenjang",
     "image": "assets/images/benda/230.webp",
     "classic_image": "assets/images_classic/benda/230.webp",
-    "ai_image": "assets/images/benda/230.webp"
+    "ai_image": "assets/images_ai/benda/230.webp"
   },
   {
     "id": "benda_231",
@@ -7461,7 +7461,7 @@ const VOCAB_DATA = [
     "example_id": "Peralatan elektronik Jepang",
     "image": "assets/images/benda/231.webp",
     "classic_image": "assets/images_classic/benda/231.webp",
-    "ai_image": "assets/images/benda/231.webp"
+    "ai_image": "assets/images_ai/benda/231.webp"
   },
   {
     "id": "benda_232",
@@ -7478,7 +7478,7 @@ const VOCAB_DATA = [
     "example_id": "Lemari es besar",
     "image": "assets/images/benda/232.webp",
     "classic_image": "assets/images_classic/benda/232.webp",
-    "ai_image": "assets/images/benda/232.webp"
+    "ai_image": "assets/images_ai/benda/232.webp"
   },
   {
     "id": "benda_233",
@@ -7495,7 +7495,7 @@ const VOCAB_DATA = [
     "example_id": "Rice cooker listrik",
     "image": "assets/images/benda/233.webp",
     "classic_image": "assets/images_classic/benda/233.webp",
-    "ai_image": "assets/images/benda/233.webp"
+    "ai_image": "assets/images_ai/benda/233.webp"
   },
   {
     "id": "benda_234",
@@ -7512,7 +7512,7 @@ const VOCAB_DATA = [
     "example_id": "Membersihkan dengan vacuum cleaner",
     "image": "assets/images/benda/234.webp",
     "classic_image": "assets/images_classic/benda/234.webp",
-    "ai_image": "assets/images/benda/234.webp"
+    "ai_image": "assets/images_ai/benda/234.webp"
   },
   {
     "id": "benda_235",
@@ -7529,7 +7529,7 @@ const VOCAB_DATA = [
     "example_id": "Mesin cuci otomatis",
     "image": "assets/images/benda/235.webp",
     "classic_image": "assets/images_classic/benda/235.webp",
-    "ai_image": "assets/images/benda/235.webp"
+    "ai_image": "assets/images_ai/benda/235.webp"
   },
   {
     "id": "benda_236",
@@ -7546,7 +7546,7 @@ const VOCAB_DATA = [
     "example_id": "Mantel hangat",
     "image": "assets/images/benda/236.webp",
     "classic_image": "assets/images_classic/benda/236.webp",
-    "ai_image": "assets/images/benda/236.webp"
+    "ai_image": "assets/images_ai/benda/236.webp"
   },
   {
     "id": "benda_237",
@@ -7563,7 +7563,7 @@ const VOCAB_DATA = [
     "example_id": "Mantel musim dingin",
     "image": "assets/images/benda/237.webp",
     "classic_image": "assets/images_classic/benda/237.webp",
-    "ai_image": "assets/images/benda/237.webp"
+    "ai_image": "assets/images_ai/benda/237.webp"
   },
   {
     "id": "benda_238",
@@ -7580,7 +7580,7 @@ const VOCAB_DATA = [
     "example_id": "Sweater rajut wol",
     "image": "assets/images/benda/238.webp",
     "classic_image": "assets/images_classic/benda/238.webp",
-    "ai_image": "assets/images/benda/238.webp"
+    "ai_image": "assets/images_ai/benda/238.webp"
   },
   {
     "id": "benda_239",
@@ -7597,7 +7597,7 @@ const VOCAB_DATA = [
     "example_id": "Topi anyam",
     "image": "assets/images/benda/239.webp",
     "classic_image": "assets/images_classic/benda/239.webp",
-    "ai_image": "assets/images/benda/239.webp"
+    "ai_image": "assets/images_ai/benda/239.webp"
   },
   {
     "id": "benda_240",
@@ -7614,7 +7614,7 @@ const VOCAB_DATA = [
     "example_id": "Sarung tangan kulit",
     "image": "assets/images/benda/240.webp",
     "classic_image": "assets/images_classic/benda/240.webp",
-    "ai_image": "assets/images/benda/240.webp"
+    "ai_image": "assets/images_ai/benda/240.webp"
   },
   {
     "id": "benda_241",
@@ -7631,7 +7631,7 @@ const VOCAB_DATA = [
     "example_id": "Syal leher wol",
     "image": "assets/images/benda/241.webp",
     "classic_image": "assets/images_classic/benda/241.webp",
-    "ai_image": "assets/images/benda/241.webp"
+    "ai_image": "assets/images_ai/benda/241.webp"
   },
   {
     "id": "benda_242",
@@ -7648,7 +7648,7 @@ const VOCAB_DATA = [
     "example_id": "Perempatan jalan yang ramai",
     "image": "assets/images/benda/242.webp",
     "classic_image": "assets/images_classic/benda/242.webp",
-    "ai_image": "assets/images/benda/242.webp"
+    "ai_image": "assets/images_ai/benda/242.webp"
   },
   {
     "id": "benda_243",
@@ -7665,7 +7665,7 @@ const VOCAB_DATA = [
     "example_id": "Lampu lalu lintas merah dan hijau",
     "image": "assets/images/benda/243.webp",
     "classic_image": "assets/images_classic/benda/243.webp",
-    "ai_image": "assets/images/benda/243.webp"
+    "ai_image": "assets/images_ai/benda/243.webp"
   },
   {
     "id": "benda_244",
@@ -7682,7 +7682,7 @@ const VOCAB_DATA = [
     "example_id": "Hobi saya adalah membaca buku",
     "image": "assets/images/benda/244.webp",
     "classic_image": "assets/images_classic/benda/244.webp",
-    "ai_image": "assets/images/benda/244.webp"
+    "ai_image": "assets/images_ai/benda/244.webp"
   },
   {
     "id": "tani_1",
