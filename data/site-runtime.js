@@ -128,6 +128,10 @@
         --app-accent-2: color-mix(in srgb, ${accent} 50%, #FFFFFF);
         --app-accent-ink: #00101F; --app-danger: color-mix(in srgb, ${accent} 50%, #FFFFFF);
       }
+      /* Tema Editorial membalik warna tab aktif; paksa kontras di dark mode. */
+      html.dark .deck-switch-btn.active,
+      html.dark .deck-switch-btn.active b,
+      html.dark .deck-switch-btn.active small { color: #FFFFFF !important; }
       body { font-family: var(--font-text); }
     `;
   }
