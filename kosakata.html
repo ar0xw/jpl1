@@ -484,9 +484,9 @@
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight flex items-center gap-2 whitespace-nowrap">
             <span id="headerMainTitle">Kosakata <span class="hidden sm:inline">Bergambar</span></span>
-            <span id="headerCountBadge" class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">452 Kata</span>
+            <span id="headerCountBadge" class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">893 Kata</span>
           </h1>
-          <p id="headerSubtitle" class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Minna no Nihongo &middot; Kata Sifat, Kata Kerja, Kata Benda</p>
+          <p id="headerSubtitle" class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Minna no Nihongo &middot; Kata Sifat, Kata Kerja, Kata Benda, Kotoba IM Japan</p>
         </div>
       </div>
 
@@ -517,7 +517,7 @@
       <!-- Kategori Filter -->
       <div id="categoryTabBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 pr-1">
         <button onclick="setCategory('all')" id="tab_all" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-blue); color: #FFFFFF;">
-          Semua (452)
+          Semua (893)
         </button>
         <button onclick="setCategory('sifat')" id="tab_sifat" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Kata Sifat (71)
@@ -527,6 +527,9 @@
         </button>
         <button onclick="setCategory('benda')" id="tab_benda" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Kata Benda (244)
+        </button>
+        <button onclick="setCategory('imjapan')" id="tab_imjapan" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+          Kotoba IM Japan (441)
         </button>
         <button onclick="setCategory('fav')" id="tab_fav" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Favorit (<span id="favCount">0</span>)
@@ -835,6 +838,7 @@
             <option value="sifat" id="printOptSifat">Kata Sifat (71)</option>
             <option value="kerja" id="printOptKerja">Kata Kerja (137)</option>
             <option value="benda" id="printOptBenda">Kata Benda (244)</option>
+            <option value="imjapan" id="printOptImjapan">Kotoba IM Japan (441)</option>
             <option value="fav" id="printOptFav">Favorit (0)</option>
           </select>
         </div>
@@ -863,6 +867,32 @@
 
   <!-- Load Database Kosakata -->
   <script src="data/vocab.js"></script>
+  <script src="data/imjapan.js"></script>
+  <script>
+    if (typeof IMJAPAN_VOCAB !== 'undefined') {
+      IMJAPAN_VOCAB.forEach((v) => {
+        VOCAB_DATA.push({
+          id: v.id,
+          num: v.num,
+          category: 'imjapan',
+          category_name: 'Kotoba IM Japan',
+          indonesian: v.arti,
+          kanji: v.jp,
+          kana: v.jp,
+          romaji: v.romaji,
+          type: `Bab ${v.bab}`,
+          bab: v.bab,
+          babTitle: v.babTitle,
+          example: '',
+          example_kana: '',
+          example_id: '',
+          image: '',
+          classic_image: '',
+          ai_image: ''
+        });
+      });
+    }
+  </script>
   <script>
     // =========================================================================
     // STATE APLIKASI
@@ -892,7 +922,7 @@
     function getPrintCounts() {
       const publicVocab = VOCAB_DATA.filter(item => item.category !== 'pertanian');
       const favIds = getPrintFavIds();
-      const counts = { all: publicVocab.length, sifat: 0, kerja: 0, benda: 0, fav: 0 };
+      const counts = { all: publicVocab.length, sifat: 0, kerja: 0, benda: 0, imjapan: 0, fav: 0 };
       publicVocab.forEach(item => {
         if (counts[item.category] !== undefined) counts[item.category] += 1;
         if (favIds.includes(item.id)) counts.fav += 1;
@@ -904,10 +934,10 @@
       const counts = getPrintCounts();
       const allInfo = document.getElementById('printScopeAllInfo');
       if (allInfo) {
-        const sheets = Math.ceil(counts.sifat / 24) + Math.ceil(counts.kerja / 24) + Math.ceil(counts.benda / 24);
+        const sheets = Math.ceil(counts.sifat / 24) + Math.ceil(counts.kerja / 24) + Math.ceil(counts.benda / 24) + Math.ceil(counts.imjapan / 24);
         allInfo.textContent = `${counts.all} kata · ${sheets} lembar`;
       }
-      const labels = { sifat: 'Kata Sifat', kerja: 'Kata Kerja', benda: 'Kata Benda', fav: 'Favorit' };
+      const labels = { sifat: 'Kata Sifat', kerja: 'Kata Kerja', benda: 'Kata Benda', imjapan: 'Kotoba IM Japan', fav: 'Favorit' };
       Object.keys(labels).forEach(key => {
         const opt = document.getElementById(`printOpt${key.charAt(0).toUpperCase() + key.slice(1)}`);
         if (opt) {
@@ -926,7 +956,7 @@
 
     function openPrintModal() {
       const counts = updatePrintModalCounts();
-      const catMap = { sifat: 'sifat', kerja: 'kerja', benda: 'benda', fav: 'fav' };
+      const catMap = { sifat: 'sifat', kerja: 'kerja', benda: 'benda', imjapan: 'imjapan', fav: 'fav' };
       const selected = catMap[currentCategory];
       if (selected && (selected !== 'fav' || counts.fav > 0)) {
         document.getElementById('printScopeCategory').checked = true;
@@ -1080,7 +1110,7 @@
             Favorit (<span id="favCount">0</span>)
           </button>
           <a href="kosakata.html" class="nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">
-            Lihat Semua (452)
+            Lihat Semua (${VOCAB_DATA.length})
           </a>
         `;
       }
@@ -1205,30 +1235,43 @@
 
       // Progress
       document.getElementById('cardProgress').textContent = `Kartu ${currentIndex + 1} dari ${filteredList.length}`;
-      document.getElementById('cardBadgeCat').textContent = card.category_name.split(' ')[0] + ' ' + card.category_name.split(' ')[1];
+      document.getElementById('cardBadgeCat').textContent = card.category === 'imjapan'
+        ? 'Kotoba IM Japan'
+        : card.category_name.split(' ')[0] + ' ' + card.category_name.split(' ')[1];
       
       // Depan
       document.getElementById('cardFrontNum').textContent = `NO. ${card.num}`;
       const imgEl = document.getElementById('cardFrontImg');
       const blankEl = document.getElementById('cardFrontBlankSpace');
-      if (illustrationStyle === 'blank') {
+      const activeImg = getActiveImage(card);
+      if (illustrationStyle === 'blank' || !activeImg) {
         if (imgEl) imgEl.classList.add('hidden');
-        if (blankEl) blankEl.classList.remove('hidden');
+        if (blankEl) {
+          blankEl.classList.remove('hidden');
+          blankEl.innerHTML = !activeImg && card.bab
+            ? `<span class="font-mono text-xs font-bold" style="color: var(--nb-muted);">Bab ${card.bab} &middot; ${escapeHtmlTable(card.babTitle || '')}</span>`
+            : '';
+        }
       } else {
         if (imgEl) {
           imgEl.classList.remove('hidden');
           imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = card.ai_image || card.image; };
-          imgEl.src = getActiveImage(card);
+          imgEl.src = activeImg;
         }
-        if (blankEl) blankEl.classList.add('hidden');
+        if (blankEl) {
+          blankEl.classList.add('hidden');
+          blankEl.innerHTML = '';
+        }
       }
       document.getElementById('cardFrontJp').innerHTML = formatRuby(card);
 
       // Belakang
-      document.getElementById('cardBackNum').textContent = `NO. ${card.num} • ${card.category.toUpperCase()}`;
+      document.getElementById('cardBackNum').textContent = `NO. ${card.num} • ${card.category === 'imjapan' ? 'IM JAPAN' : card.category.toUpperCase()}`;
       document.getElementById('cardBackIndo').textContent = card.indonesian;
       document.getElementById('cardBackType').textContent = card.type || 'Kata';
-      document.getElementById('cardBackExJp').innerHTML = card.example ? `<ruby>${card.example}<rt>${card.example_kana}</rt></ruby>` : card.kanji;
+      document.getElementById('cardBackExJp').innerHTML = card.example
+        ? `<ruby>${card.example}<rt>${card.example_kana}</rt></ruby>`
+        : (card.babTitle ? `Bab ${card.bab} &middot; ${escapeHtmlTable(card.babTitle)}` : card.kanji);
       document.getElementById('cardBackExId').textContent = card.example_id || '';
 
       // Tombol Favorit
@@ -1320,12 +1363,19 @@
         
         let catBg = 'var(--nb-mint)';
         let catInk = 'var(--nb-mint-ink)';
+        let catLabel = 'Sifat';
         if (card.category === 'kerja') {
           catBg = 'var(--nb-yellow)';
           catInk = 'var(--nb-yellow-ink)';
+          catLabel = 'Kerja';
         } else if (card.category === 'benda') {
           catBg = 'var(--nb-blue-soft)';
           catInk = 'var(--nb-blue-ink)';
+          catLabel = 'Benda';
+        } else if (card.category === 'imjapan') {
+          catBg = 'var(--nb-lilac)';
+          catInk = 'var(--nb-lilac-ink)';
+          catLabel = 'IM Japan';
         }
 
         let mediaHtml = '';
@@ -1335,9 +1385,16 @@
           `;
         } else {
           const activeImg = getActiveImage(card);
-          mediaHtml = `
+          mediaHtml = activeImg
+            ? `
             <div class="w-full h-32 rounded-md bg-white p-2 border-[1.5px] flex items-center justify-center mb-3" style="border-color: var(--nb-border);">
               <img src="${activeImg}" alt="${card.romaji}" onerror="this.onerror=null; this.src='${card.ai_image || card.image}';" class="max-h-full max-w-full object-contain" loading="lazy" />
+            </div>
+          `
+            : `
+            <div class="w-full h-32 rounded-md border-[1.5px] flex flex-col items-center justify-center gap-1 mb-3" style="border-color: var(--nb-border); background-color: var(--nb-surface-alt);">
+              <span class="font-mono text-[11px] font-bold" style="color: var(--nb-muted);">Kotoba IM Japan</span>
+              <span class="font-mono text-xs font-bold" style="color: var(--nb-accent-text);">Bab ${card.bab || ''}</span>
             </div>
           `;
         }
@@ -1345,7 +1402,7 @@
         item.innerHTML = `
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: ${catBg}; color: ${catInk}; border-color: var(--nb-border);">
-              #${card.num} &middot; ${card.category.toUpperCase()}
+              #${card.num} &middot; ${catLabel}
             </span>
             <button onclick="playAudioText('${card.kana}')" class="nb-btn w-7 h-7 flex items-center justify-center" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" title="Dengarkan Suara">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
@@ -1411,7 +1468,9 @@
       document.getElementById('quizQuestionNum').textContent = `${currentQuizIndex + 1} / ${quizQuestions.length}`;
       const badgeEl = document.getElementById('quizCatBadge');
       if (badgeEl) {
-        const catLabel = q.category === 'kerja' ? 'Kata Kerja' : (q.category === 'benda' ? 'Kata Benda' : 'Kata Sifat');
+        const catLabel = q.category === 'kerja'
+          ? 'Kata Kerja'
+          : (q.category === 'benda' ? 'Kata Benda' : (q.category === 'imjapan' ? 'Kotoba IM Japan' : 'Kata Sifat'));
         badgeEl.textContent = `${catLabel} #${q.num || ''}`;
       }
       document.getElementById('quizJpWord').textContent = q.kana || q.kanji;
@@ -1720,7 +1779,9 @@
         if (tableSubTab === 'full') {
           const exHtml = card.example
             ? `<div class="font-jp text-xs font-bold">${escapeHtmlTable(card.example)}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.example_id || '')}</div>`
-            : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`;
+            : (card.babTitle
+              ? `<div class="text-xs font-bold">Bab ${card.bab}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.babTitle)}</div>`
+              : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`);
           return `
             <tr>
               <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
@@ -1773,7 +1834,7 @@
       if (urlCat === 'kerja_1_2' || urlCat === 'benda_1_2') {
         applyFocusedScope(urlCat);
         setCategory(urlCat);
-      } else if (urlCat && ['all', 'sifat', 'kerja', 'benda', 'fav'].includes(urlCat)) {
+      } else if (urlCat && ['all', 'sifat', 'kerja', 'benda', 'imjapan', 'fav'].includes(urlCat)) {
         setCategory(urlCat);
       }
       if (urlMode === 'table' || urlMode === 'grid' || urlMode === 'quiz') {
