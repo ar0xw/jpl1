@@ -131,7 +131,10 @@
       /* Tema Editorial membalik warna tab aktif; paksa kontras di dark mode. */
       html.dark .deck-switch-btn.active,
       html.dark .deck-switch-btn.active b,
-      html.dark .deck-switch-btn.active small { color: #FFFFFF !important; }
+      html.dark .deck-switch-btn.active small,
+      html.dark .chapter-link.is-active .chapter-meta,
+      html.dark .chapter-link.is-active .chapter-meta strong,
+      html.dark .chapter-link.is-active .chapter-meta small { color: #FFFFFF !important; }
       body { font-family: var(--font-text); }
     `;
   }
