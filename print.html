@@ -518,7 +518,7 @@
     <div class="control-group">
       <label class="control-label">Pilih Bagian yang Dicetak</label>
       <select id="categoryFilter" onchange="renderPrintPages()">
-        <option value="all">Semua Kosakata (20 Lembar A4 / 452 Kata)</option>
+        <option value="all">Semua Kosakata (39 Lembar A4 / 893 Kata)</option>
         <optgroup label="Tahap Awal (2 Lembar Pertama)">
           <option value="kerja_1-2">Kata Kerja: Hal 1-2 (48 Kata • #1-#48)</option>
           <option value="benda_1-2">Kata Benda: Hal 1-2 (48 Kata • #1-#48)</option>
@@ -536,6 +536,7 @@
           <option value="sifat">Semua Kata Sifat (3 Lembar)</option>
           <option value="kerja">Semua Kata Kerja (6 Lembar)</option>
           <option value="benda">Semua Kata Benda (11 Lembar)</option>
+          <option value="imjapan">Semua Kotoba IM Japan (19 Lembar)</option>
           <option value="fav" id="printOptFav">Favorit (0 Kata)</option>
         </optgroup>
       </select>
@@ -631,6 +632,32 @@
 
   <!-- Load Database Kosakata -->
   <script src="data/vocab.js"></script>
+  <script src="data/imjapan.js"></script>
+  <script>
+    if (typeof IMJAPAN_VOCAB !== 'undefined') {
+      IMJAPAN_VOCAB.forEach((v) => {
+        VOCAB_DATA.push({
+          id: v.id,
+          num: v.num,
+          category: 'imjapan',
+          category_name: 'Kotoba IM Japan',
+          indonesian: v.arti,
+          kanji: v.jp,
+          kana: v.jp,
+          romaji: v.romaji,
+          type: `Bab ${v.bab}`,
+          bab: v.bab,
+          babTitle: v.babTitle,
+          example: '',
+          example_kana: '',
+          example_id: '',
+          image: '',
+          classic_image: '',
+          ai_image: ''
+        });
+      });
+    }
+  </script>
   <script>
     const CARDS_PER_PAGE = 24;
 
@@ -721,6 +748,8 @@
             pageTitle = `DAFTAR KATA KERJA DAN GAMBAR ( ${actualPageNum} )`;
           } else if (cat === 'benda') {
             pageTitle = `DAFTAR KATA BENDA DAN GAMBAR ( ${actualPageNum} )`;
+          } else if (cat === 'imjapan') {
+            pageTitle = `DAFTAR KOTOBA IM JAPAN ( ${actualPageNum} )`;
           }
 
           const sheet = document.createElement('section');
@@ -768,11 +797,9 @@
                   currentImg = card.classic_image || card.image;
                 }
                 const displaySrc = currentImg ? `${currentImg}?t=${Date.now()}` : '';
-                mediaHtml = `
-                  <div class="cell-media">
-                    <img src="${displaySrc}" alt="${card.romaji}" class="cell-img" loading="eager" />
-                  </div>
-                `;
+                mediaHtml = currentImg
+                  ? `<div class="cell-media"><img src="${displaySrc}" alt="${card.romaji}" class="cell-img" loading="eager" /></div>`
+                  : `<div class="cell-media"></div>`;
               }
 
               cell.innerHTML = `
@@ -802,7 +829,7 @@
       let categoriesToRender = [];
       let printFavIds = [];
       if (filter === 'all') {
-        categoriesToRender = ['sifat', 'kerja', 'benda'];
+        categoriesToRender = ['sifat', 'kerja', 'benda', 'imjapan'];
       } else if (filter === 'fav') {
         categoriesToRender = ['fav'];
         try {
@@ -835,6 +862,8 @@
             pageTitle = `DAFTAR KATA KERJA DAN GAMBAR ( ${p + 1} )`;
           } else if (cat === 'benda') {
             pageTitle = `DAFTAR KATA BENDA DAN GAMBAR ( ${p + 1} )`;
+          } else if (cat === 'imjapan') {
+            pageTitle = `DAFTAR KOTOBA IM JAPAN ( ${p + 1} )`;
           } else if (cat === 'fav') {
             pageTitle = `DAFTAR KOSAKATA FAVORIT ( ${p + 1} )`;
           }
@@ -884,11 +913,9 @@
                   currentImg = card.classic_image || card.image;
                 }
                 const displaySrc = currentImg ? `${currentImg}?t=${Date.now()}` : '';
-                mediaHtml = `
-                  <div class="cell-media">
-                    <img src="${displaySrc}" alt="${card.romaji}" class="cell-img" loading="eager" />
-                  </div>
-                `;
+                mediaHtml = currentImg
+                  ? `<div class="cell-media"><img src="${displaySrc}" alt="${card.romaji}" class="cell-img" loading="eager" /></div>`
+                  : `<div class="cell-media"></div>`;
               }
 
               cell.innerHTML = `
