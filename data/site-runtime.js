@@ -135,7 +135,11 @@
       html.dark .chapter-link.is-active .chapter-meta,
       html.dark .chapter-link.is-active .chapter-meta strong,
       html.dark .chapter-link.is-active .chapter-meta small { color: #FFFFFF !important; }
-      html.dark #btnNavBurger { color: var(--nb-yellow-ink, #FFFFFF) !important; }
+      html.dark #btnNavBurger {
+        background-color: var(--nb-yellow) !important;
+        border-color: var(--nb-yellow) !important;
+        color: var(--nb-yellow-ink, #FFFFFF) !important;
+      }
       body { font-family: var(--font-text); }
     `;
   }
