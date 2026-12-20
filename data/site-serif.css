@@ -3,6 +3,10 @@
    dari server belum termuat; CSS tema dari panel admin tetap menimpa nilai ini. */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif:wght@400;500;600;700&display=swap');
 
+[hidden] {
+  display: none !important;
+}
+
 @media screen {
   :root {
     --site-serif: "Noto Serif", "Noto Serif JP", Georgia, "Times New Roman", serif;

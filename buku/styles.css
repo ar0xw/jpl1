@@ -61,6 +61,10 @@ html.dark {
       --nb-yellow-soft-ink: #CFE3F7;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 * {
   box-sizing: border-box;
 }
