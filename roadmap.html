@@ -578,6 +578,35 @@
     .mstep.is-done { background: var(--nb-mint); color: var(--nb-mint-ink); }
     .mstep.is-next { background: var(--nb-blue-soft); color: var(--nb-blue-ink); }
 
+    .bab-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: .45rem;
+    }
+    .bab-chip {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      padding: .35rem .25rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      background: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      font-family: 'Geist Mono', monospace;
+      font-size: .7rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color .12s ease, color .12s ease;
+    }
+    .bab-chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .bab-chip.is-done,
+    .bab-chip:has(input:checked) { background: var(--nb-mint); color: var(--nb-mint-ink); }
+    .bab-chip:has(input:focus-visible) { outline: 2px solid var(--nb-blue); outline-offset: 2px; }
+    body.locked .bab-chip { cursor: pointer; }
+
     /* ===== ACCESS / AUTH ===== */
     .access-bar { padding: 1rem 1.15rem; }
     .access-main {
@@ -729,7 +758,7 @@
 
       <div class="relative space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">9 Hari Belajar &middot; Senin–Jumat</span>
+          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">9 Hari Belajar &middot; Target Bab 1–25</span>
           <div class="flex items-center gap-2 flex-wrap">
             <span id="todayStatus" class="today-status">Hari ini</span>
             <label class="start-date" for="startDate">
@@ -790,16 +819,15 @@
           <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Modul Utama</span>
           <a href="modul.html" class="text-xs font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">Buka modul &rarr;</a>
         </div>
-        <div class="space-y-1">
-          <h2>Buku Bahasa Jepang Tekisuto</h2>
-          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Bab 1 selesai hari ini. Lanjutkan bertahap, dan hafalkan kotoba sampai Bab 3 sebelum menambah bab baru.</p>
+        <div class="flex items-start justify-between gap-2">
+          <div class="space-y-1">
+            <h2>Buku Bahasa Jepang Tekisuto</h2>
+            <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Target akhir Bab 1–25. Centang bab yang sudah selesai agar progres roadmap tidak berhenti di 100% sebelum tuntas.</p>
+          </div>
+          <span id="babCount" class="badge shrink-0" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">1 / 25 Bab</span>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5">
-          <div class="mstep is-done"><b>Bab 1</b><span>Selesai</span></div>
-          <div class="mstep is-next"><b>Bab 2</b><span>Berikutnya</span></div>
-          <div class="mstep"><b>Bab 3</b><span>Target</span></div>
-        </div>
+        <div id="babGrid" class="bab-grid" aria-label="Checklist Bab 1–25"></div>
 
         <div id="moduleTasks" class="tl-tasks"></div>
 
@@ -1056,6 +1084,11 @@
       { id: 'm3', label: 'Baca ulang Bab 1 sebelum masuk Bab 2' }
     ];
 
+    const BAB_TASKS = Array.from({ length: 25 }, (_, i) => {
+      const num = i + 1;
+      return { id: `bab_${num}`, num, label: `Bab ${num} Buku Tekisuto` };
+    });
+
     const PR_TASKS = [
       { id: 'p1', label: 'Ubah kata kerja sesuai golongannya — 2 lembar awal' },
       { id: 'p2', label: 'Latihan mengubah kata kerja (godan / ichidan / fukisoku)' },
@@ -1132,7 +1165,8 @@
       const saved = raw && typeof raw === 'object' ? raw : {};
       const done = saved.done && typeof saved.done === 'object' ? Object.assign({}, saved.done) : {};
       let seeded = Boolean(saved.seeded);
-      if (!seeded) { done.m1 = true; seeded = true; } // Bab 1 selesai hari ini
+      if (!seeded) { done.m1 = true; done.bab_1 = true; seeded = true; } // Bab 1 selesai hari ini
+      else if (done.m1 && !done.bab_1) done.bab_1 = true;
       return {
         start: normalizeStartISO(typeof saved.start === 'string' && saved.start ? saved.start : todayISO()),
         done,
@@ -1266,6 +1300,17 @@
       document.getElementById('moduleTasks').innerHTML = MODULE_TASKS.map(checkboxHtml).join('');
     }
 
+    function renderBabGrid() {
+      document.getElementById('babGrid').innerHTML = BAB_TASKS.map(b => {
+        const checked = Boolean(state.done[b.id]);
+        const lockAttr = canEdit ? '' : ' aria-disabled="true" tabindex="-1"';
+        return `<label class="bab-chip${checked ? ' is-done' : ''}">
+          <input type="checkbox" data-task="${b.id}" ${checked ? 'checked' : ''}${lockAttr}>
+          <span>Bab ${b.num}</span>
+        </label>`;
+      }).join('');
+    }
+
     function renderPR() {
       document.getElementById('prTasks').innerHTML = PR_TASKS.map(checkboxHtml).join('');
     }
@@ -1319,14 +1364,21 @@
 
     /* ================= PROGRESS ================= */
     function refreshProgress() {
-      const ids = DAYS.flatMap(d => d.tasks.map(t => t.id));
+      const ids = [
+        ...DAYS.flatMap(d => d.tasks.map(t => t.id)),
+        ...MODULE_TASKS.map(t => t.id),
+        ...BAB_TASKS.map(t => t.id),
+        ...PR_TASKS.map(t => t.id)
+      ];
       const doneCount = ids.filter(id => state.done[id]).length;
       const pct = ids.length ? Math.round((doneCount / ids.length) * 100) : 0;
+      const babDone = BAB_TASKS.filter(t => state.done[t.id]).length;
 
       document.getElementById('barFill').style.width = pct + '%';
       document.getElementById('ringFill').style.strokeDashoffset = String(RING_LEN * (1 - pct / 100));
       document.getElementById('ringText').textContent = pct + '%';
-      document.getElementById('progressText').textContent = `${doneCount} / ${ids.length} tugas timeline selesai`;
+      document.getElementById('progressText').textContent = `${doneCount} / ${ids.length} tugas roadmap selesai · Bab ${babDone} / ${BAB_TASKS.length}`;
+      document.getElementById('babCount').textContent = `${babDone} / ${BAB_TASKS.length} Bab`;
 
       const prDone = PR_TASKS.filter(t => state.done[t.id]).length;
       document.getElementById('prCount').textContent = `${prDone} / ${PR_TASKS.length}`;
@@ -1334,6 +1386,10 @@
       document.querySelectorAll('.chip').forEach(chip => {
         const day = DAYS.find(d => d.d === Number(chip.dataset.chipDay));
         if (day) chip.classList.toggle('is-done', day.tasks.every(t => state.done[t.id]));
+      });
+      document.querySelectorAll('.bab-chip').forEach(chip => {
+        const input = chip.querySelector('input[data-task]');
+        if (input) chip.classList.toggle('is-done', Boolean(state.done[input.dataset.task]));
       });
     }
 
@@ -1501,6 +1557,9 @@
       lines.push('MODUL UTAMA — Buku Bahasa Jepang Tekisuto');
       MODULE_TASKS.forEach(t => lines.push(`- [${state.done[t.id] ? 'x' : ' '}] ${t.label}`));
       lines.push('');
+      lines.push('TARGET BAB 1–25 — Buku Bahasa Jepang Tekisuto');
+      BAB_TASKS.forEach(t => lines.push(`- [${state.done[t.id] ? 'x' : ' '}] ${t.label}`));
+      lines.push('');
       lines.push('TUGAS AKTIF / PR');
       PR_TASKS.forEach(t => lines.push(`- [${state.done[t.id] ? 'x' : ' '}] ${t.label}`));
       lines.push('');
@@ -1566,7 +1625,7 @@
 
     document.addEventListener('click', (e) => {
       if (canEdit) return;
-      const task = e.target.closest('.task');
+      const task = e.target.closest('.task, .bab-chip');
       const dateLabel = e.target.closest('.start-date');
       if (task || dateLabel) {
         e.preventDefault();
@@ -1605,7 +1664,7 @@
         return;
       }
       if (!confirm('Hapus semua centang timeline? Tanggal mulai tetap disimpan.')) return;
-      state.done = { m1: true };
+      state.done = { m1: true, bab_1: true };
       state.seeded = true;
       saveState();
       renderAll();
@@ -1661,6 +1720,7 @@
       if (dateInput) dateInput.value = state.start;
       renderTimeline();
       renderModule();
+      renderBabGrid();
       renderPR();
       renderChips();
       bindReveal();
