@@ -1185,7 +1185,7 @@
       ui.float.hidden = true;
       return;
     }
-    const top = rect.top > 32 ? rect.top - 26 : rect.top + 3;
+    const top = rect.top > 32 ? rect.top - 26 : rect.bottom + 4;
     const panelLeft = ui.panel && !ui.panel.hidden ? ui.panel.getBoundingClientRect().left : window.innerWidth;
     const left = Math.max(4, Math.min(panelLeft - 96, rect.right - 88));
     ui.float.style.top = `${Math.max(4, top)}px`;
@@ -3217,6 +3217,7 @@
       ui.fab.hidden = true;
       ui.selected.hidden = true;
       ui.deleteEl.hidden = true;
+      if (ui.linkToggle) ui.linkToggle.hidden = true;
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
       if (ui.styleTools) ui.styleTools.hidden = true;
@@ -3683,12 +3684,63 @@
     showGapGuides(el, measureNeighborsFor(el));
   }
 
+  function linkTargetOf(el) {
+    if (!el || el.dataset.leScope === 'nav') return null;
+    const anchor = el.closest('a');
+    if (!anchor || anchor.closest('.le-panel, .le-fab, .le-float, .le-ctx, .le-toast, [data-le-ui]')) return null;
+    return anchor;
+  }
+
+  function syncLinkToggle() {
+    if (!ui || !ui.linkToggle) return;
+    const anchor = linkTargetOf(selectedEl);
+    if (!anchor) {
+      ui.linkToggle.hidden = true;
+      return;
+    }
+    const unlinked = anchor.dataset.leUnlinked === '1';
+    if (!unlinked && !anchor.hasAttribute('href')) {
+      ui.linkToggle.hidden = true;
+      return;
+    }
+    ui.linkToggle.hidden = false;
+    ui.linkToggle.textContent = unlinked ? 'Pasang lagi fungsi link' : 'Hapus fungsi link';
+    ui.linkToggle.title = unlinked
+      ? 'Kembalikan fungsi link pada elemen ini'
+      : 'Elemen tetap tampil, hanya tidak membuka halaman saat diklik';
+  }
+
+  function toggleSelectedLink() {
+    if (!editing || !selectedEl) return;
+    const anchor = linkTargetOf(selectedEl);
+    if (!anchor) return;
+    if (anchor.dataset.leUnlinked === '1') {
+      const original = pageUnlinkedEls.get(anchor);
+      if (original && original.href != null) anchor.setAttribute('href', original.href);
+      pageUnlinkedEls.delete(anchor);
+      delete anchor.dataset.leUnlinked;
+      delete anchor.dataset.leLinkKey;
+      setStatus('Fungsi link dipasang lagi. Klik Simpan untuk menerbitkan.');
+    } else if (anchor.hasAttribute('href')) {
+      pageUnlinkedEls.set(anchor, { href: anchor.getAttribute('href') });
+      anchor.removeAttribute('href');
+      anchor.dataset.leUnlinked = '1';
+      anchor.dataset.leLinkKey = moveKey(anchor);
+      setStatus('Fungsi link dihapus. Klik Simpan untuk menerbitkan.');
+    } else {
+      return;
+    }
+    syncLinkToggle();
+    commitEditorHistory();
+  }
+
   function renderSelectionPanel() {
     if (!ui) return;
     const el = selectedEl;
     if (!el) {
       ui.selected.hidden = true;
       ui.deleteEl.hidden = true;
+      if (ui.linkToggle) ui.linkToggle.hidden = true;
       ui.imgTools.hidden = true;
       ui.imgUrl.value = '';
       if (ui.styleTools) ui.styleTools.hidden = true;
@@ -3702,6 +3754,7 @@
     ui.tag.textContent = count > 1 ? `${count} elemen` : kind === 'img' ? 'Gambar' : el.tagName.toLowerCase();
     ui.key.textContent = count > 1 ? 'Panah: geser · Shift: 10px' : el.dataset.leKey || styleKeyOf(el);
     if (ui.deleteEl) ui.deleteEl.hidden = el.dataset.leScope === 'nav';
+    syncLinkToggle();
     if (ui.quick) {
       ui.quick.hidden = el.dataset.leScope === 'nav';
       const lineBtn = ui.quick.querySelector('[data-quick="noline"]');
