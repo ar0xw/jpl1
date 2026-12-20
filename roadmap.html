@@ -696,6 +696,7 @@
       white-space: nowrap;
     }
     .plan-note { color: var(--nb-muted); font-size: .72rem; word-break: break-word; }
+    .plan-date { color: var(--nb-muted); font-family: 'Geist Mono', monospace; font-size: .66rem; white-space: nowrap; }
     @media (max-width: 760px) {
       .plan-result-form { grid-template-columns: 1fr 1fr; }
       .plan-result-form input:nth-child(3) { grid-column: 1 / -1; }
@@ -1266,6 +1267,7 @@
     /* ================= STATE & AUTH ================= */
     const LEGACY_STORE_KEY = 'jpl1_timeline_v1';
     const USER_STORE_PREFIX = 'jpl1_timeline_v2:';
+    const PERSONAL_PLAN_KEY = 'jpl1_personal_plan_v1';
     const OWNER_EMAIL = 'aridlwan1@gmail.com';
     const RING_LEN = 2 * Math.PI * 34;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1326,6 +1328,52 @@
       return count;
     }
 
+    function defaultPersonalPlan() {
+      return {
+        title: '',
+        goal: '',
+        start: todayISO(),
+        method: '',
+        tasks: [],
+        results: []
+      };
+    }
+
+    function normalizePersonalPlan(raw) {
+      const saved = raw && typeof raw === 'object' ? raw : {};
+      const tasks = Array.isArray(saved.tasks) ? saved.tasks : [];
+      const results = Array.isArray(saved.results) ? saved.results : [];
+      return {
+        title: String(saved.title || '').slice(0, 100),
+        goal: String(saved.goal || '').slice(0, 160),
+        start: parseISODate(saved.start) ? saved.start : todayISO(),
+        method: String(saved.method || '').slice(0, 4000),
+        tasks: tasks.filter(t => t && typeof t === 'object' && t.text).slice(0, 200).map((t, i) => ({
+          id: String(t.id || `pt_${i}_${Date.now()}`),
+          text: String(t.text).slice(0, 160),
+          done: Boolean(t.done)
+        })),
+        results: results.filter(r => r && typeof r === 'object').slice(0, 200).map((r, i) => ({
+          id: String(r.id || `pr_${i}_${Date.now()}`),
+          date: parseISODate(r.date) ? r.date : todayISO(),
+          topic: String(r.topic || '').slice(0, 120),
+          score: String(r.score || '').slice(0, 30),
+          note: String(r.note || '').slice(0, 240)
+        }))
+      };
+    }
+
+    function loadPersonalPlan() {
+      return normalizePersonalPlan(readStore(PERSONAL_PLAN_KEY));
+    }
+
+    function personalPlanHasContent(plan) {
+      return Boolean(plan && (
+        plan.title.trim() || plan.goal.trim() || plan.method.trim() ||
+        plan.tasks.length || plan.results.length
+      ));
+    }
+
     function normalizeState(raw) {
       const saved = raw && typeof raw === 'object' ? raw : {};
       const done = saved.done && typeof saved.done === 'object' ? Object.assign({}, saved.done) : {};
@@ -1344,7 +1392,10 @@
       return {
         start: normalizeStartISO(typeof saved.start === 'string' && saved.start ? saved.start : todayISO()),
         done,
-        seeded
+        seeded,
+        personalPlan: saved.personalPlan && typeof saved.personalPlan === 'object'
+          ? normalizePersonalPlan(saved.personalPlan)
+          : null
       };
     }
 
@@ -1377,6 +1428,35 @@
     }
 
     let state = loadLegacyState();
+    let personalPlan = loadPersonalPlan();
+
+    function savePersonalPlanLocal() {
+      try { localStorage.setItem(PERSONAL_PLAN_KEY, JSON.stringify(personalPlan)); } catch (e) {}
+    }
+
+    function updatePersonalStatus() {
+      const el = document.getElementById('personalStatus');
+      if (!el) return;
+      if (currentUser && canEdit) {
+        el.textContent = 'Sinkron akun Google';
+        el.style.backgroundColor = 'var(--nb-mint)';
+        el.style.color = 'var(--nb-mint-ink)';
+      } else {
+        el.textContent = 'Tersimpan di browser ini';
+        el.style.backgroundColor = 'var(--nb-surface-alt)';
+        el.style.color = 'var(--nb-ink)';
+      }
+    }
+
+    function savePersonalPlan() {
+      personalPlan = normalizePersonalPlan(personalPlan);
+      savePersonalPlanLocal();
+      if (currentUser && canEdit) {
+        state.personalPlan = personalPlan;
+        saveState();
+      }
+      updatePersonalStatus();
+    }
 
     function saveLocalState() {
       if (!canEdit) return;
@@ -1489,6 +1569,70 @@
       document.getElementById('prTasks').innerHTML = PR_TASKS.map(checkboxHtml).join('');
     }
 
+    function renderPlanTasks() {
+      const list = document.getElementById('planTaskList');
+      if (!list) return;
+      const tasks = personalPlan.tasks;
+      if (!tasks.length) {
+        list.innerHTML = '<p class="plan-empty">Belum ada langkah. Tambahkan langkah pertamamu di atas.</p>';
+      } else {
+        list.innerHTML = tasks.map(t => `
+          <div class="plan-item${t.done ? ' is-done' : ''}">
+            <input type="checkbox" data-plan-task="${escapeHtml(t.id)}" ${t.done ? 'checked' : ''} aria-label="Tandai ${escapeHtml(t.text)}">
+            <span class="plan-text">${escapeHtml(t.text)}</span>
+            <button type="button" class="plan-del" data-plan-del-task="${escapeHtml(t.id)}" title="Hapus langkah">Hapus</button>
+          </div>`).join('');
+      }
+      const done = tasks.filter(t => t.done).length;
+      const count = document.getElementById('planTaskCount');
+      if (count) count.textContent = `${done} / ${tasks.length}`;
+    }
+
+    function renderPlanResults() {
+      const list = document.getElementById('planResultList');
+      if (!list) return;
+      const results = personalPlan.results;
+      if (!results.length) {
+        list.innerHTML = '<p class="plan-empty">Belum ada hasil belajar yang dicatat.</p>';
+      } else {
+        list.innerHTML = results.map(r => `
+          <div class="plan-item">
+            <div class="plan-item-meta">
+              <span class="plan-date">${escapeHtml(r.date)}</span>
+              <b>${escapeHtml(r.topic || 'Hasil belajar')}</b>
+              ${r.score ? `<span class="plan-score">${escapeHtml(r.score)}</span>` : ''}
+              ${r.note ? `<span class="plan-note">${escapeHtml(r.note)}</span>` : ''}
+            </div>
+            <button type="button" class="plan-del" data-plan-del-result="${escapeHtml(r.id)}" title="Hapus catatan">Hapus</button>
+          </div>`).join('');
+      }
+      const count = document.getElementById('planResultCount');
+      if (count) count.textContent = `${results.length} catatan`;
+    }
+
+    function renderPersonalPlan() {
+      const title = document.getElementById('planTitle');
+      const goal = document.getElementById('planGoal');
+      const start = document.getElementById('planStart');
+      const method = document.getElementById('planMethod');
+      if (title) title.value = personalPlan.title;
+      if (goal) goal.value = personalPlan.goal;
+      if (start) start.value = personalPlan.start;
+      if (method) method.value = personalPlan.method;
+      const resultDate = document.getElementById('planResultDate');
+      if (resultDate && !resultDate.value) resultDate.value = todayISO();
+      renderPlanTasks();
+      renderPlanResults();
+      const tasks = personalPlan.tasks;
+      const done = tasks.filter(t => t.done).length;
+      const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+      const fill = document.getElementById('planBarFill');
+      const text = document.getElementById('planProgressText');
+      if (fill) fill.style.width = pct + '%';
+      if (text) text.textContent = `${done} / ${tasks.length} langkah`;
+      updatePersonalStatus();
+    }
+
     function renderChips() {
       const wrap = document.getElementById('dayChips');
       wrap.innerHTML = DAYS.map(day => {
@@ -1592,20 +1736,20 @@
         badge.textContent = 'Mode edit';
         badge.style.backgroundColor = 'var(--nb-mint)';
         badge.style.color = 'var(--nb-mint-ink)';
-        text.innerHTML = `Login sebagai <strong>${escapeHtml(currentUser.name || currentUser.email)}</strong>. Progres pribadimu tersimpan ke akun Google.`;
+        text.innerHTML = `Login sebagai <strong>${escapeHtml(currentUser.name || currentUser.email)}</strong>. Timeline dan rencana belajarmu tersimpan ke akun Google.`;
         area.innerHTML = `
           ${currentUser.picture ? `<img src="${escapeHtml(currentUser.picture)}" alt="" class="auth-avatar">` : ''}
           <span id="syncBadge" class="sync-badge">Tersimpan</span>
           <button type="button" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" onclick="logoutUser()">Keluar</button>
         `;
-        if (hint) hint.textContent = 'Centang tugas yang sudah selesai. Progres tersimpan ke akun Google kamu.';
+        if (hint) hint.textContent = 'Centang tugas yang sudah selesai. Progres dan rencana pribadimu tersimpan ke akun Google.';
       } else {
-        badge.textContent = 'Mode lihat saja';
+        badge.textContent = 'Lihat + rencana pribadi';
         badge.style.backgroundColor = 'var(--nb-coral)';
         badge.style.color = 'var(--nb-coral-ink)';
-        text.innerHTML = 'Timeline dan semua materi bisa dilihat tanpa login. <strong>Login Google</strong> untuk menyalin metode ini dan mencentang progres pribadimu.';
+        text.innerHTML = 'Timeline pemilik situs bisa dilihat tanpa login. Kamu bisa membuat rencana, metode, dan catatan hasil belajarmu sendiri di <strong>Ruang Belajar Pribadi</strong> di bawah. <strong>Login Google</strong> untuk sinkron ke akunmu.';
         area.innerHTML = `<button type="button" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;" onclick="openLoginModal()">Login Google</button>`;
-        if (hint) hint.textContent = 'Mode lihat saja — login Google untuk mencentang dan menyimpan progres.';
+        if (hint) hint.textContent = 'Timeline pemilik situs hanya lihat. Rencana pribadi di bawah bisa diisi tanpa login.';
       }
       syncLockUI();
     }
@@ -1681,6 +1825,7 @@
       currentUser = user || null;
       canEdit = Boolean(currentUser);
       let cloud = null;
+      const localPlan = loadPersonalPlan();
 
       if (currentUser) {
         cloud = currentUser.timeline ? normalizeState(currentUser.timeline) : null;
@@ -1694,6 +1839,17 @@
         } else {
           state = freshState();
         }
+        if (state.personalPlan) {
+          personalPlan = normalizePersonalPlan(state.personalPlan);
+        } else if (personalPlanHasContent(localPlan)) {
+          personalPlan = localPlan;
+          state.personalPlan = personalPlan;
+        } else {
+          personalPlan = localPlan;
+        }
+        savePersonalPlanLocal();
+      } else {
+        personalPlan = localPlan;
       }
 
       renderAll();
@@ -1701,7 +1857,8 @@
 
       if (currentUser) {
         saveLocalState();
-        if (!cloud) scheduleCloudSave();
+        const needPlanSave = !cloud || (!cloud.personalPlan && personalPlanHasContent(personalPlan));
+        if (!cloud || needPlanSave) scheduleCloudSave();
       }
       if (window.mountSiteNav) window.mountSiteNav();
     }
@@ -1832,6 +1989,90 @@
       markToday();
     });
 
+    /* ================= RENCANA PRIBADI ================= */
+    const planFields = [
+      ['planTitle', 'title', 'input'],
+      ['planGoal', 'goal', 'input'],
+      ['planStart', 'start', 'change'],
+      ['planMethod', 'method', 'input']
+    ];
+    planFields.forEach(([id, key, eventName]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(eventName, () => {
+        personalPlan[key] = el.value;
+        savePersonalPlan();
+      });
+    });
+
+    document.getElementById('planTaskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('planTaskInput');
+      const text = input.value.trim();
+      if (!text) return;
+      personalPlan.tasks.push({
+        id: 'pt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        text,
+        done: false
+      });
+      input.value = '';
+      savePersonalPlan();
+      renderPersonalPlan();
+      input.focus();
+    });
+
+    document.getElementById('planTaskList').addEventListener('change', (e) => {
+      const input = e.target.closest('input[data-plan-task]');
+      if (!input) return;
+      const task = personalPlan.tasks.find(t => t.id === input.dataset.planTask);
+      if (!task) return;
+      task.done = input.checked;
+      savePersonalPlan();
+      renderPersonalPlan();
+    });
+
+    document.getElementById('planTaskList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-plan-del-task]');
+      if (!btn) return;
+      e.preventDefault();
+      personalPlan.tasks = personalPlan.tasks.filter(t => t.id !== btn.dataset.planDelTask);
+      savePersonalPlan();
+      renderPersonalPlan();
+    });
+
+    document.getElementById('planResultForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dateEl = document.getElementById('planResultDate');
+      const topicEl = document.getElementById('planResultTopic');
+      const scoreEl = document.getElementById('planResultScore');
+      const noteEl = document.getElementById('planResultNote');
+      const topic = topicEl.value.trim();
+      const note = noteEl.value.trim();
+      if (!topic && !note) return;
+      personalPlan.results.unshift({
+        id: 'pr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: dateEl.value || todayISO(),
+        topic: topic || 'Hasil belajar',
+        score: scoreEl.value.trim(),
+        note
+      });
+      topicEl.value = '';
+      scoreEl.value = '';
+      noteEl.value = '';
+      savePersonalPlan();
+      renderPersonalPlan();
+      topicEl.focus();
+    });
+
+    document.getElementById('planResultList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-plan-del-result]');
+      if (!btn) return;
+      e.preventDefault();
+      personalPlan.results = personalPlan.results.filter(r => r.id !== btn.dataset.planDelResult);
+      savePersonalPlan();
+      renderPersonalPlan();
+    });
+
     function resetTimeline() {
       if (!canEdit) {
         openLoginModal('Login Google dulu untuk mengubah timeline.');
@@ -1897,6 +2138,7 @@
       renderModule();
       renderBabGrid();
       renderPR();
+      renderPersonalPlan();
       renderChips();
       bindReveal();
       refreshProgress();
