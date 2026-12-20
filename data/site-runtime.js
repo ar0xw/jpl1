@@ -87,6 +87,47 @@
         --font-display: "${font}", system-ui, sans-serif;
         --font-text: "${font}", system-ui, sans-serif;
       }
+      html.dark {
+        --nb-bg: color-mix(in srgb, ${action} 10%, #00101F);
+        --nb-surface: color-mix(in srgb, ${action} 16%, #00101F);
+        --nb-surface-alt: color-mix(in srgb, ${action} 22%, #00101F);
+        --nb-ink: #EDF3FA; --nb-muted: color-mix(in srgb, #EDF3FA 62%, ${action});
+        --nb-border: color-mix(in srgb, ${action} 32%, #00101F);
+        --nb-blue: color-mix(in srgb, ${action} 55%, #FFFFFF);
+        --nb-accent-text: color-mix(in srgb, ${action} 50%, #FFFFFF);
+        --nb-blue-ink: #CFE3F7;
+        --nb-blue-soft: color-mix(in srgb, ${action} 22%, #00101F);
+        --nb-mint: color-mix(in srgb, ${accent} 22%, #00101F); --nb-mint-ink: #CFE3F7;
+        --nb-yellow: color-mix(in srgb, ${accent} 45%, #00101F); --nb-yellow-soft: color-mix(in srgb, ${accent} 22%, #00101F);
+        --nb-yellow-soft-ink: #CFE3F7; --nb-yellow-ink: #FFFFFF;
+        --nb-lilac: color-mix(in srgb, ${action} 22%, #00101F); --nb-lilac-ink: #CFE3F7;
+        --nb-coral: color-mix(in srgb, ${action} 22%, #00101F); --nb-coral-ink: #CFE3F7;
+        --nb-row-alt: color-mix(in srgb, ${action} 13%, #00101F);
+        --p-bg: color-mix(in srgb, ${action} 10%, #00101F);
+        --p-surface: color-mix(in srgb, ${action} 16%, #00101F);
+        --p-card: color-mix(in srgb, ${action} 22%, #00101F);
+        --p-ink: #EDF3FA; --p-muted: color-mix(in srgb, #EDF3FA 62%, ${action});
+        --p-border: color-mix(in srgb, ${action} 32%, #00101F);
+        --p-accent: color-mix(in srgb, ${accent} 50%, #FFFFFF);
+        --p-accent-ink: #00101F; --p-action: color-mix(in srgb, ${action} 55%, #FFFFFF); --p-action-ink: #00101F;
+        --ed-paper: color-mix(in srgb, ${action} 10%, #00101F);
+        --ed-paper-2: color-mix(in srgb, ${action} 16%, #00101F);
+        --ed-card: color-mix(in srgb, ${action} 22%, #00101F);
+        --ed-ink: #EDF3FA; --ed-muted: color-mix(in srgb, #EDF3FA 62%, ${action});
+        --ed-line: color-mix(in srgb, ${action} 32%, #00101F);
+        --ed-red: color-mix(in srgb, ${accent} 50%, #FFFFFF);
+        --ed-slate: color-mix(in srgb, ${action} 55%, #FFFFFF);
+        --app-bg: color-mix(in srgb, ${action} 10%, #00101F);
+        --app-bg-2: color-mix(in srgb, ${action} 16%, #00101F);
+        --app-surface: color-mix(in srgb, ${action} 16%, #00101F);
+        --app-surface-2: color-mix(in srgb, ${action} 22%, #00101F);
+        --app-soft: color-mix(in srgb, ${action} 22%, #00101F);
+        --app-ink: #EDF3FA; --app-muted: color-mix(in srgb, #EDF3FA 62%, ${action});
+        --app-border: color-mix(in srgb, ${action} 32%, #00101F);
+        --app-accent: color-mix(in srgb, ${accent} 50%, #FFFFFF);
+        --app-accent-2: color-mix(in srgb, ${accent} 50%, #FFFFFF);
+        --app-accent-ink: #00101F; --app-danger: color-mix(in srgb, ${accent} 50%, #FFFFFF);
+      }
       body { font-family: var(--font-text); }
     `;
   }
