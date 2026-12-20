@@ -851,6 +851,163 @@
       .sheet td.jp .kj { font-size: calc(13px * var(--hf-zoom, 1)); }
       .sheet td.arti { font-size: calc(15px * var(--hf-zoom, 1)); }
     }
+
+    /* ===== Layout rapi & konsisten untuk semua tab ===== */
+    #hafalanMain { max-width: 1240px !important; }
+
+    /* Pulihkan elemen yang tidak sengaja tersembunyi oleh override editor lama. */
+    #hafalanMain .audio-hint { display: block !important; }
+    #hafalanMain .deck-head { display: flex !important; }
+    #hafalanMain .deck-head h2 { display: block !important; }
+    #hafalanMain .sheet-head { display: flex !important; }
+    #hafalanMain .deck-status .topbar-btn span,
+    #topBarRestore span { display: inline !important; }
+    #hafalanMain .sheet-tools .sheet-play { display: inline-flex !important; }
+    #hafalanMain .deck-status,
+    #hafalanMain .deck-status .topbar-btn,
+    #hafalanMain .deck-status .play-all,
+    #hafalanMain .deck-status .finish-btn { translate: none !important; }
+
+    .deck-switch { gap: 8px; margin-bottom: 12px; }
+    .deck-switch-btn {
+      min-height: 54px;
+      padding: 9px 12px;
+      gap: 10px;
+      border-radius: 10px;
+      transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+    }
+    .deck-switch-btn:hover { border-color: var(--nb-blue); }
+    .deck-switch-btn.active { border-color: var(--nb-yellow); }
+    .ds-icon { width: 32px; height: 32px; font-size: 16px; }
+    .deck-switch-btn b { font-size: 13px; }
+    .deck-switch-btn small { font-size: 10px; }
+
+    .audio-hint {
+      margin: 0 0 12px;
+      padding: 8px 12px;
+      border: 1px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface-alt);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .deck-panel {
+      margin-top: 0;
+      padding: 16px;
+      border-left-width: 4px;
+    }
+    .deck-head {
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--nb-border);
+    }
+    .deck-icon { width: 44px; height: 44px; border-radius: 9px; font-size: 21px; }
+    .deck-head h2 { font-size: 1.3rem; }
+    .deck-head p { margin-top: 3px; font-size: 11.5px; }
+
+    .deck-status {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 12px;
+      padding: 9px 10px 9px 12px;
+      border-radius: 9px;
+    }
+    .deck-status .status-text { font-size: 11.5px; line-height: 1.45; }
+    .deck-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .deck-actions .topbar-btn,
+    .deck-actions .play-all,
+    .deck-actions .finish-btn { min-height: 32px; padding: 6px 10px; font-size: 11.5px; }
+    .deck-actions .topbar-btn { background: var(--nb-surface); color: var(--nb-ink); box-shadow: none; }
+    .deck-actions .play-all { background: var(--nb-yellow); color: var(--nb-yellow-ink); border-color: var(--nb-yellow); box-shadow: none; }
+    .deck-actions .play-all:hover { filter: brightness(1.05); }
+    .deck-actions .finish-btn { box-shadow: none; }
+
+    .sheet-tools {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-surface);
+    }
+    .sheet-tools .sheet-play {
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      box-shadow: none;
+      padding: 5px 8px;
+      font-size: 11px;
+      min-height: 26px;
+    }
+    .sheet-tools .sheet-play:hover { background: var(--nb-surface-alt); }
+    .sheet-tools .sheet-play.playing { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
+
+    .sheets-grid { margin-top: 12px; gap: 12px; }
+    .sheet { border-radius: 10px; }
+    .sheet-head { padding: 10px 12px; }
+    .sheet-head b { font-size: 15px; }
+    .sheet table { font-size: 15px; }
+    .sheet th { padding: 8px 10px; font-size: 11px; letter-spacing: .02em; }
+    .sheet td { padding: 8px 10px; }
+    .sheet th:first-child,
+    .sheet td.no { width: 44px; padding-right: 6px; }
+    .sheet th:nth-child(2),
+    .sheet td.jp { width: 42%; }
+    .sheet td.jp { font-size: 16px; }
+    .sheet td.arti { font-size: 14px; }
+
+    .deck-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--nb-border); }
+    .reset-btn { border-radius: 7px; padding: 6px 11px; font-size: 10.5px; }
+
+    @media (max-width: 760px) {
+      .deck-status { grid-template-columns: 1fr; padding: 10px; }
+      .deck-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        justify-content: stretch;
+      }
+      .deck-actions .topbar-btn,
+      .deck-actions .play-all,
+      .deck-actions .finish-btn { width: 100%; justify-content: center; }
+      .deck-actions .sheet-tools {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 100%;
+      }
+      .sheet-tools .sheet-play { justify-content: center; padding: 6px 4px; }
+      .sheet th:nth-child(2),
+      .sheet td.jp { width: 46%; }
+      .sheet table { font-size: 15.5px; }
+      .sheet td { padding: 8px; }
+    }
+
+    @media (max-width: 640px) {
+      #hafalanMain { padding-left: 10px !important; padding-right: 10px !important; }
+      .deck-switch { gap: 6px; }
+      .deck-switch-btn { min-height: 48px; padding: 8px 6px; }
+      .deck-panel { padding: 12px; }
+      .deck-head { gap: 10px; padding-bottom: 10px; }
+      .deck-icon { width: 40px; height: 40px; font-size: 19px; }
+      .deck-head h2 { font-size: 1.22rem; }
+      .deck-head p { font-size: 11.5px; }
+      .audio-hint { padding: 8px 10px; font-size: 11.5px; }
+      .sheet-head { padding: 9px 10px; }
+      .sheet-head b { font-size: 14.5px; }
+    }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
   <link rel="stylesheet" href="data/flashcard-ui.css" />
