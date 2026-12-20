@@ -50,10 +50,9 @@
     if (!style) {
       style = document.createElement('style');
       style.id = 'nihongoSiteTokens';
-      const themeStyle = document.getElementById('nihongoSiteTheme');
-      if (themeStyle && themeStyle.parentNode === head) head.insertBefore(style, themeStyle);
-      else head.appendChild(style);
     }
+    // Token warna harus berada setelah tema CSS kustom supaya pilihan admin menang.
+    head.appendChild(style);
     const t = tokens;
     const bg = tokenColor(t.bg, '#ffffff');
     const surface = tokenColor(t.surface, '#f5f5f5');
@@ -76,6 +75,13 @@
         --p-ink: ${ink}; --p-muted: ${muted}; --p-border: ${border};
         --p-accent: ${accent}; --p-accent-ink: ${accentInk};
         --p-action: ${action}; --p-action-ink: #ffffff;
+        --ed-paper: ${bg}; --ed-paper-2: ${surface}; --ed-card: ${surface};
+        --ed-ink: ${ink}; --ed-muted: ${muted}; --ed-line: ${border};
+        --ed-red: ${accent}; --ed-slate: ${action};
+        --app-bg: ${bg}; --app-bg-2: ${surface}; --app-surface: ${surface};
+        --app-surface-2: ${surface}; --app-soft: ${surface}; --app-ink: ${ink};
+        --app-muted: ${muted}; --app-border: ${border}; --app-accent: ${accent};
+        --app-accent-2: ${accent}; --app-accent-ink: ${accentInk}; --app-danger: ${accent};
         --r-sm: ${Math.round(radius * 0.66)}px; --r-md: ${radius}px;
         --r-lg: ${Math.round(radius * 1.5)}px; --r-btn: ${radius}px;
         --font-display: "${font}", system-ui, sans-serif;
@@ -109,7 +115,9 @@
     if (!style) {
       style = document.createElement('style');
       style.id = 'nihongoSiteTheme';
-      document.head.appendChild(style);
+      const tokenStyle = document.getElementById('nihongoSiteTokens');
+      if (tokenStyle && tokenStyle.parentNode === document.head) document.head.insertBefore(style, tokenStyle);
+      else document.head.appendChild(style);
     }
     style.textContent = css;
   }
@@ -223,8 +231,8 @@
   }
 
   function applyAssets(assets) {
-    applyTokens(assets.tokens || null);
     applyTheme(assets.theme || '');
+    applyTokens(assets.tokens || null);
     applySections(assets.sections || []);
     runScripts(assets.js || []);
   }
@@ -232,8 +240,8 @@
   ensureSiteSerif();
 
   const cached = readCache();
-  if (cached && cached.tokens) applyTokens(cached.tokens);
   if (cached && cached.theme) applyTheme(cached.theme);
+  if (cached && cached.tokens) applyTokens(cached.tokens);
 
   function start() {
     if (cached && (cached.sections || cached.js)) applyAssets(cached);
