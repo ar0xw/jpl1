@@ -1813,9 +1813,20 @@
       const el = (id) => document.getElementById(id);
       const readerEl = el('autoReader');
       if (!readerEl) return;
+      const ROUND_KEY = 'nihongo_kosakata_round_v1';
+      const FONT_KEY = 'nihongo_kosakata_font_zoom_v1';
+      const TOPBAR_KEY = 'nihongo_kosakata_topbar_v1';
+      const FONT_LEVELS = [1, 1.15, 1.3, 1.5, 1.75];
+      let fontZoom = 1;
+      try {
+        const savedZoom = Number(localStorage.getItem(FONT_KEY));
+        if (FONT_LEVELS.includes(savedZoom)) fontZoom = savedZoom;
+      } catch (e) {}
+      let round = 0;
+      try { round = Math.max(0, Number(localStorage.getItem(ROUND_KEY)) || 0); } catch (e) {}
       const state = {
         active: false, paused: false, index: 0, items: [], token: 0,
-        rate: 0.9, gap: 0.3, speakArti: true, loop: true, artiFirst: false,
+        rate: 0.9, gap: 0.3, speakArti: true, loop: true, artiFirst: false, round,
       };
       const mediaEl = new Audio();
       mediaEl.preload = 'none';
@@ -1958,6 +1969,7 @@
         play.classList.toggle('paused', state.paused);
         play.setAttribute('aria-pressed', String(state.paused));
         el('arOrder').textContent = state.artiFirst ? 'Arti \u2192 Kana' : 'Kana \u2192 Arti';
+        el('arCount').textContent = `Putaran ${state.round}`;
         el('btnAutoRead').textContent = state.active ? '\u25A0 Stop' : '\u25B6 Auto baca';
       }
       function stopAutoRead() {
@@ -1973,7 +1985,8 @@
         }
         clearMarks();
         readerEl.hidden = true;
-        document.body.classList.remove('auto-reading');
+        document.getElementById('showReaderBtn').hidden = true;
+        document.body.classList.remove('auto-reading', 'reader-player-hidden');
         updateUI();
       }
       function startAutoRead() {
@@ -1989,7 +2002,9 @@
         state.paused = false;
         state.token += 1;
         readerEl.hidden = false;
+        document.getElementById('showReaderBtn').hidden = true;
         document.body.classList.add('auto-reading');
+        document.body.classList.remove('reader-player-hidden');
         updateUI();
         runAutoRead(state.token);
       }
@@ -2024,6 +2039,9 @@
           if (!state.active || token !== state.token) return;
           state.index += 1;
           if (state.index >= state.items.length) {
+            state.round += 1;
+            try { localStorage.setItem(ROUND_KEY, String(state.round)); } catch (e) {}
+            updateUI();
             if (state.loop) {
               state.index = 0;
               await wait(800);
@@ -2072,7 +2090,16 @@
       });
       el('arPlay').addEventListener('click', togglePause);
       el('arStop').addEventListener('click', stopAutoRead);
-      el('arHide').addEventListener('click', stopAutoRead);
+      el('arHide').addEventListener('click', () => {
+        readerEl.hidden = true;
+        document.getElementById('showReaderBtn').hidden = !state.active;
+        document.body.classList.add('reader-player-hidden');
+      });
+      document.getElementById('showReaderBtn').addEventListener('click', () => {
+        readerEl.hidden = false;
+        document.getElementById('showReaderBtn').hidden = true;
+        document.body.classList.remove('reader-player-hidden');
+      });
       el('arPrev').addEventListener('click', () => jump(-1));
       el('arNext').addEventListener('click', () => jump(1));
       el('arRate').addEventListener('change', (event) => {
@@ -2092,6 +2119,32 @@
         state.artiFirst = !state.artiFirst;
         updateUI();
       });
+
+      function applyFontZoom() {
+        document.body.style.setProperty('--kz', String(fontZoom));
+        try { localStorage.setItem(FONT_KEY, String(fontZoom)); } catch (e) {}
+      }
+      function stepFontZoom(dir) {
+        const current = FONT_LEVELS.indexOf(fontZoom);
+        const next = Math.max(0, Math.min(FONT_LEVELS.length - 1, (current < 0 ? 0 : current) + dir));
+        fontZoom = FONT_LEVELS[next];
+        applyFontZoom();
+      }
+      applyFontZoom();
+      el('arFontMinus').addEventListener('click', () => stepFontZoom(-1));
+      el('arFontPlus').addEventListener('click', () => stepFontZoom(1));
+
+      function setTopHidden(hidden) {
+        document.body.classList.toggle('top-chrome-hidden', hidden);
+        document.getElementById('showTopBtn').hidden = !hidden;
+        try { localStorage.setItem(TOPBAR_KEY, hidden ? 'hidden' : 'shown'); } catch (e) {}
+      }
+      document.getElementById('hideTopBtn').addEventListener('click', () => setTopHidden(true));
+      document.getElementById('showTopBtn').addEventListener('click', () => setTopHidden(false));
+      try {
+        if (localStorage.getItem(TOPBAR_KEY) === 'hidden') setTopHidden(true);
+      } catch (e) {}
+
       window.startAutoRead = startAutoRead;
       window.stopAutoRead = stopAutoRead;
     })();
