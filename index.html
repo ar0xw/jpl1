@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<title>JFT Basic — Belajar bahasa Jepang</title>
-<meta name="description" content="Latihan JFT-Basic: hafalan 4 lembar kata kerja dan kata benda, kotoba Tekisuto Bab 1–4, dan timeline belajar.">
+<title>JFT Basic — LMS Belajar Bahasa Jepang</title>
+<meta name="description" content="LMS belajar bahasa Jepang: kana, kotoba, flashcard, latihan, buku Tekisuto Bab 1–25, dan progress belajar.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="JFT Basic — Belajar bahasa Jepang">
-<meta property="og:description" content="Hafalan 4 lembar, kotoba Bab 1–4, dan timeline belajar.">
+<meta property="og:title" content="JFT Basic — LMS Belajar Bahasa Jepang">
+<meta property="og:description" content="Kana, kotoba, flashcard, latihan, dan progress belajar dalam satu tempat.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="share.jpg">
@@ -20,9 +20,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="data/site-theme.js"></script>
 <link rel="stylesheet" href="data/app-shell.css">
-  <link rel="stylesheet" href="data/site-serif.css" id="nihongoSiteSerif" />
+<link rel="stylesheet" href="data/site-serif.css" id="nihongoSiteSerif" />
 <script src="data/site-runtime.js"></script>
-  <script src="data/content-guard.js"></script>
+<script src="data/content-guard.js"></script>
+<style>
+  main { translate: none !important; }
+  .app-hero { translate: none !important; }
+  .app-card { display: flex !important; }
+</style>
 </head>
 <body class="app">
 
@@ -30,7 +35,7 @@
   <header class="app-top">
     <div class="app-brand">
       <h1>JFT Basic</h1>
-      <p>Belajar bahasa Jepang</p>
+      <p>LMS Belajar Bahasa Jepang</p>
     </div>
     <div class="app-top__actions">
       <button type="button" class="app-theme" id="appTheme" onclick="toggleSiteTheme()" aria-label="Ganti mode gelap atau terang" title="Ganti tema">
@@ -43,172 +48,154 @@
     </div>
   </header>
 
-  <main>
+  <main id="homeMain">
     <section class="app-hero" aria-labelledby="homeHello" data-enter>
       <div class="app-hero__copy">
         <p class="app-hero__hello" id="homeHello">Halo!</p>
         <h2 class="app-hero__title" id="homeTitle">Konnichiwa</h2>
-        <p>Bahasa Jepang untuk hidup dan kerja sehari-hari.</p>
-        <p class="app-hero__note">Rencana 9 hari · hafalan 4 lembar</p>
+        <p>Belajar bahasa Jepang bertahap: kana, kotoba, flashcard, latihan, dan progress dalam satu tempat.</p>
         <div class="app-actions">
-          <a class="app-btn app-btn--primary" href="hafalan-4-lembar.html">Mulai hafalan</a>
-          <a class="app-btn" href="roadmap.html">Lihat timeline</a>
+          <a class="app-btn app-btn--primary" href="roadmap.html">Buka Roadmap</a>
+          <a class="app-btn" href="mengenal-kana.html">Mulai dari Kana</a>
         </div>
       </div>
-
-      <aside class="app-focus" aria-labelledby="homeFocusTitle">
-        <p class="app-focus__kicker" id="homeFocusTitle">Fokus hari ini</p>
-        <div class="app-focus__row">
-          <div class="app-ring" id="homeRing" style="--p:0%">
-            <b id="homeTasks">0/28</b>
-            <span>tugas</span>
-          </div>
-          <div class="app-focus__stats">
-            <div class="app-focus__stat">
-              <b id="homeRounds">0</b>
-              <span>putaran hafalan</span>
-            </div>
-            <a class="app-focus__profile" href="profile.html" data-profile-panel>Profil &amp; akun <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <p class="app-focus__hint" id="homeFocusHint">Selesaikan tugas timeline hari ini.</p>
-        <a class="app-btn app-btn--primary" id="homeFocusCta" href="roadmap.html">Lanjut timeline</a>
-      </aside>
     </section>
 
-    <section class="app-section" aria-labelledby="lanjutTitle">
-      <h2 id="lanjutTitle">Lanjut belajar</h2>
+    <div class="app-section" aria-labelledby="materiTitle">
+      <h2 id="materiTitle">Materi</h2>
       <div class="app-cards">
-        <div class="app-card-slot" style="display:contents">
-          <a class="app-card" data-le-block="mengenal-kana" href="mengenal-kana.html">
-            <span class="app-card__icon font-jp" aria-hidden="true" style="font-size:21px;font-weight:600;">あ</span>
-            <span class="app-card__body">
-              <h3>Mengenal Kana</h3>
-              <p>Hiragana &amp; katakana, huruf turunan, dan tips hafal.</p>
-            </span>
-            <span class="app-card__arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <a class="app-card" data-le-block="hafalan" href="hafalan-4-lembar.html">
-          <span class="app-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="13" height="16" rx="2"/><rect x="8" y="3" width="13" height="16" rx="2"/><path d="M11 8h6M11 12h6"/></svg>
-          </span>
+        <a class="app-card" href="mengenal-kana.html">
+          <span class="app-card__icon font-jp" aria-hidden="true" style="font-size:21px;font-weight:600;">あ</span>
           <span class="app-card__body">
-            <h3>Hafalan 4 lembar</h3>
-            <p>Kata kerja dan kata benda, bolak-balik.</p>
+            <h3>Mengenal Kana</h3>
+            <p>Tabel hiragana, katakana, huruf turunan, dan tips hafal.</p>
           </span>
           <span class="app-card__arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="app-card" data-le-block="kotoba" href="imjapan.html?bab=bab_1">
-          <span class="app-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg>
-          </span>
-          <span class="app-card__body">
-            <h3>Kotoba Bab 1–4</h3>
-            <p>Tekisuto IM Japan, kata per bab.</p>
-          </span>
-          <span class="app-card__arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a class="app-card" data-le-block="hafalan-kotoba" href="hafalan-4-lembar.html?deck=kotoba">
-          <span class="app-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/><path d="M15.5 16.5h2"/></svg>
-          </span>
-          <span class="app-card__body">
-            <h3>Hafalan Kotoba</h3>
-            <p>109 kata Bab 1–4, tabel + audio.</p>
-          </span>
-          <span class="app-card__arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a class="app-card" data-le-block="kana" href="kana.html">
+        <a class="app-card" href="kana.html">
           <span class="app-card__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h9a4 4 0 010 8H5z"/><path d="M5 12h9a4 4 0 010 8H5z"/></svg>
           </span>
           <span class="app-card__body">
-            <h3>Flashcard</h3>
-            <p>Hiragana, katakana, dan kanji.</p>
+            <h3>Flashcard Kana &amp; Kanji</h3>
+            <p>Latihan baca, tulis, dan hafal kana serta kanji JFT.</p>
           </span>
           <span class="app-card__arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="app-card" data-le-block="kosakata" href="kosakata.html">
-          <span class="app-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4"/></svg>
-          </span>
-          <span class="app-card__body">
-            <h3>Kosakata bergambar</h3>
-            <p>452 kata dengan ilustrasi.</p>
-          </span>
-          <span class="app-card__arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="app-section" aria-labelledby="latihanTitle">
-      <h2 id="latihanTitle">Latihan &amp; cetak</h2>
-      <div class="app-cards">
-        <a class="app-card" data-le-block="timeline" href="roadmap.html">
-          <span class="app-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M7 13h3M7 17h6"/></svg>
-          </span>
-          <span class="app-card__body">
-            <h3>Timeline belajar</h3>
-            <p>Rencana 9 hari, centang tiap tugas.</p>
-          </span>
-          <span class="app-card__arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a class="app-card" data-le-block="deck" href="flashcard-deck.html?deck=kerja">
+        <a class="app-card" href="flashcard-deck.html?deck=kerja">
           <span class="app-card__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="12" height="15" rx="2"/><path d="M8 3.5h11a2 2 0 012 2V19"/><path d="M6.5 11h5M6.5 15h5"/></svg>
           </span>
           <span class="app-card__body">
-            <h3>Deck kata</h3>
-            <p>Kata kerja, benda, dan sifat.</p>
+            <h3>Flashcard Kata</h3>
+            <p>Kata kerja, kata benda, dan kata sifat.</p>
           </span>
           <span class="app-card__arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="app-card" data-le-block="cetak-kana" href="print-kana.html">
+        <a class="app-card" href="kosakata.html">
           <span class="app-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 17h10v4H7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4"/></svg>
           </span>
           <span class="app-card__body">
-            <h3>Cetak kana</h3>
-            <p>Lembar latihan tulis A4.</p>
+            <h3>Kosakata Bergambar</h3>
+            <p>893 kata: kata sifat, kata kerja, kata benda, dan Kotoba IM Japan.</p>
           </span>
           <span class="app-card__arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="app-card" data-le-block="cetak-kerja" href="print-kata-kerja.html">
+        <a class="app-card" href="imjapan.html">
           <span class="app-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h9"/><circle cx="18" cy="17" r="2.4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg>
           </span>
           <span class="app-card__body">
-            <h3>Cetak kata kerja</h3>
-            <p>Bab 1–13, bentuk ます・ません.</p>
+            <h3>Kotoba IM Japan</h3>
+            <p>Kotoba Bab 1–25, flashcard dan tabel.</p>
+          </span>
+          <span class="app-card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="app-card" href="modul.html">
+          <span class="app-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg>
+          </span>
+          <span class="app-card__body">
+            <h3>Buku Tekisito</h3>
+            <p>Buku Bahasa Jepang Tekisuto Bab 1–25.</p>
           </span>
           <span class="app-card__arrow" aria-hidden="true">→</span>
         </a>
       </div>
-    </section>
+    </div>
 
+    <div class="app-section" aria-labelledby="latihanTitle">
+      <h2 id="latihanTitle">Latihan</h2>
+      <div class="app-cards">
+        <a class="app-card" href="hafalan-4-lembar.html">
+          <span class="app-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="13" height="16" rx="2"/><rect x="8" y="3" width="13" height="16" rx="2"/><path d="M11 8h6M11 12h6"/></svg>
+          </span>
+          <span class="app-card__body">
+            <h3>Hafalan 4 Lembar</h3>
+            <p>Baca berulang kata kerja, kata benda, kata sifat, dan kotoba dengan audio.</p>
+          </span>
+          <span class="app-card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="app-card" href="tulis.html">
+          <span class="app-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+          </span>
+          <span class="app-card__body">
+            <h3>Latihan Tulis Kana</h3>
+            <p>Lembar latihan menulis hiragana dan katakana.</p>
+          </span>
+          <span class="app-card__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="app-section" aria-labelledby="progressTitle">
+      <h2 id="progressTitle">Progress</h2>
+      <div class="app-cards">
+        <a class="app-card" href="roadmap.html">
+          <span class="app-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M7 13h3M7 17h6"/></svg>
+          </span>
+          <span class="app-card__body">
+            <h3>Roadmap &amp; Rencana</h3>
+            <p>Timeline belajar, checklist Bab 1–25, dan rencana pribadi.</p>
+          </span>
+          <span class="app-card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="app-card" href="progress.html">
+          <span class="app-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg>
+          </span>
+          <span class="app-card__body">
+            <h3>Track Progress</h3>
+            <p>Checklist tahapan belajar dan hafalan Bab 1–25.</p>
+          </span>
+          <span class="app-card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="app-card" href="profile.html" data-profile-panel>
+          <span class="app-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0114 0"/></svg>
+          </span>
+          <span class="app-card__body">
+            <h3>Profil</h3>
+            <p>Akun, statistik belajar, dan pengaturan.</p>
+          </span>
+          <span class="app-card__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
   </main>
 </div>
-
-<nav class="app-nav" aria-label="Navigasi utama">
-  <a class="app-nav__item is-active" href="index.html" aria-current="page">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></svg>
-    <span>Home</span>
-  </a>
-  <a class="app-nav__item" href="roadmap.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path stroke-linecap="round" d="M8 2v4M16 2v4M3 9h18M7 13h3M7 17h6"/></svg>
-    <span>Timeline</span>
-  </a>
-</nav>
 
 <script src="data/nihongo-auth.js"></script>
 <script>
@@ -225,14 +212,9 @@
 (function () {
   var hello = document.getElementById('homeHello');
   var avatar = document.getElementById('appUser');
-  var roundsEl = document.getElementById('homeRounds');
-  var tasksEl = document.getElementById('homeTasks');
-  var ringEl = document.getElementById('homeRing');
-  var hintEl = document.getElementById('homeFocusHint');
-  var ctaEl = document.getElementById('homeFocusCta');
   var avatarIcon = avatar ? avatar.innerHTML : '';
-
   var homeTitleEl = document.getElementById('homeTitle');
+
   function homeGreeting(hour) {
     if (hour >= 5 && hour < 11) return 'Ohayou';
     if (hour >= 11 && hour < 18) return 'Konnichiwa';
@@ -245,53 +227,11 @@
   updateHomeGreeting();
   setInterval(updateHomeGreeting, 60000);
 
-  // Jumlah tugas timeline; sama dengan total tugas di roadmap.html (DAYS.tasks).
-  // shortcut: angka tetap 28, samakan bila daftar tugas di roadmap.html berubah.
-  var TIMELINE_TOTAL = 28;
-
-  function readStore(key) {
-    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
-  }
-
-  function renderStats(user) {
-    if (!roundsEl || !tasksEl) return;
-    var hafalan = readStore('nihongo_hafalan_4lembar_v1') || {};
-    var rounds = 0;
-    ['kerja', 'benda'].forEach(function (k) {
-      var n = hafalan[k] && Number(hafalan[k].count);
-      if (isFinite(n) && n > 0) rounds += n;
-    });
-    roundsEl.textContent = String(rounds);
-
-    var key = user
-      ? 'jpl1_timeline_v2:' + (user.sub || user.email || 'user')
-      : 'jpl1_timeline_v1';
-    var state = readStore(key);
-    var done = state && state.done && typeof state.done === 'object' ? state.done : {};
-    var count = Object.keys(done).filter(function (id) { return done[id]; }).length;
-    if (count > TIMELINE_TOTAL) count = TIMELINE_TOTAL;
-    tasksEl.textContent = count + '/' + TIMELINE_TOTAL;
-    if (ringEl) {
-      ringEl.style.setProperty('--p', Math.round((count / TIMELINE_TOTAL) * 100) + '%');
-    }
-    if (hintEl && ctaEl) {
-      var doneAll = count >= TIMELINE_TOTAL;
-      hintEl.textContent = doneAll
-        ? 'Timeline selesai. Lanjut hafalan kotoba.'
-        : 'Selesaikan tugas timeline hari ini.';
-      ctaEl.textContent = doneAll ? 'Hafalan Kotoba' : 'Lanjut timeline';
-      ctaEl.href = doneAll ? 'hafalan-4-lembar.html?deck=kotoba' : 'roadmap.html';
-    }
-  }
-
-  renderStats(null);
-
   function applyUser(user) {
     if (!hello) return;
     if (!user) {
       hello.textContent = 'Halo!';
       if (avatar) avatar.innerHTML = avatarIcon;
-      renderStats(null);
       return;
     }
     var name = (user.name || '').split(' ')[0] || 'kamu';
@@ -301,28 +241,25 @@
     } else if (avatar) {
       avatar.innerHTML = avatarIcon;
     }
-    renderStats(user);
   }
 
   function refreshUser() {
-    if (!window.NihongoAuth) {
-      renderStats(null);
-      return Promise.resolve();
-    }
+    if (!window.NihongoAuth) return Promise.resolve();
     return window.NihongoAuth.init().then(function (user) {
       applyUser(user || null);
     }).catch(function () {});
   }
 
-  var cachedUser = readStore('nihongo_user_v1');
-  if (cachedUser && cachedUser.name) applyUser(cachedUser);
-
+  try {
+    var cachedUser = JSON.parse(localStorage.getItem('nihongo_user_v1') || 'null');
+    if (cachedUser && cachedUser.name) applyUser(cachedUser);
+  } catch (e) {}
   window.__homeRefreshUser = refreshUser;
   refreshUser();
 })();
 </script>
 <script src="data/profile-panel.js" defer></script>
 <script src="data/live-edit.js" defer></script>
-  <script src="data/page-track.js" defer></script>
+<script src="data/page-track.js" defer></script>
 </body>
 </html>
