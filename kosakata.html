@@ -832,6 +832,7 @@
           <option value="1">Jeda 1 dtk</option>
           <option value="1.5">Jeda 1.5 dtk</option>
         </select>
+        <button type="button" id="arOrder" class="ar-btn" title="Urutan baca">Kana &rarr; Arti</button>
         <label class="ar-toggle"><input type="checkbox" id="arArtiToggle" checked> Arti</label>
         <label class="ar-toggle"><input type="checkbox" id="arLoop" checked> Loop &#8734;</label>
         <button type="button" class="ar-btn ar-stop" id="arStop">Stop</button>
@@ -1756,7 +1757,7 @@
       if (!readerEl) return;
       const state = {
         active: false, paused: false, index: 0, items: [], token: 0,
-        rate: 0.9, gap: 0.3, speakArti: true, loop: true,
+        rate: 0.9, gap: 0.3, speakArti: true, loop: true, artiFirst: false,
       };
       const mediaEl = new Audio();
       mediaEl.preload = 'none';
@@ -1898,6 +1899,7 @@
         play.textContent = state.paused ? '\u25B6 Lanjut' : '\u275A\u275A Pause';
         play.classList.toggle('paused', state.paused);
         play.setAttribute('aria-pressed', String(state.paused));
+        el('arOrder').textContent = state.artiFirst ? 'Arti \u2192 Kana' : 'Kana \u2192 Arti';
         el('btnAutoRead').textContent = state.active ? '\u25A0 Stop' : '\u25B6 Auto baca';
       }
       function stopAutoRead() {
@@ -1939,9 +1941,10 @@
           if (!item) break;
           updateUI();
           markCurrent(item);
+          const pair = [[item.kana || item.kanji, 'ja-JP'], [item.indonesian, 'id-ID']];
           const parts = state.speakArti
-            ? [[item.kana || item.kanji, 'ja-JP'], [item.indonesian, 'id-ID']]
-            : [[item.kana || item.kanji, 'ja-JP']];
+            ? (state.artiFirst ? [pair[1], pair[0]] : pair)
+            : [pair[0]];
           for (let i = 0; i < parts.length; i += 1) {
             const next = parts[i + 1];
             if (next) prefetchText(next[0], next[1]);
@@ -1953,7 +1956,12 @@
             }
           }
           const upcoming = state.items[state.index + 1] || (state.loop ? state.items[0] : null);
-          if (upcoming) prefetchText(upcoming.kana || upcoming.kanji, 'ja-JP');
+          if (upcoming) {
+            prefetchText(
+              state.artiFirst && state.speakArti ? upcoming.indonesian : (upcoming.kana || upcoming.kanji),
+              state.artiFirst && state.speakArti ? 'id-ID' : 'ja-JP'
+            );
+          }
           await wait(Math.round(500 * state.gap));
           if (!state.active || token !== state.token) return;
           state.index += 1;
@@ -2006,7 +2014,7 @@
       });
       el('arPlay').addEventListener('click', togglePause);
       el('arStop').addEventListener('click', stopAutoRead);
-      el('arHide').addEventListener('click', () => { readerEl.hidden = true; });
+      el('arHide').addEventListener('click', stopAutoRead);
       el('arPrev').addEventListener('click', () => jump(-1));
       el('arNext').addEventListener('click', () => jump(1));
       el('arRate').addEventListener('change', (event) => {
@@ -2021,6 +2029,10 @@
       });
       el('arLoop').addEventListener('change', (event) => {
         state.loop = event.target.checked;
+      });
+      el('arOrder').addEventListener('click', () => {
+        state.artiFirst = !state.artiFirst;
+        updateUI();
       });
       window.startAutoRead = startAutoRead;
       window.stopAutoRead = stopAutoRead;
