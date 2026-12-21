@@ -935,6 +935,7 @@
     let currentCategory = 'all';
     let currentView = 'grid';
     let filteredList = [];
+    let gridVisibleList = [];
     let currentIndex = 0;
     let favorites = JSON.parse(localStorage.getItem('nihongo_favs') || '[]');
     let illustrationStyle = localStorage.getItem('nihongo_img_style_v2') || 'ai';
@@ -1170,6 +1171,7 @@
 
     // Ganti Kategori
     function setCategory(cat) {
+      if (typeof stopAutoRead === 'function') stopAutoRead();
       currentCategory = cat;
       document.querySelectorAll('.cat-tab').forEach(btn => {
         btn.style.backgroundColor = 'var(--nb-surface)';
@@ -1196,6 +1198,7 @@
     // Ganti View Mode
     function setViewMode(mode) {
       clearQuizAutoNext();
+      if (typeof stopAutoRead === 'function') stopAutoRead();
       if (!['grid', 'table', 'quiz'].includes(mode)) mode = 'grid';
       currentView = mode;
       document.getElementById('viewGrid').classList.toggle('hidden', mode !== 'grid');
@@ -1253,6 +1256,7 @@
     // =========================================================================
     function renderGrid(customList = null) {
       const list = customList || filteredList;
+      gridVisibleList = list;
       const container = document.getElementById('gridContainer');
       container.innerHTML = '';
       document.getElementById('gridResultCount').textContent = list.length;
@@ -1270,6 +1274,7 @@
       list.forEach(card => {
         const item = document.createElement('div');
         item.className = 'nb-card-sm p-4 flex flex-col justify-between group';
+        item.dataset.vocabId = card.id;
         
         let catBg = 'var(--nb-mint)';
         let catInk = 'var(--nb-mint-ink)';
@@ -1336,6 +1341,7 @@
     }
 
     function handleSearch() {
+      if (typeof stopAutoRead === 'function') stopAutoRead();
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       if (!q) {
         renderGrid();
@@ -1532,6 +1538,7 @@
     }
 
     function handleTableSearch() {
+      if (typeof stopAutoRead === 'function') stopAutoRead();
       renderTable();
     }
 
@@ -1677,7 +1684,7 @@
               ? `<div class="text-xs font-bold">Bab ${card.bab}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.babTitle)}</div>`
               : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`);
           return `
-            <tr>
+            <tr data-vocab-id="${escapeHtmlTable(card.id)}">
               <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
               <td class="hidden md:table-cell"><span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px] inline-block" style="background-color: ${catBg}; color: ${catInk}; border-color: var(--nb-border);">${catLabel}</span></td>
               <td>${jpCell}</td>
@@ -1690,7 +1697,7 @@
 
         const isOpen = revealedTableIds.has(card.id);
         return `
-          <tr>
+          <tr data-vocab-id="${escapeHtmlTable(card.id)}">
             <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
             <td class="hidden md:table-cell"><span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px] inline-block" style="background-color: ${catBg}; color: ${catInk}; border-color: var(--nb-border);">${catLabel}</span></td>
             <td>${jpCell}</td>
