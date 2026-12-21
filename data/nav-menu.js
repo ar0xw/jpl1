@@ -26,9 +26,6 @@
           text-overflow: ellipsis;
         }
       }
-      @media screen and (max-width: 639px) {
-        header a[title="Beranda (Home)"] { display: none !important; }
-      }
       @media screen {
         #navBurgerPanel {
           width: min(18rem, calc(100vw - 16px)) !important;

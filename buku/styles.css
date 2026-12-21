@@ -1408,10 +1408,6 @@ body.show-kana .kana {
     gap: 0.35rem;
   }
 
-  .home-link {
-    display: none;
-  }
-
   .brand {
     margin-left: 0.1rem;
   }
