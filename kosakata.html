@@ -1080,114 +1080,6 @@
       return `<ruby>${card.kanji}<rt>${card.kana}</rt></ruby>`;
     }
 
-    // =========================================================================
-    // LOGIKA FLASHCARD MODE
-    // =========================================================================
-    function renderCurrentCard() {
-      if (filteredList.length === 0) {
-        document.getElementById('cardFrontJp').textContent = 'Tidak Ada Kartu';
-        document.getElementById('cardBackIndo').textContent = 'Kosong';
-        document.getElementById('cardFrontImg').src = '';
-        document.getElementById('cardProgress').textContent = '0 dari 0';
-        return;
-      }
-
-      if (currentIndex >= filteredList.length) currentIndex = 0;
-      if (currentIndex < 0) currentIndex = filteredList.length - 1;
-
-      const card = filteredList[currentIndex];
-      
-      // Reset flip
-      document.getElementById('cardInner').classList.remove('is-flipped');
-
-      // Progress
-      document.getElementById('cardProgress').textContent = `Kartu ${currentIndex + 1} dari ${filteredList.length}`;
-      document.getElementById('cardBadgeCat').textContent = card.category === 'imjapan'
-        ? 'Kotoba IM Japan'
-        : card.category_name.split(' ')[0] + ' ' + card.category_name.split(' ')[1];
-      
-      // Depan
-      document.getElementById('cardFrontNum').textContent = `NO. ${card.num}`;
-      const imgEl = document.getElementById('cardFrontImg');
-      const blankEl = document.getElementById('cardFrontBlankSpace');
-      const activeImg = getActiveImage(card);
-      if (illustrationStyle === 'blank' || !activeImg) {
-        if (imgEl) imgEl.classList.add('hidden');
-        if (blankEl) {
-          blankEl.classList.remove('hidden');
-          blankEl.innerHTML = !activeImg && card.bab
-            ? `<span class="font-mono text-xs font-bold" style="color: var(--nb-muted);">Bab ${card.bab} &middot; ${escapeHtmlTable(card.babTitle || '')}</span>`
-            : '';
-        }
-      } else {
-        if (imgEl) {
-          imgEl.classList.remove('hidden');
-          imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = card.ai_image || card.image; };
-          imgEl.src = activeImg;
-        }
-        if (blankEl) {
-          blankEl.classList.add('hidden');
-          blankEl.innerHTML = '';
-        }
-      }
-      document.getElementById('cardFrontJp').innerHTML = formatRuby(card);
-
-      // Belakang
-      document.getElementById('cardBackNum').textContent = `NO. ${card.num} • ${card.category === 'imjapan' ? 'IM JAPAN' : card.category.toUpperCase()}`;
-      document.getElementById('cardBackIndo').textContent = card.indonesian;
-      document.getElementById('cardBackType').textContent = card.type || 'Kata';
-      document.getElementById('cardBackExJp').innerHTML = card.example
-        ? `<ruby>${card.example}<rt>${card.example_kana}</rt></ruby>`
-        : (card.babTitle ? `Bab ${card.bab} &middot; ${escapeHtmlTable(card.babTitle)}` : card.kanji);
-      document.getElementById('cardBackExId').textContent = card.example_id || '';
-
-      // Tombol Favorit
-      const isFav = favorites.includes(card.id);
-      const favBtn = document.getElementById('btnFavCurrent');
-      favBtn.textContent = isFav ? '★' : '☆';
-      favBtn.className = isFav ? 'text-amber-400 text-lg' : 'text-slate-400 hover:text-amber-500 text-lg';
-    }
-
-    function flipCurrentCard() {
-      document.getElementById('cardInner').classList.toggle('is-flipped');
-    }
-
-    function nextCard() {
-      if (filteredList.length === 0) return;
-      currentIndex = (currentIndex + 1) % filteredList.length;
-      renderCurrentCard();
-    }
-
-    function prevCard() {
-      if (filteredList.length === 0) return;
-      currentIndex = (currentIndex - 1 + filteredList.length) % filteredList.length;
-      renderCurrentCard();
-    }
-
-    function shuffleCards() {
-      if (filteredList.length <= 1) return;
-      for (let i = filteredList.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [filteredList[i], filteredList[j]] = [filteredList[j], filteredList[i]];
-      }
-      currentIndex = 0;
-      renderCurrentCard();
-    }
-
-    function toggleFavCurrent() {
-      if (filteredList.length === 0) return;
-      const card = filteredList[currentIndex];
-      const idx = favorites.indexOf(card.id);
-      if (idx > -1) {
-        favorites.splice(idx, 1);
-      } else {
-        favorites.push(card.id);
-      }
-      localStorage.setItem('nihongo_favs', JSON.stringify(favorites));
-      document.getElementById('favCount').textContent = favorites.length;
-      renderCurrentCard();
-    }
-
     // Audio TTS Suara Jepang
     function playAudioText(text) {
       if (!('speechSynthesis' in window)) return;
@@ -1197,12 +1089,6 @@
       const isSlow = document.getElementById('slowAudio')?.checked;
       utterance.rate = isSlow ? 0.7 : 1.0;
       window.speechSynthesis.speak(utterance);
-    }
-
-    function playCurrentAudio() {
-      if (filteredList.length === 0) return;
-      const card = filteredList[currentIndex];
-      playAudioText(card.kana || card.kanji);
     }
 
     // =========================================================================
