@@ -34,8 +34,9 @@
     flex-direction: column;
     justify-content: flex-end;
     gap: 10px;
-    min-height: 210px;
-    padding: 22px;
+    min-height: 230px;
+    margin-top: 22px;
+    padding: 24px;
     border: 1px solid #1f4e72;
     border-radius: 12px;
     background:
@@ -75,6 +76,9 @@
     font-size: 13px;
     font-weight: 600;
   }
+  @media (min-width: 1000px) {
+    .daily-card { margin-top: 0; min-height: 260px; }
+  }
 </style>
 </head>
 <body class="app">
@@ -106,6 +110,14 @@
           <a class="app-btn app-btn--primary" href="roadmap.html">Buka Roadmap</a>
           <a class="app-btn" href="mengenal-kana.html">Mulai dari Kana</a>
         </div>
+      </div>
+
+      <div class="daily-card" aria-label="Target harian">
+        <span class="daily-card__jp" lang="ja">毎日、少しずつ。</span>
+        <span class="daily-card__target">
+          <b>Target hari ini</b>
+          20 kartu &middot; 30 menit belajar
+        </span>
       </div>
     </section>
 
@@ -142,14 +154,6 @@
           </span>
           <span class="app-card__arrow" aria-hidden="true">→</span>
         </a>
-
-        <div class="daily-card" aria-label="Target harian">
-          <span class="daily-card__jp" lang="ja">毎日、少しずつ。</span>
-          <span class="daily-card__target">
-            <b>Target hari ini</b>
-            20 kartu &middot; 30 menit belajar
-          </span>
-        </div>
       </div>
     </div>
   </main>
