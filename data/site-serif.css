@@ -261,8 +261,8 @@
 
   @media (max-width: 639px) {
     html body .deck-switch {
-      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      gap: 6px !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 5px !important;
     }
     html body .deck-switch-btn {
       min-width: 0;

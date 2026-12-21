@@ -23,10 +23,12 @@ function loadScript(file, expose) {
 
 const vo = loadScript('data/vocab.js', 'VOCAB_DATA');
 const imj = loadScript('data/imjapan.js', 'IMJAPAN_VOCAB');
+const sifatDetail = loadScript('data/sifat-detail.js', 'SIFAT_DETAIL_VOCAB');
 
 const work = vo.filter((v) => v.category === 'kerja' && v.num <= 96);
 const thing = vo.filter((v) => v.category === 'benda' && v.num <= 96);
 const sifat = vo.filter((v) => v.category === 'sifat');
+const sifat2 = sifatDetail.map((v) => ({ kana: v.kana, indonesian: v.indonesian }));
 const kotoba = imj.filter((v) => v.bab >= 1 && v.bab <= 4).map((v) => ({ kana: v.jp, indonesian: v.arti }));
 
 // Teks Indonesian dibersihkan sama seperti di halaman (pemisah "/" jadi koma).
@@ -40,7 +42,7 @@ const add = (lang, raw) => {
   const hash = createHash('sha1').update(key).digest('hex').slice(0, 10);
   jobs.set(key, { lang, text, file: `${lang}-${hash}.mp3` });
 };
-[...work, ...thing, ...sifat, ...kotoba].forEach((v) => {
+[...work, ...thing, ...sifat, ...sifat2, ...kotoba].forEach((v) => {
   add('ja', v.kana);
   add('id', v.indonesian);
 });

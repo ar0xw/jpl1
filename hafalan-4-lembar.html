@@ -191,9 +191,10 @@
     .deck-switch-btn[data-panel-tab="kerja"] .ds-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
     .deck-switch-btn[data-panel-tab="benda"] .ds-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
     .deck-switch-btn[data-panel-tab="sifat"] .ds-icon { background: var(--nb-blue-soft); color: var(--nb-blue-ink); }
+    .deck-switch-btn[data-panel-tab="sifat2"] .ds-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
     .deck-switch-btn[data-panel-tab="kotoba"] .ds-icon { background: var(--nb-mint); color: var(--nb-mint-ink); }
     @media (min-width: 640px) {
-      .deck-switch { grid-template-columns: repeat(4, 1fr); }
+      .deck-switch { grid-template-columns: repeat(5, 1fr); }
     }
     .deck-switch-btn.active .ds-icon { background: var(--nb-surface); color: var(--nb-ink); }
     .deck-switch-btn b { display: block; font-size: 12.5px; line-height: 1.15; white-space: nowrap; }
@@ -241,6 +242,7 @@
     .kerja .deck-icon { background: var(--nb-coral); color: var(--nb-coral-ink); }
     .benda .deck-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
     .sifat .deck-icon { background: var(--nb-blue-soft); color: var(--nb-blue-ink); }
+    .sifat2 .deck-icon { background: var(--nb-lilac); color: var(--nb-lilac-ink); }
     .kotoba .deck-icon { background: var(--nb-mint); color: var(--nb-mint-ink); }
     .deck-head h2 { margin: 0; }
     .deck-head p {
@@ -452,6 +454,17 @@
       color: var(--nb-muted);
     }
     .sheet td.arti { font-size: 14px; }
+    .detail-scroll { overflow-x: auto; }
+    .sheet table.detail-table { min-width: 760px; }
+    .sheet table.detail-table th:nth-child(1) { width: 58px; }
+    .sheet table.detail-table th:nth-child(2) { width: 21%; }
+    .sheet table.detail-table th:nth-child(3) { width: 16%; }
+    .sheet table.detail-table th:nth-child(4) { width: 8%; }
+    .sheet table.detail-table th:nth-child(5) { width: 21%; }
+    .sheet table.detail-table td { vertical-align: middle; }
+    .sheet table.detail-table td.no .kj,
+    .sheet table.detail-table td.arti .kj { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--nb-muted); }
+    .sheet table.detail-table td.jp .kj { margin-top: 1px; }
     .deck-foot {
       display: flex;
       justify-content: flex-end;
@@ -1069,6 +1082,10 @@
         <span class="ds-icon" aria-hidden="true">形</span>
         <span><b>Kata Sifat</b><small>#1–71</small></span>
       </button>
+      <button type="button" class="deck-switch-btn" data-panel-tab="sifat2" role="tab" aria-selected="false">
+        <span class="ds-icon" aria-hidden="true">詳</span>
+        <span><b>Kata Sifat 2</b><small>Lengkap</small></span>
+      </button>
       <button type="button" class="deck-switch-btn" data-panel-tab="kotoba" role="tab" aria-selected="false">
         <span class="ds-icon" aria-hidden="true">語</span>
         <span><b>Kotoba</b><small>109 kata</small></span>
@@ -1152,6 +1169,32 @@
       <div class="sheets-grid" id="sheets-sifat"></div>
       <div class="deck-foot">
         <button type="button" class="reset-btn" id="reset-sifat">Reset counter</button>
+      </div>
+    </section>
+
+    <section class="deck-panel sifat2" id="panel-sifat2" data-deck-panel="sifat2" aria-labelledby="title-sifat2" hidden>
+      <div class="deck-head">
+        <span class="deck-icon" aria-hidden="true">詳</span>
+        <div>
+          <h2 id="title-sifat2">Kata Sifat 2</h2>
+          <p>71 kata &middot; tabel lengkap &middot; tipe, contoh, catatan</p>
+        </div>
+      </div>
+      <div class="deck-status">
+        <span class="status-text">Putar semua: putaran bertambah otomatis setelah daftar selesai.</span>
+        <div class="deck-actions">
+          <button type="button" class="topbar-btn" data-topbar-hide title="Sembunyikan bar atas dan tab" aria-label="Sembunyikan bar atas dan tab">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
+            <span>Bar atas</span>
+          </button>
+          <button type="button" class="play-all" data-deck="sifat2">&#9654; Putar semua</button>
+          <button type="button" class="finish-btn" id="finish-sifat2">+1 Putaran</button>
+          <span class="sheet-tools" id="sheetTools-sifat2"></span>
+        </div>
+      </div>
+      <div class="sheets-grid" id="sheets-sifat2"></div>
+      <div class="deck-foot">
+        <button type="button" class="reset-btn" id="reset-sifat2">Reset counter</button>
       </div>
     </section>
 
@@ -1250,6 +1293,7 @@
 
   <script src="data/vocab.js"></script>
   <script src="data/imjapan.js"></script>
+  <script src="data/sifat-detail.js"></script>
   <script src="data/hafalan-audio.js"></script>
   <script>
     (function () {
@@ -1286,6 +1330,26 @@
       DECKS.benda.sheets = [DECKS.benda.items];
       DECKS.sifat.sheets = [DECKS.sifat.items];
 
+      if (typeof SIFAT_DETAIL_VOCAB !== 'undefined') {
+        const detailItems = SIFAT_DETAIL_VOCAB.map((v, i) => ({
+          num: i + 1,
+          kode: v.kode,
+          kana: v.kana,
+          kanji: v.kanji,
+          indonesian: v.indonesian,
+          type: v.type,
+          example: v.example,
+          note: v.note,
+        }));
+        DECKS.sifat2 = {
+          label: 'Kata Sifat 2',
+          items: detailItems,
+          sheetWord: 'Daftar',
+          sheets: [detailItems],
+          detail: true,
+        };
+      }
+
       if (typeof IMJAPAN_VOCAB !== 'undefined') {
         const kotobaItems = IMJAPAN_VOCAB
           .filter((v) => v.bab >= 1 && v.bab <= 4)
@@ -1315,6 +1379,7 @@
           benda: { count: 0 },
           sifat: { count: 0 },
         };
+        if (DECKS.sifat2) base.sifat2 = { count: 0 };
         if (DECKS.kotoba) base.kotoba = { count: 0 };
         return base;
       }
@@ -1893,6 +1958,37 @@
         ).join('') : '';
         const sheetStarts = new Set(deck.sheets.slice(1).map((sheet) => sheet[0] && sheet[0].num));
 
+        const tableHtml = deck.detail
+          ? `<div class="detail-scroll"><table class="detail-table">
+              <thead><tr><th>No</th><th>Kata</th><th>Arti</th><th>Gol.</th><th>Contoh</th><th>Catatan</th></tr></thead>
+              <tbody>
+                ${items.map(v => {
+                  const kanji = v.kanji && v.kanji !== v.kana ? `<span class="kj">${esc(v.kanji)}</span>` : '';
+                  return `<tr data-num="${v.num}">
+                    <td class="no">${v.num}<span class="kj">${esc(v.kode)}</span></td>
+                    <td class="jp">${esc(v.kana)}${kanji}</td>
+                    <td class="arti">${esc(v.indonesian)}</td>
+                    <td class="arti"><span class="kj">${esc(v.type)}</span></td>
+                    <td class="arti font-jp">${esc(v.example)}</td>
+                    <td class="arti">${esc(v.note)}</td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table></div>`
+          : `<table>
+              <thead><tr><th style="width:34px;">No</th><th style="width:38%;">Kata</th><th>Arti</th></tr></thead>
+              <tbody>
+                ${items.map(v => {
+                  const kanji = v.kanji && v.kanji !== v.kana ? `<span class="kj">${esc(v.kanji)}</span>` : '';
+                  const sheetEdge = sheetStarts.has(v.num) ? ' class="lembar-start"' : '';
+                  return `<tr data-num="${v.num}"${sheetEdge}>
+                    <td class="no">${v.num}</td>
+                    <td class="jp">${esc(v.kana)}${kanji}</td>
+                    <td class="arti">${esc(v.indonesian)}</td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>`;
         wrap.innerHTML = `<section class="sheet" id="sheet-${key}-full">
           <header class="sheet-head">
             <div>
@@ -1900,20 +1996,7 @@
               <small>${rangeLabel}</small>
             </div>
           </header>
-          <table>
-            <thead><tr><th style="width:34px;">No</th><th style="width:38%;">Kata</th><th>Arti</th></tr></thead>
-            <tbody>
-              ${items.map(v => {
-                const kanji = v.kanji && v.kanji !== v.kana ? `<span class="kj">${esc(v.kanji)}</span>` : '';
-                const sheetEdge = sheetStarts.has(v.num) ? ' class="lembar-start"' : '';
-                return `<tr data-num="${v.num}"${sheetEdge}>
-                  <td class="no">${v.num}</td>
-                  <td class="jp">${esc(v.kana)}${kanji}</td>
-                  <td class="arti">${esc(v.indonesian)}</td>
-                </tr>`;
-              }).join('')}
-            </tbody>
-          </table>
+          ${tableHtml}
         </section>`;
         const tools = document.getElementById(`sheetTools-${key}`);
         if (tools) tools.innerHTML = sheetButtons;
@@ -1964,6 +2047,7 @@
         kerja: document.getElementById('panel-kerja'),
         benda: document.getElementById('panel-benda'),
         sifat: document.getElementById('panel-sifat'),
+        sifat2: document.getElementById('panel-sifat2'),
         kotoba: document.getElementById('panel-kotoba'),
       };
       const switchBtns = [...document.querySelectorAll('[data-panel-tab]')];
@@ -1973,10 +2057,12 @@
       renderSheets('kerja');
       renderSheets('benda');
       renderSheets('sifat');
+      if (DECKS.sifat2) renderSheets('sifat2');
       if (DECKS.kotoba) renderSheets('kotoba');
       updateDeck('kerja');
       updateDeck('benda');
       updateDeck('sifat');
+      if (DECKS.sifat2) updateDeck('sifat2');
       if (DECKS.kotoba) updateDeck('kotoba');
 
       function showDeck(key, scroll) {
