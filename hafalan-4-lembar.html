@@ -1258,12 +1258,14 @@
             <option value="1.5">1.5&times;</option>
             <option value="2">2&times;</option>
           </select>
-          <select id="apGap" class="ap-rate" aria-label="Jeda antar kotoba" title="Jeda antar kotoba">
-            <option value="0.3">Jeda 0.3&times;</option>
-            <option value="0.5">Jeda 0.5&times;</option>
-            <option value="0.75">Jeda 0.75&times;</option>
-            <option value="1">Jeda 1&times;</option>
-            <option value="1.5">Jeda 1.5&times;</option>
+          <select id="apGap" class="ap-rate" aria-label="Jeda kana ke arti" title="Jeda antara kana dan arti">
+            <option value="0.1">Jeda 0.1 dtk</option>
+            <option value="0.2">Jeda 0.2 dtk</option>
+            <option value="0.3" selected>Jeda 0.3 dtk</option>
+            <option value="0.5">Jeda 0.5 dtk</option>
+            <option value="0.75">Jeda 0.75 dtk</option>
+            <option value="1">Jeda 1 dtk</option>
+            <option value="1.5">Jeda 1.5 dtk</option>
           </select>
           <button type="button" class="ap-mode" id="apOrder" aria-pressed="false" title="Urutan audio: arti dulu, lalu kana">Arti &#8594; Kana</button>
           <button type="button" class="ap-mode" id="apScroll" aria-pressed="false" title="Matikan auto scroll untuk scroll dan baca sendiri">Scroll: Auto</button>
@@ -1470,6 +1472,10 @@
       mediaEl.preload = 'none';
       mediaEl.setAttribute('playsinline', '');
       document.body.appendChild(mediaEl);
+      // Preload klip berikutnya supaya jeda tidak membengkak karena unduh MP3.
+      const preloadEl = new Audio();
+      preloadEl.preload = 'auto';
+      let preloadSrc = '';
       let abortClip = null;
 
       function clipUrl(text, lang) {
@@ -1532,10 +1538,24 @@
         });
       }
 
-      function speakText(text, lang) {
-        const spoken = String(lang).toLowerCase().startsWith('id')
+      function spokenText(text, lang) {
+        return String(lang).toLowerCase().startsWith('id')
           ? String(text).replace(/\s*\/\s*/g, ', ').replace(/[()]/g, ' ')
           : String(text);
+      }
+
+      function prefetchText(text, lang) {
+        const clip = clipUrl(spokenText(text, lang), lang);
+        if (!clip || clip === preloadSrc) return;
+        preloadSrc = clip;
+        try {
+          preloadEl.src = clip;
+          preloadEl.load();
+        } catch (e) {}
+      }
+
+      function speakText(text, lang) {
+        const spoken = spokenText(text, lang);
         const clip = clipUrl(spoken, lang);
         if (clip) {
           return playClip(clip).then((status) => (status === 'fail' ? speakTTS(spoken, lang) : undefined));
@@ -1571,7 +1591,7 @@
         artiFirst: false,
         autoScroll: true,
         rate: 0.9,
-        gap: 0.5,
+        gap: 0.3,
         token: 0,
       };
 
@@ -1619,7 +1639,7 @@
       const GAP_KEY = 'nihongo_hafalan_gap_v1';
       try {
         const savedGap = Number(localStorage.getItem(GAP_KEY));
-        if (savedGap >= 0.3 && savedGap <= 1.5) player.gap = savedGap;
+        if (savedGap >= 0.1 && savedGap <= 1.5) player.gap = savedGap;
       } catch (e) {}
 
       const ORDER_KEY = 'nihongo_hafalan_order_v1';
@@ -1907,13 +1927,27 @@
           const parts = player.artiFirst && player.speakArti
             ? [[item.indonesian, 'id-ID'], [item.kana, 'ja-JP']]
             : [[item.kana, 'ja-JP']].concat(player.speakArti ? [[item.indonesian, 'id-ID']] : []);
-          for (const [text, lang] of parts) {
+          for (let i = 0; i < parts.length; i += 1) {
+            const [text, lang] = parts[i];
+            const next = parts[i + 1];
+            if (next) prefetchText(next[0], next[1]);
             await speakText(text, lang);
             if (!player.active || token !== player.token) return;
-            await wait(Math.round(320 * player.gap));
-            if (!player.active || token !== player.token) return;
+            if (next) {
+              await wait(Math.round(1000 * player.gap));
+              if (!player.active || token !== player.token) return;
+            }
           }
-          await wait(Math.round(200 * player.gap));
+          // Klip pertama kotoba berikutnya disiapkan saat jeda antar kotoba.
+          const upcoming = player.items[player.index + 1]
+            || (player.loop ? player.items[0] : null);
+          if (upcoming) {
+            prefetchText(
+              player.artiFirst && player.speakArti ? upcoming.indonesian : upcoming.kana,
+              player.artiFirst && player.speakArti ? 'id-ID' : 'ja-JP'
+            );
+          }
+          await wait(Math.round(500 * player.gap));
           if (!player.active || token !== player.token) return;
 
           player.index += 1;
@@ -2199,7 +2233,7 @@
         gapSelect.value = String(player.gap);
         gapSelect.addEventListener('change', (e) => {
           const gap = Number(e.target.value);
-          if (gap >= 0.3 && gap <= 1.5) {
+          if (gap >= 0.1 && gap <= 1.5) {
             player.gap = gap;
             try { localStorage.setItem(GAP_KEY, String(gap)); } catch (err) {}
           }
