@@ -5,7 +5,7 @@
     <script src="data/site-theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <title>Flashcard Kosakata Bergambar - Minna no Nihongo</title>
+  <title>Kosakata Bergambar - Minna no Nihongo &amp; Kotoba IM Japan</title>
   <script>
     const urlTheme = new URLSearchParams(location.search).get('theme');
     if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
@@ -453,7 +453,7 @@
       box-shadow: 0 0 0 var(--nb-shadow);
     }
     @media (min-width: 1024px) {
-      #viewFlashcard, #viewQuiz { max-width: 760px !important; }
+      #viewQuiz { max-width: 760px !important; }
     }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
@@ -968,7 +968,7 @@
       focusedScope = scope;
       const isKerja = scope === 'kerja_1_2';
       const titleText = isKerja ? 'Kata Kerja Hal 1–2' : 'Kata Benda Hal 1–2';
-      document.title = `${titleText} (48 Kata) · Flashcard Bahasa Jepang`;
+      document.title = `${titleText} (48 Kata) · Kosakata Bahasa Jepang`;
       const hTitle = document.getElementById('headerMainTitle');
       const hBadge = document.getElementById('headerCountBadge');
       const hSub = document.getElementById('headerSubtitle');
