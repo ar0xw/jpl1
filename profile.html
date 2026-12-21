@@ -61,6 +61,7 @@
     }
 
     .pf-back:hover { background: var(--nb-surface-alt); }
+    .pf-home { margin-left: 0; }
 
     .pf-top h1 {
       margin: 0;
@@ -331,8 +332,11 @@
 <body>
 
 <header class="pf-top">
-  <a class="pf-back" href="index.html" aria-label="Kembali ke beranda">
+  <a class="pf-back" href="index.html" onclick="if (history.length > 1) { event.preventDefault(); history.back(); }" aria-label="Kembali">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+  </a>
+  <a class="pf-back pf-home" href="index.html" aria-label="Beranda" title="Beranda">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></svg>
   </a>
   <h1>Profil</h1>
   <button type="button" class="pf-theme" onclick="document.getElementById('pfTheme').click()" aria-label="Ganti mode gelap atau terang" title="Ganti tema">
