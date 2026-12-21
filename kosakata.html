@@ -456,8 +456,37 @@
       #viewQuiz { max-width: 760px !important; }
     }
 
+    /* Sembunyikan menu atas / bawah */
+    body.top-chrome-hidden > header,
+    body.top-chrome-hidden > nav { display: none !important; }
+    .chrome-restore,
+    .reader-restore {
+      position: fixed;
+      z-index: 82;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      cursor: pointer;
+    }
+    .chrome-restore[hidden],
+    .reader-restore[hidden] { display: none !important; }
+    .chrome-restore { top: 10px; right: 12px; }
+    .reader-restore { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+
     /* Pembaca otomatis daftar kosakata */
     body.auto-reading { padding-bottom: 118px; }
+    body.auto-reading.reader-player-hidden { padding-bottom: 0; }
+    body { --kz: 1; }
+    #gridContainer,
+    #viewTable .nb-card { zoom: var(--kz); }
     .auto-reader {
       position: fixed;
       left: 0;
@@ -484,6 +513,19 @@
       display: flex;
       flex-direction: column;
       gap: 1px;
+    }
+    .ar-count {
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 1px 6px;
+      border: 1px solid var(--nb-border);
+      border-radius: 4px;
+      background: var(--nb-surface-alt);
+      color: var(--nb-muted);
+      font-family: 'Geist Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      white-space: nowrap;
     }
     .ar-kicker {
       font-family: 'Geist Mono', monospace;
@@ -617,6 +659,9 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 9V4.5h11V9M6 18H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-1M6 14h12v6H6z"/></svg>
           <span>Cetak</span>
         </button>
+        <button type="button" id="hideTopBtn" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Sembunyikan menu atas" aria-label="Sembunyikan menu atas">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
+        </button>
 
         <div data-nav-root="kosakata" class="flex items-center gap-1.5 sm:gap-2 flex-wrap max-w-full"></div>
       </div>
@@ -671,6 +716,9 @@
 
     </div>
   </nav>
+  <button type="button" id="showTopBtn" class="chrome-restore" hidden title="Tampilkan menu atas" aria-label="Tampilkan menu atas">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+  </button>
 
   <!-- =========================================================================
        KONTEN UTAMA
@@ -809,6 +857,7 @@
         <span class="ar-kicker" id="arProgress">Auto baca · 0 / 0</span>
         <b class="ar-word" id="arWord">—</b>
         <span class="ar-arti" id="arArti">—</span>
+        <span class="ar-count" id="arCount">Putaran 0</span>
       </div>
       <div class="ar-actions">
         <button type="button" class="ar-btn" id="arPrev" title="Sebelumnya" aria-label="Sebelumnya">&lsaquo;</button>
@@ -833,13 +882,22 @@
           <option value="1.5">Jeda 1.5 dtk</option>
         </select>
         <button type="button" id="arOrder" class="ar-btn" title="Urutan baca">Kana &rarr; Arti</button>
+        <span class="zoom-ctl" role="group" aria-label="Ukuran huruf">
+          <button type="button" class="ar-btn" id="arFontMinus" title="Perkecil huruf" aria-label="Perkecil huruf">A&minus;</button>
+          <button type="button" class="ar-btn" id="arFontPlus" title="Perbesar huruf" aria-label="Perbesar huruf">A+</button>
+        </span>
         <label class="ar-toggle"><input type="checkbox" id="arArtiToggle" checked> Arti</label>
         <label class="ar-toggle"><input type="checkbox" id="arLoop" checked> Loop &#8734;</label>
         <button type="button" class="ar-btn ar-stop" id="arStop">Stop</button>
-        <button type="button" class="ar-btn" id="arHide" title="Sembunyikan pemutar" aria-label="Sembunyikan pemutar">&times;</button>
+        <button type="button" class="ar-btn" id="arHide" title="Sembunyikan menu bawah" aria-label="Sembunyikan menu bawah">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
       </div>
     </div>
   </div>
+  <button type="button" id="showReaderBtn" class="reader-restore" hidden title="Tampilkan menu bawah" aria-label="Tampilkan menu bawah">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+  </button>
 
   <!-- MODAL PENGATURAN CETAK -->
   <div id="printModal" class="print-modal" role="dialog" aria-modal="true" aria-labelledby="printModalTitle" hidden>
