@@ -455,6 +455,121 @@
     @media (min-width: 1024px) {
       #viewQuiz { max-width: 760px !important; }
     }
+
+    /* Pembaca otomatis daftar kosakata */
+    body.auto-reading { padding-bottom: 118px; }
+    .auto-reader {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 78;
+      border-top: 2px solid var(--nb-border);
+      background: var(--nb-surface);
+      box-shadow: 0 -3px 0 var(--nb-shadow);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+    .auto-reader[hidden] { display: none !important; }
+    .ar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ar-now {
+      flex: 1 1 240px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .ar-kicker {
+      font-family: 'Geist Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--nb-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ar-word {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ar-arti {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ar-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+    .ar-btn {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
+      padding: 6px 9px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ar-btn:hover { background: var(--nb-surface-alt); }
+    .ar-play { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
+    .ar-play.paused { background: var(--nb-mint); color: var(--nb-mint-ink); }
+    .ar-stop { background: var(--nb-coral); color: var(--nb-coral-ink); }
+    .ar-select {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      padding: 5px 6px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ar-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .ar-toggle input { width: 16px; height: 16px; accent-color: var(--nb-blue); cursor: pointer; }
+    .auto-read-current { outline: 3px solid var(--nb-accent-text) !important; outline-offset: 2px; }
+    tr.auto-read-current td { background: var(--nb-surface-alt) !important; }
+    @media (max-width: 640px) {
+      body.auto-reading { padding-bottom: 208px; }
+      .ar-inner { gap: 6px; }
+      .ar-now { flex-basis: 100%; }
+      .ar-actions { gap: 5px; }
+      .ar-arti { font-size: 13px; }
+      .ar-select { font-size: 11px; }
+    }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
   <link rel="stylesheet" href="data/flashcard-ui.css" />
