@@ -17,16 +17,33 @@
     {
       label: 'Belajar',
       items: [
+        { key: 'roadmap', label: 'Roadmap & Rencana', href: 'roadmap.html' },
         { key: 'mengenal-kana', label: 'Mengenal Kana', href: 'mengenal-kana.html' },
-        { key: 'flashcard', label: 'Flashcard', href: 'flashcard.html' },
+        { key: 'kana', label: 'Flashcard Kana & Kanji', href: 'kana.html' },
+        { key: 'flashcard-deck', label: 'Flashcard Kata', href: 'flashcard-deck.html?deck=kerja' },
         { key: 'kosakata', label: 'Kosakata Bergambar', href: 'kosakata.html' },
-        { key: 'modul', label: 'Buku Bahasa Jepang Tekisuto', href: 'modul.html' },
+        { key: 'imjapan', label: 'Kotoba IM Japan', href: 'imjapan.html' },
+        { key: 'modul', label: 'Buku Tekisito', href: 'modul.html' },
+      ],
+    },
+    {
+      label: 'Latihan',
+      items: [
+        { key: 'hafalan-4-lembar', label: 'Hafalan 4 Lembar', href: 'hafalan-4-lembar.html' },
+        { key: 'tulis', label: 'Latihan Tulis Kana', href: 'tulis.html' },
+        { key: 'tekisuto', label: 'Tekisuto no Kotoba', href: 'tekisuto.html' },
+      ],
+    },
+    {
+      label: 'Akun',
+      items: [
+        { key: 'progress', label: 'Track Progress', href: 'progress.html' },
+        { key: 'profile', label: 'Profil', href: 'profile.html' },
       ],
     },
     {
       label: 'Lainnya',
       items: [
-        { key: 'progress', label: 'Profil & Progress', href: 'progress.html' },
         { key: 'about', label: 'About', href: 'about.html' },
         { key: 'contact', label: 'Contact', href: 'contact.html' },
       ],

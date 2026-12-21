@@ -43,18 +43,23 @@
   }
 
   const SITE_ITEMS = {
-    kana: [
-      { label: 'Tabel Hiragana & Katakana', href: 'mengenal-kana.html', key: 'mengenal-kana' },
+    belajar: [
+      { label: 'Roadmap & Rencana', href: 'roadmap.html', key: 'roadmap' },
+      { label: 'Mengenal Kana', href: 'mengenal-kana.html', key: 'mengenal-kana' },
+      { label: 'Flashcard Kana & Kanji', href: 'kana.html', key: 'kana' },
+      { label: 'Flashcard Kata', href: 'flashcard-deck.html?deck=kerja', key: 'flashcard-deck' },
+      { label: 'Kosakata Bergambar (893)', href: 'kosakata.html', key: 'kosakata' },
+      { label: 'Kotoba IM Japan (Bab 1–25)', href: 'imjapan.html', key: 'imjapan' },
+      { label: 'Buku Tekisito (Bab 1–25)', href: 'modul.html', key: 'modul' },
     ],
-    flashcard: [
-      { label: 'Kata Kerja (137) · Konjugasi', href: 'flashcard-deck.html?deck=kerja' },
-      { label: 'Kata Benda (244)', href: 'flashcard-deck.html?deck=benda' },
-      { label: 'Kata Sifat (71) · Contoh Frasa', href: 'flashcard-deck.html?deck=sifat' },
-      { label: 'Kanji JFT A2 (245) · Cetak Lipat', href: 'print-kanji-flashcard.html' },
+    latihan: [
+      { label: 'Hafalan 4 Lembar', href: 'hafalan-4-lembar.html', key: 'hafalan-4-lembar' },
+      { label: 'Latihan Tulis Kana', href: 'tulis.html', key: 'tulis' },
+      { label: 'Tekisuto no Kotoba (878)', href: 'tekisuto.html', key: 'tekisuto' },
     ],
-    kotoba: [
-      { label: 'Kosakata Bergambar (452)', href: 'kosakata.html', key: 'kosakata' },
-      { label: 'Buku Bahasa Jepang Tekisuto (Bab 1–25)', href: 'modul.html', key: 'modul' },
+    akun: [
+      { label: 'Track Progress', href: 'progress.html', key: 'progress' },
+      { label: 'Profil', href: 'profile.html', key: 'profile' },
     ],
     lainnya: [
       { label: 'About', href: 'about.html', key: 'about' },
@@ -181,34 +186,34 @@
   function buildBurgerGroupsHtml(activePage, compact) {
     const groups = [
       {
-        key: 'kana',
-        label: 'Mengenal Kana',
-        bg: 'var(--nb-mint)',
-        ink: 'var(--nb-mint-ink)',
-        defaultOpen: activePage === 'mengenal-kana',
-      },
-      {
-        key: 'flashcard',
-        label: 'Flashcard',
+        key: 'belajar',
+        label: 'Belajar',
         bg: 'var(--nb-yellow)',
         ink: 'var(--nb-yellow-ink)',
-        defaultOpen: activePage === 'flashcard' || activePage === 'kana' || activePage === 'flashcard-deck',
+        defaultOpen: ['roadmap', 'mengenal-kana', 'kana', 'flashcard-deck', 'kosakata', 'imjapan', 'modul'].includes(activePage),
       },
       {
-        key: 'kotoba',
-        label: 'Kotoba',
-        bg: 'var(--nb-lilac, #E9D5FF)',
-        ink: 'var(--nb-lilac-ink, #581C87)',
-        defaultOpen: activePage === 'kosakata' || activePage === 'modul',
+        key: 'latihan',
+        label: 'Latihan',
+        bg: 'var(--nb-mint)',
+        ink: 'var(--nb-mint-ink)',
+        defaultOpen: ['hafalan-4-lembar', 'tulis', 'tekisuto'].includes(activePage),
+      },
+      {
+        key: 'akun',
+        label: 'Akun & Progress',
+        bg: 'var(--nb-blue-soft)',
+        ink: 'var(--nb-blue-ink)',
+        defaultOpen: ['progress', 'profile'].includes(activePage),
+      },
+      {
+        key: 'lainnya',
+        label: 'Lainnya',
+        bg: 'var(--nb-surface-alt)',
+        ink: 'var(--nb-ink)',
+        defaultOpen: ['about', 'contact'].includes(activePage),
       },
     ];
-    groups.push({
-      key: 'lainnya',
-      label: 'Lainnya',
-      bg: 'var(--nb-surface-alt)',
-      ink: 'var(--nb-ink)',
-      defaultOpen: activePage === 'about' || activePage === 'contact',
-    });
 
     const groupsMarkup = groups.map((g) => `
       <div data-nav-group="${g.key}">
@@ -263,7 +268,7 @@
         </a>`
       : '';
 
-    return `${homeMarkup}<div data-nav-groups class="space-y-2.5">${groupsMarkup}</div>${printMarkup}${flashMarkup}${progressMarkup}`;
+    return `${homeMarkup}<div data-nav-groups class="space-y-2.5">${groupsMarkup}</div>${printMarkup}${flashMarkup}`;
   }
 
   function fitPanelWithinViewport(panel) {
