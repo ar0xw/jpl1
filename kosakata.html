@@ -903,6 +903,7 @@
   <!-- Load Database Kosakata -->
   <script src="data/vocab.js"></script>
   <script src="data/imjapan.js"></script>
+  <script src="data/hafalan-audio.js"></script>
   <script>
     if (typeof IMJAPAN_VOCAB !== 'undefined') {
       IMJAPAN_VOCAB.forEach((v) => {
@@ -1242,6 +1243,7 @@
 
     // Audio TTS Suara Jepang
     function playAudioText(text) {
+      if (typeof stopAutoRead === 'function') stopAutoRead();
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
@@ -1745,6 +1747,284 @@
         setViewMode(urlMode);
       }
     });
+  </script>
+  <script>
+    // Pembaca otomatis: kana lalu arti, dengan kecepatan, jeda, loop, dan auto-scroll.
+    (function () {
+      const el = (id) => document.getElementById(id);
+      const readerEl = el('autoReader');
+      if (!readerEl) return;
+      const state = {
+        active: false, paused: false, index: 0, items: [], token: 0,
+        rate: 0.9, gap: 0.3, speakArti: true, loop: true,
+      };
+      const mediaEl = new Audio();
+      mediaEl.preload = 'none';
+      const preloadEl = new Audio();
+      preloadEl.preload = 'auto';
+      let preloadSrc = '';
+      let abortClip = null;
+      const audioMap = window.HAFALAN_AUDIO || {};
+
+      const bgTimer = (() => {
+        let worker = null;
+        const pending = new Map();
+        let seq = 0;
+        try {
+          const src = 'onmessage=function(e){setTimeout(function(){postMessage(e.data)},e.data.ms)}';
+          worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'application/javascript' })));
+          worker.onmessage = (event) => {
+            const id = event.data && event.data.id;
+            const run = pending.get(id);
+            if (run) { pending.delete(id); run(); }
+          };
+        } catch (e) { worker = null; }
+        return function delay(ms, fn) {
+          if (!worker) return setTimeout(fn, ms);
+          const id = ++seq;
+          pending.set(id, fn);
+          worker.postMessage({ id, ms });
+          return id;
+        };
+      })();
+
+      function spokenText(text, lang) {
+        return String(lang).toLowerCase().startsWith('id')
+          ? String(text).replace(/\s*\/\s*/g, ', ').replace(/[()]/g, ' ')
+          : String(text);
+      }
+      function clipUrl(text, lang) {
+        return audioMap[`${String(lang).slice(0, 2).toLowerCase()}|${text}`] || '';
+      }
+      function prefetchText(text, lang) {
+        const clip = clipUrl(spokenText(text, lang), lang);
+        if (!clip || clip === preloadSrc) return;
+        preloadSrc = clip;
+        try { preloadEl.src = clip; preloadEl.load(); } catch (e) {}
+      }
+      function playClip(src) {
+        return new Promise((resolve) => {
+          let settled = false;
+          const finish = (status) => {
+            if (settled) return;
+            settled = true;
+            mediaEl.removeEventListener('ended', onEnded);
+            mediaEl.removeEventListener('error', onError);
+            if (abortClip === abort) abortClip = null;
+            resolve(status);
+          };
+          const abort = () => finish('skip');
+          const onEnded = () => finish('ok');
+          const onError = () => finish('fail');
+          abortClip = abort;
+          mediaEl.addEventListener('ended', onEnded);
+          mediaEl.addEventListener('error', onError);
+          mediaEl.src = src;
+          try { mediaEl.playbackRate = state.rate; } catch (e) {}
+          mediaEl.play().catch(() => finish('fail'));
+        });
+      }
+      function speakTTS(spoken, lang) {
+        return new Promise((resolve) => {
+          if (!('speechSynthesis' in window)) { resolve(); return; }
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            resolve();
+          };
+          const limit = Math.max(3000, String(spoken).length * 320);
+          const arm = () => bgTimer(limit, () => {
+            if (settled) return;
+            if (state.paused) { arm(); return; }
+            finish();
+          });
+          arm();
+          try {
+            const u = new SpeechSynthesisUtterance(spoken);
+            u.lang = lang;
+            u.rate = state.rate;
+            u.onend = finish;
+            u.onerror = finish;
+            window.speechSynthesis.speak(u);
+          } catch (e) { finish(); }
+        });
+      }
+      function speakText(text, lang) {
+        const spoken = spokenText(text, lang);
+        const clip = clipUrl(spoken, lang);
+        if (clip) return playClip(clip).then((status) => (status === 'fail' ? speakTTS(spoken, lang) : undefined));
+        return speakTTS(spoken, lang);
+      }
+      function wait(ms) {
+        return new Promise((resolve) => {
+          let left = ms;
+          const step = () => {
+            if (!state.active) { resolve(); return; }
+            if (state.paused) { bgTimer(100, step); return; }
+            const slice = Math.min(100, left);
+            left -= slice;
+            if (left <= 0) resolve();
+            else bgTimer(slice, step);
+          };
+          step();
+        });
+      }
+
+      function itemsForReader() {
+        if (currentView === 'table' && typeof getTableFilteredItems === 'function') return getTableFilteredItems();
+        if (currentView === 'grid' && gridVisibleList.length) return gridVisibleList;
+        return filteredList;
+      }
+      function clearMarks() {
+        document.querySelectorAll('.auto-read-current').forEach((node) => node.classList.remove('auto-read-current'));
+      }
+      function markCurrent(item) {
+        clearMarks();
+        let target = null;
+        document.querySelectorAll('[data-vocab-id]').forEach((node) => {
+          if (node.dataset.vocabId === item.id) target = node;
+        });
+        if (!target) return;
+        target.classList.add('auto-read-current');
+        try { target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+      }
+      function updateUI() {
+        const item = state.items[state.index];
+        el('arProgress').textContent = `Auto baca · ${state.items.length ? state.index + 1 : 0} / ${state.items.length}`;
+        el('arWord').textContent = item ? (item.kana || item.kanji || '—') : '—';
+        el('arArti').textContent = item ? (item.indonesian || '—') : '—';
+        const play = el('arPlay');
+        play.textContent = state.paused ? '\u25B6 Lanjut' : '\u275A\u275A Pause';
+        play.classList.toggle('paused', state.paused);
+        play.setAttribute('aria-pressed', String(state.paused));
+        el('btnAutoRead').textContent = state.active ? '\u25A0 Stop' : '\u25B6 Auto baca';
+      }
+      function stopAutoRead() {
+        state.active = false;
+        state.paused = false;
+        state.token += 1;
+        if (abortClip) abortClip();
+        mediaEl.pause();
+        mediaEl.removeAttribute('src');
+        try { mediaEl.load(); } catch (e) {}
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        clearMarks();
+        readerEl.hidden = true;
+        document.body.classList.remove('auto-reading');
+        updateUI();
+      }
+      function startAutoRead() {
+        const items = itemsForReader();
+        if (!items.length) {
+          alert('Tidak ada kosakata untuk dibaca pada tampilan ini.');
+          return;
+        }
+        stopAutoRead();
+        state.items = items;
+        state.index = 0;
+        state.active = true;
+        state.paused = false;
+        state.token += 1;
+        readerEl.hidden = false;
+        document.body.classList.add('auto-reading');
+        updateUI();
+        runAutoRead(state.token);
+      }
+      async function runAutoRead(token) {
+        while (state.active && token === state.token) {
+          const item = state.items[state.index];
+          if (!item) break;
+          updateUI();
+          markCurrent(item);
+          const parts = state.speakArti
+            ? [[item.kana || item.kanji, 'ja-JP'], [item.indonesian, 'id-ID']]
+            : [[item.kana || item.kanji, 'ja-JP']];
+          for (let i = 0; i < parts.length; i += 1) {
+            const next = parts[i + 1];
+            if (next) prefetchText(next[0], next[1]);
+            await speakText(parts[i][0], parts[i][1]);
+            if (!state.active || token !== state.token) return;
+            if (next) {
+              await wait(Math.round(1000 * state.gap));
+              if (!state.active || token !== state.token) return;
+            }
+          }
+          const upcoming = state.items[state.index + 1] || (state.loop ? state.items[0] : null);
+          if (upcoming) prefetchText(upcoming.kana || upcoming.kanji, 'ja-JP');
+          await wait(Math.round(500 * state.gap));
+          if (!state.active || token !== state.token) return;
+          state.index += 1;
+          if (state.index >= state.items.length) {
+            if (state.loop) {
+              state.index = 0;
+              await wait(800);
+            } else {
+              stopAutoRead();
+              return;
+            }
+          }
+        }
+      }
+      function togglePause() {
+        if (!state.active) return;
+        state.paused = !state.paused;
+        if (state.paused) {
+          mediaEl.pause();
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.pause(); } catch (e) {}
+          }
+        } else {
+          if (mediaEl.src) mediaEl.play().catch(() => {});
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.resume(); } catch (e) {}
+          }
+        }
+        updateUI();
+      }
+      function jump(delta) {
+        if (!state.active) return;
+        state.token += 1;
+        if (abortClip) abortClip();
+        mediaEl.pause();
+        mediaEl.removeAttribute('src');
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        state.index = Math.max(0, Math.min(state.items.length - 1, state.index + delta));
+        state.paused = false;
+        const token = state.token;
+        updateUI();
+        runAutoRead(token);
+      }
+
+      el('btnAutoRead').addEventListener('click', () => {
+        if (state.active) stopAutoRead();
+        else startAutoRead();
+      });
+      el('arPlay').addEventListener('click', togglePause);
+      el('arStop').addEventListener('click', stopAutoRead);
+      el('arHide').addEventListener('click', () => { readerEl.hidden = true; });
+      el('arPrev').addEventListener('click', () => jump(-1));
+      el('arNext').addEventListener('click', () => jump(1));
+      el('arRate').addEventListener('change', (event) => {
+        state.rate = Number(event.target.value) || 0.9;
+        try { mediaEl.playbackRate = state.rate; } catch (e) {}
+      });
+      el('arGap').addEventListener('change', (event) => {
+        state.gap = Number(event.target.value) || 0.3;
+      });
+      el('arArtiToggle').addEventListener('change', (event) => {
+        state.speakArti = event.target.checked;
+      });
+      el('arLoop').addEventListener('change', (event) => {
+        state.loop = event.target.checked;
+      });
+      window.startAutoRead = startAutoRead;
+      window.stopAutoRead = stopAutoRead;
+    })();
   </script>
   <script src="data/quiz-sfx.js"></script>
   <script src="data/fullscreen-fab.js"></script>
