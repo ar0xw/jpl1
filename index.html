@@ -27,6 +27,54 @@
   main { translate: none !important; }
   .app-hero { translate: none !important; }
   .app-card { display: flex !important; }
+  .daily-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    min-height: 210px;
+    padding: 22px;
+    border: 1px solid #1f4e72;
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at 82% 12%, rgba(126, 180, 220, .32), transparent 44%),
+      linear-gradient(145deg, #0b2c47 0%, #123f5f 55%, #0a2238 100%);
+    color: #fff;
+  }
+  .daily-card::before {
+    content: "";
+    position: absolute;
+    right: -34px;
+    top: -34px;
+    width: 150px;
+    height: 150px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 50%;
+    box-shadow: 0 0 0 26px rgba(255, 255, 255, .035), 0 0 0 52px rgba(255, 255, 255, .025);
+  }
+  .daily-card__jp {
+    position: relative;
+    font-family: "Noto Serif JP", "Noto Sans JP", serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    line-height: 1.35;
+  }
+  .daily-card__target {
+    position: relative;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, .78);
+  }
+  .daily-card__target b {
+    display: block;
+    margin-bottom: 2px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+  }
 </style>
 </head>
 <body class="app">
@@ -94,6 +142,14 @@
           </span>
           <span class="app-card__arrow" aria-hidden="true">→</span>
         </a>
+
+        <div class="daily-card" aria-label="Target harian">
+          <span class="daily-card__jp" lang="ja">毎日、少しずつ。</span>
+          <span class="daily-card__target">
+            <b>Target hari ini</b>
+            20 kartu &middot; 30 menit belajar
+          </span>
+        </div>
       </div>
     </div>
   </main>
