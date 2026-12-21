@@ -454,17 +454,14 @@
       color: var(--nb-muted);
     }
     .sheet td.arti { font-size: 14px; }
-    .detail-scroll { overflow-x: auto; }
-    .sheet table.detail-table { min-width: 760px; }
     .sheet table.detail-table th:nth-child(1) { width: 58px; }
-    .sheet table.detail-table th:nth-child(2) { width: 21%; }
-    .sheet table.detail-table th:nth-child(3) { width: 16%; }
-    .sheet table.detail-table th:nth-child(4) { width: 8%; }
-    .sheet table.detail-table th:nth-child(5) { width: 21%; }
-    .sheet table.detail-table td { vertical-align: middle; }
-    .sheet table.detail-table td.no .kj,
-    .sheet table.detail-table td.arti .kj { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--nb-muted); }
-    .sheet table.detail-table td.jp .kj { margin-top: 1px; }
+    .sheet table.detail-table th:nth-child(2) { width: 24%; }
+    .sheet table.detail-table th:nth-child(3) { width: 22%; }
+    .sheet table.detail-table td { vertical-align: top; }
+    .detail-meta { display: grid; gap: 3px; font-size: 12px; line-height: 1.4; }
+    .detail-meta .detail-type { font-family: 'Geist Mono', monospace; font-weight: 700; color: var(--nb-accent-text); }
+    .detail-meta .detail-ex { font-family: 'Noto Sans JP', sans-serif; font-weight: 700; color: var(--nb-ink); }
+    .detail-meta .detail-note { color: var(--nb-muted); }
     .deck-foot {
       display: flex;
       justify-content: flex-end;
@@ -1959,22 +1956,25 @@
         const sheetStarts = new Set(deck.sheets.slice(1).map((sheet) => sheet[0] && sheet[0].num));
 
         const tableHtml = deck.detail
-          ? `<div class="detail-scroll"><table class="detail-table">
-              <thead><tr><th>No</th><th>Kata</th><th>Arti</th><th>Gol.</th><th>Contoh</th><th>Catatan</th></tr></thead>
+          ? `<table class="detail-table">
+              <thead><tr><th>No</th><th>Kata</th><th>Arti</th><th>Keterangan</th></tr></thead>
               <tbody>
                 ${items.map(v => {
                   const kanji = v.kanji && v.kanji !== v.kana ? `<span class="kj">${esc(v.kanji)}</span>` : '';
+                  const meta = [
+                    v.type ? `<span class="detail-type">${esc(v.type)}</span>` : '',
+                    v.example ? `<span class="detail-ex">${esc(v.example)}</span>` : '',
+                    v.note ? `<span class="detail-note">${esc(v.note)}</span>` : ''
+                  ].filter(Boolean).join('');
                   return `<tr data-num="${v.num}">
                     <td class="no">${v.num}<span class="kj">${esc(v.kode)}</span></td>
                     <td class="jp">${esc(v.kana)}${kanji}</td>
                     <td class="arti">${esc(v.indonesian)}</td>
-                    <td class="arti"><span class="kj">${esc(v.type)}</span></td>
-                    <td class="arti font-jp">${esc(v.example)}</td>
-                    <td class="arti">${esc(v.note)}</td>
+                    <td><div class="detail-meta">${meta}</div></td>
                   </tr>`;
                 }).join('')}
               </tbody>
-            </table></div>`
+            </table>`
           : `<table>
               <thead><tr><th style="width:34px;">No</th><th style="width:38%;">Kata</th><th>Arti</th></tr></thead>
               <tbody>
