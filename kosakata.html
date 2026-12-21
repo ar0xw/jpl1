@@ -549,6 +549,9 @@
         <button onclick="setViewMode('quiz')" id="btnViewQuiz" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Kuis
         </button>
+        <button type="button" id="btnAutoRead" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);" title="Baca otomatis daftar yang sedang tampil">
+          &#9654; Auto baca
+        </button>
       </div>
 
     </div>
@@ -684,6 +687,43 @@
     </section>
 
   </main>
+
+  <div id="autoReader" class="auto-reader" hidden aria-live="polite">
+    <div class="ar-inner">
+      <div class="ar-now">
+        <span class="ar-kicker" id="arProgress">Auto baca · 0 / 0</span>
+        <b class="ar-word" id="arWord">—</b>
+        <span class="ar-arti" id="arArti">—</span>
+      </div>
+      <div class="ar-actions">
+        <button type="button" class="ar-btn" id="arPrev" title="Sebelumnya" aria-label="Sebelumnya">&lsaquo;</button>
+        <button type="button" class="ar-btn ar-play" id="arPlay" title="Pause" aria-pressed="false">&#10074;&#10074; Pause</button>
+        <button type="button" class="ar-btn" id="arNext" title="Berikutnya" aria-label="Berikutnya">&rsaquo;</button>
+        <select id="arRate" class="ar-select" aria-label="Kecepatan suara" title="Kecepatan suara">
+          <option value="0.6">0.6&times;</option>
+          <option value="0.75">0.75&times;</option>
+          <option value="0.9" selected>0.9&times;</option>
+          <option value="1">1&times;</option>
+          <option value="1.25">1.25&times;</option>
+          <option value="1.5">1.5&times;</option>
+          <option value="2">2&times;</option>
+        </select>
+        <select id="arGap" class="ar-select" aria-label="Jeda kana ke arti" title="Jeda antara kana dan arti">
+          <option value="0.1">Jeda 0.1 dtk</option>
+          <option value="0.2">Jeda 0.2 dtk</option>
+          <option value="0.3" selected>Jeda 0.3 dtk</option>
+          <option value="0.5">Jeda 0.5 dtk</option>
+          <option value="0.75">Jeda 0.75 dtk</option>
+          <option value="1">Jeda 1 dtk</option>
+          <option value="1.5">Jeda 1.5 dtk</option>
+        </select>
+        <label class="ar-toggle"><input type="checkbox" id="arArtiToggle" checked> Arti</label>
+        <label class="ar-toggle"><input type="checkbox" id="arLoop" checked> Loop &#8734;</label>
+        <button type="button" class="ar-btn ar-stop" id="arStop">Stop</button>
+        <button type="button" class="ar-btn" id="arHide" title="Sembunyikan pemutar" aria-label="Sembunyikan pemutar">&times;</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL PENGATURAN CETAK -->
   <div id="printModal" class="print-modal" role="dialog" aria-modal="true" aria-labelledby="printModalTitle" hidden>
