@@ -678,10 +678,7 @@
       
       <!-- Kategori Filter -->
       <div id="categoryTabBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 pr-1">
-        <button onclick="setCategory('all')" id="tab_all" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-blue); color: #FFFFFF;">
-          Semua (914)
-        </button>
-        <button onclick="setCategory('sifat')" id="tab_sifat" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+        <button onclick="setCategory('sifat')" id="tab_sifat" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-blue); color: #FFFFFF;">
           Kata Sifat (71)
         </button>
         <button onclick="setCategory('kerja')" id="tab_kerja" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
@@ -992,7 +989,7 @@
     // =========================================================================
     // STATE APLIKASI
     // =========================================================================
-    let currentCategory = 'all';
+    let currentCategory = 'sifat';
     let currentView = 'grid';
     let filteredList = [];
     let gridVisibleList = [];
@@ -1796,7 +1793,7 @@
       if (urlCat === 'kerja_1_2' || urlCat === 'benda_1_2') {
         applyFocusedScope(urlCat);
         setCategory(urlCat);
-      } else if (urlCat && ['all', 'sifat', 'kerja', 'benda', 'imjapan', 'fav'].includes(urlCat)) {
+      } else if (urlCat && ['sifat', 'kerja', 'benda', 'imjapan', 'fav'].includes(urlCat)) {
         setCategory(urlCat);
       }
       if (urlMode === 'table' || urlMode === 'grid' || urlMode === 'quiz') {
