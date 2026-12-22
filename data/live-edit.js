@@ -1253,11 +1253,13 @@
     });
     if (!starts.size) return;
     freeMoveDrag = {
+      el: selectedEl,
       x: event.clientX,
       y: event.clientY,
       starts,
       rect: selectedEl ? selectedEl.getBoundingClientRect() : null,
       targets: selectedEl ? snapTargetsFor(selectedEl, 320) : [],
+      slot: null,
     };
     if (selectedEl) gapNeighborCache = { el: selectedEl, rects: freeMoveDrag.targets };
     document.addEventListener('pointermove', onFreeMove);
@@ -1293,18 +1295,37 @@
     freeMoveDrag.starts.forEach((start, el) => {
       applyDraftStyle(el, 'translate', `${start.x + dx}px ${start.y + dy}px`);
     });
+    // Geser bebas yang dilepas di container flex/grid lain ikut masuk susunan
+    // (reflow), bukan cuma translate yang menyisakan ruang kosong di asalnya.
+    freeMoveDrag.slot = null;
+    if (selectedEls.size === 1 && selectedEl) {
+      const slot = dropSlotAt(event.clientX, event.clientY, selectedEl);
+      if (slot && slot.parent !== selectedEl.parentElement) freeMoveDrag.slot = slot;
+    }
     showGapGuides(selectedEl, freeMoveDrag.targets);
     repositionFloatTools();
   }
 
   function endFreeMove() {
     if (!freeMoveDrag) return;
+    const drag = freeMoveDrag;
     freeMoveDrag = null;
     hideGuides();
     gapNeighborCache = { el: null, rects: [] };
     document.removeEventListener('pointermove', onFreeMove);
+    const el = drag.el;
+    if (drag.slot && el && el.isConnected) {
+      const { parent, node, before } = drag.slot;
+      snapshotPagePosition(el);
+      parent.insertBefore(el, before && node ? node : node ? node.nextSibling : null);
+      applyDraftStyle(el, 'translate', '');
+      recordPageMove(el);
+      setStatus('Posisi elemen diperbarui. Klik Simpan untuk menerbitkan.');
+      repositionFloatTools();
+    } else {
+      setStatus('Posisi bebas diperbarui. Klik Simpan untuk menerbitkan.');
+    }
     commitEditorHistory();
-    setStatus('Posisi bebas diperbarui. Klik Simpan untuk menerbitkan.');
     if (selectedEl) syncBoxControls(selectedEl);
     renderMeasure();
   }
@@ -1753,21 +1774,72 @@
     if (selectedEl) showFloatTools(selectedEl);
   }
 
-  // Cari container layout terdekat yang boleh menerima elemen, supaya drag
-  // lintas parent (mis. header ke baris tombol) nempatin slot otomatis.
-  function findDropSlot(under, el) {
-    let node = under;
-    while (node && node !== document.body && node !== document.documentElement) {
-      if (node === el || el.contains(node) || node.closest('.le-panel, .le-fab, .le-float, .le-toast, .le-ctx, [data-le-ui]')) return null;
-      const parent = node.parentElement;
-      if (!parent || parent === el || el.contains(parent)) return null;
-      if (!parent.matches('button, a, h1, h2, h3, h4, h5, h6, p, span, label, strong, em, svg')) {
-        const style = getComputedStyle(parent);
-        if (/flex|grid/.test(style.display) || parent.matches('ul, ol, nav, main, section, header, footer')) {
-          return { parent, node };
-        }
+  // Container flex/grid yang boleh menerima elemen. Flex-wrap dan grid
+  // dianggap wadah; flex baris biasa hanya jika punya >=3 item (toolbar).
+  function isDropContainer(el) {
+    if (!(el instanceof Element) || el === document.body || el === document.documentElement) return false;
+    if (el.closest('.le-panel, .le-fab, .le-float, .le-toast, .le-ctx, [data-le-ui]')) return false;
+    if (el.matches('button, a, p, span, label, strong, em, svg, h1, h2, h3, h4, h5, h6')) return false;
+    if (el.closest('button, a')) return false;
+    const style = getComputedStyle(el);
+    if (/grid/.test(style.display)) return true;
+    if (/flex/.test(style.display)) {
+      return (style.flexWrap && style.flexWrap !== 'nowrap') || el.children.length >= 3;
+    }
+    return false;
+  }
+
+  function dropSlotIn(container, x, y, el) {
+    const kids = [...container.children].filter((child) => {
+      if (child === el || child.contains(el)) return false;
+      if (child.closest('.le-panel, .le-fab, .le-float, .le-toast, .le-ctx, [data-le-ui]')) return false;
+      const style = getComputedStyle(child);
+      return style.display !== 'none' && style.visibility !== 'hidden';
+    });
+    if (!kids.length) return { parent: container, node: null, before: false };
+    let best = null;
+    let bestDist = Infinity;
+    for (const child of kids) {
+      const rect = child.getBoundingClientRect();
+      if (!rect.width && !rect.height) continue;
+      const dx = x < rect.left ? rect.left - x : x > rect.right ? x - rect.right : 0;
+      const dy = y < rect.top ? rect.top - y : y > rect.bottom ? y - rect.bottom : 0;
+      const dist = dx * dx + dy * dy;
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = child;
       }
-      node = parent;
+    }
+    if (!best) return { parent: container, node: null, before: false };
+    const rect = best.getBoundingClientRect();
+    const style = getComputedStyle(container);
+    const horizontal = /grid/.test(style.display)
+      ? true
+      : /^row/.test(style.flexDirection || 'row');
+    const before = horizontal
+      ? x < rect.left + rect.width / 2
+      : y < rect.top + rect.height / 2;
+    return { parent: container, node: best, before };
+  }
+
+  // Cari container layout terdekat dari titik pointer, supaya drag lintas
+  // parent (mis. header ke baris tombol) nempatin slot otomatis.
+  function dropSlotAt(x, y, el) {
+    const stack = document.elementsFromPoint(x, y);
+    for (const under of stack) {
+      if (!(under instanceof Element)) continue;
+      if (under === el || el.contains(under)) continue;
+      if (under.closest('.le-panel, .le-fab, .le-float, .le-toast, .le-ctx, [data-le-ui]')) continue;
+      let node = under;
+      while (node && node !== document.body && node !== document.documentElement) {
+        if (node !== el && !el.contains(node) && isDropContainer(node)) {
+          return dropSlotIn(node, x, y, el);
+        }
+        const parent = node.parentElement;
+        if (!parent || parent === el || el.contains(parent)) break;
+        if (isDropContainer(parent)) return dropSlotIn(parent, x, y, el);
+        node = parent;
+      }
     }
     return null;
   }
@@ -1775,20 +1847,10 @@
   function onPageDragMove(event) {
     if (!pageDrag) return;
     const el = pageDrag.el;
-    const under = document.elementFromPoint(event.clientX, event.clientY);
-    if (!under) return;
-    const slot = findDropSlot(under, el);
+    const slot = dropSlotAt(event.clientX, event.clientY, el);
     if (!slot) return;
-    const { parent, node } = slot;
-    const rect = node.getBoundingClientRect();
-    const style = getComputedStyle(parent);
-    const horizontal = /flex/.test(style.display)
-      ? /^row/.test(style.flexDirection || 'row')
-      : /grid/.test(style.display);
-    const before = horizontal
-      ? event.clientX < rect.left + rect.width / 2
-      : event.clientY < rect.top + rect.height / 2;
-    parent.insertBefore(el, before ? node : node.nextSibling);
+    const { parent, node, before } = slot;
+    parent.insertBefore(el, before && node ? node : node ? node.nextSibling : null);
   }
 
   function endPageDrag() {
@@ -2665,7 +2727,7 @@
     floatEl.hidden = true;
     floatEl.innerHTML =
       '<span class="le-float-grip" title="Geser posisi (bisa ke container lain)" role="button" aria-label="Geser posisi">⠿</span>' +
-      '<span class="le-float-move" title="Geser bebas" role="button" aria-label="Geser bebas">✥</span>' +
+      '<span class="le-float-move" title="Geser bebas (otomatis pindah container)" role="button" aria-label="Geser bebas">✥</span>' +
       '<span class="le-float-resize" title="Ubah ukuran" role="button" aria-label="Ubah ukuran">⤡</span>' +
       '<span class="le-float-del" title="Hapus elemen" role="button" aria-label="Hapus elemen">×</span>';
 
