@@ -1,5 +1,6 @@
 // Database Kotoba Bab 1–25 (IM Japan Tekisuto / アイムジャパンテキスト)
-// Total: 25 Bab, 441 Kosakata
+// Total: 25 Bab, 462 Kosakata
+
 const IMJAPAN_CHAPTERS = [
   {
     "bab": 1,
@@ -39,7 +40,7 @@ const IMJAPAN_CHAPTERS = [
   {
     "bab": 8,
     "title": "Kata Sifat (Keiyoushi) & Kesan",
-    "count": 21
+    "count": 42
   },
   {
     "bab": 9,
@@ -2110,8 +2111,218 @@ const IMJAPAN_VOCAB = [
     "arti": "dan, kemudian / ~, tetapi ~"
   },
   {
-    "id": "imj_9_1",
+    "id": "imj_8_22",
     "num": 199,
+    "bab": 8,
+    "babNum": 22,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "おおい",
+    "romaji": "ooi",
+    "arti": "banyak"
+  },
+  {
+    "id": "imj_8_23",
+    "num": 200,
+    "bab": 8,
+    "babNum": 23,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "おてら",
+    "romaji": "otera",
+    "arti": "kuil"
+  },
+  {
+    "id": "imj_8_24",
+    "num": 201,
+    "bab": 8,
+    "babNum": 24,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "かさ",
+    "romaji": "kasa",
+    "arti": "payung"
+  },
+  {
+    "id": "imj_8_25",
+    "num": 202,
+    "bab": 8,
+    "babNum": 25,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "かべ",
+    "romaji": "kabe",
+    "arti": "dinding"
+  },
+  {
+    "id": "imj_8_26",
+    "num": 203,
+    "bab": 8,
+    "babNum": 26,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "かわいい",
+    "romaji": "kawaii",
+    "arti": "cantik, lucu"
+  },
+  {
+    "id": "imj_8_27",
+    "num": 204,
+    "bab": 8,
+    "babNum": 27,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "きもちがいい",
+    "romaji": "kimochi ga ii",
+    "arti": "perasaannya baik"
+  },
+  {
+    "id": "imj_8_28",
+    "num": 205,
+    "bab": 8,
+    "babNum": 28,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "きびしい",
+    "romaji": "kibishii",
+    "arti": "keras (peraturan, pekerjaan)"
+  },
+  {
+    "id": "imj_8_29",
+    "num": 206,
+    "bab": 8,
+    "babNum": 29,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "くうき",
+    "romaji": "kuuki",
+    "arti": "udara"
+  },
+  {
+    "id": "imj_8_30",
+    "num": 207,
+    "bab": 8,
+    "babNum": 30,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "けんせつ",
+    "romaji": "kensetsu",
+    "arti": "bangunan"
+  },
+  {
+    "id": "imj_8_31",
+    "num": 208,
+    "bab": 8,
+    "babNum": 31,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "さびしい",
+    "romaji": "sabishii",
+    "arti": "sepi"
+  },
+  {
+    "id": "imj_8_32",
+    "num": 209,
+    "bab": 8,
+    "babNum": 32,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "じゅうたい",
+    "romaji": "juutai",
+    "arti": "macet"
+  },
+  {
+    "id": "imj_8_33",
+    "num": 210,
+    "bab": 8,
+    "babNum": 33,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "すずしい",
+    "romaji": "suzushii",
+    "arti": "sejuk"
+  },
+  {
+    "id": "imj_8_34",
+    "num": 211,
+    "bab": 8,
+    "babNum": 34,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "せ",
+    "romaji": "se",
+    "arti": "badan"
+  },
+  {
+    "id": "imj_8_35",
+    "num": 212,
+    "bab": 8,
+    "babNum": 35,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "つゆ",
+    "romaji": "tsuyu",
+    "arti": "musim hujan"
+  },
+  {
+    "id": "imj_8_36",
+    "num": 213,
+    "bab": 8,
+    "babNum": 36,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "ときどき",
+    "romaji": "tokidoki",
+    "arti": "kadang-kadang"
+  },
+  {
+    "id": "imj_8_37",
+    "num": 214,
+    "bab": 8,
+    "babNum": 37,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "ぬります",
+    "romaji": "nurimasu",
+    "arti": "mengecat"
+  },
+  {
+    "id": "imj_8_38",
+    "num": 215,
+    "bab": 8,
+    "babNum": 38,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "ふゆ",
+    "romaji": "fuyu",
+    "arti": "musim dingin"
+  },
+  {
+    "id": "imj_8_39",
+    "num": 216,
+    "bab": 8,
+    "babNum": 39,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "ふるさと",
+    "romaji": "furusato",
+    "arti": "kampung halaman"
+  },
+  {
+    "id": "imj_8_40",
+    "num": 217,
+    "bab": 8,
+    "babNum": 40,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "ペンキ",
+    "romaji": "penki",
+    "arti": "cat"
+  },
+  {
+    "id": "imj_8_41",
+    "num": 218,
+    "bab": 8,
+    "babNum": 41,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "ホームシック",
+    "romaji": "hoomushikku",
+    "arti": "rindu kampung halaman"
+  },
+  {
+    "id": "imj_8_42",
+    "num": 219,
+    "bab": 8,
+    "babNum": 42,
+    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "jp": "みどり",
+    "romaji": "midori",
+    "arti": "hijau"
+  },
+  {
+    "id": "imj_9_1",
+    "num": 220,
     "bab": 9,
     "babNum": 1,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2121,7 +2332,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_2",
-    "num": 200,
+    "num": 221,
     "bab": 9,
     "babNum": 2,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2131,7 +2342,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_3",
-    "num": 201,
+    "num": 222,
     "bab": 9,
     "babNum": 3,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2141,7 +2352,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_4",
-    "num": 202,
+    "num": 223,
     "bab": 9,
     "babNum": 4,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2151,7 +2362,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_5",
-    "num": 203,
+    "num": 224,
     "bab": 9,
     "babNum": 5,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2161,7 +2372,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_6",
-    "num": 204,
+    "num": 225,
     "bab": 9,
     "babNum": 6,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2171,7 +2382,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_7",
-    "num": 205,
+    "num": 226,
     "bab": 9,
     "babNum": 7,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2181,7 +2392,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_8",
-    "num": 206,
+    "num": 227,
     "bab": 9,
     "babNum": 8,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2191,7 +2402,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_9",
-    "num": 207,
+    "num": 228,
     "bab": 9,
     "babNum": 9,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2201,7 +2412,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_10",
-    "num": 208,
+    "num": 229,
     "bab": 9,
     "babNum": 10,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2211,7 +2422,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_11",
-    "num": 209,
+    "num": 230,
     "bab": 9,
     "babNum": 11,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2221,7 +2432,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_12",
-    "num": 210,
+    "num": 231,
     "bab": 9,
     "babNum": 12,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2231,7 +2442,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_13",
-    "num": 211,
+    "num": 232,
     "bab": 9,
     "babNum": 13,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2241,7 +2452,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_14",
-    "num": 212,
+    "num": 233,
     "bab": 9,
     "babNum": 14,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2251,7 +2462,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_15",
-    "num": 213,
+    "num": 234,
     "bab": 9,
     "babNum": 15,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2261,7 +2472,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_9_16",
-    "num": 214,
+    "num": 235,
     "bab": 9,
     "babNum": 16,
     "babTitle": "Kesukaan, Kemampuan & Alasan",
@@ -2271,7 +2482,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_1",
-    "num": 215,
+    "num": 236,
     "bab": 10,
     "babNum": 1,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2281,7 +2492,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_2",
-    "num": 216,
+    "num": 237,
     "bab": 10,
     "babNum": 2,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2291,7 +2502,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_3",
-    "num": 217,
+    "num": 238,
     "bab": 10,
     "babNum": 3,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2301,7 +2512,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_4",
-    "num": 218,
+    "num": 239,
     "bab": 10,
     "babNum": 4,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2311,7 +2522,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_5",
-    "num": 219,
+    "num": 240,
     "bab": 10,
     "babNum": 5,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2321,7 +2532,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_6",
-    "num": 220,
+    "num": 241,
     "bab": 10,
     "babNum": 6,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2331,7 +2542,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_7",
-    "num": 221,
+    "num": 242,
     "bab": 10,
     "babNum": 7,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2341,7 +2552,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_8",
-    "num": 222,
+    "num": 243,
     "bab": 10,
     "babNum": 8,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2351,7 +2562,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_9",
-    "num": 223,
+    "num": 244,
     "bab": 10,
     "babNum": 9,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2361,7 +2572,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_10",
-    "num": 224,
+    "num": 245,
     "bab": 10,
     "babNum": 10,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2371,7 +2582,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_11",
-    "num": 225,
+    "num": 246,
     "bab": 10,
     "babNum": 11,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2381,7 +2592,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_12",
-    "num": 226,
+    "num": 247,
     "bab": 10,
     "babNum": 12,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2391,7 +2602,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_13",
-    "num": 227,
+    "num": 248,
     "bab": 10,
     "babNum": 13,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2401,7 +2612,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_14",
-    "num": 228,
+    "num": 249,
     "bab": 10,
     "babNum": 14,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2411,7 +2622,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_10_15",
-    "num": 229,
+    "num": 250,
     "bab": 10,
     "babNum": 15,
     "babTitle": "Keberadaan & Posisi Benda",
@@ -2421,7 +2632,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_1",
-    "num": 230,
+    "num": 251,
     "bab": 11,
     "babNum": 1,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2431,7 +2642,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_2",
-    "num": 231,
+    "num": 252,
     "bab": 11,
     "babNum": 2,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2441,7 +2652,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_3",
-    "num": 232,
+    "num": 253,
     "bab": 11,
     "babNum": 3,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2451,7 +2662,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_4",
-    "num": 233,
+    "num": 254,
     "bab": 11,
     "babNum": 4,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2461,7 +2672,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_5",
-    "num": 234,
+    "num": 255,
     "bab": 11,
     "babNum": 5,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2471,7 +2682,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_6",
-    "num": 235,
+    "num": 256,
     "bab": 11,
     "babNum": 6,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2481,7 +2692,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_7",
-    "num": 236,
+    "num": 257,
     "bab": 11,
     "babNum": 7,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2491,7 +2702,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_8",
-    "num": 237,
+    "num": 258,
     "bab": 11,
     "babNum": 8,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2501,7 +2712,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_9",
-    "num": 238,
+    "num": 259,
     "bab": 11,
     "babNum": 9,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2511,7 +2722,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_10",
-    "num": 239,
+    "num": 260,
     "bab": 11,
     "babNum": 10,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2521,7 +2732,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_11",
-    "num": 240,
+    "num": 261,
     "bab": 11,
     "babNum": 11,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2531,7 +2742,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_12",
-    "num": 241,
+    "num": 262,
     "bab": 11,
     "babNum": 12,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2541,7 +2752,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_13",
-    "num": 242,
+    "num": 263,
     "bab": 11,
     "babNum": 13,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2551,7 +2762,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_14",
-    "num": 243,
+    "num": 264,
     "bab": 11,
     "babNum": 14,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2561,7 +2772,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_11_15",
-    "num": 244,
+    "num": 265,
     "bab": 11,
     "babNum": 15,
     "babTitle": "Kata Bilangan, Satuan & Durasi",
@@ -2571,7 +2782,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_1",
-    "num": 245,
+    "num": 266,
     "bab": 12,
     "babNum": 1,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2581,7 +2792,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_2",
-    "num": 246,
+    "num": 267,
     "bab": 12,
     "babNum": 2,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2591,7 +2802,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_3",
-    "num": 247,
+    "num": 268,
     "bab": 12,
     "babNum": 3,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2601,7 +2812,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_4",
-    "num": 248,
+    "num": 269,
     "bab": 12,
     "babNum": 4,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2611,7 +2822,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_5",
-    "num": 249,
+    "num": 270,
     "bab": 12,
     "babNum": 5,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2621,7 +2832,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_6",
-    "num": 250,
+    "num": 271,
     "bab": 12,
     "babNum": 6,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2631,7 +2842,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_7",
-    "num": 251,
+    "num": 272,
     "bab": 12,
     "babNum": 7,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2641,7 +2852,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_8",
-    "num": 252,
+    "num": 273,
     "bab": 12,
     "babNum": 8,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2651,7 +2862,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_9",
-    "num": 253,
+    "num": 274,
     "bab": 12,
     "babNum": 9,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2661,7 +2872,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_10",
-    "num": 254,
+    "num": 275,
     "bab": 12,
     "babNum": 10,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2671,7 +2882,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_11",
-    "num": 255,
+    "num": 276,
     "bab": 12,
     "babNum": 11,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2681,7 +2892,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_12",
-    "num": 256,
+    "num": 277,
     "bab": 12,
     "babNum": 12,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2691,7 +2902,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_13",
-    "num": 257,
+    "num": 278,
     "bab": 12,
     "babNum": 13,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2701,7 +2912,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_14",
-    "num": 258,
+    "num": 279,
     "bab": 12,
     "babNum": 14,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2711,7 +2922,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_12_15",
-    "num": 259,
+    "num": 280,
     "bab": 12,
     "babNum": 15,
     "babTitle": "Perbandingan, Cuaca & Musim",
@@ -2721,7 +2932,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_1",
-    "num": 260,
+    "num": 281,
     "bab": 13,
     "babNum": 1,
     "babTitle": "Keinginan & Tujuan",
@@ -2731,7 +2942,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_2",
-    "num": 261,
+    "num": 282,
     "bab": 13,
     "babNum": 2,
     "babTitle": "Keinginan & Tujuan",
@@ -2741,7 +2952,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_3",
-    "num": 262,
+    "num": 283,
     "bab": 13,
     "babNum": 3,
     "babTitle": "Keinginan & Tujuan",
@@ -2751,7 +2962,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_4",
-    "num": 263,
+    "num": 284,
     "bab": 13,
     "babNum": 4,
     "babTitle": "Keinginan & Tujuan",
@@ -2761,7 +2972,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_5",
-    "num": 264,
+    "num": 285,
     "bab": 13,
     "babNum": 5,
     "babTitle": "Keinginan & Tujuan",
@@ -2771,7 +2982,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_6",
-    "num": 265,
+    "num": 286,
     "bab": 13,
     "babNum": 6,
     "babTitle": "Keinginan & Tujuan",
@@ -2781,7 +2992,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_7",
-    "num": 266,
+    "num": 287,
     "bab": 13,
     "babNum": 7,
     "babTitle": "Keinginan & Tujuan",
@@ -2791,7 +3002,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_8",
-    "num": 267,
+    "num": 288,
     "bab": 13,
     "babNum": 8,
     "babTitle": "Keinginan & Tujuan",
@@ -2801,7 +3012,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_9",
-    "num": 268,
+    "num": 289,
     "bab": 13,
     "babNum": 9,
     "babTitle": "Keinginan & Tujuan",
@@ -2811,7 +3022,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_10",
-    "num": 269,
+    "num": 290,
     "bab": 13,
     "babNum": 10,
     "babTitle": "Keinginan & Tujuan",
@@ -2821,7 +3032,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_11",
-    "num": 270,
+    "num": 291,
     "bab": 13,
     "babNum": 11,
     "babTitle": "Keinginan & Tujuan",
@@ -2831,7 +3042,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_12",
-    "num": 271,
+    "num": 292,
     "bab": 13,
     "babNum": 12,
     "babTitle": "Keinginan & Tujuan",
@@ -2841,7 +3052,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_13",
-    "num": 272,
+    "num": 293,
     "bab": 13,
     "babNum": 13,
     "babTitle": "Keinginan & Tujuan",
@@ -2851,7 +3062,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_14",
-    "num": 273,
+    "num": 294,
     "bab": 13,
     "babNum": 14,
     "babTitle": "Keinginan & Tujuan",
@@ -2861,7 +3072,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_15",
-    "num": 274,
+    "num": 295,
     "bab": 13,
     "babNum": 15,
     "babTitle": "Keinginan & Tujuan",
@@ -2871,7 +3082,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_16",
-    "num": 275,
+    "num": 296,
     "bab": 13,
     "babNum": 16,
     "babTitle": "Keinginan & Tujuan",
@@ -2881,7 +3092,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_17",
-    "num": 276,
+    "num": 297,
     "bab": 13,
     "babNum": 17,
     "babTitle": "Keinginan & Tujuan",
@@ -2891,7 +3102,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_18",
-    "num": 277,
+    "num": 298,
     "bab": 13,
     "babNum": 18,
     "babTitle": "Keinginan & Tujuan",
@@ -2901,7 +3112,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_19",
-    "num": 278,
+    "num": 299,
     "bab": 13,
     "babNum": 19,
     "babTitle": "Keinginan & Tujuan",
@@ -2911,7 +3122,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_13_20",
-    "num": 279,
+    "num": 300,
     "bab": 13,
     "babNum": 20,
     "babTitle": "Keinginan & Tujuan",
@@ -2921,7 +3132,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_1",
-    "num": 280,
+    "num": 301,
     "bab": 14,
     "babNum": 1,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -2931,7 +3142,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_2",
-    "num": 281,
+    "num": 302,
     "bab": 14,
     "babNum": 2,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -2941,7 +3152,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_3",
-    "num": 282,
+    "num": 303,
     "bab": 14,
     "babNum": 3,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -2951,7 +3162,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_4",
-    "num": 283,
+    "num": 304,
     "bab": 14,
     "babNum": 4,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -2961,7 +3172,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_5",
-    "num": 284,
+    "num": 305,
     "bab": 14,
     "babNum": 5,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -2971,7 +3182,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_6",
-    "num": 285,
+    "num": 306,
     "bab": 14,
     "babNum": 6,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -2981,7 +3192,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_7",
-    "num": 286,
+    "num": 307,
     "bab": 14,
     "babNum": 7,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -2991,7 +3202,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_8",
-    "num": 287,
+    "num": 308,
     "bab": 14,
     "babNum": 8,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -3001,7 +3212,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_9",
-    "num": 288,
+    "num": 309,
     "bab": 14,
     "babNum": 9,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -3011,7 +3222,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_10",
-    "num": 289,
+    "num": 310,
     "bab": 14,
     "babNum": 10,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -3021,7 +3232,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_11",
-    "num": 290,
+    "num": 311,
     "bab": 14,
     "babNum": 11,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -3031,7 +3242,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_12",
-    "num": 291,
+    "num": 312,
     "bab": 14,
     "babNum": 12,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -3041,7 +3252,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_13",
-    "num": 292,
+    "num": 313,
     "bab": 14,
     "babNum": 13,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -3051,7 +3262,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_14",
-    "num": 293,
+    "num": 314,
     "bab": 14,
     "babNum": 14,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -3061,7 +3272,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_15",
-    "num": 294,
+    "num": 315,
     "bab": 14,
     "babNum": 15,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -3071,7 +3282,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_16",
-    "num": 295,
+    "num": 316,
     "bab": 14,
     "babNum": 16,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -3081,7 +3292,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_14_17",
-    "num": 296,
+    "num": 317,
     "bab": 14,
     "babNum": 17,
     "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
@@ -3091,7 +3302,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_1",
-    "num": 297,
+    "num": 318,
     "bab": 15,
     "babNum": 1,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3101,7 +3312,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_2",
-    "num": 298,
+    "num": 319,
     "bab": 15,
     "babNum": 2,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3111,7 +3322,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_3",
-    "num": 299,
+    "num": 320,
     "bab": 15,
     "babNum": 3,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3121,7 +3332,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_4",
-    "num": 300,
+    "num": 321,
     "bab": 15,
     "babNum": 4,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3131,7 +3342,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_5",
-    "num": 301,
+    "num": 322,
     "bab": 15,
     "babNum": 5,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3141,7 +3352,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_6",
-    "num": 302,
+    "num": 323,
     "bab": 15,
     "babNum": 6,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3151,7 +3362,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_7",
-    "num": 303,
+    "num": 324,
     "bab": 15,
     "babNum": 7,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3161,7 +3372,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_8",
-    "num": 304,
+    "num": 325,
     "bab": 15,
     "babNum": 8,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3171,7 +3382,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_9",
-    "num": 305,
+    "num": 326,
     "bab": 15,
     "babNum": 9,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3181,7 +3392,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_10",
-    "num": 306,
+    "num": 327,
     "bab": 15,
     "babNum": 10,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3191,7 +3402,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_11",
-    "num": 307,
+    "num": 328,
     "bab": 15,
     "babNum": 11,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3201,7 +3412,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_15_12",
-    "num": 308,
+    "num": 329,
     "bab": 15,
     "babNum": 12,
     "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
@@ -3211,7 +3422,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_1",
-    "num": 309,
+    "num": 330,
     "bab": 16,
     "babNum": 1,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3221,7 +3432,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_2",
-    "num": 310,
+    "num": 331,
     "bab": 16,
     "babNum": 2,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3231,7 +3442,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_3",
-    "num": 311,
+    "num": 332,
     "bab": 16,
     "babNum": 3,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3241,7 +3452,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_4",
-    "num": 312,
+    "num": 333,
     "bab": 16,
     "babNum": 4,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3251,7 +3462,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_5",
-    "num": 313,
+    "num": 334,
     "bab": 16,
     "babNum": 5,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3261,7 +3472,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_6",
-    "num": 314,
+    "num": 335,
     "bab": 16,
     "babNum": 6,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3271,7 +3482,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_7",
-    "num": 315,
+    "num": 336,
     "bab": 16,
     "babNum": 7,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3281,7 +3492,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_8",
-    "num": 316,
+    "num": 337,
     "bab": 16,
     "babNum": 8,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3291,7 +3502,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_9",
-    "num": 317,
+    "num": 338,
     "bab": 16,
     "babNum": 9,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3301,7 +3512,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_10",
-    "num": 318,
+    "num": 339,
     "bab": 16,
     "babNum": 10,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3311,7 +3522,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_11",
-    "num": 319,
+    "num": 340,
     "bab": 16,
     "babNum": 11,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3321,7 +3532,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_12",
-    "num": 320,
+    "num": 341,
     "bab": 16,
     "babNum": 12,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3331,7 +3542,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_13",
-    "num": 321,
+    "num": 342,
     "bab": 16,
     "babNum": 13,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3341,7 +3552,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_14",
-    "num": 322,
+    "num": 343,
     "bab": 16,
     "babNum": 14,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3351,7 +3562,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_15",
-    "num": 323,
+    "num": 344,
     "bab": 16,
     "babNum": 15,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3361,7 +3572,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_16",
-    "num": 324,
+    "num": 345,
     "bab": 16,
     "babNum": 16,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3371,7 +3582,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_17",
-    "num": 325,
+    "num": 346,
     "bab": 16,
     "babNum": 17,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3381,7 +3592,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_16_18",
-    "num": 326,
+    "num": 347,
     "bab": 16,
     "babNum": 18,
     "babTitle": "Urutan Aktivitas & Ciri Fisik",
@@ -3391,7 +3602,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_1",
-    "num": 327,
+    "num": 348,
     "bab": 17,
     "babNum": 1,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3401,7 +3612,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_2",
-    "num": 328,
+    "num": 349,
     "bab": 17,
     "babNum": 2,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3411,7 +3622,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_3",
-    "num": 329,
+    "num": 350,
     "bab": 17,
     "babNum": 3,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3421,7 +3632,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_4",
-    "num": 330,
+    "num": 351,
     "bab": 17,
     "babNum": 4,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3431,7 +3642,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_5",
-    "num": 331,
+    "num": 352,
     "bab": 17,
     "babNum": 5,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3441,7 +3652,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_6",
-    "num": 332,
+    "num": 353,
     "bab": 17,
     "babNum": 6,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3451,7 +3662,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_7",
-    "num": 333,
+    "num": 354,
     "bab": 17,
     "babNum": 7,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3461,7 +3672,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_8",
-    "num": 334,
+    "num": 355,
     "bab": 17,
     "babNum": 8,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3471,7 +3682,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_9",
-    "num": 335,
+    "num": 356,
     "bab": 17,
     "babNum": 9,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3481,7 +3692,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_10",
-    "num": 336,
+    "num": 357,
     "bab": 17,
     "babNum": 10,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3491,7 +3702,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_11",
-    "num": 337,
+    "num": 358,
     "bab": 17,
     "babNum": 11,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3501,7 +3712,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_12",
-    "num": 338,
+    "num": 359,
     "bab": 17,
     "babNum": 12,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3511,7 +3722,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_13",
-    "num": 339,
+    "num": 360,
     "bab": 17,
     "babNum": 13,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3521,7 +3732,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_14",
-    "num": 340,
+    "num": 361,
     "bab": 17,
     "babNum": 14,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3531,7 +3742,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_15",
-    "num": 341,
+    "num": 362,
     "bab": 17,
     "babNum": 15,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3541,7 +3752,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_16",
-    "num": 342,
+    "num": 363,
     "bab": 17,
     "babNum": 16,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3551,7 +3762,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_17_17",
-    "num": 343,
+    "num": 364,
     "bab": 17,
     "babNum": 17,
     "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
@@ -3561,7 +3772,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_18_1",
-    "num": 344,
+    "num": 365,
     "bab": 18,
     "babNum": 1,
     "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
@@ -3571,7 +3782,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_18_2",
-    "num": 345,
+    "num": 366,
     "bab": 18,
     "babNum": 2,
     "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
@@ -3581,7 +3792,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_18_3",
-    "num": 346,
+    "num": 367,
     "bab": 18,
     "babNum": 3,
     "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
@@ -3591,7 +3802,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_18_4",
-    "num": 347,
+    "num": 368,
     "bab": 18,
     "babNum": 4,
     "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
@@ -3601,7 +3812,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_18_5",
-    "num": 348,
+    "num": 369,
     "bab": 18,
     "babNum": 5,
     "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
@@ -3611,7 +3822,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_18_6",
-    "num": 349,
+    "num": 370,
     "bab": 18,
     "babNum": 6,
     "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
@@ -3621,7 +3832,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_18_7",
-    "num": 350,
+    "num": 371,
     "bab": 18,
     "babNum": 7,
     "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
@@ -3631,7 +3842,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_18_8",
-    "num": 351,
+    "num": 372,
     "bab": 18,
     "babNum": 8,
     "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
@@ -3641,7 +3852,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_18_9",
-    "num": 352,
+    "num": 373,
     "bab": 18,
     "babNum": 9,
     "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
@@ -3651,7 +3862,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_18_10",
-    "num": 353,
+    "num": 374,
     "bab": 18,
     "babNum": 10,
     "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
@@ -3661,7 +3872,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_18_11",
-    "num": 354,
+    "num": 375,
     "bab": 18,
     "babNum": 11,
     "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
@@ -3671,7 +3882,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_1",
-    "num": 355,
+    "num": 376,
     "bab": 19,
     "babNum": 1,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3681,7 +3892,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_2",
-    "num": 356,
+    "num": 377,
     "bab": 19,
     "babNum": 2,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3691,7 +3902,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_3",
-    "num": 357,
+    "num": 378,
     "bab": 19,
     "babNum": 3,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3701,7 +3912,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_4",
-    "num": 358,
+    "num": 379,
     "bab": 19,
     "babNum": 4,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3711,7 +3922,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_5",
-    "num": 359,
+    "num": 380,
     "bab": 19,
     "babNum": 5,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3721,7 +3932,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_6",
-    "num": 360,
+    "num": 381,
     "bab": 19,
     "babNum": 6,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3731,7 +3942,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_7",
-    "num": 361,
+    "num": 382,
     "bab": 19,
     "babNum": 7,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3741,7 +3952,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_8",
-    "num": 362,
+    "num": 383,
     "bab": 19,
     "babNum": 8,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3751,7 +3962,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_9",
-    "num": 363,
+    "num": 384,
     "bab": 19,
     "babNum": 9,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3761,7 +3972,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_10",
-    "num": 364,
+    "num": 385,
     "bab": 19,
     "babNum": 10,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3771,7 +3982,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_11",
-    "num": 365,
+    "num": 386,
     "bab": 19,
     "babNum": 11,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3781,7 +3992,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_12",
-    "num": 366,
+    "num": 387,
     "bab": 19,
     "babNum": 12,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3791,7 +4002,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_19_13",
-    "num": 367,
+    "num": 388,
     "bab": 19,
     "babNum": 13,
     "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
@@ -3801,7 +4012,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_1",
-    "num": 368,
+    "num": 389,
     "bab": 20,
     "babNum": 1,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3811,7 +4022,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_2",
-    "num": 369,
+    "num": 390,
     "bab": 20,
     "babNum": 2,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3821,7 +4032,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_3",
-    "num": 370,
+    "num": 391,
     "bab": 20,
     "babNum": 3,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3831,7 +4042,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_4",
-    "num": 371,
+    "num": 392,
     "bab": 20,
     "babNum": 4,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3841,7 +4052,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_5",
-    "num": 372,
+    "num": 393,
     "bab": 20,
     "babNum": 5,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3851,7 +4062,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_6",
-    "num": 373,
+    "num": 394,
     "bab": 20,
     "babNum": 6,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3861,7 +4072,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_7",
-    "num": 374,
+    "num": 395,
     "bab": 20,
     "babNum": 7,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3871,7 +4082,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_8",
-    "num": 375,
+    "num": 396,
     "bab": 20,
     "babNum": 8,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3881,7 +4092,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_9",
-    "num": 376,
+    "num": 397,
     "bab": 20,
     "babNum": 9,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3891,7 +4102,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_10",
-    "num": 377,
+    "num": 398,
     "bab": 20,
     "babNum": 10,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3901,7 +4112,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_11",
-    "num": 378,
+    "num": 399,
     "bab": 20,
     "babNum": 11,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3911,7 +4122,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_20_12",
-    "num": 379,
+    "num": 400,
     "bab": 20,
     "babNum": 12,
     "babTitle": "Bahasa Kasual (Futsuukei)",
@@ -3921,7 +4132,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_1",
-    "num": 380,
+    "num": 401,
     "bab": 21,
     "babNum": 1,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -3931,7 +4142,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_2",
-    "num": 381,
+    "num": 402,
     "bab": 21,
     "babNum": 2,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -3941,7 +4152,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_3",
-    "num": 382,
+    "num": 403,
     "bab": 21,
     "babNum": 3,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -3951,7 +4162,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_4",
-    "num": 383,
+    "num": 404,
     "bab": 21,
     "babNum": 4,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -3961,7 +4172,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_5",
-    "num": 384,
+    "num": 405,
     "bab": 21,
     "babNum": 5,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -3971,7 +4182,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_6",
-    "num": 385,
+    "num": 406,
     "bab": 21,
     "babNum": 6,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -3981,7 +4192,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_7",
-    "num": 386,
+    "num": 407,
     "bab": 21,
     "babNum": 7,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -3991,7 +4202,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_8",
-    "num": 387,
+    "num": 408,
     "bab": 21,
     "babNum": 8,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -4001,7 +4212,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_9",
-    "num": 388,
+    "num": 409,
     "bab": 21,
     "babNum": 9,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -4011,7 +4222,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_10",
-    "num": 389,
+    "num": 410,
     "bab": 21,
     "babNum": 10,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -4021,7 +4232,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_11",
-    "num": 390,
+    "num": 411,
     "bab": 21,
     "babNum": 11,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -4031,7 +4242,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_12",
-    "num": 391,
+    "num": 412,
     "bab": 21,
     "babNum": 12,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -4041,7 +4252,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_13",
-    "num": 392,
+    "num": 413,
     "bab": 21,
     "babNum": 13,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -4051,7 +4262,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_21_14",
-    "num": 393,
+    "num": 414,
     "bab": 21,
     "babNum": 14,
     "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
@@ -4061,7 +4272,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_22_1",
-    "num": 394,
+    "num": 415,
     "bab": 22,
     "babNum": 1,
     "babTitle": "Modifikasi Kata Benda & Pakaian",
@@ -4071,7 +4282,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_22_2",
-    "num": 395,
+    "num": 416,
     "bab": 22,
     "babNum": 2,
     "babTitle": "Modifikasi Kata Benda & Pakaian",
@@ -4081,7 +4292,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_22_3",
-    "num": 396,
+    "num": 417,
     "bab": 22,
     "babNum": 3,
     "babTitle": "Modifikasi Kata Benda & Pakaian",
@@ -4091,7 +4302,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_22_4",
-    "num": 397,
+    "num": 418,
     "bab": 22,
     "babNum": 4,
     "babTitle": "Modifikasi Kata Benda & Pakaian",
@@ -4101,7 +4312,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_22_5",
-    "num": 398,
+    "num": 419,
     "bab": 22,
     "babNum": 5,
     "babTitle": "Modifikasi Kata Benda & Pakaian",
@@ -4111,7 +4322,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_22_6",
-    "num": 399,
+    "num": 420,
     "bab": 22,
     "babNum": 6,
     "babTitle": "Modifikasi Kata Benda & Pakaian",
@@ -4121,7 +4332,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_22_7",
-    "num": 400,
+    "num": 421,
     "bab": 22,
     "babNum": 7,
     "babTitle": "Modifikasi Kata Benda & Pakaian",
@@ -4131,7 +4342,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_22_8",
-    "num": 401,
+    "num": 422,
     "bab": 22,
     "babNum": 8,
     "babTitle": "Modifikasi Kata Benda & Pakaian",
@@ -4141,7 +4352,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_22_9",
-    "num": 402,
+    "num": 423,
     "bab": 22,
     "babNum": 9,
     "babTitle": "Modifikasi Kata Benda & Pakaian",
@@ -4151,7 +4362,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_22_10",
-    "num": 403,
+    "num": 424,
     "bab": 22,
     "babNum": 10,
     "babTitle": "Modifikasi Kata Benda & Pakaian",
@@ -4161,7 +4372,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_22_11",
-    "num": 404,
+    "num": 425,
     "bab": 22,
     "babNum": 11,
     "babTitle": "Modifikasi Kata Benda & Pakaian",
@@ -4171,7 +4382,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_1",
-    "num": 405,
+    "num": 426,
     "bab": 23,
     "babNum": 1,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4181,7 +4392,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_2",
-    "num": 406,
+    "num": 427,
     "bab": 23,
     "babNum": 2,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4191,7 +4402,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_3",
-    "num": 407,
+    "num": 428,
     "bab": 23,
     "babNum": 3,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4201,7 +4412,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_4",
-    "num": 408,
+    "num": 429,
     "bab": 23,
     "babNum": 4,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4211,7 +4422,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_5",
-    "num": 409,
+    "num": 430,
     "bab": 23,
     "babNum": 5,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4221,7 +4432,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_6",
-    "num": 410,
+    "num": 431,
     "bab": 23,
     "babNum": 6,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4231,7 +4442,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_7",
-    "num": 411,
+    "num": 432,
     "bab": 23,
     "babNum": 7,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4241,7 +4452,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_8",
-    "num": 412,
+    "num": 433,
     "bab": 23,
     "babNum": 8,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4251,7 +4462,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_9",
-    "num": 413,
+    "num": 434,
     "bab": 23,
     "babNum": 9,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4261,7 +4472,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_10",
-    "num": 414,
+    "num": 435,
     "bab": 23,
     "babNum": 10,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4271,7 +4482,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_11",
-    "num": 415,
+    "num": 436,
     "bab": 23,
     "babNum": 11,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4281,7 +4492,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_12",
-    "num": 416,
+    "num": 437,
     "bab": 23,
     "babNum": 12,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4291,7 +4502,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_13",
-    "num": 417,
+    "num": 438,
     "bab": 23,
     "babNum": 13,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4301,7 +4512,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_23_14",
-    "num": 418,
+    "num": 439,
     "bab": 23,
     "babNum": 14,
     "babTitle": "Waktu (~Toki) & Kondisi (~To)",
@@ -4311,7 +4522,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_1",
-    "num": 419,
+    "num": 440,
     "bab": 24,
     "babNum": 1,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4321,7 +4532,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_2",
-    "num": 420,
+    "num": 441,
     "bab": 24,
     "babNum": 2,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4331,7 +4542,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_3",
-    "num": 421,
+    "num": 442,
     "bab": 24,
     "babNum": 3,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4341,7 +4552,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_4",
-    "num": 422,
+    "num": 443,
     "bab": 24,
     "babNum": 4,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4351,7 +4562,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_5",
-    "num": 423,
+    "num": 444,
     "bab": 24,
     "babNum": 5,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4361,7 +4572,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_6",
-    "num": 424,
+    "num": 445,
     "bab": 24,
     "babNum": 6,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4371,7 +4582,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_7",
-    "num": 425,
+    "num": 446,
     "bab": 24,
     "babNum": 7,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4381,7 +4592,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_8",
-    "num": 426,
+    "num": 447,
     "bab": 24,
     "babNum": 8,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4391,7 +4602,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_9",
-    "num": 427,
+    "num": 448,
     "bab": 24,
     "babNum": 9,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4401,7 +4612,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_10",
-    "num": 428,
+    "num": 449,
     "bab": 24,
     "babNum": 10,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4411,7 +4622,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_11",
-    "num": 429,
+    "num": 450,
     "bab": 24,
     "babNum": 11,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4421,7 +4632,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_24_12",
-    "num": 430,
+    "num": 451,
     "bab": 24,
     "babNum": 12,
     "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
@@ -4431,7 +4642,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_25_1",
-    "num": 431,
+    "num": 452,
     "bab": 25,
     "babNum": 1,
     "babTitle": "Pengandaian (~Tara / ~Temo)",
@@ -4441,7 +4652,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_25_2",
-    "num": 432,
+    "num": 453,
     "bab": 25,
     "babNum": 2,
     "babTitle": "Pengandaian (~Tara / ~Temo)",
@@ -4451,7 +4662,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_25_3",
-    "num": 433,
+    "num": 454,
     "bab": 25,
     "babNum": 3,
     "babTitle": "Pengandaian (~Tara / ~Temo)",
@@ -4461,7 +4672,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_25_4",
-    "num": 434,
+    "num": 455,
     "bab": 25,
     "babNum": 4,
     "babTitle": "Pengandaian (~Tara / ~Temo)",
@@ -4471,7 +4682,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_25_5",
-    "num": 435,
+    "num": 456,
     "bab": 25,
     "babNum": 5,
     "babTitle": "Pengandaian (~Tara / ~Temo)",
@@ -4481,7 +4692,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_25_6",
-    "num": 436,
+    "num": 457,
     "bab": 25,
     "babNum": 6,
     "babTitle": "Pengandaian (~Tara / ~Temo)",
@@ -4491,7 +4702,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_25_7",
-    "num": 437,
+    "num": 458,
     "bab": 25,
     "babNum": 7,
     "babTitle": "Pengandaian (~Tara / ~Temo)",
@@ -4501,7 +4712,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_25_8",
-    "num": 438,
+    "num": 459,
     "bab": 25,
     "babNum": 8,
     "babTitle": "Pengandaian (~Tara / ~Temo)",
@@ -4511,7 +4722,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_25_9",
-    "num": 439,
+    "num": 460,
     "bab": 25,
     "babNum": 9,
     "babTitle": "Pengandaian (~Tara / ~Temo)",
@@ -4521,7 +4732,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_25_10",
-    "num": 440,
+    "num": 461,
     "bab": 25,
     "babNum": 10,
     "babTitle": "Pengandaian (~Tara / ~Temo)",
@@ -4531,7 +4742,7 @@ const IMJAPAN_VOCAB = [
   },
   {
     "id": "imj_25_11",
-    "num": 441,
+    "num": 462,
     "bab": 25,
     "babNum": 11,
     "babTitle": "Pengandaian (~Tara / ~Temo)",
