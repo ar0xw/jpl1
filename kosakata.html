@@ -494,7 +494,8 @@
     .reader-restore { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); }
 
     /* Pembaca otomatis daftar kosakata */
-    body.auto-reading { padding-bottom: 118px; }
+    body.auto-reading,
+    body.reader-open { padding-bottom: 118px; }
     body.auto-reading.reader-player-hidden { padding-bottom: 0; }
     body { --kz: 1; }
     #gridContainer,
@@ -617,7 +618,8 @@
     .auto-read-current { outline: 3px solid var(--nb-accent-text) !important; outline-offset: 2px; }
     tr.auto-read-current td { background: var(--nb-surface-alt) !important; }
     @media (max-width: 640px) {
-      body.auto-reading { padding-bottom: 208px; }
+      body.auto-reading,
+      body.reader-open { padding-bottom: 208px; }
       .ar-inner { gap: 6px; }
       .ar-now { flex-basis: 100%; }
       .ar-actions { gap: 5px; }
@@ -894,13 +896,16 @@
         <label class="ar-toggle"><input type="checkbox" id="arArtiToggle" checked> Arti</label>
         <label class="ar-toggle"><input type="checkbox" id="arLoop" checked> Loop &#8734;</label>
         <button type="button" class="ar-btn ar-stop" id="arStop">Stop</button>
+        <button type="button" class="ar-btn" id="arFullscreen" title="Layar Penuh (Fullscreen)" aria-label="Mode Layar Penuh" aria-pressed="false">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
         <button type="button" class="ar-btn" id="arHide" title="Sembunyikan menu bawah" aria-label="Sembunyikan menu bawah">
           <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
         </button>
       </div>
     </div>
   </div>
-  <button type="button" id="showReaderBtn" class="reader-restore" hidden title="Tampilkan menu bawah" aria-label="Tampilkan menu bawah">
+  <button type="button" id="showReaderBtn" class="reader-restore" title="Tampilkan menu bawah" aria-label="Tampilkan menu bawah">
     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
   </button>
 
@@ -1826,8 +1831,8 @@
         }
         clearMarks();
         readerEl.hidden = true;
-        document.getElementById('showReaderBtn').hidden = true;
-        document.body.classList.remove('auto-reading', 'reader-player-hidden');
+        document.getElementById('showReaderBtn').hidden = false;
+        document.body.classList.remove('auto-reading', 'reader-player-hidden', 'reader-open');
         updateUI();
       }
       function startAutoRead() {
@@ -1844,7 +1849,7 @@
         state.token += 1;
         readerEl.hidden = false;
         document.getElementById('showReaderBtn').hidden = true;
-        document.body.classList.add('auto-reading');
+        document.body.classList.add('auto-reading', 'reader-open');
         document.body.classList.remove('reader-player-hidden');
         updateUI();
         runAutoRead(state.token);
@@ -1933,12 +1938,14 @@
       el('arStop').addEventListener('click', stopAutoRead);
       el('arHide').addEventListener('click', () => {
         readerEl.hidden = true;
-        document.getElementById('showReaderBtn').hidden = !state.active;
+        document.getElementById('showReaderBtn').hidden = false;
+        document.body.classList.remove('reader-open');
         document.body.classList.add('reader-player-hidden');
       });
       document.getElementById('showReaderBtn').addEventListener('click', () => {
         readerEl.hidden = false;
         document.getElementById('showReaderBtn').hidden = true;
+        document.body.classList.add('reader-open');
         document.body.classList.remove('reader-player-hidden');
       });
       el('arPrev').addEventListener('click', () => jump(-1));
@@ -1986,12 +1993,54 @@
         if (localStorage.getItem(TOPBAR_KEY) === 'hidden') setTopHidden(true);
       } catch (e) {}
 
+      const fsBtn = el('arFullscreen');
+      const FS_ENTER = '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+      const FS_EXIT = '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+      function isFullscreenActive() {
+        return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('pseudo-fullscreen'));
+      }
+      function syncFullscreenBtn() {
+        const active = isFullscreenActive();
+        fsBtn.classList.toggle('ar-play', active);
+        fsBtn.setAttribute('aria-pressed', String(active));
+        fsBtn.innerHTML = active ? FS_EXIT : FS_ENTER;
+        fsBtn.title = active ? 'Keluar dari Layar Penuh (Esc)' : 'Layar Penuh (Fullscreen)';
+      }
+      async function toggleFullscreen() {
+        if (!isFullscreenActive()) {
+          try {
+            const root = document.documentElement;
+            if (root.requestFullscreen) await root.requestFullscreen();
+            else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+            else throw new Error('Fullscreen unavailable');
+          } catch (e) {
+            document.body.classList.add('pseudo-fullscreen');
+          }
+        } else {
+          try {
+            if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+          } catch (e) {}
+          document.body.classList.remove('pseudo-fullscreen');
+        }
+        syncFullscreenBtn();
+      }
+      fsBtn.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', syncFullscreenBtn);
+      document.addEventListener('webkitfullscreenchange', syncFullscreenBtn);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && document.body.classList.contains('pseudo-fullscreen')) {
+          document.body.classList.remove('pseudo-fullscreen');
+          syncFullscreenBtn();
+        }
+      });
+      syncFullscreenBtn();
+
       window.startAutoRead = startAutoRead;
       window.stopAutoRead = stopAutoRead;
     })();
   </script>
   <script src="data/quiz-sfx.js"></script>
-  <script src="data/fullscreen-fab.js"></script>
   <script src="data/live-edit.js" defer></script>
   <script src="data/page-track.js" defer></script>
 </body>
