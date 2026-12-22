@@ -277,6 +277,7 @@
   (() => {
     const TOKEN_KEY = 'nihongo_session_token_v1';
     const LAST_PAGE_KEY = 'nihongo_admin_page_v1';
+    const EDIT_RESUME_KEY = 'nihongo_admin_edit_resume_v1';
     const PAGES = [
       { group: 'Beranda', items: [['index', 'Beranda']] },
       { group: 'Belajar', items: [
@@ -350,6 +351,22 @@
     let pollTimer = null;
 
     function setState(text) { stateEl.textContent = text; }
+    function rememberEditing() {
+      try {
+        sessionStorage.setItem(EDIT_RESUME_KEY, JSON.stringify({ slug: current, at: Date.now() }));
+      } catch (e) {}
+    }
+    function forgetEditing() {
+      try { sessionStorage.removeItem(EDIT_RESUME_KEY); } catch (e) {}
+    }
+    function shouldResumeEdit() {
+      try {
+        const raw = JSON.parse(sessionStorage.getItem(EDIT_RESUME_KEY) || 'null');
+        return Boolean(raw && raw.slug === current && Date.now() - Number(raw.at || 0) < 30 * 60 * 1000);
+      } catch (e) {
+        return false;
+      }
+    }
     function normalizeSlug(value) {
       const raw = String(value || '').replace(/\.html?$/i, '').replace(/^\/+|\/+$/g, '');
       if (SLUGS.includes(raw)) return raw;
@@ -445,17 +462,20 @@
       editing = false;
       setEditing(false);
       const src = `${slug}.html?admin=1`;
-      frame.src = src;
+      try {
+        frame.contentWindow.location.replace(src);
+      } catch (e) {
+        frame.src = src;
+      }
       openPage.href = `${slug}.html`;
       document.querySelectorAll('.page-link').forEach((link) => {
         link.toggleAttribute('aria-current', link.dataset.slug === slug);
         if (link.dataset.slug === slug) link.setAttribute('aria-current', 'page');
       });
-      if (push) {
-        const url = new URL(location.href);
-        url.searchParams.set('page', slug);
-        history.pushState({ slug }, '', url);
-      }
+      const url = new URL(location.href);
+      url.searchParams.set('page', slug);
+      if (push) history.pushState({ slug }, '', url);
+      else history.replaceState({ slug }, '', url);
     }
     function waitForEditor(callback) {
       clearTimeout(pollTimer);
@@ -471,9 +491,12 @@
     function stopEditing() {
       const editor = framePage();
       if (editor && editor.isEditing()) editor.cancel();
+      forgetEditing();
       setEditing(false);
     }
     function refreshPreview() {
+      forgetEditing();
+      setState('Siap');
       loadPage(current, false);
     }
 
@@ -495,6 +518,7 @@
           link.addEventListener('click', (event) => {
             event.preventDefault();
             if (editing && !window.confirm('Batalkan perubahan yang belum disimpan?')) return;
+            forgetEditing();
             loadPage(slug, true);
           });
           wrap.appendChild(link);
@@ -551,23 +575,27 @@
       showGate();
     }
 
-    frame.addEventListener('load', () => {
-      setEditing(false);
-      setState('Siap');
-    });
-
-    btnEdit.addEventListener('click', () => {
+    function enterEditMode() {
       setState('Menyiapkan…');
       waitForEditor((editor) => {
         const entered = editor.enter();
         setEditing(entered);
         if (!entered) { setState('Gagal masuk mode edit'); return; }
+        rememberEditing();
         const stats = editor.stats && editor.stats();
         setState(stats
           ? `Mode edit · ${stats.text} teks, ${stats.img} gambar`
           : 'Mode edit');
       });
+    }
+
+    frame.addEventListener('load', () => {
+      setEditing(false);
+      setState('Siap');
+      if (shouldResumeEdit()) enterEditMode();
     });
+
+    btnEdit.addEventListener('click', enterEditMode);
     btnSave.addEventListener('click', async () => {
       const editor = framePage();
       if (!editor || !editor.isEditing()) {
@@ -609,6 +637,7 @@
     window.addEventListener('message', (event) => {
       if (event.origin !== location.origin) return;
       if (event.data && event.data.type === 'nihongo-edit-saved') {
+        forgetEditing();
         setEditing(false);
         setState('Tersimpan');
         // Sengaja tidak memuat ulang pratinjau: perubahan sudah tampil di
@@ -616,6 +645,7 @@
       }
       // Halaman keluar dari mode edit sendiri (mis. tombol × panel atau Escape).
       if (event.data && event.data.type === 'nihongo-edit-exit') {
+        forgetEditing();
         setEditing(false);
         setState('Mode edit berhenti');
       }
