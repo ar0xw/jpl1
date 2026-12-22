@@ -634,7 +634,11 @@
     if (Array.isArray(raw.moves)) {
       out.moves = raw.moves
         .filter((move) => move && typeof move === 'object' && move.key)
-        .map((move) => ({ key: String(move.key), before: String(move.before || '') }));
+        .map((move) => ({
+          key: String(move.key),
+          parent: String(move.parent || ''),
+          before: String(move.before || ''),
+        }));
     }
     return out;
   }
@@ -754,14 +758,14 @@
       if (!move || !move.key) return;
       const el = resolveMoveKey(move.key);
       if (!el) return;
-      const parent = el.parentElement;
-      if (!parent) return;
+      const parent = move.parent ? resolveMoveKey(move.parent) : el.parentElement;
+      if (!parent || parent === el || parent.closest('.le-panel, .le-fab, .le-float, .le-toast')) return;
       if (!move.before) {
         parent.appendChild(el);
         return;
       }
       const target = resolveMoveKey(move.before);
-      if (target && target !== el && target.parentElement === parent) {
+      if (target && target !== el && !el.contains(target) && target.parentElement === parent) {
         parent.insertBefore(el, target);
       }
     });
@@ -1723,6 +1727,15 @@
     ctx.style.top = `${top}px`;
   }
 
+  function recordPageMove(el) {
+    if (!el || !el.parentElement) return;
+    const key = moveKey(el);
+    const parent = moveKey(el.parentElement);
+    const next = el.nextElementSibling;
+    pageMoveLog = pageMoveLog.filter((move) => move.key !== key);
+    pageMoveLog.push({ key, parent, before: next ? moveKey(next) : '' });
+  }
+
   function moveElementBy(el, dir) {
     const block = pageDragTarget(el);
     if (!block) return;
@@ -1734,29 +1747,44 @@
     if (dir < 0) parent.insertBefore(block, sibling);
     else parent.insertBefore(sibling, block);
 
-    const key = moveKey(block);
-    const next = block.nextElementSibling;
-    const beforeKey = next ? moveKey(next) : '';
-    pageMoveLog = pageMoveLog.filter((move) => move.key !== key);
-    pageMoveLog.push({ key, before: beforeKey });
+    recordPageMove(block);
     commitEditorHistory();
     setStatus(dir < 0 ? 'Elemen dipindah ke atas. Klik Simpan.' : 'Elemen dipindah ke bawah. Klik Simpan.');
     if (selectedEl) showFloatTools(selectedEl);
   }
 
+  // Cari container layout terdekat yang boleh menerima elemen, supaya drag
+  // lintas parent (mis. header ke baris tombol) nempatin slot otomatis.
+  function findDropSlot(under, el) {
+    let node = under;
+    while (node && node !== document.body && node !== document.documentElement) {
+      if (node === el || el.contains(node) || node.closest('.le-panel, .le-fab, .le-float, .le-toast, .le-ctx, [data-le-ui]')) return null;
+      const parent = node.parentElement;
+      if (!parent || parent === el || el.contains(parent)) return null;
+      if (!parent.matches('button, a, h1, h2, h3, h4, h5, h6, p, span, label, strong, em, svg')) {
+        const style = getComputedStyle(parent);
+        if (/flex|grid/.test(style.display) || parent.matches('ul, ol, nav, main, section, header, footer')) {
+          return { parent, node };
+        }
+      }
+      node = parent;
+    }
+    return null;
+  }
+
   function onPageDragMove(event) {
     if (!pageDrag) return;
     const el = pageDrag.el;
-    const parent = el.parentElement;
-    if (!parent) return;
     const under = document.elementFromPoint(event.clientX, event.clientY);
     if (!under) return;
-    let node = under;
-    while (node && node.parentElement !== parent) node = node.parentElement;
-    if (!node || node === el || el.contains(node)) return;
+    const slot = findDropSlot(under, el);
+    if (!slot) return;
+    const { parent, node } = slot;
     const rect = node.getBoundingClientRect();
     const style = getComputedStyle(parent);
-    const horizontal = style.display.includes('flex') && /^row/.test(style.flexDirection || 'row');
+    const horizontal = /flex/.test(style.display)
+      ? /^row/.test(style.flexDirection || 'row')
+      : /grid/.test(style.display);
     const before = horizontal
       ? event.clientX < rect.left + rect.width / 2
       : event.clientY < rect.top + rect.height / 2;
@@ -1769,11 +1797,7 @@
     el.classList.remove('le-nav-dragging');
     pageDrag = null;
     document.removeEventListener('pointermove', onPageDragMove);
-    const key = moveKey(el);
-    const next = el.nextElementSibling;
-    const beforeKey = next ? moveKey(next) : '';
-    pageMoveLog = pageMoveLog.filter((move) => move.key !== key);
-    pageMoveLog.push({ key, before: beforeKey });
+    recordPageMove(el);
     repositionFloatTools();
     commitEditorHistory();
     setStatus('Posisi elemen diperbarui. Klik Simpan untuk menerbitkan.');
@@ -2640,7 +2664,7 @@
     floatEl.className = 'le-float';
     floatEl.hidden = true;
     floatEl.innerHTML =
-      '<span class="le-float-grip" title="Geser urutan" role="button" aria-label="Geser urutan">⠿</span>' +
+      '<span class="le-float-grip" title="Geser posisi (bisa ke container lain)" role="button" aria-label="Geser posisi">⠿</span>' +
       '<span class="le-float-move" title="Geser bebas" role="button" aria-label="Geser bebas">✥</span>' +
       '<span class="le-float-resize" title="Ubah ukuran" role="button" aria-label="Ubah ukuran">⤡</span>' +
       '<span class="le-float-del" title="Hapus elemen" role="button" aria-label="Hapus elemen">×</span>';
