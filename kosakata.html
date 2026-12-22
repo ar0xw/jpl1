@@ -732,6 +732,29 @@
        ========================================================================= -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-col items-center">
 
+    <!-- Filter Bab Kotoba IM Japan -->
+    <div id="imjapanFilterBar" class="w-full nb-card-sm mb-4 flex flex-wrap items-center gap-2 sm:gap-3" hidden>
+      <span class="text-xs font-bold" style="color: var(--nb-muted);">Filter Bab IM Japan</span>
+      <select id="imjapanMode" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Cakupan bab IM Japan">
+        <option value="all">Semua bab (1–25)</option>
+        <option value="single">Per bab</option>
+        <option value="pair">Per 2 bab</option>
+        <option value="range">Rentang kustom</option>
+      </select>
+      <span id="imjapanBabWrap" hidden>
+        <select id="imjapanBab" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Pilih bab IM Japan"></select>
+      </span>
+      <span id="imjapanPairWrap" hidden>
+        <select id="imjapanPair" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Pilih pasangan bab IM Japan"></select>
+      </span>
+      <span id="imjapanRangeWrap" class="flex items-center gap-1.5" hidden>
+        <select id="imjapanFrom" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Bab awal"></select>
+        <span class="text-xs font-bold" style="color: var(--nb-muted);">sampai</span>
+        <select id="imjapanTo" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Bab akhir"></select>
+      </span>
+      <span id="imjapanRangeInfo" class="text-xs font-mono font-bold" style="color: var(--nb-accent-text);"></span>
+    </div>
+
     <!-- =======================================================================
          2. MODE GALERI GRID / KATALOG
          ======================================================================= -->
@@ -1064,6 +1087,112 @@
       }
     }
 
+    // Filter bab Kotoba IM Japan
+    function getImjapanChapters() {
+      return typeof IMJAPAN_CHAPTERS !== 'undefined' && Array.isArray(IMJAPAN_CHAPTERS)
+        ? IMJAPAN_CHAPTERS
+        : [];
+    }
+
+    function getImjapanRange() {
+      const modeEl = document.getElementById('imjapanMode');
+      const mode = modeEl ? modeEl.value : 'all';
+      if (mode === 'single') {
+        const bab = Number(document.getElementById('imjapanBab')?.value) || 1;
+        return { mode, from: bab, to: bab };
+      }
+      if (mode === 'pair') {
+        const start = Number(document.getElementById('imjapanPair')?.value) || 1;
+        return { mode, from: start, to: Math.min(start + 1, 25) };
+      }
+      if (mode === 'range') {
+        let from = Number(document.getElementById('imjapanFrom')?.value) || 1;
+        let to = Number(document.getElementById('imjapanTo')?.value) || 25;
+        if (from > to) [from, to] = [to, from];
+        return { mode, from, to };
+      }
+      return { mode: 'all', from: 1, to: 25 };
+    }
+
+    function initImjapanFilter() {
+      const chapters = getImjapanChapters();
+      if (!chapters.length) return;
+      const babEl = document.getElementById('imjapanBab');
+      const pairEl = document.getElementById('imjapanPair');
+      const fromEl = document.getElementById('imjapanFrom');
+      const toEl = document.getElementById('imjapanTo');
+      if (babEl) {
+        babEl.innerHTML = chapters.map(ch => `<option value="${ch.bab}">Bab ${ch.bab} · ${escapeHtmlTable(ch.title)} (${ch.count})</option>`).join('');
+      }
+      if (fromEl) {
+        fromEl.innerHTML = chapters.map(ch => `<option value="${ch.bab}">Bab ${ch.bab}</option>`).join('');
+        fromEl.value = '1';
+      }
+      if (toEl) {
+        toEl.innerHTML = chapters.map(ch => `<option value="${ch.bab}">Bab ${ch.bab}</option>`).join('');
+        toEl.value = '25';
+      }
+      if (pairEl) {
+        const opts = [];
+        for (let start = 1; start <= 25; start += 2) {
+          const end = Math.min(start + 1, 25);
+          const count = chapters
+            .filter(ch => ch.bab >= start && ch.bab <= end)
+            .reduce((sum, ch) => sum + (Number(ch.count) || 0), 0);
+          opts.push(`<option value="${start}">Bab ${start}–${end} (${count})</option>`);
+        }
+        pairEl.innerHTML = opts.join('');
+      }
+      updateImjapanFilterUI();
+    }
+
+    function updateImjapanFilterUI() {
+      const bar = document.getElementById('imjapanFilterBar');
+      const visible = currentCategory === 'imjapan';
+      if (bar) bar.hidden = !visible;
+      if (!visible) return;
+      const modeEl = document.getElementById('imjapanMode');
+      const mode = modeEl ? modeEl.value : 'all';
+      const babWrap = document.getElementById('imjapanBabWrap');
+      const pairWrap = document.getElementById('imjapanPairWrap');
+      const rangeWrap = document.getElementById('imjapanRangeWrap');
+      if (babWrap) babWrap.hidden = mode !== 'single';
+      if (pairWrap) pairWrap.hidden = mode !== 'pair';
+      if (rangeWrap) rangeWrap.hidden = mode !== 'range';
+      const range = getImjapanRange();
+      const infoEl = document.getElementById('imjapanRangeInfo');
+      if (infoEl) {
+        const count = filteredList.filter(item => item.category === 'imjapan').length;
+        if (mode === 'single') {
+          const ch = getImjapanChapters().find(c => c.bab === range.from);
+          infoEl.textContent = `Bab ${range.from}${ch ? ' · ' + ch.title : ''} · ${count} kata`;
+        } else if (mode === 'all') {
+          infoEl.textContent = `Bab 1–25 · ${count} kata`;
+        } else {
+          infoEl.textContent = `Bab ${range.from}–${range.to} · ${count} kata`;
+        }
+      }
+    }
+
+    function handleImjapanFilterChange() {
+      const modeEl = document.getElementById('imjapanMode');
+      const mode = modeEl ? modeEl.value : 'all';
+      const fromEl = document.getElementById('imjapanFrom');
+      const toEl = document.getElementById('imjapanTo');
+      if (mode === 'range' && fromEl && toEl) {
+        if (Number(fromEl.value) > Number(toEl.value)) {
+          if (document.activeElement === fromEl) toEl.value = fromEl.value;
+          else fromEl.value = toEl.value;
+        }
+      }
+      if (typeof stopAutoRead === 'function') stopAutoRead();
+      updateFilteredList();
+      currentIndex = 0;
+      if (currentView === 'grid') handleSearch();
+      else if (currentView === 'table') renderTable();
+      else if (currentView === 'quiz') startQuiz();
+    }
+
     // Inisialisasi Filter List
     function updateFilteredList() {
       const pool = getScopePool();
@@ -1076,6 +1205,10 @@
         filteredList = VOCAB_DATA.filter(item => item.category === baseCat).slice(0, 48);
       } else {
         filteredList = pool.filter(item => item.category === currentCategory);
+      }
+      if (currentCategory === 'imjapan') {
+        const range = getImjapanRange();
+        filteredList = filteredList.filter(item => item.bab >= range.from && item.bab <= range.to);
       }
 
       const favCountEl = document.getElementById('favCount');
@@ -1100,6 +1233,7 @@
       }
 
       updateFilteredList();
+      updateImjapanFilterUI();
       currentIndex = 0;
 
       if (currentView === 'grid') {
@@ -1630,7 +1764,9 @@
     // Inisialisasi awal
     document.addEventListener('DOMContentLoaded', () => {
       updateStyleToggleUI();
+      initImjapanFilter();
       updateFilteredList();
+      updateImjapanFilterUI();
       setViewMode('grid');
 
       const params = new URLSearchParams(location.search);
