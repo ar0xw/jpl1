@@ -380,6 +380,18 @@
       scrollbar-width: none;
     }
 
+    @media (max-width: 639px) {
+      #categoryTabBar {
+        flex-wrap: wrap;
+        overflow: visible;
+        width: 100%;
+      }
+      #categoryTabBar .cat-tab {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+    }
+
     /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
