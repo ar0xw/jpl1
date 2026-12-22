@@ -60,9 +60,9 @@
     // Hanya tombol yang dibuat skrip menu burger yang dilindungi; tombol
     // halaman (mis. #btnPrint, #btnFavCurrent) tetap bisa disunting.
     '#navBurgerPanel [id^="btn"]',
-    // Menu aplikasi (strip Home/Timeline) tetap boleh disunting; menu situs
-    // yang dibuat skrip header tetap dilindungi.
-    'nav:not(.app-nav)',
+    // Strip tab/filter halaman tetap boleh disunting; menu situs yang dibuat
+    // skrip header (di dalam header) tetap dilindungi.
+    'header nav',
     '[data-nav-root]',
     '.nav-menu',
   ].join(',');
@@ -75,7 +75,6 @@
     '.a4-sheet',
     '#cardInner',
     '#gridContainer',
-    '#categoryTabBar',
     '#sheets-kerja',
     '#sheets-benda',
     '#audioPlayer',
@@ -92,7 +91,6 @@
     '[id^="panel-"]',
     '[id^="fc"]',
     '[id^="float"]',
-    '[id^="tab_"]',
     '#printCategory',
     '#printCategoryWrap',
     '#printScopeAllInfo',
@@ -560,6 +558,12 @@
             if (!/^(https?:|mailto:|tel:|#|\/)/i.test(attr.value)) {
               child.removeAttribute(attr.name);
             }
+          } else if (
+            child.tagName === 'SPAN' &&
+            attr.name.toLowerCase() === 'id' &&
+            attr.value === 'favCount'
+          ) {
+            // Penghitung favorit diperbarui skrip lewat #favCount.
           } else {
             child.removeAttribute(attr.name);
           }
