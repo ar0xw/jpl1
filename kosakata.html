@@ -1187,6 +1187,7 @@
       }
       if (typeof stopAutoRead === 'function') stopAutoRead();
       updateFilteredList();
+      updateImjapanFilterUI();
       currentIndex = 0;
       if (currentView === 'grid') handleSearch();
       else if (currentView === 'table') renderTable();
