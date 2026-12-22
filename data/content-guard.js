@@ -6,15 +6,6 @@
   const CACHE_PREFIX = 'nihongo_content_v1:';
   const NAV_PAGE = 'site-nav';
   const SNAPSHOT = {
-  "index": [
-    "body>div:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(2)>div:nth-of-type(1)>a:nth-of-type(1)",
-    "body>div:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(2)>div:nth-of-type(1)>a:nth-of-type(2)",
-    "body>div:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(2)>div:nth-of-type(1)>a:nth-of-type(3)",
-    "#latihanTitle",
-    "body>div:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(3)>div:nth-of-type(1)",
-    "body>nav:nth-of-type(1)>a:nth-of-type(1)",
-    "body>nav:nth-of-type(1)>a:nth-of-type(2)"
-  ],
   "mengenal-kana": [
     "body>main:nth-of-type(1)>section:nth-of-type(1)>div:nth-of-type(1)>h2:nth-of-type(1)",
     "body>main:nth-of-type(1)>section:nth-of-type(1)>div:nth-of-type(1)>p:nth-of-type(1)",
@@ -89,8 +80,9 @@
     let path = location.pathname || '/';
     path = path.replace(/^\/jpl1(?=\/|$)/i, '');
     path = path.replace(/\.html?$/i, '').replace(/\/+$/g, '');
-    if (!path || path === '/') return 'index';
-    return path.replace(/^\/+/, '').toLowerCase() || 'index';
+    const key = path.replace(/^\/+/, '').toLowerCase() || 'index';
+    // Override lama halaman beranda berasal dari layout sebelum redesign.
+    return key === 'index' ? 'index-v2' : key;
   }
 
   function readCache(pageId) {

@@ -205,8 +205,9 @@
     let path = location.pathname || '/';
     path = path.replace(/^\/jpl1(?=\/|$)/i, '');
     path = path.replace(/\.html?$/i, '').replace(/\/+$/g, '');
-    if (!path || path === '/') return 'index';
-    return path.replace(/^\/+/, '').toLowerCase() || 'index';
+    const key = path.replace(/^\/+/, '').toLowerCase() || 'index';
+    // Override lama halaman beranda berasal dari layout sebelum redesign.
+    return key === 'index' ? 'index-v2' : key;
   }
 
   function getToken() {
