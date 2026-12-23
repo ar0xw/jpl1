@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Tema 3 — Coklat Jurnal (Inpdia)
+   Kertas hangat #FBFBF9, tinta #1C1B19, aksen biru tautan #1B4B91.
+   Dark mode coklat: #141413, teks #E5E3DC, border #2D2C29.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+
+@media screen {
+  :root {
+    --site-serif: "Newsreader", "Noto Serif", Georgia, "Times New Roman", serif;
+    --site-serif-jp: "Noto Serif JP", "Noto Serif", serif;
+
+    --ed-paper: #FBFBF9;
+    --ed-paper-2: #F3F1EC;
+    --ed-card: #F4F2ED;
+    --ed-ink: #1C1B19;
+    --ed-muted: #66635E;
+    --ed-line: #DDDAD2;
+    --ed-red: #1B4B91;
+    --ed-slate: #00254A;
+    --ed-serif: var(--site-serif);
+
+    --app-bg: var(--ed-paper);
+    --app-bg-2: var(--ed-paper-2);
+    --app-surface: var(--ed-paper);
+    --app-surface-2: var(--ed-card);
+    --app-soft: var(--ed-card);
+    --app-ink: var(--ed-ink);
+    --app-muted: var(--ed-muted);
+    --app-border: var(--ed-line);
+    --app-accent: var(--ed-red);
+    --app-accent-2: var(--ed-red);
+    --app-accent-ink: #FFFFFF;
+    --app-danger: #1B4B91;
+    --app-font: var(--site-serif);
+    --app-jp: var(--site-serif-jp);
+
+    --nb-bg: var(--ed-paper);
+    --nb-surface: #FBFBF9;
+    --nb-surface-alt: var(--ed-card);
+    --nb-ink: var(--ed-ink);
+    --nb-muted: var(--ed-muted);
+    --nb-border: var(--ed-line);
+    --nb-shadow: transparent;
+    --nb-blue: var(--ed-slate);
+    --nb-blue-soft: var(--ed-card);
+    --nb-blue-ink: var(--ed-ink);
+    --nb-accent-text: var(--ed-red);
+    --nb-yellow: var(--ed-slate);
+    --nb-yellow-soft: var(--ed-card);
+    --nb-yellow-soft-ink: var(--ed-ink);
+    --nb-yellow-ink: #FFFFFF;
+    --nb-mint: var(--ed-card);
+    --nb-mint-ink: var(--ed-ink);
+    --nb-lilac: var(--ed-card);
+    --nb-lilac-ink: var(--ed-ink);
+    --nb-coral: var(--ed-card);
+    --nb-coral-ink: var(--ed-ink);
+    --nb-row-alt: var(--ed-paper-2);
+
+    --p-bg: var(--ed-paper);
+    --p-surface: #FBFBF9;
+    --p-card: var(--ed-card);
+    --p-ink: var(--ed-ink);
+    --p-muted: var(--ed-muted);
+    --p-border: var(--ed-line);
+    --p-accent: var(--ed-red);
+    --p-action: var(--ed-slate);
+    --p-action-ink: #FFFFFF;
+    --font-display: var(--site-serif);
+    --font-text: var(--site-serif);
+  }
+
+  html.dark {
+    --ed-paper: #141413;
+    --ed-paper-2: #1B1916;
+    --ed-card: #1B1916;
+    --ed-ink: #E5E3DC;
+    --ed-muted: #99958C;
+    --ed-line: #2D2C29;
+    --ed-red: #8AB4F8;
+    --ed-slate: #D9C9B3;
+
+    --app-bg: var(--ed-paper);
+    --app-bg-2: var(--ed-paper-2);
+    --app-surface: var(--ed-paper);
+    --app-surface-2: var(--ed-card);
+    --app-soft: var(--ed-card);
+    --app-ink: var(--ed-ink);
+    --app-muted: var(--ed-muted);
+    --app-border: var(--ed-line);
+    --app-accent: #8AB4F8;
+    --app-accent-2: #8AB4F8;
+
+    --nb-bg: var(--ed-paper);
+    --nb-surface: var(--ed-paper-2);
+    --nb-surface-alt: #211E1A;
+    --nb-ink: var(--ed-ink);
+    --nb-muted: var(--ed-muted);
+    --nb-border: var(--ed-line);
+    --nb-blue: var(--ed-slate);
+    --nb-blue-soft: var(--ed-card);
+    --nb-blue-ink: var(--ed-ink);
+    --nb-accent-text: #8AB4F8;
+    --nb-yellow: var(--ed-slate);
+    --nb-yellow-soft: var(--ed-card);
+    --nb-yellow-soft-ink: var(--ed-ink);
+    --nb-yellow-ink: var(--ed-paper);
+    --nb-mint: var(--ed-card);
+    --nb-mint-ink: var(--ed-ink);
+    --nb-lilac: var(--ed-card);
+    --nb-lilac-ink: var(--ed-ink);
+    --nb-coral: var(--ed-card);
+    --nb-coral-ink: var(--ed-ink);
+    --nb-row-alt: var(--ed-paper-2);
+
+    --p-bg: var(--ed-paper);
+    --p-surface: var(--ed-paper-2);
+    --p-card: var(--ed-card);
+    --p-ink: var(--ed-ink);
+    --p-muted: var(--ed-muted);
+    --p-border: var(--ed-line);
+    --p-accent: #8AB4F8;
+    --p-action: var(--ed-slate);
+    --p-action-ink: var(--ed-paper);
+  }
+
+  body,
+  body.app {
+    background-color: var(--ed-paper) !important;
+    color: var(--ed-ink);
+    font-family: var(--site-serif);
+  }
+
+  .font-mono,
+  [class*="font-mono"],
+  code, pre, kbd, samp {
+    font-family: "IBM Plex Mono", ui-monospace, monospace !important;
+  }
+}

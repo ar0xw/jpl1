@@ -94,6 +94,10 @@
     .preset-art.editorial i { background: #ddd5c6; }
     .preset-art.editorial i.tall { background: #2b3742; }
     .preset-art.editorial i.accent { background: #a23a2c; }
+    .preset-art.inpdia { background: #fbfbf9; border: 1px solid #ddd9d2; }
+    .preset-art.inpdia i { background: #ddd9d2; }
+    .preset-art.inpdia i.tall { background: #141413; }
+    .preset-art.inpdia i.accent { background: #1b4b91; }
     .section-meta { font: 500 10.5px/1.5 "Geist Mono", ui-monospace, monospace !important; color: var(--nb-muted); }
     @media (max-width: 720px) {
       .grid2 { grid-template-columns: 1fr; }
@@ -617,11 +621,12 @@
     const THEME_PRESETS = [
       { id: 'sekarang', label: 'Tema sekarang', hint: 'Putih · navy · biru JPF (bawaan)', art: 'current', css: '' },
       { id: 'editorial', label: 'Editorial Kertas', hint: 'Krem · serif · garis tipis · aksen merah', art: 'editorial', cssUrl: 'data/theme-editorial.css' },
+      { id: 'inpdia', label: 'Coklat Jurnal', hint: 'Kertas hangat · coklat · biru tautan', art: 'inpdia', cssUrl: 'data/theme-inpdia.css' },
     ];
     let activeThemePreset = '';
 
     function themePresetArt(preset) {
-      const cls = preset.art === 'editorial' ? 'editorial' : 'current';
+      const cls = preset.art || 'current';
       return `<span class="preset-art ${cls}"><i class="tall"></i><i class="w80"></i><i class="w60"></i><i class="accent w40"></i></span>`;
     }
 
@@ -735,8 +740,8 @@
       state.overrides = data.overrides || {};
       $('themeCss').value = state.overrides.theme ? state.overrides.theme.value : '';
       if (!state.overrides.theme) {
-        markThemePreset('sekarang');
-        setStatus($('themePresetStatus'), 'Tema bawaan aktif.', 'ok');
+        markThemePreset('inpdia');
+        setStatus($('themePresetStatus'), 'Tema Coklat Jurnal aktif.', 'ok');
       } else {
         markThemePreset('');
         setStatus($('themePresetStatus'), 'Tema kustom tersimpan aktif.', 'ok');

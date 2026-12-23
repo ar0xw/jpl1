@@ -1,7 +1,6 @@
-/* Font situs: samakan dengan kartu cetak kanji (Noto Serif / Noto Serif JP).
-   Juga menyimpan token tema Editorial Kertas sebagai fallback bila runtime tema
-   dari server belum termuat; CSS tema dari panel admin tetap menimpa nilai ini. */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif:wght@400;500;600;700&display=swap');
+/* Tema 3 — Coklat Jurnal: kertas hangat, tinta gelap, aksen biru tautan.
+   Light: #FBFBF9 / #1C1B19, dark: #141413 / #E5E3DC. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
 
 [hidden] {
   display: none !important;
@@ -9,17 +8,17 @@
 
 @media screen {
   :root {
-    --site-serif: "Noto Serif", "Noto Serif JP", Georgia, "Times New Roman", serif;
+    --site-serif: "Newsreader", "Noto Serif", Georgia, "Times New Roman", serif;
     --site-serif-jp: "Noto Serif JP", "Noto Serif", serif;
 
-    --ed-paper: #F7F4ED;
-    --ed-paper-2: #EFE9DD;
-    --ed-card: #F2ECDF;
-    --ed-ink: #1F1C18;
-    --ed-muted: #6E685D;
-    --ed-line: #DDD5C6;
-    --ed-red: #A23A2C;
-    --ed-slate: #2B3742;
+    --ed-paper: #FBFBF9;
+    --ed-paper-2: #F3F1EC;
+    --ed-card: #F4F2ED;
+    --ed-ink: #1C1B19;
+    --ed-muted: #66635E;
+    --ed-line: #DDDAD2;
+    --ed-red: #1B4B91;
+    --ed-slate: #00254A;
     --ed-serif: var(--site-serif);
 
     --app-bg: var(--ed-paper);
@@ -35,12 +34,12 @@
     --app-accent: var(--ed-red);
     --app-accent-2: var(--ed-red);
     --app-accent-ink: #FFFFFF;
-    --app-danger: #8A2A20;
+    --app-danger: #1B4B91;
     --app-font: var(--site-serif);
     --app-jp: var(--site-serif-jp);
 
     --nb-bg: var(--ed-paper);
-    --nb-surface: #FBF8F1;
+    --nb-surface: #FBFBF9;
     --nb-surface-alt: var(--ed-card);
     --nb-ink: var(--ed-ink);
     --nb-muted: var(--ed-muted);
@@ -63,7 +62,7 @@
     --nb-row-alt: var(--ed-paper-2);
 
     --p-bg: var(--ed-paper);
-    --p-surface: #FBF8F1;
+    --p-surface: #FBFBF9;
     --p-card: var(--ed-card);
     --p-ink: var(--ed-ink);
     --p-muted: var(--ed-muted);
@@ -79,13 +78,13 @@
   }
 
   html.dark {
-    --ed-paper: #171410;
-    --ed-paper-2: #211D18;
-    --ed-card: #27221C;
-    --ed-ink: #F2EBDD;
-    --ed-muted: #B4AA9A;
-    --ed-line: #3D362E;
-    --ed-red: #D07A66;
+    --ed-paper: #141413;
+    --ed-paper-2: #1B1916;
+    --ed-card: #1B1916;
+    --ed-ink: #E5E3DC;
+    --ed-muted: #99958C;
+    --ed-line: #2D2C29;
+    --ed-red: #8AB4F8;
     --ed-slate: #D9C9B3;
 
     --app-bg: var(--ed-paper);
@@ -101,7 +100,7 @@
 
     --nb-bg: var(--ed-paper);
     --nb-surface: var(--ed-paper-2);
-    --nb-surface-alt: var(--ed-card);
+    --nb-surface-alt: #211E1A;
     --nb-ink: var(--ed-ink);
     --nb-muted: var(--ed-muted);
     --nb-border: var(--ed-line);
@@ -156,7 +155,7 @@
   .font-mono,
   [class*="font-mono"],
   code, pre, kbd, samp {
-    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-family: "IBM Plex Mono", ui-monospace, monospace !important;
   }
 
   /* Pil fase timeline memakai warna teks dari variannya, bukan aturan merah tautan. */
@@ -277,4 +276,31 @@
 
   html body #btnFavCurrent { color: var(--nb-muted) !important; }
   html body #btnFavCurrent.text-amber-400 { color: var(--nb-accent-text) !important; }
+}
+
+@media screen {
+  /* Beranda LMS: samakan kombinasi warna dengan tema Coklat Jurnal. */
+  html body .daily-card {
+    background: var(--nb-surface) !important;
+    border: 1px solid var(--nb-border) !important;
+    color: var(--nb-ink) !important;
+  }
+  html body .daily-card::before {
+    border-color: var(--nb-border) !important;
+    box-shadow: 0 0 0 26px color-mix(in srgb, var(--nb-border) 18%, transparent),
+                0 0 0 52px color-mix(in srgb, var(--nb-border) 10%, transparent) !important;
+  }
+  html body .daily-card__jp { color: var(--nb-ink) !important; }
+  html body .daily-card__target { color: var(--nb-muted) !important; }
+  html body .daily-card__target b { color: var(--nb-ink) !important; }
+  html body .app-btn--primary {
+    background: var(--nb-blue) !important;
+    border-color: var(--nb-blue) !important;
+    color: var(--nb-bg) !important;
+  }
+  html body .app-btn--primary:hover {
+    background: var(--nb-ink) !important;
+    border-color: var(--nb-ink) !important;
+    color: var(--nb-bg) !important;
+  }
 }

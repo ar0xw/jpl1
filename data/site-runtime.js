@@ -17,9 +17,9 @@
   const IS_LOCAL = location.hostname === 'localhost'
     || location.hostname === '127.0.0.1'
     || location.hostname === '[::1]';
+  // Local static server memakai tema lokal (tanpa override D1 produksi).
   const USE_REMOTE = IS_GITHUB_PAGES
-    || location.protocol === 'file:'
-    || (IS_LOCAL && location.port !== '8787');
+    || location.protocol === 'file:';
   const API_BASE = (window.NihongoAuth && window.NihongoAuth.apiBase) || (USE_REMOTE ? REMOTE_API : '');
 
   function readCache() {
@@ -292,7 +292,7 @@
 
   ensureSiteSerif();
 
-  const cached = readCache();
+  const cached = IS_LOCAL ? null : readCache();
   if (cached && cached.theme) applyTheme(cached.theme);
   if (cached && cached.tokens) applyTokens(cached.tokens);
 
