@@ -511,10 +511,10 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight flex items-center gap-2 whitespace-nowrap">
-            <span>IM Japan <span class="hidden sm:inline">Bab 1–25</span></span>
+            <span>Tekisuto <span class="hidden sm:inline">Bab 1–25</span></span>
             <span id="vocabCountBadge" class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">878 Kata</span>
           </h1>
-          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Daftar Kotoba IM Japan Tekisuto &middot; Bab 1 s/d Bab 25</p>
+          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Daftar Kotoba Tekisuto no Kotoba &middot; Bab 1 s/d Bab 25</p>
         </div>
       </div>
 
@@ -838,7 +838,7 @@
         <option value="range_16_20">Bab 16 – 20</option>
         <option value="range_21_25">Bab 21 – 25</option>
       </optgroup>`;
-      html += `<optgroup label="Per Bab (IM Japan Tekisuto)">`;
+      html += `<optgroup label="Per Bab (Tekisuto no Kotoba)">`;
       for (const ch of TEKISUTO_CHAPTERS) {
         html += `<option value="bab_${ch.bab}">Bab ${ch.bab}: ${escapeHtml(ch.title)} (${ch.count})</option>`;
       }
@@ -1458,7 +1458,7 @@
       currentQuizIndex++;
       if (currentQuizIndex < quizQuestions.length) renderQuizQuestion();
       else {
-        alert(`Kuis IM Japan Selesai! Skor akhir Anda: ${quizScore} / ${quizQuestions.length * 10} Poin.`);
+        alert(`Kuis Tekisuto Selesai! Skor akhir Anda: ${quizScore} / ${quizQuestions.length * 10} Poin.`);
         startQuiz();
       }
     }

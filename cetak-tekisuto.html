@@ -453,7 +453,7 @@
     <header class="page-head">
       <div>
         <h1>Tekisuto no Kotoba &mdash; Daftar Kosakata</h1>
-        <p id="subtitle">IM Japan Tekisuto &middot; Bab 1&ndash;25</p>
+        <p id="subtitle">Tekisuto no Kotoba &middot; Bab 1&ndash;25</p>
       </div>
       <div class="badge" id="orientBadge">A4 PORTRAIT &middot; 878 KATA</div>
     </header>
@@ -469,7 +469,7 @@
     <div id="chapters" class="chapters"></div>
 
     <footer class="doc-foot">
-      <span id="footMeta">IM Japan Tekisuto no Kotoba &middot; 878 kata &middot; Bab 1&ndash;25</span>
+      <span id="footMeta">Tekisuto no Kotoba &middot; 878 kata &middot; Bab 1&ndash;25</span>
       <span id="footDate"></span>
     </footer>
   </main>
@@ -712,7 +712,7 @@
         } else if (babFilter.startsWith('bab_')) {
           scope = `Bab ${babFilter.slice(4)}`;
         }
-        els.subtitle.innerHTML = `IM Japan Tekisuto &middot; ${scope}`;
+        els.subtitle.innerHTML = `Tekisuto no Kotoba &middot; ${scope}`;
         els.badge.textContent = `A4 ${orient.toUpperCase()}${layout === 'cut' ? ' \u00b7 POTONG 10' : ''} \u00b7 ${count} KATA`;
 
         const selected = els.bab.selectedOptions[0];
@@ -720,7 +720,7 @@
           ? selected.textContent.replace(/\s*\(\d+\)$/, '').trim()
           : 'Semua bab';
         els.metaBab.innerHTML = `<b>${esc(label)}</b> &middot; ${count} kata`;
-        els.footMeta.innerHTML = `IM Japan Tekisuto no Kotoba &middot; ${count} kata &middot; ${esc(label)}`;
+        els.footMeta.innerHTML = `Tekisuto no Kotoba &middot; ${count} kata &middot; ${esc(label)}`;
 
         els.metaQuery.innerHTML = query
           ? `Pencarian: <b>&ldquo;${esc(query)}&rdquo;</b>`

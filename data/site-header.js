@@ -22,7 +22,7 @@
         { key: 'kana', label: 'Flashcard Kana & Kanji', href: 'kana.html' },
         { key: 'flashcard-deck', label: 'Flashcard Kata', href: 'flashcard-deck.html?deck=kerja' },
         { key: 'kosakata', label: 'Kosakata Bergambar', href: 'kosakata.html' },
-        { key: 'imjapan', label: 'Kotoba Tekisuto', href: 'imjapan.html' },
+        { key: 'imjapan', label: 'Kotoba Tekisuto (878)', href: 'imjapan.html' },
         { key: 'modul', label: 'Buku Tekisito', href: 'modul.html' },
       ],
     },
