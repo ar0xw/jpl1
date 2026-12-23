@@ -1,131 +1,130 @@
-// Database Kotoba Bab 1–25 (IM Japan Tekisuto / アイムジャパンテキスト)
-// Total: 25 Bab, 462 Kosakata
-
+// Database Tekisuto no Kotoba (IMM CEVEST BEKASI) — disamakan dengan PDF TekisutoのKotoba.pdf
+// Total: 25 Bab, 878 Kosakata
 const IMJAPAN_CHAPTERS = [
   {
     "bab": 1,
-    "title": "Perkenalan & Profesi",
-    "count": 24
+    "title": "Perkenalan & Negara",
+    "count": 34
   },
   {
     "bab": 2,
-    "title": "Benda di Sekitar & Kepemilikan",
-    "count": 28
+    "title": "Benda & Alat Kerja",
+    "count": 41
   },
   {
     "bab": 3,
-    "title": "Tempat, Arah & Harga",
-    "count": 30
-  },
-  {
-    "bab": 4,
-    "title": "Waktu, Hari & Aktivitas Harian",
-    "count": 27
-  },
-  {
-    "bab": 5,
-    "title": "Perpindahan, Transportasi & Kalender",
-    "count": 28
-  },
-  {
-    "bab": 6,
-    "title": "Makanan, Minuman & Aktivitas Objek",
+    "title": "Tempat & Lokasi",
     "count": 23
   },
   {
-    "bab": 7,
-    "title": "Alat, Memberi & Menerima",
-    "count": 17
+    "bab": 4,
+    "title": "Waktu, Hari & Aktivitas",
+    "count": 44
   },
   {
-    "bab": 8,
-    "title": "Kata Sifat (Keiyoushi) & Kesan",
+    "bab": 5,
+    "title": "Perpindahan & Transportasi",
+    "count": 38
+  },
+  {
+    "bab": 6,
+    "title": "Makanan & Kegiatan",
     "count": 42
   },
   {
+    "bab": 7,
+    "title": "Memberi, Menerima & Alat",
+    "count": 59
+  },
+  {
+    "bab": 8,
+    "title": "Kata Sifat & Keadaan",
+    "count": 56
+  },
+  {
     "bab": 9,
-    "title": "Kesukaan, Kemampuan & Alasan",
-    "count": 16
+    "title": "Kesukaan, Kemampuan & Kesehatan",
+    "count": 42
   },
   {
     "bab": 10,
-    "title": "Keberadaan & Posisi Benda",
-    "count": 15
+    "title": "Posisi, Benda & Bengkel",
+    "count": 36
   },
   {
     "bab": 11,
-    "title": "Kata Bilangan, Satuan & Durasi",
-    "count": 15
+    "title": "Jumlah, Keluarga & Pelatihan",
+    "count": 28
   },
   {
     "bab": 12,
-    "title": "Perbandingan, Cuaca & Musim",
-    "count": 15
+    "title": "Musim, Cuaca & Perbandingan",
+    "count": 22
   },
   {
     "bab": 13,
-    "title": "Keinginan & Tujuan",
-    "count": 20
+    "title": "Keinginan & Aktivitas",
+    "count": 16
   },
   {
     "bab": 14,
-    "title": "Instruksi, Bantuan & Bentuk ~Te",
-    "count": 17
+    "title": "Permintaan, Arah & Pekerjaan",
+    "count": 36
   },
   {
     "bab": 15,
-    "title": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "count": 12
+    "title": "Aturan, Tempat & Ciri",
+    "count": 53
   },
   {
     "bab": 16,
-    "title": "Urutan Aktivitas & Ciri Fisik",
-    "count": 18
+    "title": "Urutan Kegiatan & Kebersihan",
+    "count": 47
   },
   {
     "bab": 17,
-    "title": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "count": 17
+    "title": "Larangan & Keselamatan",
+    "count": 44
   },
   {
     "bab": 18,
-    "title": "Kemampuan, Hobi & Bentuk Kamus",
-    "count": 11
+    "title": "Kemampuan, Hobi & Prosedur",
+    "count": 26
   },
   {
     "bab": 19,
-    "title": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "count": 13
+    "title": "Pengalaman, Alam & Kondisi",
+    "count": 28
   },
   {
     "bab": 20,
-    "title": "Bahasa Kasual (Futsuukei)",
-    "count": 12
+    "title": "Pabrik, Keselamatan & 5S",
+    "count": 34
   },
   {
     "bab": 21,
-    "title": "Pendapat (~To Omoimasu) & Kutipan",
-    "count": 14
+    "title": "Operasi Mesin & Lingkungan",
+    "count": 30
   },
   {
     "bab": 22,
-    "title": "Modifikasi Kata Benda & Pakaian",
-    "count": 11
+    "title": "Dapur, Perakitan & Kondisi",
+    "count": 26
   },
   {
     "bab": 23,
-    "title": "Waktu (~Toki) & Kondisi (~To)",
-    "count": 14
+    "title": "Pengukuran & Diskusi",
+    "count": 22
   },
   {
     "bab": 24,
-    "title": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "count": 12
+    "title": "Peralatan & Keadaan Benda",
+    "count": 34
   },
   {
     "bab": 25,
-    "title": "Pengandaian (~Tara / ~Temo)",
-    "count": 11
+    "title": "Rencana, Cuaca & Kerja",
+    "count": 17
   }
 ];
 
@@ -135,4619 +134,8779 @@ const IMJAPAN_VOCAB = [
     "num": 1,
     "bab": 1,
     "babNum": 1,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "わたし",
-    "romaji": "watashi",
-    "arti": "saya"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "あの人（ひと）",
+    "romaji": "",
+    "arti": "Orang itu"
   },
   {
     "id": "imj_1_2",
     "num": 2,
     "bab": 1,
     "babNum": 2,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "あなた",
-    "romaji": "anata",
-    "arti": "Anda"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "アメリカ",
+    "romaji": "",
+    "arti": "Amerika"
   },
   {
     "id": "imj_1_3",
     "num": 3,
     "bab": 1,
     "babNum": 3,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "あのひと (あのかた)",
-    "romaji": "ano hito (ano kata)",
-    "arti": "orang itu (bentuk sopan)"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "インド人（じん）",
+    "romaji": "",
+    "arti": "Orang India"
   },
   {
     "id": "imj_1_4",
     "num": 4,
     "bab": 1,
     "babNum": 4,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "みなさん",
-    "romaji": "minasan",
-    "arti": "Anda sekalian, semuanya"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "インドネシア",
+    "romaji": "",
+    "arti": "Indonesia"
   },
   {
     "id": "imj_1_5",
     "num": 5,
     "bab": 1,
     "babNum": 5,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "～さん",
-    "romaji": "~san",
-    "arti": "Saudara/i ~ (akhiran nama)"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "インドネシア人（じん）",
+    "romaji": "",
+    "arti": "Orang Indonesia"
   },
   {
     "id": "imj_1_6",
     "num": 6,
     "bab": 1,
     "babNum": 6,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "～じん",
-    "romaji": "~jin",
-    "arti": "orang ~ (kewarganegaraan)"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "おいくつ",
+    "romaji": "",
+    "arti": "Berapa umurnya..?"
   },
   {
     "id": "imj_1_7",
     "num": 7,
     "bab": 1,
     "babNum": 7,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "せんせい",
-    "romaji": "sensei",
-    "arti": "guru, dosen (panggilan)"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "会社（かいしゃ）いん",
+    "romaji": "",
+    "arti": "Orang Perusahaan"
   },
   {
     "id": "imj_1_8",
     "num": 8,
     "bab": 1,
     "babNum": 8,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "きょうし",
-    "romaji": "kyoushi",
-    "arti": "guru, pengajar (profesi)"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "学生（がくせい）",
+    "romaji": "",
+    "arti": "Pelajar"
   },
   {
     "id": "imj_1_9",
     "num": 9,
     "bab": 1,
     "babNum": 9,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "がくせい",
-    "romaji": "gakusei",
-    "arti": "pelajar, mahasiswa"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "かん国（こく）",
+    "romaji": "",
+    "arti": "Korea Selatan"
   },
   {
     "id": "imj_1_10",
     "num": 10,
     "bab": 1,
     "babNum": 10,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "かいしゃいん",
-    "romaji": "kaishain",
-    "arti": "karyawan perusahaan"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "がんばります",
+    "romaji": "",
+    "arti": "Semangat"
   },
   {
     "id": "imj_1_11",
     "num": 11,
     "bab": 1,
     "babNum": 11,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "けんしゅうせい",
-    "romaji": "kenshuusei",
-    "arti": "peserta pelatihan (kenshusei)"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "カンボジア人",
+    "romaji": "",
+    "arti": "Orang Kamboja"
   },
   {
     "id": "imj_1_12",
     "num": 12,
     "bab": 1,
     "babNum": 12,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "じっしゅうせい",
-    "romaji": "jisshuusei",
-    "arti": "peserta pemagangan teknis"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "きかい",
+    "romaji": "",
+    "arti": "Mesin"
   },
   {
     "id": "imj_1_13",
     "num": 13,
     "bab": 1,
     "babNum": 13,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "ぎんこういん",
-    "romaji": "ginkouin",
-    "arti": "pegawai bank"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "国（くに）",
+    "romaji": "",
+    "arti": "Negara"
   },
   {
     "id": "imj_1_14",
     "num": 14,
     "bab": 1,
     "babNum": 14,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "いしゃ",
-    "romaji": "isha",
-    "arti": "dokter"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "研修生（けんしゅうせい）",
+    "romaji": "",
+    "arti": "Peserta Magang"
   },
   {
     "id": "imj_1_15",
     "num": 15,
     "bab": 1,
     "babNum": 15,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "エンジニア",
-    "romaji": "enjinia",
-    "arti": "insinyur, teknisi"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "ゴム",
+    "romaji": "",
+    "arti": "Karet"
   },
   {
     "id": "imj_1_16",
     "num": 16,
     "bab": 1,
     "babNum": 16,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "だいがく",
-    "romaji": "daigaku",
-    "arti": "universitas"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "～さい",
+    "romaji": "",
+    "arti": "～ Umur"
   },
   {
     "id": "imj_1_17",
     "num": 17,
     "bab": 1,
     "babNum": 17,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "びょういん",
-    "romaji": "byouin",
-    "arti": "rumah sakit"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "じこしょうかい",
+    "romaji": "",
+    "arti": "Perkenalan"
   },
   {
     "id": "imj_1_18",
     "num": 18,
     "bab": 1,
     "babNum": 18,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "だれ (どなた)",
-    "romaji": "dare (donata)",
-    "arti": "siapa (bentuk sopan)"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "ジャカルタ",
+    "romaji": "",
+    "arti": "Jakarta"
   },
   {
     "id": "imj_1_19",
     "num": 19,
     "bab": 1,
     "babNum": 19,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "～さい",
-    "romaji": "~sai",
-    "arti": "umur ~ tahun"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "先生（せんせい）",
+    "romaji": "",
+    "arti": "Guru"
   },
   {
     "id": "imj_1_20",
     "num": 20,
     "bab": 1,
     "babNum": 20,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "なんさい (おいくつ)",
-    "romaji": "nansai (oikutsu)",
-    "arti": "umur berapa (bentuk sopan)"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "大学（だいがく）",
+    "romaji": "",
+    "arti": "Universitas"
   },
   {
     "id": "imj_1_21",
     "num": 21,
     "bab": 1,
     "babNum": 21,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "はい / いいえ",
-    "romaji": "hai / iie",
-    "arti": "ya / tidak"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "だれ",
+    "romaji": "",
+    "arti": "Siapa"
   },
   {
     "id": "imj_1_22",
     "num": 22,
     "bab": 1,
     "babNum": 22,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "はじめまして",
-    "romaji": "hajimemashite",
-    "arti": "perkenalkan"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "中国（ちゅうごく）",
+    "romaji": "",
+    "arti": "China"
   },
   {
     "id": "imj_1_23",
     "num": 23,
     "bab": 1,
     "babNum": 23,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "～から きました",
-    "romaji": "~kara kimashita",
-    "arti": "datang/berasal dari ~"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "どちら",
+    "romaji": "",
+    "arti": "Mana"
   },
   {
     "id": "imj_1_24",
     "num": 24,
     "bab": 1,
     "babNum": 24,
-    "babTitle": "Perkenalan & Profesi",
-    "jp": "どうぞ よろしく",
-    "romaji": "douzo yoroshiku",
-    "arti": "mohon kerja samanya / salam kenal"
+    "babTitle": "Perkenalan & Negara",
+    "jp": "どなた",
+    "romaji": "",
+    "arti": "Siapa"
+  },
+  {
+    "id": "imj_1_25",
+    "num": 25,
+    "bab": 1,
+    "babNum": 25,
+    "babTitle": "Perkenalan & Negara",
+    "jp": "名前（なまえ）",
+    "romaji": "",
+    "arti": "Nama"
+  },
+  {
+    "id": "imj_1_26",
+    "num": 26,
+    "bab": 1,
+    "babNum": 26,
+    "babTitle": "Perkenalan & Negara",
+    "jp": "何（なん）さい",
+    "romaji": "",
+    "arti": "Berapa umurnya..?"
+  },
+  {
+    "id": "imj_1_27",
+    "num": 27,
+    "bab": 1,
+    "babNum": 27,
+    "babTitle": "Perkenalan & Negara",
+    "jp": "日本（にほん）",
+    "romaji": "",
+    "arti": "Jepang"
+  },
+  {
+    "id": "imj_1_28",
+    "num": 28,
+    "bab": 1,
+    "babNum": 28,
+    "babTitle": "Perkenalan & Negara",
+    "jp": "日本人（にほんじん）",
+    "romaji": "",
+    "arti": "Orang Jepang"
+  },
+  {
+    "id": "imj_1_29",
+    "num": 29,
+    "bab": 1,
+    "babNum": 29,
+    "babTitle": "Perkenalan & Negara",
+    "jp": "はたち",
+    "romaji": "",
+    "arti": "Dua Puluh Tahun"
+  },
+  {
+    "id": "imj_1_30",
+    "num": 30,
+    "bab": 1,
+    "babNum": 30,
+    "babTitle": "Perkenalan & Negara",
+    "jp": "人（ひと）",
+    "romaji": "",
+    "arti": "Orang"
+  },
+  {
+    "id": "imj_1_31",
+    "num": 31,
+    "bab": 1,
+    "babNum": 31,
+    "babTitle": "Perkenalan & Negara",
+    "jp": "フィリピン人（じん）",
+    "romaji": "",
+    "arti": "Orang Filiphina"
+  },
+  {
+    "id": "imj_1_32",
+    "num": 32,
+    "bab": 1,
+    "babNum": 32,
+    "babTitle": "Perkenalan & Negara",
+    "jp": "ベトナム人（じん）",
+    "romaji": "",
+    "arti": "Orang Vietnam"
+  },
+  {
+    "id": "imj_1_33",
+    "num": 33,
+    "bab": 1,
+    "babNum": 33,
+    "babTitle": "Perkenalan & Negara",
+    "jp": "マレーシア人（じん）",
+    "romaji": "",
+    "arti": "Orang Malaysia"
+  },
+  {
+    "id": "imj_1_34",
+    "num": 34,
+    "bab": 1,
+    "babNum": 34,
+    "babTitle": "Perkenalan & Negara",
+    "jp": "わたし",
+    "romaji": "",
+    "arti": "Saya"
   },
   {
     "id": "imj_2_1",
-    "num": 25,
+    "num": 35,
     "bab": 2,
     "babNum": 1,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "これ / それ / あれ",
-    "romaji": "kore / sore / are",
-    "arti": "ini / itu (dekat lawan bicara) / itu (jauh)"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "あれ",
+    "romaji": "",
+    "arti": "Itu"
   },
   {
     "id": "imj_2_2",
-    "num": 26,
+    "num": 36,
     "bab": 2,
     "babNum": 2,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "この～ / その～ / あの～",
-    "romaji": "kono~ / sono~ / ano~",
-    "arti": "~ ini / ~ itu / ~ itu (jauh)"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "いす",
+    "romaji": "",
+    "arti": "Kursi"
   },
   {
     "id": "imj_2_3",
-    "num": 27,
+    "num": 37,
     "bab": 2,
     "babNum": 3,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "ほん",
-    "romaji": "hon",
-    "arti": "buku"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "えんぴつ",
+    "romaji": "",
+    "arti": "Pensil"
   },
   {
     "id": "imj_2_4",
-    "num": 28,
+    "num": 38,
     "bab": 2,
     "babNum": 4,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "じしょ",
-    "romaji": "jisho",
-    "arti": "kamus"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "かぎ",
+    "romaji": "",
+    "arti": "Kunci"
   },
   {
     "id": "imj_2_5",
-    "num": 29,
+    "num": 39,
     "bab": 2,
     "babNum": 5,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "ざっし",
-    "romaji": "zasshi",
-    "arti": "majalah"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "かばん",
+    "romaji": "",
+    "arti": "Tas"
   },
   {
     "id": "imj_2_6",
-    "num": 30,
+    "num": 40,
     "bab": 2,
     "babNum": 6,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "しんぶん",
-    "romaji": "shinbun",
-    "arti": "koran"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "紙（かみ）",
+    "romaji": "",
+    "arti": "Kertas"
   },
   {
     "id": "imj_2_7",
-    "num": 31,
+    "num": 41,
     "bab": 2,
     "babNum": 7,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "ノート",
-    "romaji": "nooto",
-    "arti": "buku catatan"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "カメラ",
+    "romaji": "",
+    "arti": "Kamera"
   },
   {
     "id": "imj_2_8",
-    "num": 32,
+    "num": 42,
     "bab": 2,
     "babNum": 8,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "てちょう",
-    "romaji": "techou",
-    "arti": "buku saku / agenda"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "車（くるま）",
+    "romaji": "",
+    "arti": "Mobil"
   },
   {
     "id": "imj_2_9",
-    "num": 33,
+    "num": 43,
     "bab": 2,
     "babNum": 9,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "めいし",
-    "romaji": "meishi",
-    "arti": "kartu nama"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "けいたい電話（でんわ）",
+    "romaji": "",
+    "arti": "Telephone Genggam"
   },
   {
     "id": "imj_2_10",
-    "num": 34,
+    "num": 44,
     "bab": 2,
     "babNum": 10,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "えんぴつ",
-    "romaji": "enpitsu",
-    "arti": "pensil"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "ゴミばこ",
+    "romaji": "",
+    "arti": "Tempat Sampah"
   },
   {
     "id": "imj_2_11",
-    "num": 35,
+    "num": 45,
     "bab": 2,
     "babNum": 11,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "ボールペン",
-    "romaji": "boorupen",
-    "arti": "pulpen"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "これ",
+    "romaji": "",
+    "arti": "Ini"
   },
   {
     "id": "imj_2_12",
-    "num": 36,
+    "num": 46,
     "bab": 2,
     "babNum": 12,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "シャープペンシル",
-    "romaji": "shaapu penshiru",
-    "arti": "pensil mekanik"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "コンベックス",
+    "romaji": "",
+    "arti": "Meteran"
   },
   {
     "id": "imj_2_13",
-    "num": 37,
+    "num": 47,
     "bab": 2,
     "babNum": 13,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "かぎ",
-    "romaji": "kagi",
-    "arti": "kunci"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "ざっし",
+    "romaji": "",
+    "arti": "Majalah"
   },
   {
     "id": "imj_2_14",
-    "num": 38,
+    "num": 48,
     "bab": 2,
     "babNum": 14,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "とけい",
-    "romaji": "tokei",
-    "arti": "jam"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "じ書（しょ）",
+    "romaji": "",
+    "arti": "Kamus"
   },
   {
     "id": "imj_2_15",
-    "num": 39,
+    "num": 49,
     "bab": 2,
     "babNum": 15,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "かさ",
-    "romaji": "kasa",
-    "arti": "payung"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "シャープペンシル",
+    "romaji": "",
+    "arti": "Pensil Isian"
   },
   {
     "id": "imj_2_16",
-    "num": 40,
+    "num": 50,
     "bab": 2,
     "babNum": 16,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "かばん",
-    "romaji": "kaban",
-    "arti": "tas"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "社長（しゃちょう）",
+    "romaji": "",
+    "arti": "Direktur"
   },
   {
     "id": "imj_2_17",
-    "num": 41,
+    "num": 51,
     "bab": 2,
     "babNum": 17,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "テレビ / ラジオ",
-    "romaji": "terebi / rajio",
-    "arti": "televisi / radio"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "新聞（しんぶん）",
+    "romaji": "",
+    "arti": "Koran"
   },
   {
     "id": "imj_2_18",
-    "num": 42,
+    "num": 52,
     "bab": 2,
     "babNum": 18,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "カメラ",
-    "romaji": "kamera",
-    "arti": "kamera"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "そうです",
+    "romaji": "",
+    "arti": "Ya,benar"
   },
   {
     "id": "imj_2_19",
-    "num": 43,
+    "num": 53,
     "bab": 2,
     "babNum": 19,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "コンピューター",
-    "romaji": "konpyuutaa",
-    "arti": "komputer"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "それ",
+    "romaji": "",
+    "arti": "Itu"
   },
   {
     "id": "imj_2_20",
-    "num": 44,
+    "num": 54,
     "bab": 2,
     "babNum": 20,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "くるま",
-    "romaji": "kuruma",
-    "arti": "mobil"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "たばこ",
+    "romaji": "",
+    "arti": "Rokok"
   },
   {
     "id": "imj_2_21",
-    "num": 45,
+    "num": 55,
     "bab": 2,
     "babNum": 21,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "つくえ / いす",
-    "romaji": "tsukue / isu",
-    "arti": "meja / kursi"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "ちがいます",
+    "romaji": "",
+    "arti": "Salah"
   },
   {
     "id": "imj_2_22",
-    "num": 46,
+    "num": 56,
     "bab": 2,
     "babNum": 22,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "コーヒー",
-    "romaji": "koohii",
-    "arti": "kopi"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "つくえ",
+    "romaji": "",
+    "arti": "Meja"
   },
   {
     "id": "imj_2_23",
-    "num": 47,
+    "num": 57,
     "bab": 2,
     "babNum": 23,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "おみやげ",
-    "romaji": "omiyage",
-    "arti": "oleh-oleh"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "手紙（てがみ）",
+    "romaji": "",
+    "arti": "Surat"
   },
   {
     "id": "imj_2_24",
-    "num": 48,
+    "num": 58,
     "bab": 2,
     "babNum": 24,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "えいご / にほんご",
-    "romaji": "eigo / nihongo",
-    "arti": "bahasa Inggris / bahasa Jepang"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "テレビ",
+    "romaji": "",
+    "arti": "Televisi"
   },
   {
     "id": "imj_2_25",
-    "num": 49,
+    "num": 59,
     "bab": 2,
     "babNum": 25,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "なん",
-    "romaji": "nan",
-    "arti": "apa"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "電（でん）たく",
+    "romaji": "",
+    "arti": "Kalkulator"
   },
   {
     "id": "imj_2_26",
-    "num": 50,
+    "num": 60,
     "bab": 2,
     "babNum": 26,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "そう",
-    "romaji": "sou",
-    "arti": "begitu"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "電話（でんわ）",
+    "romaji": "",
+    "arti": "Telephone"
   },
   {
     "id": "imj_2_27",
-    "num": 51,
+    "num": 61,
     "bab": 2,
     "babNum": 27,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "どうぞ",
-    "romaji": "douzo",
-    "arti": "silakan"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "時計（とけい）",
+    "romaji": "",
+    "arti": "Jam"
   },
   {
     "id": "imj_2_28",
-    "num": 52,
+    "num": 62,
     "bab": 2,
     "babNum": 28,
-    "babTitle": "Benda di Sekitar & Kepemilikan",
-    "jp": "どうも ありがとうございます",
-    "romaji": "doumo arigatou gozaimasu",
-    "arti": "terima kasih banyak"
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "何（なに、なん）",
+    "romaji": "",
+    "arti": "Apa"
+  },
+  {
+    "id": "imj_2_29",
+    "num": 63,
+    "bab": 2,
+    "babNum": 29,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "ノート",
+    "romaji": "",
+    "arti": "Buku Catatan"
+  },
+  {
+    "id": "imj_2_30",
+    "num": 64,
+    "bab": 2,
+    "babNum": 30,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "はいざら",
+    "romaji": "",
+    "arti": "Asbak"
+  },
+  {
+    "id": "imj_2_31",
+    "num": 65,
+    "bab": 2,
+    "babNum": 31,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "はさみ",
+    "romaji": "",
+    "arti": "Gunting"
+  },
+  {
+    "id": "imj_2_32",
+    "num": 66,
+    "bab": 2,
+    "babNum": 32,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "パソコン",
+    "romaji": "",
+    "arti": "Laptop (Personal Kompyuter)"
+  },
+  {
+    "id": "imj_2_33",
+    "num": 67,
+    "bab": 2,
+    "babNum": 33,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "ハンマー",
+    "romaji": "",
+    "arti": "Palu"
+  },
+  {
+    "id": "imj_2_34",
+    "num": 68,
+    "bab": 2,
+    "babNum": 34,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "ベッド",
+    "romaji": "",
+    "arti": "Tempat Tidur"
+  },
+  {
+    "id": "imj_2_35",
+    "num": 69,
+    "bab": 2,
+    "babNum": 35,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "ボールペン",
+    "romaji": "",
+    "arti": "Bollpoint"
+  },
+  {
+    "id": "imj_2_36",
+    "num": 70,
+    "bab": 2,
+    "babNum": 36,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "本（ほん）",
+    "romaji": "",
+    "arti": "Buku"
+  },
+  {
+    "id": "imj_2_37",
+    "num": 71,
+    "bab": 2,
+    "babNum": 37,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "めがね",
+    "romaji": "",
+    "arti": "Kaca Mata"
+  },
+  {
+    "id": "imj_2_38",
+    "num": 72,
+    "bab": 2,
+    "babNum": 38,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "メモちょう",
+    "romaji": "",
+    "arti": "Buku Catatan Kecil (Notes)"
+  },
+  {
+    "id": "imj_2_39",
+    "num": 73,
+    "bab": 2,
+    "babNum": 39,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "ライター",
+    "romaji": "",
+    "arti": "Korek Api (Gas)"
+  },
+  {
+    "id": "imj_2_40",
+    "num": 74,
+    "bab": 2,
+    "babNum": 40,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "ラジオ",
+    "romaji": "",
+    "arti": "Radio"
+  },
+  {
+    "id": "imj_2_41",
+    "num": 75,
+    "bab": 2,
+    "babNum": 41,
+    "babTitle": "Benda & Alat Kerja",
+    "jp": "ラジカセ",
+    "romaji": "",
+    "arti": "Radio Kaset"
   },
   {
     "id": "imj_3_1",
-    "num": 53,
+    "num": 76,
     "bab": 3,
     "babNum": 1,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "ここ / そこ / あそこ",
-    "romaji": "koko / soko / asoko",
-    "arti": "sini / situ / sana"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "あそこ（あちら）",
+    "romaji": "",
+    "arti": "Disitu(Jauh) /disana"
   },
   {
     "id": "imj_3_2",
-    "num": 54,
+    "num": 77,
     "bab": 3,
     "babNum": 2,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "どこ",
-    "romaji": "doko",
-    "arti": "di mana"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "いくら",
+    "romaji": "",
+    "arti": "Berapa(harga)"
   },
   {
     "id": "imj_3_3",
-    "num": 55,
+    "num": 78,
     "bab": 3,
     "babNum": 3,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "こちら / そちら / あちら",
-    "romaji": "kochira / sochira / achira",
-    "arti": "sebelah sini / situ / sana (sopan)"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "イタリア",
+    "romaji": "",
+    "arti": "Italia"
   },
   {
     "id": "imj_3_4",
-    "num": 56,
+    "num": 79,
     "bab": 3,
     "babNum": 4,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "どちら",
-    "romaji": "dochira",
-    "arti": "sebelah mana (sopan)"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "お手（て）あらい",
+    "romaji": "",
+    "arti": "Kamar Kecil"
   },
   {
     "id": "imj_3_5",
-    "num": 57,
+    "num": 80,
     "bab": 3,
     "babNum": 5,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "きょうしつ",
-    "romaji": "kyoushitsu",
-    "arti": "ruang kelas"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "～かい",
+    "romaji": "",
+    "arti": "～ Kali /～ Lantai"
   },
   {
     "id": "imj_3_6",
-    "num": 58,
+    "num": 81,
     "bab": 3,
     "babNum": 6,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "しょくどう",
-    "romaji": "shokudou",
-    "arti": "kantin, ruang makan"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "会社（かいしゃ）",
+    "romaji": "",
+    "arti": "Perusahaan"
   },
   {
     "id": "imj_3_7",
-    "num": 59,
+    "num": 82,
     "bab": 3,
     "babNum": 7,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "じむしょ",
-    "romaji": "jimusho",
-    "arti": "kantor"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "きょうしつ",
+    "romaji": "",
+    "arti": "Ruang Kelas"
   },
   {
     "id": "imj_3_8",
-    "num": 60,
+    "num": 83,
     "bab": 3,
     "babNum": 8,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "かいぎしつ",
-    "romaji": "kaigishitsu",
-    "arti": "ruang rapat"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "こうじょう",
+    "romaji": "",
+    "arti": "Pabrik"
   },
   {
     "id": "imj_3_9",
-    "num": 61,
+    "num": 84,
     "bab": 3,
     "babNum": 9,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "うけつけ",
-    "romaji": "uketsuke",
-    "arti": "resepsionis"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "ここ（こちら）",
+    "romaji": "",
+    "arti": "Disini"
   },
   {
     "id": "imj_3_10",
-    "num": 62,
+    "num": 85,
     "bab": 3,
     "babNum": 10,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "ロビー",
-    "romaji": "robii",
-    "arti": "lobi"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "じむしょ",
+    "romaji": "",
+    "arti": "Kantor"
   },
   {
     "id": "imj_3_11",
-    "num": 63,
+    "num": 86,
     "bab": 3,
     "babNum": 11,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "へや",
-    "romaji": "heya",
-    "arti": "kamar, ruangan"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "食（しょく）どう",
+    "romaji": "",
+    "arti": "Kantin (Ruang Makan)"
   },
   {
     "id": "imj_3_12",
-    "num": 64,
+    "num": 87,
     "bab": 3,
     "babNum": 12,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "トイレ (おてあらい)",
-    "romaji": "toire (otearai)",
-    "arti": "toilet"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "そうこ",
+    "romaji": "",
+    "arti": "Gudang"
   },
   {
     "id": "imj_3_13",
-    "num": 65,
+    "num": 88,
     "bab": 3,
     "babNum": 13,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "かいだん",
-    "romaji": "kaidan",
-    "arti": "tangga"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "そこ（そちら）",
+    "romaji": "",
+    "arti": "Disitu /disana"
   },
   {
     "id": "imj_3_14",
-    "num": 66,
+    "num": 89,
     "bab": 3,
     "babNum": 14,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "エレベーター",
-    "romaji": "erebeetaa",
-    "arti": "lift"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "だいどころ",
+    "romaji": "",
+    "arti": "Dapur"
   },
   {
     "id": "imj_3_15",
-    "num": 67,
+    "num": 90,
     "bab": 3,
     "babNum": 15,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "エスカレーター",
-    "romaji": "esukareetaa",
-    "arti": "eskalator"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "ちゅうぞう",
+    "romaji": "",
+    "arti": "Pengecoran"
   },
   {
     "id": "imj_3_16",
-    "num": 68,
+    "num": 91,
     "bab": 3,
     "babNum": 16,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "じどうはんばいき",
-    "romaji": "jidou hanbaiki",
-    "arti": "mesin penjual otomatis"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "電気（でんき）",
+    "romaji": "",
+    "arti": "Listrik"
   },
   {
     "id": "imj_3_17",
-    "num": 69,
+    "num": 92,
     "bab": 3,
     "babNum": 17,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "でんわ",
-    "romaji": "denwa",
-    "arti": "telepon"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "ドイツ",
+    "romaji": "",
+    "arti": "Jerman"
   },
   {
     "id": "imj_3_18",
-    "num": 70,
+    "num": 93,
     "bab": 3,
     "babNum": 18,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "おくに",
-    "romaji": "okuni",
-    "arti": "negara (sopan)"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "トイレ",
+    "romaji": "",
+    "arti": "Toilet/Kamar Kecil"
   },
   {
     "id": "imj_3_19",
-    "num": 71,
+    "num": 94,
     "bab": 3,
     "babNum": 19,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "かいしゃ",
-    "romaji": "kaisha",
-    "arti": "perusahaan"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "どこ（どちら）",
+    "romaji": "",
+    "arti": "Dimana"
   },
   {
     "id": "imj_3_20",
-    "num": 72,
+    "num": 95,
     "bab": 3,
     "babNum": 20,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "こうじょう",
-    "romaji": "koujou",
-    "arti": "pabrik"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "とそう",
+    "romaji": "",
+    "arti": "Pengecatan"
   },
   {
     "id": "imj_3_21",
-    "num": 73,
+    "num": 96,
     "bab": 3,
     "babNum": 21,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "うち",
-    "romaji": "uchi",
-    "arti": "rumah"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "ふろば",
+    "romaji": "",
+    "arti": "Kamar Mandi"
   },
   {
     "id": "imj_3_22",
-    "num": 74,
+    "num": 97,
     "bab": 3,
     "babNum": 22,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "くつ / ネクタイ",
-    "romaji": "kutsu / nekutai",
-    "arti": "sepatu / dasi"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "へや",
+    "romaji": "",
+    "arti": "Kamar Tidur"
   },
   {
     "id": "imj_3_23",
-    "num": 75,
+    "num": 98,
     "bab": 3,
     "babNum": 23,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "うりば",
-    "romaji": "uriba",
-    "arti": "konter penjualan"
-  },
-  {
-    "id": "imj_3_24",
-    "num": 76,
-    "bab": 3,
-    "babNum": 24,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "ちか",
-    "romaji": "chika",
-    "arti": "lantai bawah tanah"
-  },
-  {
-    "id": "imj_3_25",
-    "num": 77,
-    "bab": 3,
-    "babNum": 25,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "～かい (なんがい)",
-    "romaji": "~kai (nangai)",
-    "arti": "lantai ~ (lantai berapa)"
-  },
-  {
-    "id": "imj_3_26",
-    "num": 78,
-    "bab": 3,
-    "babNum": 26,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "～えん / いくら",
-    "romaji": "~en / ikura",
-    "arti": "~ yen / berapa harganya"
-  },
-  {
-    "id": "imj_3_27",
-    "num": 79,
-    "bab": 3,
-    "babNum": 27,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "ひゃく / せん / まん",
-    "romaji": "hyaku / sen / man",
-    "arti": "ratus / ribu / puluh ribu"
-  },
-  {
-    "id": "imj_3_28",
-    "num": 80,
-    "bab": 3,
-    "babNum": 28,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "すみません",
-    "romaji": "sumimasen",
-    "arti": "permisi, maaf"
-  },
-  {
-    "id": "imj_3_29",
-    "num": 81,
-    "bab": 3,
-    "babNum": 29,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "～を みせて ください",
-    "romaji": "~o misete kudasai",
-    "arti": "tolong perlihatkan ~"
-  },
-  {
-    "id": "imj_3_30",
-    "num": 82,
-    "bab": 3,
-    "babNum": 30,
-    "babTitle": "Tempat, Arah & Harga",
-    "jp": "～を ください",
-    "romaji": "~o kudasai",
-    "arti": "tolong beri saya ~"
+    "babTitle": "Tempat & Lokasi",
+    "jp": "りょう",
+    "romaji": "",
+    "arti": "Asrama"
   },
   {
     "id": "imj_4_1",
-    "num": 83,
+    "num": 99,
     "bab": 4,
     "babNum": 1,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "おきます",
-    "romaji": "okimasu",
-    "arti": "bangun tidur"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "朝（あさ）",
+    "romaji": "",
+    "arti": "Pagi"
   },
   {
     "id": "imj_4_2",
-    "num": 84,
+    "num": 100,
     "bab": 4,
     "babNum": 2,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "ねます",
-    "romaji": "nemasu",
-    "arti": "tidur"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "朝（あさ）ごはん",
+    "romaji": "",
+    "arti": "Makan Pagi (Sarapan Pagi)"
   },
   {
     "id": "imj_4_3",
-    "num": 85,
+    "num": 101,
     "bab": 4,
     "babNum": 3,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "はたらきます",
-    "romaji": "hatarakimasu",
-    "arti": "bekerja"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "あさって",
+    "romaji": "",
+    "arti": "Lusa /Dua Hari Yang Akan Datang"
   },
   {
     "id": "imj_4_4",
-    "num": 86,
+    "num": 102,
     "bab": 4,
     "babNum": 4,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "やすみます",
-    "romaji": "yasumimasu",
-    "arti": "beristirahat, libur"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "明日（あした）",
+    "romaji": "",
+    "arti": "Besok"
   },
   {
     "id": "imj_4_5",
-    "num": 87,
+    "num": 103,
     "bab": 4,
     "babNum": 5,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "べんきょうします",
-    "romaji": "benkyou shimasu",
-    "arti": "belajar"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "今（いま）",
+    "romaji": "",
+    "arti": "Sekarang"
   },
   {
     "id": "imj_4_6",
-    "num": 88,
+    "num": 104,
     "bab": 4,
     "babNum": 6,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "おわります",
-    "romaji": "owarimasu",
-    "arti": "selesai"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "おきます",
+    "romaji": "",
+    "arti": "Bangun Tidur"
   },
   {
     "id": "imj_4_7",
-    "num": 89,
+    "num": 105,
     "bab": 4,
     "babNum": 7,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "デパート",
-    "romaji": "depaato",
-    "arti": "department store"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "おととい",
+    "romaji": "",
+    "arti": "Dua Hari Yang Lalu"
   },
   {
     "id": "imj_4_8",
-    "num": 90,
+    "num": 106,
     "bab": 4,
     "babNum": 8,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "ぎんこう",
-    "romaji": "ginkou",
-    "arti": "bank"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "おわります",
+    "romaji": "",
+    "arti": "Selesai"
   },
   {
     "id": "imj_4_9",
-    "num": 91,
+    "num": 107,
     "bab": 4,
     "babNum": 9,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "ゆうびんきょく",
-    "romaji": "yuubinkyoku",
-    "arti": "kantor pos"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "火曜日（かようび）",
+    "romaji": "",
+    "arti": "Selasa"
   },
   {
     "id": "imj_4_10",
-    "num": 92,
+    "num": 108,
     "bab": 4,
     "babNum": 10,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "としょかん",
-    "romaji": "toshokan",
-    "arti": "perpustakaan"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "～から",
+    "romaji": "",
+    "arti": "～ dari"
   },
   {
     "id": "imj_4_11",
-    "num": 93,
+    "num": 109,
     "bab": 4,
     "babNum": 11,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "びじゅつかん",
-    "romaji": "bijutsukan",
-    "arti": "gedung kesenian / museum seni"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "きのう",
+    "romaji": "",
+    "arti": "Kemaren"
   },
   {
     "id": "imj_4_12",
-    "num": 94,
+    "num": 110,
     "bab": 4,
     "babNum": 12,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "いま",
-    "romaji": "ima",
-    "arti": "sekarang"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "今日（きょう）",
+    "romaji": "",
+    "arti": "Hari Ini"
   },
   {
     "id": "imj_4_13",
-    "num": 95,
+    "num": 111,
     "bab": 4,
     "babNum": 13,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "～じ / ～ふん (ぷん)",
-    "romaji": "~ji / ~fun (pun)",
-    "arti": "jam ~ / ~ menit"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "銀行（ぎんこう）",
+    "romaji": "",
+    "arti": "Bank"
   },
   {
     "id": "imj_4_14",
-    "num": 96,
+    "num": 112,
     "bab": 4,
     "babNum": 14,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "はん",
-    "romaji": "han",
-    "arti": "setengah (30 menit)"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "金曜日（きんようび）",
+    "romaji": "",
+    "arti": "Jum'at"
   },
   {
     "id": "imj_4_15",
-    "num": 97,
+    "num": 113,
     "bab": 4,
     "babNum": 15,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "なんじ / なんぷん",
-    "romaji": "nanji / nanpun",
-    "arti": "jam berapa / berapa menit"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "けさ",
+    "romaji": "",
+    "arti": "Tadi Pagi"
   },
   {
     "id": "imj_4_16",
-    "num": 98,
+    "num": 114,
     "bab": 4,
     "babNum": 16,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "ごぜん / ごご",
-    "romaji": "gozen / gogo",
-    "arti": "pagi (AM) / siang-malam (PM)"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "月曜日（げつようび）",
+    "romaji": "",
+    "arti": "Senin"
   },
   {
     "id": "imj_4_17",
-    "num": 99,
+    "num": 115,
     "bab": 4,
     "babNum": 17,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "あさ / ひる / ばん (よる)",
-    "romaji": "asa / hiru / ban (yoru)",
-    "arti": "pagi / siang / malam"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "げんば",
+    "romaji": "",
+    "arti": "Lapangan"
   },
   {
     "id": "imj_4_18",
-    "num": 100,
+    "num": 116,
     "bab": 4,
     "babNum": 18,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "おととい / きのう",
-    "romaji": "ototoi / kinou",
-    "arti": "dua hari lalu / kemarin"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "今晩（こんばん）",
+    "romaji": "",
+    "arti": "Malam Ini"
   },
   {
     "id": "imj_4_19",
-    "num": 101,
+    "num": 117,
     "bab": 4,
     "babNum": 19,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "きょう / あした / あさって",
-    "romaji": "kyou / ashita / asatte",
-    "arti": "hari ini / besok / lusa"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "しごと",
+    "romaji": "",
+    "arti": "Pekerjaan"
   },
   {
     "id": "imj_4_20",
-    "num": 102,
+    "num": 118,
     "bab": 4,
     "babNum": 20,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "けさ / こんばん",
-    "romaji": "kesa / konban",
-    "arti": "tadi pagi / nanti malam"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "じゅぎょう",
+    "romaji": "",
+    "arti": "Pelajaran"
   },
   {
     "id": "imj_4_21",
-    "num": 103,
+    "num": 119,
     "bab": 4,
     "babNum": 21,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "やすみ / ひるやすみ",
-    "romaji": "yasumi / hiruyasumi",
-    "arti": "libur / istirahat siang"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "水曜日（すいようび）",
+    "romaji": "",
+    "arti": "Rabu"
   },
   {
     "id": "imj_4_22",
-    "num": 104,
+    "num": 120,
     "bab": 4,
     "babNum": 22,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "しけん / かいぎ",
-    "romaji": "shiken / kaigi",
-    "arti": "ujian / rapat"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "スーパー",
+    "romaji": "",
+    "arti": "Super Market"
   },
   {
     "id": "imj_4_23",
-    "num": 105,
+    "num": 121,
     "bab": 4,
     "babNum": 23,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "まいあさ / まいばん / まいにち",
-    "romaji": "maiasa / maiban / mainichi",
-    "arti": "setiap pagi / setiap malam / setiap hari"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "たいしかん",
+    "romaji": "",
+    "arti": "Kantor Kedutaan"
   },
   {
     "id": "imj_4_24",
-    "num": 106,
+    "num": 122,
     "bab": 4,
     "babNum": 24,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "げつ・か・すい・もく・きん・ど・にちようび",
-    "romaji": "getsu / ka / sui / moku / kin / do / nichiyoubi",
-    "arti": "Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "デパート",
+    "romaji": "",
+    "arti": "Departemen Store"
   },
   {
     "id": "imj_4_25",
-    "num": 107,
+    "num": 123,
     "bab": 4,
     "babNum": 25,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "～から / ～まで",
-    "romaji": "~kara / ~made",
-    "arti": "dari ~ / sampai ~"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "図書館（としょかん）",
+    "romaji": "",
+    "arti": "Perpustakaan"
   },
   {
     "id": "imj_4_26",
-    "num": 108,
+    "num": 124,
     "bab": 4,
     "babNum": 26,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "たいへんですね",
-    "romaji": "taihen desu ne",
-    "arti": "berat ya / melelahkan ya"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "土曜日（どようび）",
+    "romaji": "",
+    "arti": "Sabtu"
   },
   {
     "id": "imj_4_27",
-    "num": 109,
+    "num": 125,
     "bab": 4,
     "babNum": 27,
-    "babTitle": "Waktu, Hari & Aktivitas Harian",
-    "jp": "ばんごう / なんばん",
-    "romaji": "bangou / nanban",
-    "arti": "nomor / nomor berapa"
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "何時（なんじ）",
+    "romaji": "",
+    "arti": "Jam Berapa"
+  },
+  {
+    "id": "imj_4_28",
+    "num": 126,
+    "bab": 4,
+    "babNum": 28,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "何曜日（なんようび）",
+    "romaji": "",
+    "arti": "Hari Apa"
+  },
+  {
+    "id": "imj_4_29",
+    "num": 127,
+    "bab": 4,
+    "babNum": 29,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "日曜日（にちようび）",
+    "romaji": "",
+    "arti": "Minggu"
+  },
+  {
+    "id": "imj_4_30",
+    "num": 128,
+    "bab": 4,
+    "babNum": 30,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "ねます",
+    "romaji": "",
+    "arti": "Tidur"
+  },
+  {
+    "id": "imj_4_31",
+    "num": 129,
+    "bab": 4,
+    "babNum": 31,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "はたらきます",
+    "romaji": "",
+    "arti": "Bekerja"
+  },
+  {
+    "id": "imj_4_32",
+    "num": 130,
+    "bab": 4,
+    "babNum": 32,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "晩（ばん）",
+    "romaji": "",
+    "arti": "Malam"
+  },
+  {
+    "id": "imj_4_33",
+    "num": 131,
+    "bab": 4,
+    "babNum": 33,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "びょういん",
+    "romaji": "",
+    "arti": "Rumah Sakit"
+  },
+  {
+    "id": "imj_4_34",
+    "num": 132,
+    "bab": 4,
+    "babNum": 34,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "昼休（ひるやす）み",
+    "romaji": "",
+    "arti": "Istirahat Siang"
+  },
+  {
+    "id": "imj_4_35",
+    "num": 133,
+    "bab": 4,
+    "babNum": 35,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "べんきょうします",
+    "romaji": "",
+    "arti": "Belajar"
+  },
+  {
+    "id": "imj_4_36",
+    "num": 134,
+    "bab": 4,
+    "babNum": 36,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "毎朝（まいあさ）",
+    "romaji": "",
+    "arti": "Setiap Pagi"
+  },
+  {
+    "id": "imj_4_37",
+    "num": 135,
+    "bab": 4,
+    "babNum": 37,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "毎日（まいにち）",
+    "romaji": "",
+    "arti": "Setiap Hari"
+  },
+  {
+    "id": "imj_4_38",
+    "num": 136,
+    "bab": 4,
+    "babNum": 38,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "毎晩（まいばん）",
+    "romaji": "",
+    "arti": "Setiap Malam"
+  },
+  {
+    "id": "imj_4_39",
+    "num": 137,
+    "bab": 4,
+    "babNum": 39,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "～まで",
+    "romaji": "",
+    "arti": "～ sampai"
+  },
+  {
+    "id": "imj_4_40",
+    "num": 138,
+    "bab": 4,
+    "babNum": 40,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "木曜日（もくようび）",
+    "romaji": "",
+    "arti": "Kamis"
+  },
+  {
+    "id": "imj_4_41",
+    "num": 139,
+    "bab": 4,
+    "babNum": 41,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "休（やす）みます",
+    "romaji": "",
+    "arti": "Istirahat"
+  },
+  {
+    "id": "imj_4_42",
+    "num": 140,
+    "bab": 4,
+    "babNum": 42,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "ゆうびんきょく",
+    "romaji": "",
+    "arti": "Kantor Post"
+  },
+  {
+    "id": "imj_4_43",
+    "num": 141,
+    "bab": 4,
+    "babNum": 43,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "夜（よる）",
+    "romaji": "",
+    "arti": "Malam"
+  },
+  {
+    "id": "imj_4_44",
+    "num": 142,
+    "bab": 4,
+    "babNum": 44,
+    "babTitle": "Waktu, Hari & Aktivitas",
+    "jp": "レストラン",
+    "romaji": "",
+    "arti": "Restoran"
   },
   {
     "id": "imj_5_1",
-    "num": 110,
+    "num": 143,
     "bab": 5,
     "babNum": 1,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "いきます",
-    "romaji": "ikimasu",
-    "arti": "pergi"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "あるきます",
+    "romaji": "",
+    "arti": "Jalan Kaki"
   },
   {
     "id": "imj_5_2",
-    "num": 111,
+    "num": 144,
     "bab": 5,
     "babNum": 2,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "きます",
-    "romaji": "kimasu",
-    "arti": "datang"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "行（い）きます",
+    "romaji": "",
+    "arti": "Pergi"
   },
   {
     "id": "imj_5_3",
-    "num": 112,
+    "num": 145,
     "bab": 5,
     "babNum": 3,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "かえります",
-    "romaji": "kaerimasu",
-    "arti": "pulang"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "いつ",
+    "romaji": "",
+    "arti": "Kapan"
   },
   {
     "id": "imj_5_4",
-    "num": 113,
+    "num": 146,
     "bab": 5,
     "babNum": 4,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "がっこう",
-    "romaji": "gakkou",
-    "arti": "sekolah"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "うち",
+    "romaji": "",
+    "arti": "Rumah"
   },
   {
     "id": "imj_5_5",
-    "num": 114,
+    "num": 147,
     "bab": 5,
     "babNum": 5,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "スーパー",
-    "romaji": "suupaa",
-    "arti": "supermarket"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "えいがかん",
+    "romaji": "",
+    "arti": "Bioskop/Gedung Film"
   },
   {
     "id": "imj_5_6",
-    "num": 115,
+    "num": 148,
     "bab": 5,
     "babNum": 6,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "えき",
-    "romaji": "eki",
-    "arti": "stasiun"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "駅（えき）",
+    "romaji": "",
+    "arti": "Stasiun"
   },
   {
     "id": "imj_5_7",
-    "num": 116,
+    "num": 149,
     "bab": 5,
     "babNum": 7,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "ひこうき",
-    "romaji": "hikouki",
-    "arti": "pesawat terbang"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "オートバイ",
+    "romaji": "",
+    "arti": "Sepeda Motor"
   },
   {
     "id": "imj_5_8",
-    "num": 117,
+    "num": 150,
     "bab": 5,
     "babNum": 8,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "ふね",
-    "romaji": "fune",
-    "arti": "kapal laut"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "おととし",
+    "romaji": "",
+    "arti": "Dua Tahun Yang Lalu"
   },
   {
     "id": "imj_5_9",
-    "num": 118,
+    "num": 151,
     "bab": 5,
     "babNum": 9,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "でんしゃ",
-    "romaji": "densha",
-    "arti": "kereta listrik"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "かえります",
+    "romaji": "",
+    "arti": "Pulang"
   },
   {
     "id": "imj_5_10",
-    "num": 119,
+    "num": 152,
     "bab": 5,
     "babNum": 10,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "ちかてつ",
-    "romaji": "chikatetsu",
-    "arti": "kereta bawah tanah"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "かぞく",
+    "romaji": "",
+    "arti": "Keluarga"
   },
   {
     "id": "imj_5_11",
-    "num": 120,
+    "num": 153,
     "bab": 5,
     "babNum": 11,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "しんかんせん",
-    "romaji": "shinkansen",
-    "arti": "kereta peluru (Shinkansen)"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "学校（がっこう）",
+    "romaji": "",
+    "arti": "Sekolahan"
   },
   {
     "id": "imj_5_12",
-    "num": 121,
+    "num": 154,
     "bab": 5,
     "babNum": 12,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "バス / タクシー",
-    "romaji": "basu / takushii",
-    "arti": "bus / taksi"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "来（き）ます",
+    "romaji": "",
+    "arti": "Datang"
   },
   {
     "id": "imj_5_13",
-    "num": 122,
+    "num": 155,
     "bab": 5,
     "babNum": 13,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "じてんしゃ",
-    "romaji": "jitensha",
-    "arti": "sepeda"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "きょ年（ねん）",
+    "romaji": "",
+    "arti": "Tahun Kemaren"
   },
   {
     "id": "imj_5_14",
-    "num": 123,
+    "num": 156,
     "bab": 5,
     "babNum": 14,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "あるいて",
-    "romaji": "aruite",
-    "arti": "berjalan kaki"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "こい人（びと）",
+    "romaji": "",
+    "arti": "Pacar"
   },
   {
     "id": "imj_5_15",
-    "num": 124,
+    "num": 157,
     "bab": 5,
     "babNum": 15,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "ひと / ともだち",
-    "romaji": "hito / tomodachi",
-    "arti": "orang / teman"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "こうえん",
+    "romaji": "",
+    "arti": "Taman"
   },
   {
     "id": "imj_5_16",
-    "num": 125,
+    "num": 158,
     "bab": 5,
     "babNum": 16,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "かれ / かのじょ",
-    "romaji": "kare / kanojo",
-    "arti": "dia (laki-laki), pacar / dia (perempuan), pacar"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "こうはい",
+    "romaji": "",
+    "arti": "Junior"
   },
   {
     "id": "imj_5_17",
-    "num": 126,
+    "num": 159,
     "bab": 5,
     "babNum": 17,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "かぞく",
-    "romaji": "kazoku",
-    "arti": "keluarga"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "今年（ことし）",
+    "romaji": "",
+    "arti": "Tahun Ini"
   },
   {
     "id": "imj_5_18",
-    "num": 127,
+    "num": 160,
     "bab": 5,
     "babNum": 18,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "ひとりで",
-    "romaji": "hitoride",
-    "arti": "sendirian"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "先（せん）ぱい",
+    "romaji": "",
+    "arti": "Senior"
   },
   {
     "id": "imj_5_19",
-    "num": 128,
+    "num": 161,
     "bab": 5,
     "babNum": 19,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "せんしゅう / こんしゅう / らいしゅう",
-    "romaji": "senshuu / konshuu / raishuu",
-    "arti": "minggu lalu / minggu ini / minggu depan"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "じてん車（しゃ）",
+    "romaji": "",
+    "arti": "Sepeda"
   },
   {
     "id": "imj_5_20",
-    "num": 129,
+    "num": 162,
     "bab": 5,
     "babNum": 20,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "せんげつ / こんげつ / らいげつ",
-    "romaji": "sengetsu / kongetsu / raigetsu",
-    "arti": "bulan lalu / bulan ini / bulan depan"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "先月（せんげつ）",
+    "romaji": "",
+    "arti": "Bulan Kemaren"
   },
   {
     "id": "imj_5_21",
-    "num": 130,
+    "num": 163,
     "bab": 5,
     "babNum": 21,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "きょねん / ことし / らいねん",
-    "romaji": "kyonen / kotoshi / rainen",
-    "arti": "tahun lalu / tahun ini / tahun depan"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "先週（せんしゅう）",
+    "romaji": "",
+    "arti": "Minggu Kemaren"
   },
   {
     "id": "imj_5_22",
-    "num": 131,
+    "num": 164,
     "bab": 5,
     "babNum": 22,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "～ねん / ～がつ / ～にち",
-    "romaji": "~nen / ~gatsu / ~nichi",
-    "arti": "tahun ~ / bulan ~ / tanggal ~"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "タクシー",
+    "romaji": "",
+    "arti": "Taksi"
   },
   {
     "id": "imj_5_23",
-    "num": 132,
+    "num": 165,
     "bab": 5,
     "babNum": 23,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "いつ",
-    "romaji": "itsu",
-    "arti": "kapan"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "たん生日（じょうび）",
+    "romaji": "",
+    "arti": "Ulang Tahun"
   },
   {
     "id": "imj_5_24",
-    "num": 133,
+    "num": 166,
     "bab": 5,
     "babNum": 24,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "たんじょうび",
-    "romaji": "tanjoubi",
-    "arti": "hari ulang tahun"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "ちかてつ",
+    "romaji": "",
+    "arti": "Kereta Bawah Tanah"
   },
   {
     "id": "imj_5_25",
-    "num": 134,
+    "num": 167,
     "bab": 5,
     "babNum": 25,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "ふつう / きゅうこう / とっきゅう",
-    "romaji": "futsuu / kyuukou / tokkyuu",
-    "arti": "kereta biasa / ekspres / ekspres terbatas"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "テスト",
+    "romaji": "",
+    "arti": "Test"
   },
   {
     "id": "imj_5_26",
-    "num": 135,
+    "num": 168,
     "bab": 5,
     "babNum": 26,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "つぎの",
-    "romaji": "tsugi no",
-    "arti": "yang berikutnya"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "電車（でんしゃ）",
+    "romaji": "",
+    "arti": "Kereta Listrik"
   },
   {
     "id": "imj_5_27",
-    "num": 136,
+    "num": 169,
     "bab": 5,
     "babNum": 27,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "どういたしまして",
-    "romaji": "dou itashimashite",
-    "arti": "sama-sama"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "とこや",
+    "romaji": "",
+    "arti": "Tempat Potong Rambut"
   },
   {
     "id": "imj_5_28",
-    "num": 137,
+    "num": 170,
     "bab": 5,
     "babNum": 28,
-    "babTitle": "Perpindahan, Transportasi & Kalender",
-    "jp": "～ばんせん",
-    "romaji": "~bansen",
-    "arti": "peron nomor ~"
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "友（とも）だち",
+    "romaji": "",
+    "arti": "Teman"
+  },
+  {
+    "id": "imj_5_29",
+    "num": 171,
+    "bab": 5,
+    "babNum": 29,
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "何月（なんがつ）",
+    "romaji": "",
+    "arti": "Bulan Apa/ Bulan Berapa"
+  },
+  {
+    "id": "imj_5_30",
+    "num": 172,
+    "bab": 5,
+    "babNum": 30,
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "何日（なんにち）",
+    "romaji": "",
+    "arti": "Tanggal Berapa"
+  },
+  {
+    "id": "imj_5_31",
+    "num": 173,
+    "bab": 5,
+    "babNum": 31,
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "バリ",
+    "romaji": "",
+    "arti": "Bali"
+  },
+  {
+    "id": "imj_5_32",
+    "num": 174,
+    "bab": 5,
+    "babNum": 32,
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "パンや",
+    "romaji": "",
+    "arti": "Toko Roti"
+  },
+  {
+    "id": "imj_5_33",
+    "num": 175,
+    "bab": 5,
+    "babNum": 33,
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "ひこうき",
+    "romaji": "",
+    "arti": "Pesawat Terbang"
+  },
+  {
+    "id": "imj_5_34",
+    "num": 176,
+    "bab": 5,
+    "babNum": 34,
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "一人（ひとり）",
+    "romaji": "",
+    "arti": "Sendiri"
+  },
+  {
+    "id": "imj_5_35",
+    "num": 177,
+    "bab": 5,
+    "babNum": 35,
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "本（ほん）や",
+    "romaji": "",
+    "arti": "Toko Buku"
+  },
+  {
+    "id": "imj_5_36",
+    "num": 178,
+    "bab": 5,
+    "babNum": 36,
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "来月（らいげつ）",
+    "romaji": "",
+    "arti": "Bulan Depan"
+  },
+  {
+    "id": "imj_5_37",
+    "num": 179,
+    "bab": 5,
+    "babNum": 37,
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "来週（らいしゅう）",
+    "romaji": "",
+    "arti": "Minggu Depan"
+  },
+  {
+    "id": "imj_5_38",
+    "num": 180,
+    "bab": 5,
+    "babNum": 38,
+    "babTitle": "Perpindahan & Transportasi",
+    "jp": "来年（らいねん）",
+    "romaji": "",
+    "arti": "Tahun Depan"
   },
   {
     "id": "imj_6_1",
-    "num": 138,
+    "num": 181,
     "bab": 6,
     "babNum": 1,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "たべます",
-    "romaji": "tabemasu",
-    "arti": "makan"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "会（あ）います",
+    "romaji": "",
+    "arti": "Bertemu"
   },
   {
     "id": "imj_6_2",
-    "num": 139,
+    "num": 182,
     "bab": 6,
     "babNum": 2,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "のみます",
-    "romaji": "nomimasu",
-    "arti": "minum"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "アイスクリーム",
+    "romaji": "",
+    "arti": "Ice Cream"
   },
   {
     "id": "imj_6_3",
-    "num": 140,
+    "num": 183,
     "bab": 6,
     "babNum": 3,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "すいます",
-    "romaji": "suimasu",
-    "arti": "menghisap (rokok)"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "いっしょに",
+    "romaji": "",
+    "arti": "Bersama"
   },
   {
     "id": "imj_6_4",
-    "num": 141,
+    "num": 184,
     "bab": 6,
     "babNum": 4,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "みます",
-    "romaji": "mimasu",
-    "arti": "melihat, menonton"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "えいが",
+    "romaji": "",
+    "arti": "Film"
   },
   {
     "id": "imj_6_5",
-    "num": 142,
+    "num": 185,
     "bab": 6,
     "babNum": 5,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "ききます",
-    "romaji": "kikimasu",
-    "arti": "mendengar"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "おさけ",
+    "romaji": "",
+    "arti": "Sake(minuman khas Jepang)"
   },
   {
     "id": "imj_6_6",
-    "num": 143,
+    "num": 186,
     "bab": 6,
     "babNum": 6,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "よみます",
-    "romaji": "yomimasu",
-    "arti": "membaca"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "おちゃ",
+    "romaji": "",
+    "arti": "Teh(Jepang)"
   },
   {
     "id": "imj_6_7",
-    "num": 144,
+    "num": 187,
     "bab": 6,
     "babNum": 7,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "かきます",
-    "romaji": "kakimasu",
-    "arti": "menulis, menggambar"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "買（か）います",
+    "romaji": "",
+    "arti": "Membeli"
   },
   {
     "id": "imj_6_8",
-    "num": 145,
+    "num": 188,
     "bab": 6,
     "babNum": 8,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "かいます",
-    "romaji": "kaimasu",
-    "arti": "membeli"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "書（か）きます",
+    "romaji": "",
+    "arti": "Menulis"
   },
   {
     "id": "imj_6_9",
-    "num": 146,
+    "num": 189,
     "bab": 6,
     "babNum": 9,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "とります (しゃしんを)",
-    "romaji": "torimasu (shashin o)",
-    "arti": "mengambil (foto)"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "聞（き）きます",
+    "romaji": "",
+    "arti": "Mendengarkan/Bertanya"
   },
   {
     "id": "imj_6_10",
-    "num": 147,
+    "num": 190,
     "bab": 6,
     "babNum": 10,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "します",
-    "romaji": "shimasu",
-    "arti": "melakukan"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "きつえんしつ",
+    "romaji": "",
+    "arti": "Ruang/Tempat Merokok"
   },
   {
     "id": "imj_6_11",
-    "num": 148,
+    "num": 191,
     "bab": 6,
     "babNum": 11,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "あいます (ともだちに)",
-    "romaji": "aimasu (tomodachi ni)",
-    "arti": "bertemu (teman)"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "ぎゅうにゅう",
+    "romaji": "",
+    "arti": "Susu(Sapi)"
   },
   {
     "id": "imj_6_12",
-    "num": 149,
+    "num": 192,
     "bab": 6,
     "babNum": 12,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "ごはん / あさごはん / ひるごはん / ばんごはん",
-    "romaji": "gohan / asagohan / hirugohan / bangohan",
-    "arti": "nasi / sarapan / makan siang / makan malam"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "くだもの",
+    "romaji": "",
+    "arti": "Buah-buahan"
   },
   {
     "id": "imj_6_13",
-    "num": 150,
+    "num": 193,
     "bab": 6,
     "babNum": 13,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "パン / たまご / にく / さかな",
-    "romaji": "pan / tamago / niku / sakana",
-    "arti": "roti / telur / daging / ikan"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "くつ",
+    "romaji": "",
+    "arti": "Sepatu"
   },
   {
     "id": "imj_6_14",
-    "num": 151,
+    "num": 194,
     "bab": 6,
     "babNum": 14,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "やさい / くだもの",
-    "romaji": "yasai / kudamono",
-    "arti": "sayuran / buah-buahan"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "こうちゃ",
+    "romaji": "",
+    "arti": "Teh(Jepang)"
   },
   {
     "id": "imj_6_15",
-    "num": 152,
+    "num": 195,
     "bab": 6,
     "babNum": 15,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "みず / おちゃ / こうちゃ / ぎゅうにゅう",
-    "romaji": "mizu / ocha / koucha / gyuunyuu",
-    "arti": "air / teh hijau / teh hitam / susu sapi"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "コーヒー",
+    "romaji": "",
+    "arti": "Kopi"
   },
   {
     "id": "imj_6_16",
-    "num": 153,
+    "num": 196,
     "bab": 6,
     "babNum": 16,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "ジュース / ビール / おさけ",
-    "romaji": "juusu / biiru / osake",
-    "arti": "jus / bir / minuman beralkohol"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "午後（ごご）",
+    "romaji": "",
+    "arti": "Waktu setelah jam 12 siang"
   },
   {
     "id": "imj_6_17",
-    "num": 154,
+    "num": 197,
     "bab": 6,
     "babNum": 17,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "えいが / てがみ / レポート",
-    "romaji": "eiga / tegami / repooto",
-    "arti": "film / surat / laporan"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "魚（さかな）",
+    "romaji": "",
+    "arti": "Ikan"
   },
   {
     "id": "imj_6_18",
-    "num": 155,
+    "num": 198,
     "bab": 6,
     "babNum": 18,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "みせ / にわ",
-    "romaji": "mise / niwa",
-    "arti": "toko / halaman, taman"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "サッカー",
+    "romaji": "",
+    "arti": "sepak bola"
   },
   {
     "id": "imj_6_19",
-    "num": 156,
+    "num": 199,
     "bab": 6,
     "babNum": 19,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "しゅくだい",
-    "romaji": "shukudai",
-    "arti": "pekerjaan rumah (PR)"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "します",
+    "romaji": "",
+    "arti": "Melakukan"
   },
   {
     "id": "imj_6_20",
-    "num": 157,
+    "num": 200,
     "bab": 6,
     "babNum": 20,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "いっしょに",
-    "romaji": "issho ni",
-    "arti": "bersama-sama"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "しゃしん",
+    "romaji": "",
+    "arti": "Foto"
   },
   {
     "id": "imj_6_21",
-    "num": 158,
+    "num": 201,
     "bab": 6,
     "babNum": 21,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "ちょっと",
-    "romaji": "chotto",
-    "arti": "sebentar, sedikit"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "シャツ",
+    "romaji": "",
+    "arti": "Baju/Kemeja"
   },
   {
     "id": "imj_6_22",
-    "num": 159,
+    "num": 202,
     "bab": 6,
     "babNum": 22,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
-    "jp": "いつも / ときどき",
-    "romaji": "itsumo / tokidoki",
-    "arti": "selalu / kadang-kadang"
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "ジュース",
+    "romaji": "",
+    "arti": "Juice"
   },
   {
     "id": "imj_6_23",
-    "num": 160,
+    "num": 203,
     "bab": 6,
     "babNum": 23,
-    "babTitle": "Makanan, Minuman & Aktivitas Objek",
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "しゅくだい",
+    "romaji": "",
+    "arti": "Pekerjaan Rumah"
+  },
+  {
+    "id": "imj_6_24",
+    "num": 204,
+    "bab": 6,
+    "babNum": 24,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "すいます",
+    "romaji": "",
+    "arti": "Menghisap/Merokok"
+  },
+  {
+    "id": "imj_6_25",
+    "num": 205,
+    "bab": 6,
+    "babNum": 25,
+    "babTitle": "Makanan & Kegiatan",
     "jp": "それから",
-    "romaji": "sorekara",
-    "arti": "setelah itu, kemudian"
+    "romaji": "",
+    "arti": "Selanjutnya/dan"
+  },
+  {
+    "id": "imj_6_26",
+    "num": 206,
+    "bab": 6,
+    "babNum": 26,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "食（た）べます",
+    "romaji": "",
+    "arti": "Makan"
+  },
+  {
+    "id": "imj_6_27",
+    "num": 207,
+    "bab": 6,
+    "babNum": 27,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "たまご",
+    "romaji": "",
+    "arti": "Telor"
+  },
+  {
+    "id": "imj_6_28",
+    "num": 208,
+    "bab": 6,
+    "babNum": 28,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "チョコレート",
+    "romaji": "",
+    "arti": "Cokelat"
+  },
+  {
+    "id": "imj_6_29",
+    "num": 209,
+    "bab": 6,
+    "babNum": 29,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "テニス",
+    "romaji": "",
+    "arti": "Tenis Lapangan"
+  },
+  {
+    "id": "imj_6_30",
+    "num": 210,
+    "bab": 6,
+    "babNum": 30,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "とります",
+    "romaji": "",
+    "arti": "Mengambil"
+  },
+  {
+    "id": "imj_6_31",
+    "num": 211,
+    "bab": 6,
+    "babNum": 31,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "にく",
+    "romaji": "",
+    "arti": "Daging"
+  },
+  {
+    "id": "imj_6_32",
+    "num": 212,
+    "bab": 6,
+    "babNum": 32,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "にわ",
+    "romaji": "",
+    "arti": "Halaman"
+  },
+  {
+    "id": "imj_6_33",
+    "num": 213,
+    "bab": 6,
+    "babNum": 33,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "飲（の）みます",
+    "romaji": "",
+    "arti": "Minum"
+  },
+  {
+    "id": "imj_6_34",
+    "num": 214,
+    "bab": 6,
+    "babNum": 34,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "パーティー",
+    "romaji": "",
+    "arti": "Pesta"
+  },
+  {
+    "id": "imj_6_35",
+    "num": 215,
+    "bab": 6,
+    "babNum": 35,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "バドミントン",
+    "romaji": "",
+    "arti": "Bulu Tangkis"
+  },
+  {
+    "id": "imj_6_36",
+    "num": 216,
+    "bab": 6,
+    "babNum": 36,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "ビール",
+    "romaji": "",
+    "arti": "Bir"
+  },
+  {
+    "id": "imj_6_37",
+    "num": 217,
+    "bab": 6,
+    "babNum": 37,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "見（み）ます",
+    "romaji": "",
+    "arti": "Melihat"
+  },
+  {
+    "id": "imj_6_38",
+    "num": 218,
+    "bab": 6,
+    "babNum": 38,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "水（みず）",
+    "romaji": "",
+    "arti": "Air"
+  },
+  {
+    "id": "imj_6_39",
+    "num": 219,
+    "bab": 6,
+    "babNum": 39,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "やさい",
+    "romaji": "",
+    "arti": "Sayuran"
+  },
+  {
+    "id": "imj_6_40",
+    "num": 220,
+    "bab": 6,
+    "babNum": 40,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "読（よ）みます",
+    "romaji": "",
+    "arti": "Membaca"
+  },
+  {
+    "id": "imj_6_41",
+    "num": 221,
+    "bab": 6,
+    "babNum": 41,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "りょうり",
+    "romaji": "",
+    "arti": "Masakan"
+  },
+  {
+    "id": "imj_6_42",
+    "num": 222,
+    "bab": 6,
+    "babNum": 42,
+    "babTitle": "Makanan & Kegiatan",
+    "jp": "ロビー",
+    "romaji": "",
+    "arti": "Ruang Tunggu /Lobi"
   },
   {
     "id": "imj_7_1",
-    "num": 161,
+    "num": 223,
     "bab": 7,
     "babNum": 1,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "きります",
-    "romaji": "kirimasu",
-    "arti": "memotong"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "あげます",
+    "romaji": "",
+    "arti": "Memberi"
   },
   {
     "id": "imj_7_2",
-    "num": 162,
+    "num": 224,
     "bab": 7,
     "babNum": 2,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "おくります",
-    "romaji": "okurimasu",
-    "arti": "mengirim"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "あに",
+    "romaji": "",
+    "arti": "Kakak Laki-laki"
   },
   {
     "id": "imj_7_3",
-    "num": 163,
+    "num": 225,
     "bab": 7,
     "babNum": 3,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "あげます",
-    "romaji": "agemasu",
-    "arti": "memberi"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "いたい",
+    "romaji": "",
+    "arti": "Sakit"
   },
   {
     "id": "imj_7_4",
-    "num": 164,
+    "num": 226,
     "bab": 7,
     "babNum": 4,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "もらいます",
-    "romaji": "moraimasu",
-    "arti": "menerima"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "いもうと",
+    "romaji": "",
+    "arti": "Adik Perempuan"
   },
   {
     "id": "imj_7_5",
-    "num": 165,
+    "num": 227,
     "bab": 7,
     "babNum": 5,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "かします",
-    "romaji": "kashimasu",
-    "arti": "meminjamkan"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "うで時計（どけい）",
+    "romaji": "",
+    "arti": "Jam Tangan"
   },
   {
     "id": "imj_7_6",
-    "num": 166,
+    "num": 228,
     "bab": 7,
     "babNum": 6,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "かります",
-    "romaji": "karimasu",
-    "arti": "meminjam"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "お母（かあ）さん",
+    "romaji": "",
+    "arti": "Ibu(Orang Lain)"
   },
   {
     "id": "imj_7_7",
-    "num": 167,
+    "num": 229,
     "bab": 7,
     "babNum": 7,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "おしえます",
-    "romaji": "oshiemasu",
-    "arti": "mengajar, memberitahu"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "お金（かね）",
+    "romaji": "",
+    "arti": "Uang"
   },
   {
     "id": "imj_7_8",
-    "num": 168,
+    "num": 230,
     "bab": 7,
     "babNum": 8,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "ならいます",
-    "romaji": "naraimasu",
-    "arti": "belajar (dari seseorang)"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "おしえます",
+    "romaji": "",
+    "arti": "Memberitahu"
   },
   {
     "id": "imj_7_9",
-    "num": 169,
+    "num": 231,
     "bab": 7,
     "babNum": 9,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "かけます (でんわを)",
-    "romaji": "kakemasu (denwa o)",
-    "arti": "menelepon"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "おだいじに",
+    "romaji": "",
+    "arti": "Cepat sembuh"
   },
   {
     "id": "imj_7_10",
-    "num": 170,
+    "num": 232,
     "bab": 7,
     "babNum": 10,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "て / はし / スプーン / ナイフ / フォーク",
-    "romaji": "te / hashi / supuun / naifu / fooku",
-    "arti": "tangan / sumpit / sendok / pisau / garpu"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "お父（とう）さん",
+    "romaji": "",
+    "arti": "Ayah(Orang Lain)"
   },
   {
     "id": "imj_7_11",
-    "num": 171,
+    "num": 233,
     "bab": 7,
     "babNum": 11,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "はさみ / パソコン / ケータイ",
-    "romaji": "hasami / pasokon / keetai",
-    "arti": "gunting / komputer pribadi / ponsel"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "おとうと",
+    "romaji": "",
+    "arti": "Adik Laki-laki"
   },
   {
     "id": "imj_7_12",
-    "num": 172,
+    "num": 234,
     "bab": 7,
     "babNum": 12,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "メール / かみ / はな / シャツ",
-    "romaji": "meeru / kami / hana / shatsu",
-    "arti": "email / kertas / bunga / kemeja"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "おなか",
+    "romaji": "",
+    "arti": "Perut"
   },
   {
     "id": "imj_7_13",
-    "num": 173,
+    "num": 235,
     "bab": 7,
     "babNum": 13,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "プレゼント / にもつ / おかね",
-    "romaji": "purezento / nimotsu / okane",
-    "arti": "hadiah / barang bawaan / uang"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "おにいさん",
+    "romaji": "",
+    "arti": "Kakak Laki-laki(Orang Lain)"
   },
   {
     "id": "imj_7_14",
-    "num": 174,
+    "num": 236,
     "bab": 7,
     "babNum": 14,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "きっぷ",
-    "romaji": "kippu",
-    "arti": "karcis, tiket"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "おみやげ",
+    "romaji": "",
+    "arti": "Oleh-oleh"
   },
   {
     "id": "imj_7_15",
-    "num": 175,
+    "num": 237,
     "bab": 7,
     "babNum": 15,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "ちち / はは / おとうさん / おかあさん",
-    "romaji": "chichi / haha / otousan / okaasan",
-    "arti": "ayah (sendiri) / ibu (sendiri) / ayah (orang lain) / ibu (orang lain)"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "おめでとう",
+    "romaji": "",
+    "arti": "Selamat"
   },
   {
     "id": "imj_7_16",
-    "num": 176,
+    "num": 238,
     "bab": 7,
     "babNum": 16,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "もう / まだ",
-    "romaji": "mou / mada",
-    "arti": "sudah / belum"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "おもしろい",
+    "romaji": "",
+    "arti": "Menarik(Lucu)"
   },
   {
     "id": "imj_7_17",
-    "num": 177,
+    "num": 239,
     "bab": 7,
     "babNum": 17,
-    "babTitle": "Alat, Memberi & Menerima",
-    "jp": "これから",
-    "romaji": "korekara",
-    "arti": "mulai sekarang"
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "おんがく",
+    "romaji": "",
+    "arti": "Musik"
+  },
+  {
+    "id": "imj_7_18",
+    "num": 240,
+    "bab": 7,
+    "babNum": 18,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "かします",
+    "romaji": "",
+    "arti": "Memimjamkan"
+  },
+  {
+    "id": "imj_7_19",
+    "num": 241,
+    "bab": 7,
+    "babNum": 19,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "からだ",
+    "romaji": "",
+    "arti": "Badan"
+  },
+  {
+    "id": "imj_7_20",
+    "num": 242,
+    "bab": 7,
+    "babNum": 20,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "かります",
+    "romaji": "",
+    "arti": "Meminjam"
+  },
+  {
+    "id": "imj_7_21",
+    "num": 243,
+    "bab": 7,
+    "babNum": 21,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "きょうか書（しょ）",
+    "romaji": "",
+    "arti": "Buku Panduan(Pelajaran)"
+  },
+  {
+    "id": "imj_7_22",
+    "num": 244,
+    "bab": 7,
+    "babNum": 22,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "きります",
+    "romaji": "",
+    "arti": "Memotong"
+  },
+  {
+    "id": "imj_7_23",
+    "num": 245,
+    "bab": 7,
+    "babNum": 23,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "気（き）をつけます",
+    "romaji": "",
+    "arti": "Hati-hati"
+  },
+  {
+    "id": "imj_7_24",
+    "num": 246,
+    "bab": 7,
+    "babNum": 24,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "けしゴム",
+    "romaji": "",
+    "arti": "Karet Penghapus"
+  },
+  {
+    "id": "imj_7_25",
+    "num": 247,
+    "bab": 7,
+    "babNum": 25,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "げん気（き）",
+    "romaji": "",
+    "arti": "Sehat"
+  },
+  {
+    "id": "imj_7_26",
+    "num": 248,
+    "bab": 7,
+    "babNum": 26,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "さくぶん",
+    "romaji": "",
+    "arti": "Karangan"
+  },
+  {
+    "id": "imj_7_27",
+    "num": 249,
+    "bab": 7,
+    "babNum": 27,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "さようなら",
+    "romaji": "",
+    "arti": "Selamat Jalan"
+  },
+  {
+    "id": "imj_7_28",
+    "num": 250,
+    "bab": 7,
+    "babNum": 28,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "しゅうりします",
+    "romaji": "",
+    "arti": "Memperbaiki"
+  },
+  {
+    "id": "imj_7_29",
+    "num": 251,
+    "bab": 7,
+    "babNum": 29,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "スカート",
+    "romaji": "",
+    "arti": "Rok"
+  },
+  {
+    "id": "imj_7_30",
+    "num": 252,
+    "bab": 7,
+    "babNum": 30,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "すき",
+    "romaji": "",
+    "arti": "Suka"
+  },
+  {
+    "id": "imj_7_31",
+    "num": 253,
+    "bab": 7,
+    "babNum": 31,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "すぐ",
+    "romaji": "",
+    "arti": "Segera"
+  },
+  {
+    "id": "imj_7_32",
+    "num": 254,
+    "bab": 7,
+    "babNum": 32,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "スパナ",
+    "romaji": "",
+    "arti": "Kunci Pas"
+  },
+  {
+    "id": "imj_7_33",
+    "num": 255,
+    "bab": 7,
+    "babNum": 33,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "スプーン",
+    "romaji": "",
+    "arti": "Sendok"
+  },
+  {
+    "id": "imj_7_34",
+    "num": 256,
+    "bab": 7,
+    "babNum": 34,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "ズボン",
+    "romaji": "",
+    "arti": "Celana"
+  },
+  {
+    "id": "imj_7_35",
+    "num": 257,
+    "bab": 7,
+    "babNum": 35,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "ぜんぶ",
+    "romaji": "",
+    "arti": "Semua"
+  },
+  {
+    "id": "imj_7_36",
+    "num": 258,
+    "bab": 7,
+    "babNum": 36,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "だいじょうぶ",
+    "romaji": "",
+    "arti": "Tidak Apa-apa"
+  },
+  {
+    "id": "imj_7_37",
+    "num": 259,
+    "bab": 7,
+    "babNum": 37,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "たいへん",
+    "romaji": "",
+    "arti": "Sangat/Berat"
+  },
+  {
+    "id": "imj_7_38",
+    "num": 260,
+    "bab": 7,
+    "babNum": 38,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "父（ちち）",
+    "romaji": "",
+    "arti": "Ayah"
+  },
+  {
+    "id": "imj_7_39",
+    "num": 261,
+    "bab": 7,
+    "babNum": 39,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "手（て）",
+    "romaji": "",
+    "arti": "Tangan"
+  },
+  {
+    "id": "imj_7_40",
+    "num": 262,
+    "bab": 7,
+    "babNum": 40,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "テープ",
+    "romaji": "",
+    "arti": "Kaset(Pita Perekam)"
+  },
+  {
+    "id": "imj_7_41",
+    "num": 263,
+    "bab": 7,
+    "babNum": 41,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "でも",
+    "romaji": "",
+    "arti": "Tetapi"
+  },
+  {
+    "id": "imj_7_42",
+    "num": 264,
+    "bab": 7,
+    "babNum": 42,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "どうしましたか",
+    "romaji": "",
+    "arti": "Bagaimana"
+  },
+  {
+    "id": "imj_7_43",
+    "num": 265,
+    "bab": 7,
+    "babNum": 43,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "どうぞ",
+    "romaji": "",
+    "arti": "Silahkan"
+  },
+  {
+    "id": "imj_7_44",
+    "num": 266,
+    "bab": 7,
+    "babNum": 44,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "ドライバー",
+    "romaji": "",
+    "arti": "Obeng"
+  },
+  {
+    "id": "imj_7_45",
+    "num": 267,
+    "bab": 7,
+    "babNum": 45,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "ナイフ",
+    "romaji": "",
+    "arti": "Pisau"
+  },
+  {
+    "id": "imj_7_46",
+    "num": 268,
+    "bab": 7,
+    "babNum": 46,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "ならいます",
+    "romaji": "",
+    "arti": "Belajar"
+  },
+  {
+    "id": "imj_7_47",
+    "num": 269,
+    "bab": 7,
+    "babNum": 47,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "ネクタイ",
+    "romaji": "",
+    "arti": "Dasi"
+  },
+  {
+    "id": "imj_7_48",
+    "num": 270,
+    "bab": 7,
+    "babNum": 48,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "はし",
+    "romaji": "",
+    "arti": "Sumpit"
+  },
+  {
+    "id": "imj_7_49",
+    "num": 271,
+    "bab": 7,
+    "babNum": 49,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "花（はな）",
+    "romaji": "",
+    "arti": "Bunga"
+  },
+  {
+    "id": "imj_7_50",
+    "num": 272,
+    "bab": 7,
+    "babNum": 50,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "母（はは）",
+    "romaji": "",
+    "arti": "Ibu"
+  },
+  {
+    "id": "imj_7_51",
+    "num": 273,
+    "bab": 7,
+    "babNum": 51,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "フォーク",
+    "romaji": "",
+    "arti": "Garpu"
+  },
+  {
+    "id": "imj_7_52",
+    "num": 274,
+    "bab": 7,
+    "babNum": 52,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "プレゼント",
+    "romaji": "",
+    "arti": "Hadiah"
+  },
+  {
+    "id": "imj_7_53",
+    "num": 275,
+    "bab": 7,
+    "babNum": 53,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "ペンチ",
+    "romaji": "",
+    "arti": "Tang"
+  },
+  {
+    "id": "imj_7_54",
+    "num": 276,
+    "bab": 7,
+    "babNum": 54,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "また",
+    "romaji": "",
+    "arti": "Sampai Jumpa"
+  },
+  {
+    "id": "imj_7_55",
+    "num": 277,
+    "bab": 7,
+    "babNum": 55,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "まだ",
+    "romaji": "",
+    "arti": "Masih/Belum"
+  },
+  {
+    "id": "imj_7_56",
+    "num": 278,
+    "bab": 7,
+    "babNum": 56,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "もう",
+    "romaji": "",
+    "arti": "Sudah"
+  },
+  {
+    "id": "imj_7_57",
+    "num": 279,
+    "bab": 7,
+    "babNum": 57,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "もらいます",
+    "romaji": "",
+    "arti": "Menerima"
+  },
+  {
+    "id": "imj_7_58",
+    "num": 280,
+    "bab": 7,
+    "babNum": 58,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "りんご",
+    "romaji": "",
+    "arti": "Apel"
+  },
+  {
+    "id": "imj_7_59",
+    "num": 281,
+    "bab": 7,
+    "babNum": 59,
+    "babTitle": "Memberi, Menerima & Alat",
+    "jp": "レポート",
+    "romaji": "",
+    "arti": "Laporan"
   },
   {
     "id": "imj_8_1",
-    "num": 178,
+    "num": 282,
     "bab": 8,
     "babNum": 1,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "ハンサム (な)",
-    "romaji": "hansamu (na)",
-    "arti": "tampan"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "青（あお）い",
+    "romaji": "",
+    "arti": "Biru"
   },
   {
     "id": "imj_8_2",
-    "num": 179,
+    "num": 283,
     "bab": 8,
     "babNum": 2,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "きれい (な)",
-    "romaji": "kirei (na)",
-    "arti": "cantik, bersih"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "赤（あか）い",
+    "romaji": "",
+    "arti": "Merah"
   },
   {
     "id": "imj_8_3",
-    "num": 180,
+    "num": 284,
     "bab": 8,
     "babNum": 3,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "しずか (な) / にぎやか (な)",
-    "romaji": "shizuka (na) / nigiyaka (na)",
-    "arti": "tenang, sepi / ramai"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "新（あたら）しい",
+    "romaji": "",
+    "arti": "Baru"
   },
   {
     "id": "imj_8_4",
-    "num": 181,
+    "num": 285,
     "bab": 8,
     "babNum": 4,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "ゆうめい (な) / しんせつ (な)",
-    "romaji": "yuumei (na) / shinsetsu (na)",
-    "arti": "terkenal / ramah, baik hati"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "あつい",
+    "romaji": "",
+    "arti": "Panas"
   },
   {
     "id": "imj_8_5",
-    "num": 182,
+    "num": 286,
     "bab": 8,
     "babNum": 5,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "げんき (な) / ひま (な)",
-    "romaji": "genki (na) / hima (na)",
-    "arti": "sehat, bersemangat / senggang"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "いい・よい",
+    "romaji": "",
+    "arti": "Baik"
   },
   {
     "id": "imj_8_6",
-    "num": 183,
+    "num": 287,
     "bab": 8,
     "babNum": 6,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "べんり (な) / すてき (な)",
-    "romaji": "benri (na) / suteki (na)",
-    "arti": "praktis / bagus sekali"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "いそがしい",
+    "romaji": "",
+    "arti": "Sibuk"
   },
   {
     "id": "imj_8_7",
-    "num": 184,
+    "num": 288,
     "bab": 8,
     "babNum": 7,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "おおきい / ちいさい",
-    "romaji": "ookii / chiisai",
-    "arti": "besar / kecil"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "おいしい",
+    "romaji": "",
+    "arti": "Enak"
   },
   {
     "id": "imj_8_8",
-    "num": 185,
+    "num": 289,
     "bab": 8,
     "babNum": 8,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "あたらしい / ふるい",
-    "romaji": "atarashii / furui",
-    "arti": "baru / lama, tua (benda)"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "多（おお）い",
+    "romaji": "",
+    "arti": "Banyak"
   },
   {
     "id": "imj_8_9",
-    "num": 186,
+    "num": 290,
     "bab": 8,
     "babNum": 9,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "いい (よい) / わるい",
-    "romaji": "ii (yoi) / warui",
-    "arti": "bagus / buruk"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "大（おお）きい",
+    "romaji": "",
+    "arti": "Besar"
   },
   {
     "id": "imj_8_10",
-    "num": 187,
+    "num": 291,
     "bab": 8,
     "babNum": 10,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "あつい / さむい / つめたい",
-    "romaji": "atsui / samui / tsumetai",
-    "arti": "panas / dingin (cuaca) / dingin (benda)"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "おてら",
+    "romaji": "",
+    "arti": "Kuil"
   },
   {
     "id": "imj_8_11",
-    "num": 188,
+    "num": 292,
     "bab": 8,
     "babNum": 11,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "むずかしい / やさしい",
-    "romaji": "muzukashii / yasashii",
-    "arti": "sulit / mudah"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "かさ",
+    "romaji": "",
+    "arti": "Payung"
   },
   {
     "id": "imj_8_12",
-    "num": 189,
+    "num": 293,
     "bab": 8,
     "babNum": 12,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "たかい / やすい / ひくい",
-    "romaji": "takai / yasui / hikui",
-    "arti": "mahal, tinggi / murah / rendah"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "かべ",
+    "romaji": "",
+    "arti": "Dinding"
   },
   {
     "id": "imj_8_13",
-    "num": 190,
+    "num": 294,
     "bab": 8,
     "babNum": 13,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "おもしろい / おいしい / いそがしい",
-    "romaji": "omoshiroi / oishii / isogashii",
-    "arti": "menarik / enak / sibuk"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "かわいい",
+    "romaji": "",
+    "arti": "Cantik/lucu"
   },
   {
     "id": "imj_8_14",
-    "num": 191,
+    "num": 295,
     "bab": 8,
     "babNum": 14,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "たのしい",
-    "romaji": "tanoshii",
-    "arti": "menyenangkan"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "気（き）もちがいい",
+    "romaji": "",
+    "arti": "Perasaannya Baik"
   },
   {
     "id": "imj_8_15",
-    "num": 192,
+    "num": 296,
     "bab": 8,
     "babNum": 15,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "しろい / くろい / あかい / あおい",
-    "romaji": "shiroi / kuroi / akai / aoi",
-    "arti": "putih / hitam / merah / biru"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "きびしい",
+    "romaji": "",
+    "arti": "Keras(Peraturan,Pekerjaan)"
   },
   {
     "id": "imj_8_16",
-    "num": 193,
+    "num": 297,
     "bab": 8,
     "babNum": 16,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "さくら / やま / まち",
-    "romaji": "sakura / yama / machi",
-    "arti": "bunga sakura / gunung / kota"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "きれい",
+    "romaji": "",
+    "arti": "Cantik,Bersih"
   },
   {
     "id": "imj_8_17",
-    "num": 194,
+    "num": 298,
     "bab": 8,
     "babNum": 17,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "たべもの / ところ / りょう",
-    "romaji": "tabemono / tokoro / ryou",
-    "arti": "makanan / tempat / asrama"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "空気（くうき）",
+    "romaji": "",
+    "arti": "Udara"
   },
   {
     "id": "imj_8_18",
-    "num": 195,
+    "num": 299,
     "bab": 8,
     "babNum": 18,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "せいかつ / おしごと",
-    "romaji": "seikatsu / oshigoto",
-    "arti": "kehidupan / pekerjaan"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "黒（くろ）い",
+    "romaji": "",
+    "arti": "Hitam"
   },
   {
     "id": "imj_8_19",
-    "num": 196,
+    "num": 300,
     "bab": 8,
     "babNum": 19,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "どう / どんな～",
-    "romaji": "dou / donna~",
-    "arti": "bagaimana / ~ yang bagaimana"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "けんせつ",
+    "romaji": "",
+    "arti": "Bangunan"
   },
   {
     "id": "imj_8_20",
-    "num": 197,
+    "num": 301,
     "bab": 8,
     "babNum": 20,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "とても / あまり",
-    "romaji": "totemo / amari",
-    "arti": "sangat / tidak begitu (diikuti negatif)"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "さびしい",
+    "romaji": "",
+    "arti": "Sepi"
   },
   {
     "id": "imj_8_21",
-    "num": 198,
+    "num": 302,
     "bab": 8,
     "babNum": 21,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "そして / ～が、～",
-    "romaji": "soshite / ~ga, ~",
-    "arti": "dan, kemudian / ~, tetapi ~"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "さむい",
+    "romaji": "",
+    "arti": "Dingin"
   },
   {
     "id": "imj_8_22",
-    "num": 199,
+    "num": 303,
     "bab": 8,
     "babNum": 22,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "おおい",
-    "romaji": "ooi",
-    "arti": "banyak"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "しずか",
+    "romaji": "",
+    "arti": "Sunyi"
   },
   {
     "id": "imj_8_23",
-    "num": 200,
+    "num": 304,
     "bab": 8,
     "babNum": 23,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "おてら",
-    "romaji": "otera",
-    "arti": "kuil"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "じゅうたい",
+    "romaji": "",
+    "arti": "Macet"
   },
   {
     "id": "imj_8_24",
-    "num": 201,
+    "num": 305,
     "bab": 8,
     "babNum": 24,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "かさ",
-    "romaji": "kasa",
-    "arti": "payung"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "白（しろ）い",
+    "romaji": "",
+    "arti": "Putih"
   },
   {
     "id": "imj_8_25",
-    "num": 202,
+    "num": 306,
     "bab": 8,
     "babNum": 25,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "かべ",
-    "romaji": "kabe",
-    "arti": "dinding"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "しんせつ",
+    "romaji": "",
+    "arti": "Ramah/Baik Hati"
   },
   {
     "id": "imj_8_26",
-    "num": 203,
+    "num": 307,
     "bab": 8,
     "babNum": 26,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "かわいい",
-    "romaji": "kawaii",
-    "arti": "cantik, lucu"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "すずしい",
+    "romaji": "",
+    "arti": "Sejuk"
   },
   {
     "id": "imj_8_27",
-    "num": 204,
+    "num": 308,
     "bab": 8,
     "babNum": 27,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "きもちがいい",
-    "romaji": "kimochi ga ii",
-    "arti": "perasaannya baik"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "せ",
+    "romaji": "",
+    "arti": "Badan"
   },
   {
     "id": "imj_8_28",
-    "num": 205,
+    "num": 309,
     "bab": 8,
     "babNum": 28,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "きびしい",
-    "romaji": "kibishii",
-    "arti": "keras (peraturan, pekerjaan)"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "生（せい）かつ",
+    "romaji": "",
+    "arti": "Kehidupan"
   },
   {
     "id": "imj_8_29",
-    "num": 206,
+    "num": 310,
     "bab": 8,
     "babNum": 29,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "くうき",
-    "romaji": "kuuki",
-    "arti": "udara"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "食（た）べもの",
+    "romaji": "",
+    "arti": "Makanan"
   },
   {
     "id": "imj_8_30",
-    "num": 207,
+    "num": 311,
     "bab": 8,
     "babNum": 30,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "けんせつ",
-    "romaji": "kensetsu",
-    "arti": "bangunan"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "高（たか）い",
+    "romaji": "",
+    "arti": "Mahal"
   },
   {
     "id": "imj_8_31",
-    "num": 208,
+    "num": 312,
     "bab": 8,
     "babNum": 31,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "さびしい",
-    "romaji": "sabishii",
-    "arti": "sepi"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "たのしい",
+    "romaji": "",
+    "arti": "Senang"
   },
   {
     "id": "imj_8_32",
-    "num": 209,
+    "num": 313,
     "bab": 8,
     "babNum": 32,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "じゅうたい",
-    "romaji": "juutai",
-    "arti": "macet"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "小（ちい）さい",
+    "romaji": "",
+    "arti": "Kecil"
   },
   {
     "id": "imj_8_33",
-    "num": 210,
+    "num": 314,
     "bab": 8,
     "babNum": 33,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "すずしい",
-    "romaji": "suzushii",
-    "arti": "sejuk"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "つめたい",
+    "romaji": "",
+    "arti": "Dingin(Minuman)"
   },
   {
     "id": "imj_8_34",
-    "num": 211,
+    "num": 315,
     "bab": 8,
     "babNum": 34,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "せ",
-    "romaji": "se",
-    "arti": "badan"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "つゆ",
+    "romaji": "",
+    "arti": "Musim Hujan"
   },
   {
     "id": "imj_8_35",
-    "num": 212,
+    "num": 316,
     "bab": 8,
     "babNum": 35,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "つゆ",
-    "romaji": "tsuyu",
-    "arti": "musim hujan"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "どう",
+    "romaji": "",
+    "arti": "Bagaimana"
   },
   {
     "id": "imj_8_36",
-    "num": 213,
+    "num": 317,
     "bab": 8,
     "babNum": 36,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "ときどき",
-    "romaji": "tokidoki",
-    "arti": "kadang-kadang"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "時々（ときどき）",
+    "romaji": "",
+    "arti": "Kadang-kadang"
   },
   {
     "id": "imj_8_37",
-    "num": 214,
+    "num": 318,
     "bab": 8,
     "babNum": 37,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "ぬります",
-    "romaji": "nurimasu",
-    "arti": "mengecat"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "ところ",
+    "romaji": "",
+    "arti": "Tempat"
   },
   {
     "id": "imj_8_38",
-    "num": 215,
+    "num": 319,
     "bab": 8,
     "babNum": 38,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "ふゆ",
-    "romaji": "fuyu",
-    "arti": "musim dingin"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "とても",
+    "romaji": "",
+    "arti": "Sangat"
   },
   {
     "id": "imj_8_39",
-    "num": 216,
+    "num": 320,
     "bab": 8,
     "babNum": 39,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "ふるさと",
-    "romaji": "furusato",
-    "arti": "kampung halaman"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "どんな",
+    "romaji": "",
+    "arti": "Bagaimana"
   },
   {
     "id": "imj_8_40",
-    "num": 217,
+    "num": 321,
     "bab": 8,
     "babNum": 40,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "ペンキ",
-    "romaji": "penki",
-    "arti": "cat"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "にぎやか",
+    "romaji": "",
+    "arti": "Ramai"
   },
   {
     "id": "imj_8_41",
-    "num": 218,
+    "num": 322,
     "bab": 8,
     "babNum": 41,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
-    "jp": "ホームシック",
-    "romaji": "hoomushikku",
-    "arti": "rindu kampung halaman"
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "ぬります",
+    "romaji": "",
+    "arti": "Mengecat"
   },
   {
     "id": "imj_8_42",
-    "num": 219,
+    "num": 323,
     "bab": 8,
     "babNum": 42,
-    "babTitle": "Kata Sifat (Keiyoushi) & Kesan",
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "ハンサム",
+    "romaji": "",
+    "arti": "Tampan/Ganteng"
+  },
+  {
+    "id": "imj_8_43",
+    "num": 324,
+    "bab": 8,
+    "babNum": 43,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "ひま",
+    "romaji": "",
+    "arti": "Senggang"
+  },
+  {
+    "id": "imj_8_44",
+    "num": 325,
+    "bab": 8,
+    "babNum": 44,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "ふゆ",
+    "romaji": "",
+    "arti": "Musim dingin"
+  },
+  {
+    "id": "imj_8_45",
+    "num": 326,
+    "bab": 8,
+    "babNum": 45,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "古（ふる）い",
+    "romaji": "",
+    "arti": "Lama/Usang"
+  },
+  {
+    "id": "imj_8_46",
+    "num": 327,
+    "bab": 8,
+    "babNum": 46,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "ふるさと",
+    "romaji": "",
+    "arti": "Kampung Halaman"
+  },
+  {
+    "id": "imj_8_47",
+    "num": 328,
+    "bab": 8,
+    "babNum": 47,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "ペンキ",
+    "romaji": "",
+    "arti": "Cat"
+  },
+  {
+    "id": "imj_8_48",
+    "num": 329,
+    "bab": 8,
+    "babNum": 48,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "ホームシック",
+    "romaji": "",
+    "arti": "Rindu Kampung Halaman"
+  },
+  {
+    "id": "imj_8_49",
+    "num": 330,
+    "bab": 8,
+    "babNum": 49,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "町（まち）",
+    "romaji": "",
+    "arti": "Kota"
+  },
+  {
+    "id": "imj_8_50",
+    "num": 331,
+    "bab": 8,
+    "babNum": 50,
+    "babTitle": "Kata Sifat & Keadaan",
     "jp": "みどり",
-    "romaji": "midori",
-    "arti": "hijau"
+    "romaji": "",
+    "arti": "Hijau"
+  },
+  {
+    "id": "imj_8_51",
+    "num": 332,
+    "bab": 8,
+    "babNum": 51,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "むずかしい",
+    "romaji": "",
+    "arti": "Sulit,Sukar"
+  },
+  {
+    "id": "imj_8_52",
+    "num": 333,
+    "bab": 8,
+    "babNum": 52,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "やさしい",
+    "romaji": "",
+    "arti": "Mudah"
+  },
+  {
+    "id": "imj_8_53",
+    "num": 334,
+    "bab": 8,
+    "babNum": 53,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "安（やす）い",
+    "romaji": "",
+    "arti": "Murah"
+  },
+  {
+    "id": "imj_8_54",
+    "num": 335,
+    "bab": 8,
+    "babNum": 54,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "山（やま）",
+    "romaji": "",
+    "arti": "Gunung"
+  },
+  {
+    "id": "imj_8_55",
+    "num": 336,
+    "bab": 8,
+    "babNum": 55,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "有名（ゆうめい）",
+    "romaji": "",
+    "arti": "Terkenal"
+  },
+  {
+    "id": "imj_8_56",
+    "num": 337,
+    "bab": 8,
+    "babNum": 56,
+    "babTitle": "Kata Sifat & Keadaan",
+    "jp": "わるい",
+    "romaji": "",
+    "arti": "Jelek"
   },
   {
     "id": "imj_9_1",
-    "num": 220,
+    "num": 338,
     "bab": 9,
     "babNum": 1,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "わかります",
-    "romaji": "wakarimasu",
-    "arti": "mengerti"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "あし",
+    "romaji": "",
+    "arti": "Kaki"
   },
   {
     "id": "imj_9_2",
-    "num": 221,
+    "num": 339,
     "bab": 9,
     "babNum": 2,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "あります",
-    "romaji": "arimasu",
-    "arti": "ada, memiliki (benda)"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "アニメ",
+    "romaji": "",
+    "arti": "Animal/kartun"
   },
   {
     "id": "imj_9_3",
-    "num": 222,
+    "num": 340,
     "bab": 9,
     "babNum": 3,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "すき (な) / きらい (な)",
-    "romaji": "suki (na) / kirai (na)",
-    "arti": "suka / benci, tidak suka"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "あまい",
+    "romaji": "",
+    "arti": "Manis"
   },
   {
     "id": "imj_9_4",
-    "num": 223,
+    "num": 341,
     "bab": 9,
     "babNum": 4,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "じょうず (な) / へた (な)",
-    "romaji": "jouzu (na) / heta (na)",
-    "arti": "pandai / tidak pandai"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "あまり",
+    "romaji": "",
+    "arti": "Tidak Terlalu"
   },
   {
     "id": "imj_9_5",
-    "num": 224,
+    "num": 342,
     "bab": 9,
     "babNum": 5,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "りょうり / のみもの",
-    "romaji": "ryouri / nomimono",
-    "arti": "masakan / minuman"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "あります",
+    "romaji": "",
+    "arti": "Ada(Benda Mati)"
   },
   {
     "id": "imj_9_6",
-    "num": 225,
+    "num": 343,
     "bab": 9,
     "babNum": 6,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "スポーツ / やきゅう / ダンス",
-    "romaji": "supootsu / yakyuu / dansu",
-    "arti": "olahraga / bisbol / dansa"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "いちご",
+    "romaji": "",
+    "arti": "Strawberry"
   },
   {
     "id": "imj_9_7",
-    "num": 226,
+    "num": 344,
     "bab": 9,
     "babNum": 7,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "おんがく / うた",
-    "romaji": "ongaku / uta",
-    "arti": "musik / lagu"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "うた",
+    "romaji": "",
+    "arti": "Lagu"
   },
   {
     "id": "imj_9_8",
-    "num": 227,
+    "num": 345,
     "bab": 9,
     "babNum": 8,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "カラオケ / かぶき",
-    "romaji": "karaoke / kabuki",
-    "arti": "karaoke / kabuki"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "からい",
+    "romaji": "",
+    "arti": "Pedas"
   },
   {
     "id": "imj_9_9",
-    "num": 228,
+    "num": 346,
     "bab": 9,
     "babNum": 9,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "え / じ / かんじ",
-    "romaji": "e / ji / kanji",
-    "arti": "gambar / huruf / kanji"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "カラオケ",
+    "romaji": "",
+    "arti": "karaoke"
   },
   {
     "id": "imj_9_10",
-    "num": 229,
+    "num": 347,
     "bab": 9,
     "babNum": 10,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "ひらがな / かたかな / ローマじ",
-    "romaji": "hiragana / katakana / roomaji",
-    "arti": "hiragana / katakana / huruf latin"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "きらい",
+    "romaji": "",
+    "arti": "Benci(Tidak suka)"
   },
   {
     "id": "imj_9_11",
-    "num": 230,
+    "num": 348,
     "bab": 9,
     "babNum": 11,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "こまかいおかね",
-    "romaji": "komakai okane",
-    "arti": "uang receh / pecahan kecil"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "くすり",
+    "romaji": "",
+    "arti": "Obat"
   },
   {
     "id": "imj_9_12",
-    "num": 231,
+    "num": 349,
     "bab": 9,
     "babNum": 12,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "じかん / ようじ / やくそく",
-    "romaji": "jikan / youji / yakusoku",
-    "arti": "waktu / urusan / janji"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "けが",
+    "romaji": "",
+    "arti": "Luka"
   },
   {
     "id": "imj_9_13",
-    "num": 232,
+    "num": 350,
     "bab": 9,
     "babNum": 13,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "よく / だいたい / たくさん / すこし",
-    "romaji": "yoku / daitai / takusan / sukoshi",
-    "arti": "dengan baik / kira-kira / banyak / sedikit"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "こうみんかん",
+    "romaji": "",
+    "arti": "Balai Kota"
   },
   {
     "id": "imj_9_14",
-    "num": 233,
+    "num": 351,
     "bab": 9,
     "babNum": 14,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "ぜんぜん / はやく",
-    "romaji": "zenzen / hayaku",
-    "arti": "sama sekali (negatif) / dengan cepat"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "サンダル",
+    "romaji": "",
+    "arti": "Sandal"
   },
   {
     "id": "imj_9_15",
-    "num": 234,
+    "num": 352,
     "bab": 9,
     "babNum": 15,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "～から / どうして",
-    "romaji": "~kara / doushite",
-    "arti": "karena ~ / kenapa"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "じ",
+    "romaji": "",
+    "arti": "Huruf"
   },
   {
     "id": "imj_9_16",
-    "num": 235,
+    "num": 353,
     "bab": 9,
     "babNum": 16,
-    "babTitle": "Kesukaan, Kemampuan & Alasan",
-    "jp": "ざんねんです (ね)",
-    "romaji": "zannen desu (ne)",
-    "arti": "sayang sekali ya"
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "じょうず",
+    "romaji": "",
+    "arti": "Pintar/Pandai"
+  },
+  {
+    "id": "imj_9_17",
+    "num": 354,
+    "bab": 9,
+    "babNum": 17,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "水（すい）えい",
+    "romaji": "",
+    "arti": "Renang"
+  },
+  {
+    "id": "imj_9_18",
+    "num": 355,
+    "bab": 9,
+    "babNum": 18,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "少（すこ）し",
+    "romaji": "",
+    "arti": "Sedikit"
+  },
+  {
+    "id": "imj_9_19",
+    "num": 356,
+    "bab": 9,
+    "babNum": 19,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "スポーツ",
+    "romaji": "",
+    "arti": "Olah Raga"
+  },
+  {
+    "id": "imj_9_20",
+    "num": 357,
+    "bab": 9,
+    "babNum": 20,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "ぜんぜん",
+    "romaji": "",
+    "arti": "Sama sekali"
+  },
+  {
+    "id": "imj_9_21",
+    "num": 358,
+    "bab": 9,
+    "babNum": 21,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "だいたい",
+    "romaji": "",
+    "arti": "Kira-kira"
+  },
+  {
+    "id": "imj_9_22",
+    "num": 359,
+    "bab": 9,
+    "babNum": 22,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "たくさん",
+    "romaji": "",
+    "arti": "Banyak"
+  },
+  {
+    "id": "imj_9_23",
+    "num": 360,
+    "bab": 9,
+    "babNum": 23,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "つかいます",
+    "romaji": "",
+    "arti": "Memakai,Menggunakan"
+  },
+  {
+    "id": "imj_9_24",
+    "num": 361,
+    "bab": 9,
+    "babNum": 24,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "とうがらし",
+    "romaji": "",
+    "arti": "Cabai"
+  },
+  {
+    "id": "imj_9_25",
+    "num": 362,
+    "bab": 9,
+    "babNum": 25,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "どうして",
+    "romaji": "",
+    "arti": "Kenapa"
+  },
+  {
+    "id": "imj_9_26",
+    "num": 363,
+    "bab": 9,
+    "babNum": 26,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "ドリアン",
+    "romaji": "",
+    "arti": "Durian"
+  },
+  {
+    "id": "imj_9_27",
+    "num": 364,
+    "bab": 9,
+    "babNum": 27,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "とりにく",
+    "romaji": "",
+    "arti": "Daging Ayam"
+  },
+  {
+    "id": "imj_9_28",
+    "num": 365,
+    "bab": 9,
+    "babNum": 28,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "ねつ",
+    "romaji": "",
+    "arti": "Demam"
+  },
+  {
+    "id": "imj_9_29",
+    "num": 366,
+    "bab": 9,
+    "babNum": 29,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "飲（の）みもの",
+    "romaji": "",
+    "arti": "Minuman"
+  },
+  {
+    "id": "imj_9_30",
+    "num": 367,
+    "bab": 9,
+    "babNum": 30,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "は",
+    "romaji": "",
+    "arti": "Gigi"
+  },
+  {
+    "id": "imj_9_31",
+    "num": 368,
+    "bab": 9,
+    "babNum": 31,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "はきけ",
+    "romaji": "",
+    "arti": "Mual"
+  },
+  {
+    "id": "imj_9_32",
+    "num": 369,
+    "bab": 9,
+    "babNum": 32,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "バレーボール",
+    "romaji": "",
+    "arti": "Bola Volley"
+  },
+  {
+    "id": "imj_9_33",
+    "num": 370,
+    "bab": 9,
+    "babNum": 33,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "ピアノ",
+    "romaji": "",
+    "arti": "Piano"
+  },
+  {
+    "id": "imj_9_34",
+    "num": 371,
+    "bab": 9,
+    "babNum": 34,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "ぶたにく",
+    "romaji": "",
+    "arti": "Daging Babi"
+  },
+  {
+    "id": "imj_9_35",
+    "num": 372,
+    "bab": 9,
+    "babNum": 35,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "へた",
+    "romaji": "",
+    "arti": "Bodoh"
+  },
+  {
+    "id": "imj_9_36",
+    "num": 373,
+    "bab": 9,
+    "babNum": 36,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "ホラー",
+    "romaji": "",
+    "arti": "Horor"
+  },
+  {
+    "id": "imj_9_37",
+    "num": 374,
+    "bab": 9,
+    "babNum": 37,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "店（みせ）",
+    "romaji": "",
+    "arti": "Toko"
+  },
+  {
+    "id": "imj_9_38",
+    "num": 375,
+    "bab": 9,
+    "babNum": 38,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "メロン",
+    "romaji": "",
+    "arti": "Melon"
+  },
+  {
+    "id": "imj_9_39",
+    "num": 376,
+    "bab": 9,
+    "babNum": 39,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "もの",
+    "romaji": "",
+    "arti": "Barang"
+  },
+  {
+    "id": "imj_9_40",
+    "num": 377,
+    "bab": 9,
+    "babNum": 40,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "よく",
+    "romaji": "",
+    "arti": "Sering"
+  },
+  {
+    "id": "imj_9_41",
+    "num": 378,
+    "bab": 9,
+    "babNum": 41,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "ローマじ",
+    "romaji": "",
+    "arti": "Romaji"
+  },
+  {
+    "id": "imj_9_42",
+    "num": 379,
+    "bab": 9,
+    "babNum": 42,
+    "babTitle": "Kesukaan, Kemampuan & Kesehatan",
+    "jp": "ロック",
+    "romaji": "",
+    "arti": "Rocker"
   },
   {
     "id": "imj_10_1",
-    "num": 236,
+    "num": 380,
     "bab": 10,
     "babNum": 1,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "あります / います",
-    "romaji": "arimasu / imasu",
-    "arti": "ada (benda mati) / ada (makhluk hidup)"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "あいだ",
+    "romaji": "",
+    "arti": "Diantara"
   },
   {
     "id": "imj_10_2",
-    "num": 237,
+    "num": 381,
     "bab": 10,
     "babNum": 2,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "いろいろ (な)",
-    "romaji": "iroiro (na)",
-    "arti": "bermacam-macam"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "安全帯（あんぜんたい）",
+    "romaji": "",
+    "arti": "Sabuk Pengaman"
   },
   {
     "id": "imj_10_3",
-    "num": 238,
+    "num": 382,
     "bab": 10,
     "babNum": 3,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "おとこのひと / おんなのひと",
-    "romaji": "otoko no hito / onna no hito",
-    "arti": "laki-laki / perempuan"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "いた",
+    "romaji": "",
+    "arti": "Papan"
   },
   {
     "id": "imj_10_4",
-    "num": 239,
+    "num": 383,
     "bab": 10,
     "babNum": 4,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "おとこのこ / おんなのこ",
-    "romaji": "otoko no ko / onna no ko",
-    "arti": "anak laki-laki / anak perempuan"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "います",
+    "romaji": "",
+    "arti": "Ada(Benda Hidup)"
   },
   {
     "id": "imj_10_5",
-    "num": 240,
+    "num": 384,
     "bab": 10,
     "babNum": 5,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "いぬ / ねこ",
-    "romaji": "inu / neko",
-    "arti": "anjing / kucing"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "上（うえ）",
+    "romaji": "",
+    "arti": "Atas"
   },
   {
     "id": "imj_10_6",
-    "num": 241,
+    "num": 385,
     "bab": 10,
     "babNum": 6,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "き / もの",
-    "romaji": "ki / mono",
-    "arti": "pohon / barang"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "うけいれきぎょう",
+    "romaji": "",
+    "arti": "Perusahaan Penerima"
   },
   {
     "id": "imj_10_7",
-    "num": 242,
+    "num": 386,
     "bab": 10,
     "babNum": 7,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "でんち / はこ / スイッチ",
-    "romaji": "denchi / hako / suicchi",
-    "arti": "baterai / kotak / sakelar"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "後（うし）ろ",
+    "romaji": "",
+    "arti": "Belakang"
   },
   {
     "id": "imj_10_8",
-    "num": 243,
+    "num": 387,
     "bab": 10,
     "babNum": 8,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "れいぞうこ / テーブル / ベッド",
-    "romaji": "reizouko / teeburu / beddo",
-    "arti": "kulkas / meja / tempat tidur"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "外国人（がいこくじん）",
+    "romaji": "",
+    "arti": "Orang Asing"
   },
   {
     "id": "imj_10_9",
-    "num": 244,
+    "num": 388,
     "bab": 10,
     "babNum": 9,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "たな / ドア / まど",
-    "romaji": "tana / doa / mado",
-    "arti": "rak / pintu / jendela"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "くやくしょ",
+    "romaji": "",
+    "arti": "Kantor Konsulat"
   },
   {
     "id": "imj_10_10",
-    "num": 245,
+    "num": 389,
     "bab": 10,
     "babNum": 10,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "ポスト / ビル / こうえん",
-    "romaji": "posuto / biru / kouen",
-    "arti": "kotak pos / gedung / taman"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "こうぐばこ",
+    "romaji": "",
+    "arti": "Kotak Alat"
   },
   {
     "id": "imj_10_11",
-    "num": 246,
+    "num": 390,
     "bab": 10,
     "babNum": 11,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "きっさてん / ほんや",
-    "romaji": "kissaten / honya",
-    "arti": "kedai kopi / toko buku"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "コピーき",
+    "romaji": "",
+    "arti": "Mesin Foto Copy"
   },
   {
     "id": "imj_10_12",
-    "num": 247,
+    "num": 391,
     "bab": 10,
     "babNum": 12,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "のりば / けん",
-    "romaji": "noriba / ken",
-    "arti": "tempat naik kendaraan / prefektur"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "こみます",
+    "romaji": "",
+    "arti": "Meremas"
   },
   {
     "id": "imj_10_13",
-    "num": 248,
+    "num": 392,
     "bab": 10,
     "babNum": 13,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "うえ / した / まえ / うしろ",
-    "romaji": "ue / shita / mae / ushiro",
-    "arti": "atas / bawah / depan / belakang"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "こわれます",
+    "romaji": "",
+    "arti": "Rusak"
   },
   {
     "id": "imj_10_14",
-    "num": 249,
+    "num": 393,
     "bab": 10,
     "babNum": 14,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "みぎ / ひだり / なか / そと",
-    "romaji": "migi / hidari / naka / soto",
-    "arti": "kanan / kiri / dalam / luar"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "コンビニ",
+    "romaji": "",
+    "arti": "Toko Serba Ada"
   },
   {
     "id": "imj_10_15",
-    "num": 250,
+    "num": 394,
     "bab": 10,
     "babNum": 15,
-    "babTitle": "Keberadaan & Posisi Benda",
-    "jp": "となり / ちかく / あいだ",
-    "romaji": "tonari / chikaku / aida",
-    "arti": "sebelah / dekat / antara"
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "下",
+    "romaji": "",
+    "arti": "Bawah"
+  },
+  {
+    "id": "imj_10_16",
+    "num": 395,
+    "bab": 10,
+    "babNum": 16,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "じゅうぎょういん",
+    "romaji": "",
+    "arti": "Pekerja"
+  },
+  {
+    "id": "imj_10_17",
+    "num": 396,
+    "bab": 10,
+    "babNum": 17,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "しゅうまつ",
+    "romaji": "",
+    "arti": "Akhir Minggu"
+  },
+  {
+    "id": "imj_10_18",
+    "num": 397,
+    "bab": 10,
+    "babNum": 18,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "じょうぎ",
+    "romaji": "",
+    "arti": "Penggaris"
+  },
+  {
+    "id": "imj_10_19",
+    "num": 398,
+    "bab": 10,
+    "babNum": 19,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "ショッピングセンター",
+    "romaji": "",
+    "arti": "Pusat Pembelanjaan"
+  },
+  {
+    "id": "imj_10_20",
+    "num": 399,
+    "bab": 10,
+    "babNum": 20,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "外（そと）",
+    "romaji": "",
+    "arti": "Luar"
+  },
+  {
+    "id": "imj_10_21",
+    "num": 400,
+    "bab": 10,
+    "babNum": 21,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "たな",
+    "romaji": "",
+    "arti": "Lemari"
+  },
+  {
+    "id": "imj_10_22",
+    "num": 401,
+    "bab": 10,
+    "babNum": 22,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "ちか",
+    "romaji": "",
+    "arti": "Bawah Tanah"
+  },
+  {
+    "id": "imj_10_23",
+    "num": 402,
+    "bab": 10,
+    "babNum": 23,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "ちゅう車（しゃ）じょう",
+    "romaji": "",
+    "arti": "Tempat Parkir Mobil"
+  },
+  {
+    "id": "imj_10_24",
+    "num": 403,
+    "bab": 10,
+    "babNum": 24,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "遠（とお）い",
+    "romaji": "",
+    "arti": "Jauh"
+  },
+  {
+    "id": "imj_10_25",
+    "num": 404,
+    "bab": 10,
+    "babNum": 25,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "となり",
+    "romaji": "",
+    "arti": "Samping"
+  },
+  {
+    "id": "imj_10_26",
+    "num": 405,
+    "bab": 10,
+    "babNum": 26,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "中（なか）",
+    "romaji": "",
+    "arti": "Dalam"
+  },
+  {
+    "id": "imj_10_27",
+    "num": 406,
+    "bab": 10,
+    "babNum": 27,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "ねこ",
+    "romaji": "",
+    "arti": "Kucing"
+  },
+  {
+    "id": "imj_10_28",
+    "num": 407,
+    "bab": 10,
+    "babNum": 28,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "はこ",
+    "romaji": "",
+    "arti": "Kotak"
+  },
+  {
+    "id": "imj_10_29",
+    "num": 408,
+    "bab": 10,
+    "babNum": 29,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "左（ひだり）",
+    "romaji": "",
+    "arti": "Kiri"
+  },
+  {
+    "id": "imj_10_30",
+    "num": 409,
+    "bab": 10,
+    "babNum": 30,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "プラスドライバー",
+    "romaji": "",
+    "arti": "Obeng(+)"
+  },
+  {
+    "id": "imj_10_31",
+    "num": 410,
+    "bab": 10,
+    "babNum": 31,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "マイナスドライバー",
+    "romaji": "",
+    "arti": "Obeng(-)"
+  },
+  {
+    "id": "imj_10_32",
+    "num": 411,
+    "bab": 10,
+    "babNum": 32,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "前（まえ）",
+    "romaji": "",
+    "arti": "Depan"
+  },
+  {
+    "id": "imj_10_33",
+    "num": 412,
+    "bab": 10,
+    "babNum": 33,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "まど",
+    "romaji": "",
+    "arti": "Jendela"
+  },
+  {
+    "id": "imj_10_34",
+    "num": 413,
+    "bab": 10,
+    "babNum": 34,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "右（みぎ）",
+    "romaji": "",
+    "arti": "Kanan"
+  },
+  {
+    "id": "imj_10_35",
+    "num": 414,
+    "bab": 10,
+    "babNum": 35,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "よこ",
+    "romaji": "",
+    "arti": "Samping/Sebelah"
+  },
+  {
+    "id": "imj_10_36",
+    "num": 415,
+    "bab": 10,
+    "babNum": 36,
+    "babTitle": "Posisi, Benda & Bengkel",
+    "jp": "れいぞうこ",
+    "romaji": "",
+    "arti": "Kulkas"
   },
   {
     "id": "imj_11_1",
-    "num": 251,
+    "num": 416,
     "bab": 11,
     "babNum": 1,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "います (こどもが)",
-    "romaji": "imasu (kodomo ga)",
-    "arti": "punya (anak)"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "いくつ",
+    "romaji": "",
+    "arti": "Berapa"
   },
   {
     "id": "imj_11_2",
-    "num": 252,
+    "num": 417,
     "bab": 11,
     "babNum": 2,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "います (にほんに)",
-    "romaji": "imasu (nihon ni)",
-    "arti": "berada / tinggal (di Jepang)"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "いつも",
+    "romaji": "",
+    "arti": "Selalu"
   },
   {
     "id": "imj_11_3",
-    "num": 253,
+    "num": 418,
     "bab": 11,
     "babNum": 3,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "かかります",
-    "romaji": "kakarimasu",
-    "arti": "memerlukan (waktu/biaya)"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "いぬ",
+    "romaji": "",
+    "arti": "Anjing"
   },
   {
     "id": "imj_11_4",
-    "num": 254,
+    "num": 419,
     "bab": 11,
     "babNum": 4,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "やすみます (かいしゃを)",
-    "romaji": "yasumimasu (kaisha o)",
-    "arti": "libur / tidak masuk (kerja)"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "おくります",
+    "romaji": "",
+    "arti": "Mengirim"
   },
   {
     "id": "imj_11_5",
-    "num": 255,
+    "num": 420,
     "bab": 11,
     "babNum": 5,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "ひとつ～とお / いくつ",
-    "romaji": "hitotsu~too / ikutsu",
-    "arti": "1 sampai 10 buah / berapa buah"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "おねえさん",
+    "romaji": "",
+    "arti": "Kakak Perempuan(Orang Lain)"
   },
   {
     "id": "imj_11_6",
-    "num": 256,
+    "num": 421,
     "bab": 11,
     "babNum": 6,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "ひとり / ふたり / ～にん",
-    "romaji": "hitori / futari / ~nin",
-    "arti": "1 orang / 2 orang / ~ orang"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "きゅうけいします",
+    "romaji": "",
+    "arti": "Istirahat"
   },
   {
     "id": "imj_11_7",
-    "num": 257,
+    "num": 422,
     "bab": 11,
     "babNum": 7,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "～だい / ～まい / ～かい",
-    "romaji": "~dai / ~mai / ~kai",
-    "arti": "satuan mesin/kendaraan / benda tipis / kali"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "きょうだい",
+    "romaji": "",
+    "arti": "Saudara"
   },
   {
     "id": "imj_11_8",
-    "num": 258,
+    "num": 423,
     "bab": 11,
     "babNum": 8,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "りんご / みかん / サンドイッチ / カレー",
-    "romaji": "ringo / mikan / sandoicchi / karee",
-    "arti": "apel / jeruk / roti lapis / kari"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "くつ下（した）",
+    "romaji": "",
+    "arti": "Kaos Kaki"
   },
   {
     "id": "imj_11_9",
-    "num": 259,
+    "num": 424,
     "bab": 11,
     "babNum": 9,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "きって / はがき / ふうとう",
-    "romaji": "kitte / hagaki / fuutou",
-    "arti": "perangko / kartu pos / amplop"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "けんがくします",
+    "romaji": "",
+    "arti": "Meninjau"
   },
   {
     "id": "imj_11_10",
-    "num": 260,
+    "num": 425,
     "bab": 11,
     "babNum": 10,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "りょうしん / きょうだい",
-    "romaji": "ryoushin / kyoudai",
-    "arti": "orang tua / saudara kandung"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "国（こく）さい電話（でんわ）",
+    "romaji": "",
+    "arti": "Telephone Luar Negeri"
   },
   {
     "id": "imj_11_11",
-    "num": 261,
+    "num": 426,
     "bab": 11,
     "babNum": 11,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "あに / あね / おとうと / いもうと",
-    "romaji": "ani / ane / otouto / imouto",
-    "arti": "kakak laki-laki / kakak perempuan / adik laki-laki / adik perempuan (sendiri)"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "コンサート",
+    "romaji": "",
+    "arti": "Konser"
   },
   {
     "id": "imj_11_12",
-    "num": 262,
+    "num": 427,
     "bab": 11,
     "babNum": 12,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "がいこく",
-    "romaji": "gaikoku",
-    "arti": "luar negeri"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "じしゅうします",
+    "romaji": "",
+    "arti": "Praktek"
   },
   {
     "id": "imj_11_13",
-    "num": 263,
+    "num": 428,
     "bab": 11,
     "babNum": 13,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "～じかん / ～しゅうかん / ～かげつ / ～ねん",
-    "romaji": "~jikan / ~shuukan / ~kagetsu / ~nen",
-    "arti": "~ jam / ~ minggu / ~ bulan / ~ tahun (durasi)"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "じっしゅう生（せい）",
+    "romaji": "",
+    "arti": "Peseria Praktek"
   },
   {
     "id": "imj_11_14",
-    "num": 264,
+    "num": 429,
     "bab": 11,
     "babNum": 14,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "～ぐらい / どのくらい",
-    "romaji": "~gurai / donokurai",
-    "arti": "kira-kira ~ / berapa lama"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "食（しょく）じします",
+    "romaji": "",
+    "arti": "Makan Bersama"
   },
   {
     "id": "imj_11_15",
-    "num": 265,
+    "num": 430,
     "bab": 11,
     "babNum": 15,
-    "babTitle": "Kata Bilangan, Satuan & Durasi",
-    "jp": "ぜんぶで / みんな / ～だけ",
-    "romaji": "zenbu de / minna / ~dake",
-    "arti": "semuanya / semua / hanya ~"
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "だから",
+    "romaji": "",
+    "arti": "Karena,Oleh Karena Itu"
+  },
+  {
+    "id": "imj_11_16",
+    "num": 431,
+    "bab": 11,
+    "babNum": 16,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "だんじきします",
+    "romaji": "",
+    "arti": "Berpuasa"
+  },
+  {
+    "id": "imj_11_17",
+    "num": 432,
+    "bab": 11,
+    "babNum": 17,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "Ｔシャツ",
+    "romaji": "",
+    "arti": "Kaos,T.Shrit"
+  },
+  {
+    "id": "imj_11_18",
+    "num": 433,
+    "bab": 11,
+    "babNum": 18,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "ドーナツ",
+    "romaji": "",
+    "arti": "Donat"
+  },
+  {
+    "id": "imj_11_19",
+    "num": 434,
+    "bab": 11,
+    "babNum": 19,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "どのくらい",
+    "romaji": "",
+    "arti": "Kira-kira Berapa"
+  },
+  {
+    "id": "imj_11_20",
+    "num": 435,
+    "bab": 11,
+    "babNum": 20,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "トレーニングセンター",
+    "romaji": "",
+    "arti": "Training Center"
+  },
+  {
+    "id": "imj_11_21",
+    "num": 436,
+    "bab": 11,
+    "babNum": 21,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "バナナ",
+    "romaji": "",
+    "arti": "Pisang"
+  },
+  {
+    "id": "imj_11_22",
+    "num": 437,
+    "bab": 11,
+    "babNum": 22,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "半年（はんとし）",
+    "romaji": "",
+    "arti": "Setengah Tahun"
+  },
+  {
+    "id": "imj_11_23",
+    "num": 438,
+    "bab": 11,
+    "babNum": 23,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "ハンバーガー",
+    "romaji": "",
+    "arti": "Hamburger"
+  },
+  {
+    "id": "imj_11_24",
+    "num": 439,
+    "bab": 11,
+    "babNum": 24,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "ふうとう",
+    "romaji": "",
+    "arti": "Amplop"
+  },
+  {
+    "id": "imj_11_25",
+    "num": 440,
+    "bab": 11,
+    "babNum": 25,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "みかん",
+    "romaji": "",
+    "arti": "Jeruk"
+  },
+  {
+    "id": "imj_11_26",
+    "num": 441,
+    "bab": 11,
+    "babNum": 26,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "ミルク",
+    "romaji": "",
+    "arti": "Milk,Susu Cream"
+  },
+  {
+    "id": "imj_11_27",
+    "num": 442,
+    "bab": 11,
+    "babNum": 27,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "もうすぐ",
+    "romaji": "",
+    "arti": "Sebentar Lagi"
+  },
+  {
+    "id": "imj_11_28",
+    "num": 443,
+    "bab": 11,
+    "babNum": 28,
+    "babTitle": "Jumlah, Keluarga & Pelatihan",
+    "jp": "りょうしん",
+    "romaji": "",
+    "arti": "Orang Tua"
   },
   {
     "id": "imj_12_1",
-    "num": 266,
+    "num": 444,
     "bab": 12,
     "babNum": 1,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "かんたん (な)",
-    "romaji": "kantan (na)",
-    "arti": "mudah, sederhana"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "雨（あめ）",
+    "romaji": "",
+    "arti": "Hujan"
   },
   {
     "id": "imj_12_2",
-    "num": 267,
+    "num": 445,
     "bab": 12,
     "babNum": 2,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "ちかい / とおい",
-    "romaji": "chikai / tooi",
-    "arti": "dekat / jauh"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "おまつり",
+    "romaji": "",
+    "arti": "Pesta/Perayaan"
   },
   {
     "id": "imj_12_3",
-    "num": 268,
+    "num": 446,
     "bab": 12,
     "babNum": 3,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "はやい / おそい",
-    "romaji": "hayai / osoi",
-    "arti": "cepat, awal / lambat, terlambat"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "かき",
+    "romaji": "",
+    "arti": "Kesemek"
   },
   {
     "id": "imj_12_4",
-    "num": 269,
+    "num": 447,
     "bab": 12,
     "babNum": 4,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "おおい / すくない",
-    "romaji": "ooi / sukunai",
-    "arti": "banyak / sedikit"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "きせつ",
+    "romaji": "",
+    "arti": "Iklim"
   },
   {
     "id": "imj_12_5",
-    "num": 270,
+    "num": 448,
     "bab": 12,
     "babNum": 5,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "あたたかい / すずしい",
-    "romaji": "atatakai / suzushii",
-    "arti": "hangat / sejuk"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "きっぷ",
+    "romaji": "",
+    "arti": "Karcis"
   },
   {
     "id": "imj_12_6",
-    "num": 271,
+    "num": 449,
     "bab": 12,
     "babNum": 6,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "あまい / からい",
-    "romaji": "amai / karai",
-    "arti": "manis / pedas"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "くもり",
+    "romaji": "",
+    "arti": "Mendung"
   },
   {
     "id": "imj_12_7",
-    "num": 272,
+    "num": 450,
     "bab": 12,
     "babNum": 7,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "おもい / かるい",
-    "romaji": "omoi / karui",
-    "arti": "berat / ringan"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "けしき",
+    "romaji": "",
+    "arti": "Pemandangan"
   },
   {
     "id": "imj_12_8",
-    "num": 273,
+    "num": 451,
     "bab": 12,
     "babNum": 8,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "いい (コーヒーが)",
-    "romaji": "ii (koohii ga)",
-    "arti": "lebih memilih / mau (kopi)"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "けっこんしき",
+    "romaji": "",
+    "arti": "Pesta Pernikahan"
   },
   {
     "id": "imj_12_9",
-    "num": 274,
+    "num": 452,
     "bab": 12,
     "babNum": 9,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "きせつ / はる / なつ / あき / ふゆ",
-    "romaji": "kisetsu / haru / natsu / aki / fuyu",
-    "arti": "musim / semi / panas / gugur / dingin"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "ずっと",
+    "romaji": "",
+    "arti": "Terus"
   },
   {
     "id": "imj_12_10",
-    "num": 275,
+    "num": 453,
     "bab": 12,
     "babNum": 10,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "てんき / あめ / ゆき / くもり",
-    "romaji": "tenki / ame / yuki / kumori",
-    "arti": "cuaca / hujan / salju / mendung"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "ちょうみりょう",
+    "romaji": "",
+    "arti": "Bumbu"
   },
   {
     "id": "imj_12_11",
-    "num": 276,
+    "num": 454,
     "bab": 12,
     "babNum": 11,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "ホテル / くうこう / うみ / せかい",
-    "romaji": "hoteru / kuukou / umi / sekai",
-    "arti": "hotel / bandara / laut / dunia"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "どちら",
+    "romaji": "",
+    "arti": "Mana"
   },
   {
     "id": "imj_12_12",
-    "num": 277,
+    "num": 455,
     "bab": 12,
     "babNum": 12,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "パーティー / おまつり",
-    "romaji": "paatii / omatsuri",
-    "arti": "pesta / festival"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "なし",
+    "romaji": "",
+    "arti": "Buah Pear"
   },
   {
     "id": "imj_12_13",
-    "num": 278,
+    "num": 456,
     "bab": 12,
     "babNum": 13,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "すきやき / さしみ / おすし / てんぷら",
-    "romaji": "sukiyaki / sashimi / osushi / tenpura",
-    "arti": "sukiyaki / sashimi / sushi / tempura"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "花火（はなび）",
+    "romaji": "",
+    "arti": "Kembang Api"
   },
   {
     "id": "imj_12_14",
-    "num": 279,
+    "num": 457,
     "bab": 12,
     "babNum": 14,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "どちら / どちらも",
-    "romaji": "dochira / dochira mo",
-    "arti": "yang mana (dari 2) / keduanya"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "花見（はなみ）",
+    "romaji": "",
+    "arti": "Melihat Bunga Sakura"
   },
   {
     "id": "imj_12_15",
-    "num": 280,
+    "num": 458,
     "bab": 12,
     "babNum": 15,
-    "babTitle": "Perbandingan, Cuaca & Musim",
-    "jp": "ずっと / はじめて",
-    "romaji": "zutto / hajimete",
-    "arti": "jauh lebih / pertama kali"
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "はやい",
+    "romaji": "",
+    "arti": "Cepat"
+  },
+  {
+    "id": "imj_12_16",
+    "num": 459,
+    "bab": 12,
+    "babNum": 16,
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "べんり",
+    "romaji": "",
+    "arti": "Praktis"
+  },
+  {
+    "id": "imj_12_17",
+    "num": 460,
+    "bab": 12,
+    "babNum": 17,
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "ホテル",
+    "romaji": "",
+    "arti": "Hotel"
+  },
+  {
+    "id": "imj_12_18",
+    "num": 461,
+    "bab": 12,
+    "babNum": 18,
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "もみじ",
+    "romaji": "",
+    "arti": "Pohon Momiji"
+  },
+  {
+    "id": "imj_12_19",
+    "num": 462,
+    "bab": 12,
+    "babNum": 19,
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "やきゅう",
+    "romaji": "",
+    "arti": "Base Ball"
+  },
+  {
+    "id": "imj_12_20",
+    "num": 463,
+    "bab": 12,
+    "babNum": 20,
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "ラブストーリー",
+    "romaji": "",
+    "arti": "Cerita Cinta"
+  },
+  {
+    "id": "imj_12_21",
+    "num": 464,
+    "bab": 12,
+    "babNum": 21,
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "ワイン",
+    "romaji": "",
+    "arti": "Minuman Anggur"
+  },
+  {
+    "id": "imj_12_22",
+    "num": 465,
+    "bab": 12,
+    "babNum": 22,
+    "babTitle": "Musim, Cuaca & Perbandingan",
+    "jp": "わかい",
+    "romaji": "",
+    "arti": "Muda"
   },
   {
     "id": "imj_13_1",
-    "num": 281,
+    "num": 466,
     "bab": 13,
     "babNum": 1,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "あそびます",
-    "romaji": "asobimasu",
-    "arti": "bermain"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "うさぎ",
+    "romaji": "",
+    "arti": "Kelinci"
   },
   {
     "id": "imj_13_2",
-    "num": 282,
+    "num": 467,
     "bab": 13,
     "babNum": 2,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "およぎます",
-    "romaji": "oyogimasu",
-    "arti": "berenang"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "うんどうします",
+    "romaji": "",
+    "arti": "Olah Raga"
   },
   {
     "id": "imj_13_3",
-    "num": 283,
+    "num": 468,
     "bab": 13,
     "babNum": 3,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "むかえます",
-    "romaji": "mukaemasu",
-    "arti": "menjemput"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "かえします",
+    "romaji": "",
+    "arti": "Mengembalikan"
   },
   {
     "id": "imj_13_4",
-    "num": 284,
+    "num": 469,
     "bab": 13,
     "babNum": 4,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "つかれます",
-    "romaji": "tsukaremasu",
-    "arti": "lelah"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "きゅうりょう",
+    "romaji": "",
+    "arti": "Gaji,Upah"
   },
   {
     "id": "imj_13_5",
-    "num": 285,
+    "num": 470,
     "bab": 13,
     "babNum": 5,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "だします (てがみを)",
-    "romaji": "dashimasu (tegami o)",
-    "arti": "mengirim (surat)"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "ごうかくします",
+    "romaji": "",
+    "arti": "Lulus(Ujian)"
   },
   {
     "id": "imj_13_6",
-    "num": 286,
+    "num": 471,
     "bab": 13,
     "babNum": 6,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "はいります (きっさてんに)",
-    "romaji": "hairimasu (kissaten ni)",
-    "arti": "masuk (ke kedai kopi)"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "スニーカー",
+    "romaji": "",
+    "arti": "Sepatu Olah Raga"
   },
   {
     "id": "imj_13_7",
-    "num": 287,
+    "num": 472,
     "bab": 13,
     "babNum": 7,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "でます (きっさてんを)",
-    "romaji": "demasu (kissaten o)",
-    "arti": "keluar (dari kedai kopi)"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "スポーツクラブ",
+    "romaji": "",
+    "arti": "Club Olah Raga"
   },
   {
     "id": "imj_13_8",
-    "num": 288,
+    "num": 473,
     "bab": 13,
     "babNum": 8,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "けっこんします",
-    "romaji": "kekkon shimasu",
-    "arti": "menikah"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "タイプ",
+    "romaji": "",
+    "arti": "Tipe/Model"
   },
   {
     "id": "imj_13_9",
-    "num": 289,
+    "num": 474,
     "bab": 13,
     "babNum": 9,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "かいものします",
-    "romaji": "kaimono shimasu",
-    "arti": "berbelanja"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "ちょきんします",
+    "romaji": "",
+    "arti": "Menabung"
   },
   {
     "id": "imj_13_10",
-    "num": 290,
+    "num": 475,
     "bab": 13,
     "babNum": 10,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "しょくじします",
-    "romaji": "shokuji shimasu",
-    "arti": "makan (bersama)"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "つかれます",
+    "romaji": "",
+    "arti": "Capai"
   },
   {
     "id": "imj_13_11",
-    "num": 291,
+    "num": 476,
     "bab": 13,
     "babNum": 11,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "さんぽします",
-    "romaji": "sanpo shimasu",
-    "arti": "berjalan-jalan"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "とうろくします",
+    "romaji": "",
+    "arti": "Mendaftarkan/Registrasi"
   },
   {
     "id": "imj_13_12",
-    "num": 292,
+    "num": 477,
     "bab": 13,
     "babNum": 12,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "たいへん (な)",
-    "romaji": "taihen (na)",
-    "arti": "berat, susah"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "どこか",
+    "romaji": "",
+    "arti": "Dimana Sesuatu(Tempat)"
   },
   {
     "id": "imj_13_13",
-    "num": 293,
+    "num": 478,
     "bab": 13,
     "babNum": 13,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "ほしい",
-    "romaji": "hoshii",
-    "arti": "ingin (benda)"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "何（なに）か",
+    "romaji": "",
+    "arti": "Sesuatu(Benda)"
   },
   {
     "id": "imj_13_14",
-    "num": 294,
+    "num": 479,
     "bab": 13,
     "babNum": 14,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "さびしい",
-    "romaji": "sabishii",
-    "arti": "kesepian"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "ほしい",
+    "romaji": "",
+    "arti": "Ingin"
   },
   {
     "id": "imj_13_15",
-    "num": 295,
+    "num": 480,
     "bab": 13,
     "babNum": 15,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "ひろい / せまい",
-    "romaji": "hiroi / semai",
-    "arti": "luas / sempit"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "むかえます",
+    "romaji": "",
+    "arti": "Menjemput"
   },
   {
     "id": "imj_13_16",
-    "num": 296,
+    "num": 481,
     "bab": 13,
     "babNum": 16,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "しやくしょ / プール / かわ",
-    "romaji": "shiyakusho / puuru / kawa",
-    "arti": "balai kota / kolam renang / sungai"
-  },
-  {
-    "id": "imj_13_17",
-    "num": 297,
-    "bab": 13,
-    "babNum": 17,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "けいざい / びじゅつ / つり / スキー",
-    "romaji": "keizai / bijutsu / tsuri / sukii",
-    "arti": "ekonomi / seni / memancing / ski"
-  },
-  {
-    "id": "imj_13_18",
-    "num": 298,
-    "bab": 13,
-    "babNum": 18,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "しゅうまつ",
-    "romaji": "shuumatsu",
-    "arti": "akhir pekan"
-  },
-  {
-    "id": "imj_13_19",
-    "num": 299,
-    "bab": 13,
-    "babNum": 19,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "～ごろ / なにか / どこか",
-    "romaji": "~goro / nanika / dokoka",
-    "arti": "sekitar ~ (waktu) / sesuatu / suatu tempat"
-  },
-  {
-    "id": "imj_13_20",
-    "num": 300,
-    "bab": 13,
-    "babNum": 20,
-    "babTitle": "Keinginan & Tujuan",
-    "jp": "のどが かわきます / おなかが すきます",
-    "romaji": "nodo ga kawakimasu / onaka ga sukimasu",
-    "arti": "haus / lapar"
+    "babTitle": "Keinginan & Aktivitas",
+    "jp": "ようせつ",
+    "romaji": "",
+    "arti": "Las/Pengelasan"
   },
   {
     "id": "imj_14_1",
-    "num": 301,
+    "num": 482,
     "bab": 14,
     "babNum": 1,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "つけます / けします",
-    "romaji": "tsukemasu / keshimasu",
-    "arti": "menyalakan / mematikan"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "言（い）います",
+    "romaji": "",
+    "arti": "Berkata"
   },
   {
     "id": "imj_14_2",
-    "num": 302,
+    "num": 483,
     "bab": 14,
     "babNum": 2,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "あけます / しめます",
-    "romaji": "akemasu / shimemasu",
-    "arti": "membuka / menutup"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "いっしょうけんめい",
+    "romaji": "",
+    "arti": "Sungguh-sungguh"
   },
   {
     "id": "imj_14_3",
-    "num": 303,
+    "num": 484,
     "bab": 14,
     "babNum": 3,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "いそぎます / まちます",
-    "romaji": "isogimasu / machimasu",
-    "arti": "terburu-buru / menunggu"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "いむしつ",
+    "romaji": "",
+    "arti": "Balai Pengobatan/klinik"
   },
   {
     "id": "imj_14_4",
-    "num": 304,
+    "num": 485,
     "bab": 14,
     "babNum": 4,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "とめます / まがります",
-    "romaji": "tomemasu / magarimasu",
-    "arti": "menghentikan / berbelok"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "エアコン",
+    "romaji": "",
+    "arti": "Air Conditioner/Pendingin Ruangan"
   },
   {
     "id": "imj_14_5",
-    "num": 305,
+    "num": 486,
     "bab": 14,
     "babNum": 5,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "もちます / とります",
-    "romaji": "mochimasu / torimasu",
-    "arti": "membawa, memegang / mengambil"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "おくさん",
+    "romaji": "",
+    "arti": "Istri"
   },
   {
     "id": "imj_14_6",
-    "num": 306,
+    "num": 487,
     "bab": 14,
     "babNum": 6,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "てつだいます / よびます",
-    "romaji": "tetsudaimasu / yobimasu",
-    "arti": "membantu / memanggil"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "おぼえます",
+    "romaji": "",
+    "arti": "Ingat"
   },
   {
     "id": "imj_14_7",
-    "num": 307,
+    "num": 488,
     "bab": 14,
     "babNum": 7,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "はなします / みせます",
-    "romaji": "hanashimasu / misemasu",
-    "arti": "berbicara / memperlihatkan"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "かど",
+    "romaji": "",
+    "arti": "Belokan"
   },
   {
     "id": "imj_14_8",
-    "num": 308,
+    "num": 489,
     "bab": 14,
     "babNum": 8,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "おしえます (じゅうしょを)",
-    "romaji": "oshiemasu (juusho o)",
-    "arti": "memberitahu (alamat)"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "きっさてん",
+    "romaji": "",
+    "arti": "Café/Kedai Minum"
   },
   {
     "id": "imj_14_9",
-    "num": 309,
+    "num": 490,
     "bab": 14,
     "babNum": 9,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "はじめます",
-    "romaji": "hajimemasu",
-    "arti": "memulai"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "きゅうきゅうしゃ",
+    "romaji": "",
+    "arti": "Ambulance"
   },
   {
     "id": "imj_14_10",
-    "num": 310,
+    "num": 491,
     "bab": 14,
     "babNum": 10,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "ふります (あめが)",
-    "romaji": "furimasu (ame ga)",
-    "arti": "turun (hujan)"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "空（くう）こう",
+    "romaji": "",
+    "arti": "Bandara"
   },
   {
     "id": "imj_14_11",
-    "num": 311,
+    "num": 492,
     "bab": 14,
     "babNum": 11,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "コピーします",
-    "romaji": "kopii shimasu",
-    "arti": "memfotokopi"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "けっこうです",
+    "romaji": "",
+    "arti": "Cukup"
   },
   {
     "id": "imj_14_12",
-    "num": 312,
+    "num": 493,
     "bab": 14,
     "babNum": 12,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "エアコン / パスポート",
-    "romaji": "eakon / pasupooto",
-    "arti": "AC / paspor"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "さぎょうふく",
+    "romaji": "",
+    "arti": "Pakaian Kerja"
   },
   {
     "id": "imj_14_13",
-    "num": 313,
+    "num": 494,
     "bab": 14,
     "babNum": 13,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "なまえ / じゅうしょ / ちず",
-    "romaji": "namae / juusho / chizu",
-    "arti": "nama / alamat / peta"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "しお",
+    "romaji": "",
+    "arti": "Garam"
   },
   {
     "id": "imj_14_14",
-    "num": 314,
+    "num": 495,
     "bab": 14,
     "babNum": 14,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "しお / さとう",
-    "romaji": "shio / satou",
-    "arti": "garam / gula"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "しょうらい",
+    "romaji": "",
+    "arti": "Masa Depan"
   },
   {
     "id": "imj_14_15",
-    "num": 315,
+    "num": 496,
     "bab": 14,
     "babNum": 15,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "もんだい / こたえ",
-    "romaji": "mondai / kotae",
-    "arti": "soal, masalah / jawaban"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "スキーします",
+    "romaji": "",
+    "arti": "Bermain Sky"
   },
   {
     "id": "imj_14_16",
-    "num": 316,
+    "num": 497,
     "bab": 14,
     "babNum": 16,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "まっすぐ / ゆっくり / すぐ / また / あとで",
-    "romaji": "massugu / yukkuri / sugu / mata / atode",
-    "arti": "lurus / pelan-pelan / segera / lagi / nanti"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "スケートします",
+    "romaji": "",
+    "arti": "Bermain Skate Board"
   },
   {
     "id": "imj_14_17",
-    "num": 317,
+    "num": 498,
     "bab": 14,
     "babNum": 17,
-    "babTitle": "Instruksi, Bantuan & Bentuk ~Te",
-    "jp": "もう すこし / もう～",
-    "romaji": "mou sukoshi / mou~",
-    "arti": "sedikit lagi / ~ lagi"
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "せつめいします",
+    "romaji": "",
+    "arti": "Menerangkan"
+  },
+  {
+    "id": "imj_14_18",
+    "num": 499,
+    "bab": 14,
+    "babNum": 18,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "ちず",
+    "romaji": "",
+    "arti": "Peta"
+  },
+  {
+    "id": "imj_14_19",
+    "num": 500,
+    "bab": 14,
+    "babNum": 19,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "ちゅうりんじょう",
+    "romaji": "",
+    "arti": "Tempat parkir Sepeda"
+  },
+  {
+    "id": "imj_14_20",
+    "num": 501,
+    "bab": 14,
+    "babNum": 20,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "ちょうれい",
+    "romaji": "",
+    "arti": "Apel Pagi"
+  },
+  {
+    "id": "imj_14_21",
+    "num": 502,
+    "bab": 14,
+    "babNum": 21,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "つかいかた",
+    "romaji": "",
+    "arti": "Cara Memakai"
+  },
+  {
+    "id": "imj_14_22",
+    "num": 503,
+    "bab": 14,
+    "babNum": 22,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "つま",
+    "romaji": "",
+    "arti": "Istri"
+  },
+  {
+    "id": "imj_14_23",
+    "num": 504,
+    "bab": 14,
+    "babNum": 23,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "手（て）つだいます",
+    "romaji": "",
+    "arti": "Membantu"
+  },
+  {
+    "id": "imj_14_24",
+    "num": 505,
+    "bab": 14,
+    "babNum": 24,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "とび",
+    "romaji": "",
+    "arti": "Mendirikan Perancah Bangunan"
+  },
+  {
+    "id": "imj_14_25",
+    "num": 506,
+    "bab": 14,
+    "babNum": 25,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "のうき",
+    "romaji": "",
+    "arti": "Batas Waktu"
+  },
+  {
+    "id": "imj_14_26",
+    "num": 507,
+    "bab": 14,
+    "babNum": 26,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "パスポート",
+    "romaji": "",
+    "arti": "Paspor"
+  },
+  {
+    "id": "imj_14_27",
+    "num": 508,
+    "bab": 14,
+    "babNum": 27,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "話（はな）します",
+    "romaji": "",
+    "arti": "Berbicara"
+  },
+  {
+    "id": "imj_14_28",
+    "num": 509,
+    "bab": 14,
+    "babNum": 28,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "プール",
+    "romaji": "",
+    "arti": "Kolam Renang"
+  },
+  {
+    "id": "imj_14_29",
+    "num": 510,
+    "bab": 14,
+    "babNum": 29,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "ふります",
+    "romaji": "",
+    "arti": "Turun Hujan"
+  },
+  {
+    "id": "imj_14_30",
+    "num": 511,
+    "bab": 14,
+    "babNum": 30,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "まがります",
+    "romaji": "",
+    "arti": "Membelok"
+  },
+  {
+    "id": "imj_14_31",
+    "num": 512,
+    "bab": 14,
+    "babNum": 31,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "まちます",
+    "romaji": "",
+    "arti": "Menunggu"
+  },
+  {
+    "id": "imj_14_32",
+    "num": 513,
+    "bab": 14,
+    "babNum": 32,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "むすこ",
+    "romaji": "",
+    "arti": "Anak Laki-laki"
+  },
+  {
+    "id": "imj_14_33",
+    "num": 514,
+    "bab": 14,
+    "babNum": 33,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "もちます",
+    "romaji": "",
+    "arti": "Membawa"
+  },
+  {
+    "id": "imj_14_34",
+    "num": 515,
+    "bab": 14,
+    "babNum": 34,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "ゆっくり",
+    "romaji": "",
+    "arti": "Pelan-pelan"
+  },
+  {
+    "id": "imj_14_35",
+    "num": 516,
+    "bab": 14,
+    "babNum": 35,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "よびます",
+    "romaji": "",
+    "arti": "Memanggil"
+  },
+  {
+    "id": "imj_14_36",
+    "num": 517,
+    "bab": 14,
+    "babNum": 36,
+    "babTitle": "Permintaan, Arah & Pekerjaan",
+    "jp": "ロッカールーム",
+    "romaji": "",
+    "arti": "Ruang Locker"
   },
   {
     "id": "imj_15_1",
-    "num": 318,
+    "num": 518,
     "bab": 15,
     "babNum": 1,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "たたちます (たちます) / すわります",
-    "romaji": "tachimasu / suwarimasu",
-    "arti": "berdiri / duduk"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "あけます",
+    "romaji": "",
+    "arti": "Membuka"
   },
   {
     "id": "imj_15_2",
-    "num": 319,
+    "num": 519,
     "bab": 15,
     "babNum": 2,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "つかいます / おきます",
-    "romaji": "tsukaimasu / okimasu",
-    "arti": "menggunakan / meletakkan"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "あつまります",
+    "romaji": "",
+    "arti": "Berkumpul"
   },
   {
     "id": "imj_15_3",
-    "num": 320,
+    "num": 520,
     "bab": 15,
     "babNum": 3,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "つくります / うります",
-    "romaji": "tsukurimasu / urimasu",
-    "arti": "membuat / menjual"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "後（あと）で",
+    "romaji": "",
+    "arti": "Nanti"
   },
   {
     "id": "imj_15_4",
-    "num": 321,
+    "num": 521,
     "bab": 15,
     "babNum": 4,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "しります / すみます",
-    "romaji": "shirimasu / sumimasu",
-    "arti": "tahu, mengenal / tinggal"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "アパート",
+    "romaji": "",
+    "arti": "Apartemen"
   },
   {
     "id": "imj_15_5",
-    "num": 322,
+    "num": 522,
     "bab": 15,
     "babNum": 5,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "けんきゅうします",
-    "romaji": "kenkyuu shimasu",
-    "arti": "meneliti"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "入口（いりぐち）",
+    "romaji": "",
+    "arti": "Pintu Masuk"
   },
   {
     "id": "imj_15_6",
-    "num": 323,
+    "num": 523,
     "bab": 15,
     "babNum": 6,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "おもいだします",
-    "romaji": "omoidashimasu",
-    "arti": "teringat"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "いしゃ",
+    "romaji": "",
+    "arti": "Dokter"
   },
   {
     "id": "imj_15_7",
-    "num": 324,
+    "num": 524,
     "bab": 15,
     "babNum": 7,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "いらっしゃいます",
-    "romaji": "irasshaimasu",
-    "arti": "ada (bentuk sopan dari imasu)"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "いろいろな",
+    "romaji": "",
+    "arti": "Macam-macam"
   },
   {
     "id": "imj_15_8",
-    "num": 325,
+    "num": 525,
     "bab": 15,
     "babNum": 8,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "しりょう / カタログ / じこくひょう",
-    "romaji": "shiryou / katarogu / jikokuhyou",
-    "arti": "data, bahan / katalog / jadwal kereta"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "うたいます",
+    "romaji": "",
+    "arti": "Bernyanyi/Menyanyi"
   },
   {
     "id": "imj_15_9",
-    "num": 326,
+    "num": 526,
     "bab": 15,
     "babNum": 9,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "ふく / せいひん / ソフト",
-    "romaji": "fuku / seihin / sofuto",
-    "arti": "pakaian / produk / perangkat lunak"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "うります",
+    "romaji": "",
+    "arti": "Menjual"
   },
   {
     "id": "imj_15_10",
-    "num": 327,
+    "num": 527,
     "bab": 15,
     "babNum": 10,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "せんもん / はいしゃ / とこや",
-    "romaji": "senmon / haisha / tokoya",
-    "arti": "jurusan, keahlian / dokter gigi / tukang cukur"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "え",
+    "romaji": "",
+    "arti": "Gambar/Lukisan"
   },
   {
     "id": "imj_15_11",
-    "num": 328,
+    "num": 528,
     "bab": 15,
     "babNum": 11,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "どくしん / とくに",
-    "romaji": "dokushin / tokuni",
-    "arti": "lajang / khususnya"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "エンジニア",
+    "romaji": "",
+    "arti": "Teknisi/Ahli mesin"
   },
   {
     "id": "imj_15_12",
-    "num": 329,
+    "num": 529,
     "bab": 15,
     "babNum": 12,
-    "babTitle": "Izin, Larangan & Keadaan (~Te Imasu)",
-    "jp": "ごかぞく",
-    "romaji": "gokazoku",
-    "arti": "keluarga (orang lain)"
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "大（おお）ぜい",
+    "romaji": "",
+    "arti": "Banyak Orang"
+  },
+  {
+    "id": "imj_15_13",
+    "num": 530,
+    "bab": 15,
+    "babNum": 13,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "おかし",
+    "romaji": "",
+    "arti": "Kue/Makanan Kecil"
+  },
+  {
+    "id": "imj_15_14",
+    "num": 531,
+    "bab": 15,
+    "babNum": 14,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "おきます",
+    "romaji": "",
+    "arti": "Meletakan"
+  },
+  {
+    "id": "imj_15_15",
+    "num": 532,
+    "bab": 15,
+    "babNum": 15,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "外国（がいこく）",
+    "romaji": "",
+    "arti": "Luar Negeri"
+  },
+  {
+    "id": "imj_15_16",
+    "num": 533,
+    "bab": 15,
+    "babNum": 16,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "かまいません",
+    "romaji": "",
+    "arti": "Tidak Apa-apa"
+  },
+  {
+    "id": "imj_15_17",
+    "num": 534,
+    "bab": 15,
+    "babNum": 17,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "きそく",
+    "romaji": "",
+    "arti": "Peraturan"
+  },
+  {
+    "id": "imj_15_18",
+    "num": 535,
+    "bab": 15,
+    "babNum": 18,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "きます",
+    "romaji": "",
+    "arti": "Datang"
+  },
+  {
+    "id": "imj_15_19",
+    "num": 536,
+    "bab": 15,
+    "babNum": 19,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "けっこんします",
+    "romaji": "",
+    "arti": "Menikah"
+  },
+  {
+    "id": "imj_15_20",
+    "num": 537,
+    "bab": 15,
+    "babNum": 20,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "高校生（こうこうせい）",
+    "romaji": "",
+    "arti": "siswa sma/smu"
+  },
+  {
+    "id": "imj_15_21",
+    "num": 538,
+    "bab": 15,
+    "babNum": 21,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "こえ",
+    "romaji": "",
+    "arti": "Suara"
+  },
+  {
+    "id": "imj_15_22",
+    "num": 539,
+    "bab": 15,
+    "babNum": 22,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "コップ",
+    "romaji": "",
+    "arti": "Cangkir"
+  },
+  {
+    "id": "imj_15_23",
+    "num": 540,
+    "bab": 15,
+    "babNum": 23,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "コンピューター",
+    "romaji": "",
+    "arti": "Komputer"
+  },
+  {
+    "id": "imj_15_24",
+    "num": 541,
+    "bab": 15,
+    "babNum": 24,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "さき",
+    "romaji": "",
+    "arti": "Duluan/Lebih dulu"
+  },
+  {
+    "id": "imj_15_25",
+    "num": 542,
+    "bab": 15,
+    "babNum": 25,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "さわります",
+    "romaji": "",
+    "arti": "Menyentuh"
+  },
+  {
+    "id": "imj_15_26",
+    "num": 543,
+    "bab": 15,
+    "babNum": 26,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "時間（じかん）",
+    "romaji": "",
+    "arti": "Waktu"
+  },
+  {
+    "id": "imj_15_27",
+    "num": 544,
+    "bab": 15,
+    "babNum": 27,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "しつもんします",
+    "romaji": "",
+    "arti": "Bertanya"
+  },
+  {
+    "id": "imj_15_28",
+    "num": 545,
+    "bab": 15,
+    "babNum": 28,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "しめます",
+    "romaji": "",
+    "arti": "Menutup"
+  },
+  {
+    "id": "imj_15_29",
+    "num": 546,
+    "bab": 15,
+    "babNum": 29,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "じゅうしょ",
+    "romaji": "",
+    "arti": "Alamat"
+  },
+  {
+    "id": "imj_15_30",
+    "num": 547,
+    "bab": 15,
+    "babNum": 30,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "小学校（しょうがっこう）",
+    "romaji": "",
+    "arti": "SD"
+  },
+  {
+    "id": "imj_15_31",
+    "num": 548,
+    "bab": 15,
+    "babNum": 31,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "しります",
+    "romaji": "",
+    "arti": "Kenal/Tahu"
+  },
+  {
+    "id": "imj_15_32",
+    "num": 549,
+    "bab": 15,
+    "babNum": 32,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "すみます",
+    "romaji": "",
+    "arti": "Tinggal"
+  },
+  {
+    "id": "imj_15_33",
+    "num": 550,
+    "bab": 15,
+    "babNum": 33,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "せつめい書（しょ）",
+    "romaji": "",
+    "arti": "Buku Panduan/Buku Penjelasan"
+  },
+  {
+    "id": "imj_15_34",
+    "num": 551,
+    "bab": 15,
+    "babNum": 34,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "たいへん",
+    "romaji": "",
+    "arti": "Sangat/Berat"
+  },
+  {
+    "id": "imj_15_35",
+    "num": 552,
+    "bab": 15,
+    "babNum": 35,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "たとえば",
+    "romaji": "",
+    "arti": "Contoh/Seperti"
+  },
+  {
+    "id": "imj_15_36",
+    "num": 553,
+    "bab": 15,
+    "babNum": 36,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "中学校（ちゅうがっこう）",
+    "romaji": "",
+    "arti": "SMP"
+  },
+  {
+    "id": "imj_15_37",
+    "num": 554,
+    "bab": 15,
+    "babNum": 37,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "つとめます",
+    "romaji": "",
+    "arti": "Bekerja"
+  },
+  {
+    "id": "imj_15_38",
+    "num": 555,
+    "bab": 15,
+    "babNum": 38,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "手（て）ぶくろ",
+    "romaji": "",
+    "arti": "Sarung Tangan"
+  },
+  {
+    "id": "imj_15_39",
+    "num": 556,
+    "bab": 15,
+    "babNum": 39,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "出（で）ます",
+    "romaji": "",
+    "arti": "Keluar"
+  },
+  {
+    "id": "imj_15_40",
+    "num": 557,
+    "bab": 15,
+    "babNum": 40,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "出口（でぐち）",
+    "romaji": "",
+    "arti": "Pintu Keluar"
+  },
+  {
+    "id": "imj_15_41",
+    "num": 558,
+    "bab": 15,
+    "babNum": 41,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "ドア",
+    "romaji": "",
+    "arti": "Pintu"
+  },
+  {
+    "id": "imj_15_42",
+    "num": 559,
+    "bab": 15,
+    "babNum": 42,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "とおります",
+    "romaji": "",
+    "arti": "Lewat/Melewati"
+  },
+  {
+    "id": "imj_15_43",
+    "num": 560,
+    "bab": 15,
+    "babNum": 43,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "長（なが）い",
+    "romaji": "",
+    "arti": "Panjang"
+  },
+  {
+    "id": "imj_15_44",
+    "num": 561,
+    "bab": 15,
+    "babNum": 44,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "にもつ",
+    "romaji": "",
+    "arti": "Barang"
+  },
+  {
+    "id": "imj_15_45",
+    "num": 562,
+    "bab": 15,
+    "babNum": 45,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "入（はい）ります",
+    "romaji": "",
+    "arti": "Masuk"
+  },
+  {
+    "id": "imj_15_46",
+    "num": 563,
+    "bab": 15,
+    "babNum": 46,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "はきます",
+    "romaji": "",
+    "arti": "Memakai(Celana,Sepatu,Kaos Kaki,dll)"
+  },
+  {
+    "id": "imj_15_47",
+    "num": 564,
+    "bab": 15,
+    "babNum": 47,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "はん長（ちょう）",
+    "romaji": "",
+    "arti": "Ketua Group/Ketua Kelompok/Ketua Regu"
+  },
+  {
+    "id": "imj_15_48",
+    "num": 565,
+    "bab": 15,
+    "babNum": 48,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "びじゅつかん",
+    "romaji": "",
+    "arti": "Gedung Kesenian"
+  },
+  {
+    "id": "imj_15_49",
+    "num": 566,
+    "bab": 15,
+    "babNum": 49,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "左（ひだり）がわ",
+    "romaji": "",
+    "arti": "Sebelah Kiri"
+  },
+  {
+    "id": "imj_15_50",
+    "num": 567,
+    "bab": 15,
+    "babNum": 50,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "ふとい",
+    "romaji": "",
+    "arti": "Gemuk"
+  },
+  {
+    "id": "imj_15_51",
+    "num": 568,
+    "bab": 15,
+    "babNum": 51,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "ほそい",
+    "romaji": "",
+    "arti": "Kurus,Ramping"
+  },
+  {
+    "id": "imj_15_52",
+    "num": 569,
+    "bab": 15,
+    "babNum": 52,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "右（みぎ）がわ",
+    "romaji": "",
+    "arti": "Sebelah Kanan"
+  },
+  {
+    "id": "imj_15_53",
+    "num": 570,
+    "bab": 15,
+    "babNum": 53,
+    "babTitle": "Aturan, Tempat & Ciri",
+    "jp": "ワイヤー",
+    "romaji": "",
+    "arti": "Kawat"
   },
   {
     "id": "imj_16_1",
-    "num": 330,
+    "num": 571,
     "bab": 16,
     "babNum": 1,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "のります (でんしゃに)",
-    "romaji": "norimasu (densha ni)",
-    "arti": "naik (kereta)"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "上（あ）げます",
+    "romaji": "",
+    "arti": "Mengangkat"
   },
   {
     "id": "imj_16_2",
-    "num": 331,
+    "num": 572,
     "bab": 16,
     "babNum": 2,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "おります (でんしゃを)",
-    "romaji": "orimasu (densha o)",
-    "arti": "turun (dari kereta)"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "あたまがいいです",
+    "romaji": "",
+    "arti": "Pintar/Pandai"
   },
   {
     "id": "imj_16_3",
-    "num": 332,
+    "num": 573,
     "bab": 16,
     "babNum": 3,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "のりかえます",
-    "romaji": "norikaemasu",
-    "arti": "transit, ganti kendaraan"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "後（あと）かたづけ",
+    "romaji": "",
+    "arti": "Membereskan kembali/Merapihkan kembali"
   },
   {
     "id": "imj_16_4",
-    "num": 333,
+    "num": 574,
     "bab": 16,
     "babNum": 4,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "あびます (シャワーを)",
-    "romaji": "abimasu (shawaa o)",
-    "arti": "mandi (shower)"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "あびます",
+    "romaji": "",
+    "arti": "Mandi"
   },
   {
     "id": "imj_16_5",
-    "num": 334,
+    "num": 575,
     "bab": 16,
     "babNum": 5,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "いれます / だします",
-    "romaji": "iremasu / dashimasu",
-    "arti": "memasukkan / mengeluarkan"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "あらいます",
+    "romaji": "",
+    "arti": "Mencuci"
   },
   {
     "id": "imj_16_6",
-    "num": 335,
+    "num": 576,
     "bab": 16,
     "babNum": 6,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "はいります (だいがくに)",
-    "romaji": "hairimasu (daigaku ni)",
-    "arti": "masuk (universitas)"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "いろ",
+    "romaji": "",
+    "arti": "Warna"
   },
   {
     "id": "imj_16_7",
-    "num": 336,
+    "num": 577,
     "bab": 16,
     "babNum": 7,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "でます (だいがくを)",
-    "romaji": "demasu (daigaku o)",
-    "arti": "lulus (dari universitas)"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "おふろ",
+    "romaji": "",
+    "arti": "Kamar Mandi"
   },
   {
     "id": "imj_16_8",
-    "num": 337,
+    "num": 578,
     "bab": 16,
     "babNum": 8,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "やめます (かいしゃを)",
-    "romaji": "yamemasu (kaisha o)",
-    "arti": "berhenti (dari perusahaan)"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "おります",
+    "romaji": "",
+    "arti": "Turun"
   },
   {
     "id": "imj_16_9",
-    "num": 338,
+    "num": 579,
     "bab": 16,
     "babNum": 9,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "おします",
-    "romaji": "oshimasu",
-    "arti": "menekan"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "買（か）いものします",
+    "romaji": "",
+    "arti": "Berbelanja"
   },
   {
     "id": "imj_16_10",
-    "num": 339,
+    "num": 580,
     "bab": 16,
     "babNum": 10,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "わかい / ながい / みじかい",
-    "romaji": "wakai / nagai / mijikai",
-    "arti": "muda / panjang / pendek"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "カーテン",
+    "romaji": "",
+    "arti": "Tirai/Gorden"
   },
   {
     "id": "imj_16_11",
-    "num": 340,
+    "num": 581,
     "bab": 16,
     "babNum": 11,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "あかるい / くらい",
-    "romaji": "akarui / kurai",
-    "arti": "terang / gelap"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "かお",
+    "romaji": "",
+    "arti": "Muka/Wajah"
   },
   {
     "id": "imj_16_12",
-    "num": 341,
+    "num": 582,
     "bab": 16,
     "babNum": 12,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "せが たかい / あたまが いい",
-    "romaji": "se ga takai / atama ga ii",
-    "arti": "berbadan tinggi / pintar"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "かがみ",
+    "romaji": "",
+    "arti": "Cermin"
   },
   {
     "id": "imj_16_13",
-    "num": 342,
+    "num": 583,
     "bab": 16,
     "babNum": 13,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "からだ / あたま / かみ / かお",
-    "romaji": "karada / atama / kami / kao",
-    "arti": "tubuh / kepala / rambut / wajah"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "かぎをかけます",
+    "romaji": "",
+    "arti": "Mengunci"
   },
   {
     "id": "imj_16_14",
-    "num": 343,
+    "num": 584,
     "bab": 16,
     "babNum": 14,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "め / みみ / くち / は",
-    "romaji": "me / mimi / kuchi / ha",
-    "arti": "mata / telinga / mulut / gigi"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "確認（かくにん）します",
+    "romaji": "",
+    "arti": "Menegaskan Kembali"
   },
   {
     "id": "imj_16_15",
-    "num": 344,
+    "num": 585,
     "bab": 16,
     "babNum": 15,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "おなか / あし",
-    "romaji": "onaka / ashi",
-    "arti": "perut / kaki"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "かみ",
+    "romaji": "",
+    "arti": "Kertas"
   },
   {
     "id": "imj_16_16",
-    "num": 345,
+    "num": 586,
     "bab": 16,
     "babNum": 16,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "サービス / ジョギング / シャワー",
-    "romaji": "saabisu / jogingu / shawaa",
-    "arti": "layanan / jogging / shower"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "カレーライス",
+    "romaji": "",
+    "arti": "Nasi Kare"
   },
   {
     "id": "imj_16_17",
-    "num": 346,
+    "num": 587,
     "bab": 16,
     "babNum": 17,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "みどり / おてら / じんじゃ",
-    "romaji": "midori / otera / jinja",
-    "arti": "hijau / kuil Buddha / kuil Shinto"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "危険（きけん）",
+    "romaji": "",
+    "arti": "Bahaya"
   },
   {
     "id": "imj_16_18",
-    "num": 347,
+    "num": 588,
     "bab": 16,
     "babNum": 18,
-    "babTitle": "Urutan Aktivitas & Ciri Fisik",
-    "jp": "どうやって / どの～",
-    "romaji": "douyatte / dono~",
-    "arti": "dengan cara bagaimana / ~ yang mana"
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "ケーキ",
+    "romaji": "",
+    "arti": "Kue tart"
+  },
+  {
+    "id": "imj_16_19",
+    "num": 589,
+    "bab": 16,
+    "babNum": 19,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "子（こ）ども",
+    "romaji": "",
+    "arti": "Anak-anak"
+  },
+  {
+    "id": "imj_16_20",
+    "num": 590,
+    "bab": 16,
+    "babNum": 20,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "さんぽします",
+    "romaji": "",
+    "arti": "Jalan-jalan"
+  },
+  {
+    "id": "imj_16_21",
+    "num": 591,
+    "bab": 16,
+    "babNum": 21,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "じっしゅうします",
+    "romaji": "",
+    "arti": "Praktek"
+  },
+  {
+    "id": "imj_16_22",
+    "num": 592,
+    "bab": 16,
+    "babNum": 22,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "シャワー",
+    "romaji": "",
+    "arti": "Shower"
+  },
+  {
+    "id": "imj_16_23",
+    "num": 593,
+    "bab": 16,
+    "babNum": 23,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "じゅんびします",
+    "romaji": "",
+    "arti": "Mempersiapkan"
+  },
+  {
+    "id": "imj_16_24",
+    "num": 594,
+    "bab": 16,
+    "babNum": 24,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "じょうぶ",
+    "romaji": "",
+    "arti": "Kuat"
+  },
+  {
+    "id": "imj_16_25",
+    "num": 595,
+    "bab": 16,
+    "babNum": 25,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "せまい",
+    "romaji": "",
+    "arti": "Sempit"
+  },
+  {
+    "id": "imj_16_26",
+    "num": 596,
+    "bab": 16,
+    "babNum": 26,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "そります",
+    "romaji": "",
+    "arti": "Mencukur(Kumis,jenggot)"
+  },
+  {
+    "id": "imj_16_27",
+    "num": 597,
+    "bab": 16,
+    "babNum": 27,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "ダンス",
+    "romaji": "",
+    "arti": "Dansa"
+  },
+  {
+    "id": "imj_16_28",
+    "num": 598,
+    "bab": 16,
+    "babNum": 28,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "電話（でんわ）をかけます",
+    "romaji": "",
+    "arti": "Menelpon"
+  },
+  {
+    "id": "imj_16_29",
+    "num": 599,
+    "bab": 16,
+    "babNum": 29,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "どうぐ",
+    "romaji": "",
+    "arti": "Alat"
+  },
+  {
+    "id": "imj_16_30",
+    "num": 600,
+    "bab": 16,
+    "babNum": 30,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "なおします",
+    "romaji": "",
+    "arti": "Memperbaiki"
+  },
+  {
+    "id": "imj_16_31",
+    "num": 601,
+    "bab": 16,
+    "babNum": 31,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "人（にん）ぎょう",
+    "romaji": "",
+    "arti": "Boneka"
+  },
+  {
+    "id": "imj_16_32",
+    "num": 602,
+    "bab": 16,
+    "babNum": 32,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "のりかえます",
+    "romaji": "",
+    "arti": "Ganti Kendaraan"
+  },
+  {
+    "id": "imj_16_33",
+    "num": 603,
+    "bab": 16,
+    "babNum": 33,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "のります",
+    "romaji": "",
+    "arti": "Naik"
+  },
+  {
+    "id": "imj_16_34",
+    "num": 604,
+    "bab": 16,
+    "babNum": 34,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "バスてい",
+    "romaji": "",
+    "arti": "Halte bis"
+  },
+  {
+    "id": "imj_16_35",
+    "num": 605,
+    "bab": 16,
+    "babNum": 35,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "はな",
+    "romaji": "",
+    "arti": "Hidung"
+  },
+  {
+    "id": "imj_16_36",
+    "num": 606,
+    "bab": 16,
+    "babNum": 36,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "ひげ",
+    "romaji": "",
+    "arti": "Kumis/Jenggot"
+  },
+  {
+    "id": "imj_16_37",
+    "num": 607,
+    "bab": 16,
+    "babNum": 37,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "びょう気（き）",
+    "romaji": "",
+    "arti": "Sakit"
+  },
+  {
+    "id": "imj_16_38",
+    "num": 608,
+    "bab": 16,
+    "babNum": 38,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "ひらきます",
+    "romaji": "",
+    "arti": "Membuka(buku,kamus)"
+  },
+  {
+    "id": "imj_16_39",
+    "num": 609,
+    "bab": 16,
+    "babNum": 39,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "ふべん",
+    "romaji": "",
+    "arti": "Tidak praktis"
+  },
+  {
+    "id": "imj_16_40",
+    "num": 610,
+    "bab": 16,
+    "babNum": 40,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "べんとう",
+    "romaji": "",
+    "arti": "Bekal Makanan"
+  },
+  {
+    "id": "imj_16_41",
+    "num": 611,
+    "bab": 16,
+    "babNum": 41,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "ほうこくします",
+    "romaji": "",
+    "arti": "Melapor"
+  },
+  {
+    "id": "imj_16_42",
+    "num": 612,
+    "bab": 16,
+    "babNum": 42,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "マイク",
+    "romaji": "",
+    "arti": "Mikrophone"
+  },
+  {
+    "id": "imj_16_43",
+    "num": 613,
+    "bab": 16,
+    "babNum": 43,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "みがきます",
+    "romaji": "",
+    "arti": "Menggosok"
+  },
+  {
+    "id": "imj_16_44",
+    "num": 614,
+    "bab": 16,
+    "babNum": 44,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "道（みち）",
+    "romaji": "",
+    "arti": "Jalan"
+  },
+  {
+    "id": "imj_16_45",
+    "num": 615,
+    "bab": 16,
+    "babNum": 45,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "目（め）",
+    "romaji": "",
+    "arti": "Mata"
+  },
+  {
+    "id": "imj_16_46",
+    "num": 616,
+    "bab": 16,
+    "babNum": 46,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "めがねをかけます",
+    "romaji": "",
+    "arti": "Memakai Kaca Mata"
+  },
+  {
+    "id": "imj_16_47",
+    "num": 617,
+    "bab": 16,
+    "babNum": 47,
+    "babTitle": "Urutan Kegiatan & Kebersihan",
+    "jp": "わたります",
+    "romaji": "",
+    "arti": "Menyeberang"
   },
   {
     "id": "imj_17_1",
-    "num": 348,
+    "num": 618,
     "bab": 17,
     "babNum": 1,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "おぼえます / わすれます",
-    "romaji": "oboemasu / wasuremasu",
-    "arti": "mengingat, menghafal / lupa"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "あぶない",
+    "romaji": "",
+    "arti": "Bahaya"
   },
   {
     "id": "imj_17_2",
-    "num": 349,
+    "num": 619,
     "bab": 17,
     "babNum": 2,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "なくします",
-    "romaji": "nakushimasu",
-    "arti": "menghilangkan"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "カード",
+    "romaji": "",
+    "arti": "Kartu"
   },
   {
     "id": "imj_17_3",
-    "num": 350,
+    "num": 620,
     "bab": 17,
     "babNum": 3,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "だします (レポートを)",
-    "romaji": "dashimasu (repooto o)",
-    "arti": "menyerahkan (laporan)"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "かいとうようし",
+    "romaji": "",
+    "arti": "Lembar Jawaban"
   },
   {
     "id": "imj_17_4",
-    "num": 351,
+    "num": 621,
     "bab": 17,
     "babNum": 4,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "はらいます / かえします",
-    "romaji": "haraimasu / kaeshimasu",
-    "arti": "membayar / mengembalikan"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "火気厳禁（かきげんきん）",
+    "romaji": "",
+    "arti": "Larangan Menyalakan Api"
   },
   {
     "id": "imj_17_5",
-    "num": 352,
+    "num": 622,
     "bab": 17,
     "babNum": 5,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "でかけます / ぬぎます",
-    "romaji": "dekakemasu / nugimasu",
-    "arti": "pergi keluar / melepas (pakaian/sepatu)"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "かぶります",
+    "romaji": "",
+    "arti": "Memakai(Topi,dll)"
   },
   {
     "id": "imj_17_6",
-    "num": 353,
+    "num": 623,
     "bab": 17,
     "babNum": 6,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "もって いきます / もって きます",
-    "romaji": "motte ikimasu / motte kimasu",
-    "arti": "membawa pergi / membawa datang"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "きっ手（て）",
+    "romaji": "",
+    "arti": "Perangko"
   },
   {
     "id": "imj_17_7",
-    "num": 354,
+    "num": 624,
     "bab": 17,
     "babNum": 7,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "しんぱいします / ざんぎょうします",
-    "romaji": "shinpai shimasu / zangyou shimasu",
-    "arti": "khawatir / lembur"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "禁煙（きんえん）",
+    "romaji": "",
+    "arti": "Dilarang Merokok"
   },
   {
     "id": "imj_17_8",
-    "num": 355,
+    "num": 625,
     "bab": 17,
     "babNum": 8,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "しゅっちょうします",
-    "romaji": "shucchou shimasu",
-    "arti": "dinas luar"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "禁止（きんし）",
+    "romaji": "",
+    "arti": "Larangan"
   },
   {
     "id": "imj_17_9",
-    "num": 356,
+    "num": 626,
     "bab": 17,
     "babNum": 9,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "のみます (くすりを)",
-    "romaji": "nomimasu (kusuri o)",
-    "arti": "minum (obat)"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "こと",
+    "romaji": "",
+    "arti": "Hal,sesuatu"
   },
   {
     "id": "imj_17_10",
-    "num": 357,
+    "num": 627,
     "bab": 17,
     "babNum": 10,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "はいります (おふろに)",
-    "romaji": "hairimasu (ofuro ni)",
-    "arti": "mandi berendam"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "さとう",
+    "romaji": "",
+    "arti": "Gula"
   },
   {
     "id": "imj_17_11",
-    "num": 358,
+    "num": 628,
     "bab": 17,
     "babNum": 11,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "たいせつ (な) / だいじょうぶ (な)",
-    "romaji": "taisetsu (na) / daijoubu (na)",
-    "arti": "penting / tidak apa-apa"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "ざんぎょうします",
+    "romaji": "",
+    "arti": "Kerja Lembur"
   },
   {
     "id": "imj_17_12",
-    "num": 359,
+    "num": 629,
     "bab": 17,
     "babNum": 12,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "あぶない",
-    "romaji": "abunai",
-    "arti": "berbahaya"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "じぶん",
+    "romaji": "",
+    "arti": "Diri sendiri"
   },
   {
     "id": "imj_17_13",
-    "num": 360,
+    "num": 630,
     "bab": 17,
     "babNum": 13,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "きんえん / ほけんしょう",
-    "romaji": "kinen / hokenshou",
-    "arti": "dilarang merokok / kartu asuransi"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "しまいます",
+    "romaji": "",
+    "arti": "Menyimpan ditempat semula"
   },
   {
     "id": "imj_17_14",
-    "num": 361,
+    "num": 631,
     "bab": 17,
     "babNum": 14,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "ねつ / びょうき / くすり / おふろ",
-    "romaji": "netsu / byouki / kusuri / ofuro",
-    "arti": "demam / sakit / obat / bak mandi"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "しんごう",
+    "romaji": "",
+    "arti": "Lampu Rambu-rambu Lalu Lintas"
   },
   {
     "id": "imj_17_15",
-    "num": 362,
+    "num": 632,
     "bab": 17,
     "babNum": 15,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "うわぎ / したぎ",
-    "romaji": "uwagi / shitagi",
-    "arti": "jaket, baju luar / pakaian dalam"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "しんぱいします",
+    "romaji": "",
+    "arti": "Khawatir"
   },
   {
     "id": "imj_17_16",
-    "num": 363,
+    "num": 633,
     "bab": 17,
     "babNum": 16,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "～までに / ですから",
-    "romaji": "~made ni / desukara",
-    "arti": "paling lambat ~ / oleh karena itu"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "スイッチ",
+    "romaji": "",
+    "arti": "Saklar"
   },
   {
     "id": "imj_17_17",
-    "num": 364,
+    "num": 634,
     "bab": 17,
     "babNum": 17,
-    "babTitle": "Larangan, Kewajiban & Kesehatan (~Nai)",
-    "jp": "どう しましたか / いたい",
-    "romaji": "dou shimashita ka / itai",
-    "arti": "ada apa / sakit, nyeri"
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "たいせつ",
+    "romaji": "",
+    "arti": "Penting"
+  },
+  {
+    "id": "imj_17_18",
+    "num": 635,
+    "bab": 17,
+    "babNum": 18,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "たいそうします",
+    "romaji": "",
+    "arti": "Senam"
+  },
+  {
+    "id": "imj_17_19",
+    "num": 636,
+    "bab": 17,
+    "babNum": 19,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "立入禁止（たちいりきんし）",
+    "romaji": "",
+    "arti": "Dilarang Masuk"
+  },
+  {
+    "id": "imj_17_20",
+    "num": 637,
+    "bab": 17,
+    "babNum": 20,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "立（た）ちます",
+    "romaji": "",
+    "arti": "Berdiri"
+  },
+  {
+    "id": "imj_17_21",
+    "num": 638,
+    "bab": 17,
+    "babNum": 21,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "つくります",
+    "romaji": "",
+    "arti": "Membuat"
+  },
+  {
+    "id": "imj_17_22",
+    "num": 639,
+    "bab": 17,
+    "babNum": 22,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "電話（でんわ）ばんごう",
+    "romaji": "",
+    "arti": "Nomor telepon"
+  },
+  {
+    "id": "imj_17_23",
+    "num": 640,
+    "bab": 17,
+    "babNum": 23,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "とまります",
+    "romaji": "",
+    "arti": "Berhenti/Menginap"
+  },
+  {
+    "id": "imj_17_24",
+    "num": 641,
+    "bab": 17,
+    "babNum": 24,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "なります",
+    "romaji": "",
+    "arti": "Menjadi"
+  },
+  {
+    "id": "imj_17_25",
+    "num": 642,
+    "bab": 17,
+    "babNum": 25,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "何（なん）でも",
+    "romaji": "",
+    "arti": "Apa Saja/Apa pun"
+  },
+  {
+    "id": "imj_17_26",
+    "num": 643,
+    "bab": 17,
+    "babNum": 26,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "にっき",
+    "romaji": "",
+    "arti": "Buku Catatan Harian"
+  },
+  {
+    "id": "imj_17_27",
+    "num": 644,
+    "bab": 17,
+    "babNum": 27,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "ぬぎます",
+    "romaji": "",
+    "arti": "Membuka Pakaian"
+  },
+  {
+    "id": "imj_17_28",
+    "num": 645,
+    "bab": 17,
+    "babNum": 28,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "はしります",
+    "romaji": "",
+    "arti": "Berlari"
+  },
+  {
+    "id": "imj_17_29",
+    "num": 646,
+    "bab": 17,
+    "babNum": 29,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "はらいます",
+    "romaji": "",
+    "arti": "Membayar"
+  },
+  {
+    "id": "imj_17_30",
+    "num": 647,
+    "bab": 17,
+    "babNum": 30,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "ばんごうじゅん",
+    "romaji": "",
+    "arti": "Nomor Urut"
+  },
+  {
+    "id": "imj_17_31",
+    "num": 648,
+    "bab": 17,
+    "babNum": 31,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "火（ひ）",
+    "romaji": "",
+    "arti": "Api"
+  },
+  {
+    "id": "imj_17_32",
+    "num": 649,
+    "bab": 17,
+    "babNum": 32,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "ベルトコンベヤー",
+    "romaji": "",
+    "arti": "Ban berjalan/Conveyor"
+  },
+  {
+    "id": "imj_17_33",
+    "num": 650,
+    "bab": 17,
+    "babNum": 33,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "ヘルメット",
+    "romaji": "",
+    "arti": "Helm"
+  },
+  {
+    "id": "imj_17_34",
+    "num": 651,
+    "bab": 17,
+    "babNum": 34,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "ペンケース",
+    "romaji": "",
+    "arti": "Tempat pensil/Kotak Tempat Pensil"
+  },
+  {
+    "id": "imj_17_35",
+    "num": 652,
+    "bab": 17,
+    "babNum": 35,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "ほかの",
+    "romaji": "",
+    "arti": "Yang lain"
+  },
+  {
+    "id": "imj_17_36",
+    "num": 653,
+    "bab": 17,
+    "babNum": 36,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "保護帽（ほごぼう）",
+    "romaji": "",
+    "arti": "Pelindung kepala"
+  },
+  {
+    "id": "imj_17_37",
+    "num": 654,
+    "bab": 17,
+    "babNum": 37,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "ボタン",
+    "romaji": "",
+    "arti": "Tombol/kancing"
+  },
+  {
+    "id": "imj_17_38",
+    "num": 655,
+    "bab": 17,
+    "babNum": 38,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "まもります",
+    "romaji": "",
+    "arti": "Mematuhi/Menjaga"
+  },
+  {
+    "id": "imj_17_39",
+    "num": 656,
+    "bab": 17,
+    "babNum": 39,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "見（み）せます",
+    "romaji": "",
+    "arti": "Memperlihatkan"
+  },
+  {
+    "id": "imj_17_40",
+    "num": 657,
+    "bab": 17,
+    "babNum": 40,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "みぶんしょうめいしょ",
+    "romaji": "",
+    "arti": "Kartu Identitas/Ktp"
+  },
+  {
+    "id": "imj_17_41",
+    "num": 658,
+    "bab": 17,
+    "babNum": 41,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "よごします",
+    "romaji": "",
+    "arti": "Mengotori"
+  },
+  {
+    "id": "imj_17_42",
+    "num": 659,
+    "bab": 17,
+    "babNum": 42,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "れんらくします",
+    "romaji": "",
+    "arti": "Menghubungi"
+  },
+  {
+    "id": "imj_17_43",
+    "num": 660,
+    "bab": 17,
+    "babNum": 43,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "わすれます",
+    "romaji": "",
+    "arti": "Lupa"
+  },
+  {
+    "id": "imj_17_44",
+    "num": 661,
+    "bab": 17,
+    "babNum": 44,
+    "babTitle": "Larangan & Keselamatan",
+    "jp": "わたします",
+    "romaji": "",
+    "arti": "Menyerahkan"
   },
   {
     "id": "imj_18_1",
-    "num": 365,
+    "num": 662,
     "bab": 18,
     "babNum": 1,
-    "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
-    "jp": "できます",
-    "romaji": "dekimasu",
-    "arti": "bisa, mampu"
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "あいさつします",
+    "romaji": "",
+    "arti": "Menberi salam"
   },
   {
     "id": "imj_18_2",
-    "num": 366,
+    "num": 663,
     "bab": 18,
     "babNum": 2,
-    "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
-    "jp": "あらいます / ひきます",
-    "romaji": "araimasu / hikimasu",
-    "arti": "mencuci / bermain (alat musik petik/piano)"
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "うけます",
+    "romaji": "",
+    "arti": "Mengikuti"
   },
   {
     "id": "imj_18_3",
-    "num": 367,
+    "num": 664,
     "bab": 18,
     "babNum": 3,
-    "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
-    "jp": "うたいます / あつめます",
-    "romaji": "utaimasu / atsumemasu",
-    "arti": "menyanyi / mengumpulkan"
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "うんどう会（かい）",
+    "romaji": "",
+    "arti": "Pertandingan olah raga"
   },
   {
     "id": "imj_18_4",
-    "num": 368,
+    "num": 665,
     "bab": 18,
     "babNum": 4,
-    "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
-    "jp": "すてます / かえます",
-    "romaji": "sutemasu / kaemasu",
-    "arti": "membuang / menukar"
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "およぎます",
+    "romaji": "",
+    "arti": "Berenang"
   },
   {
     "id": "imj_18_5",
-    "num": 369,
+    "num": 666,
     "bab": 18,
     "babNum": 5,
-    "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
-    "jp": "うんてんします / よやくします",
-    "romaji": "unten shimasu / yoyaku shimasu",
-    "arti": "menyetir / memesan tempat"
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "ガス",
+    "romaji": "",
+    "arti": "Gas"
   },
   {
     "id": "imj_18_6",
-    "num": 370,
+    "num": 667,
     "bab": 18,
     "babNum": 6,
-    "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
-    "jp": "けんがくします",
-    "romaji": "kengaku shimasu",
-    "arti": "meninjau (pabrik/tempat)"
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "かならず",
+    "romaji": "",
+    "arti": "Pasti"
   },
   {
     "id": "imj_18_7",
-    "num": 371,
+    "num": 668,
     "bab": 18,
     "babNum": 7,
-    "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
-    "jp": "ピアノ / ～メートル",
-    "romaji": "piano / ~meetoru",
-    "arti": "piano / ~ meter"
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "かんがえます",
+    "romaji": "",
+    "arti": "Berpikir"
   },
   {
     "id": "imj_18_8",
-    "num": 372,
+    "num": 669,
     "bab": 18,
     "babNum": 8,
-    "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
-    "jp": "げんきん / しゅみ / にっき",
-    "romaji": "genkin / shumi / nikki",
-    "arti": "uang tunai / hobi / buku harian"
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "きこく",
+    "romaji": "",
+    "arti": "Pulang ke negara"
   },
   {
     "id": "imj_18_9",
-    "num": 373,
+    "num": 670,
     "bab": 18,
     "babNum": 9,
-    "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
-    "jp": "おいのり / かちょう / ぶちょう / しゃちょう",
-    "romaji": "oinori / kachou / buchou / shachou",
-    "arti": "doa / kepala seksi / kepala bagian / direktur"
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "ギター",
+    "romaji": "",
+    "arti": "Gitar"
   },
   {
     "id": "imj_18_10",
-    "num": 374,
+    "num": 671,
     "bab": 18,
     "babNum": 10,
-    "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
-    "jp": "どうぶつ / うま",
-    "romaji": "doubutsu / uma",
-    "arti": "hewan / kuda"
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "しゅっぱつ",
+    "romaji": "",
+    "arti": "Keberangkatan"
   },
   {
     "id": "imj_18_11",
-    "num": 375,
+    "num": 672,
     "bab": 18,
     "babNum": 11,
-    "babTitle": "Kemampuan, Hobi & Bentuk Kamus",
-    "jp": "なかなか / ぜひ",
-    "romaji": "nakanaka / zehi",
-    "arti": "tidak mudah (diikuti negatif) / pasti, silakan sekali"
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "しゅみ",
+    "romaji": "",
+    "arti": "Hobi"
+  },
+  {
+    "id": "imj_18_12",
+    "num": 673,
+    "bab": 18,
+    "babNum": 12,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "せいせき",
+    "romaji": "",
+    "arti": "Hasil/Nilai"
+  },
+  {
+    "id": "imj_18_13",
+    "num": 674,
+    "bab": 18,
+    "babNum": 13,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "大会（たいかい）",
+    "romaji": "",
+    "arti": "Pertandingan"
+  },
+  {
+    "id": "imj_18_14",
+    "num": 675,
+    "bab": 18,
+    "babNum": 14,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "ちゃんと",
+    "romaji": "",
+    "arti": "Dengan tepat"
+  },
+  {
+    "id": "imj_18_15",
+    "num": 676,
+    "bab": 18,
+    "babNum": 15,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "つり",
+    "romaji": "",
+    "arti": "Pancing"
+  },
+  {
+    "id": "imj_18_16",
+    "num": 677,
+    "bab": 18,
+    "babNum": 16,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "手（て）じゅん",
+    "romaji": "",
+    "arti": "Urutan Proses/Prosedur"
+  },
+  {
+    "id": "imj_18_17",
+    "num": 678,
+    "bab": 18,
+    "babNum": 17,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "できます",
+    "romaji": "",
+    "arti": "Bisa/dapat"
+  },
+  {
+    "id": "imj_18_18",
+    "num": 679,
+    "bab": 18,
+    "babNum": 18,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "点検（てんけん）します",
+    "romaji": "",
+    "arti": "Memeriksa"
+  },
+  {
+    "id": "imj_18_19",
+    "num": 680,
+    "bab": 18,
+    "babNum": 19,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "ノックします",
+    "romaji": "",
+    "arti": "Mengetuk"
+  },
+  {
+    "id": "imj_18_20",
+    "num": 681,
+    "bab": 18,
+    "babNum": 20,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "ひきます",
+    "romaji": "",
+    "arti": "Menarik"
+  },
+  {
+    "id": "imj_18_21",
+    "num": 682,
+    "bab": 18,
+    "babNum": 21,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "ピンポン",
+    "romaji": "",
+    "arti": "Tenis meja"
+  },
+  {
+    "id": "imj_18_22",
+    "num": 683,
+    "bab": 18,
+    "babNum": 22,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "ぶんかいします",
+    "romaji": "",
+    "arti": "Membongkar"
+  },
+  {
+    "id": "imj_18_23",
+    "num": 684,
+    "bab": 18,
+    "babNum": 23,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "ボーリング",
+    "romaji": "",
+    "arti": "Bowling"
+  },
+  {
+    "id": "imj_18_24",
+    "num": 685,
+    "bab": 18,
+    "babNum": 24,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "もえないゴミ",
+    "romaji": "",
+    "arti": "Sampah tak dapat dibakar"
+  },
+  {
+    "id": "imj_18_25",
+    "num": 686,
+    "bab": 18,
+    "babNum": 25,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "もえるゴミ",
+    "romaji": "",
+    "arti": "Sampah yang dapat dibakar"
+  },
+  {
+    "id": "imj_18_26",
+    "num": 687,
+    "bab": 18,
+    "babNum": 26,
+    "babTitle": "Kemampuan, Hobi & Prosedur",
+    "jp": "もとせん",
+    "romaji": "",
+    "arti": "Kran Gas utama"
   },
   {
     "id": "imj_19_1",
-    "num": 376,
+    "num": 688,
     "bab": 19,
     "babNum": 1,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "のぼります (やまに)",
-    "romaji": "noborimasu (yama ni)",
-    "arti": "mendaki (gunung)"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "うみ",
+    "romaji": "",
+    "arti": "Laut"
   },
   {
     "id": "imj_19_2",
-    "num": 377,
+    "num": 689,
     "bab": 19,
     "babNum": 2,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "とまります (ホテルに)",
-    "romaji": "tomarimasu (hoteru ni)",
-    "arti": "menginap (di hotel)"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "おとします",
+    "romaji": "",
+    "arti": "Menjatuhkan"
   },
   {
     "id": "imj_19_3",
-    "num": 378,
+    "num": 690,
     "bab": 19,
     "babNum": 3,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "そうじします / せんたくします",
-    "romaji": "souji shimasu / sentaku shimasu",
-    "arti": "membersihkan / mencuci pakaian"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "おなかがいっぱいです",
+    "romaji": "",
+    "arti": "Kenyang"
   },
   {
     "id": "imj_19_4",
-    "num": 379,
+    "num": 691,
     "bab": 19,
     "babNum": 4,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "れんしゅうします",
-    "romaji": "renshuu shimasu",
-    "arti": "berlatih"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "おばあさん",
+    "romaji": "",
+    "arti": "Nenek (Orang lain)"
   },
   {
     "id": "imj_19_5",
-    "num": 380,
+    "num": 692,
     "bab": 19,
     "babNum": 5,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "なります",
-    "romaji": "narimasu",
-    "arti": "menjadi"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "かじ",
+    "romaji": "",
+    "arti": "Kebakaran"
   },
   {
     "id": "imj_19_6",
-    "num": 381,
+    "num": 693,
     "bab": 19,
     "babNum": 6,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "ねむい / つよい / よわい",
-    "romaji": "nemui / tsuyoi / yowai",
-    "arti": "mengantuk / kuat / lemah"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "風（かぜ）",
+    "romaji": "",
+    "arti": "Angin"
   },
   {
     "id": "imj_19_7",
-    "num": 382,
+    "num": 694,
     "bab": 19,
     "babNum": 7,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "ちょうしが いい / わるい",
-    "romaji": "choushi ga ii / warui",
-    "arti": "kondisi baik / buruk"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "木（き）",
+    "romaji": "",
+    "arti": "Pohon"
   },
   {
     "id": "imj_19_8",
-    "num": 383,
+    "num": 695,
     "bab": 19,
     "babNum": 8,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "ちょうし / ゴルフ / すもう",
-    "romaji": "choushi / gorufu / sumou",
-    "arti": "kondisi / golf / sumo"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "きもの",
+    "romaji": "",
+    "arti": "Pakaian adat Jepang"
   },
   {
     "id": "imj_19_9",
-    "num": 384,
+    "num": 696,
     "bab": 19,
     "babNum": 9,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "おちゃ / ひ",
-    "romaji": "ocha / hi",
-    "arti": "upacara minum teh / hari"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "じこ",
+    "romaji": "",
+    "arti": "Kecelakaan"
   },
   {
     "id": "imj_19_10",
-    "num": 385,
+    "num": 697,
     "bab": 19,
     "babNum": 10,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "いちど / いちども",
-    "romaji": "ichido / ichido mo",
-    "arti": "sekali / sekali pun tidak"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "じしん",
+    "romaji": "",
+    "arti": "Gempa"
   },
   {
     "id": "imj_19_11",
-    "num": 386,
+    "num": 698,
     "bab": 19,
     "babNum": 11,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "だんだん / もうすぐ",
-    "romaji": "dandan / mousugu",
-    "arti": "lama-kelamaan / sebentar lagi"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "しにます",
+    "romaji": "",
+    "arti": "Meninggal dunia"
   },
   {
     "id": "imj_19_12",
-    "num": 387,
+    "num": 699,
     "bab": 19,
     "babNum": 12,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "おかげさまで / かんぱい",
-    "romaji": "okagesama de / kanpai",
-    "arti": "berkat doa Anda / bersulang"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "ストーブ",
+    "romaji": "",
+    "arti": "Pemanas ruangan"
   },
   {
     "id": "imj_19_13",
-    "num": 388,
+    "num": 700,
     "bab": 19,
     "babNum": 13,
-    "babTitle": "Pengalaman (~Ta Koto ga Arimasu) & Perubahan",
-    "jp": "ダイエット / むり (な)",
-    "romaji": "daietto / muri (na)",
-    "arti": "diet / berlebihan, mustahil"
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "たいいんします",
+    "romaji": "",
+    "arti": "Keluar dari rumah sakit"
+  },
+  {
+    "id": "imj_19_14",
+    "num": 701,
+    "bab": 19,
+    "babNum": 14,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "たいふう",
+    "romaji": "",
+    "arti": "Badai"
+  },
+  {
+    "id": "imj_19_15",
+    "num": 702,
+    "bab": 19,
+    "babNum": 15,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "だんだん",
+    "romaji": "",
+    "arti": "Sedikit demi sedikit"
+  },
+  {
+    "id": "imj_19_16",
+    "num": 703,
+    "bab": 19,
+    "babNum": 16,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "ディズニーランド",
+    "romaji": "",
+    "arti": "Disney land"
+  },
+  {
+    "id": "imj_19_17",
+    "num": 704,
+    "bab": 19,
+    "babNum": 17,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "テーブル",
+    "romaji": "",
+    "arti": "Meja bundar"
+  },
+  {
+    "id": "imj_19_18",
+    "num": 705,
+    "bab": 19,
+    "babNum": 18,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "天気（てんき）",
+    "romaji": "",
+    "arti": "Cuaca"
+  },
+  {
+    "id": "imj_19_19",
+    "num": 706,
+    "bab": 19,
+    "babNum": 19,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "とびます",
+    "romaji": "",
+    "arti": "Terbang"
+  },
+  {
+    "id": "imj_19_20",
+    "num": 707,
+    "bab": 19,
+    "babNum": 20,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "なつ休（やす）み",
+    "romaji": "",
+    "arti": "Libur musim panas"
+  },
+  {
+    "id": "imj_19_21",
+    "num": 708,
+    "bab": 19,
+    "babNum": 21,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "にゅういんします",
+    "romaji": "",
+    "arti": "Masuk rumah sakit"
+  },
+  {
+    "id": "imj_19_22",
+    "num": 709,
+    "bab": 19,
+    "babNum": 22,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "のど",
+    "romaji": "",
+    "arti": "Tenggorokan"
+  },
+  {
+    "id": "imj_19_23",
+    "num": 710,
+    "bab": 19,
+    "babNum": 23,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "のどがかわきます",
+    "romaji": "",
+    "arti": "Haus"
+  },
+  {
+    "id": "imj_19_24",
+    "num": 711,
+    "bab": 19,
+    "babNum": 24,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "のぼります",
+    "romaji": "",
+    "arti": "Memanjat/Naik (Pohon, gunung)"
+  },
+  {
+    "id": "imj_19_25",
+    "num": 712,
+    "bab": 19,
+    "babNum": 25,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "ふね",
+    "romaji": "",
+    "arti": "Kapal laut"
+  },
+  {
+    "id": "imj_19_26",
+    "num": 713,
+    "bab": 19,
+    "babNum": 26,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "やけます",
+    "romaji": "",
+    "arti": "Terbakar"
+  },
+  {
+    "id": "imj_19_27",
+    "num": 714,
+    "bab": 19,
+    "babNum": 27,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "ゆうべ",
+    "romaji": "",
+    "arti": "Tadi malam"
+  },
+  {
+    "id": "imj_19_28",
+    "num": 715,
+    "bab": 19,
+    "babNum": 28,
+    "babTitle": "Pengalaman, Alam & Kondisi",
+    "jp": "ゆき",
+    "romaji": "",
+    "arti": "Salju"
   },
   {
     "id": "imj_20_1",
-    "num": 389,
+    "num": 716,
     "bab": 20,
     "babNum": 1,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "いります (ビザが)",
-    "romaji": "irimasu (biza ga)",
-    "arti": "memerlukan (visa)"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "足元注意（あしもとちゅうい）",
+    "romaji": "",
+    "arti": "Hati-hati langkah"
   },
   {
     "id": "imj_20_2",
-    "num": 390,
+    "num": 717,
     "bab": 20,
     "babNum": 2,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "しらべます / なおします",
-    "romaji": "shirabemasu / naoshimasu",
-    "arti": "memeriksa / memperbaiki"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "あな",
+    "romaji": "",
+    "arti": "Lubang"
   },
   {
     "id": "imj_20_3",
-    "num": 391,
+    "num": 718,
     "bab": 20,
     "babNum": 3,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "しゅうりします",
-    "romaji": "shuuri shimasu",
-    "arti": "mereparasi"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "あやまります",
+    "romaji": "",
+    "arti": "Meminta maaf"
   },
   {
     "id": "imj_20_4",
-    "num": 392,
+    "num": 719,
     "bab": 20,
     "babNum": 4,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "でんわします",
-    "romaji": "denwa shimasu",
-    "arti": "menelepon"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "安全（あんぜん）ぐつ",
+    "romaji": "",
+    "arti": "Sepatu pengaman"
   },
   {
     "id": "imj_20_5",
-    "num": 393,
+    "num": 720,
     "bab": 20,
     "babNum": 5,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "ぼく / きみ / ～くん",
-    "romaji": "boku / kimi / ~kun",
-    "arti": "aku (laki-laki) / kamu / akhiran nama (kasual)"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "オイル",
+    "romaji": "",
+    "arti": "Oli"
   },
   {
     "id": "imj_20_6",
-    "num": 394,
+    "num": 721,
     "bab": 20,
     "babNum": 6,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "うん / ううん",
-    "romaji": "un / uun",
-    "arti": "ya (kasual) / tidak (kasual)"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "おきば",
+    "romaji": "",
+    "arti": "Tempat menyimpan barang"
   },
   {
     "id": "imj_20_7",
-    "num": 395,
+    "num": 722,
     "bab": 20,
     "babNum": 7,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "サラリーマン / ことば",
-    "romaji": "sarariiman / kotoba",
-    "arti": "pegawai kantor / kata, bahasa"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "おこります",
+    "romaji": "",
+    "arti": "Marah"
   },
   {
     "id": "imj_20_8",
-    "num": 396,
+    "num": 723,
     "bab": 20,
     "babNum": 8,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "ぶっか / きもの / ビザ",
-    "romaji": "bukka / kimono / biza",
-    "arti": "harga barang / kimono / visa"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "かいしょうします",
+    "romaji": "",
+    "arti": "Menghilangkan (stress)"
   },
   {
     "id": "imj_20_9",
-    "num": 397,
+    "num": 724,
     "bab": 20,
     "babNum": 9,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "はじめ / おわり",
-    "romaji": "hajime / owari",
-    "arti": "awal / akhir"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "かんかく",
+    "romaji": "",
+    "arti": "Jarak"
   },
   {
     "id": "imj_20_10",
-    "num": 398,
+    "num": 725,
     "bab": 20,
     "babNum": 10,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "こっち / そっち / あっち / どっち",
-    "romaji": "kocchi / socchi / acchi / docchi",
-    "arti": "sini / situ / sana / mana (kasual)"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "ざいりょう",
+    "romaji": "",
+    "arti": "Bahan baku"
   },
   {
     "id": "imj_20_11",
-    "num": 399,
+    "num": 726,
     "bab": 20,
     "babNum": 11,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "みんなで / ～けど",
-    "romaji": "minna de / ~kedo",
-    "arti": "bersama semuanya / tetapi (kasual)"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "さげます",
+    "romaji": "",
+    "arti": "Menurunkan"
   },
   {
     "id": "imj_20_12",
-    "num": 400,
+    "num": 727,
     "bab": 20,
     "babNum": 12,
-    "babTitle": "Bahasa Kasual (Futsuukei)",
-    "jp": "よかったら / いろいろ",
-    "romaji": "yokattara / iroiro",
-    "arti": "kalau berkenan / berbagai macam"
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "さわぎます",
+    "romaji": "",
+    "arti": "Gaduh, berisik"
+  },
+  {
+    "id": "imj_20_13",
+    "num": 728,
+    "bab": 20,
+    "babNum": 13,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "じゅんばん",
+    "romaji": "",
+    "arti": "Urutan"
+  },
+  {
+    "id": "imj_20_14",
+    "num": 729,
+    "bab": 20,
+    "babNum": 14,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "頭上注意（ずじょうちゅうい）",
+    "romaji": "",
+    "arti": "Hati-hati sebelah atas"
+  },
+  {
+    "id": "imj_20_15",
+    "num": 730,
+    "bab": 20,
+    "babNum": 15,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "ストレス",
+    "romaji": "",
+    "arti": "Stres"
+  },
+  {
+    "id": "imj_20_16",
+    "num": 731,
+    "bab": 20,
+    "babNum": 16,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "ぜい金（きん）",
+    "romaji": "",
+    "arti": "Pajak"
+  },
+  {
+    "id": "imj_20_17",
+    "num": 732,
+    "bab": 20,
+    "babNum": 17,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "整理整頓（せいりせいとん）",
+    "romaji": "",
+    "arti": "Penyusunan, membereskan"
+  },
+  {
+    "id": "imj_20_18",
+    "num": 733,
+    "bab": 20,
+    "babNum": 18,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "大（おお）ごえ",
+    "romaji": "",
+    "arti": "Suara keras/besar"
+  },
+  {
+    "id": "imj_20_19",
+    "num": 734,
+    "bab": 20,
+    "babNum": 19,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "駐輪禁止（ちゅうりんきんし）",
+    "romaji": "",
+    "arti": "Larangan parkir sepeda"
+  },
+  {
+    "id": "imj_20_20",
+    "num": 735,
+    "bab": 20,
+    "babNum": 20,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "ちょっと",
+    "romaji": "",
+    "arti": "Sedikit/sebentar"
+  },
+  {
+    "id": "imj_20_21",
+    "num": 736,
+    "bab": 20,
+    "babNum": 21,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "てつくず",
+    "romaji": "",
+    "arti": "Besi tua"
+  },
+  {
+    "id": "imj_20_22",
+    "num": 737,
+    "bab": 20,
+    "babNum": 22,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "てっぱん",
+    "romaji": "",
+    "arti": "Plat besi"
+  },
+  {
+    "id": "imj_20_23",
+    "num": 738,
+    "bab": 20,
+    "babNum": 23,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "どけます",
+    "romaji": "",
+    "arti": "Menyingkirkan/memindahkan"
+  },
+  {
+    "id": "imj_20_24",
+    "num": 739,
+    "bab": 20,
+    "babNum": 24,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "とめます",
+    "romaji": "",
+    "arti": "Menghentikan/memarkir"
+  },
+  {
+    "id": "imj_20_25",
+    "num": 740,
+    "bab": 20,
+    "babNum": 25,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "とりかえます",
+    "romaji": "",
+    "arti": "Mengganti"
+  },
+  {
+    "id": "imj_20_26",
+    "num": 741,
+    "bab": 20,
+    "babNum": 26,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "ドリル",
+    "romaji": "",
+    "arti": "Bor"
+  },
+  {
+    "id": "imj_20_27",
+    "num": 742,
+    "bab": 20,
+    "babNum": 27,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "なきます",
+    "romaji": "",
+    "arti": "Menangis"
+  },
+  {
+    "id": "imj_20_28",
+    "num": 743,
+    "bab": 20,
+    "babNum": 28,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "はなをかみます",
+    "romaji": "",
+    "arti": "Buang ingus"
+  },
+  {
+    "id": "imj_20_29",
+    "num": 744,
+    "bab": 20,
+    "babNum": 29,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "ふまん",
+    "romaji": "",
+    "arti": "Tidak puas"
+  },
+  {
+    "id": "imj_20_30",
+    "num": 745,
+    "bab": 20,
+    "babNum": 30,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "ふりょうひん",
+    "romaji": "",
+    "arti": "Barang cacat"
+  },
+  {
+    "id": "imj_20_31",
+    "num": 746,
+    "bab": 20,
+    "babNum": 31,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "防塵（ぼうじん）マスク",
+    "romaji": "",
+    "arti": "Masker pelindung"
+  },
+  {
+    "id": "imj_20_32",
+    "num": 747,
+    "bab": 20,
+    "babNum": 32,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "指差呼称励行（ゆびさしこしょうれいこう）",
+    "romaji": "",
+    "arti": "Penunjukan dengan jari sambil menyebutkan"
+  },
+  {
+    "id": "imj_20_33",
+    "num": 748,
+    "bab": 20,
+    "babNum": 33,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "レバー",
+    "romaji": "",
+    "arti": "Tuas"
+  },
+  {
+    "id": "imj_20_34",
+    "num": 749,
+    "bab": 20,
+    "babNum": 34,
+    "babTitle": "Pabrik, Keselamatan & 5S",
+    "jp": "わらいます",
+    "romaji": "",
+    "arti": "Tertawa"
   },
   {
     "id": "imj_21_1",
-    "num": 401,
+    "num": 750,
     "bab": 21,
     "babNum": 1,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "おもいます / いいます",
-    "romaji": "omoimasu / iimasu",
-    "arti": "berpikir, mengira / berkata"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "うごかします",
+    "romaji": "",
+    "arti": "Menggerakkan"
   },
   {
     "id": "imj_21_2",
-    "num": 402,
+    "num": 751,
     "bab": 21,
     "babNum": 2,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "たります",
-    "romaji": "tarimasu",
-    "arti": "cukup"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "おつり",
+    "romaji": "",
+    "arti": "Uang kembalian"
   },
   {
     "id": "imj_21_3",
-    "num": 403,
+    "num": 752,
     "bab": 21,
     "babNum": 3,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "かちます / まけます",
-    "romaji": "kachimasu / makemasu",
-    "arti": "menang / kalah"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "おと",
+    "romaji": "",
+    "arti": "Bunyi/suara benda"
   },
   {
     "id": "imj_21_4",
-    "num": 404,
+    "num": 753,
     "bab": 21,
     "babNum": 4,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "あります (おまつりが)",
-    "romaji": "arimasu (omatsuri ga)",
-    "arti": "diadakan (festival)"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "きちんと",
+    "romaji": "",
+    "arti": "Rapi"
   },
   {
     "id": "imj_21_5",
-    "num": 405,
+    "num": 754,
     "bab": 21,
     "babNum": 5,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "やくに たちます",
-    "romaji": "yaku ni tachimasu",
-    "arti": "berguna, bermanfaat"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "くすりや",
+    "romaji": "",
+    "arti": "Toko Obat"
   },
   {
     "id": "imj_21_6",
-    "num": 406,
+    "num": 755,
     "bab": 21,
     "babNum": 6,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "むだ (な) / ふべん (な)",
-    "romaji": "muda (na) / fuben (na)",
-    "arti": "sia-sia / tidak praktis"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "けんこうしんだん",
+    "romaji": "",
+    "arti": "Pemeriksaan kesehatan"
   },
   {
     "id": "imj_21_7",
-    "num": 407,
+    "num": 756,
     "bab": 21,
     "babNum": 7,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "おなじ / すごい",
-    "romaji": "onaji / sugoi",
-    "arti": "sama / hebat"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "けんぶつします",
+    "romaji": "",
+    "arti": "Melancong"
   },
   {
     "id": "imj_21_8",
-    "num": 408,
+    "num": 757,
     "bab": 21,
     "babNum": 8,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "しゅしょう / だいとうりょう",
-    "romaji": "shushou / daitouryou",
-    "arti": "perdana menteri / presiden"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "こうばん",
+    "romaji": "",
+    "arti": "Pos polisi"
   },
   {
     "id": "imj_21_9",
-    "num": 409,
+    "num": 758,
     "bab": 21,
     "babNum": 9,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "せいじ / ニュース / スピーチ",
-    "romaji": "seiji / nyuusu / supiichi",
-    "arti": "politik / berita / pidato"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "こまかい",
+    "romaji": "",
+    "arti": "Kecil"
   },
   {
     "id": "imj_21_10",
-    "num": 410,
+    "num": 759,
     "bab": 21,
     "babNum": 10,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "しあい / アルバイト / いけん",
-    "romaji": "shiai / arubaito / iken",
-    "arti": "pertandingan / kerja paruh waktu / pendapat"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "こまります",
+    "romaji": "",
+    "arti": "Bingung, susah"
   },
   {
     "id": "imj_21_11",
-    "num": 411,
+    "num": 760,
     "bab": 21,
     "babNum": 11,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "おはなし / ユーモア / デザイン",
-    "romaji": "ohanashi / yuumoa / dezain",
-    "arti": "cerita / humor / desain"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "さがします",
+    "romaji": "",
+    "arti": "Mencari"
   },
   {
     "id": "imj_21_12",
-    "num": 412,
+    "num": 761,
     "bab": 21,
     "babNum": 12,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "こうつう / ラッシュ",
-    "romaji": "koutsuu / rasshu",
-    "arti": "lalu lintas / jam sibuk"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "さきます",
+    "romaji": "",
+    "arti": "Mekar"
   },
   {
     "id": "imj_21_13",
-    "num": 413,
+    "num": 762,
     "bab": 21,
     "babNum": 13,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "さいきん / たぶん / きっと / ほんとうに",
-    "romaji": "saikin / tabun / kitto / hontou ni",
-    "arti": "akhir-akhir ini / mungkin / pasti / sungguh"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "さくら",
+    "romaji": "",
+    "arti": "Sakura"
   },
   {
     "id": "imj_21_14",
-    "num": 414,
+    "num": 763,
     "bab": 21,
     "babNum": 14,
-    "babTitle": "Pendapat (~To Omoimasu) & Kutipan",
-    "jp": "そんなに / ～について",
-    "romaji": "sonna ni / ~ni tsuite",
-    "arti": "tidak sebegitu / tentang ~"
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "さら",
+    "romaji": "",
+    "arti": "Piring"
+  },
+  {
+    "id": "imj_21_15",
+    "num": 764,
+    "bab": 21,
+    "babNum": 15,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "しじ",
+    "romaji": "",
+    "arti": "Perintah"
+  },
+  {
+    "id": "imj_21_16",
+    "num": 765,
+    "bab": 21,
+    "babNum": 16,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "セーター",
+    "romaji": "",
+    "arti": "Sweater"
+  },
+  {
+    "id": "imj_21_17",
+    "num": 766,
+    "bab": 21,
+    "babNum": 17,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "そうさします",
+    "romaji": "",
+    "arti": "Mengoperasikan"
+  },
+  {
+    "id": "imj_21_18",
+    "num": 767,
+    "bab": 21,
+    "babNum": 18,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "たいてい",
+    "romaji": "",
+    "arti": "Kira-kira/Pada umumnya"
+  },
+  {
+    "id": "imj_21_19",
+    "num": 768,
+    "bab": 21,
+    "babNum": 19,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "ちょうちん",
+    "romaji": "",
+    "arti": "Lampion"
+  },
+  {
+    "id": "imj_21_20",
+    "num": 769,
+    "bab": 21,
+    "babNum": 20,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "ちります",
+    "romaji": "",
+    "arti": "Berguguran"
+  },
+  {
+    "id": "imj_21_21",
+    "num": 770,
+    "bab": 21,
+    "babNum": 21,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "出（で）かけます",
+    "romaji": "",
+    "arti": "Keluar rumah"
+  },
+  {
+    "id": "imj_21_22",
+    "num": 771,
+    "bab": 21,
+    "babNum": 22,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "なくします",
+    "romaji": "",
+    "arti": "Menghilangkan"
+  },
+  {
+    "id": "imj_21_23",
+    "num": 772,
+    "bab": 21,
+    "babNum": 23,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "はし",
+    "romaji": "",
+    "arti": "Jembatan"
+  },
+  {
+    "id": "imj_21_24",
+    "num": 773,
+    "bab": 21,
+    "babNum": 24,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "ばしょ",
+    "romaji": "",
+    "arti": "Tempat"
+  },
+  {
+    "id": "imj_21_25",
+    "num": 774,
+    "bab": 21,
+    "babNum": 25,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "ぶひん",
+    "romaji": "",
+    "arti": "Onderdil"
+  },
+  {
+    "id": "imj_21_26",
+    "num": 775,
+    "bab": 21,
+    "babNum": 26,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "マニュアル",
+    "romaji": "",
+    "arti": "Manual/Buku panduan"
+  },
+  {
+    "id": "imj_21_27",
+    "num": 776,
+    "bab": 21,
+    "babNum": 27,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "まわします",
+    "romaji": "",
+    "arti": "Memutar"
+  },
+  {
+    "id": "imj_21_28",
+    "num": 777,
+    "bab": 21,
+    "babNum": 28,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "ミーティング",
+    "romaji": "",
+    "arti": "Rapat"
+  },
+  {
+    "id": "imj_21_29",
+    "num": 778,
+    "bab": 21,
+    "babNum": 29,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "やります",
+    "romaji": "",
+    "arti": "Melakukan"
+  },
+  {
+    "id": "imj_21_30",
+    "num": 779,
+    "bab": 21,
+    "babNum": 30,
+    "babTitle": "Operasi Mesin & Lingkungan",
+    "jp": "れんしゅうします",
+    "romaji": "",
+    "arti": "Berlatih"
   },
   {
     "id": "imj_22_1",
-    "num": 415,
+    "num": 780,
     "bab": 22,
     "babNum": 1,
-    "babTitle": "Modifikasi Kata Benda & Pakaian",
-    "jp": "きます (シャツを)",
-    "romaji": "kimasu (shatsu o)",
-    "arti": "memakai (baju/atasan)"
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "おゆ",
+    "romaji": "",
+    "arti": "Air panas"
   },
   {
     "id": "imj_22_2",
-    "num": 416,
+    "num": 781,
     "bab": 22,
     "babNum": 2,
-    "babTitle": "Modifikasi Kata Benda & Pakaian",
-    "jp": "はきます (くつを)",
-    "romaji": "hakimasu (kutsu o)",
-    "arti": "memakai (sepatu/celana/bawahan)"
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "かぐ",
+    "romaji": "",
+    "arti": "Perabot"
   },
   {
     "id": "imj_22_3",
-    "num": 417,
+    "num": 782,
     "bab": 22,
     "babNum": 3,
-    "babTitle": "Modifikasi Kata Benda & Pakaian",
-    "jp": "かぶります (ぼうしを)",
-    "romaji": "kaburimasu (boushi o)",
-    "arti": "memakai (topi)"
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "かびん",
+    "romaji": "",
+    "arti": "Vas bunga"
   },
   {
     "id": "imj_22_4",
-    "num": 418,
+    "num": 783,
     "bab": 22,
     "babNum": 4,
-    "babTitle": "Modifikasi Kata Benda & Pakaian",
-    "jp": "かけます (めがねを)",
-    "romaji": "kakemasu (megane o)",
-    "arti": "memakai (kacamata)"
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "きいろい",
+    "romaji": "",
+    "arti": "Kuning"
   },
   {
     "id": "imj_22_5",
-    "num": 419,
+    "num": 784,
     "bab": 22,
     "babNum": 5,
-    "babTitle": "Modifikasi Kata Benda & Pakaian",
-    "jp": "うまれます",
-    "romaji": "umaremasu",
-    "arti": "lahir"
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "くみたてます",
+    "romaji": "",
+    "arti": "Merakit"
   },
   {
     "id": "imj_22_6",
-    "num": 420,
+    "num": 785,
     "bab": 22,
     "babNum": 6,
-    "babTitle": "Modifikasi Kata Benda & Pakaian",
-    "jp": "コート / スーツ / セーター",
-    "romaji": "kooto / suutsu / seetaa",
-    "arti": "mantel / jas / sweter"
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "こしょうします",
+    "romaji": "",
+    "arti": "Rusak"
   },
   {
     "id": "imj_22_7",
-    "num": 421,
+    "num": 786,
     "bab": 22,
     "babNum": 7,
-    "babTitle": "Modifikasi Kata Benda & Pakaian",
-    "jp": "ぼうし / めがね",
-    "romaji": "boushi / megane",
-    "arti": "topi / kacamata"
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "このへん",
+    "romaji": "",
+    "arti": "Sekitar sini"
   },
   {
     "id": "imj_22_8",
-    "num": 422,
+    "num": 787,
     "bab": 22,
     "babNum": 8,
-    "babTitle": "Modifikasi Kata Benda & Pakaian",
-    "jp": "よく / おめでとう ございます",
-    "romaji": "yoku / omedetou gozaimasu",
-    "arti": "sering / selamat"
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "こんど",
+    "romaji": "",
+    "arti": "Saat ini/nanti"
   },
   {
     "id": "imj_22_9",
-    "num": 423,
+    "num": 788,
     "bab": 22,
     "babNum": 9,
-    "babTitle": "Modifikasi Kata Benda & Pakaian",
-    "jp": "やちん / うーん",
-    "romaji": "yachin / uun",
-    "arti": "uang sewa rumah / hmm"
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "さいふ",
+    "romaji": "",
+    "arti": "Dompet"
   },
   {
     "id": "imj_22_10",
-    "num": 424,
+    "num": 789,
     "bab": 22,
     "babNum": 10,
-    "babTitle": "Modifikasi Kata Benda & Pakaian",
-    "jp": "ダイニングキッチン / わしつ",
-    "romaji": "dainingu kicchin / washitsu",
-    "arti": "ruang makan & dapur / kamar gaya Jepang"
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "さそいます",
+    "romaji": "",
+    "arti": "Mengajak"
   },
   {
     "id": "imj_22_11",
-    "num": 425,
+    "num": 790,
     "bab": 22,
     "babNum": 11,
-    "babTitle": "Modifikasi Kata Benda & Pakaian",
-    "jp": "おしいれ / ふとん / アパート",
-    "romaji": "oshiire / futon / apaato",
-    "arti": "lemari dinding / kasur futon / apartemen"
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "ざんねん",
+    "romaji": "",
+    "arti": "Menyesal, disayangkan"
+  },
+  {
+    "id": "imj_22_12",
+    "num": 791,
+    "bab": 22,
+    "babNum": 12,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "すいはんき",
+    "romaji": "",
+    "arti": "Rice Cooker"
+  },
+  {
+    "id": "imj_22_13",
+    "num": 792,
+    "bab": 22,
+    "babNum": 13,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "スープ",
+    "romaji": "",
+    "arti": "Sup"
+  },
+  {
+    "id": "imj_22_14",
+    "num": 793,
+    "bab": 22,
+    "babNum": 14,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "たきます",
+    "romaji": "",
+    "arti": "Menanak"
+  },
+  {
+    "id": "imj_22_15",
+    "num": 794,
+    "bab": 22,
+    "babNum": 15,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "なべ",
+    "romaji": "",
+    "arti": "Panci"
+  },
+  {
+    "id": "imj_22_16",
+    "num": 795,
+    "bab": 22,
+    "babNum": 16,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "ならびます",
+    "romaji": "",
+    "arti": "Antri, berderet"
+  },
+  {
+    "id": "imj_22_17",
+    "num": 796,
+    "bab": 22,
+    "babNum": 17,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "ならべます",
+    "romaji": "",
+    "arti": "Menyusun, menjajarkan"
+  },
+  {
+    "id": "imj_22_18",
+    "num": 797,
+    "bab": 22,
+    "babNum": 18,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "にます",
+    "romaji": "",
+    "arti": "Merebus"
+  },
+  {
+    "id": "imj_22_19",
+    "num": 798,
+    "bab": 22,
+    "babNum": 19,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "のせます",
+    "romaji": "",
+    "arti": "Menaruh"
+  },
+  {
+    "id": "imj_22_20",
+    "num": 799,
+    "bab": 22,
+    "babNum": 20,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "ビル",
+    "romaji": "",
+    "arti": "Bangunan"
+  },
+  {
+    "id": "imj_22_21",
+    "num": 800,
+    "bab": 22,
+    "babNum": 21,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "フライパン",
+    "romaji": "",
+    "arti": "Wajan"
+  },
+  {
+    "id": "imj_22_22",
+    "num": 801,
+    "bab": 22,
+    "babNum": 22,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "ほうちょう",
+    "romaji": "",
+    "arti": "Pisau dapur"
+  },
+  {
+    "id": "imj_22_23",
+    "num": 802,
+    "bab": 22,
+    "babNum": 23,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "やかん",
+    "romaji": "",
+    "arti": "Cerek"
+  },
+  {
+    "id": "imj_22_24",
+    "num": 803,
+    "bab": 22,
+    "babNum": 24,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "やきます",
+    "romaji": "",
+    "arti": "Membakar, memanggang"
+  },
+  {
+    "id": "imj_22_25",
+    "num": 804,
+    "bab": 22,
+    "babNum": 25,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "やくそく",
+    "romaji": "",
+    "arti": "Janji"
+  },
+  {
+    "id": "imj_22_26",
+    "num": 805,
+    "bab": 22,
+    "babNum": 26,
+    "babTitle": "Dapur, Perakitan & Kondisi",
+    "jp": "わかします",
+    "romaji": "",
+    "arti": "Mendidihkan"
   },
   {
     "id": "imj_23_1",
-    "num": 426,
+    "num": 806,
     "bab": 23,
     "babNum": 1,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "ききます (せんせいに)",
-    "romaji": "kikimasu (sensei ni)",
-    "arti": "bertanya (kepada guru)"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "いなか",
+    "romaji": "",
+    "arti": "Kampung"
   },
   {
     "id": "imj_23_2",
-    "num": 427,
+    "num": 807,
     "bab": 23,
     "babNum": 2,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "まわします / ひきます",
-    "romaji": "mawashimasu / hikimasu",
-    "arti": "memutar / menarik"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "おかしい",
+    "romaji": "",
+    "arti": "Makanan kecil"
   },
   {
     "id": "imj_23_3",
-    "num": 428,
+    "num": 808,
     "bab": 23,
     "babNum": 3,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "かえます / さわります",
-    "romaji": "kaemasu / sawarimasu",
-    "arti": "mengubah / menyentuh"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "おぼん休（やす）み",
+    "romaji": "",
+    "arti": "Liburan musim panas"
   },
   {
     "id": "imj_23_4",
-    "num": 429,
+    "num": 809,
     "bab": 23,
     "babNum": 4,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "でます (おつりが)",
-    "romaji": "demasu (otsuri ga)",
-    "arti": "keluar (uang kembalian)"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "おもさ",
+    "romaji": "",
+    "arti": "Beratnya"
   },
   {
     "id": "imj_23_5",
-    "num": 430,
+    "num": 810,
     "bab": 23,
     "babNum": 5,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "うごきます / あるきます",
-    "romaji": "ugokimasu / arukimasu",
-    "arti": "bergerak, berjalan (mesin) / berjalan kaki"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "かぞえます",
+    "romaji": "",
+    "arti": "Menghitung"
   },
   {
     "id": "imj_23_6",
-    "num": 431,
+    "num": 811,
     "bab": 23,
     "babNum": 6,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "わたります (はしを)",
-    "romaji": "watarimasu (hashi o)",
-    "arti": "menyeberang (jembatan)"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "きめます",
+    "romaji": "",
+    "arti": "Mematikan"
   },
   {
     "id": "imj_23_7",
-    "num": 432,
+    "num": 812,
     "bab": 23,
     "babNum": 7,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "きを つけます",
-    "romaji": "ki o tsukemasu",
-    "arti": "berhati-hati"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "下（さ）がります",
+    "romaji": "",
+    "arti": "Menurunkan"
   },
   {
     "id": "imj_23_8",
-    "num": 433,
+    "num": 813,
     "bab": 23,
     "babNum": 8,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "ひっこしします",
-    "romaji": "hikkoshi shimasu",
-    "arti": "pindah rumah"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "しゅっせきします",
+    "romaji": "",
+    "arti": "Absen/hadir"
   },
   {
     "id": "imj_23_9",
-    "num": 434,
+    "num": 814,
     "bab": 23,
     "babNum": 9,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "でんきや / ～や",
-    "romaji": "denkiya / ~ya",
-    "arti": "toko elektronik / toko ~"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "しらべます",
+    "romaji": "",
+    "arti": "Memeriksa"
   },
   {
     "id": "imj_23_10",
-    "num": 435,
+    "num": 815,
     "bab": 23,
     "babNum": 10,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "サイズ / おと / きかい",
-    "romaji": "saizu / oto / kikai",
-    "arti": "ukuran / suara, bunyi / mesin"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "そうだんします",
+    "romaji": "",
+    "arti": "Berdiskusi"
   },
   {
     "id": "imj_23_11",
-    "num": 436,
+    "num": 816,
     "bab": 23,
     "babNum": 11,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "つまみ / こしょう",
-    "romaji": "tsumami / koshou",
-    "arti": "tombol putar / kerusakan"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "たのみます",
+    "romaji": "",
+    "arti": "Meminta"
   },
   {
     "id": "imj_23_12",
-    "num": 437,
+    "num": 817,
     "bab": 23,
     "babNum": 12,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "みち / こうさてん / しんごう",
-    "romaji": "michi / kousaten / shingou",
-    "arti": "jalan / perempatan / lampu lalu lintas"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "たります",
+    "romaji": "",
+    "arti": "Cukup"
   },
   {
     "id": "imj_23_13",
-    "num": 438,
+    "num": 818,
     "bab": 23,
     "babNum": 13,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "かど / はし / ちゅうしゃじょう",
-    "romaji": "kado / hashi / chuushajou",
-    "arti": "sudut jalan / jembatan / tempat parkir"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "とじます",
+    "romaji": "",
+    "arti": "Menutup"
   },
   {
     "id": "imj_23_14",
-    "num": 439,
+    "num": 819,
     "bab": 23,
     "babNum": 14,
-    "babTitle": "Waktu (~Toki) & Kondisi (~To)",
-    "jp": "～め / おしょうがつ",
-    "romaji": "~me / oshougatsu",
-    "arti": "yang ke-~ / Tahun Baru"
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "長（なが）さ",
+    "romaji": "",
+    "arti": "Panjangnya"
+  },
+  {
+    "id": "imj_23_15",
+    "num": 820,
+    "bab": 23,
+    "babNum": 15,
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "はかります",
+    "romaji": "",
+    "arti": "Mengukur"
+  },
+  {
+    "id": "imj_23_16",
+    "num": 821,
+    "bab": 23,
+    "babNum": 16,
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "ひろば",
+    "romaji": "",
+    "arti": "Lapangan"
+  },
+  {
+    "id": "imj_23_17",
+    "num": 822,
+    "bab": 23,
+    "babNum": 17,
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "フィルム",
+    "romaji": "",
+    "arti": "Film"
+  },
+  {
+    "id": "imj_23_18",
+    "num": 823,
+    "bab": 23,
+    "babNum": 18,
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "ふく",
+    "romaji": "",
+    "arti": "Pakaian"
+  },
+  {
+    "id": "imj_23_19",
+    "num": 824,
+    "bab": 23,
+    "babNum": 19,
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "まにあいます",
+    "romaji": "",
+    "arti": "Hampir terlambat"
+  },
+  {
+    "id": "imj_23_20",
+    "num": 825,
+    "bab": 23,
+    "babNum": 20,
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "もどります",
+    "romaji": "",
+    "arti": "Kembali"
+  },
+  {
+    "id": "imj_23_21",
+    "num": 826,
+    "bab": 23,
+    "babNum": 21,
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "やめます",
+    "romaji": "",
+    "arti": "Berhenti"
+  },
+  {
+    "id": "imj_23_22",
+    "num": 827,
+    "bab": 23,
+    "babNum": 22,
+    "babTitle": "Pengukuran & Diskusi",
+    "jp": "ランプ",
+    "romaji": "",
+    "arti": "Lampu"
   },
   {
     "id": "imj_24_1",
-    "num": 440,
+    "num": 828,
     "bab": 24,
     "babNum": 1,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "くれます",
-    "romaji": "kuremasu",
-    "arti": "memberi (kepada saya)"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "あきます",
+    "romaji": "",
+    "arti": "Kosong/Terbuka"
   },
   {
     "id": "imj_24_2",
-    "num": 441,
+    "num": 829,
     "bab": 24,
     "babNum": 2,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "つれて いきます / つれて きます",
-    "romaji": "tsurete ikimasu / tsurete kimasu",
-    "arti": "mengajak pergi / mengajak datang"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "あつめます",
+    "romaji": "",
+    "arti": "Mengumpulkan"
   },
   {
     "id": "imj_24_3",
-    "num": 442,
+    "num": 830,
     "bab": 24,
     "babNum": 3,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "おくります (ひとを)",
-    "romaji": "okurimasu (hito o)",
-    "arti": "mengantar (orang)"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "安全（あんぜん）ひょうしき",
+    "romaji": "",
+    "arti": "Tanda keselamatan"
   },
   {
     "id": "imj_24_4",
-    "num": 443,
+    "num": 831,
     "bab": 24,
     "babNum": 4,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "しょうかいします",
-    "romaji": "shoukai shimasu",
-    "arti": "memperkenalkan"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "入（い）れます",
+    "romaji": "",
+    "arti": "Memasukan"
   },
   {
     "id": "imj_24_5",
-    "num": 444,
+    "num": 832,
     "bab": 24,
     "babNum": 5,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "あんないします",
-    "romaji": "annai shimasu",
-    "arti": "memandu"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "うごきます",
+    "romaji": "",
+    "arti": "Bergerak"
   },
   {
     "id": "imj_24_6",
-    "num": 445,
+    "num": 833,
     "bab": 24,
     "babNum": 6,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "せつめいします",
-    "romaji": "setsumei shimasu",
-    "arti": "menjelaskan"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "駅（えき）いん",
+    "romaji": "",
+    "arti": "Petugas stasiun"
   },
   {
     "id": "imj_24_7",
-    "num": 446,
+    "num": 834,
     "bab": 24,
     "babNum": 7,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "いれます (コーヒーを)",
-    "romaji": "iremasu (koohii o)",
-    "arti": "menyeduh (kopi)"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "おします",
+    "romaji": "",
+    "arti": "Menekan/Mendorong"
   },
   {
     "id": "imj_24_8",
-    "num": 447,
+    "num": 835,
     "bab": 24,
     "babNum": 8,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "おじいさん / おばあさん",
-    "romaji": "ojiisan / obaasan",
-    "arti": "kakek / nenek"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "かかります",
+    "romaji": "",
+    "arti": "Memerlukan waktu"
   },
   {
     "id": "imj_24_9",
-    "num": 448,
+    "num": 836,
     "bab": 24,
     "babNum": 9,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "じゅんび / いみ / おかし",
-    "romaji": "junbi / imi / okashi",
-    "arti": "persiapan / arti / kue, camilan"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "かけます",
+    "romaji": "",
+    "arti": "Menaruh/Menggantungin"
   },
   {
     "id": "imj_24_10",
-    "num": 449,
+    "num": 837,
     "bab": 24,
     "babNum": 10,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "ぜんぶ / じぶんで",
-    "romaji": "zenbu / jibun de",
-    "arti": "semuanya / sendiri"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "かぜをひきます",
+    "romaji": "",
+    "arti": "Masuk angin"
   },
   {
     "id": "imj_24_11",
-    "num": 450,
+    "num": 838,
     "bab": 24,
     "babNum": 11,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "ほかに / ワゴンしゃ",
-    "romaji": "hoka ni / wagonsha",
-    "arti": "selain itu / mobil van"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "カレンダー",
+    "romaji": "",
+    "arti": "Kalender"
   },
   {
     "id": "imj_24_12",
-    "num": 451,
+    "num": 839,
     "bab": 24,
     "babNum": 12,
-    "babTitle": "Memberi & Menerima Bantuan (~Te Kuremasu)",
-    "jp": "おべんとう",
-    "romaji": "obentou",
-    "arti": "bekal makan siang"
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "きゅうに",
+    "romaji": "",
+    "arti": "Tiba-tiba"
+  },
+  {
+    "id": "imj_24_13",
+    "num": 840,
+    "bab": 24,
+    "babNum": 13,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "ころびます",
+    "romaji": "",
+    "arti": "Jatuh/Terpeleset"
+  },
+  {
+    "id": "imj_24_14",
+    "num": 841,
+    "bab": 24,
+    "babNum": 14,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "こわします",
+    "romaji": "",
+    "arti": "Merusak"
+  },
+  {
+    "id": "imj_24_15",
+    "num": 842,
+    "bab": 24,
+    "babNum": 15,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "さします",
+    "romaji": "",
+    "arti": "Menunjuk"
+  },
+  {
+    "id": "imj_24_16",
+    "num": 843,
+    "bab": 24,
+    "babNum": 16,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "しばらく",
+    "romaji": "",
+    "arti": "Sebentar"
+  },
+  {
+    "id": "imj_24_17",
+    "num": 844,
+    "bab": 24,
+    "babNum": 17,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "しまります",
+    "romaji": "",
+    "arti": "Tertutup"
+  },
+  {
+    "id": "imj_24_18",
+    "num": 845,
+    "bab": 24,
+    "babNum": 18,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "せんぷうき",
+    "romaji": "",
+    "arti": "Kipas angin"
+  },
+  {
+    "id": "imj_24_19",
+    "num": 846,
+    "bab": 24,
+    "babNum": 19,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "そうじき",
+    "romaji": "",
+    "arti": "Penghisap debu"
+  },
+  {
+    "id": "imj_24_20",
+    "num": 847,
+    "bab": 24,
+    "babNum": 20,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "たんす",
+    "romaji": "",
+    "arti": "Lemari Pakaian"
+  },
+  {
+    "id": "imj_24_21",
+    "num": 848,
+    "bab": 24,
+    "babNum": 21,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "つきます",
+    "romaji": "",
+    "arti": "Menyala"
+  },
+  {
+    "id": "imj_24_22",
+    "num": 849,
+    "bab": 24,
+    "babNum": 22,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "つけます",
+    "romaji": "",
+    "arti": "Menyalakan"
+  },
+  {
+    "id": "imj_24_23",
+    "num": 850,
+    "bab": 24,
+    "babNum": 23,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "ていでん",
+    "romaji": "",
+    "arti": "Mati lampu/Mati Listrik"
+  },
+  {
+    "id": "imj_24_24",
+    "num": 851,
+    "bab": 24,
+    "babNum": 24,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "トラック",
+    "romaji": "",
+    "arti": "Truk"
+  },
+  {
+    "id": "imj_24_25",
+    "num": 852,
+    "bab": 24,
+    "babNum": 25,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "はります",
+    "romaji": "",
+    "arti": "Menempel"
+  },
+  {
+    "id": "imj_24_26",
+    "num": 853,
+    "bab": 24,
+    "babNum": 26,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "ひきだし",
+    "romaji": "",
+    "arti": "Laci"
+  },
+  {
+    "id": "imj_24_27",
+    "num": 854,
+    "bab": 24,
+    "babNum": 27,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "ひょうし",
+    "romaji": "",
+    "arti": "Tanda /Petunjuk"
+  },
+  {
+    "id": "imj_24_28",
+    "num": 855,
+    "bab": 24,
+    "babNum": 28,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "へんじ",
+    "romaji": "",
+    "arti": "Jawab"
+  },
+  {
+    "id": "imj_24_29",
+    "num": 856,
+    "bab": 24,
+    "babNum": 29,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "ホーム",
+    "romaji": "",
+    "arti": "Peron/Tempat Tunggu Kereta"
+  },
+  {
+    "id": "imj_24_30",
+    "num": 857,
+    "bab": 24,
+    "babNum": 30,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "ホワイトボード",
+    "romaji": "",
+    "arti": "Papan tulis"
+  },
+  {
+    "id": "imj_24_31",
+    "num": 858,
+    "bab": 24,
+    "babNum": 31,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "本（ほん）だな",
+    "romaji": "",
+    "arti": "Rak buku"
+  },
+  {
+    "id": "imj_24_32",
+    "num": 859,
+    "bab": 24,
+    "babNum": 32,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "まちがえます",
+    "romaji": "",
+    "arti": "Salah"
+  },
+  {
+    "id": "imj_24_33",
+    "num": 860,
+    "bab": 24,
+    "babNum": 33,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "まわります",
+    "romaji": "",
+    "arti": "Memutar"
+  },
+  {
+    "id": "imj_24_34",
+    "num": 861,
+    "bab": 24,
+    "babNum": 34,
+    "babTitle": "Peralatan & Keadaan Benda",
+    "jp": "もんだいしゅう",
+    "romaji": "",
+    "arti": "Kumpulan Soal-soal"
   },
   {
     "id": "imj_25_1",
-    "num": 452,
+    "num": 862,
     "bab": 25,
     "babNum": 1,
-    "babTitle": "Pengandaian (~Tara / ~Temo)",
-    "jp": "かんがえます",
-    "romaji": "kangaemasu",
-    "arti": "berpikir, mempertimbangkan"
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "じゃがいも",
+    "romaji": "",
+    "arti": "Kentang"
   },
   {
     "id": "imj_25_2",
-    "num": 453,
+    "num": 863,
     "bab": 25,
     "babNum": 2,
-    "babTitle": "Pengandaian (~Tara / ~Temo)",
-    "jp": "つきます (えきに)",
-    "romaji": "tsukimasu (eki ni)",
-    "arti": "tiba (di stasiun)"
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "しゅうちゅうします",
+    "romaji": "",
+    "arti": "Konsentrasi"
   },
   {
     "id": "imj_25_3",
-    "num": 454,
+    "num": 864,
     "bab": 25,
     "babNum": 3,
-    "babTitle": "Pengandaian (~Tara / ~Temo)",
-    "jp": "りゅうがくします",
-    "romaji": "ryuugaku shimasu",
-    "arti": "belajar di luar negeri"
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "しょう月（がつ）",
+    "romaji": "",
+    "arti": "Tahun baru"
   },
   {
     "id": "imj_25_4",
-    "num": 455,
+    "num": 865,
     "bab": 25,
     "babNum": 4,
-    "babTitle": "Pengandaian (~Tara / ~Temo)",
-    "jp": "とります (としを)",
-    "romaji": "torimasu (toshi o)",
-    "arti": "bertambah tua"
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "たおれます",
+    "romaji": "",
+    "arti": "Roboh"
   },
   {
     "id": "imj_25_5",
-    "num": 456,
+    "num": 866,
     "bab": 25,
     "babNum": 5,
-    "babTitle": "Pengandaian (~Tara / ~Temo)",
-    "jp": "いなか / たいしかん",
-    "romaji": "inaka / taishikan",
-    "arti": "kampung halaman, desa / kedutaan besar"
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "ちょうせつします",
+    "romaji": "",
+    "arti": "Mengoperasikan"
   },
   {
     "id": "imj_25_6",
-    "num": 457,
+    "num": 867,
     "bab": 25,
     "babNum": 6,
-    "babTitle": "Pengandaian (~Tara / ~Temo)",
-    "jp": "グループ / チャンス / おく",
-    "romaji": "guruupu / chansu / oku",
-    "arti": "grup / kesempatan / seratus juta"
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "つづけます",
+    "romaji": "",
+    "arti": "Melanjutkan"
   },
   {
     "id": "imj_25_7",
-    "num": 458,
+    "num": 868,
     "bab": 25,
     "babNum": 7,
-    "babTitle": "Pengandaian (~Tara / ~Temo)",
-    "jp": "もし (～たら) / いくら (～ても)",
-    "romaji": "moshi (~tara) / ikura (~temo)",
-    "arti": "kalau seandainya / betapapun"
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "つよい",
+    "romaji": "",
+    "arti": "Kuat"
   },
   {
     "id": "imj_25_8",
-    "num": 459,
+    "num": 869,
     "bab": 25,
     "babNum": 8,
-    "babTitle": "Pengandaian (~Tara / ~Temo)",
-    "jp": "てんきん / こと",
-    "romaji": "tenkin / koto",
-    "arti": "pindah tugas / hal"
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "とうもろこし",
+    "romaji": "",
+    "arti": "Jagung"
   },
   {
     "id": "imj_25_9",
-    "num": 460,
+    "num": 870,
     "bab": 25,
     "babNum": 9,
-    "babTitle": "Pengandaian (~Tara / ~Temo)",
-    "jp": "いっぱい のみましょう",
-    "romaji": "ippai nomimashou",
-    "arti": "mari minum bersama"
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "ねだん",
+    "romaji": "",
+    "arti": "Harga"
   },
   {
     "id": "imj_25_10",
-    "num": 461,
+    "num": 871,
     "bab": 25,
     "babNum": 10,
-    "babTitle": "Pengandaian (~Tara / ~Temo)",
-    "jp": "いろいろ おせわに なりました",
-    "romaji": "iroiro osewa ni narimashita",
-    "arti": "terima kasih atas segala bantuannya"
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "はれます",
+    "romaji": "",
+    "arti": "Cerah"
   },
   {
     "id": "imj_25_11",
-    "num": 462,
+    "num": 872,
     "bab": 25,
     "babNum": 11,
-    "babTitle": "Pengandaian (~Tara / ~Temo)",
-    "jp": "がんばります / どうぞ おげんきで",
-    "romaji": "ganbarimasu / douzo ogenki de",
-    "arti": "saya akan berusaha keras / semoga sehat selalu"
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "日（ひ）の出（で）",
+    "romaji": "",
+    "arti": "Matahari terbit"
+  },
+  {
+    "id": "imj_25_12",
+    "num": 873,
+    "bab": 25,
+    "babNum": 12,
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "ふきます",
+    "romaji": "",
+    "arti": "Mengelap"
+  },
+  {
+    "id": "imj_25_13",
+    "num": 874,
+    "bab": 25,
+    "babNum": 13,
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "ボート",
+    "romaji": "",
+    "arti": "Kapal/Boat"
+  },
+  {
+    "id": "imj_25_14",
+    "num": 875,
+    "bab": 25,
+    "babNum": 14,
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "ボーナス",
+    "romaji": "",
+    "arti": "Bonus"
+  },
+  {
+    "id": "imj_25_15",
+    "num": 876,
+    "bab": 25,
+    "babNum": 15,
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "ゆうがた",
+    "romaji": "",
+    "arti": "Sore/senja"
+  },
+  {
+    "id": "imj_25_16",
+    "num": 877,
+    "bab": 25,
+    "babNum": 16,
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "よてい",
+    "romaji": "",
+    "arti": "Rencana"
+  },
+  {
+    "id": "imj_25_17",
+    "num": 878,
+    "bab": 25,
+    "babNum": 17,
+    "babTitle": "Rencana, Cuaca & Kerja",
+    "jp": "リーダー",
+    "romaji": "",
+    "arti": "Ketua"
   }
 ];
