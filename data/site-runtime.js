@@ -297,6 +297,7 @@
   if (cached && cached.tokens) applyTokens(cached.tokens);
 
   function start() {
+    if (IS_LOCAL && location.port !== '8787') return;
     if (cached && (cached.sections || cached.js)) applyAssets(cached);
     fetch(`${API_BASE}/api/content?page=site-assets`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
