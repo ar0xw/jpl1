@@ -46,7 +46,7 @@
       { label: 'Flashcard Kana & Kanji', href: 'kana.html', key: 'kana' },
       { label: 'Flashcard Kata', href: 'flashcard-deck.html?deck=kerja', key: 'flashcard-deck' },
       { label: 'Kosakata Bergambar (914)', href: 'kosakata.html', key: 'kosakata' },
-      { label: 'Kotoba IM Japan (Bab 1–25)', href: 'imjapan.html', key: 'imjapan' },
+      { label: 'Kotoba Tekisuto (Bab 1–25)', href: 'imjapan.html', key: 'imjapan' },
       { label: 'Buku Tekisito (Bab 1–25)', href: 'modul.html', key: 'modul' },
     ],
     latihan: [

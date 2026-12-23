@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <title>Flashcard A4 Siap Cetak - IM Japan Bab 1–25</title>
+  <title>Flashcard A4 Siap Cetak - Tekisuto Bab 1–25</title>
   <script src="data/site-theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -566,7 +566,7 @@
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #18181B; padding-bottom: 10px;">
       <div>
         <h2>Cetak Flashcard A4</h2>
-        <div style="font-size: 11px; color: #52525B; font-weight: 600;">IM Japan Bab 1–25</div>
+        <div style="font-size: 11px; color: #52525B; font-weight: 600;">Tekisuto Bab 1–25</div>
       </div>
       <button type="button" onclick="toggleSidebar()" class="btn btn-surface" style="padding: 6px 10px; font-size: 12px;" title="Sembunyikan Sidebar">
         Tutup
@@ -609,8 +609,8 @@
 
     <div class="info-box">
       <div style="font-weight: 800; color: #18181B; margin-bottom: 4px;">Ringkasan Cetak</div>
-      <div>Total Kosakata: <strong id="infoCardCount">462</strong> kata</div>
-      <div>Total Lembar A4: <strong id="infoPageCount">19</strong> lembar</div>
+      <div>Total Kosakata: <strong id="infoCardCount">878</strong> kata</div>
+      <div>Total Lembar A4: <strong id="infoPageCount">37</strong> lembar</div>
       <div id="duplexHint" style="margin-top: 6px; font-size: 11px; display: none; color: #1E3A8A;">
         Mode 2 Sisi mencetak halaman Depan lalu Belakang (cermin kanan-kiri) secara bergantian agar pas saat dibalik.
       </div>
@@ -622,7 +622,7 @@
         <span>Cetak / Simpan PDF A4</span>
       </button>
       <a href="imjapan.html" class="btn btn-yellow">
-        <span>Buka Web App IM Japan</span>
+        <span>Buka Web App Tekisuto</span>
       </a>
       <a href="print.html" class="btn btn-surface">
         <span>Cetak Kosakata Bergambar</span>
@@ -862,7 +862,7 @@
               </header>
               ${bodyGridHtml}
               <footer class="sheet-footer">
-                <span>IM Japan Tekisuto (アイムジャパンテキスト) &middot; Siap Cetak A4 ${isLandscape ? 'Lanskap' : 'Potret'}</span>
+                <span>Tekisuto no Kotoba (IMM CEVEST Bekasi) &middot; Siap Cetak A4 ${isLandscape ? 'Lanskap' : 'Potret'}</span>
                 <span>Lembar ${pIdx + 1} / ${chunks.length}</span>
               </footer>
             </section>
@@ -922,7 +922,7 @@
               </header>
               <div class="flash-grid">${cells.join('')}</div>
               <footer class="sheet-footer">
-                <span>IM Japan Tekisuto (アイムジャパンテキスト) &middot; 24 Kartu / Lembar A4 ${isLandscape ? 'Lanskap (6×4)' : 'Potret (4×6)'}</span>
+                <span>Tekisuto no Kotoba (IMM CEVEST Bekasi) &middot; 24 Kartu / Lembar A4 ${isLandscape ? 'Lanskap (6×4)' : 'Potret (4×6)'}</span>
                 <span>Hal. ${pIdx + 1} / ${chunks.length}</span>
               </footer>
             </section>

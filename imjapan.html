@@ -5,7 +5,7 @@
     <script src="data/site-theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <title>Kotoba Bab 1–25 IM Japan Tekisuto</title>
+  <title>Kotoba Bab 1–25 — Tekisuto no Kotoba</title>
   <script>
     const urlTheme = new URLSearchParams(location.search).get('theme');
     if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
@@ -275,15 +275,15 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight flex items-center gap-2 whitespace-nowrap">
-            <span>IM Japan <span class="hidden sm:inline">Bab 1–25</span></span>
-            <span class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">462 Kata</span>
+            <span>Tekisuto <span class="hidden sm:inline">Bab 1–25</span></span>
+            <span class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">878 Kata</span>
           </h1>
-          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Daftar Kotoba IM Japan Tekisuto &middot; Bab 1 s/d Bab 25</p>
+          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Daftar Kotoba Tekisuto no Kotoba · IMM CEVEST Bekasi &middot; Bab 1 s/d Bab 25</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap max-w-full">
-        <a href="print-imjapan.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" title="Cetak IM Japan A4">Cetak A4</a>
+        <a href="print-imjapan.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" title="Cetak Tekisuto A4">Cetak A4</a>
         <button id="themeToggle" class="nb-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
           <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -301,7 +301,7 @@
       <!-- Pilih Bab / Favorit -->
       <div class="flex flex-wrap items-center gap-2">
         <select id="babFilterSelect" onchange="setBabFilter(this.value)" class="nb-btn px-3 py-1.5 text-xs font-bold cursor-pointer max-w-[260px] sm:max-w-xs" style="background-color: var(--nb-surface); color: var(--nb-ink);">
-          <option value="all">Semua Bab 1–25 (462 Kata)</option>
+          <option value="all">Semua Bab 1–25 (878 Kata)</option>
         </select>
 
         <button type="button" onclick="setBabFilter('fav')" id="btnFavFilter" class="nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
@@ -331,7 +331,7 @@
     <section id="viewFlashcard" class="w-full flex flex-col items-center max-w-lg">
       <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs mb-3 px-0.5">
         <div class="flex items-center gap-2">
-          <span class="font-mono font-bold whitespace-nowrap" id="cardProgress">Kartu 1 dari 462</span>
+          <span class="font-mono font-bold whitespace-nowrap" id="cardProgress">Kartu 1 dari 878</span>
         </div>
         <div class="flex items-center gap-2.5">
           <label class="flex items-center gap-1.5 cursor-pointer select-none font-bold">
@@ -419,7 +419,7 @@
           </button>
 
           <div id="flipToolbarControls" class="hidden flex-wrap items-center gap-1.5">
-            <span id="flipOpenCount" class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">0 / 462</span>
+            <span id="flipOpenCount" class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">0 / 878</span>
             <button type="button" onclick="revealAllTableRows()" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
               Buka Semua
             </button>
@@ -435,7 +435,7 @@
             <svg class="w-3.5 h-3.5 absolute left-2.5 top-2" style="color: var(--nb-muted);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </div>
           <span class="text-xs font-mono font-bold whitespace-nowrap" style="color: var(--nb-muted);">
-            <span id="tableResultCount" style="color: var(--nb-accent-text);">462</span> kata
+            <span id="tableResultCount" style="color: var(--nb-accent-text);">878</span> kata
           </span>
         </div>
       </div>
@@ -527,7 +527,7 @@
         <option value="range_16_20">Bab 16 – 20</option>
         <option value="range_21_25">Bab 21 – 25</option>
       </optgroup>`;
-      html += `<optgroup label="Per Bab (IM Japan Tekisuto)">`;
+      html += `<optgroup label="Per Bab (Tekisuto no Kotoba)">`;
       for (const ch of IMJAPAN_CHAPTERS) {
         html += `<option value="bab_${ch.bab}">Bab ${ch.bab}: ${escapeHtml(ch.title)} (${ch.count})</option>`;
       }
@@ -972,7 +972,7 @@
       currentQuizIndex++;
       if (currentQuizIndex < quizQuestions.length) renderQuizQuestion();
       else {
-        alert(`Kuis IM Japan Selesai! Skor akhir Anda: ${quizScore} / ${quizQuestions.length * 10} Poin.`);
+        alert(`Kuis Tekisuto Selesai! Skor akhir Anda: ${quizScore} / ${quizQuestions.length * 10} Poin.`);
         startQuiz();
       }
     }

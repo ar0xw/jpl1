@@ -5,7 +5,7 @@
     <script src="data/site-theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <title>Kosakata Bergambar - Minna no Nihongo &amp; Kotoba IM Japan</title>
+  <title>Kosakata Bergambar - Minna no Nihongo &amp; Tekisuto no Kotoba</title>
   <script>
     const urlTheme = new URLSearchParams(location.search).get('theme');
     if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
@@ -657,7 +657,7 @@
             <span id="headerMainTitle">Kosakata <span class="hidden sm:inline">Bergambar</span></span>
             <span id="headerCountBadge" class="hidden sm:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">914 Kata</span>
           </h1>
-          <p id="headerSubtitle" class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Minna no Nihongo &middot; Kata Sifat, Kata Kerja, Kata Benda, Kotoba IM Japan</p>
+          <p id="headerSubtitle" class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Minna no Nihongo &middot; Kata Sifat, Kata Kerja, Kata Benda, Tekisuto no Kotoba</p>
         </div>
       </div>
 
@@ -698,7 +698,7 @@
           Kata Benda (244)
         </button>
         <button onclick="setCategory('imjapan')" id="tab_imjapan" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
-          Kotoba IM Japan (462)
+          Tekisuto no Kotoba (878)
         </button>
         <button onclick="setCategory('fav')" id="tab_fav" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Favorit (<span id="favCount">0</span>)
@@ -732,20 +732,20 @@
        ========================================================================= -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-col items-center">
 
-    <!-- Filter Bab Kotoba IM Japan -->
+    <!-- Filter Bab Tekisuto no Kotoba -->
     <div id="imjapanFilterBar" class="w-full nb-card-sm mb-4 flex flex-wrap items-center gap-2 sm:gap-3" hidden>
-      <span class="text-xs font-bold" style="color: var(--nb-muted);">Filter Bab IM Japan</span>
-      <select id="imjapanMode" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Cakupan bab IM Japan">
+      <span class="text-xs font-bold" style="color: var(--nb-muted);">Filter Bab Tekisuto</span>
+      <select id="imjapanMode" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Cakupan bab Tekisuto">
         <option value="all">Semua bab (1–25)</option>
         <option value="single">Per bab</option>
         <option value="pair">Per 2 bab</option>
         <option value="range">Rentang kustom</option>
       </select>
       <span id="imjapanBabWrap" hidden>
-        <select id="imjapanBab" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Pilih bab IM Japan"></select>
+        <select id="imjapanBab" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Pilih bab Tekisuto"></select>
       </span>
       <span id="imjapanPairWrap" hidden>
-        <select id="imjapanPair" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Pilih pasangan bab IM Japan"></select>
+        <select id="imjapanPair" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Pilih pasangan bab Tekisuto"></select>
       </span>
       <span id="imjapanRangeWrap" class="flex items-center gap-1.5" hidden>
         <select id="imjapanFrom" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Bab awal"></select>
@@ -943,7 +943,7 @@
           id: v.id,
           num: v.num,
           category: 'imjapan',
-          category_name: 'Kotoba IM Japan',
+          category_name: 'Tekisuto no Kotoba',
           indonesian: v.arti,
           kanji: v.jp,
           kana: v.jp,
@@ -1087,7 +1087,7 @@
       }
     }
 
-    // Filter bab Kotoba IM Japan
+    // Filter bab Tekisuto no Kotoba
     function getImjapanChapters() {
       return typeof IMJAPAN_CHAPTERS !== 'undefined' && Array.isArray(IMJAPAN_CHAPTERS)
         ? IMJAPAN_CHAPTERS
@@ -1342,7 +1342,7 @@
         } else if (card.category === 'imjapan') {
           catBg = 'var(--nb-lilac)';
           catInk = 'var(--nb-lilac-ink)';
-          catLabel = 'IM Japan';
+          catLabel = 'Tekisuto';
         }
 
         let mediaHtml = '';
@@ -1360,7 +1360,7 @@
           `
             : `
             <div class="w-full h-32 rounded-md border-[1.5px] flex flex-col items-center justify-center gap-1 mb-3" style="border-color: var(--nb-border); background-color: var(--nb-surface-alt);">
-              <span class="font-mono text-[11px] font-bold" style="color: var(--nb-muted);">Kotoba IM Japan</span>
+              <span class="font-mono text-[11px] font-bold" style="color: var(--nb-muted);">Tekisuto no Kotoba</span>
               <span class="font-mono text-xs font-bold" style="color: var(--nb-accent-text);">Bab ${card.bab || ''}</span>
             </div>
           `;
@@ -1438,7 +1438,7 @@
       if (badgeEl) {
         const catLabel = q.category === 'kerja'
           ? 'Kata Kerja'
-          : (q.category === 'benda' ? 'Kata Benda' : (q.category === 'imjapan' ? 'Kotoba IM Japan' : 'Kata Sifat'));
+          : (q.category === 'benda' ? 'Kata Benda' : (q.category === 'imjapan' ? 'Tekisuto no Kotoba' : 'Kata Sifat'));
         badgeEl.textContent = `${catLabel} #${q.num || ''}`;
       }
       document.getElementById('quizJpWord').textContent = q.kana || q.kanji;
@@ -1710,7 +1710,7 @@
         } else if (card.category === 'imjapan') {
           catBg = 'var(--nb-lilac)';
           catInk = 'var(--nb-lilac-ink)';
-          catLabel = 'IM Japan';
+          catLabel = 'Tekisuto';
         }
 
         const jpCell = `

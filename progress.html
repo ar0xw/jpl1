@@ -277,7 +277,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg md:text-2xl leading-tight tracking-tight truncate">Progress &amp; Tahapan Belajar</h1>
-          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Login Profil &middot; Checklist Tahapan Kana hingga IM Japan Bab 1–25</p>
+          <p class="text-xs font-medium hidden sm:block" style="color: var(--nb-muted);">Login Profil &middot; Checklist Tahapan Kana hingga Tekisuto Bab 1–25</p>
         </div>
       </div>
 
@@ -324,7 +324,7 @@
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2">
             <span id="profileBadgeName" class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">Profil: one</span>
-            <span id="currentPositionBadge" class="text-xs font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Posisi: Kotoba Kerja &amp; Benda (2 Lembar) + IM Japan Bab 1</span>
+            <span id="currentPositionBadge" class="text-xs font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-yellow); border-color: var(--nb-border); color: var(--nb-yellow-ink);">Posisi: Kotoba Kerja &amp; Benda (2 Lembar) + Tekisuto Bab 1</span>
           </div>
           <h2>Ringkasan Track Progress</h2>
           <p class="text-xs sm:text-sm" style="color: var(--nb-muted);">
@@ -342,7 +342,7 @@
           </span>
           <div class="flex items-center justify-between text-xs font-mono font-bold pt-0.5" style="color: var(--nb-muted);">
             <span id="kanaLiveStat">Kana: 0/142</span>
-            <span id="babLiveStat">IM Japan: 1/25 Bab</span>
+            <span id="babLiveStat">Tekisuto: 1/25 Bab</span>
           </div>
         </div>
       </div>
@@ -432,7 +432,7 @@
               Checkpoint Berikutnya
             </span>
           </div>
-          <span id="treasureRewardNote" class="font-mono">Target Akhir: Harta Karun IM Japan Bab 25</span>
+          <span id="treasureRewardNote" class="font-mono">Target Akhir: Harta Karun Tekisuto Bab 25</span>
         </div>
       </div>
 
@@ -452,7 +452,7 @@
     <section id="babSection" class="nb-card hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2>Checklist Hafalan IM Japan (Bab 1–25)</h2>
+          <h2>Checklist Hafalan Tekisuto (Bab 1–25)</h2>
           <p class="text-xs sm:text-sm mt-0.5" style="color: var(--nb-muted);">
             Centang tiap Bab yang sudah dihafalkan (441 kata total). Klik tombol buka untuk langsung latihan Bab tersebut.
           </p>
@@ -473,7 +473,7 @@
       </div>
 
       <form onsubmit="addCustomTarget(event)" class="flex flex-col sm:flex-row gap-2.5">
-        <input id="customTitleInput" type="text" required maxlength="90" class="nb-input flex-1 text-sm font-medium" placeholder="Misal: Review Kata Kerja Hal 2 & tes Bab 1 IM Japan..." />
+        <input id="customTitleInput" type="text" required maxlength="90" class="nb-input flex-1 text-sm font-medium" placeholder="Misal: Review Kata Kerja Hal 2 & tes Bab 1 Tekisuto..." />
         <input id="customNoteInput" type="text" maxlength="40" class="nb-input sm:w-44 text-sm font-medium" placeholder="Target hari / catatan" />
         <button type="submit" class="nb-btn px-4 py-2 text-xs sm:text-sm font-extrabold whitespace-nowrap" style="background-color: var(--nb-blue); color: #FFFFFF;">
           + Tambah Target
@@ -570,17 +570,17 @@
       {
         id: 'stage_imj_1',
         num: 5,
-        title: 'Kotoba IM Japan: Bab 1 Dulu',
-        target: '24 kata awal',
-        desc: 'Fokus hafalkan Bab 1: Perkenalan & Profesi dari IM Japan Tekisuto beserta uji ingat lewat Tabel Arti Dibalik.',
+        title: 'Kotoba Tekisuto: Bab 1 Dulu',
+        target: '34 kata awal',
+        desc: 'Fokus hafalkan Bab 1: Perkenalan & Negara dari Tekisuto no Kotoba beserta uji ingat lewat Tabel Arti Dibalik.',
         status: 'active',
         tasks: [
-          { id: 't_imj_b1_flash', label: 'Hafal 24 kata Bab 1 via Flashcard / Tabel', done: false },
+          { id: 't_imj_b1_flash', label: 'Hafal 34 kata Bab 1 via Flashcard / Tabel', done: false },
           { id: 't_imj_b1_flip', label: 'Uji ingat lewat Tabel Arti Dibalik Bab 1', done: false },
           { id: 't_imj_b1_kuis', label: 'Selesaikan Kuis Bab 1', done: false },
         ],
         links: [
-          { label: 'IM Japan Bab 1', href: 'imjapan.html?bab=bab_1', style: 'mint' },
+          { label: 'Tekisuto Bab 1', href: 'imjapan.html?bab=bab_1', style: 'mint' },
           { label: 'Tabel Balik Bab 1', href: 'imjapan.html?bab=bab_1&mode=table&tab=flip', style: 'yellow' },
           { label: 'Cetak A4 Bab 1', href: 'print-imjapan.html?bab=bab_1', style: 'surface' },
         ]
@@ -605,7 +605,7 @@
       {
         id: 'stage_imj_lanjut',
         num: 7,
-        title: 'Lanjutan IM Japan Bab 2–25',
+        title: 'Lanjutan Tekisuto Bab 2–25',
         target: 'Bertahap per Bab (417 kata tersisa)',
         desc: 'Gunakan checklist 25 Bab di bawah untuk melacak hafalan dari Bab 2 hingga Bab 25 sampai selesai.',
         status: 'pending',
@@ -615,7 +615,7 @@
           { id: 't_imj_16_25', label: 'Selesaikan Bab 16 – 25', done: false },
         ],
         links: [
-          { label: 'Buka IM Japan 1–25', href: 'imjapan.html', style: 'mint' },
+          { label: 'Buka Tekisuto 1–25', href: 'imjapan.html', style: 'mint' },
           { label: 'Cetak Flashcard A4', href: 'print-imjapan.html', style: 'surface' },
         ]
       }
@@ -999,13 +999,13 @@
       document.getElementById('overallSummaryText').textContent = `${doneTasks} / ${allTasks.length} (${pct}%)`;
       document.getElementById('overallProgressFill').style.width = `${pct}%`;
 
-      // Live storage read dari Kana & IM Japan
+      // Live storage read dari Kana & Tekisuto
       try {
         const h = JSON.parse(localStorage.getItem('hiragana_mastered_v2') || '[]');
         const k = JSON.parse(localStorage.getItem('katakana_mastered_v2') || '[]');
         document.getElementById('kanaLiveStat').textContent = `Kana: ${h.length + k.length}/142`;
       } catch (e) {}
-      document.getElementById('babLiveStat').textContent = `IM Japan: ${data.completedBabs.length}/25 Bab`;
+      document.getElementById('babLiveStat').textContent = `Tekisuto: ${data.completedBabs.length}/25 Bab`;
       document.getElementById('imjapanBabBadge').textContent = `${data.completedBabs.length} / 25 Bab`;
 
       renderTreasureMap(data);
@@ -1019,7 +1019,7 @@
       stage_tes_kana: 'Tes Kana',
       stage_angka_menulis: 'Angka & Menulis',
       stage_kotoba_awal: '2 Lbr Kerja & Benda',
-      stage_imj_1: 'IM Japan Bab 1',
+      stage_imj_1: 'Tekisuto Bab 1',
       stage_kotoba_lanjut: 'Kotoba Lanjutan',
       stage_imj_lanjut: 'Harta Karun Bab 25',
     };
