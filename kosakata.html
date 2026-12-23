@@ -813,7 +813,7 @@
       <!-- Kartu Soal Kuis (Tanpa Gambar, Fokus pada Kana) -->
       <div id="quizCardBox" class="w-full nb-card p-6 sm:p-8 flex flex-col items-center text-center gap-3">
         <span id="quizCatBadge" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);">Kata Kerja</span>
-        <span class="text-xs font-bold" style="color: var(--nb-muted);">Tebak Arti Kata Bahasa Jepang:</span>
+        <span id="quizPrompt" class="text-xs font-bold" style="color: var(--nb-muted);">Tebak Arti Kata Bahasa Jepang:</span>
 
         <!-- Teks Kana Utama -->
         <div class="font-jp text-4xl sm:text-5xl font-black tracking-tight py-2" id="quizJpWord">
@@ -1385,9 +1385,9 @@
         alert("Pilih kategori dengan minimal 4 kosakata untuk memulai kuis.");
         return;
       }
-      // Ambil 10 soal acak
+      // Semua kosakata dalam filter aktif, urut acak; arah tebakan acak per soal
       const shuffled = [...filteredList].sort(() => 0.5 - Math.random());
-      quizQuestions = shuffled.slice(0, Math.min(10, shuffled.length));
+      quizQuestions = shuffled.map(card => ({ card, showArti: Math.random() < 0.5 }));
       currentQuizIndex = 0;
       quizScore = 0;
       document.getElementById('quizScore').textContent = '0 Poin';
@@ -1397,7 +1397,8 @@
     function renderQuizQuestion() {
       clearQuizAutoNext();
       quizAnswered = false;
-      const q = quizQuestions[currentQuizIndex];
+      const entry = quizQuestions[currentQuizIndex];
+      const q = entry.card;
       document.getElementById('quizQuestionNum').textContent = `${currentQuizIndex + 1} / ${quizQuestions.length}`;
       const badgeEl = document.getElementById('quizCatBadge');
       if (badgeEl) {
@@ -1406,7 +1407,17 @@
           : (q.category === 'benda' ? 'Kata Benda' : (q.category === 'imjapan' ? 'Tekisuto no Kotoba' : 'Kata Sifat'));
         badgeEl.textContent = `${catLabel} #${q.num || ''}`;
       }
-      document.getElementById('quizJpWord').textContent = q.kana || q.kanji;
+      const promptEl = document.getElementById('quizPrompt');
+      const jpWordEl = document.getElementById('quizJpWord');
+      if (entry.showArti) {
+        promptEl.textContent = 'Tebak Kosakata Jepang dari Arti:';
+        jpWordEl.textContent = q.indonesian;
+        jpWordEl.classList.remove('font-jp');
+      } else {
+        promptEl.textContent = 'Tebak Arti Kata Bahasa Jepang:';
+        jpWordEl.textContent = q.kana || q.kanji;
+        jpWordEl.classList.add('font-jp');
+      }
 
       // Buat 4 opsi jawaban (1 benar, 3 salah) dari cakupan tab yang aktif
       const pool = filteredList.length >= 4
@@ -1426,13 +1437,15 @@
         btn.className = 'w-full p-4 nb-btn font-bold text-sm text-left';
         btn.style.backgroundColor = 'var(--nb-surface)';
         btn.style.color = 'var(--nb-ink)';
-        btn.textContent = opt.indonesian;
-        btn.onclick = () => checkQuizAnswer(btn, opt.id === q.id, q);
+        btn.textContent = entry.showArti ? (opt.kana || opt.kanji) : opt.indonesian;
+        if (entry.showArti) btn.classList.add('font-jp');
+        btn.dataset.correct = opt.id === q.id ? '1' : '0';
+        btn.onclick = () => checkQuizAnswer(btn, opt.id === q.id, q, entry.showArti);
         optionsBox.appendChild(btn);
       });
     }
 
-    function checkQuizAnswer(btn, isCorrect, correctCard) {
+    function checkQuizAnswer(btn, isCorrect, correctCard, showArti) {
       if (quizAnswered) return;
       quizAnswered = true;
       clearQuizAutoNext();
@@ -1470,11 +1483,12 @@
         feedback.className = 'w-full mt-4 p-4 nb-card-sm text-center font-bold text-sm';
         feedback.style.backgroundColor = 'var(--nb-coral)';
         feedback.style.color = 'var(--nb-coral-ink)';
-        feedback.textContent = `Belum tepat. Jawaban yang benar: "${correctCard.indonesian}"`;
+        const correctText = showArti ? (correctCard.kana || correctCard.kanji) : correctCard.indonesian;
+        feedback.textContent = `Belum tepat. Jawaban yang benar: "${correctText}"`;
 
         // Tunjukkan tombol yang benar
         allBtns.forEach(b => {
-          if (b.textContent === correctCard.indonesian) {
+          if (b.dataset.correct === '1') {
             b.style.backgroundColor = 'var(--nb-mint)';
             b.style.color = 'var(--nb-mint-ink)';
           }
@@ -1497,7 +1511,7 @@
 
     function playQuizAudio() {
       if (quizQuestions.length === 0) return;
-      const q = quizQuestions[currentQuizIndex];
+      const q = quizQuestions[currentQuizIndex].card;
       playAudioText(q.kana || q.kanji);
     }
 
