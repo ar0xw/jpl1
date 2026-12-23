@@ -440,30 +440,6 @@
       vertical-align: middle;
     }
 
-    .flip-cell-btn {
-      width: 100%;
-      text-align: left;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 7px;
-      padding: 0.5rem 0.75rem;
-      box-shadow: 2px 2px 0 var(--nb-shadow);
-      cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .flip-cell-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--nb-shadow);
-    }
-
-    .flip-cell-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 0 0 0 var(--nb-shadow);
-    }
     @media (min-width: 1024px) {
       #viewQuiz { max-width: 760px !important; }
     }
@@ -615,6 +591,7 @@
       cursor: pointer;
     }
     .ar-toggle input { width: 16px; height: 16px; accent-color: var(--nb-blue); cursor: pointer; }
+    body.kana-hidden .table-kana-col { display: none !important; }
     .auto-read-current { outline: 3px solid var(--nb-accent-text) !important; outline-offset: 2px; }
     tr.auto-read-current td { background: var(--nb-surface-alt) !important; }
     @media (max-width: 640px) {
@@ -785,24 +762,11 @@
 
       <!-- Toolbar Ringkas Tab Tabel & Pencarian -->
       <div class="nb-card-sm flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-        <!-- Kiri: Dua Tab Tabel + Kontrol Flip -->
+        <!-- Kiri: Tab Tabel -->
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="btnTableTabFull" onclick="setTableTab('full')" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">
+          <span class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">
             Full Kotoba
-          </button>
-          <button type="button" id="btnTableTabFlip" onclick="setTableTab('flip')" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
-            Tabel Arti Dibalik (Klik Jika Lupa)
-          </button>
-
-          <div id="flipToolbarControls" class="hidden flex-wrap items-center gap-1.5">
-            <span id="flipOpenCount" class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" style="background-color: var(--nb-mint); border-color: var(--nb-border); color: var(--nb-mint-ink);">0 / 914</span>
-            <button type="button" onclick="revealAllTableRows()" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
-              Buka Semua
-            </button>
-            <button type="button" onclick="hideAllTableRows()" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
-              Tutup Semua
-            </button>
-          </div>
+          </span>
         </div>
 
         <!-- Kanan: Pencarian Ringkas + Jumlah Kata -->
@@ -916,6 +880,7 @@
           <button type="button" class="ar-btn" id="arFontMinus" title="Perkecil huruf" aria-label="Perkecil huruf">A&minus;</button>
           <button type="button" class="ar-btn" id="arFontPlus" title="Perbesar huruf" aria-label="Perbesar huruf">A+</button>
         </span>
+        <label class="ar-toggle"><input type="checkbox" id="arKanaToggle" checked> Kana</label>
         <label class="ar-toggle"><input type="checkbox" id="arArtiToggle" checked> Arti</label>
         <label class="ar-toggle"><input type="checkbox" id="arLoop" checked> Loop &#8734;</label>
         <button type="button" class="ar-btn ar-stop" id="arStop">Stop</button>
@@ -1537,11 +1502,8 @@
     }
 
     // =========================================================================
-    // LOGIKA MODE TABEL KOSAKATA (FULL & ARTI DIBALIK)
+    // LOGIKA MODE TABEL KOSAKATA
     // =========================================================================
-    let tableSubTab = 'full'; // 'full' | 'flip'
-    const revealedTableIds = new Set();
-
     function escapeHtmlTable(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -1565,92 +1527,9 @@
       });
     }
 
-    function setTableTab(tab) {
-      tableSubTab = tab === 'flip' ? 'flip' : 'full';
-      const btnFull = document.getElementById('btnTableTabFull');
-      const btnFlip = document.getElementById('btnTableTabFlip');
-      const flipControls = document.getElementById('flipToolbarControls');
-
-      if (tableSubTab === 'full') {
-        btnFull.style.backgroundColor = 'var(--nb-blue)';
-        btnFull.style.color = '#FFFFFF';
-        btnFlip.style.backgroundColor = 'var(--nb-surface)';
-        btnFlip.style.color = 'var(--nb-ink)';
-        flipControls.classList.add('hidden');
-        flipControls.classList.remove('flex');
-      } else {
-        btnFlip.style.backgroundColor = 'var(--nb-blue)';
-        btnFlip.style.color = '#FFFFFF';
-        btnFull.style.backgroundColor = 'var(--nb-surface)';
-        btnFull.style.color = 'var(--nb-ink)';
-        flipControls.classList.remove('hidden');
-        flipControls.classList.add('flex');
-      }
-      renderTable();
-    }
-
     function handleTableSearch() {
       if (typeof stopAutoRead === 'function') stopAutoRead();
       renderTable();
-    }
-
-    function updateFlipCounter(items) {
-      const openCount = items.filter(c => revealedTableIds.has(c.id)).length;
-      const el = document.getElementById('flipOpenCount');
-      if (el) el.textContent = `${openCount} / ${items.length}`;
-    }
-
-    function toggleFlipRow(cardId) {
-      if (revealedTableIds.has(cardId)) {
-        revealedTableIds.delete(cardId);
-      } else {
-        revealedTableIds.add(cardId);
-      }
-      const btn = document.querySelector(`[data-flip-id="${cardId}"]`);
-      const items = getTableFilteredItems();
-      const card = items.find(c => c.id === cardId);
-      if (btn && card) {
-        const isOpen = revealedTableIds.has(cardId);
-        btn.setAttribute('aria-expanded', String(isOpen));
-        btn.style.backgroundColor = isOpen ? 'var(--nb-mint)' : 'var(--nb-yellow)';
-        btn.style.color = isOpen ? 'var(--nb-mint-ink)' : 'var(--nb-yellow-ink)';
-        btn.innerHTML = renderFlipButtonInner(card, isOpen);
-        updateFlipCounter(items);
-      } else {
-        renderTable();
-      }
-    }
-
-    function revealAllTableRows() {
-      getTableFilteredItems().forEach(c => revealedTableIds.add(c.id));
-      renderTable();
-    }
-
-    function hideAllTableRows() {
-      getTableFilteredItems().forEach(c => revealedTableIds.delete(c.id));
-      renderTable();
-    }
-
-    function renderFlipButtonInner(card, isOpen) {
-      if (isOpen) {
-        const exText = card.example_id
-          ? `<span class="block text-xs font-medium mt-0.5 opacity-90"><span class="font-jp">${escapeHtmlTable(card.example || '')}</span> &mdash; ${escapeHtmlTable(card.example_id)}</span>`
-          : '';
-        return `
-          <span class="min-w-0">
-            <span class="block text-xs sm:text-sm font-extrabold leading-snug">${escapeHtmlTable(card.indonesian)}</span>
-            ${exText}
-          </span>
-          <span class="hidden sm:inline text-xs font-mono font-bold shrink-0 px-2 py-0.5 rounded border border-current opacity-80">Tutup</span>
-        `;
-      }
-      return `
-        <span class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-extrabold">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-          <span>Klik untuk lihat arti</span>
-        </span>
-        <span class="hidden sm:inline text-xs font-mono font-bold opacity-75 shrink-0">Dibalik</span>
-      `;
     }
 
     function renderTable() {
@@ -1659,31 +1538,19 @@
       const tbody = document.getElementById('tableBody');
       const countEl = document.getElementById('tableResultCount');
       if (countEl) countEl.textContent = items.length;
-      if (tableSubTab === 'flip') updateFlipCounter(items);
 
-      if (tableSubTab === 'full') {
-        thead.innerHTML = `
-          <tr>
-            <th class="hidden sm:table-cell w-14">No.</th>
-            <th class="hidden md:table-cell w-24">Kategori</th>
-            <th>Kosakata Jepang</th>
-            <th>Arti Indonesia</th>
-            <th class="hidden lg:table-cell">Contoh Kalimat</th>
-          </tr>
-        `;
-      } else {
-        thead.innerHTML = `
-          <tr>
-            <th class="hidden sm:table-cell w-14">No.</th>
-            <th class="hidden md:table-cell w-24">Kategori</th>
-            <th>Kosakata Jepang</th>
-            <th class="sm:min-w-[260px]">Arti Indonesia (Dibalik)</th>
-          </tr>
-        `;
-      }
+      thead.innerHTML = `
+        <tr>
+          <th class="hidden sm:table-cell w-14">No.</th>
+          <th class="hidden md:table-cell w-24">Kategori</th>
+          <th class="table-kana-col">Kosakata Jepang</th>
+          <th>Arti Indonesia</th>
+          <th class="hidden lg:table-cell">Contoh Kalimat</th>
+        </tr>
+      `;
 
       if (items.length === 0) {
-        const colSpan = tableSubTab === 'full' ? 5 : 4;
+        const colSpan = 5;
         tbody.innerHTML = `
           <tr>
             <td colspan="${colSpan}" class="text-center py-12">
@@ -1721,40 +1588,18 @@
           </div>
         `;
 
-        if (tableSubTab === 'full') {
-          const exHtml = card.example
-            ? `<div class="font-jp text-xs font-bold">${escapeHtmlTable(card.example)}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.example_id || '')}</div>`
-            : (card.babTitle
-              ? `<div class="text-xs font-bold">Bab ${card.bab}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.babTitle)}</div>`
-              : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`);
-          return `
-            <tr data-vocab-id="${escapeHtmlTable(card.id)}">
-              <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
-              <td class="hidden md:table-cell"><span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px] inline-block" style="background-color: ${catBg}; color: ${catInk}; border-color: var(--nb-border);">${catLabel}</span></td>
-              <td>${jpCell}</td>
-              <td class="text-sm font-extrabold">${escapeHtmlTable(card.indonesian)}</td>
-              <td class="hidden lg:table-cell">${exHtml}</td>
-            </tr>
-          `;
-        }
-
-        const isOpen = revealedTableIds.has(card.id);
+        const exHtml = card.example
+          ? `<div class="font-jp text-xs font-bold">${escapeHtmlTable(card.example)}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.example_id || '')}</div>`
+          : (card.babTitle
+            ? `<div class="text-xs font-bold">Bab ${card.bab}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.babTitle)}</div>`
+            : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`);
         return `
           <tr data-vocab-id="${escapeHtmlTable(card.id)}">
             <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
             <td class="hidden md:table-cell"><span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px] inline-block" style="background-color: ${catBg}; color: ${catInk}; border-color: var(--nb-border);">${catLabel}</span></td>
-            <td>${jpCell}</td>
-            <td>
-              <button
-                type="button"
-                data-flip-id="${escapeHtmlTable(card.id)}"
-                aria-expanded="${isOpen}"
-                onclick="toggleFlipRow('${escapeHtmlTable(card.id)}')"
-                class="flip-cell-btn"
-                style="background-color: ${isOpen ? 'var(--nb-mint)' : 'var(--nb-yellow)'}; color: ${isOpen ? 'var(--nb-mint-ink)' : 'var(--nb-yellow-ink)'};">
-                ${renderFlipButtonInner(card, isOpen)}
-              </button>
-            </td>
+            <td class="table-kana-col">${jpCell}</td>
+            <td class="text-sm font-extrabold">${escapeHtmlTable(card.indonesian)}</td>
+            <td class="hidden lg:table-cell">${exHtml}</td>
           </tr>
         `;
       });
@@ -1775,7 +1620,6 @@
       const catAlias = { 'kerja_1-2': 'kerja_1_2', 'benda_1-2': 'benda_1_2' };
       const urlCat = catAlias[rawCat] || rawCat;
       const urlMode = params.get('mode');
-      const urlTab = params.get('tab');
       if (urlCat === 'kerja_1_2' || urlCat === 'benda_1_2') {
         applyFocusedScope(urlCat);
         setCategory(urlCat);
@@ -1783,9 +1627,6 @@
         setCategory(urlCat);
       }
       if (urlMode === 'table' || urlMode === 'grid' || urlMode === 'quiz') {
-        if (urlMode === 'table' && (urlTab === 'flip' || urlTab === 'full')) {
-          setTableTab(urlTab);
-        }
         setViewMode(urlMode);
       }
     });
@@ -2093,6 +1934,9 @@
       });
       el('arGap').addEventListener('change', (event) => {
         state.gap = Number(event.target.value) || 0.3;
+      });
+      el('arKanaToggle').addEventListener('change', (event) => {
+        document.body.classList.toggle('kana-hidden', !event.target.checked);
       });
       el('arArtiToggle').addEventListener('change', (event) => {
         state.speakArti = event.target.checked;
