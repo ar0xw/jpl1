@@ -564,6 +564,17 @@
     </div>
   </nav>
 
+  <!-- CATATAN PENTING PER BAB -->
+  <section id="chapterNotesPanel" class="hidden border-b px-4 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border);">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider" style="color: var(--nb-accent-text);">Catatan Penting</span>
+        <span id="chapterNotesTitle" class="text-xs sm:text-sm font-extrabold" style="color: var(--nb-ink);"></span>
+      </div>
+      <ul id="chapterNotesList" class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-1.5 text-xs sm:text-sm leading-relaxed list-disc pl-5" style="color: var(--nb-muted);"></ul>
+    </div>
+  </section>
+
   <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-col items-center">
 
@@ -794,6 +805,7 @@
   </div>
 
   <script src="data/tekisuto.js"></script>
+  <script src="data/chapter-notes.js"></script>
   <script>
     const FAV_KEY = 'tekisuto_favs_v1';
     let currentBab = 'all';
@@ -878,6 +890,7 @@
       }
 
       updateFilteredList();
+      renderChapterNotes(val, TEKISUTO_CHAPTERS);
       currentIndex = 0;
 
       if (currentView === 'flashcard') renderCurrentCard();
@@ -1573,6 +1586,7 @@
       populateBabSelect();
       updateFilteredList();
       renderCurrentCard();
+      renderChapterNotes(currentBab, TEKISUTO_CHAPTERS);
 
       const countBadge = document.getElementById('vocabCountBadge');
       if (countBadge) countBadge.textContent = `${TEKISUTO_VOCAB.length} Kata`;
