@@ -1504,6 +1504,69 @@ body.show-kana .kana {
   }
 }
 
+/* ---------- Bobot huruf nyaman baca ---------- */
+
+body {
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+.brand-text strong,
+.chapter-meta strong,
+.chapter-number,
+.chapter-title-jp,
+.chapter-note-body b,
+.converter h2,
+.search-results h2,
+.result-item strong,
+.chapter-nav strong,
+.block-heading,
+.block-section {
+  font-weight: 600;
+}
+
+.block-subtitle,
+.block-pattern,
+.chapter-kicker,
+.menu-btn,
+.toggle,
+.site-menu-panel a,
+.sidebar-note a,
+.chapter-note-btn,
+.chapter-nav span,
+.result-item small,
+.toast {
+  font-weight: 500;
+}
+
+.block-paragraph,
+.block-example,
+.block-question,
+.block-line,
+.block-note,
+th,
+td,
+.romaji,
+.kana,
+rt,
+.chapter-title-romaji,
+.chapter-title-kana {
+  font-weight: 400;
+}
+
+.chapter-note-icon {
+  font-weight: 500;
+}
+
+thead th,
+.kana-switch button,
+.output-label,
+.menu-group-label {
+  font-weight: 600;
+}
+
 /* ---------- Print ---------- */
 
 @media print {
