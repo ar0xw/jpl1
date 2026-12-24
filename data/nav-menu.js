@@ -47,6 +47,7 @@
       { label: 'Flashcard Kata', href: 'flashcard-deck.html?deck=kerja', key: 'flashcard-deck' },
       { label: 'Kosakata Bergambar (914)', href: 'kosakata.html', key: 'kosakata' },
       { label: 'Kotoba Tekisuto (878)', href: 'imjapan.html', key: 'imjapan' },
+      { label: 'Catatan Penting per Bab', href: 'catatan-penting.html', key: 'catatan-penting' },
       { label: 'Buku Tekisito (Bab 1–25)', href: 'modul.html', key: 'modul' },
     ],
     latihan: [
@@ -187,7 +188,7 @@
         label: 'Belajar',
         bg: 'var(--nb-yellow)',
         ink: 'var(--nb-yellow-ink)',
-        defaultOpen: ['roadmap', 'mengenal-kana', 'kana', 'flashcard-deck', 'kosakata', 'imjapan', 'modul'].includes(activePage),
+        defaultOpen: ['roadmap', 'mengenal-kana', 'kana', 'flashcard-deck', 'kosakata', 'imjapan', 'catatan-penting', 'modul'].includes(activePage),
       },
       {
         key: 'latihan',

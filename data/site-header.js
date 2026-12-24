@@ -23,6 +23,7 @@
         { key: 'flashcard-deck', label: 'Flashcard Kata', href: 'flashcard-deck.html?deck=kerja' },
         { key: 'kosakata', label: 'Kosakata Bergambar', href: 'kosakata.html' },
         { key: 'imjapan', label: 'Kotoba Tekisuto (878)', href: 'imjapan.html' },
+        { key: 'catatan-penting', label: 'Catatan Penting per Bab', href: 'catatan-penting.html' },
         { key: 'modul', label: 'Buku Tekisito', href: 'modul.html' },
       ],
     },
