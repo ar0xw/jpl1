@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+    <script src="data/site-theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Catatan Penting per Bab — Belajar JFT Basic</title>
+  <meta name="description" content="Ringkasan catatan penting pola grammar tiap bab Tekisuto no Kotoba 1–25." />
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="data/tailwind-cdn.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Geist"', '"Noto Sans JP"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"Geist Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --nb-bg: #FFFFFF;
+      --nb-surface: #FFFFFF;
+      --nb-surface-alt: #F2F4F5;
+      --nb-ink: #00254A;
+      --nb-border: #D6DEE8;
+      --nb-muted: #4A5B6E;
+      --nb-shadow: rgba(0, 37, 74, 0.08);
+      --nb-yellow: #014A7C;
+      --nb-yellow-ink: #FFFFFF;
+      --nb-blue: #1D55A2;
+      --nb-accent-text: #014A7C;
+      --nb-blue-soft: #EAF1F8;
+      --nb-blue-ink: #00254A;
+      --nb-mint: #EAF1F8;
+      --nb-mint-ink: #00254A;
+      --nb-lilac: #EEF2F7;
+      --nb-lilac-ink: #00254A;
+      --nb-yellow-soft: #EAF1F8;
+      --nb-yellow-soft-ink: #00254A;
+      --nb-row-alt: #F7F9FB;
+    }
+
+    html.dark {
+      --nb-bg: #00182F;
+      --nb-surface: #00254A;
+      --nb-surface-alt: #06335E;
+      --nb-ink: #EDF3FA;
+      --nb-border: #2E4F73;
+      --nb-muted: #9DB4CC;
+      --nb-shadow: rgba(0, 0, 0, 0.35);
+      --nb-yellow: #2B6CAE;
+      --nb-yellow-ink: #FFFFFF;
+      --nb-blue: #2B6CAE;
+      --nb-accent-text: #8FBBE8;
+      --nb-blue-soft: #0A3558;
+      --nb-blue-ink: #CFE3F7;
+      --nb-mint: #0A3558;
+      --nb-mint-ink: #CFE3F7;
+      --nb-lilac: #0A3558;
+      --nb-lilac-ink: #CFE3F7;
+      --nb-yellow-soft: #0A3558;
+      --nb-yellow-soft-ink: #CFE3F7;
+      --nb-row-alt: #02203D;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Geist', 'Noto Sans JP', system-ui, sans-serif;
+      background-color: var(--nb-bg);
+      color: var(--nb-ink);
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+
+    .nb-card {
+      background-color: var(--nb-surface);
+      border: 2px solid var(--nb-border);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-card-sm {
+      background-color: var(--nb-surface);
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .nb-card-sm:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-btn {
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--nb-shadow);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+    }
+
+    .nb-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nb-shadow);
+    }
+
+    .nb-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--nb-shadow);
+    }
+  </style>
+  <link rel="stylesheet" href="data/washi-theme.css" />
+  <link rel="stylesheet" href="data/site-serif.css" id="nihongoSiteSerif" />
+<script src="data/site-runtime.js"></script>
+  <script src="data/content-guard.js"></script>
+</head>
+  <!-- HEADER -->
+  <header class="border-b-2 px-4 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 min-w-0" title="Kembali ke Beranda">
+        <div class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base shrink-0" style="background-color: var(--nb-yellow); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-yellow-ink);">
+          日
+        </div>
+        <span class="text-base sm:text-lg font-extrabold tracking-tight truncate">Belajar JFT Basic</span>
+      </a>
+
+      <nav class="flex items-center gap-2 shrink-0">
+        <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <div data-nav-root="catatan-penting" class="flex items-center gap-1.5 sm:gap-2"></div>
+      </nav>
+    </div>
+  </header>
+  <script src="data/nav-menu.js"></script>
+
+  <!-- MAIN -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 space-y-6">
+    <div>
+      <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border-[1.5px]" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink); border-color: var(--nb-border);">Catatan Penting</span>
+      <h1 class="mt-3">Catatan Penting per Bab</h1>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed" style="color: var(--nb-muted);">
+        Ringkasan pola inti dari setiap bab Tekisuto no Kotoba (IMM CEVEST Bekasi). Pilih bab lewat daftar di bawah atau tombol filter.
+      </p>
+    </div>
+
+    <div class="nb-card-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3">
+      <label for="notesChapterSelect" class="text-xs font-mono font-bold uppercase tracking-wider shrink-0" style="color: var(--nb-muted);">Lompat ke bab</label>
+      <select id="notesChapterSelect" class="nb-btn px-3 py-2 text-sm font-bold cursor-pointer w-full sm:max-w-xs" style="background-color: var(--nb-surface); color: var(--nb-ink);"></select>
+      <div class="relative flex-1 sm:max-w-xs sm:ml-auto">
+        <input id="notesSearch" type="search" placeholder="Cari catatan / kata kunci..." class="w-full px-3 py-2 rounded-lg border-[1.5px] text-sm" style="background-color: var(--nb-surface); border-color: var(--nb-border); color: var(--nb-ink);" />
+      </div>
+    </div>
+
+    <div id="notesMeta" class="text-xs font-mono" style="color: var(--nb-muted);"></div>
+    <div id="notesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5"></div>
+
+    <p>
+      <a href="index.html" class="text-xs font-bold underline" style="color: var(--nb-muted);">&larr; Kembali ke Beranda</a>
+    </p>
+  </main>
+  <script src="data/imjapan.js"></script>
+  <script src="data/chapter-notes.js"></script>
+  <script>
+  (function () {
+    const chapters = (typeof IMJAPAN_CHAPTERS !== 'undefined' ? IMJAPAN_CHAPTERS : []);
+    const notes = window.CHAPTER_NOTES || {};
+    const grid = document.getElementById('notesGrid');
+    const select = document.getElementById('notesChapterSelect');
+    const search = document.getElementById('notesSearch');
+    const meta = document.getElementById('notesMeta');
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const q = (search && search.value || '').trim().toLowerCase();
+      const filtered = chapters.filter((ch) => {
+        if (!q) return true;
+        const text = ((notes[ch.bab] || []).join(' ') + ' ' + ch.title + ' bab ' + ch.bab).toLowerCase();
+        return text.includes(q);
+      });
+      meta.textContent = `Menampilkan ${filtered.length} dari ${chapters.length} bab`;
+      if (!filtered.length) {
+        grid.innerHTML = '<p class="text-sm italic" style="color: var(--nb-muted);">Nggak ada catatan yang cocok.</p>';
+        return;
+      }
+      grid.innerHTML = filtered.map((ch) => `
+        <article class="nb-card p-4 sm:p-5" id="bab-${ch.bab}">
+          <div class="flex items-baseline justify-between gap-3 mb-2">
+            <h2 class="text-base sm:text-lg">Bab ${ch.bab} — <span class="font-jp">${esc(ch.title)}</span></h2>
+            <a href="imjapan.html?bab=bab_${ch.bab}" class="text-[11px] font-mono font-bold underline shrink-0" style="color: var(--nb-accent-text);">Buka kotoba &rarr;</a>
+          </div>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+            ${(notes[ch.bab] || []).map((n) => `<li>${n}</li>`).join('')}
+          </ul>
+        </article>`).join('');
+    }
+
+    if (select) {
+      select.innerHTML = '<option value="">Pilih bab…</option>' + chapters.map((ch) => `<option value="bab-${ch.bab}">Bab ${ch.bab}: ${esc(ch.title)}</option>`).join('');
+      select.addEventListener('change', () => {
+        if (!select.value) return;
+        const el = document.getElementById(select.value);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    if (search) search.addEventListener('input', render);
+    render();
+    const hash = location.hash.replace(/^#/, '');
+    if (hash) setTimeout(() => { const el = document.getElementById(hash); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+  })();
+  </script>
+  <script src="data/live-edit.js" defer></script>
+  <script src="data/page-track.js" defer></script>
+</body>
+</html>
