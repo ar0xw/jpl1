@@ -1320,9 +1320,9 @@
       const raw = String(card.kana || card.kanji || '');
       if (card.category === 'imjapan') {
         if (raw.length > 17) return 'text-xs';
-        if (raw.length > 12) return 'text-sm';
-        if (raw.length > 10) return 'text-base';
-        if (raw.length > 7) return 'text-lg';
+        if (raw.length > 10) return 'text-sm';
+        if (raw.length > 8) return 'text-base';
+        if (raw.length > 6) return 'text-lg';
       }
       return 'text-xl';
     }
