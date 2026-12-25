@@ -1542,7 +1542,7 @@
     function playQuizAudio() {
       if (quizQuestions.length === 0) return;
       const q = quizQuestions[currentQuizIndex].card;
-      playAudioText(q.kana || q.kanji);
+      playAudioText(jpReading(q.kana || q.kanji));
     }
 
     // =========================================================================
@@ -1680,6 +1680,10 @@
         active: false, paused: false, index: 0, items: [], token: 0,
         rate: 0.9, gap: 0.3, speakArti: true, loop: true, artiFirst: false, round,
       };
+      let programmaticScrollUntil = 0;
+      let userScrollIntentAt = 0;
+      let manualScrollTimer = null;
+      let skipNextAutoScroll = false;
       const mediaEl = new Audio();
       mediaEl.preload = 'none';
       const preloadEl = new Audio();
@@ -1809,6 +1813,11 @@
         });
         if (!target) return;
         target.classList.add('auto-read-current');
+        if (skipNextAutoScroll) {
+          skipNextAutoScroll = false;
+          return;
+        }
+        programmaticScrollUntil = Date.now() + 1100;
         try { target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
       }
       function updateUI() {
@@ -1868,7 +1877,7 @@
           if (!item) break;
           updateUI();
           markCurrent(item);
-          const pair = [[item.kana || item.kanji, 'ja-JP'], [item.indonesian, 'id-ID']];
+          const pair = [[jpReading(item.kana || item.kanji), 'ja-JP'], [item.indonesian, 'id-ID']];
           const parts = state.speakArti
             ? (state.artiFirst ? [pair[1], pair[0]] : pair)
             : [pair[0]];
@@ -1885,7 +1894,7 @@
           const upcoming = state.items[state.index + 1] || (state.loop ? state.items[0] : null);
           if (upcoming) {
             prefetchText(
-              state.artiFirst && state.speakArti ? upcoming.indonesian : (upcoming.kana || upcoming.kanji),
+              state.artiFirst && state.speakArti ? upcoming.indonesian : jpReading(upcoming.kana || upcoming.kanji),
               state.artiFirst && state.speakArti ? 'id-ID' : 'ja-JP'
             );
           }
@@ -1922,8 +1931,7 @@
         }
         updateUI();
       }
-      function jump(delta) {
-        if (!state.active) return;
+      function goToReaderIndex(nextIndex) {
         state.token += 1;
         if (abortClip) abortClip();
         mediaEl.pause();
@@ -1931,12 +1939,57 @@
         if ('speechSynthesis' in window) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
-        state.index = Math.max(0, Math.min(state.items.length - 1, state.index + delta));
+        state.index = Math.max(0, Math.min(state.items.length - 1, nextIndex));
         state.paused = false;
         const token = state.token;
         updateUI();
         runAutoRead(token);
       }
+
+      function jump(delta) {
+        if (!state.active) return;
+        goToReaderIndex(state.index + delta);
+      }
+
+      function syncReaderToViewport() {
+        if (!state.active || !state.items.length) return;
+        if (Date.now() < programmaticScrollUntil && Date.now() - userScrollIntentAt > 800) return;
+        const indexById = new Map(state.items.map((item, index) => [item.id, index]));
+        const focusY = window.innerHeight * 0.42;
+        let bestIndex = -1;
+        let bestDist = Infinity;
+        document.querySelectorAll('[data-vocab-id]').forEach((node) => {
+          const index = indexById.get(node.dataset.vocabId);
+          if (index == null) return;
+          const rect = node.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+          const dist = Math.abs((rect.top + rect.bottom) / 2 - focusY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIndex = index;
+          }
+        });
+        if (bestIndex < 0 || bestIndex === state.index) return;
+        state.round += 1;
+        try { localStorage.setItem(ROUND_KEY, String(state.round)); } catch (e) {}
+        skipNextAutoScroll = true;
+        goToReaderIndex(bestIndex);
+      }
+
+      const markUserScrollIntent = () => { userScrollIntentAt = Date.now(); };
+      window.addEventListener('wheel', markUserScrollIntent, { passive: true });
+      window.addEventListener('touchmove', markUserScrollIntent, { passive: true });
+      window.addEventListener('keydown', (event) => {
+        if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) {
+          markUserScrollIntent();
+        }
+      });
+      window.addEventListener('scroll', () => {
+        if (!state.active) return;
+        if (Date.now() < programmaticScrollUntil && Date.now() - userScrollIntentAt > 800) return;
+        clearTimeout(manualScrollTimer);
+        manualScrollTimer = setTimeout(syncReaderToViewport, 220);
+      }, { passive: true });
 
       el('btnAutoRead').addEventListener('click', () => {
         if (state.active) stopAutoRead();
