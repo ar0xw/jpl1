@@ -1246,26 +1246,36 @@
       return card.kanji;
     }
 
-    // Pisahkan "中（なか）" menjadi kanji utama dan bacaan hiragana.
-    function splitKanjiReading(text) {
-      const match = String(text || '').match(/^(.+?)\s*[（(]([^（）()]+)[）)]\s*$/);
-      if (!match) return null;
-      const main = match[1].trim();
-      const reading = match[2].trim();
-      if (!/[\u3400-\u9fff々]/.test(main)) return null;
-      if (!/^[\u3040-\u30ffー・]+$/.test(reading)) return null;
-      return { main, reading };
+    // Bacaan TTS: "飲（の）みもの" -> "のみもの", "あそこ（あちら）" -> "あそこ".
+    function jpReading(text) {
+      return String(text || '')
+        .replace(/([\u3400-\u9fff々]+)[（(]([^（）()]+)[）)]/g, (_, kanji, reading) => reading.split(/[、,]/)[0].trim())
+        .replace(/[（(][^（）()]*[）)]/g, '')
+        .trim();
+    }
+
+    // Tampilkan bacaan hiragana kecil di samping kanji.
+    function formatJapaneseWord(text) {
+      const raw = String(text || '');
+      const re = /([\u3400-\u9fff々]+)[（(]([^（）()]+)[）)]/g;
+      let out = '';
+      let last = 0;
+      let found = false;
+      let match;
+      while ((match = re.exec(raw))) {
+        found = true;
+        out += escapeHtmlTable(raw.slice(last, match.index));
+        out += escapeHtmlTable(match[1]);
+        out += `<span class="font-jp text-xs sm:text-sm font-medium ml-0.5" style="color: var(--nb-muted);">（${escapeHtmlTable(match[2])}）</span>`;
+        last = re.lastIndex;
+      }
+      if (!found) return escapeHtmlTable(raw);
+      return out + escapeHtmlTable(raw.slice(last));
     }
 
     // Ruby untuk tampilan galeri/tabel (kanji + bacaan).
     function formatRuby(card) {
-      if (!card.kanji || card.kanji === card.kana) {
-        const split = splitKanjiReading(card.kana);
-        if (split) {
-          return `${escapeHtmlTable(split.main)}<span class="font-jp text-xs sm:text-sm font-medium ml-1" style="color: var(--nb-muted);">（${escapeHtmlTable(split.reading)}）</span>`;
-        }
-        return card.kana;
-      }
+      if (!card.kanji || card.kanji === card.kana) return formatJapaneseWord(card.kana);
       return `<ruby>${card.kanji}<rt>${card.kana}</rt></ruby>`;
     }
 
@@ -1355,7 +1365,7 @@
             <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: ${catBg}; color: ${catInk}; border-color: var(--nb-border);">
               #${card.num} &middot; ${catLabel}
             </span>
-            <button onclick="playAudioText('${card.kana}')" class="nb-btn w-7 h-7 flex items-center justify-center" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" title="Dengarkan Suara">
+            <button onclick="playAudioText('${jpReading(card.kana || card.kanji)}')" class="nb-btn w-7 h-7 flex items-center justify-center" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" title="Dengarkan Suara">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
             </button>
           </div>
@@ -1596,12 +1606,8 @@
 
       const rows = items.map(card => {
         const front = formatFrontWord(card);
-        const split = splitKanjiReading(front);
-        const frontHtml = split
-          ? `${escapeHtmlTable(split.main)}<span class="font-jp text-xs sm:text-sm font-medium ml-1" style="color: var(--nb-muted);">（${escapeHtmlTable(split.reading)}）</span>`
-          : escapeHtmlTable(front);
         const jpCell = `
-          <div class="font-jp text-base sm:text-lg font-black leading-snug">${frontHtml}</div>
+          <div class="font-jp text-base sm:text-lg font-black leading-snug">${formatJapaneseWord(front)}</div>
           ${card.kanji && card.kanji !== card.kana ? `<div class="font-jp text-xs font-medium" style="color: var(--nb-muted);">${escapeHtmlTable(card.kana)}</div>` : ''}
         `;
 
@@ -1611,7 +1617,7 @@
             ? `<div class="text-xs font-bold">Bab ${card.bab}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.babTitle)}</div>`
             : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`);
         return `
-          <tr data-vocab-id="${escapeHtmlTable(card.id)}">
+          <tr data-vocab-id="${escapeHtmlTable(card.id)}" style="cursor: pointer;" title="Klik untuk mendengarkan suara Jepang">
             <td class="table-kana-col">${jpCell}</td>
             <td class="text-sm font-extrabold">${escapeHtmlTable(card.indonesian)}</td>
             <td class="hidden lg:table-cell">${exHtml}</td>
@@ -1621,6 +1627,13 @@
 
       tbody.innerHTML = rows.join('');
     }
+
+    document.getElementById('tableBody').addEventListener('click', (event) => {
+      const row = event.target.closest('tr[data-vocab-id]');
+      if (!row) return;
+      const card = VOCAB_DATA.find(item => item.id === row.dataset.vocabId);
+      if (card) playAudioText(jpReading(card.kana || card.kanji));
+    });
 
     // Inisialisasi awal
     document.addEventListener('DOMContentLoaded', () => {
