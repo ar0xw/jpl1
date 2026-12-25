@@ -1670,6 +1670,16 @@
       let preloadSrc = '';
       let abortClip = null;
       const audioMap = window.HAFALAN_AUDIO || {};
+      const keepAliveEl = new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC4=' );
+      keepAliveEl.loop = true;
+      keepAliveEl.volume = 0.01;
+      keepAliveEl.preload = 'auto';
+      function startKeepAlive() {
+        try { if (keepAliveEl.paused) keepAliveEl.play().catch(() => {}); } catch (e) {}
+      }
+      function stopKeepAlive() {
+        try { keepAliveEl.pause(); } catch (e) {}
+      }
 
       const bgTimer = (() => {
         let worker = null;
@@ -1738,7 +1748,8 @@
             settled = true;
             resolve();
           };
-          const limit = Math.max(3000, String(spoken).length * 320);
+          const perChar = String(lang).toLowerCase().startsWith('id') ? 95 : 210;
+          const limit = Math.max(1500, Math.round((String(spoken).length * perChar + 1100) / Math.max(0.5, state.rate)));
           const arm = () => bgTimer(limit, () => {
             if (settled) return;
             if (state.paused) { arm(); return; }
@@ -1813,6 +1824,17 @@
           autoBtn.setAttribute('aria-pressed', String(state.active));
           autoBtn.title = state.active ? 'Stop auto baca' : 'Baca otomatis daftar yang sedang tampil';
         }
+        if ('mediaSession' in navigator && typeof MediaMetadata === 'function') {
+          try {
+            const current = state.items[state.index];
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: current ? jpReading(current.kana || current.kanji) : '自動',
+              artist: current ? (current.indonesian || 'Kosakata') : 'Kosakata',
+              album: 'Kosakata JFT Basic',
+            });
+            navigator.mediaSession.playbackState = state.active ? (state.paused ? 'paused' : 'playing') : 'none';
+          } catch (e) {}
+        }
       }
       function stopAutoRead() {
         state.active = false;
@@ -1826,6 +1848,7 @@
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
         clearMarks();
+        stopKeepAlive();
         readerEl.hidden = true;
         document.getElementById('showReaderBtn').hidden = false;
         document.body.classList.remove('auto-reading', 'reader-player-hidden', 'reader-open');
@@ -1847,6 +1870,7 @@
         document.getElementById('showReaderBtn').hidden = true;
         document.body.classList.add('auto-reading', 'reader-open');
         document.body.classList.remove('reader-player-hidden');
+        startKeepAlive();
         updateUI();
         runAutoRead(state.token);
       }
@@ -1899,10 +1923,12 @@
         state.paused = !state.paused;
         if (state.paused) {
           mediaEl.pause();
+          stopKeepAlive();
           if ('speechSynthesis' in window) {
             try { window.speechSynthesis.pause(); } catch (e) {}
           }
         } else {
+          startKeepAlive();
           if (mediaEl.src) mediaEl.play().catch(() => {});
           if ('speechSynthesis' in window) {
             try { window.speechSynthesis.resume(); } catch (e) {}
@@ -2014,6 +2040,27 @@
       el('arOrder').addEventListener('click', () => {
         state.artiFirst = !state.artiFirst;
         updateUI();
+      });
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.setActionHandler('play', () => {
+            if (!state.active) startAutoRead();
+            else if (state.paused) togglePause();
+          });
+          navigator.mediaSession.setActionHandler('pause', () => {
+            if (state.active && !state.paused) togglePause();
+          });
+          navigator.mediaSession.setActionHandler('stop', () => stopAutoRead());
+          navigator.mediaSession.setActionHandler('previoustrack', () => jump(-1));
+          navigator.mediaSession.setActionHandler('nexttrack', () => jump(1));
+        } catch (e) {}
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!state.active) return;
+        if (!state.paused) startKeepAlive();
+        if (!document.hidden && 'speechSynthesis' in window) {
+          try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (e) {}
+        }
       });
 
       function applyFontZoom() {
