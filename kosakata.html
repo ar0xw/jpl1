@@ -1575,8 +1575,6 @@
 
       thead.innerHTML = `
         <tr>
-          <th class="hidden sm:table-cell w-14">No.</th>
-          <th class="hidden md:table-cell w-24">Kategori</th>
           <th class="table-kana-col">Kosakata Jepang</th>
           <th>Arti Indonesia</th>
           <th class="hidden lg:table-cell">Contoh Kalimat</th>
@@ -1584,7 +1582,7 @@
       `;
 
       if (items.length === 0) {
-        const colSpan = 5;
+        const colSpan = 3;
         tbody.innerHTML = `
           <tr>
             <td colspan="${colSpan}" class="text-center py-12">
@@ -1597,23 +1595,6 @@
       }
 
       const rows = items.map(card => {
-        let catBg = 'var(--nb-mint)';
-        let catInk = 'var(--nb-mint-ink)';
-        let catLabel = 'Sifat';
-        if (card.category === 'kerja') {
-          catBg = 'var(--nb-yellow)';
-          catInk = 'var(--nb-yellow-ink)';
-          catLabel = 'Kerja';
-        } else if (card.category === 'benda') {
-          catBg = 'var(--nb-blue-soft)';
-          catInk = 'var(--nb-blue-ink)';
-          catLabel = 'Benda';
-        } else if (card.category === 'imjapan') {
-          catBg = 'var(--nb-lilac)';
-          catInk = 'var(--nb-lilac-ink)';
-          catLabel = 'Tekisuto';
-        }
-
         const front = formatFrontWord(card);
         const split = splitKanjiReading(front);
         const frontHtml = split
@@ -1631,8 +1612,6 @@
             : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`);
         return `
           <tr data-vocab-id="${escapeHtmlTable(card.id)}">
-            <td class="hidden sm:table-cell font-mono text-xs font-bold" style="color: var(--nb-muted);">#${card.num}</td>
-            <td class="hidden md:table-cell"><span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px] inline-block" style="background-color: ${catBg}; color: ${catInk}; border-color: var(--nb-border);">${catLabel}</span></td>
             <td class="table-kana-col">${jpCell}</td>
             <td class="text-sm font-extrabold">${escapeHtmlTable(card.indonesian)}</td>
             <td class="hidden lg:table-cell">${exHtml}</td>
