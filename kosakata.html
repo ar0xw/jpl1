@@ -604,6 +604,9 @@
       .ar-arti { font-size: 13px; }
       .ar-select { font-size: 11px; }
     }
+    @media (orientation: landscape) and (max-height: 600px) {
+      #gridContainer { grid-template-columns: 1fr !important; }
+    }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
   <link rel="stylesheet" href="data/flashcard-ui.css" />
@@ -1316,23 +1319,6 @@
         item.className = 'nb-card-sm p-4 flex flex-col justify-between group';
         item.dataset.vocabId = card.id;
         
-        let catBg = 'var(--nb-mint)';
-        let catInk = 'var(--nb-mint-ink)';
-        let catLabel = 'Sifat';
-        if (card.category === 'kerja') {
-          catBg = 'var(--nb-yellow)';
-          catInk = 'var(--nb-yellow-ink)';
-          catLabel = 'Kerja';
-        } else if (card.category === 'benda') {
-          catBg = 'var(--nb-blue-soft)';
-          catInk = 'var(--nb-blue-ink)';
-          catLabel = 'Benda';
-        } else if (card.category === 'imjapan') {
-          catBg = 'var(--nb-lilac)';
-          catInk = 'var(--nb-lilac-ink)';
-          catLabel = 'Tekisuto';
-        }
-
         let mediaHtml = '';
         let vocabInsideBox = false;
         if (illustrationStyle === 'blank') {
@@ -1349,10 +1335,8 @@
           `;
           } else {
             vocabInsideBox = true;
-            const boxLabel = card.bab ? `Tekisuto no Kotoba &middot; Bab ${card.bab}` : catLabel;
             mediaHtml = `
             <div class="w-full rounded-md border-[1.5px] flex flex-col items-center justify-center gap-1 mb-3 px-2 py-3 text-center" style="min-height: 8rem; border-color: var(--nb-border); background-color: var(--nb-surface-alt);">
-              <span class="font-mono text-[10px] font-bold" style="color: var(--nb-muted);">${boxLabel}</span>
               <span class="font-jp text-xl font-black leading-tight">${formatRuby(card)}</span>
               <span class="text-sm font-extrabold leading-snug line-clamp-2" title="${card.indonesian}">${card.indonesian}</span>
             </div>
@@ -1361,10 +1345,7 @@
         }
 
         item.innerHTML = `
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border-[1.5px]" style="background-color: ${catBg}; color: ${catInk}; border-color: var(--nb-border);">
-              #${card.num} &middot; ${catLabel}
-            </span>
+          <div class="flex items-center justify-end gap-2 mb-2.5">
             <button onclick="playAudioText('${jpReading(card.kana || card.kanji)}')" class="nb-btn w-7 h-7 flex items-center justify-center" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" title="Dengarkan Suara">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
             </button>
@@ -1613,9 +1594,7 @@
 
         const exHtml = card.example
           ? `<div class="font-jp text-xs font-bold">${escapeHtmlTable(card.example)}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.example_id || '')}</div>`
-          : (card.babTitle
-            ? `<div class="text-xs font-bold">Bab ${card.bab}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.babTitle)}</div>`
-            : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`);
+          : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`;
         return `
           <tr data-vocab-id="${escapeHtmlTable(card.id)}" style="cursor: pointer;" title="Klik untuk mendengarkan suara Jepang">
             <td class="table-kana-col">${jpCell}</td>
