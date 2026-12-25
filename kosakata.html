@@ -1306,24 +1306,30 @@
         }
 
         let mediaHtml = '';
+        let vocabInsideBox = false;
         if (illustrationStyle === 'blank') {
           mediaHtml = `
             <div class="w-full h-32 flex items-center justify-center mb-3"></div>
           `;
         } else {
           const activeImg = getActiveImage(card);
-          mediaHtml = activeImg
-            ? `
+          if (activeImg) {
+            mediaHtml = `
             <div class="w-full h-32 rounded-md bg-white p-2 border-[1.5px] flex items-center justify-center mb-3" style="border-color: var(--nb-border);">
               <img src="${activeImg}" alt="${card.romaji}" onerror="this.onerror=null; this.src='${card.ai_image || card.image}';" class="max-h-full max-w-full object-contain" loading="lazy" />
             </div>
-          `
-            : `
-            <div class="w-full h-32 rounded-md border-[1.5px] flex flex-col items-center justify-center gap-1 mb-3" style="border-color: var(--nb-border); background-color: var(--nb-surface-alt);">
-              <span class="font-mono text-[11px] font-bold" style="color: var(--nb-muted);">Tekisuto no Kotoba</span>
-              <span class="font-mono text-xs font-bold" style="color: var(--nb-accent-text);">Bab ${card.bab || ''}</span>
+          `;
+          } else {
+            vocabInsideBox = true;
+            const boxLabel = card.bab ? `Tekisuto no Kotoba &middot; Bab ${card.bab}` : catLabel;
+            mediaHtml = `
+            <div class="w-full rounded-md border-[1.5px] flex flex-col items-center justify-center gap-1 mb-3 px-2 py-3 text-center" style="min-height: 8rem; border-color: var(--nb-border); background-color: var(--nb-surface-alt);">
+              <span class="font-mono text-[10px] font-bold" style="color: var(--nb-muted);">${boxLabel}</span>
+              <span class="font-jp text-xl font-black leading-tight">${formatRuby(card)}</span>
+              <span class="text-sm font-extrabold leading-snug line-clamp-2" title="${card.indonesian}">${card.indonesian}</span>
             </div>
           `;
+          }
         }
 
         item.innerHTML = `
@@ -1338,6 +1344,7 @@
 
           ${mediaHtml}
 
+          ${vocabInsideBox ? '' : `
           <div>
             <div class="font-jp text-xl font-black leading-tight">
               ${formatRuby(card)}
@@ -1345,7 +1352,7 @@
             <div class="text-sm font-extrabold mt-2 line-clamp-1" title="${card.indonesian}">
               ${card.indonesian}
             </div>
-          </div>
+          </div>`}
         `;
 
         container.appendChild(item);
