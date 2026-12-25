@@ -693,9 +693,6 @@
         <button onclick="setViewMode('quiz')" id="btnViewQuiz" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Kuis
         </button>
-        <button type="button" id="btnAutoRead" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);" title="Baca otomatis daftar yang sedang tampil">
-          &#9654; Auto baca
-        </button>
       </div>
 
     </div>
@@ -854,6 +851,7 @@
         <span class="ar-count" id="arCount">Putaran 0</span>
       </div>
       <div class="ar-actions">
+        <button type="button" class="ar-btn ar-play" id="btnAutoRead" title="Baca otomatis daftar yang sedang tampil" aria-pressed="false">自動</button>
         <button type="button" class="ar-btn" id="arPrev" title="Sebelumnya" aria-label="Sebelumnya">&lsaquo;</button>
         <button type="button" class="ar-btn ar-play" id="arPlay" title="Pause" aria-pressed="false">&#10074;&#10074; Pause</button>
         <button type="button" class="ar-btn" id="arNext" title="Berikutnya" aria-label="Berikutnya">&rsaquo;</button>
@@ -1808,7 +1806,12 @@
         play.setAttribute('aria-pressed', String(state.paused));
         el('arOrder').textContent = state.artiFirst ? 'Arti \u2192 Kana' : 'Kana \u2192 Arti';
         el('arCount').textContent = `Putaran ${state.round}`;
-        el('btnAutoRead').textContent = state.active ? '\u25A0 Stop' : '\u25B6 Auto baca';
+        const autoBtn = el('btnAutoRead');
+        if (autoBtn) {
+          autoBtn.textContent = '自動';
+          autoBtn.setAttribute('aria-pressed', String(state.active));
+          autoBtn.title = state.active ? 'Stop auto baca' : 'Baca otomatis daftar yang sedang tampil';
+        }
       }
       function stopAutoRead() {
         state.active = false;
