@@ -713,12 +713,12 @@
     <div id="imjapanFilterBar" class="w-full nb-card-sm mb-4 flex flex-wrap items-center gap-2 sm:gap-3" hidden>
       <span class="text-xs font-bold" style="color: var(--nb-muted);">Filter Bab Tekisuto</span>
       <select id="imjapanMode" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Cakupan bab Tekisuto">
-        <option value="all">Semua bab (1–25)</option>
-        <option value="single">Per bab</option>
+        <option value="single" selected>Per bab</option>
         <option value="pair">Per 2 bab</option>
         <option value="range">Rentang kustom</option>
+        <option value="all">Semua bab (1–25)</option>
       </select>
-      <span id="imjapanBabWrap" hidden>
+      <span id="imjapanBabWrap">
         <select id="imjapanBab" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Pilih bab Tekisuto"></select>
       </span>
       <span id="imjapanPairWrap" hidden>
@@ -1061,7 +1061,7 @@
 
     function getImjapanRange() {
       const modeEl = document.getElementById('imjapanMode');
-      const mode = modeEl ? modeEl.value : 'all';
+      const mode = modeEl ? modeEl.value : 'single';
       if (mode === 'single') {
         const bab = Number(document.getElementById('imjapanBab')?.value) || 1;
         return { mode, from: bab, to: bab };
@@ -1117,7 +1117,7 @@
       if (bar) bar.hidden = !visible;
       if (!visible) return;
       const modeEl = document.getElementById('imjapanMode');
-      const mode = modeEl ? modeEl.value : 'all';
+      const mode = modeEl ? modeEl.value : 'single';
       const babWrap = document.getElementById('imjapanBabWrap');
       const pairWrap = document.getElementById('imjapanPairWrap');
       const rangeWrap = document.getElementById('imjapanRangeWrap');
@@ -1141,7 +1141,7 @@
 
     function handleImjapanFilterChange() {
       const modeEl = document.getElementById('imjapanMode');
-      const mode = modeEl ? modeEl.value : 'all';
+      const mode = modeEl ? modeEl.value : 'single';
       const fromEl = document.getElementById('imjapanFrom');
       const toEl = document.getElementById('imjapanTo');
       if (mode === 'range' && fromEl && toEl) {
