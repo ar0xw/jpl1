@@ -757,13 +757,28 @@
     pageHiddenEls.clear();
   }
 
+  const pageMoveOriginalPositions = new Map();
+
+  function restorePageMoves() {
+    [...pageMoveOriginalPositions.entries()].reverse().forEach(([el, pos]) => {
+      if (!el || !pos || !pos.parent || !pos.parent.isConnected) return;
+      const next = pos.nextEl && pos.nextEl.parentElement === pos.parent ? pos.nextEl : null;
+      pos.parent.insertBefore(el, next);
+    });
+    pageMoveOriginalPositions.clear();
+  }
+
   function applyPageMoves(moves) {
+    restorePageMoves();
     (moves || []).forEach((move) => {
       if (!move || !move.key) return;
       const el = resolveMoveKey(move.key);
       if (!el) return;
       const parent = move.parent ? resolveMoveKey(move.parent) : el.parentElement;
       if (!parent || parent === el || parent.closest('.le-panel, .le-fab, .le-float, .le-toast')) return;
+      if (!pageMoveOriginalPositions.has(el)) {
+        pageMoveOriginalPositions.set(el, { parent: el.parentElement, nextEl: el.nextElementSibling });
+      }
       if (!move.before) {
         parent.appendChild(el);
         return;
