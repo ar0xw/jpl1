@@ -844,12 +844,6 @@
 
   <div id="autoReader" class="auto-reader" hidden aria-live="polite">
     <div class="ar-inner">
-      <div class="ar-now">
-        <span class="ar-kicker" id="arProgress">Auto baca · 0 / 0</span>
-        <b class="ar-word" id="arWord">—</b>
-        <span class="ar-arti" id="arArti">—</span>
-        <span class="ar-count" id="arCount">Putaran 0</span>
-      </div>
       <div class="ar-actions">
         <button type="button" class="ar-btn ar-play" id="btnAutoRead" title="Baca otomatis daftar yang sedang tampil" aria-pressed="false">自動</button>
         <button type="button" class="ar-btn" id="arPrev" title="Sebelumnya" aria-label="Sebelumnya">&lsaquo;</button>
@@ -1796,16 +1790,11 @@
         try { target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
       }
       function updateUI() {
-        const item = state.items[state.index];
-        el('arProgress').textContent = `Auto baca · ${state.items.length ? state.index + 1 : 0} / ${state.items.length}`;
-        el('arWord').textContent = item ? (item.kana || item.kanji || '—') : '—';
-        el('arArti').textContent = item ? (item.indonesian || '—') : '—';
         const play = el('arPlay');
         play.textContent = state.paused ? '\u25B6 Lanjut' : '\u275A\u275A Pause';
         play.classList.toggle('paused', state.paused);
         play.setAttribute('aria-pressed', String(state.paused));
         el('arOrder').textContent = state.artiFirst ? 'Arti \u2192 Kana' : 'Kana \u2192 Arti';
-        el('arCount').textContent = `Putaran ${state.round}`;
         const autoBtn = el('btnAutoRead');
         if (autoBtn) {
           autoBtn.textContent = '自動';
