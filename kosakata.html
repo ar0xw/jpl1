@@ -552,6 +552,7 @@
       flex-wrap: wrap;
       max-width: 100%;
     }
+    .ar-actions .ar-count { align-self: center; margin-top: 0; }
     .ar-btn {
       border: 1.5px solid var(--nb-border);
       border-radius: 6px;
@@ -875,6 +876,8 @@
         <label class="ar-toggle"><input type="checkbox" id="arKanaToggle" checked> Kana</label>
         <label class="ar-toggle"><input type="checkbox" id="arArtiToggle" checked> Arti</label>
         <label class="ar-toggle"><input type="checkbox" id="arLoop" checked> Loop &#8734;</label>
+        <span class="ar-count" id="arCount" title="Jumlah putaran auto baca">Putaran 0</span>
+        <button type="button" class="ar-btn" id="arResetCount" title="Reset jumlah putaran">リセット</button>
         <button type="button" class="ar-btn ar-stop" id="arStop">Stop</button>
         <button type="button" class="ar-btn" id="arFullscreen" title="Layar Penuh (Fullscreen)" aria-label="Mode Layar Penuh" aria-pressed="false">
           <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
@@ -1795,6 +1798,8 @@
         play.classList.toggle('paused', state.paused);
         play.setAttribute('aria-pressed', String(state.paused));
         el('arOrder').textContent = state.artiFirst ? 'Arti \u2192 Kana' : 'Kana \u2192 Arti';
+        const countEl = el('arCount');
+        if (countEl) countEl.textContent = `Putaran ${state.round}`;
         const autoBtn = el('btnAutoRead');
         if (autoBtn) {
           autoBtn.textContent = '自動';
@@ -1920,6 +1925,11 @@
       });
       el('arPlay').addEventListener('click', togglePause);
       el('arStop').addEventListener('click', stopAutoRead);
+      el('arResetCount').addEventListener('click', () => {
+        state.round = 0;
+        try { localStorage.setItem(ROUND_KEY, '0'); } catch (e) {}
+        updateUI();
+      });
       el('arHide').addEventListener('click', () => {
         readerEl.hidden = true;
         document.getElementById('showReaderBtn').hidden = false;
@@ -2023,6 +2033,7 @@
       });
       syncFullscreenBtn();
 
+      updateUI();
       window.startAutoRead = startAutoRead;
       window.stopAutoRead = stopAutoRead;
     })();
