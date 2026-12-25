@@ -3517,7 +3517,7 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "アニメ",
     "romaji": "",
-    "arti": "Animal/kartun"
+    "arti": "Kartun (anime)"
   },
   {
     "id": "imj_9_3",

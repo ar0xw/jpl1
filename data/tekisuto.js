@@ -3517,7 +3517,7 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "アニメ",
     "romaji": "",
-    "arti": "Animal/kartun"
+    "arti": "Kartun (anime)"
   },
   {
     "id": "tks_9_3",
