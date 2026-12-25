@@ -857,6 +857,7 @@
           <option value="1">1&times;</option>
           <option value="1.25">1.25&times;</option>
           <option value="1.5">1.5&times;</option>
+          <option value="1.75">1.75&times;</option>
           <option value="2">2&times;</option>
         </select>
         <select id="arGap" class="ar-select" aria-label="Jeda kana ke arti" title="Jeda antara kana dan arti">
@@ -1245,9 +1246,26 @@
       return card.kanji;
     }
 
+    // Pisahkan "中（なか）" menjadi kanji utama dan bacaan hiragana.
+    function splitKanjiReading(text) {
+      const match = String(text || '').match(/^(.+?)\s*[（(]([^（）()]+)[）)]\s*$/);
+      if (!match) return null;
+      const main = match[1].trim();
+      const reading = match[2].trim();
+      if (!/[\u3400-\u9fff々]/.test(main)) return null;
+      if (!/^[\u3040-\u30ffー・]+$/.test(reading)) return null;
+      return { main, reading };
+    }
+
     // Ruby untuk tampilan galeri/tabel (kanji + bacaan).
     function formatRuby(card) {
-      if (!card.kanji || card.kanji === card.kana) return card.kana;
+      if (!card.kanji || card.kanji === card.kana) {
+        const split = splitKanjiReading(card.kana);
+        if (split) {
+          return `${escapeHtmlTable(split.main)}<span class="font-jp text-xs sm:text-sm font-medium ml-1" style="color: var(--nb-muted);">（${escapeHtmlTable(split.reading)}）</span>`;
+        }
+        return card.kana;
+      }
       return `<ruby>${card.kanji}<rt>${card.kana}</rt></ruby>`;
     }
 
@@ -1596,12 +1614,14 @@
           catLabel = 'Tekisuto';
         }
 
+        const front = formatFrontWord(card);
+        const split = splitKanjiReading(front);
+        const frontHtml = split
+          ? `${escapeHtmlTable(split.main)}<span class="font-jp text-xs sm:text-sm font-medium ml-1" style="color: var(--nb-muted);">（${escapeHtmlTable(split.reading)}）</span>`
+          : escapeHtmlTable(front);
         const jpCell = `
-          <div class="font-jp text-base sm:text-lg font-black leading-snug">${escapeHtmlTable(formatFrontWord(card))}</div>
+          <div class="font-jp text-base sm:text-lg font-black leading-snug">${frontHtml}</div>
           ${card.kanji && card.kanji !== card.kana ? `<div class="font-jp text-xs font-medium" style="color: var(--nb-muted);">${escapeHtmlTable(card.kana)}</div>` : ''}
-          <div class="sm:hidden flex items-center gap-1.5 mt-1 flex-wrap">
-            <span class="font-mono text-[11px] font-bold" style="color: var(--nb-muted);">#${card.num} &middot; ${catLabel}</span>
-          </div>
         `;
 
         const exHtml = card.example
