@@ -137,7 +137,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "あの人（ひと）",
     "romaji": "",
-    "arti": "Orang itu"
+    "arti": "Orang itu",
+    "image": "assets/images_ai/tekisuto/001.webp"
   },
   {
     "id": "tks_1_2",
@@ -147,7 +148,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "アメリカ",
     "romaji": "",
-    "arti": "Amerika"
+    "arti": "Amerika",
+    "image": "assets/images_ai/tekisuto/002.webp"
   },
   {
     "id": "tks_1_3",
@@ -157,7 +159,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "インド人（じん）",
     "romaji": "",
-    "arti": "Orang India"
+    "arti": "Orang India",
+    "image": "assets/images_ai/tekisuto/003.webp"
   },
   {
     "id": "tks_1_4",
@@ -167,7 +170,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "インドネシア",
     "romaji": "",
-    "arti": "Indonesia"
+    "arti": "Indonesia",
+    "image": "assets/images_ai/tekisuto/004.webp"
   },
   {
     "id": "tks_1_5",
@@ -177,7 +181,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "インドネシア人（じん）",
     "romaji": "",
-    "arti": "Orang Indonesia"
+    "arti": "Orang Indonesia",
+    "image": "assets/images_ai/tekisuto/005.webp"
   },
   {
     "id": "tks_1_6",
@@ -187,7 +192,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "おいくつ",
     "romaji": "",
-    "arti": "Berapa umurnya..?"
+    "arti": "Berapa umurnya..?",
+    "image": "assets/images_ai/tekisuto/006.webp"
   },
   {
     "id": "tks_1_7",
@@ -197,7 +203,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "会社（かいしゃ）いん",
     "romaji": "",
-    "arti": "Orang Perusahaan"
+    "arti": "Orang Perusahaan",
+    "image": "assets/images_ai/tekisuto/007.webp"
   },
   {
     "id": "tks_1_8",
@@ -207,7 +214,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "学生（がくせい）",
     "romaji": "",
-    "arti": "Pelajar"
+    "arti": "Pelajar",
+    "image": "assets/images_ai/tekisuto/008.webp"
   },
   {
     "id": "tks_1_9",
@@ -217,7 +225,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "かん国（こく）",
     "romaji": "",
-    "arti": "Korea Selatan"
+    "arti": "Korea Selatan",
+    "image": "assets/images_ai/tekisuto/009.webp"
   },
   {
     "id": "tks_1_10",
@@ -227,7 +236,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "がんばります",
     "romaji": "",
-    "arti": "Semangat"
+    "arti": "Semangat",
+    "image": "assets/images_ai/tekisuto/010.webp"
   },
   {
     "id": "tks_1_11",
@@ -237,7 +247,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "カンボジア人",
     "romaji": "",
-    "arti": "Orang Kamboja"
+    "arti": "Orang Kamboja",
+    "image": "assets/images_ai/tekisuto/011.webp"
   },
   {
     "id": "tks_1_12",
@@ -247,7 +258,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "きかい",
     "romaji": "",
-    "arti": "Mesin"
+    "arti": "Mesin",
+    "image": "assets/images_ai/tekisuto/012.webp"
   },
   {
     "id": "tks_1_13",
@@ -257,7 +269,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "国（くに）",
     "romaji": "",
-    "arti": "Negara"
+    "arti": "Negara",
+    "image": "assets/images_ai/tekisuto/013.webp"
   },
   {
     "id": "tks_1_14",
@@ -267,7 +280,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "研修生（けんしゅうせい）",
     "romaji": "",
-    "arti": "Peserta Magang"
+    "arti": "Peserta Magang",
+    "image": "assets/images_ai/tekisuto/014.webp"
   },
   {
     "id": "tks_1_15",
@@ -277,7 +291,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "ゴム",
     "romaji": "",
-    "arti": "Karet"
+    "arti": "Karet",
+    "image": "assets/images_ai/tekisuto/015.webp"
   },
   {
     "id": "tks_1_16",
@@ -287,7 +302,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "～さい",
     "romaji": "",
-    "arti": "～ Umur"
+    "arti": "～ Umur",
+    "image": "assets/images_ai/tekisuto/016.webp"
   },
   {
     "id": "tks_1_17",
@@ -297,7 +313,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "じこしょうかい",
     "romaji": "",
-    "arti": "Perkenalan"
+    "arti": "Perkenalan",
+    "image": "assets/images_ai/tekisuto/017.webp"
   },
   {
     "id": "tks_1_18",
@@ -307,7 +324,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "ジャカルタ",
     "romaji": "",
-    "arti": "Jakarta"
+    "arti": "Jakarta",
+    "image": "assets/images_ai/tekisuto/018.webp"
   },
   {
     "id": "tks_1_19",
@@ -317,7 +335,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "先生（せんせい）",
     "romaji": "",
-    "arti": "Guru"
+    "arti": "Guru",
+    "image": "assets/images_ai/tekisuto/019.webp"
   },
   {
     "id": "tks_1_20",
@@ -327,7 +346,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "大学（だいがく）",
     "romaji": "",
-    "arti": "Universitas"
+    "arti": "Universitas",
+    "image": "assets/images_ai/tekisuto/020.webp"
   },
   {
     "id": "tks_1_21",
@@ -337,7 +357,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "だれ",
     "romaji": "",
-    "arti": "Siapa"
+    "arti": "Siapa",
+    "image": "assets/images_ai/tekisuto/021.webp"
   },
   {
     "id": "tks_1_22",
@@ -347,7 +368,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "中国（ちゅうごく）",
     "romaji": "",
-    "arti": "China"
+    "arti": "China",
+    "image": "assets/images_ai/tekisuto/022.webp"
   },
   {
     "id": "tks_1_23",
@@ -357,7 +379,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "どちら",
     "romaji": "",
-    "arti": "Mana"
+    "arti": "Mana",
+    "image": "assets/images_ai/tekisuto/023.webp"
   },
   {
     "id": "tks_1_24",
@@ -367,7 +390,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "どなた",
     "romaji": "",
-    "arti": "Siapa"
+    "arti": "Siapa",
+    "image": "assets/images_ai/tekisuto/024.webp"
   },
   {
     "id": "tks_1_25",
@@ -377,7 +401,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "名前（なまえ）",
     "romaji": "",
-    "arti": "Nama"
+    "arti": "Nama",
+    "image": "assets/images_ai/tekisuto/025.webp"
   },
   {
     "id": "tks_1_26",
@@ -387,7 +412,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "何（なん）さい",
     "romaji": "",
-    "arti": "Berapa umurnya..?"
+    "arti": "Berapa umurnya..?",
+    "image": "assets/images_ai/tekisuto/026.webp"
   },
   {
     "id": "tks_1_27",
@@ -397,7 +423,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "日本（にほん）",
     "romaji": "",
-    "arti": "Jepang"
+    "arti": "Jepang",
+    "image": "assets/images_ai/tekisuto/027.webp"
   },
   {
     "id": "tks_1_28",
@@ -407,7 +434,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "日本人（にほんじん）",
     "romaji": "",
-    "arti": "Orang Jepang"
+    "arti": "Orang Jepang",
+    "image": "assets/images_ai/tekisuto/028.webp"
   },
   {
     "id": "tks_1_29",
@@ -417,7 +445,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "はたち",
     "romaji": "",
-    "arti": "Dua Puluh Tahun"
+    "arti": "Dua Puluh Tahun",
+    "image": "assets/images_ai/tekisuto/029.webp"
   },
   {
     "id": "tks_1_30",
@@ -427,7 +456,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "人（ひと）",
     "romaji": "",
-    "arti": "Orang"
+    "arti": "Orang",
+    "image": "assets/images_ai/tekisuto/030.webp"
   },
   {
     "id": "tks_1_31",
@@ -437,7 +467,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "フィリピン人（じん）",
     "romaji": "",
-    "arti": "Orang Filiphina"
+    "arti": "Orang Filiphina",
+    "image": "assets/images_ai/tekisuto/031.webp"
   },
   {
     "id": "tks_1_32",
@@ -447,7 +478,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "ベトナム人（じん）",
     "romaji": "",
-    "arti": "Orang Vietnam"
+    "arti": "Orang Vietnam",
+    "image": "assets/images_ai/tekisuto/032.webp"
   },
   {
     "id": "tks_1_33",
@@ -457,7 +489,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "マレーシア人（じん）",
     "romaji": "",
-    "arti": "Orang Malaysia"
+    "arti": "Orang Malaysia",
+    "image": "assets/images_ai/tekisuto/033.webp"
   },
   {
     "id": "tks_1_34",
@@ -467,7 +500,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "わたし",
     "romaji": "",
-    "arti": "Saya"
+    "arti": "Saya",
+    "image": "assets/images_ai/tekisuto/034.webp"
   },
   {
     "id": "tks_2_1",
@@ -477,7 +511,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "あれ",
     "romaji": "",
-    "arti": "Itu"
+    "arti": "Itu",
+    "image": "assets/images_ai/tekisuto/035.webp"
   },
   {
     "id": "tks_2_2",
@@ -487,7 +522,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "いす",
     "romaji": "",
-    "arti": "Kursi"
+    "arti": "Kursi",
+    "image": "assets/images_ai/tekisuto/036.webp"
   },
   {
     "id": "tks_2_3",
@@ -497,7 +533,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "えんぴつ",
     "romaji": "",
-    "arti": "Pensil"
+    "arti": "Pensil",
+    "image": "assets/images_ai/tekisuto/037.webp"
   },
   {
     "id": "tks_2_4",
@@ -2367,7 +2404,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "あに",
     "romaji": "",
-    "arti": "Kakak Laki-laki"
+    "arti": "Kakak Laki-laki",
+    "image": "assets/images_ai/tekisuto/224.webp"
   },
   {
     "id": "tks_7_3",
@@ -2377,7 +2415,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "いたい",
     "romaji": "",
-    "arti": "Sakit"
+    "arti": "Sakit",
+    "image": "assets/images_ai/tekisuto/225.webp"
   },
   {
     "id": "tks_7_4",
@@ -2387,7 +2426,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "いもうと",
     "romaji": "",
-    "arti": "Adik Perempuan"
+    "arti": "Adik Perempuan",
+    "image": "assets/images_ai/tekisuto/226.webp"
   },
   {
     "id": "tks_7_5",
@@ -2397,7 +2437,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "うで時計（どけい）",
     "romaji": "",
-    "arti": "Jam Tangan"
+    "arti": "Jam Tangan",
+    "image": "assets/images_ai/tekisuto/227.webp"
   },
   {
     "id": "tks_7_6",
@@ -2407,7 +2448,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "お母（かあ）さん",
     "romaji": "",
-    "arti": "Ibu(Orang Lain)"
+    "arti": "Ibu(Orang Lain)",
+    "image": "assets/images_ai/tekisuto/228.webp"
   },
   {
     "id": "tks_7_7",
@@ -2417,7 +2459,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "お金（かね）",
     "romaji": "",
-    "arti": "Uang"
+    "arti": "Uang",
+    "image": "assets/images_ai/tekisuto/229.webp"
   },
   {
     "id": "tks_7_8",
@@ -2427,7 +2470,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "おしえます",
     "romaji": "",
-    "arti": "Memberitahu"
+    "arti": "Memberitahu",
+    "image": "assets/images_ai/tekisuto/230.webp"
   },
   {
     "id": "tks_7_9",
@@ -2437,7 +2481,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "おだいじに",
     "romaji": "",
-    "arti": "Cepat sembuh"
+    "arti": "Cepat sembuh",
+    "image": "assets/images_ai/tekisuto/231.webp"
   },
   {
     "id": "tks_7_10",
@@ -2447,7 +2492,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "お父（とう）さん",
     "romaji": "",
-    "arti": "Ayah(Orang Lain)"
+    "arti": "Ayah(Orang Lain)",
+    "image": "assets/images_ai/tekisuto/232.webp"
   },
   {
     "id": "tks_7_11",
@@ -2457,7 +2503,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "おとうと",
     "romaji": "",
-    "arti": "Adik Laki-laki"
+    "arti": "Adik Laki-laki",
+    "image": "assets/images_ai/tekisuto/233.webp"
   },
   {
     "id": "tks_7_12",
@@ -2467,7 +2514,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "おなか",
     "romaji": "",
-    "arti": "Perut"
+    "arti": "Perut",
+    "image": "assets/images_ai/tekisuto/234.webp"
   },
   {
     "id": "tks_7_13",
@@ -2477,7 +2525,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "おにいさん",
     "romaji": "",
-    "arti": "Kakak Laki-laki(Orang Lain)"
+    "arti": "Kakak Laki-laki(Orang Lain)",
+    "image": "assets/images_ai/tekisuto/235.webp"
   },
   {
     "id": "tks_7_14",
@@ -2487,7 +2536,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "おみやげ",
     "romaji": "",
-    "arti": "Oleh-oleh"
+    "arti": "Oleh-oleh",
+    "image": "assets/images_ai/tekisuto/236.webp"
   },
   {
     "id": "tks_7_15",
@@ -2497,7 +2547,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "おめでとう",
     "romaji": "",
-    "arti": "Selamat"
+    "arti": "Selamat",
+    "image": "assets/images_ai/tekisuto/237.webp"
   },
   {
     "id": "tks_7_16",
@@ -2507,7 +2558,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "おもしろい",
     "romaji": "",
-    "arti": "Menarik(Lucu)"
+    "arti": "Menarik(Lucu)",
+    "image": "assets/images_ai/tekisuto/238.webp"
   },
   {
     "id": "tks_7_17",
@@ -2517,7 +2569,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "おんがく",
     "romaji": "",
-    "arti": "Musik"
+    "arti": "Musik",
+    "image": "assets/images_ai/tekisuto/239.webp"
   },
   {
     "id": "tks_7_18",
@@ -2527,7 +2580,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "かします",
     "romaji": "",
-    "arti": "Memimjamkan"
+    "arti": "Memimjamkan",
+    "image": "assets/images_ai/tekisuto/240.webp"
   },
   {
     "id": "tks_7_19",
@@ -2537,7 +2591,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "からだ",
     "romaji": "",
-    "arti": "Badan"
+    "arti": "Badan",
+    "image": "assets/images_ai/tekisuto/241.webp"
   },
   {
     "id": "tks_7_20",
@@ -2547,7 +2602,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "かります",
     "romaji": "",
-    "arti": "Meminjam"
+    "arti": "Meminjam",
+    "image": "assets/images_ai/tekisuto/242.webp"
   },
   {
     "id": "tks_7_21",
@@ -2557,7 +2613,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "きょうか書（しょ）",
     "romaji": "",
-    "arti": "Buku Panduan(Pelajaran)"
+    "arti": "Buku Panduan(Pelajaran)",
+    "image": "assets/images_ai/tekisuto/243.webp"
   },
   {
     "id": "tks_7_22",
@@ -2567,7 +2624,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "きります",
     "romaji": "",
-    "arti": "Memotong"
+    "arti": "Memotong",
+    "image": "assets/images_ai/tekisuto/244.webp"
   },
   {
     "id": "tks_7_23",
@@ -2577,7 +2635,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "気（き）をつけます",
     "romaji": "",
-    "arti": "Hati-hati"
+    "arti": "Hati-hati",
+    "image": "assets/images_ai/tekisuto/245.webp"
   },
   {
     "id": "tks_7_24",
@@ -2587,7 +2646,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "けしゴム",
     "romaji": "",
-    "arti": "Karet Penghapus"
+    "arti": "Karet Penghapus",
+    "image": "assets/images_ai/tekisuto/246.webp"
   },
   {
     "id": "tks_7_25",
@@ -2597,7 +2657,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "げん気（き）",
     "romaji": "",
-    "arti": "Sehat"
+    "arti": "Sehat",
+    "image": "assets/images_ai/tekisuto/247.webp"
   },
   {
     "id": "tks_7_26",
@@ -2607,7 +2668,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "さくぶん",
     "romaji": "",
-    "arti": "Karangan"
+    "arti": "Karangan",
+    "image": "assets/images_ai/tekisuto/248.webp"
   },
   {
     "id": "tks_7_27",
@@ -2617,7 +2679,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "さようなら",
     "romaji": "",
-    "arti": "Selamat Jalan"
+    "arti": "Selamat Jalan",
+    "image": "assets/images_ai/tekisuto/249.webp"
   },
   {
     "id": "tks_7_28",
@@ -2627,7 +2690,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "しゅうりします",
     "romaji": "",
-    "arti": "Memperbaiki"
+    "arti": "Memperbaiki",
+    "image": "assets/images_ai/tekisuto/250.webp"
   },
   {
     "id": "tks_7_29",
@@ -2637,7 +2701,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "スカート",
     "romaji": "",
-    "arti": "Rok"
+    "arti": "Rok",
+    "image": "assets/images_ai/tekisuto/251.webp"
   },
   {
     "id": "tks_7_30",
@@ -2647,7 +2712,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "すき",
     "romaji": "",
-    "arti": "Suka"
+    "arti": "Suka",
+    "image": "assets/images_ai/tekisuto/252.webp"
   },
   {
     "id": "tks_7_31",
@@ -2657,7 +2723,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "すぐ",
     "romaji": "",
-    "arti": "Segera"
+    "arti": "Segera",
+    "image": "assets/images_ai/tekisuto/253.webp"
   },
   {
     "id": "tks_7_32",
@@ -2667,7 +2734,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "スパナ",
     "romaji": "",
-    "arti": "Kunci Pas"
+    "arti": "Kunci Pas",
+    "image": "assets/images_ai/tekisuto/254.webp"
   },
   {
     "id": "tks_7_33",
@@ -2677,7 +2745,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "スプーン",
     "romaji": "",
-    "arti": "Sendok"
+    "arti": "Sendok",
+    "image": "assets/images_ai/tekisuto/255.webp"
   },
   {
     "id": "tks_7_34",
@@ -2687,7 +2756,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "ズボン",
     "romaji": "",
-    "arti": "Celana"
+    "arti": "Celana",
+    "image": "assets/images_ai/tekisuto/256.webp"
   },
   {
     "id": "tks_7_35",
@@ -4557,7 +4627,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "りょうしん",
     "romaji": "",
-    "arti": "Orang Tua"
+    "arti": "Orang Tua",
+    "image": "assets/images_ai/tekisuto/443.webp"
   },
   {
     "id": "tks_12_1",
@@ -4567,7 +4638,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "雨（あめ）",
     "romaji": "",
-    "arti": "Hujan"
+    "arti": "Hujan",
+    "image": "assets/images_ai/tekisuto/444.webp"
   },
   {
     "id": "tks_12_2",
@@ -4577,7 +4649,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "おまつり",
     "romaji": "",
-    "arti": "Pesta/Perayaan"
+    "arti": "Pesta/Perayaan",
+    "image": "assets/images_ai/tekisuto/445.webp"
   },
   {
     "id": "tks_12_3",
@@ -4587,7 +4660,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "かき",
     "romaji": "",
-    "arti": "Kesemek"
+    "arti": "Kesemek",
+    "image": "assets/images_ai/tekisuto/446.webp"
   },
   {
     "id": "tks_12_4",
@@ -4597,7 +4671,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "きせつ",
     "romaji": "",
-    "arti": "Iklim"
+    "arti": "Iklim",
+    "image": "assets/images_ai/tekisuto/447.webp"
   },
   {
     "id": "tks_12_5",
@@ -4607,7 +4682,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "きっぷ",
     "romaji": "",
-    "arti": "Karcis"
+    "arti": "Karcis",
+    "image": "assets/images_ai/tekisuto/448.webp"
   },
   {
     "id": "tks_12_6",
@@ -4617,7 +4693,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "くもり",
     "romaji": "",
-    "arti": "Mendung"
+    "arti": "Mendung",
+    "image": "assets/images_ai/tekisuto/449.webp"
   },
   {
     "id": "tks_12_7",
@@ -4627,7 +4704,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "けしき",
     "romaji": "",
-    "arti": "Pemandangan"
+    "arti": "Pemandangan",
+    "image": "assets/images_ai/tekisuto/450.webp"
   },
   {
     "id": "tks_12_8",
@@ -4637,7 +4715,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "けっこんしき",
     "romaji": "",
-    "arti": "Pesta Pernikahan"
+    "arti": "Pesta Pernikahan",
+    "image": "assets/images_ai/tekisuto/451.webp"
   },
   {
     "id": "tks_12_9",
@@ -4647,7 +4726,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "ずっと",
     "romaji": "",
-    "arti": "Terus"
+    "arti": "Terus",
+    "image": "assets/images_ai/tekisuto/452.webp"
   },
   {
     "id": "tks_12_10",
@@ -4657,7 +4737,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "ちょうみりょう",
     "romaji": "",
-    "arti": "Bumbu"
+    "arti": "Bumbu",
+    "image": "assets/images_ai/tekisuto/453.webp"
   },
   {
     "id": "tks_12_11",
@@ -4667,7 +4748,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "どちら",
     "romaji": "",
-    "arti": "Mana"
+    "arti": "Mana",
+    "image": "assets/images_ai/tekisuto/454.webp"
   },
   {
     "id": "tks_12_12",
@@ -4677,7 +4759,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "なし",
     "romaji": "",
-    "arti": "Buah Pear"
+    "arti": "Buah Pear",
+    "image": "assets/images_ai/tekisuto/455.webp"
   },
   {
     "id": "tks_12_13",
@@ -4687,7 +4770,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "花火（はなび）",
     "romaji": "",
-    "arti": "Kembang Api"
+    "arti": "Kembang Api",
+    "image": "assets/images_ai/tekisuto/456.webp"
   },
   {
     "id": "tks_12_14",
@@ -4697,7 +4781,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "花見（はなみ）",
     "romaji": "",
-    "arti": "Melihat Bunga Sakura"
+    "arti": "Melihat Bunga Sakura",
+    "image": "assets/images_ai/tekisuto/457.webp"
   },
   {
     "id": "tks_12_15",
@@ -4707,7 +4792,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "はやい",
     "romaji": "",
-    "arti": "Cepat"
+    "arti": "Cepat",
+    "image": "assets/images_ai/tekisuto/458.webp"
   },
   {
     "id": "tks_12_16",
@@ -4717,7 +4803,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "べんり",
     "romaji": "",
-    "arti": "Praktis"
+    "arti": "Praktis",
+    "image": "assets/images_ai/tekisuto/459.webp"
   },
   {
     "id": "tks_12_17",
@@ -4727,7 +4814,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "ホテル",
     "romaji": "",
-    "arti": "Hotel"
+    "arti": "Hotel",
+    "image": "assets/images_ai/tekisuto/460.webp"
   },
   {
     "id": "tks_12_18",
@@ -4737,7 +4825,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "もみじ",
     "romaji": "",
-    "arti": "Pohon Momiji"
+    "arti": "Pohon Momiji",
+    "image": "assets/images_ai/tekisuto/461.webp"
   },
   {
     "id": "tks_12_19",
@@ -4747,7 +4836,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "やきゅう",
     "romaji": "",
-    "arti": "Base Ball"
+    "arti": "Base Ball",
+    "image": "assets/images_ai/tekisuto/462.webp"
   },
   {
     "id": "tks_12_20",
@@ -4757,7 +4847,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "ラブストーリー",
     "romaji": "",
-    "arti": "Cerita Cinta"
+    "arti": "Cerita Cinta",
+    "image": "assets/images_ai/tekisuto/463.webp"
   },
   {
     "id": "tks_12_21",
@@ -4767,7 +4858,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "ワイン",
     "romaji": "",
-    "arti": "Minuman Anggur"
+    "arti": "Minuman Anggur",
+    "image": "assets/images_ai/tekisuto/464.webp"
   },
   {
     "id": "tks_12_22",
@@ -4777,7 +4869,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Musim, Cuaca & Perbandingan",
     "jp": "わかい",
     "romaji": "",
-    "arti": "Muda"
+    "arti": "Muda",
+    "image": "assets/images_ai/tekisuto/465.webp"
   },
   {
     "id": "tks_13_1",
@@ -4787,7 +4880,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "うさぎ",
     "romaji": "",
-    "arti": "Kelinci"
+    "arti": "Kelinci",
+    "image": "assets/images_ai/tekisuto/466.webp"
   },
   {
     "id": "tks_13_2",
@@ -4797,7 +4891,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "うんどうします",
     "romaji": "",
-    "arti": "Olah Raga"
+    "arti": "Olah Raga",
+    "image": "assets/images_ai/tekisuto/467.webp"
   },
   {
     "id": "tks_13_3",
@@ -4807,7 +4902,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "かえします",
     "romaji": "",
-    "arti": "Mengembalikan"
+    "arti": "Mengembalikan",
+    "image": "assets/images_ai/tekisuto/468.webp"
   },
   {
     "id": "tks_13_4",
@@ -4817,7 +4913,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "きゅうりょう",
     "romaji": "",
-    "arti": "Gaji,Upah"
+    "arti": "Gaji,Upah",
+    "image": "assets/images_ai/tekisuto/469.webp"
   },
   {
     "id": "tks_13_5",
@@ -4827,7 +4924,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "ごうかくします",
     "romaji": "",
-    "arti": "Lulus(Ujian)"
+    "arti": "Lulus(Ujian)",
+    "image": "assets/images_ai/tekisuto/470.webp"
   },
   {
     "id": "tks_13_6",
@@ -4837,7 +4935,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "スニーカー",
     "romaji": "",
-    "arti": "Sepatu Olah Raga"
+    "arti": "Sepatu Olah Raga",
+    "image": "assets/images_ai/tekisuto/471.webp"
   },
   {
     "id": "tks_13_7",
@@ -4847,7 +4946,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "スポーツクラブ",
     "romaji": "",
-    "arti": "Club Olah Raga"
+    "arti": "Club Olah Raga",
+    "image": "assets/images_ai/tekisuto/472.webp"
   },
   {
     "id": "tks_13_8",
@@ -4857,7 +4957,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "タイプ",
     "romaji": "",
-    "arti": "Tipe/Model"
+    "arti": "Tipe/Model",
+    "image": "assets/images_ai/tekisuto/473.webp"
   },
   {
     "id": "tks_13_9",
@@ -4867,7 +4968,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "ちょきんします",
     "romaji": "",
-    "arti": "Menabung"
+    "arti": "Menabung",
+    "image": "assets/images_ai/tekisuto/474.webp"
   },
   {
     "id": "tks_13_10",
@@ -4877,7 +4979,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "つかれます",
     "romaji": "",
-    "arti": "Capai"
+    "arti": "Capai",
+    "image": "assets/images_ai/tekisuto/475.webp"
   },
   {
     "id": "tks_13_11",
@@ -4887,7 +4990,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "とうろくします",
     "romaji": "",
-    "arti": "Mendaftarkan/Registrasi"
+    "arti": "Mendaftarkan/Registrasi",
+    "image": "assets/images_ai/tekisuto/476.webp"
   },
   {
     "id": "tks_13_12",
@@ -6747,7 +6851,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "あいさつします",
     "romaji": "",
-    "arti": "Menberi salam"
+    "arti": "Menberi salam",
+    "image": "assets/images_ai/tekisuto/662.webp"
   },
   {
     "id": "tks_18_2",
@@ -6757,7 +6862,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "うけます",
     "romaji": "",
-    "arti": "Mengikuti"
+    "arti": "Mengikuti",
+    "image": "assets/images_ai/tekisuto/663.webp"
   },
   {
     "id": "tks_18_3",
@@ -6767,7 +6873,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "うんどう会（かい）",
     "romaji": "",
-    "arti": "Pertandingan olah raga"
+    "arti": "Pertandingan olah raga",
+    "image": "assets/images_ai/tekisuto/664.webp"
   },
   {
     "id": "tks_18_4",
@@ -6777,7 +6884,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "およぎます",
     "romaji": "",
-    "arti": "Berenang"
+    "arti": "Berenang",
+    "image": "assets/images_ai/tekisuto/665.webp"
   },
   {
     "id": "tks_18_5",
@@ -6787,7 +6895,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "ガス",
     "romaji": "",
-    "arti": "Gas"
+    "arti": "Gas",
+    "image": "assets/images_ai/tekisuto/666.webp"
   },
   {
     "id": "tks_18_6",
@@ -6797,7 +6906,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "かならず",
     "romaji": "",
-    "arti": "Pasti"
+    "arti": "Pasti",
+    "image": "assets/images_ai/tekisuto/667.webp"
   },
   {
     "id": "tks_18_7",
@@ -6807,7 +6917,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "かんがえます",
     "romaji": "",
-    "arti": "Berpikir"
+    "arti": "Berpikir",
+    "image": "assets/images_ai/tekisuto/668.webp"
   },
   {
     "id": "tks_18_8",
@@ -6817,7 +6928,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "きこく",
     "romaji": "",
-    "arti": "Pulang ke negara"
+    "arti": "Pulang ke negara",
+    "image": "assets/images_ai/tekisuto/669.webp"
   },
   {
     "id": "tks_18_9",
@@ -6827,7 +6939,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "ギター",
     "romaji": "",
-    "arti": "Gitar"
+    "arti": "Gitar",
+    "image": "assets/images_ai/tekisuto/670.webp"
   },
   {
     "id": "tks_18_10",
@@ -6837,7 +6950,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "しゅっぱつ",
     "romaji": "",
-    "arti": "Keberangkatan"
+    "arti": "Keberangkatan",
+    "image": "assets/images_ai/tekisuto/671.webp"
   },
   {
     "id": "tks_18_11",
@@ -6847,7 +6961,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "しゅみ",
     "romaji": "",
-    "arti": "Hobi"
+    "arti": "Hobi",
+    "image": "assets/images_ai/tekisuto/672.webp"
   },
   {
     "id": "tks_18_12",
@@ -6857,7 +6972,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "せいせき",
     "romaji": "",
-    "arti": "Hasil/Nilai"
+    "arti": "Hasil/Nilai",
+    "image": "assets/images_ai/tekisuto/673.webp"
   },
   {
     "id": "tks_18_13",
@@ -6867,7 +6983,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "大会（たいかい）",
     "romaji": "",
-    "arti": "Pertandingan"
+    "arti": "Pertandingan",
+    "image": "assets/images_ai/tekisuto/674.webp"
   },
   {
     "id": "tks_18_14",
@@ -6877,7 +6994,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "ちゃんと",
     "romaji": "",
-    "arti": "Dengan tepat"
+    "arti": "Dengan tepat",
+    "image": "assets/images_ai/tekisuto/675.webp"
   },
   {
     "id": "tks_18_15",
@@ -6887,7 +7005,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "つり",
     "romaji": "",
-    "arti": "Pancing"
+    "arti": "Pancing",
+    "image": "assets/images_ai/tekisuto/676.webp"
   },
   {
     "id": "tks_18_16",
@@ -6897,7 +7016,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "手（て）じゅん",
     "romaji": "",
-    "arti": "Urutan Proses/Prosedur"
+    "arti": "Urutan Proses/Prosedur",
+    "image": "assets/images_ai/tekisuto/677.webp"
   },
   {
     "id": "tks_18_17",
@@ -6907,7 +7027,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "できます",
     "romaji": "",
-    "arti": "Bisa/dapat"
+    "arti": "Bisa/dapat",
+    "image": "assets/images_ai/tekisuto/678.webp"
   },
   {
     "id": "tks_18_18",
@@ -6917,7 +7038,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "点検（てんけん）します",
     "romaji": "",
-    "arti": "Memeriksa"
+    "arti": "Memeriksa",
+    "image": "assets/images_ai/tekisuto/679.webp"
   },
   {
     "id": "tks_18_19",
@@ -6927,7 +7049,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "ノックします",
     "romaji": "",
-    "arti": "Mengetuk"
+    "arti": "Mengetuk",
+    "image": "assets/images_ai/tekisuto/680.webp"
   },
   {
     "id": "tks_18_20",
@@ -6937,7 +7060,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "ひきます",
     "romaji": "",
-    "arti": "Menarik"
+    "arti": "Menarik",
+    "image": "assets/images_ai/tekisuto/681.webp"
   },
   {
     "id": "tks_18_21",
@@ -6947,7 +7071,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "ピンポン",
     "romaji": "",
-    "arti": "Tenis meja"
+    "arti": "Tenis meja",
+    "image": "assets/images_ai/tekisuto/682.webp"
   },
   {
     "id": "tks_18_22",
@@ -6957,7 +7082,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "ぶんかいします",
     "romaji": "",
-    "arti": "Membongkar"
+    "arti": "Membongkar",
+    "image": "assets/images_ai/tekisuto/683.webp"
   },
   {
     "id": "tks_18_23",
@@ -6967,7 +7093,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "ボーリング",
     "romaji": "",
-    "arti": "Bowling"
+    "arti": "Bowling",
+    "image": "assets/images_ai/tekisuto/684.webp"
   },
   {
     "id": "tks_18_24",
@@ -6977,7 +7104,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "もえないゴミ",
     "romaji": "",
-    "arti": "Sampah tak dapat dibakar"
+    "arti": "Sampah tak dapat dibakar",
+    "image": "assets/images_ai/tekisuto/685.webp"
   },
   {
     "id": "tks_18_25",
@@ -6987,7 +7115,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "もえるゴミ",
     "romaji": "",
-    "arti": "Sampah yang dapat dibakar"
+    "arti": "Sampah yang dapat dibakar",
+    "image": "assets/images_ai/tekisuto/686.webp"
   },
   {
     "id": "tks_18_26",
@@ -6997,7 +7126,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Kemampuan, Hobi & Prosedur",
     "jp": "もとせん",
     "romaji": "",
-    "arti": "Kran Gas utama"
+    "arti": "Kran Gas utama",
+    "image": "assets/images_ai/tekisuto/687.webp"
   },
   {
     "id": "tks_19_1",
@@ -7007,7 +7137,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "うみ",
     "romaji": "",
-    "arti": "Laut"
+    "arti": "Laut",
+    "image": "assets/images_ai/tekisuto/688.webp"
   },
   {
     "id": "tks_19_2",
@@ -7017,7 +7148,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "おとします",
     "romaji": "",
-    "arti": "Menjatuhkan"
+    "arti": "Menjatuhkan",
+    "image": "assets/images_ai/tekisuto/689.webp"
   },
   {
     "id": "tks_19_3",
@@ -7027,7 +7159,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "おなかがいっぱいです",
     "romaji": "",
-    "arti": "Kenyang"
+    "arti": "Kenyang",
+    "image": "assets/images_ai/tekisuto/690.webp"
   },
   {
     "id": "tks_19_4",
@@ -7037,7 +7170,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "おばあさん",
     "romaji": "",
-    "arti": "Nenek (Orang lain)"
+    "arti": "Nenek (Orang lain)",
+    "image": "assets/images_ai/tekisuto/691.webp"
   },
   {
     "id": "tks_19_5",
@@ -7047,7 +7181,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "かじ",
     "romaji": "",
-    "arti": "Kebakaran"
+    "arti": "Kebakaran",
+    "image": "assets/images_ai/tekisuto/692.webp"
   },
   {
     "id": "tks_19_6",
@@ -7057,7 +7192,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "風（かぜ）",
     "romaji": "",
-    "arti": "Angin"
+    "arti": "Angin",
+    "image": "assets/images_ai/tekisuto/693.webp"
   },
   {
     "id": "tks_19_7",
@@ -7067,7 +7203,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "木（き）",
     "romaji": "",
-    "arti": "Pohon"
+    "arti": "Pohon",
+    "image": "assets/images_ai/tekisuto/694.webp"
   },
   {
     "id": "tks_19_8",
@@ -7077,7 +7214,8 @@ const TEKISUTO_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "きもの",
     "romaji": "",
-    "arti": "Pakaian adat Jepang"
+    "arti": "Pakaian adat Jepang",
+    "image": "assets/images_ai/tekisuto/695.webp"
   },
   {
     "id": "tks_19_9",

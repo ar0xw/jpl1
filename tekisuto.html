@@ -610,6 +610,9 @@
             </div>
 
             <div class="text-center my-auto px-2">
+              <div id="cardFrontMedia" class="w-40 h-32 sm:h-36 mx-auto mb-3 rounded-lg bg-white p-2 border-[1.5px]" style="border-color: var(--nb-border);" hidden>
+                <img id="cardFrontImg" src="" alt="" class="w-full h-full object-contain" />
+              </div>
               <div class="font-jp text-3xl sm:text-4xl font-black tracking-tight leading-snug break-words" id="cardFrontJp">わたし</div>
             </div>
 
@@ -1154,6 +1157,12 @@
         ? 'font-jp text-2xl sm:text-3xl font-black tracking-tight leading-snug break-words'
         : 'font-jp text-3xl sm:text-4xl font-black tracking-tight leading-snug break-words';
 
+      const mediaEl = document.getElementById('cardFrontMedia');
+      const imgEl = document.getElementById('cardFrontImg');
+      mediaEl.hidden = !card.image;
+      imgEl.src = card.image || '';
+      imgEl.alt = card.image ? card.jp : '';
+
       document.getElementById('cardBackIndo').textContent = card.arti;
       document.getElementById('cardBackJpRef').textContent = card.jp;
       document.getElementById('cardBackChapterTitle').textContent = `Bab ${card.bab}: ${card.babTitle}`;
@@ -1338,10 +1347,18 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
           </button>
         `;
+        const thumb = card.image
+          ? `<span class="w-11 h-11 shrink-0 rounded-md bg-white border-[1.5px] inline-flex items-center justify-center overflow-hidden p-1" style="border-color: var(--nb-border);"><img src="${escapeHtml(card.image)}" alt="" loading="lazy" class="max-h-full max-w-full object-contain" /></span>`
+          : '';
         const jpCell = `
-          <div class="font-jp text-base sm:text-lg font-black leading-snug">${escapeHtml(card.jp)}</div>
-          <div class="sm:hidden flex items-center gap-1.5 mt-1 flex-wrap">
-            <span class="font-mono text-[11px] font-bold" style="color: var(--nb-muted);">Bab ${card.bab} #${card.babNum}</span>
+          <div class="flex items-center gap-2.5">
+            ${thumb}
+            <div class="min-w-0">
+              <div class="font-jp text-base sm:text-lg font-black leading-snug">${escapeHtml(card.jp)}</div>
+              <div class="sm:hidden flex items-center gap-1.5 mt-1 flex-wrap">
+                <span class="font-mono text-[11px] font-bold" style="color: var(--nb-muted);">Bab ${card.bab} #${card.babNum}</span>
+              </div>
+            </div>
           </div>
         `;
 
