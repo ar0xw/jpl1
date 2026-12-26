@@ -544,7 +544,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "かぎ",
     "romaji": "",
-    "arti": "Kunci"
+    "arti": "Kunci",
+    "image": "assets/images_ai/tekisuto/038.webp"
   },
   {
     "id": "imj_2_5",
@@ -554,7 +555,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "かばん",
     "romaji": "",
-    "arti": "Tas"
+    "arti": "Tas",
+    "image": "assets/images_ai/tekisuto/039.webp"
   },
   {
     "id": "imj_2_6",
@@ -564,7 +566,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "紙（かみ）",
     "romaji": "",
-    "arti": "Kertas"
+    "arti": "Kertas",
+    "image": "assets/images_ai/tekisuto/040.webp"
   },
   {
     "id": "imj_2_7",
@@ -574,7 +577,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "カメラ",
     "romaji": "",
-    "arti": "Kamera"
+    "arti": "Kamera",
+    "image": "assets/images_ai/tekisuto/041.webp"
   },
   {
     "id": "imj_2_8",
@@ -584,7 +588,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "車（くるま）",
     "romaji": "",
-    "arti": "Mobil"
+    "arti": "Mobil",
+    "image": "assets/images_ai/tekisuto/042.webp"
   },
   {
     "id": "imj_2_9",
@@ -594,7 +599,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "けいたい電話（でんわ）",
     "romaji": "",
-    "arti": "Telephone Genggam"
+    "arti": "Telephone Genggam",
+    "image": "assets/images_ai/tekisuto/043.webp"
   },
   {
     "id": "imj_2_10",
@@ -604,7 +610,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "ゴミばこ",
     "romaji": "",
-    "arti": "Tempat Sampah"
+    "arti": "Tempat Sampah",
+    "image": "assets/images_ai/tekisuto/044.webp"
   },
   {
     "id": "imj_2_11",
@@ -614,7 +621,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "これ",
     "romaji": "",
-    "arti": "Ini"
+    "arti": "Ini",
+    "image": "assets/images_ai/tekisuto/045.webp"
   },
   {
     "id": "imj_2_12",
@@ -624,7 +632,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "コンベックス",
     "romaji": "",
-    "arti": "Meteran"
+    "arti": "Meteran",
+    "image": "assets/images_ai/tekisuto/046.webp"
   },
   {
     "id": "imj_2_13",
@@ -634,7 +643,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "ざっし",
     "romaji": "",
-    "arti": "Majalah"
+    "arti": "Majalah",
+    "image": "assets/images_ai/tekisuto/047.webp"
   },
   {
     "id": "imj_2_14",
@@ -644,7 +654,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "じ書（しょ）",
     "romaji": "",
-    "arti": "Kamus"
+    "arti": "Kamus",
+    "image": "assets/images_ai/tekisuto/048.webp"
   },
   {
     "id": "imj_2_15",
@@ -654,7 +665,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "シャープペンシル",
     "romaji": "",
-    "arti": "Pensil Isian"
+    "arti": "Pensil Isian",
+    "image": "assets/images_ai/tekisuto/049.webp"
   },
   {
     "id": "imj_2_16",
@@ -664,7 +676,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "社長（しゃちょう）",
     "romaji": "",
-    "arti": "Direktur"
+    "arti": "Direktur",
+    "image": "assets/images_ai/tekisuto/050.webp"
   },
   {
     "id": "imj_2_17",
@@ -674,7 +687,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "新聞（しんぶん）",
     "romaji": "",
-    "arti": "Koran"
+    "arti": "Koran",
+    "image": "assets/images_ai/tekisuto/051.webp"
   },
   {
     "id": "imj_2_18",
@@ -684,7 +698,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "そうです",
     "romaji": "",
-    "arti": "Ya,benar"
+    "arti": "Ya,benar",
+    "image": "assets/images_ai/tekisuto/052.webp"
   },
   {
     "id": "imj_2_19",
@@ -694,7 +709,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "それ",
     "romaji": "",
-    "arti": "Itu"
+    "arti": "Itu",
+    "image": "assets/images_ai/tekisuto/053.webp"
   },
   {
     "id": "imj_2_20",
@@ -704,7 +720,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "たばこ",
     "romaji": "",
-    "arti": "Rokok"
+    "arti": "Rokok",
+    "image": "assets/images_ai/tekisuto/054.webp"
   },
   {
     "id": "imj_2_21",
@@ -714,7 +731,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "ちがいます",
     "romaji": "",
-    "arti": "Salah"
+    "arti": "Salah",
+    "image": "assets/images_ai/tekisuto/055.webp"
   },
   {
     "id": "imj_2_22",
@@ -724,7 +742,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "つくえ",
     "romaji": "",
-    "arti": "Meja"
+    "arti": "Meja",
+    "image": "assets/images_ai/tekisuto/056.webp"
   },
   {
     "id": "imj_2_23",
@@ -734,7 +753,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "手紙（てがみ）",
     "romaji": "",
-    "arti": "Surat"
+    "arti": "Surat",
+    "image": "assets/images_ai/tekisuto/057.webp"
   },
   {
     "id": "imj_2_24",
@@ -744,7 +764,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "テレビ",
     "romaji": "",
-    "arti": "Televisi"
+    "arti": "Televisi",
+    "image": "assets/images_ai/tekisuto/058.webp"
   },
   {
     "id": "imj_2_25",
@@ -754,7 +775,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "電（でん）たく",
     "romaji": "",
-    "arti": "Kalkulator"
+    "arti": "Kalkulator",
+    "image": "assets/images_ai/tekisuto/059.webp"
   },
   {
     "id": "imj_2_26",
@@ -764,7 +786,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "電話（でんわ）",
     "romaji": "",
-    "arti": "Telephone"
+    "arti": "Telephone",
+    "image": "assets/images_ai/tekisuto/060.webp"
   },
   {
     "id": "imj_2_27",
@@ -774,7 +797,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "時計（とけい）",
     "romaji": "",
-    "arti": "Jam"
+    "arti": "Jam",
+    "image": "assets/images_ai/tekisuto/061.webp"
   },
   {
     "id": "imj_2_28",
@@ -784,7 +808,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "何（なに、なん）",
     "romaji": "",
-    "arti": "Apa"
+    "arti": "Apa",
+    "image": "assets/images_ai/tekisuto/062.webp"
   },
   {
     "id": "imj_2_29",
@@ -794,7 +819,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "ノート",
     "romaji": "",
-    "arti": "Buku Catatan"
+    "arti": "Buku Catatan",
+    "image": "assets/images_ai/tekisuto/063.webp"
   },
   {
     "id": "imj_2_30",
@@ -804,7 +830,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "はいざら",
     "romaji": "",
-    "arti": "Asbak"
+    "arti": "Asbak",
+    "image": "assets/images_ai/tekisuto/064.webp"
   },
   {
     "id": "imj_2_31",
@@ -814,7 +841,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "はさみ",
     "romaji": "",
-    "arti": "Gunting"
+    "arti": "Gunting",
+    "image": "assets/images_ai/tekisuto/065.webp"
   },
   {
     "id": "imj_2_32",
@@ -824,7 +852,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "パソコン",
     "romaji": "",
-    "arti": "Laptop (Personal Kompyuter)"
+    "arti": "Laptop (Personal Kompyuter)",
+    "image": "assets/images_ai/tekisuto/066.webp"
   },
   {
     "id": "imj_2_33",
@@ -834,7 +863,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "ハンマー",
     "romaji": "",
-    "arti": "Palu"
+    "arti": "Palu",
+    "image": "assets/images_ai/tekisuto/067.webp"
   },
   {
     "id": "imj_2_34",
@@ -844,7 +874,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "ベッド",
     "romaji": "",
-    "arti": "Tempat Tidur"
+    "arti": "Tempat Tidur",
+    "image": "assets/images_ai/tekisuto/068.webp"
   },
   {
     "id": "imj_2_35",
@@ -854,7 +885,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "ボールペン",
     "romaji": "",
-    "arti": "Bollpoint"
+    "arti": "Bollpoint",
+    "image": "assets/images_ai/tekisuto/069.webp"
   },
   {
     "id": "imj_2_36",
@@ -864,7 +896,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "本（ほん）",
     "romaji": "",
-    "arti": "Buku"
+    "arti": "Buku",
+    "image": "assets/images_ai/tekisuto/070.webp"
   },
   {
     "id": "imj_2_37",
@@ -874,7 +907,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "めがね",
     "romaji": "",
-    "arti": "Kaca Mata"
+    "arti": "Kaca Mata",
+    "image": "assets/images_ai/tekisuto/071.webp"
   },
   {
     "id": "imj_2_38",
@@ -884,7 +918,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "メモちょう",
     "romaji": "",
-    "arti": "Buku Catatan Kecil (Notes)"
+    "arti": "Buku Catatan Kecil (Notes)",
+    "image": "assets/images_ai/tekisuto/072.webp"
   },
   {
     "id": "imj_2_39",
@@ -894,7 +929,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "ライター",
     "romaji": "",
-    "arti": "Korek Api (Gas)"
+    "arti": "Korek Api (Gas)",
+    "image": "assets/images_ai/tekisuto/073.webp"
   },
   {
     "id": "imj_2_40",
@@ -904,7 +940,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "ラジオ",
     "romaji": "",
-    "arti": "Radio"
+    "arti": "Radio",
+    "image": "assets/images_ai/tekisuto/074.webp"
   },
   {
     "id": "imj_2_41",
@@ -914,7 +951,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Benda & Alat Kerja",
     "jp": "ラジカセ",
     "romaji": "",
-    "arti": "Radio Kaset"
+    "arti": "Radio Kaset",
+    "image": "assets/images_ai/tekisuto/075.webp"
   },
   {
     "id": "imj_3_1",
@@ -924,7 +962,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "あそこ（あちら）",
     "romaji": "",
-    "arti": "Disitu(Jauh) /disana"
+    "arti": "Disitu(Jauh) /disana",
+    "image": "assets/images_ai/tekisuto/076.webp"
   },
   {
     "id": "imj_3_2",
@@ -934,7 +973,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "いくら",
     "romaji": "",
-    "arti": "Berapa(harga)"
+    "arti": "Berapa(harga)",
+    "image": "assets/images_ai/tekisuto/077.webp"
   },
   {
     "id": "imj_3_3",
@@ -944,7 +984,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "イタリア",
     "romaji": "",
-    "arti": "Italia"
+    "arti": "Italia",
+    "image": "assets/images_ai/tekisuto/078.webp"
   },
   {
     "id": "imj_3_4",
@@ -954,7 +995,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "お手（て）あらい",
     "romaji": "",
-    "arti": "Kamar Kecil"
+    "arti": "Kamar Kecil",
+    "image": "assets/images_ai/tekisuto/079.webp"
   },
   {
     "id": "imj_3_5",
@@ -964,7 +1006,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "～かい",
     "romaji": "",
-    "arti": "～ Kali /～ Lantai"
+    "arti": "～ Kali /～ Lantai",
+    "image": "assets/images_ai/tekisuto/080.webp"
   },
   {
     "id": "imj_3_6",
@@ -974,7 +1017,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "会社（かいしゃ）",
     "romaji": "",
-    "arti": "Perusahaan"
+    "arti": "Perusahaan",
+    "image": "assets/images_ai/tekisuto/081.webp"
   },
   {
     "id": "imj_3_7",
@@ -984,7 +1028,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "きょうしつ",
     "romaji": "",
-    "arti": "Ruang Kelas"
+    "arti": "Ruang Kelas",
+    "image": "assets/images_ai/tekisuto/082.webp"
   },
   {
     "id": "imj_3_8",
@@ -994,7 +1039,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "こうじょう",
     "romaji": "",
-    "arti": "Pabrik"
+    "arti": "Pabrik",
+    "image": "assets/images_ai/tekisuto/083.webp"
   },
   {
     "id": "imj_3_9",
@@ -1004,7 +1050,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "ここ（こちら）",
     "romaji": "",
-    "arti": "Disini"
+    "arti": "Disini",
+    "image": "assets/images_ai/tekisuto/084.webp"
   },
   {
     "id": "imj_3_10",
@@ -1014,7 +1061,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "じむしょ",
     "romaji": "",
-    "arti": "Kantor"
+    "arti": "Kantor",
+    "image": "assets/images_ai/tekisuto/085.webp"
   },
   {
     "id": "imj_3_11",
@@ -1024,7 +1072,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "食（しょく）どう",
     "romaji": "",
-    "arti": "Kantin (Ruang Makan)"
+    "arti": "Kantin (Ruang Makan)",
+    "image": "assets/images_ai/tekisuto/086.webp"
   },
   {
     "id": "imj_3_12",
@@ -1034,7 +1083,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "そうこ",
     "romaji": "",
-    "arti": "Gudang"
+    "arti": "Gudang",
+    "image": "assets/images_ai/tekisuto/087.webp"
   },
   {
     "id": "imj_3_13",
@@ -1044,7 +1094,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "そこ（そちら）",
     "romaji": "",
-    "arti": "Disitu /disana"
+    "arti": "Disitu /disana",
+    "image": "assets/images_ai/tekisuto/088.webp"
   },
   {
     "id": "imj_3_14",
@@ -1054,7 +1105,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "だいどころ",
     "romaji": "",
-    "arti": "Dapur"
+    "arti": "Dapur",
+    "image": "assets/images_ai/tekisuto/089.webp"
   },
   {
     "id": "imj_3_15",
@@ -1064,7 +1116,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "ちゅうぞう",
     "romaji": "",
-    "arti": "Pengecoran"
+    "arti": "Pengecoran",
+    "image": "assets/images_ai/tekisuto/090.webp"
   },
   {
     "id": "imj_3_16",
@@ -1074,7 +1127,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "電気（でんき）",
     "romaji": "",
-    "arti": "Listrik"
+    "arti": "Listrik",
+    "image": "assets/images_ai/tekisuto/091.webp"
   },
   {
     "id": "imj_3_17",
@@ -1084,7 +1138,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "ドイツ",
     "romaji": "",
-    "arti": "Jerman"
+    "arti": "Jerman",
+    "image": "assets/images_ai/tekisuto/092.webp"
   },
   {
     "id": "imj_3_18",
@@ -1094,7 +1149,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "トイレ",
     "romaji": "",
-    "arti": "Toilet/Kamar Kecil"
+    "arti": "Toilet/Kamar Kecil",
+    "image": "assets/images_ai/tekisuto/093.webp"
   },
   {
     "id": "imj_3_19",
@@ -1104,7 +1160,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "どこ（どちら）",
     "romaji": "",
-    "arti": "Dimana"
+    "arti": "Dimana",
+    "image": "assets/images_ai/tekisuto/094.webp"
   },
   {
     "id": "imj_3_20",
@@ -1114,7 +1171,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "とそう",
     "romaji": "",
-    "arti": "Pengecatan"
+    "arti": "Pengecatan",
+    "image": "assets/images_ai/tekisuto/095.webp"
   },
   {
     "id": "imj_3_21",
@@ -1124,7 +1182,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "ふろば",
     "romaji": "",
-    "arti": "Kamar Mandi"
+    "arti": "Kamar Mandi",
+    "image": "assets/images_ai/tekisuto/096.webp"
   },
   {
     "id": "imj_3_22",
@@ -1134,7 +1193,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "へや",
     "romaji": "",
-    "arti": "Kamar Tidur"
+    "arti": "Kamar Tidur",
+    "image": "assets/images_ai/tekisuto/097.webp"
   },
   {
     "id": "imj_3_23",
@@ -1144,7 +1204,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Tempat & Lokasi",
     "jp": "りょう",
     "romaji": "",
-    "arti": "Asrama"
+    "arti": "Asrama",
+    "image": "assets/images_ai/tekisuto/098.webp"
   },
   {
     "id": "imj_4_1",
@@ -1154,7 +1215,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "朝（あさ）",
     "romaji": "",
-    "arti": "Pagi"
+    "arti": "Pagi",
+    "image": "assets/images_ai/tekisuto/099.webp"
   },
   {
     "id": "imj_4_2",
@@ -1164,7 +1226,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "朝（あさ）ごはん",
     "romaji": "",
-    "arti": "Makan Pagi (Sarapan Pagi)"
+    "arti": "Makan Pagi (Sarapan Pagi)",
+    "image": "assets/images_ai/tekisuto/100.webp"
   },
   {
     "id": "imj_4_3",
@@ -1174,7 +1237,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "あさって",
     "romaji": "",
-    "arti": "Lusa /Dua Hari Yang Akan Datang"
+    "arti": "Lusa /Dua Hari Yang Akan Datang",
+    "image": "assets/images_ai/tekisuto/101.webp"
   },
   {
     "id": "imj_4_4",
@@ -1184,7 +1248,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "明日（あした）",
     "romaji": "",
-    "arti": "Besok"
+    "arti": "Besok",
+    "image": "assets/images_ai/tekisuto/102.webp"
   },
   {
     "id": "imj_4_5",
@@ -1194,7 +1259,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "今（いま）",
     "romaji": "",
-    "arti": "Sekarang"
+    "arti": "Sekarang",
+    "image": "assets/images_ai/tekisuto/103.webp"
   },
   {
     "id": "imj_4_6",
@@ -1204,7 +1270,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "おきます",
     "romaji": "",
-    "arti": "Bangun Tidur"
+    "arti": "Bangun Tidur",
+    "image": "assets/images_ai/tekisuto/104.webp"
   },
   {
     "id": "imj_4_7",
@@ -1214,7 +1281,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "おととい",
     "romaji": "",
-    "arti": "Dua Hari Yang Lalu"
+    "arti": "Dua Hari Yang Lalu",
+    "image": "assets/images_ai/tekisuto/105.webp"
   },
   {
     "id": "imj_4_8",
@@ -1224,7 +1292,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "おわります",
     "romaji": "",
-    "arti": "Selesai"
+    "arti": "Selesai",
+    "image": "assets/images_ai/tekisuto/106.webp"
   },
   {
     "id": "imj_4_9",
@@ -1234,7 +1303,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "火曜日（かようび）",
     "romaji": "",
-    "arti": "Selasa"
+    "arti": "Selasa",
+    "image": "assets/images_ai/tekisuto/107.webp"
   },
   {
     "id": "imj_4_10",
@@ -1244,7 +1314,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "～から",
     "romaji": "",
-    "arti": "～ dari"
+    "arti": "～ dari",
+    "image": "assets/images_ai/tekisuto/108.webp"
   },
   {
     "id": "imj_4_11",
@@ -1254,7 +1325,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "きのう",
     "romaji": "",
-    "arti": "Kemaren"
+    "arti": "Kemaren",
+    "image": "assets/images_ai/tekisuto/109.webp"
   },
   {
     "id": "imj_4_12",
@@ -1264,7 +1336,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "今日（きょう）",
     "romaji": "",
-    "arti": "Hari Ini"
+    "arti": "Hari Ini",
+    "image": "assets/images_ai/tekisuto/110.webp"
   },
   {
     "id": "imj_4_13",
@@ -1274,7 +1347,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "銀行（ぎんこう）",
     "romaji": "",
-    "arti": "Bank"
+    "arti": "Bank",
+    "image": "assets/images_ai/tekisuto/111.webp"
   },
   {
     "id": "imj_4_14",
@@ -1284,7 +1358,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "金曜日（きんようび）",
     "romaji": "",
-    "arti": "Jum'at"
+    "arti": "Jum'at",
+    "image": "assets/images_ai/tekisuto/112.webp"
   },
   {
     "id": "imj_4_15",
@@ -1294,7 +1369,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "けさ",
     "romaji": "",
-    "arti": "Tadi Pagi"
+    "arti": "Tadi Pagi",
+    "image": "assets/images_ai/tekisuto/113.webp"
   },
   {
     "id": "imj_4_16",
@@ -1304,7 +1380,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "月曜日（げつようび）",
     "romaji": "",
-    "arti": "Senin"
+    "arti": "Senin",
+    "image": "assets/images_ai/tekisuto/114.webp"
   },
   {
     "id": "imj_4_17",
@@ -1314,7 +1391,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "げんば",
     "romaji": "",
-    "arti": "Lapangan"
+    "arti": "Lapangan",
+    "image": "assets/images_ai/tekisuto/115.webp"
   },
   {
     "id": "imj_4_18",
@@ -1324,7 +1402,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "今晩（こんばん）",
     "romaji": "",
-    "arti": "Malam Ini"
+    "arti": "Malam Ini",
+    "image": "assets/images_ai/tekisuto/116.webp"
   },
   {
     "id": "imj_4_19",
@@ -1334,7 +1413,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "しごと",
     "romaji": "",
-    "arti": "Pekerjaan"
+    "arti": "Pekerjaan",
+    "image": "assets/images_ai/tekisuto/117.webp"
   },
   {
     "id": "imj_4_20",
@@ -1344,7 +1424,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "じゅぎょう",
     "romaji": "",
-    "arti": "Pelajaran"
+    "arti": "Pelajaran",
+    "image": "assets/images_ai/tekisuto/118.webp"
   },
   {
     "id": "imj_4_21",
@@ -1354,7 +1435,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "水曜日（すいようび）",
     "romaji": "",
-    "arti": "Rabu"
+    "arti": "Rabu",
+    "image": "assets/images_ai/tekisuto/119.webp"
   },
   {
     "id": "imj_4_22",
@@ -1364,7 +1446,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "スーパー",
     "romaji": "",
-    "arti": "Super Market"
+    "arti": "Super Market",
+    "image": "assets/images_ai/tekisuto/120.webp"
   },
   {
     "id": "imj_4_23",
@@ -1374,7 +1457,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "たいしかん",
     "romaji": "",
-    "arti": "Kantor Kedutaan"
+    "arti": "Kantor Kedutaan",
+    "image": "assets/images_ai/tekisuto/121.webp"
   },
   {
     "id": "imj_4_24",
@@ -1384,7 +1468,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "デパート",
     "romaji": "",
-    "arti": "Departemen Store"
+    "arti": "Departemen Store",
+    "image": "assets/images_ai/tekisuto/122.webp"
   },
   {
     "id": "imj_4_25",
@@ -1394,7 +1479,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "図書館（としょかん）",
     "romaji": "",
-    "arti": "Perpustakaan"
+    "arti": "Perpustakaan",
+    "image": "assets/images_ai/tekisuto/123.webp"
   },
   {
     "id": "imj_4_26",
@@ -1404,7 +1490,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "土曜日（どようび）",
     "romaji": "",
-    "arti": "Sabtu"
+    "arti": "Sabtu",
+    "image": "assets/images_ai/tekisuto/124.webp"
   },
   {
     "id": "imj_4_27",
@@ -1414,7 +1501,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "何時（なんじ）",
     "romaji": "",
-    "arti": "Jam Berapa"
+    "arti": "Jam Berapa",
+    "image": "assets/images_ai/tekisuto/125.webp"
   },
   {
     "id": "imj_4_28",
@@ -1424,7 +1512,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "何曜日（なんようび）",
     "romaji": "",
-    "arti": "Hari Apa"
+    "arti": "Hari Apa",
+    "image": "assets/images_ai/tekisuto/126.webp"
   },
   {
     "id": "imj_4_29",
@@ -1434,7 +1523,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "日曜日（にちようび）",
     "romaji": "",
-    "arti": "Minggu"
+    "arti": "Minggu",
+    "image": "assets/images_ai/tekisuto/127.webp"
   },
   {
     "id": "imj_4_30",
@@ -1444,7 +1534,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "ねます",
     "romaji": "",
-    "arti": "Tidur"
+    "arti": "Tidur",
+    "image": "assets/images_ai/tekisuto/128.webp"
   },
   {
     "id": "imj_4_31",
@@ -1454,7 +1545,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "はたらきます",
     "romaji": "",
-    "arti": "Bekerja"
+    "arti": "Bekerja",
+    "image": "assets/images_ai/tekisuto/129.webp"
   },
   {
     "id": "imj_4_32",
@@ -1464,7 +1556,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "晩（ばん）",
     "romaji": "",
-    "arti": "Malam"
+    "arti": "Malam",
+    "image": "assets/images_ai/tekisuto/130.webp"
   },
   {
     "id": "imj_4_33",
@@ -1474,7 +1567,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "びょういん",
     "romaji": "",
-    "arti": "Rumah Sakit"
+    "arti": "Rumah Sakit",
+    "image": "assets/images_ai/tekisuto/131.webp"
   },
   {
     "id": "imj_4_34",
@@ -1484,7 +1578,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "昼休（ひるやす）み",
     "romaji": "",
-    "arti": "Istirahat Siang"
+    "arti": "Istirahat Siang",
+    "image": "assets/images_ai/tekisuto/132.webp"
   },
   {
     "id": "imj_4_35",
@@ -1494,7 +1589,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "べんきょうします",
     "romaji": "",
-    "arti": "Belajar"
+    "arti": "Belajar",
+    "image": "assets/images_ai/tekisuto/133.webp"
   },
   {
     "id": "imj_4_36",
@@ -1504,7 +1600,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "毎朝（まいあさ）",
     "romaji": "",
-    "arti": "Setiap Pagi"
+    "arti": "Setiap Pagi",
+    "image": "assets/images_ai/tekisuto/134.webp"
   },
   {
     "id": "imj_4_37",
@@ -1514,7 +1611,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "毎日（まいにち）",
     "romaji": "",
-    "arti": "Setiap Hari"
+    "arti": "Setiap Hari",
+    "image": "assets/images_ai/tekisuto/135.webp"
   },
   {
     "id": "imj_4_38",
@@ -1524,7 +1622,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "毎晩（まいばん）",
     "romaji": "",
-    "arti": "Setiap Malam"
+    "arti": "Setiap Malam",
+    "image": "assets/images_ai/tekisuto/136.webp"
   },
   {
     "id": "imj_4_39",
@@ -1534,7 +1633,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "～まで",
     "romaji": "",
-    "arti": "～ sampai"
+    "arti": "～ sampai",
+    "image": "assets/images_ai/tekisuto/137.webp"
   },
   {
     "id": "imj_4_40",
@@ -1544,7 +1644,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "木曜日（もくようび）",
     "romaji": "",
-    "arti": "Kamis"
+    "arti": "Kamis",
+    "image": "assets/images_ai/tekisuto/138.webp"
   },
   {
     "id": "imj_4_41",
@@ -1554,7 +1655,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "休（やす）みます",
     "romaji": "",
-    "arti": "Istirahat"
+    "arti": "Istirahat",
+    "image": "assets/images_ai/tekisuto/139.webp"
   },
   {
     "id": "imj_4_42",
@@ -1564,7 +1666,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "ゆうびんきょく",
     "romaji": "",
-    "arti": "Kantor Post"
+    "arti": "Kantor Post",
+    "image": "assets/images_ai/tekisuto/140.webp"
   },
   {
     "id": "imj_4_43",
@@ -1574,7 +1677,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "夜（よる）",
     "romaji": "",
-    "arti": "Malam"
+    "arti": "Malam",
+    "image": "assets/images_ai/tekisuto/141.webp"
   },
   {
     "id": "imj_4_44",
@@ -1584,7 +1688,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Waktu, Hari & Aktivitas",
     "jp": "レストラン",
     "romaji": "",
-    "arti": "Restoran"
+    "arti": "Restoran",
+    "image": "assets/images_ai/tekisuto/142.webp"
   },
   {
     "id": "imj_5_1",
@@ -1594,7 +1699,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "あるきます",
     "romaji": "",
-    "arti": "Jalan Kaki"
+    "arti": "Jalan Kaki",
+    "image": "assets/images_ai/tekisuto/143.webp"
   },
   {
     "id": "imj_5_2",
@@ -1604,7 +1710,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "行（い）きます",
     "romaji": "",
-    "arti": "Pergi"
+    "arti": "Pergi",
+    "image": "assets/images_ai/tekisuto/144.webp"
   },
   {
     "id": "imj_5_3",
@@ -1614,7 +1721,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "いつ",
     "romaji": "",
-    "arti": "Kapan"
+    "arti": "Kapan",
+    "image": "assets/images_ai/tekisuto/145.webp"
   },
   {
     "id": "imj_5_4",
@@ -1624,7 +1732,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "うち",
     "romaji": "",
-    "arti": "Rumah"
+    "arti": "Rumah",
+    "image": "assets/images_ai/tekisuto/146.webp"
   },
   {
     "id": "imj_5_5",
@@ -1634,7 +1743,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "えいがかん",
     "romaji": "",
-    "arti": "Bioskop/Gedung Film"
+    "arti": "Bioskop/Gedung Film",
+    "image": "assets/images_ai/tekisuto/147.webp"
   },
   {
     "id": "imj_5_6",
@@ -1644,7 +1754,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "駅（えき）",
     "romaji": "",
-    "arti": "Stasiun"
+    "arti": "Stasiun",
+    "image": "assets/images_ai/tekisuto/148.webp"
   },
   {
     "id": "imj_5_7",
@@ -1654,7 +1765,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "オートバイ",
     "romaji": "",
-    "arti": "Sepeda Motor"
+    "arti": "Sepeda Motor",
+    "image": "assets/images_ai/tekisuto/149.webp"
   },
   {
     "id": "imj_5_8",
@@ -1664,7 +1776,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "おととし",
     "romaji": "",
-    "arti": "Dua Tahun Yang Lalu"
+    "arti": "Dua Tahun Yang Lalu",
+    "image": "assets/images_ai/tekisuto/150.webp"
   },
   {
     "id": "imj_5_9",
@@ -1674,7 +1787,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "かえります",
     "romaji": "",
-    "arti": "Pulang"
+    "arti": "Pulang",
+    "image": "assets/images_ai/tekisuto/151.webp"
   },
   {
     "id": "imj_5_10",
@@ -1684,7 +1798,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "かぞく",
     "romaji": "",
-    "arti": "Keluarga"
+    "arti": "Keluarga",
+    "image": "assets/images_ai/tekisuto/152.webp"
   },
   {
     "id": "imj_5_11",
@@ -1694,7 +1809,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "学校（がっこう）",
     "romaji": "",
-    "arti": "Sekolahan"
+    "arti": "Sekolahan",
+    "image": "assets/images_ai/tekisuto/153.webp"
   },
   {
     "id": "imj_5_12",
@@ -1704,7 +1820,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "来（き）ます",
     "romaji": "",
-    "arti": "Datang"
+    "arti": "Datang",
+    "image": "assets/images_ai/tekisuto/154.webp"
   },
   {
     "id": "imj_5_13",
@@ -1714,7 +1831,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "きょ年（ねん）",
     "romaji": "",
-    "arti": "Tahun Kemaren"
+    "arti": "Tahun Kemaren",
+    "image": "assets/images_ai/tekisuto/155.webp"
   },
   {
     "id": "imj_5_14",
@@ -1724,7 +1842,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "こい人（びと）",
     "romaji": "",
-    "arti": "Pacar"
+    "arti": "Pacar",
+    "image": "assets/images_ai/tekisuto/156.webp"
   },
   {
     "id": "imj_5_15",
@@ -1734,7 +1853,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "こうえん",
     "romaji": "",
-    "arti": "Taman"
+    "arti": "Taman",
+    "image": "assets/images_ai/tekisuto/157.webp"
   },
   {
     "id": "imj_5_16",
@@ -1744,7 +1864,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "こうはい",
     "romaji": "",
-    "arti": "Junior"
+    "arti": "Junior",
+    "image": "assets/images_ai/tekisuto/158.webp"
   },
   {
     "id": "imj_5_17",
@@ -1754,7 +1875,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "今年（ことし）",
     "romaji": "",
-    "arti": "Tahun Ini"
+    "arti": "Tahun Ini",
+    "image": "assets/images_ai/tekisuto/159.webp"
   },
   {
     "id": "imj_5_18",
@@ -1764,7 +1886,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "先（せん）ぱい",
     "romaji": "",
-    "arti": "Senior"
+    "arti": "Senior",
+    "image": "assets/images_ai/tekisuto/160.webp"
   },
   {
     "id": "imj_5_19",
@@ -1774,7 +1897,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "じてん車（しゃ）",
     "romaji": "",
-    "arti": "Sepeda"
+    "arti": "Sepeda",
+    "image": "assets/images_ai/tekisuto/161.webp"
   },
   {
     "id": "imj_5_20",
@@ -1784,7 +1908,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "先月（せんげつ）",
     "romaji": "",
-    "arti": "Bulan Kemaren"
+    "arti": "Bulan Kemaren",
+    "image": "assets/images_ai/tekisuto/162.webp"
   },
   {
     "id": "imj_5_21",
@@ -1794,7 +1919,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "先週（せんしゅう）",
     "romaji": "",
-    "arti": "Minggu Kemaren"
+    "arti": "Minggu Kemaren",
+    "image": "assets/images_ai/tekisuto/163.webp"
   },
   {
     "id": "imj_5_22",
@@ -1804,7 +1930,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "タクシー",
     "romaji": "",
-    "arti": "Taksi"
+    "arti": "Taksi",
+    "image": "assets/images_ai/tekisuto/164.webp"
   },
   {
     "id": "imj_5_23",
@@ -1814,7 +1941,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "たん生日（じょうび）",
     "romaji": "",
-    "arti": "Ulang Tahun"
+    "arti": "Ulang Tahun",
+    "image": "assets/images_ai/tekisuto/165.webp"
   },
   {
     "id": "imj_5_24",
@@ -1824,7 +1952,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "ちかてつ",
     "romaji": "",
-    "arti": "Kereta Bawah Tanah"
+    "arti": "Kereta Bawah Tanah",
+    "image": "assets/images_ai/tekisuto/166.webp"
   },
   {
     "id": "imj_5_25",
@@ -1834,7 +1963,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "テスト",
     "romaji": "",
-    "arti": "Test"
+    "arti": "Test",
+    "image": "assets/images_ai/tekisuto/167.webp"
   },
   {
     "id": "imj_5_26",
@@ -1844,7 +1974,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "電車（でんしゃ）",
     "romaji": "",
-    "arti": "Kereta Listrik"
+    "arti": "Kereta Listrik",
+    "image": "assets/images_ai/tekisuto/168.webp"
   },
   {
     "id": "imj_5_27",
@@ -1854,7 +1985,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "とこや",
     "romaji": "",
-    "arti": "Tempat Potong Rambut"
+    "arti": "Tempat Potong Rambut",
+    "image": "assets/images_ai/tekisuto/169.webp"
   },
   {
     "id": "imj_5_28",
@@ -1864,7 +1996,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "友（とも）だち",
     "romaji": "",
-    "arti": "Teman"
+    "arti": "Teman",
+    "image": "assets/images_ai/tekisuto/170.webp"
   },
   {
     "id": "imj_5_29",
@@ -1874,7 +2007,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "何月（なんがつ）",
     "romaji": "",
-    "arti": "Bulan Apa/ Bulan Berapa"
+    "arti": "Bulan Apa/ Bulan Berapa",
+    "image": "assets/images_ai/tekisuto/171.webp"
   },
   {
     "id": "imj_5_30",
@@ -1884,7 +2018,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "何日（なんにち）",
     "romaji": "",
-    "arti": "Tanggal Berapa"
+    "arti": "Tanggal Berapa",
+    "image": "assets/images_ai/tekisuto/172.webp"
   },
   {
     "id": "imj_5_31",
@@ -1894,7 +2029,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "バリ",
     "romaji": "",
-    "arti": "Bali"
+    "arti": "Bali",
+    "image": "assets/images_ai/tekisuto/173.webp"
   },
   {
     "id": "imj_5_32",
@@ -1904,7 +2040,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "パンや",
     "romaji": "",
-    "arti": "Toko Roti"
+    "arti": "Toko Roti",
+    "image": "assets/images_ai/tekisuto/174.webp"
   },
   {
     "id": "imj_5_33",
@@ -1914,7 +2051,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "ひこうき",
     "romaji": "",
-    "arti": "Pesawat Terbang"
+    "arti": "Pesawat Terbang",
+    "image": "assets/images_ai/tekisuto/175.webp"
   },
   {
     "id": "imj_5_34",
@@ -1924,7 +2062,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "一人（ひとり）",
     "romaji": "",
-    "arti": "Sendiri"
+    "arti": "Sendiri",
+    "image": "assets/images_ai/tekisuto/176.webp"
   },
   {
     "id": "imj_5_35",
@@ -1934,7 +2073,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "本（ほん）や",
     "romaji": "",
-    "arti": "Toko Buku"
+    "arti": "Toko Buku",
+    "image": "assets/images_ai/tekisuto/177.webp"
   },
   {
     "id": "imj_5_36",
@@ -1944,7 +2084,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "来月（らいげつ）",
     "romaji": "",
-    "arti": "Bulan Depan"
+    "arti": "Bulan Depan",
+    "image": "assets/images_ai/tekisuto/178.webp"
   },
   {
     "id": "imj_5_37",
@@ -1954,7 +2095,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "来週（らいしゅう）",
     "romaji": "",
-    "arti": "Minggu Depan"
+    "arti": "Minggu Depan",
+    "image": "assets/images_ai/tekisuto/179.webp"
   },
   {
     "id": "imj_5_38",
@@ -1964,7 +2106,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perpindahan & Transportasi",
     "jp": "来年（らいねん）",
     "romaji": "",
-    "arti": "Tahun Depan"
+    "arti": "Tahun Depan",
+    "image": "assets/images_ai/tekisuto/180.webp"
   },
   {
     "id": "imj_6_1",
@@ -1974,7 +2117,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "会（あ）います",
     "romaji": "",
-    "arti": "Bertemu"
+    "arti": "Bertemu",
+    "image": "assets/images_ai/tekisuto/181.webp"
   },
   {
     "id": "imj_6_2",
@@ -1984,7 +2128,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "アイスクリーム",
     "romaji": "",
-    "arti": "Ice Cream"
+    "arti": "Ice Cream",
+    "image": "assets/images_ai/tekisuto/182.webp"
   },
   {
     "id": "imj_6_3",
@@ -1994,7 +2139,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "いっしょに",
     "romaji": "",
-    "arti": "Bersama"
+    "arti": "Bersama",
+    "image": "assets/images_ai/tekisuto/183.webp"
   },
   {
     "id": "imj_6_4",
@@ -2004,7 +2150,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "えいが",
     "romaji": "",
-    "arti": "Film"
+    "arti": "Film",
+    "image": "assets/images_ai/tekisuto/184.webp"
   },
   {
     "id": "imj_6_5",
@@ -2014,7 +2161,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "おさけ",
     "romaji": "",
-    "arti": "Sake(minuman khas Jepang)"
+    "arti": "Sake(minuman khas Jepang)",
+    "image": "assets/images_ai/tekisuto/185.webp"
   },
   {
     "id": "imj_6_6",
@@ -2024,7 +2172,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "おちゃ",
     "romaji": "",
-    "arti": "Teh(Jepang)"
+    "arti": "Teh(Jepang)",
+    "image": "assets/images_ai/tekisuto/186.webp"
   },
   {
     "id": "imj_6_7",
@@ -2034,7 +2183,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "買（か）います",
     "romaji": "",
-    "arti": "Membeli"
+    "arti": "Membeli",
+    "image": "assets/images_ai/tekisuto/187.webp"
   },
   {
     "id": "imj_6_8",
@@ -2044,7 +2194,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "書（か）きます",
     "romaji": "",
-    "arti": "Menulis"
+    "arti": "Menulis",
+    "image": "assets/images_ai/tekisuto/188.webp"
   },
   {
     "id": "imj_6_9",
@@ -2054,7 +2205,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "聞（き）きます",
     "romaji": "",
-    "arti": "Mendengarkan/Bertanya"
+    "arti": "Mendengarkan/Bertanya",
+    "image": "assets/images_ai/tekisuto/189.webp"
   },
   {
     "id": "imj_6_10",
@@ -2064,7 +2216,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "きつえんしつ",
     "romaji": "",
-    "arti": "Ruang/Tempat Merokok"
+    "arti": "Ruang/Tempat Merokok",
+    "image": "assets/images_ai/tekisuto/190.webp"
   },
   {
     "id": "imj_6_11",
@@ -2074,7 +2227,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "ぎゅうにゅう",
     "romaji": "",
-    "arti": "Susu(Sapi)"
+    "arti": "Susu(Sapi)",
+    "image": "assets/images_ai/tekisuto/191.webp"
   },
   {
     "id": "imj_6_12",
@@ -2084,7 +2238,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "くだもの",
     "romaji": "",
-    "arti": "Buah-buahan"
+    "arti": "Buah-buahan",
+    "image": "assets/images_ai/tekisuto/192.webp"
   },
   {
     "id": "imj_6_13",
@@ -2094,7 +2249,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "くつ",
     "romaji": "",
-    "arti": "Sepatu"
+    "arti": "Sepatu",
+    "image": "assets/images_ai/tekisuto/193.webp"
   },
   {
     "id": "imj_6_14",
@@ -2104,7 +2260,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "こうちゃ",
     "romaji": "",
-    "arti": "Teh(Jepang)"
+    "arti": "Teh(Jepang)",
+    "image": "assets/images_ai/tekisuto/194.webp"
   },
   {
     "id": "imj_6_15",
@@ -2114,7 +2271,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "コーヒー",
     "romaji": "",
-    "arti": "Kopi"
+    "arti": "Kopi",
+    "image": "assets/images_ai/tekisuto/195.webp"
   },
   {
     "id": "imj_6_16",
@@ -2124,7 +2282,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "午後（ごご）",
     "romaji": "",
-    "arti": "Waktu setelah jam 12 siang"
+    "arti": "Waktu setelah jam 12 siang",
+    "image": "assets/images_ai/tekisuto/196.webp"
   },
   {
     "id": "imj_6_17",
@@ -2134,7 +2293,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "魚（さかな）",
     "romaji": "",
-    "arti": "Ikan"
+    "arti": "Ikan",
+    "image": "assets/images_ai/tekisuto/197.webp"
   },
   {
     "id": "imj_6_18",
@@ -2144,7 +2304,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "サッカー",
     "romaji": "",
-    "arti": "sepak bola"
+    "arti": "sepak bola",
+    "image": "assets/images_ai/tekisuto/198.webp"
   },
   {
     "id": "imj_6_19",
@@ -2154,7 +2315,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "します",
     "romaji": "",
-    "arti": "Melakukan"
+    "arti": "Melakukan",
+    "image": "assets/images_ai/tekisuto/199.webp"
   },
   {
     "id": "imj_6_20",
@@ -2164,7 +2326,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "しゃしん",
     "romaji": "",
-    "arti": "Foto"
+    "arti": "Foto",
+    "image": "assets/images_ai/tekisuto/200.webp"
   },
   {
     "id": "imj_6_21",
@@ -2174,7 +2337,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "シャツ",
     "romaji": "",
-    "arti": "Baju/Kemeja"
+    "arti": "Baju/Kemeja",
+    "image": "assets/images_ai/tekisuto/201.webp"
   },
   {
     "id": "imj_6_22",
@@ -2184,7 +2348,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "ジュース",
     "romaji": "",
-    "arti": "Juice"
+    "arti": "Juice",
+    "image": "assets/images_ai/tekisuto/202.webp"
   },
   {
     "id": "imj_6_23",
@@ -2194,7 +2359,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "しゅくだい",
     "romaji": "",
-    "arti": "Pekerjaan Rumah"
+    "arti": "Pekerjaan Rumah",
+    "image": "assets/images_ai/tekisuto/203.webp"
   },
   {
     "id": "imj_6_24",
@@ -2204,7 +2370,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "すいます",
     "romaji": "",
-    "arti": "Menghisap/Merokok"
+    "arti": "Menghisap/Merokok",
+    "image": "assets/images_ai/tekisuto/204.webp"
   },
   {
     "id": "imj_6_25",
@@ -2214,7 +2381,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "それから",
     "romaji": "",
-    "arti": "Selanjutnya/dan"
+    "arti": "Selanjutnya/dan",
+    "image": "assets/images_ai/tekisuto/205.webp"
   },
   {
     "id": "imj_6_26",
@@ -2224,7 +2392,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "食（た）べます",
     "romaji": "",
-    "arti": "Makan"
+    "arti": "Makan",
+    "image": "assets/images_ai/tekisuto/206.webp"
   },
   {
     "id": "imj_6_27",
@@ -2234,7 +2403,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "たまご",
     "romaji": "",
-    "arti": "Telor"
+    "arti": "Telor",
+    "image": "assets/images_ai/tekisuto/207.webp"
   },
   {
     "id": "imj_6_28",
@@ -2244,7 +2414,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "チョコレート",
     "romaji": "",
-    "arti": "Cokelat"
+    "arti": "Cokelat",
+    "image": "assets/images_ai/tekisuto/208.webp"
   },
   {
     "id": "imj_6_29",
@@ -2254,7 +2425,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "テニス",
     "romaji": "",
-    "arti": "Tenis Lapangan"
+    "arti": "Tenis Lapangan",
+    "image": "assets/images_ai/tekisuto/209.webp"
   },
   {
     "id": "imj_6_30",
@@ -2264,7 +2436,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "とります",
     "romaji": "",
-    "arti": "Mengambil"
+    "arti": "Mengambil",
+    "image": "assets/images_ai/tekisuto/210.webp"
   },
   {
     "id": "imj_6_31",
@@ -2274,7 +2447,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "にく",
     "romaji": "",
-    "arti": "Daging"
+    "arti": "Daging",
+    "image": "assets/images_ai/tekisuto/211.webp"
   },
   {
     "id": "imj_6_32",
@@ -2284,7 +2458,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "にわ",
     "romaji": "",
-    "arti": "Halaman"
+    "arti": "Halaman",
+    "image": "assets/images_ai/tekisuto/212.webp"
   },
   {
     "id": "imj_6_33",
@@ -2294,7 +2469,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "飲（の）みます",
     "romaji": "",
-    "arti": "Minum"
+    "arti": "Minum",
+    "image": "assets/images_ai/tekisuto/213.webp"
   },
   {
     "id": "imj_6_34",
@@ -2304,7 +2480,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "パーティー",
     "romaji": "",
-    "arti": "Pesta"
+    "arti": "Pesta",
+    "image": "assets/images_ai/tekisuto/214.webp"
   },
   {
     "id": "imj_6_35",
@@ -2314,7 +2491,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "バドミントン",
     "romaji": "",
-    "arti": "Bulu Tangkis"
+    "arti": "Bulu Tangkis",
+    "image": "assets/images_ai/tekisuto/215.webp"
   },
   {
     "id": "imj_6_36",
@@ -2324,7 +2502,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "ビール",
     "romaji": "",
-    "arti": "Bir"
+    "arti": "Bir",
+    "image": "assets/images_ai/tekisuto/216.webp"
   },
   {
     "id": "imj_6_37",
@@ -2334,7 +2513,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "見（み）ます",
     "romaji": "",
-    "arti": "Melihat"
+    "arti": "Melihat",
+    "image": "assets/images_ai/tekisuto/217.webp"
   },
   {
     "id": "imj_6_38",
@@ -2344,7 +2524,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "水（みず）",
     "romaji": "",
-    "arti": "Air"
+    "arti": "Air",
+    "image": "assets/images_ai/tekisuto/218.webp"
   },
   {
     "id": "imj_6_39",
@@ -2354,7 +2535,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "やさい",
     "romaji": "",
-    "arti": "Sayuran"
+    "arti": "Sayuran",
+    "image": "assets/images_ai/tekisuto/219.webp"
   },
   {
     "id": "imj_6_40",
@@ -2364,7 +2546,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "読（よ）みます",
     "romaji": "",
-    "arti": "Membaca"
+    "arti": "Membaca",
+    "image": "assets/images_ai/tekisuto/220.webp"
   },
   {
     "id": "imj_6_41",
@@ -2374,7 +2557,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "りょうり",
     "romaji": "",
-    "arti": "Masakan"
+    "arti": "Masakan",
+    "image": "assets/images_ai/tekisuto/221.webp"
   },
   {
     "id": "imj_6_42",
@@ -2384,7 +2568,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Makanan & Kegiatan",
     "jp": "ロビー",
     "romaji": "",
-    "arti": "Ruang Tunggu /Lobi"
+    "arti": "Ruang Tunggu /Lobi",
+    "image": "assets/images_ai/tekisuto/222.webp"
   },
   {
     "id": "imj_7_1",
@@ -2394,7 +2579,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "あげます",
     "romaji": "",
-    "arti": "Memberi"
+    "arti": "Memberi",
+    "image": "assets/images_ai/tekisuto/223.webp"
   },
   {
     "id": "imj_7_2",
@@ -2767,7 +2953,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "ぜんぶ",
     "romaji": "",
-    "arti": "Semua"
+    "arti": "Semua",
+    "image": "assets/images_ai/tekisuto/257.webp"
   },
   {
     "id": "imj_7_36",
@@ -2777,7 +2964,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "だいじょうぶ",
     "romaji": "",
-    "arti": "Tidak Apa-apa"
+    "arti": "Tidak Apa-apa",
+    "image": "assets/images_ai/tekisuto/258.webp"
   },
   {
     "id": "imj_7_37",
@@ -2787,7 +2975,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "たいへん",
     "romaji": "",
-    "arti": "Sangat/Berat"
+    "arti": "Sangat/Berat",
+    "image": "assets/images_ai/tekisuto/259.webp"
   },
   {
     "id": "imj_7_38",
@@ -2797,7 +2986,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "父（ちち）",
     "romaji": "",
-    "arti": "Ayah"
+    "arti": "Ayah",
+    "image": "assets/images_ai/tekisuto/260.webp"
   },
   {
     "id": "imj_7_39",
@@ -2807,7 +2997,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "手（て）",
     "romaji": "",
-    "arti": "Tangan"
+    "arti": "Tangan",
+    "image": "assets/images_ai/tekisuto/261.webp"
   },
   {
     "id": "imj_7_40",
@@ -2817,7 +3008,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "テープ",
     "romaji": "",
-    "arti": "Kaset(Pita Perekam)"
+    "arti": "Kaset(Pita Perekam)",
+    "image": "assets/images_ai/tekisuto/262.webp"
   },
   {
     "id": "imj_7_41",
@@ -2827,7 +3019,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "でも",
     "romaji": "",
-    "arti": "Tetapi"
+    "arti": "Tetapi",
+    "image": "assets/images_ai/tekisuto/263.webp"
   },
   {
     "id": "imj_7_42",
@@ -2837,7 +3030,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "どうしましたか",
     "romaji": "",
-    "arti": "Bagaimana"
+    "arti": "Bagaimana",
+    "image": "assets/images_ai/tekisuto/264.webp"
   },
   {
     "id": "imj_7_43",
@@ -2847,7 +3041,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "どうぞ",
     "romaji": "",
-    "arti": "Silahkan"
+    "arti": "Silahkan",
+    "image": "assets/images_ai/tekisuto/265.webp"
   },
   {
     "id": "imj_7_44",
@@ -2857,7 +3052,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "ドライバー",
     "romaji": "",
-    "arti": "Obeng"
+    "arti": "Obeng",
+    "image": "assets/images_ai/tekisuto/266.webp"
   },
   {
     "id": "imj_7_45",
@@ -2867,7 +3063,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "ナイフ",
     "romaji": "",
-    "arti": "Pisau"
+    "arti": "Pisau",
+    "image": "assets/images_ai/tekisuto/267.webp"
   },
   {
     "id": "imj_7_46",
@@ -2877,7 +3074,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "ならいます",
     "romaji": "",
-    "arti": "Belajar"
+    "arti": "Belajar",
+    "image": "assets/images_ai/tekisuto/268.webp"
   },
   {
     "id": "imj_7_47",
@@ -2887,7 +3085,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "ネクタイ",
     "romaji": "",
-    "arti": "Dasi"
+    "arti": "Dasi",
+    "image": "assets/images_ai/tekisuto/269.webp"
   },
   {
     "id": "imj_7_48",
@@ -2897,7 +3096,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "はし",
     "romaji": "",
-    "arti": "Sumpit"
+    "arti": "Sumpit",
+    "image": "assets/images_ai/tekisuto/270.webp"
   },
   {
     "id": "imj_7_49",
@@ -2907,7 +3107,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "花（はな）",
     "romaji": "",
-    "arti": "Bunga"
+    "arti": "Bunga",
+    "image": "assets/images_ai/tekisuto/271.webp"
   },
   {
     "id": "imj_7_50",
@@ -2917,7 +3118,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "母（はは）",
     "romaji": "",
-    "arti": "Ibu"
+    "arti": "Ibu",
+    "image": "assets/images_ai/tekisuto/272.webp"
   },
   {
     "id": "imj_7_51",
@@ -2927,7 +3129,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "フォーク",
     "romaji": "",
-    "arti": "Garpu"
+    "arti": "Garpu",
+    "image": "assets/images_ai/tekisuto/273.webp"
   },
   {
     "id": "imj_7_52",
@@ -2937,7 +3140,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "プレゼント",
     "romaji": "",
-    "arti": "Hadiah"
+    "arti": "Hadiah",
+    "image": "assets/images_ai/tekisuto/274.webp"
   },
   {
     "id": "imj_7_53",
@@ -2947,7 +3151,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "ペンチ",
     "romaji": "",
-    "arti": "Tang"
+    "arti": "Tang",
+    "image": "assets/images_ai/tekisuto/275.webp"
   },
   {
     "id": "imj_7_54",
@@ -2957,7 +3162,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "また",
     "romaji": "",
-    "arti": "Sampai Jumpa"
+    "arti": "Sampai Jumpa",
+    "image": "assets/images_ai/tekisuto/276.webp"
   },
   {
     "id": "imj_7_55",
@@ -2967,7 +3173,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "まだ",
     "romaji": "",
-    "arti": "Masih/Belum"
+    "arti": "Masih/Belum",
+    "image": "assets/images_ai/tekisuto/277.webp"
   },
   {
     "id": "imj_7_56",
@@ -2977,7 +3184,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "もう",
     "romaji": "",
-    "arti": "Sudah"
+    "arti": "Sudah",
+    "image": "assets/images_ai/tekisuto/278.webp"
   },
   {
     "id": "imj_7_57",
@@ -2987,7 +3195,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "もらいます",
     "romaji": "",
-    "arti": "Menerima"
+    "arti": "Menerima",
+    "image": "assets/images_ai/tekisuto/279.webp"
   },
   {
     "id": "imj_7_58",
@@ -2997,7 +3206,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "りんご",
     "romaji": "",
-    "arti": "Apel"
+    "arti": "Apel",
+    "image": "assets/images_ai/tekisuto/280.webp"
   },
   {
     "id": "imj_7_59",
@@ -3007,7 +3217,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Memberi, Menerima & Alat",
     "jp": "レポート",
     "romaji": "",
-    "arti": "Laporan"
+    "arti": "Laporan",
+    "image": "assets/images_ai/tekisuto/281.webp"
   },
   {
     "id": "imj_8_1",
@@ -3017,7 +3228,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "青（あお）い",
     "romaji": "",
-    "arti": "Biru"
+    "arti": "Biru",
+    "image": "assets/images_ai/tekisuto/282.webp"
   },
   {
     "id": "imj_8_2",
@@ -3027,7 +3239,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "赤（あか）い",
     "romaji": "",
-    "arti": "Merah"
+    "arti": "Merah",
+    "image": "assets/images_ai/tekisuto/283.webp"
   },
   {
     "id": "imj_8_3",
@@ -3037,7 +3250,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "新（あたら）しい",
     "romaji": "",
-    "arti": "Baru"
+    "arti": "Baru",
+    "image": "assets/images_ai/tekisuto/284.webp"
   },
   {
     "id": "imj_8_4",
@@ -3047,7 +3261,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "あつい",
     "romaji": "",
-    "arti": "Panas"
+    "arti": "Panas",
+    "image": "assets/images_ai/tekisuto/285.webp"
   },
   {
     "id": "imj_8_5",
@@ -3057,7 +3272,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "いい・よい",
     "romaji": "",
-    "arti": "Baik"
+    "arti": "Baik",
+    "image": "assets/images_ai/tekisuto/286.webp"
   },
   {
     "id": "imj_8_6",
@@ -3067,7 +3283,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "いそがしい",
     "romaji": "",
-    "arti": "Sibuk"
+    "arti": "Sibuk",
+    "image": "assets/images_ai/tekisuto/287.webp"
   },
   {
     "id": "imj_8_7",
@@ -3077,7 +3294,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "おいしい",
     "romaji": "",
-    "arti": "Enak"
+    "arti": "Enak",
+    "image": "assets/images_ai/tekisuto/288.webp"
   },
   {
     "id": "imj_8_8",
@@ -3087,7 +3305,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "多（おお）い",
     "romaji": "",
-    "arti": "Banyak"
+    "arti": "Banyak",
+    "image": "assets/images_ai/tekisuto/289.webp"
   },
   {
     "id": "imj_8_9",
@@ -3097,7 +3316,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "大（おお）きい",
     "romaji": "",
-    "arti": "Besar"
+    "arti": "Besar",
+    "image": "assets/images_ai/tekisuto/290.webp"
   },
   {
     "id": "imj_8_10",
@@ -3107,7 +3327,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "おてら",
     "romaji": "",
-    "arti": "Kuil"
+    "arti": "Kuil",
+    "image": "assets/images_ai/tekisuto/291.webp"
   },
   {
     "id": "imj_8_11",
@@ -3117,7 +3338,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "かさ",
     "romaji": "",
-    "arti": "Payung"
+    "arti": "Payung",
+    "image": "assets/images_ai/tekisuto/292.webp"
   },
   {
     "id": "imj_8_12",
@@ -3127,7 +3349,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "かべ",
     "romaji": "",
-    "arti": "Dinding"
+    "arti": "Dinding",
+    "image": "assets/images_ai/tekisuto/293.webp"
   },
   {
     "id": "imj_8_13",
@@ -3137,7 +3360,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "かわいい",
     "romaji": "",
-    "arti": "Cantik/lucu"
+    "arti": "Cantik/lucu",
+    "image": "assets/images_ai/tekisuto/294.webp"
   },
   {
     "id": "imj_8_14",
@@ -3147,7 +3371,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "気（き）もちがいい",
     "romaji": "",
-    "arti": "Perasaannya Baik"
+    "arti": "Perasaannya Baik",
+    "image": "assets/images_ai/tekisuto/295.webp"
   },
   {
     "id": "imj_8_15",
@@ -3157,7 +3382,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "きびしい",
     "romaji": "",
-    "arti": "Keras(Peraturan,Pekerjaan)"
+    "arti": "Keras(Peraturan,Pekerjaan)",
+    "image": "assets/images_ai/tekisuto/296.webp"
   },
   {
     "id": "imj_8_16",
@@ -3167,7 +3393,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "きれい",
     "romaji": "",
-    "arti": "Cantik,Bersih"
+    "arti": "Cantik,Bersih",
+    "image": "assets/images_ai/tekisuto/297.webp"
   },
   {
     "id": "imj_8_17",
@@ -3177,7 +3404,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "空気（くうき）",
     "romaji": "",
-    "arti": "Udara"
+    "arti": "Udara",
+    "image": "assets/images_ai/tekisuto/298.webp"
   },
   {
     "id": "imj_8_18",
@@ -3187,7 +3415,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "黒（くろ）い",
     "romaji": "",
-    "arti": "Hitam"
+    "arti": "Hitam",
+    "image": "assets/images_ai/tekisuto/299.webp"
   },
   {
     "id": "imj_8_19",
@@ -3197,7 +3426,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "けんせつ",
     "romaji": "",
-    "arti": "Bangunan"
+    "arti": "Bangunan",
+    "image": "assets/images_ai/tekisuto/300.webp"
   },
   {
     "id": "imj_8_20",
@@ -3207,7 +3437,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "さびしい",
     "romaji": "",
-    "arti": "Sepi"
+    "arti": "Sepi",
+    "image": "assets/images_ai/tekisuto/301.webp"
   },
   {
     "id": "imj_8_21",
@@ -3217,7 +3448,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "さむい",
     "romaji": "",
-    "arti": "Dingin"
+    "arti": "Dingin",
+    "image": "assets/images_ai/tekisuto/302.webp"
   },
   {
     "id": "imj_8_22",
@@ -3227,7 +3459,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "しずか",
     "romaji": "",
-    "arti": "Sunyi"
+    "arti": "Sunyi",
+    "image": "assets/images_ai/tekisuto/303.webp"
   },
   {
     "id": "imj_8_23",
@@ -3237,7 +3470,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "じゅうたい",
     "romaji": "",
-    "arti": "Macet"
+    "arti": "Macet",
+    "image": "assets/images_ai/tekisuto/304.webp"
   },
   {
     "id": "imj_8_24",
@@ -3247,7 +3481,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "白（しろ）い",
     "romaji": "",
-    "arti": "Putih"
+    "arti": "Putih",
+    "image": "assets/images_ai/tekisuto/305.webp"
   },
   {
     "id": "imj_8_25",
@@ -3257,7 +3492,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "しんせつ",
     "romaji": "",
-    "arti": "Ramah/Baik Hati"
+    "arti": "Ramah/Baik Hati",
+    "image": "assets/images_ai/tekisuto/306.webp"
   },
   {
     "id": "imj_8_26",
@@ -3267,7 +3503,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "すずしい",
     "romaji": "",
-    "arti": "Sejuk"
+    "arti": "Sejuk",
+    "image": "assets/images_ai/tekisuto/307.webp"
   },
   {
     "id": "imj_8_27",
@@ -3277,7 +3514,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "せ",
     "romaji": "",
-    "arti": "Badan"
+    "arti": "Badan",
+    "image": "assets/images_ai/tekisuto/308.webp"
   },
   {
     "id": "imj_8_28",
@@ -3287,7 +3525,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "生（せい）かつ",
     "romaji": "",
-    "arti": "Kehidupan"
+    "arti": "Kehidupan",
+    "image": "assets/images_ai/tekisuto/309.webp"
   },
   {
     "id": "imj_8_29",
@@ -3297,7 +3536,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "食（た）べもの",
     "romaji": "",
-    "arti": "Makanan"
+    "arti": "Makanan",
+    "image": "assets/images_ai/tekisuto/310.webp"
   },
   {
     "id": "imj_8_30",
@@ -3307,7 +3547,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "高（たか）い",
     "romaji": "",
-    "arti": "Mahal"
+    "arti": "Mahal",
+    "image": "assets/images_ai/tekisuto/311.webp"
   },
   {
     "id": "imj_8_31",
@@ -3317,7 +3558,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "たのしい",
     "romaji": "",
-    "arti": "Senang"
+    "arti": "Senang",
+    "image": "assets/images_ai/tekisuto/312.webp"
   },
   {
     "id": "imj_8_32",
@@ -3327,7 +3569,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "小（ちい）さい",
     "romaji": "",
-    "arti": "Kecil"
+    "arti": "Kecil",
+    "image": "assets/images_ai/tekisuto/313.webp"
   },
   {
     "id": "imj_8_33",
@@ -3337,7 +3580,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "つめたい",
     "romaji": "",
-    "arti": "Dingin(Minuman)"
+    "arti": "Dingin(Minuman)",
+    "image": "assets/images_ai/tekisuto/314.webp"
   },
   {
     "id": "imj_8_34",
@@ -3347,7 +3591,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "つゆ",
     "romaji": "",
-    "arti": "Musim Hujan"
+    "arti": "Musim Hujan",
+    "image": "assets/images_ai/tekisuto/315.webp"
   },
   {
     "id": "imj_8_35",
@@ -3357,7 +3602,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "どう",
     "romaji": "",
-    "arti": "Bagaimana"
+    "arti": "Bagaimana",
+    "image": "assets/images_ai/tekisuto/316.webp"
   },
   {
     "id": "imj_8_36",
@@ -3367,7 +3613,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "時々（ときどき）",
     "romaji": "",
-    "arti": "Kadang-kadang"
+    "arti": "Kadang-kadang",
+    "image": "assets/images_ai/tekisuto/317.webp"
   },
   {
     "id": "imj_8_37",
@@ -3377,7 +3624,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "ところ",
     "romaji": "",
-    "arti": "Tempat"
+    "arti": "Tempat",
+    "image": "assets/images_ai/tekisuto/318.webp"
   },
   {
     "id": "imj_8_38",
@@ -3387,7 +3635,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "とても",
     "romaji": "",
-    "arti": "Sangat"
+    "arti": "Sangat",
+    "image": "assets/images_ai/tekisuto/319.webp"
   },
   {
     "id": "imj_8_39",
@@ -3397,7 +3646,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "どんな",
     "romaji": "",
-    "arti": "Bagaimana"
+    "arti": "Bagaimana",
+    "image": "assets/images_ai/tekisuto/320.webp"
   },
   {
     "id": "imj_8_40",
@@ -3407,7 +3657,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "にぎやか",
     "romaji": "",
-    "arti": "Ramai"
+    "arti": "Ramai",
+    "image": "assets/images_ai/tekisuto/321.webp"
   },
   {
     "id": "imj_8_41",
@@ -3417,7 +3668,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "ぬります",
     "romaji": "",
-    "arti": "Mengecat"
+    "arti": "Mengecat",
+    "image": "assets/images_ai/tekisuto/322.webp"
   },
   {
     "id": "imj_8_42",
@@ -3427,7 +3679,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "ハンサム",
     "romaji": "",
-    "arti": "Tampan/Ganteng"
+    "arti": "Tampan/Ganteng",
+    "image": "assets/images_ai/tekisuto/323.webp"
   },
   {
     "id": "imj_8_43",
@@ -3437,7 +3690,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "ひま",
     "romaji": "",
-    "arti": "Senggang"
+    "arti": "Senggang",
+    "image": "assets/images_ai/tekisuto/324.webp"
   },
   {
     "id": "imj_8_44",
@@ -3447,7 +3701,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "ふゆ",
     "romaji": "",
-    "arti": "Musim dingin"
+    "arti": "Musim dingin",
+    "image": "assets/images_ai/tekisuto/325.webp"
   },
   {
     "id": "imj_8_45",
@@ -3457,7 +3712,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "古（ふる）い",
     "romaji": "",
-    "arti": "Lama/Usang"
+    "arti": "Lama/Usang",
+    "image": "assets/images_ai/tekisuto/326.webp"
   },
   {
     "id": "imj_8_46",
@@ -3467,7 +3723,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "ふるさと",
     "romaji": "",
-    "arti": "Kampung Halaman"
+    "arti": "Kampung Halaman",
+    "image": "assets/images_ai/tekisuto/327.webp"
   },
   {
     "id": "imj_8_47",
@@ -3477,7 +3734,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "ペンキ",
     "romaji": "",
-    "arti": "Cat"
+    "arti": "Cat",
+    "image": "assets/images_ai/tekisuto/328.webp"
   },
   {
     "id": "imj_8_48",
@@ -3487,7 +3745,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "ホームシック",
     "romaji": "",
-    "arti": "Rindu Kampung Halaman"
+    "arti": "Rindu Kampung Halaman",
+    "image": "assets/images_ai/tekisuto/329.webp"
   },
   {
     "id": "imj_8_49",
@@ -3497,7 +3756,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "町（まち）",
     "romaji": "",
-    "arti": "Kota"
+    "arti": "Kota",
+    "image": "assets/images_ai/tekisuto/330.webp"
   },
   {
     "id": "imj_8_50",
@@ -3507,7 +3767,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "みどり",
     "romaji": "",
-    "arti": "Hijau"
+    "arti": "Hijau",
+    "image": "assets/images_ai/tekisuto/331.webp"
   },
   {
     "id": "imj_8_51",
@@ -3517,7 +3778,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "むずかしい",
     "romaji": "",
-    "arti": "Sulit,Sukar"
+    "arti": "Sulit,Sukar",
+    "image": "assets/images_ai/tekisuto/332.webp"
   },
   {
     "id": "imj_8_52",
@@ -3527,7 +3789,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "やさしい",
     "romaji": "",
-    "arti": "Mudah"
+    "arti": "Mudah",
+    "image": "assets/images_ai/tekisuto/333.webp"
   },
   {
     "id": "imj_8_53",
@@ -3537,7 +3800,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "安（やす）い",
     "romaji": "",
-    "arti": "Murah"
+    "arti": "Murah",
+    "image": "assets/images_ai/tekisuto/334.webp"
   },
   {
     "id": "imj_8_54",
@@ -3547,7 +3811,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "山（やま）",
     "romaji": "",
-    "arti": "Gunung"
+    "arti": "Gunung",
+    "image": "assets/images_ai/tekisuto/335.webp"
   },
   {
     "id": "imj_8_55",
@@ -3557,7 +3822,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "有名（ゆうめい）",
     "romaji": "",
-    "arti": "Terkenal"
+    "arti": "Terkenal",
+    "image": "assets/images_ai/tekisuto/336.webp"
   },
   {
     "id": "imj_8_56",
@@ -3567,7 +3833,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kata Sifat & Keadaan",
     "jp": "わるい",
     "romaji": "",
-    "arti": "Jelek"
+    "arti": "Jelek",
+    "image": "assets/images_ai/tekisuto/337.webp"
   },
   {
     "id": "imj_9_1",
@@ -3577,7 +3844,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "あし",
     "romaji": "",
-    "arti": "Kaki"
+    "arti": "Kaki",
+    "image": "assets/images_ai/tekisuto/338.webp"
   },
   {
     "id": "imj_9_2",
@@ -3587,7 +3855,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "アニメ",
     "romaji": "",
-    "arti": "Kartun (anime)"
+    "arti": "Kartun (anime)",
+    "image": "assets/images_ai/tekisuto/339.webp"
   },
   {
     "id": "imj_9_3",
@@ -3597,7 +3866,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "あまい",
     "romaji": "",
-    "arti": "Manis"
+    "arti": "Manis",
+    "image": "assets/images_ai/tekisuto/340.webp"
   },
   {
     "id": "imj_9_4",
@@ -3607,7 +3877,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "あまり",
     "romaji": "",
-    "arti": "Tidak Terlalu"
+    "arti": "Tidak Terlalu",
+    "image": "assets/images_ai/tekisuto/341.webp"
   },
   {
     "id": "imj_9_5",
@@ -3617,7 +3888,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "あります",
     "romaji": "",
-    "arti": "Ada(Benda Mati)"
+    "arti": "Ada(Benda Mati)",
+    "image": "assets/images_ai/tekisuto/342.webp"
   },
   {
     "id": "imj_9_6",
@@ -3627,7 +3899,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "いちご",
     "romaji": "",
-    "arti": "Strawberry"
+    "arti": "Strawberry",
+    "image": "assets/images_ai/tekisuto/343.webp"
   },
   {
     "id": "imj_9_7",
@@ -3637,7 +3910,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "うた",
     "romaji": "",
-    "arti": "Lagu"
+    "arti": "Lagu",
+    "image": "assets/images_ai/tekisuto/344.webp"
   },
   {
     "id": "imj_9_8",
@@ -3647,7 +3921,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "からい",
     "romaji": "",
-    "arti": "Pedas"
+    "arti": "Pedas",
+    "image": "assets/images_ai/tekisuto/345.webp"
   },
   {
     "id": "imj_9_9",
@@ -3657,7 +3932,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "カラオケ",
     "romaji": "",
-    "arti": "karaoke"
+    "arti": "karaoke",
+    "image": "assets/images_ai/tekisuto/346.webp"
   },
   {
     "id": "imj_9_10",
@@ -3667,7 +3943,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "きらい",
     "romaji": "",
-    "arti": "Benci(Tidak suka)"
+    "arti": "Benci(Tidak suka)",
+    "image": "assets/images_ai/tekisuto/347.webp"
   },
   {
     "id": "imj_9_11",
@@ -3677,7 +3954,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "くすり",
     "romaji": "",
-    "arti": "Obat"
+    "arti": "Obat",
+    "image": "assets/images_ai/tekisuto/348.webp"
   },
   {
     "id": "imj_9_12",
@@ -3687,7 +3965,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "けが",
     "romaji": "",
-    "arti": "Luka"
+    "arti": "Luka",
+    "image": "assets/images_ai/tekisuto/349.webp"
   },
   {
     "id": "imj_9_13",
@@ -3697,7 +3976,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "こうみんかん",
     "romaji": "",
-    "arti": "Balai Kota"
+    "arti": "Balai Kota",
+    "image": "assets/images_ai/tekisuto/350.webp"
   },
   {
     "id": "imj_9_14",
@@ -3707,7 +3987,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "サンダル",
     "romaji": "",
-    "arti": "Sandal"
+    "arti": "Sandal",
+    "image": "assets/images_ai/tekisuto/351.webp"
   },
   {
     "id": "imj_9_15",
@@ -3717,7 +3998,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "じ",
     "romaji": "",
-    "arti": "Huruf"
+    "arti": "Huruf",
+    "image": "assets/images_ai/tekisuto/352.webp"
   },
   {
     "id": "imj_9_16",
@@ -3727,7 +4009,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "じょうず",
     "romaji": "",
-    "arti": "Pintar/Pandai"
+    "arti": "Pintar/Pandai",
+    "image": "assets/images_ai/tekisuto/353.webp"
   },
   {
     "id": "imj_9_17",
@@ -3737,7 +4020,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "水（すい）えい",
     "romaji": "",
-    "arti": "Renang"
+    "arti": "Renang",
+    "image": "assets/images_ai/tekisuto/354.webp"
   },
   {
     "id": "imj_9_18",
@@ -3747,7 +4031,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "少（すこ）し",
     "romaji": "",
-    "arti": "Sedikit"
+    "arti": "Sedikit",
+    "image": "assets/images_ai/tekisuto/355.webp"
   },
   {
     "id": "imj_9_19",
@@ -3757,7 +4042,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "スポーツ",
     "romaji": "",
-    "arti": "Olah Raga"
+    "arti": "Olah Raga",
+    "image": "assets/images_ai/tekisuto/356.webp"
   },
   {
     "id": "imj_9_20",
@@ -3767,7 +4053,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "ぜんぜん",
     "romaji": "",
-    "arti": "Sama sekali"
+    "arti": "Sama sekali",
+    "image": "assets/images_ai/tekisuto/357.webp"
   },
   {
     "id": "imj_9_21",
@@ -3777,7 +4064,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "だいたい",
     "romaji": "",
-    "arti": "Kira-kira"
+    "arti": "Kira-kira",
+    "image": "assets/images_ai/tekisuto/358.webp"
   },
   {
     "id": "imj_9_22",
@@ -3787,7 +4075,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "たくさん",
     "romaji": "",
-    "arti": "Banyak"
+    "arti": "Banyak",
+    "image": "assets/images_ai/tekisuto/359.webp"
   },
   {
     "id": "imj_9_23",
@@ -3797,7 +4086,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "つかいます",
     "romaji": "",
-    "arti": "Memakai,Menggunakan"
+    "arti": "Memakai,Menggunakan",
+    "image": "assets/images_ai/tekisuto/360.webp"
   },
   {
     "id": "imj_9_24",
@@ -3807,7 +4097,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "とうがらし",
     "romaji": "",
-    "arti": "Cabai"
+    "arti": "Cabai",
+    "image": "assets/images_ai/tekisuto/361.webp"
   },
   {
     "id": "imj_9_25",
@@ -3817,7 +4108,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "どうして",
     "romaji": "",
-    "arti": "Kenapa"
+    "arti": "Kenapa",
+    "image": "assets/images_ai/tekisuto/362.webp"
   },
   {
     "id": "imj_9_26",
@@ -3827,7 +4119,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "ドリアン",
     "romaji": "",
-    "arti": "Durian"
+    "arti": "Durian",
+    "image": "assets/images_ai/tekisuto/363.webp"
   },
   {
     "id": "imj_9_27",
@@ -3837,7 +4130,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "とりにく",
     "romaji": "",
-    "arti": "Daging Ayam"
+    "arti": "Daging Ayam",
+    "image": "assets/images_ai/tekisuto/364.webp"
   },
   {
     "id": "imj_9_28",
@@ -3847,7 +4141,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "ねつ",
     "romaji": "",
-    "arti": "Demam"
+    "arti": "Demam",
+    "image": "assets/images_ai/tekisuto/365.webp"
   },
   {
     "id": "imj_9_29",
@@ -3857,7 +4152,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "飲（の）みもの",
     "romaji": "",
-    "arti": "Minuman"
+    "arti": "Minuman",
+    "image": "assets/images_ai/tekisuto/366.webp"
   },
   {
     "id": "imj_9_30",
@@ -3867,7 +4163,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "は",
     "romaji": "",
-    "arti": "Gigi"
+    "arti": "Gigi",
+    "image": "assets/images_ai/tekisuto/367.webp"
   },
   {
     "id": "imj_9_31",
@@ -3877,7 +4174,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "はきけ",
     "romaji": "",
-    "arti": "Mual"
+    "arti": "Mual",
+    "image": "assets/images_ai/tekisuto/368.webp"
   },
   {
     "id": "imj_9_32",
@@ -3887,7 +4185,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "バレーボール",
     "romaji": "",
-    "arti": "Bola Volley"
+    "arti": "Bola Volley",
+    "image": "assets/images_ai/tekisuto/369.webp"
   },
   {
     "id": "imj_9_33",
@@ -3897,7 +4196,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "ピアノ",
     "romaji": "",
-    "arti": "Piano"
+    "arti": "Piano",
+    "image": "assets/images_ai/tekisuto/370.webp"
   },
   {
     "id": "imj_9_34",
@@ -3907,7 +4207,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "ぶたにく",
     "romaji": "",
-    "arti": "Daging Babi"
+    "arti": "Daging Babi",
+    "image": "assets/images_ai/tekisuto/371.webp"
   },
   {
     "id": "imj_9_35",
@@ -3917,7 +4218,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "へた",
     "romaji": "",
-    "arti": "Bodoh"
+    "arti": "Bodoh",
+    "image": "assets/images_ai/tekisuto/372.webp"
   },
   {
     "id": "imj_9_36",
@@ -3927,7 +4229,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "ホラー",
     "romaji": "",
-    "arti": "Horor"
+    "arti": "Horor",
+    "image": "assets/images_ai/tekisuto/373.webp"
   },
   {
     "id": "imj_9_37",
@@ -3937,7 +4240,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "店（みせ）",
     "romaji": "",
-    "arti": "Toko"
+    "arti": "Toko",
+    "image": "assets/images_ai/tekisuto/374.webp"
   },
   {
     "id": "imj_9_38",
@@ -3947,7 +4251,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "メロン",
     "romaji": "",
-    "arti": "Melon"
+    "arti": "Melon",
+    "image": "assets/images_ai/tekisuto/375.webp"
   },
   {
     "id": "imj_9_39",
@@ -3957,7 +4262,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "もの",
     "romaji": "",
-    "arti": "Barang"
+    "arti": "Barang",
+    "image": "assets/images_ai/tekisuto/376.webp"
   },
   {
     "id": "imj_9_40",
@@ -3967,7 +4273,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "よく",
     "romaji": "",
-    "arti": "Sering"
+    "arti": "Sering",
+    "image": "assets/images_ai/tekisuto/377.webp"
   },
   {
     "id": "imj_9_41",
@@ -3977,7 +4284,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "ローマじ",
     "romaji": "",
-    "arti": "Romaji"
+    "arti": "Romaji",
+    "image": "assets/images_ai/tekisuto/378.webp"
   },
   {
     "id": "imj_9_42",
@@ -3987,7 +4295,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Kesukaan, Kemampuan & Kesehatan",
     "jp": "ロック",
     "romaji": "",
-    "arti": "Rocker"
+    "arti": "Rocker",
+    "image": "assets/images_ai/tekisuto/379.webp"
   },
   {
     "id": "imj_10_1",
@@ -3997,7 +4306,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "あいだ",
     "romaji": "",
-    "arti": "Diantara"
+    "arti": "Diantara",
+    "image": "assets/images_ai/tekisuto/380.webp"
   },
   {
     "id": "imj_10_2",
@@ -4007,7 +4317,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "安全帯（あんぜんたい）",
     "romaji": "",
-    "arti": "Sabuk Pengaman"
+    "arti": "Sabuk Pengaman",
+    "image": "assets/images_ai/tekisuto/381.webp"
   },
   {
     "id": "imj_10_3",
@@ -4017,7 +4328,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "いた",
     "romaji": "",
-    "arti": "Papan"
+    "arti": "Papan",
+    "image": "assets/images_ai/tekisuto/382.webp"
   },
   {
     "id": "imj_10_4",
@@ -4027,7 +4339,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "います",
     "romaji": "",
-    "arti": "Ada(Benda Hidup)"
+    "arti": "Ada(Benda Hidup)",
+    "image": "assets/images_ai/tekisuto/383.webp"
   },
   {
     "id": "imj_10_5",
@@ -4037,7 +4350,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "上（うえ）",
     "romaji": "",
-    "arti": "Atas"
+    "arti": "Atas",
+    "image": "assets/images_ai/tekisuto/384.webp"
   },
   {
     "id": "imj_10_6",
@@ -4047,7 +4361,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "うけいれきぎょう",
     "romaji": "",
-    "arti": "Perusahaan Penerima"
+    "arti": "Perusahaan Penerima",
+    "image": "assets/images_ai/tekisuto/385.webp"
   },
   {
     "id": "imj_10_7",
@@ -4057,7 +4372,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "後（うし）ろ",
     "romaji": "",
-    "arti": "Belakang"
+    "arti": "Belakang",
+    "image": "assets/images_ai/tekisuto/386.webp"
   },
   {
     "id": "imj_10_8",
@@ -4067,7 +4383,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "外国人（がいこくじん）",
     "romaji": "",
-    "arti": "Orang Asing"
+    "arti": "Orang Asing",
+    "image": "assets/images_ai/tekisuto/387.webp"
   },
   {
     "id": "imj_10_9",
@@ -4077,7 +4394,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "くやくしょ",
     "romaji": "",
-    "arti": "Kantor Konsulat"
+    "arti": "Kantor Konsulat",
+    "image": "assets/images_ai/tekisuto/388.webp"
   },
   {
     "id": "imj_10_10",
@@ -4087,7 +4405,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "こうぐばこ",
     "romaji": "",
-    "arti": "Kotak Alat"
+    "arti": "Kotak Alat",
+    "image": "assets/images_ai/tekisuto/389.webp"
   },
   {
     "id": "imj_10_11",
@@ -4097,7 +4416,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "コピーき",
     "romaji": "",
-    "arti": "Mesin Foto Copy"
+    "arti": "Mesin Foto Copy",
+    "image": "assets/images_ai/tekisuto/390.webp"
   },
   {
     "id": "imj_10_12",
@@ -4107,7 +4427,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "こみます",
     "romaji": "",
-    "arti": "Meremas"
+    "arti": "Meremas",
+    "image": "assets/images_ai/tekisuto/391.webp"
   },
   {
     "id": "imj_10_13",
@@ -4117,7 +4438,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "こわれます",
     "romaji": "",
-    "arti": "Rusak"
+    "arti": "Rusak",
+    "image": "assets/images_ai/tekisuto/392.webp"
   },
   {
     "id": "imj_10_14",
@@ -4127,7 +4449,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "コンビニ",
     "romaji": "",
-    "arti": "Toko Serba Ada"
+    "arti": "Toko Serba Ada",
+    "image": "assets/images_ai/tekisuto/393.webp"
   },
   {
     "id": "imj_10_15",
@@ -4137,7 +4460,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "下",
     "romaji": "",
-    "arti": "Bawah"
+    "arti": "Bawah",
+    "image": "assets/images_ai/tekisuto/394.webp"
   },
   {
     "id": "imj_10_16",
@@ -4147,7 +4471,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "じゅうぎょういん",
     "romaji": "",
-    "arti": "Pekerja"
+    "arti": "Pekerja",
+    "image": "assets/images_ai/tekisuto/395.webp"
   },
   {
     "id": "imj_10_17",
@@ -4157,7 +4482,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "しゅうまつ",
     "romaji": "",
-    "arti": "Akhir Minggu"
+    "arti": "Akhir Minggu",
+    "image": "assets/images_ai/tekisuto/396.webp"
   },
   {
     "id": "imj_10_18",
@@ -4167,7 +4493,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "じょうぎ",
     "romaji": "",
-    "arti": "Penggaris"
+    "arti": "Penggaris",
+    "image": "assets/images_ai/tekisuto/397.webp"
   },
   {
     "id": "imj_10_19",
@@ -4177,7 +4504,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "ショッピングセンター",
     "romaji": "",
-    "arti": "Pusat Pembelanjaan"
+    "arti": "Pusat Pembelanjaan",
+    "image": "assets/images_ai/tekisuto/398.webp"
   },
   {
     "id": "imj_10_20",
@@ -4187,7 +4515,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "外（そと）",
     "romaji": "",
-    "arti": "Luar"
+    "arti": "Luar",
+    "image": "assets/images_ai/tekisuto/399.webp"
   },
   {
     "id": "imj_10_21",
@@ -4197,7 +4526,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "たな",
     "romaji": "",
-    "arti": "Lemari"
+    "arti": "Lemari",
+    "image": "assets/images_ai/tekisuto/400.webp"
   },
   {
     "id": "imj_10_22",
@@ -4207,7 +4537,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "ちか",
     "romaji": "",
-    "arti": "Bawah Tanah"
+    "arti": "Bawah Tanah",
+    "image": "assets/images_ai/tekisuto/401.webp"
   },
   {
     "id": "imj_10_23",
@@ -4217,7 +4548,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "ちゅう車（しゃ）じょう",
     "romaji": "",
-    "arti": "Tempat Parkir Mobil"
+    "arti": "Tempat Parkir Mobil",
+    "image": "assets/images_ai/tekisuto/402.webp"
   },
   {
     "id": "imj_10_24",
@@ -4227,7 +4559,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "遠（とお）い",
     "romaji": "",
-    "arti": "Jauh"
+    "arti": "Jauh",
+    "image": "assets/images_ai/tekisuto/403.webp"
   },
   {
     "id": "imj_10_25",
@@ -4237,7 +4570,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "となり",
     "romaji": "",
-    "arti": "Samping"
+    "arti": "Samping",
+    "image": "assets/images_ai/tekisuto/404.webp"
   },
   {
     "id": "imj_10_26",
@@ -4247,7 +4581,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "中（なか）",
     "romaji": "",
-    "arti": "Dalam"
+    "arti": "Dalam",
+    "image": "assets/images_ai/tekisuto/405.webp"
   },
   {
     "id": "imj_10_27",
@@ -4257,7 +4592,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "ねこ",
     "romaji": "",
-    "arti": "Kucing"
+    "arti": "Kucing",
+    "image": "assets/images_ai/tekisuto/406.webp"
   },
   {
     "id": "imj_10_28",
@@ -4267,7 +4603,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "はこ",
     "romaji": "",
-    "arti": "Kotak"
+    "arti": "Kotak",
+    "image": "assets/images_ai/tekisuto/407.webp"
   },
   {
     "id": "imj_10_29",
@@ -4277,7 +4614,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "左（ひだり）",
     "romaji": "",
-    "arti": "Kiri"
+    "arti": "Kiri",
+    "image": "assets/images_ai/tekisuto/408.webp"
   },
   {
     "id": "imj_10_30",
@@ -4287,7 +4625,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "プラスドライバー",
     "romaji": "",
-    "arti": "Obeng(+)"
+    "arti": "Obeng(+)",
+    "image": "assets/images_ai/tekisuto/409.webp"
   },
   {
     "id": "imj_10_31",
@@ -4297,7 +4636,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "マイナスドライバー",
     "romaji": "",
-    "arti": "Obeng(-)"
+    "arti": "Obeng(-)",
+    "image": "assets/images_ai/tekisuto/410.webp"
   },
   {
     "id": "imj_10_32",
@@ -4307,7 +4647,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "前（まえ）",
     "romaji": "",
-    "arti": "Depan"
+    "arti": "Depan",
+    "image": "assets/images_ai/tekisuto/411.webp"
   },
   {
     "id": "imj_10_33",
@@ -4317,7 +4658,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "まど",
     "romaji": "",
-    "arti": "Jendela"
+    "arti": "Jendela",
+    "image": "assets/images_ai/tekisuto/412.webp"
   },
   {
     "id": "imj_10_34",
@@ -4327,7 +4669,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "右（みぎ）",
     "romaji": "",
-    "arti": "Kanan"
+    "arti": "Kanan",
+    "image": "assets/images_ai/tekisuto/413.webp"
   },
   {
     "id": "imj_10_35",
@@ -4337,7 +4680,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "よこ",
     "romaji": "",
-    "arti": "Samping/Sebelah"
+    "arti": "Samping/Sebelah",
+    "image": "assets/images_ai/tekisuto/414.webp"
   },
   {
     "id": "imj_10_36",
@@ -4347,7 +4691,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Posisi, Benda & Bengkel",
     "jp": "れいぞうこ",
     "romaji": "",
-    "arti": "Kulkas"
+    "arti": "Kulkas",
+    "image": "assets/images_ai/tekisuto/415.webp"
   },
   {
     "id": "imj_11_1",
@@ -4357,7 +4702,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "いくつ",
     "romaji": "",
-    "arti": "Berapa"
+    "arti": "Berapa",
+    "image": "assets/images_ai/tekisuto/416.webp"
   },
   {
     "id": "imj_11_2",
@@ -4367,7 +4713,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "いつも",
     "romaji": "",
-    "arti": "Selalu"
+    "arti": "Selalu",
+    "image": "assets/images_ai/tekisuto/417.webp"
   },
   {
     "id": "imj_11_3",
@@ -4377,7 +4724,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "いぬ",
     "romaji": "",
-    "arti": "Anjing"
+    "arti": "Anjing",
+    "image": "assets/images_ai/tekisuto/418.webp"
   },
   {
     "id": "imj_11_4",
@@ -4387,7 +4735,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "おくります",
     "romaji": "",
-    "arti": "Mengirim"
+    "arti": "Mengirim",
+    "image": "assets/images_ai/tekisuto/419.webp"
   },
   {
     "id": "imj_11_5",
@@ -4397,7 +4746,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "おねえさん",
     "romaji": "",
-    "arti": "Kakak Perempuan(Orang Lain)"
+    "arti": "Kakak Perempuan(Orang Lain)",
+    "image": "assets/images_ai/tekisuto/420.webp"
   },
   {
     "id": "imj_11_6",
@@ -4407,7 +4757,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "きゅうけいします",
     "romaji": "",
-    "arti": "Istirahat"
+    "arti": "Istirahat",
+    "image": "assets/images_ai/tekisuto/421.webp"
   },
   {
     "id": "imj_11_7",
@@ -4417,7 +4768,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "きょうだい",
     "romaji": "",
-    "arti": "Saudara"
+    "arti": "Saudara",
+    "image": "assets/images_ai/tekisuto/422.webp"
   },
   {
     "id": "imj_11_8",
@@ -4427,7 +4779,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "くつ下（した）",
     "romaji": "",
-    "arti": "Kaos Kaki"
+    "arti": "Kaos Kaki",
+    "image": "assets/images_ai/tekisuto/423.webp"
   },
   {
     "id": "imj_11_9",
@@ -4437,7 +4790,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "けんがくします",
     "romaji": "",
-    "arti": "Meninjau"
+    "arti": "Meninjau",
+    "image": "assets/images_ai/tekisuto/424.webp"
   },
   {
     "id": "imj_11_10",
@@ -4447,7 +4801,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "国（こく）さい電話（でんわ）",
     "romaji": "",
-    "arti": "Telephone Luar Negeri"
+    "arti": "Telephone Luar Negeri",
+    "image": "assets/images_ai/tekisuto/425.webp"
   },
   {
     "id": "imj_11_11",
@@ -4457,7 +4812,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "コンサート",
     "romaji": "",
-    "arti": "Konser"
+    "arti": "Konser",
+    "image": "assets/images_ai/tekisuto/426.webp"
   },
   {
     "id": "imj_11_12",
@@ -4467,7 +4823,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "じしゅうします",
     "romaji": "",
-    "arti": "Praktek"
+    "arti": "Praktek",
+    "image": "assets/images_ai/tekisuto/427.webp"
   },
   {
     "id": "imj_11_13",
@@ -4477,7 +4834,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "じっしゅう生（せい）",
     "romaji": "",
-    "arti": "Peseria Praktek"
+    "arti": "Peseria Praktek",
+    "image": "assets/images_ai/tekisuto/428.webp"
   },
   {
     "id": "imj_11_14",
@@ -4487,7 +4845,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "食（しょく）じします",
     "romaji": "",
-    "arti": "Makan Bersama"
+    "arti": "Makan Bersama",
+    "image": "assets/images_ai/tekisuto/429.webp"
   },
   {
     "id": "imj_11_15",
@@ -4497,7 +4856,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "だから",
     "romaji": "",
-    "arti": "Karena,Oleh Karena Itu"
+    "arti": "Karena,Oleh Karena Itu",
+    "image": "assets/images_ai/tekisuto/430.webp"
   },
   {
     "id": "imj_11_16",
@@ -4507,7 +4867,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "だんじきします",
     "romaji": "",
-    "arti": "Berpuasa"
+    "arti": "Berpuasa",
+    "image": "assets/images_ai/tekisuto/431.webp"
   },
   {
     "id": "imj_11_17",
@@ -4517,7 +4878,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "Ｔシャツ",
     "romaji": "",
-    "arti": "Kaos,T.Shrit"
+    "arti": "Kaos,T.Shrit",
+    "image": "assets/images_ai/tekisuto/432.webp"
   },
   {
     "id": "imj_11_18",
@@ -4527,7 +4889,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "ドーナツ",
     "romaji": "",
-    "arti": "Donat"
+    "arti": "Donat",
+    "image": "assets/images_ai/tekisuto/433.webp"
   },
   {
     "id": "imj_11_19",
@@ -4537,7 +4900,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "どのくらい",
     "romaji": "",
-    "arti": "Kira-kira Berapa"
+    "arti": "Kira-kira Berapa",
+    "image": "assets/images_ai/tekisuto/434.webp"
   },
   {
     "id": "imj_11_20",
@@ -4547,7 +4911,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "トレーニングセンター",
     "romaji": "",
-    "arti": "Training Center"
+    "arti": "Training Center",
+    "image": "assets/images_ai/tekisuto/435.webp"
   },
   {
     "id": "imj_11_21",
@@ -4557,7 +4922,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "バナナ",
     "romaji": "",
-    "arti": "Pisang"
+    "arti": "Pisang",
+    "image": "assets/images_ai/tekisuto/436.webp"
   },
   {
     "id": "imj_11_22",
@@ -4567,7 +4933,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "半年（はんとし）",
     "romaji": "",
-    "arti": "Setengah Tahun"
+    "arti": "Setengah Tahun",
+    "image": "assets/images_ai/tekisuto/437.webp"
   },
   {
     "id": "imj_11_23",
@@ -4577,7 +4944,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "ハンバーガー",
     "romaji": "",
-    "arti": "Hamburger"
+    "arti": "Hamburger",
+    "image": "assets/images_ai/tekisuto/438.webp"
   },
   {
     "id": "imj_11_24",
@@ -4587,7 +4955,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "ふうとう",
     "romaji": "",
-    "arti": "Amplop"
+    "arti": "Amplop",
+    "image": "assets/images_ai/tekisuto/439.webp"
   },
   {
     "id": "imj_11_25",
@@ -4597,7 +4966,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "みかん",
     "romaji": "",
-    "arti": "Jeruk"
+    "arti": "Jeruk",
+    "image": "assets/images_ai/tekisuto/440.webp"
   },
   {
     "id": "imj_11_26",
@@ -4607,7 +4977,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "ミルク",
     "romaji": "",
-    "arti": "Milk,Susu Cream"
+    "arti": "Milk,Susu Cream",
+    "image": "assets/images_ai/tekisuto/441.webp"
   },
   {
     "id": "imj_11_27",
@@ -4617,7 +4988,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Jumlah, Keluarga & Pelatihan",
     "jp": "もうすぐ",
     "romaji": "",
-    "arti": "Sebentar Lagi"
+    "arti": "Sebentar Lagi",
+    "image": "assets/images_ai/tekisuto/442.webp"
   },
   {
     "id": "imj_11_28",
@@ -5001,7 +5373,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "どこか",
     "romaji": "",
-    "arti": "Dimana Sesuatu(Tempat)"
+    "arti": "Dimana Sesuatu(Tempat)",
+    "image": "assets/images_ai/tekisuto/477.webp"
   },
   {
     "id": "imj_13_13",
@@ -5011,7 +5384,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "何（なに）か",
     "romaji": "",
-    "arti": "Sesuatu(Benda)"
+    "arti": "Sesuatu(Benda)",
+    "image": "assets/images_ai/tekisuto/478.webp"
   },
   {
     "id": "imj_13_14",
@@ -5021,7 +5395,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "ほしい",
     "romaji": "",
-    "arti": "Ingin"
+    "arti": "Ingin",
+    "image": "assets/images_ai/tekisuto/479.webp"
   },
   {
     "id": "imj_13_15",
@@ -5031,7 +5406,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "むかえます",
     "romaji": "",
-    "arti": "Menjemput"
+    "arti": "Menjemput",
+    "image": "assets/images_ai/tekisuto/480.webp"
   },
   {
     "id": "imj_13_16",
@@ -5041,7 +5417,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Keinginan & Aktivitas",
     "jp": "ようせつ",
     "romaji": "",
-    "arti": "Las/Pengelasan"
+    "arti": "Las/Pengelasan",
+    "image": "assets/images_ai/tekisuto/481.webp"
   },
   {
     "id": "imj_14_1",
@@ -5051,7 +5428,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "言（い）います",
     "romaji": "",
-    "arti": "Berkata"
+    "arti": "Berkata",
+    "image": "assets/images_ai/tekisuto/482.webp"
   },
   {
     "id": "imj_14_2",
@@ -5061,7 +5439,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "いっしょうけんめい",
     "romaji": "",
-    "arti": "Sungguh-sungguh"
+    "arti": "Sungguh-sungguh",
+    "image": "assets/images_ai/tekisuto/483.webp"
   },
   {
     "id": "imj_14_3",
@@ -5071,7 +5450,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "いむしつ",
     "romaji": "",
-    "arti": "Balai Pengobatan/klinik"
+    "arti": "Balai Pengobatan/klinik",
+    "image": "assets/images_ai/tekisuto/484.webp"
   },
   {
     "id": "imj_14_4",
@@ -5081,7 +5461,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "エアコン",
     "romaji": "",
-    "arti": "Air Conditioner/Pendingin Ruangan"
+    "arti": "Air Conditioner/Pendingin Ruangan",
+    "image": "assets/images_ai/tekisuto/485.webp"
   },
   {
     "id": "imj_14_5",
@@ -5091,7 +5472,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "おくさん",
     "romaji": "",
-    "arti": "Istri"
+    "arti": "Istri",
+    "image": "assets/images_ai/tekisuto/486.webp"
   },
   {
     "id": "imj_14_6",
@@ -5101,7 +5483,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "おぼえます",
     "romaji": "",
-    "arti": "Ingat"
+    "arti": "Ingat",
+    "image": "assets/images_ai/tekisuto/487.webp"
   },
   {
     "id": "imj_14_7",
@@ -5111,7 +5494,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "かど",
     "romaji": "",
-    "arti": "Belokan"
+    "arti": "Belokan",
+    "image": "assets/images_ai/tekisuto/488.webp"
   },
   {
     "id": "imj_14_8",
@@ -5121,7 +5505,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "きっさてん",
     "romaji": "",
-    "arti": "Café/Kedai Minum"
+    "arti": "Café/Kedai Minum",
+    "image": "assets/images_ai/tekisuto/489.webp"
   },
   {
     "id": "imj_14_9",
@@ -5131,7 +5516,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "きゅうきゅうしゃ",
     "romaji": "",
-    "arti": "Ambulance"
+    "arti": "Ambulance",
+    "image": "assets/images_ai/tekisuto/490.webp"
   },
   {
     "id": "imj_14_10",
@@ -5141,7 +5527,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "空（くう）こう",
     "romaji": "",
-    "arti": "Bandara"
+    "arti": "Bandara",
+    "image": "assets/images_ai/tekisuto/491.webp"
   },
   {
     "id": "imj_14_11",
@@ -5151,7 +5538,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "けっこうです",
     "romaji": "",
-    "arti": "Cukup"
+    "arti": "Cukup",
+    "image": "assets/images_ai/tekisuto/492.webp"
   },
   {
     "id": "imj_14_12",
@@ -5161,7 +5549,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "さぎょうふく",
     "romaji": "",
-    "arti": "Pakaian Kerja"
+    "arti": "Pakaian Kerja",
+    "image": "assets/images_ai/tekisuto/493.webp"
   },
   {
     "id": "imj_14_13",
@@ -5171,7 +5560,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "しお",
     "romaji": "",
-    "arti": "Garam"
+    "arti": "Garam",
+    "image": "assets/images_ai/tekisuto/494.webp"
   },
   {
     "id": "imj_14_14",
@@ -5181,7 +5571,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "しょうらい",
     "romaji": "",
-    "arti": "Masa Depan"
+    "arti": "Masa Depan",
+    "image": "assets/images_ai/tekisuto/495.webp"
   },
   {
     "id": "imj_14_15",
@@ -5191,7 +5582,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "スキーします",
     "romaji": "",
-    "arti": "Bermain Sky"
+    "arti": "Bermain Sky",
+    "image": "assets/images_ai/tekisuto/496.webp"
   },
   {
     "id": "imj_14_16",
@@ -5201,7 +5593,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "スケートします",
     "romaji": "",
-    "arti": "Bermain Skate Board"
+    "arti": "Bermain Skate Board",
+    "image": "assets/images_ai/tekisuto/497.webp"
   },
   {
     "id": "imj_14_17",
@@ -5211,7 +5604,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "せつめいします",
     "romaji": "",
-    "arti": "Menerangkan"
+    "arti": "Menerangkan",
+    "image": "assets/images_ai/tekisuto/498.webp"
   },
   {
     "id": "imj_14_18",
@@ -5221,7 +5615,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "ちず",
     "romaji": "",
-    "arti": "Peta"
+    "arti": "Peta",
+    "image": "assets/images_ai/tekisuto/499.webp"
   },
   {
     "id": "imj_14_19",
@@ -5231,7 +5626,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "ちゅうりんじょう",
     "romaji": "",
-    "arti": "Tempat parkir Sepeda"
+    "arti": "Tempat parkir Sepeda",
+    "image": "assets/images_ai/tekisuto/500.webp"
   },
   {
     "id": "imj_14_20",
@@ -5241,7 +5637,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "ちょうれい",
     "romaji": "",
-    "arti": "Apel Pagi"
+    "arti": "Apel Pagi",
+    "image": "assets/images_ai/tekisuto/501.webp"
   },
   {
     "id": "imj_14_21",
@@ -5251,7 +5648,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "つかいかた",
     "romaji": "",
-    "arti": "Cara Memakai"
+    "arti": "Cara Memakai",
+    "image": "assets/images_ai/tekisuto/502.webp"
   },
   {
     "id": "imj_14_22",
@@ -5261,7 +5659,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "つま",
     "romaji": "",
-    "arti": "Istri"
+    "arti": "Istri",
+    "image": "assets/images_ai/tekisuto/503.webp"
   },
   {
     "id": "imj_14_23",
@@ -5271,7 +5670,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "手（て）つだいます",
     "romaji": "",
-    "arti": "Membantu"
+    "arti": "Membantu",
+    "image": "assets/images_ai/tekisuto/504.webp"
   },
   {
     "id": "imj_14_24",
@@ -5281,7 +5681,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "とび",
     "romaji": "",
-    "arti": "Mendirikan Perancah Bangunan"
+    "arti": "Mendirikan Perancah Bangunan",
+    "image": "assets/images_ai/tekisuto/505.webp"
   },
   {
     "id": "imj_14_25",
@@ -5291,7 +5692,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "のうき",
     "romaji": "",
-    "arti": "Batas Waktu"
+    "arti": "Batas Waktu",
+    "image": "assets/images_ai/tekisuto/506.webp"
   },
   {
     "id": "imj_14_26",
@@ -5301,7 +5703,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "パスポート",
     "romaji": "",
-    "arti": "Paspor"
+    "arti": "Paspor",
+    "image": "assets/images_ai/tekisuto/507.webp"
   },
   {
     "id": "imj_14_27",
@@ -5311,7 +5714,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "話（はな）します",
     "romaji": "",
-    "arti": "Berbicara"
+    "arti": "Berbicara",
+    "image": "assets/images_ai/tekisuto/508.webp"
   },
   {
     "id": "imj_14_28",
@@ -5321,7 +5725,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "プール",
     "romaji": "",
-    "arti": "Kolam Renang"
+    "arti": "Kolam Renang",
+    "image": "assets/images_ai/tekisuto/509.webp"
   },
   {
     "id": "imj_14_29",
@@ -5331,7 +5736,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "ふります",
     "romaji": "",
-    "arti": "Turun Hujan"
+    "arti": "Turun Hujan",
+    "image": "assets/images_ai/tekisuto/510.webp"
   },
   {
     "id": "imj_14_30",
@@ -5341,7 +5747,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "まがります",
     "romaji": "",
-    "arti": "Membelok"
+    "arti": "Membelok",
+    "image": "assets/images_ai/tekisuto/511.webp"
   },
   {
     "id": "imj_14_31",
@@ -5351,7 +5758,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "まちます",
     "romaji": "",
-    "arti": "Menunggu"
+    "arti": "Menunggu",
+    "image": "assets/images_ai/tekisuto/512.webp"
   },
   {
     "id": "imj_14_32",
@@ -5361,7 +5769,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "むすこ",
     "romaji": "",
-    "arti": "Anak Laki-laki"
+    "arti": "Anak Laki-laki",
+    "image": "assets/images_ai/tekisuto/513.webp"
   },
   {
     "id": "imj_14_33",
@@ -5371,7 +5780,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "もちます",
     "romaji": "",
-    "arti": "Membawa"
+    "arti": "Membawa",
+    "image": "assets/images_ai/tekisuto/514.webp"
   },
   {
     "id": "imj_14_34",
@@ -5381,7 +5791,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "ゆっくり",
     "romaji": "",
-    "arti": "Pelan-pelan"
+    "arti": "Pelan-pelan",
+    "image": "assets/images_ai/tekisuto/515.webp"
   },
   {
     "id": "imj_14_35",
@@ -5391,7 +5802,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "よびます",
     "romaji": "",
-    "arti": "Memanggil"
+    "arti": "Memanggil",
+    "image": "assets/images_ai/tekisuto/516.webp"
   },
   {
     "id": "imj_14_36",
@@ -5401,7 +5813,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Permintaan, Arah & Pekerjaan",
     "jp": "ロッカールーム",
     "romaji": "",
-    "arti": "Ruang Locker"
+    "arti": "Ruang Locker",
+    "image": "assets/images_ai/tekisuto/517.webp"
   },
   {
     "id": "imj_15_1",
@@ -5411,7 +5824,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "あけます",
     "romaji": "",
-    "arti": "Membuka"
+    "arti": "Membuka",
+    "image": "assets/images_ai/tekisuto/518.webp"
   },
   {
     "id": "imj_15_2",
@@ -5421,7 +5835,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "あつまります",
     "romaji": "",
-    "arti": "Berkumpul"
+    "arti": "Berkumpul",
+    "image": "assets/images_ai/tekisuto/519.webp"
   },
   {
     "id": "imj_15_3",
@@ -5431,7 +5846,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "後（あと）で",
     "romaji": "",
-    "arti": "Nanti"
+    "arti": "Nanti",
+    "image": "assets/images_ai/tekisuto/520.webp"
   },
   {
     "id": "imj_15_4",
@@ -5441,7 +5857,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "アパート",
     "romaji": "",
-    "arti": "Apartemen"
+    "arti": "Apartemen",
+    "image": "assets/images_ai/tekisuto/521.webp"
   },
   {
     "id": "imj_15_5",
@@ -5451,7 +5868,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "入口（いりぐち）",
     "romaji": "",
-    "arti": "Pintu Masuk"
+    "arti": "Pintu Masuk",
+    "image": "assets/images_ai/tekisuto/522.webp"
   },
   {
     "id": "imj_15_6",
@@ -5461,7 +5879,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "いしゃ",
     "romaji": "",
-    "arti": "Dokter"
+    "arti": "Dokter",
+    "image": "assets/images_ai/tekisuto/523.webp"
   },
   {
     "id": "imj_15_7",
@@ -5471,7 +5890,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "いろいろな",
     "romaji": "",
-    "arti": "Macam-macam"
+    "arti": "Macam-macam",
+    "image": "assets/images_ai/tekisuto/524.webp"
   },
   {
     "id": "imj_15_8",
@@ -5481,7 +5901,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "うたいます",
     "romaji": "",
-    "arti": "Bernyanyi/Menyanyi"
+    "arti": "Bernyanyi/Menyanyi",
+    "image": "assets/images_ai/tekisuto/525.webp"
   },
   {
     "id": "imj_15_9",
@@ -5491,7 +5912,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "うります",
     "romaji": "",
-    "arti": "Menjual"
+    "arti": "Menjual",
+    "image": "assets/images_ai/tekisuto/526.webp"
   },
   {
     "id": "imj_15_10",
@@ -5501,7 +5923,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "え",
     "romaji": "",
-    "arti": "Gambar/Lukisan"
+    "arti": "Gambar/Lukisan",
+    "image": "assets/images_ai/tekisuto/527.webp"
   },
   {
     "id": "imj_15_11",
@@ -5511,7 +5934,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "エンジニア",
     "romaji": "",
-    "arti": "Teknisi/Ahli mesin"
+    "arti": "Teknisi/Ahli mesin",
+    "image": "assets/images_ai/tekisuto/528.webp"
   },
   {
     "id": "imj_15_12",
@@ -5521,7 +5945,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "大（おお）ぜい",
     "romaji": "",
-    "arti": "Banyak Orang"
+    "arti": "Banyak Orang",
+    "image": "assets/images_ai/tekisuto/529.webp"
   },
   {
     "id": "imj_15_13",
@@ -5531,7 +5956,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "おかし",
     "romaji": "",
-    "arti": "Kue/Makanan Kecil"
+    "arti": "Kue/Makanan Kecil",
+    "image": "assets/images_ai/tekisuto/530.webp"
   },
   {
     "id": "imj_15_14",
@@ -5541,7 +5967,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "おきます",
     "romaji": "",
-    "arti": "Meletakan"
+    "arti": "Meletakan",
+    "image": "assets/images_ai/tekisuto/531.webp"
   },
   {
     "id": "imj_15_15",
@@ -5551,7 +5978,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "外国（がいこく）",
     "romaji": "",
-    "arti": "Luar Negeri"
+    "arti": "Luar Negeri",
+    "image": "assets/images_ai/tekisuto/532.webp"
   },
   {
     "id": "imj_15_16",
@@ -5561,7 +5989,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "かまいません",
     "romaji": "",
-    "arti": "Tidak Apa-apa"
+    "arti": "Tidak Apa-apa",
+    "image": "assets/images_ai/tekisuto/533.webp"
   },
   {
     "id": "imj_15_17",
@@ -5571,7 +6000,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "きそく",
     "romaji": "",
-    "arti": "Peraturan"
+    "arti": "Peraturan",
+    "image": "assets/images_ai/tekisuto/534.webp"
   },
   {
     "id": "imj_15_18",
@@ -5581,7 +6011,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "きます",
     "romaji": "",
-    "arti": "Datang"
+    "arti": "Datang",
+    "image": "assets/images_ai/tekisuto/535.webp"
   },
   {
     "id": "imj_15_19",
@@ -5591,7 +6022,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "けっこんします",
     "romaji": "",
-    "arti": "Menikah"
+    "arti": "Menikah",
+    "image": "assets/images_ai/tekisuto/536.webp"
   },
   {
     "id": "imj_15_20",
@@ -5601,7 +6033,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "高校生（こうこうせい）",
     "romaji": "",
-    "arti": "siswa sma/smu"
+    "arti": "siswa sma/smu",
+    "image": "assets/images_ai/tekisuto/537.webp"
   },
   {
     "id": "imj_15_21",
@@ -5611,7 +6044,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "こえ",
     "romaji": "",
-    "arti": "Suara"
+    "arti": "Suara",
+    "image": "assets/images_ai/tekisuto/538.webp"
   },
   {
     "id": "imj_15_22",
@@ -5621,7 +6055,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "コップ",
     "romaji": "",
-    "arti": "Cangkir"
+    "arti": "Cangkir",
+    "image": "assets/images_ai/tekisuto/539.webp"
   },
   {
     "id": "imj_15_23",
@@ -5631,7 +6066,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "コンピューター",
     "romaji": "",
-    "arti": "Komputer"
+    "arti": "Komputer",
+    "image": "assets/images_ai/tekisuto/540.webp"
   },
   {
     "id": "imj_15_24",
@@ -5641,7 +6077,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "さき",
     "romaji": "",
-    "arti": "Duluan/Lebih dulu"
+    "arti": "Duluan/Lebih dulu",
+    "image": "assets/images_ai/tekisuto/541.webp"
   },
   {
     "id": "imj_15_25",
@@ -5651,7 +6088,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "さわります",
     "romaji": "",
-    "arti": "Menyentuh"
+    "arti": "Menyentuh",
+    "image": "assets/images_ai/tekisuto/542.webp"
   },
   {
     "id": "imj_15_26",
@@ -5661,7 +6099,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "時間（じかん）",
     "romaji": "",
-    "arti": "Waktu"
+    "arti": "Waktu",
+    "image": "assets/images_ai/tekisuto/543.webp"
   },
   {
     "id": "imj_15_27",
@@ -5671,7 +6110,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "しつもんします",
     "romaji": "",
-    "arti": "Bertanya"
+    "arti": "Bertanya",
+    "image": "assets/images_ai/tekisuto/544.webp"
   },
   {
     "id": "imj_15_28",
@@ -5681,7 +6121,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "しめます",
     "romaji": "",
-    "arti": "Menutup"
+    "arti": "Menutup",
+    "image": "assets/images_ai/tekisuto/545.webp"
   },
   {
     "id": "imj_15_29",
@@ -5691,7 +6132,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "じゅうしょ",
     "romaji": "",
-    "arti": "Alamat"
+    "arti": "Alamat",
+    "image": "assets/images_ai/tekisuto/546.webp"
   },
   {
     "id": "imj_15_30",
@@ -5701,7 +6143,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "小学校（しょうがっこう）",
     "romaji": "",
-    "arti": "SD"
+    "arti": "SD",
+    "image": "assets/images_ai/tekisuto/547.webp"
   },
   {
     "id": "imj_15_31",
@@ -5711,7 +6154,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "しります",
     "romaji": "",
-    "arti": "Kenal/Tahu"
+    "arti": "Kenal/Tahu",
+    "image": "assets/images_ai/tekisuto/548.webp"
   },
   {
     "id": "imj_15_32",
@@ -5721,7 +6165,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "すみます",
     "romaji": "",
-    "arti": "Tinggal"
+    "arti": "Tinggal",
+    "image": "assets/images_ai/tekisuto/549.webp"
   },
   {
     "id": "imj_15_33",
@@ -5731,7 +6176,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "せつめい書（しょ）",
     "romaji": "",
-    "arti": "Buku Panduan/Buku Penjelasan"
+    "arti": "Buku Panduan/Buku Penjelasan",
+    "image": "assets/images_ai/tekisuto/550.webp"
   },
   {
     "id": "imj_15_34",
@@ -5741,7 +6187,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "たいへん",
     "romaji": "",
-    "arti": "Sangat/Berat"
+    "arti": "Sangat/Berat",
+    "image": "assets/images_ai/tekisuto/551.webp"
   },
   {
     "id": "imj_15_35",
@@ -5751,7 +6198,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "たとえば",
     "romaji": "",
-    "arti": "Contoh/Seperti"
+    "arti": "Contoh/Seperti",
+    "image": "assets/images_ai/tekisuto/552.webp"
   },
   {
     "id": "imj_15_36",
@@ -5761,7 +6209,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "中学校（ちゅうがっこう）",
     "romaji": "",
-    "arti": "SMP"
+    "arti": "SMP",
+    "image": "assets/images_ai/tekisuto/553.webp"
   },
   {
     "id": "imj_15_37",
@@ -5771,7 +6220,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "つとめます",
     "romaji": "",
-    "arti": "Bekerja"
+    "arti": "Bekerja",
+    "image": "assets/images_ai/tekisuto/554.webp"
   },
   {
     "id": "imj_15_38",
@@ -5781,7 +6231,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "手（て）ぶくろ",
     "romaji": "",
-    "arti": "Sarung Tangan"
+    "arti": "Sarung Tangan",
+    "image": "assets/images_ai/tekisuto/555.webp"
   },
   {
     "id": "imj_15_39",
@@ -5791,7 +6242,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "出（で）ます",
     "romaji": "",
-    "arti": "Keluar"
+    "arti": "Keluar",
+    "image": "assets/images_ai/tekisuto/556.webp"
   },
   {
     "id": "imj_15_40",
@@ -5801,7 +6253,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "出口（でぐち）",
     "romaji": "",
-    "arti": "Pintu Keluar"
+    "arti": "Pintu Keluar",
+    "image": "assets/images_ai/tekisuto/557.webp"
   },
   {
     "id": "imj_15_41",
@@ -5811,7 +6264,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "ドア",
     "romaji": "",
-    "arti": "Pintu"
+    "arti": "Pintu",
+    "image": "assets/images_ai/tekisuto/558.webp"
   },
   {
     "id": "imj_15_42",
@@ -5821,7 +6275,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "とおります",
     "romaji": "",
-    "arti": "Lewat/Melewati"
+    "arti": "Lewat/Melewati",
+    "image": "assets/images_ai/tekisuto/559.webp"
   },
   {
     "id": "imj_15_43",
@@ -5831,7 +6286,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "長（なが）い",
     "romaji": "",
-    "arti": "Panjang"
+    "arti": "Panjang",
+    "image": "assets/images_ai/tekisuto/560.webp"
   },
   {
     "id": "imj_15_44",
@@ -5841,7 +6297,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "にもつ",
     "romaji": "",
-    "arti": "Barang"
+    "arti": "Barang",
+    "image": "assets/images_ai/tekisuto/561.webp"
   },
   {
     "id": "imj_15_45",
@@ -5851,7 +6308,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "入（はい）ります",
     "romaji": "",
-    "arti": "Masuk"
+    "arti": "Masuk",
+    "image": "assets/images_ai/tekisuto/562.webp"
   },
   {
     "id": "imj_15_46",
@@ -5861,7 +6319,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "はきます",
     "romaji": "",
-    "arti": "Memakai(Celana,Sepatu,Kaos Kaki,dll)"
+    "arti": "Memakai(Celana,Sepatu,Kaos Kaki,dll)",
+    "image": "assets/images_ai/tekisuto/563.webp"
   },
   {
     "id": "imj_15_47",
@@ -5871,7 +6330,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "はん長（ちょう）",
     "romaji": "",
-    "arti": "Ketua Group/Ketua Kelompok/Ketua Regu"
+    "arti": "Ketua Group/Ketua Kelompok/Ketua Regu",
+    "image": "assets/images_ai/tekisuto/564.webp"
   },
   {
     "id": "imj_15_48",
@@ -5881,7 +6341,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "びじゅつかん",
     "romaji": "",
-    "arti": "Gedung Kesenian"
+    "arti": "Gedung Kesenian",
+    "image": "assets/images_ai/tekisuto/565.webp"
   },
   {
     "id": "imj_15_49",
@@ -5891,7 +6352,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "左（ひだり）がわ",
     "romaji": "",
-    "arti": "Sebelah Kiri"
+    "arti": "Sebelah Kiri",
+    "image": "assets/images_ai/tekisuto/566.webp"
   },
   {
     "id": "imj_15_50",
@@ -5901,7 +6363,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "ふとい",
     "romaji": "",
-    "arti": "Gemuk"
+    "arti": "Gemuk",
+    "image": "assets/images_ai/tekisuto/567.webp"
   },
   {
     "id": "imj_15_51",
@@ -5911,7 +6374,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "ほそい",
     "romaji": "",
-    "arti": "Kurus,Ramping"
+    "arti": "Kurus,Ramping",
+    "image": "assets/images_ai/tekisuto/568.webp"
   },
   {
     "id": "imj_15_52",
@@ -5921,7 +6385,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "右（みぎ）がわ",
     "romaji": "",
-    "arti": "Sebelah Kanan"
+    "arti": "Sebelah Kanan",
+    "image": "assets/images_ai/tekisuto/569.webp"
   },
   {
     "id": "imj_15_53",
@@ -5931,7 +6396,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Aturan, Tempat & Ciri",
     "jp": "ワイヤー",
     "romaji": "",
-    "arti": "Kawat"
+    "arti": "Kawat",
+    "image": "assets/images_ai/tekisuto/570.webp"
   },
   {
     "id": "imj_16_1",
@@ -5941,7 +6407,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "上（あ）げます",
     "romaji": "",
-    "arti": "Mengangkat"
+    "arti": "Mengangkat",
+    "image": "assets/images_ai/tekisuto/571.webp"
   },
   {
     "id": "imj_16_2",
@@ -5951,7 +6418,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "あたまがいいです",
     "romaji": "",
-    "arti": "Pintar/Pandai"
+    "arti": "Pintar/Pandai",
+    "image": "assets/images_ai/tekisuto/572.webp"
   },
   {
     "id": "imj_16_3",
@@ -5961,7 +6429,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "後（あと）かたづけ",
     "romaji": "",
-    "arti": "Membereskan kembali/Merapihkan kembali"
+    "arti": "Membereskan kembali/Merapihkan kembali",
+    "image": "assets/images_ai/tekisuto/573.webp"
   },
   {
     "id": "imj_16_4",
@@ -5971,7 +6440,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "あびます",
     "romaji": "",
-    "arti": "Mandi"
+    "arti": "Mandi",
+    "image": "assets/images_ai/tekisuto/574.webp"
   },
   {
     "id": "imj_16_5",
@@ -5981,7 +6451,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "あらいます",
     "romaji": "",
-    "arti": "Mencuci"
+    "arti": "Mencuci",
+    "image": "assets/images_ai/tekisuto/575.webp"
   },
   {
     "id": "imj_16_6",
@@ -5991,7 +6462,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "いろ",
     "romaji": "",
-    "arti": "Warna"
+    "arti": "Warna",
+    "image": "assets/images_ai/tekisuto/576.webp"
   },
   {
     "id": "imj_16_7",
@@ -6001,7 +6473,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "おふろ",
     "romaji": "",
-    "arti": "Kamar Mandi"
+    "arti": "Kamar Mandi",
+    "image": "assets/images_ai/tekisuto/577.webp"
   },
   {
     "id": "imj_16_8",
@@ -6011,7 +6484,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "おります",
     "romaji": "",
-    "arti": "Turun"
+    "arti": "Turun",
+    "image": "assets/images_ai/tekisuto/578.webp"
   },
   {
     "id": "imj_16_9",
@@ -6021,7 +6495,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "買（か）いものします",
     "romaji": "",
-    "arti": "Berbelanja"
+    "arti": "Berbelanja",
+    "image": "assets/images_ai/tekisuto/579.webp"
   },
   {
     "id": "imj_16_10",
@@ -6031,7 +6506,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "カーテン",
     "romaji": "",
-    "arti": "Tirai/Gorden"
+    "arti": "Tirai/Gorden",
+    "image": "assets/images_ai/tekisuto/580.webp"
   },
   {
     "id": "imj_16_11",
@@ -6041,7 +6517,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "かお",
     "romaji": "",
-    "arti": "Muka/Wajah"
+    "arti": "Muka/Wajah",
+    "image": "assets/images_ai/tekisuto/581.webp"
   },
   {
     "id": "imj_16_12",
@@ -6051,7 +6528,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "かがみ",
     "romaji": "",
-    "arti": "Cermin"
+    "arti": "Cermin",
+    "image": "assets/images_ai/tekisuto/582.webp"
   },
   {
     "id": "imj_16_13",
@@ -6061,7 +6539,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "かぎをかけます",
     "romaji": "",
-    "arti": "Mengunci"
+    "arti": "Mengunci",
+    "image": "assets/images_ai/tekisuto/583.webp"
   },
   {
     "id": "imj_16_14",
@@ -6071,7 +6550,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "確認（かくにん）します",
     "romaji": "",
-    "arti": "Menegaskan Kembali"
+    "arti": "Menegaskan Kembali",
+    "image": "assets/images_ai/tekisuto/584.webp"
   },
   {
     "id": "imj_16_15",
@@ -6081,7 +6561,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "かみ",
     "romaji": "",
-    "arti": "Kertas"
+    "arti": "Kertas",
+    "image": "assets/images_ai/tekisuto/585.webp"
   },
   {
     "id": "imj_16_16",
@@ -6091,7 +6572,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "カレーライス",
     "romaji": "",
-    "arti": "Nasi Kare"
+    "arti": "Nasi Kare",
+    "image": "assets/images_ai/tekisuto/586.webp"
   },
   {
     "id": "imj_16_17",
@@ -6101,7 +6583,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "危険（きけん）",
     "romaji": "",
-    "arti": "Bahaya"
+    "arti": "Bahaya",
+    "image": "assets/images_ai/tekisuto/587.webp"
   },
   {
     "id": "imj_16_18",
@@ -6111,7 +6594,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "ケーキ",
     "romaji": "",
-    "arti": "Kue tart"
+    "arti": "Kue tart",
+    "image": "assets/images_ai/tekisuto/588.webp"
   },
   {
     "id": "imj_16_19",
@@ -6121,7 +6605,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "子（こ）ども",
     "romaji": "",
-    "arti": "Anak-anak"
+    "arti": "Anak-anak",
+    "image": "assets/images_ai/tekisuto/589.webp"
   },
   {
     "id": "imj_16_20",
@@ -6131,7 +6616,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "さんぽします",
     "romaji": "",
-    "arti": "Jalan-jalan"
+    "arti": "Jalan-jalan",
+    "image": "assets/images_ai/tekisuto/590.webp"
   },
   {
     "id": "imj_16_21",
@@ -6141,7 +6627,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "じっしゅうします",
     "romaji": "",
-    "arti": "Praktek"
+    "arti": "Praktek",
+    "image": "assets/images_ai/tekisuto/591.webp"
   },
   {
     "id": "imj_16_22",
@@ -6151,7 +6638,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "シャワー",
     "romaji": "",
-    "arti": "Shower"
+    "arti": "Shower",
+    "image": "assets/images_ai/tekisuto/592.webp"
   },
   {
     "id": "imj_16_23",
@@ -6161,7 +6649,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "じゅんびします",
     "romaji": "",
-    "arti": "Mempersiapkan"
+    "arti": "Mempersiapkan",
+    "image": "assets/images_ai/tekisuto/593.webp"
   },
   {
     "id": "imj_16_24",
@@ -6171,7 +6660,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "じょうぶ",
     "romaji": "",
-    "arti": "Kuat"
+    "arti": "Kuat",
+    "image": "assets/images_ai/tekisuto/594.webp"
   },
   {
     "id": "imj_16_25",
@@ -6181,7 +6671,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "せまい",
     "romaji": "",
-    "arti": "Sempit"
+    "arti": "Sempit",
+    "image": "assets/images_ai/tekisuto/595.webp"
   },
   {
     "id": "imj_16_26",
@@ -6191,7 +6682,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "そります",
     "romaji": "",
-    "arti": "Mencukur(Kumis,jenggot)"
+    "arti": "Mencukur(Kumis,jenggot)",
+    "image": "assets/images_ai/tekisuto/596.webp"
   },
   {
     "id": "imj_16_27",
@@ -6201,7 +6693,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "ダンス",
     "romaji": "",
-    "arti": "Dansa"
+    "arti": "Dansa",
+    "image": "assets/images_ai/tekisuto/597.webp"
   },
   {
     "id": "imj_16_28",
@@ -6211,7 +6704,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "電話（でんわ）をかけます",
     "romaji": "",
-    "arti": "Menelpon"
+    "arti": "Menelpon",
+    "image": "assets/images_ai/tekisuto/598.webp"
   },
   {
     "id": "imj_16_29",
@@ -6221,7 +6715,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "どうぐ",
     "romaji": "",
-    "arti": "Alat"
+    "arti": "Alat",
+    "image": "assets/images_ai/tekisuto/599.webp"
   },
   {
     "id": "imj_16_30",
@@ -6231,7 +6726,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "なおします",
     "romaji": "",
-    "arti": "Memperbaiki"
+    "arti": "Memperbaiki",
+    "image": "assets/images_ai/tekisuto/600.webp"
   },
   {
     "id": "imj_16_31",
@@ -6241,7 +6737,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "人（にん）ぎょう",
     "romaji": "",
-    "arti": "Boneka"
+    "arti": "Boneka",
+    "image": "assets/images_ai/tekisuto/601.webp"
   },
   {
     "id": "imj_16_32",
@@ -6251,7 +6748,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "のりかえます",
     "romaji": "",
-    "arti": "Ganti Kendaraan"
+    "arti": "Ganti Kendaraan",
+    "image": "assets/images_ai/tekisuto/602.webp"
   },
   {
     "id": "imj_16_33",
@@ -6261,7 +6759,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "のります",
     "romaji": "",
-    "arti": "Naik"
+    "arti": "Naik",
+    "image": "assets/images_ai/tekisuto/603.webp"
   },
   {
     "id": "imj_16_34",
@@ -6271,7 +6770,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "バスてい",
     "romaji": "",
-    "arti": "Halte bis"
+    "arti": "Halte bis",
+    "image": "assets/images_ai/tekisuto/604.webp"
   },
   {
     "id": "imj_16_35",
@@ -6281,7 +6781,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "はな",
     "romaji": "",
-    "arti": "Hidung"
+    "arti": "Hidung",
+    "image": "assets/images_ai/tekisuto/605.webp"
   },
   {
     "id": "imj_16_36",
@@ -6291,7 +6792,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "ひげ",
     "romaji": "",
-    "arti": "Kumis/Jenggot"
+    "arti": "Kumis/Jenggot",
+    "image": "assets/images_ai/tekisuto/606.webp"
   },
   {
     "id": "imj_16_37",
@@ -6301,7 +6803,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "びょう気（き）",
     "romaji": "",
-    "arti": "Sakit"
+    "arti": "Sakit",
+    "image": "assets/images_ai/tekisuto/607.webp"
   },
   {
     "id": "imj_16_38",
@@ -6311,7 +6814,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "ひらきます",
     "romaji": "",
-    "arti": "Membuka(buku,kamus)"
+    "arti": "Membuka(buku,kamus)",
+    "image": "assets/images_ai/tekisuto/608.webp"
   },
   {
     "id": "imj_16_39",
@@ -6321,7 +6825,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "ふべん",
     "romaji": "",
-    "arti": "Tidak praktis"
+    "arti": "Tidak praktis",
+    "image": "assets/images_ai/tekisuto/609.webp"
   },
   {
     "id": "imj_16_40",
@@ -6331,7 +6836,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "べんとう",
     "romaji": "",
-    "arti": "Bekal Makanan"
+    "arti": "Bekal Makanan",
+    "image": "assets/images_ai/tekisuto/610.webp"
   },
   {
     "id": "imj_16_41",
@@ -6341,7 +6847,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "ほうこくします",
     "romaji": "",
-    "arti": "Melapor"
+    "arti": "Melapor",
+    "image": "assets/images_ai/tekisuto/611.webp"
   },
   {
     "id": "imj_16_42",
@@ -6351,7 +6858,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "マイク",
     "romaji": "",
-    "arti": "Mikrophone"
+    "arti": "Mikrophone",
+    "image": "assets/images_ai/tekisuto/612.webp"
   },
   {
     "id": "imj_16_43",
@@ -6361,7 +6869,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "みがきます",
     "romaji": "",
-    "arti": "Menggosok"
+    "arti": "Menggosok",
+    "image": "assets/images_ai/tekisuto/613.webp"
   },
   {
     "id": "imj_16_44",
@@ -6371,7 +6880,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "道（みち）",
     "romaji": "",
-    "arti": "Jalan"
+    "arti": "Jalan",
+    "image": "assets/images_ai/tekisuto/614.webp"
   },
   {
     "id": "imj_16_45",
@@ -6381,7 +6891,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "目（め）",
     "romaji": "",
-    "arti": "Mata"
+    "arti": "Mata",
+    "image": "assets/images_ai/tekisuto/615.webp"
   },
   {
     "id": "imj_16_46",
@@ -6391,7 +6902,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "めがねをかけます",
     "romaji": "",
-    "arti": "Memakai Kaca Mata"
+    "arti": "Memakai Kaca Mata",
+    "image": "assets/images_ai/tekisuto/616.webp"
   },
   {
     "id": "imj_16_47",
@@ -6401,7 +6913,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Urutan Kegiatan & Kebersihan",
     "jp": "わたります",
     "romaji": "",
-    "arti": "Menyeberang"
+    "arti": "Menyeberang",
+    "image": "assets/images_ai/tekisuto/617.webp"
   },
   {
     "id": "imj_17_1",
@@ -6411,7 +6924,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "あぶない",
     "romaji": "",
-    "arti": "Bahaya"
+    "arti": "Bahaya",
+    "image": "assets/images_ai/tekisuto/618.webp"
   },
   {
     "id": "imj_17_2",
@@ -6421,7 +6935,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "カード",
     "romaji": "",
-    "arti": "Kartu"
+    "arti": "Kartu",
+    "image": "assets/images_ai/tekisuto/619.webp"
   },
   {
     "id": "imj_17_3",
@@ -6431,7 +6946,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "かいとうようし",
     "romaji": "",
-    "arti": "Lembar Jawaban"
+    "arti": "Lembar Jawaban",
+    "image": "assets/images_ai/tekisuto/620.webp"
   },
   {
     "id": "imj_17_4",
@@ -6441,7 +6957,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "火気厳禁（かきげんきん）",
     "romaji": "",
-    "arti": "Larangan Menyalakan Api"
+    "arti": "Larangan Menyalakan Api",
+    "image": "assets/images_ai/tekisuto/621.webp"
   },
   {
     "id": "imj_17_5",
@@ -6451,7 +6968,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "かぶります",
     "romaji": "",
-    "arti": "Memakai(Topi,dll)"
+    "arti": "Memakai(Topi,dll)",
+    "image": "assets/images_ai/tekisuto/622.webp"
   },
   {
     "id": "imj_17_6",
@@ -6461,7 +6979,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "きっ手（て）",
     "romaji": "",
-    "arti": "Perangko"
+    "arti": "Perangko",
+    "image": "assets/images_ai/tekisuto/623.webp"
   },
   {
     "id": "imj_17_7",
@@ -6471,7 +6990,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "禁煙（きんえん）",
     "romaji": "",
-    "arti": "Dilarang Merokok"
+    "arti": "Dilarang Merokok",
+    "image": "assets/images_ai/tekisuto/624.webp"
   },
   {
     "id": "imj_17_8",
@@ -6481,7 +7001,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "禁止（きんし）",
     "romaji": "",
-    "arti": "Larangan"
+    "arti": "Larangan",
+    "image": "assets/images_ai/tekisuto/625.webp"
   },
   {
     "id": "imj_17_9",
@@ -6491,7 +7012,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "こと",
     "romaji": "",
-    "arti": "Hal,sesuatu"
+    "arti": "Hal,sesuatu",
+    "image": "assets/images_ai/tekisuto/626.webp"
   },
   {
     "id": "imj_17_10",
@@ -6501,7 +7023,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "さとう",
     "romaji": "",
-    "arti": "Gula"
+    "arti": "Gula",
+    "image": "assets/images_ai/tekisuto/627.webp"
   },
   {
     "id": "imj_17_11",
@@ -6511,7 +7034,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "ざんぎょうします",
     "romaji": "",
-    "arti": "Kerja Lembur"
+    "arti": "Kerja Lembur",
+    "image": "assets/images_ai/tekisuto/628.webp"
   },
   {
     "id": "imj_17_12",
@@ -6521,7 +7045,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "じぶん",
     "romaji": "",
-    "arti": "Diri sendiri"
+    "arti": "Diri sendiri",
+    "image": "assets/images_ai/tekisuto/629.webp"
   },
   {
     "id": "imj_17_13",
@@ -6531,7 +7056,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "しまいます",
     "romaji": "",
-    "arti": "Menyimpan ditempat semula"
+    "arti": "Menyimpan ditempat semula",
+    "image": "assets/images_ai/tekisuto/630.webp"
   },
   {
     "id": "imj_17_14",
@@ -6541,7 +7067,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "しんごう",
     "romaji": "",
-    "arti": "Lampu Rambu-rambu Lalu Lintas"
+    "arti": "Lampu Rambu-rambu Lalu Lintas",
+    "image": "assets/images_ai/tekisuto/631.webp"
   },
   {
     "id": "imj_17_15",
@@ -6551,7 +7078,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "しんぱいします",
     "romaji": "",
-    "arti": "Khawatir"
+    "arti": "Khawatir",
+    "image": "assets/images_ai/tekisuto/632.webp"
   },
   {
     "id": "imj_17_16",
@@ -6561,7 +7089,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "スイッチ",
     "romaji": "",
-    "arti": "Saklar"
+    "arti": "Saklar",
+    "image": "assets/images_ai/tekisuto/633.webp"
   },
   {
     "id": "imj_17_17",
@@ -6571,7 +7100,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "たいせつ",
     "romaji": "",
-    "arti": "Penting"
+    "arti": "Penting",
+    "image": "assets/images_ai/tekisuto/634.webp"
   },
   {
     "id": "imj_17_18",
@@ -6581,7 +7111,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "たいそうします",
     "romaji": "",
-    "arti": "Senam"
+    "arti": "Senam",
+    "image": "assets/images_ai/tekisuto/635.webp"
   },
   {
     "id": "imj_17_19",
@@ -6591,7 +7122,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "立入禁止（たちいりきんし）",
     "romaji": "",
-    "arti": "Dilarang Masuk"
+    "arti": "Dilarang Masuk",
+    "image": "assets/images_ai/tekisuto/636.webp"
   },
   {
     "id": "imj_17_20",
@@ -6601,7 +7133,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "立（た）ちます",
     "romaji": "",
-    "arti": "Berdiri"
+    "arti": "Berdiri",
+    "image": "assets/images_ai/tekisuto/637.webp"
   },
   {
     "id": "imj_17_21",
@@ -6611,7 +7144,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "つくります",
     "romaji": "",
-    "arti": "Membuat"
+    "arti": "Membuat",
+    "image": "assets/images_ai/tekisuto/638.webp"
   },
   {
     "id": "imj_17_22",
@@ -6621,7 +7155,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "電話（でんわ）ばんごう",
     "romaji": "",
-    "arti": "Nomor telepon"
+    "arti": "Nomor telepon",
+    "image": "assets/images_ai/tekisuto/639.webp"
   },
   {
     "id": "imj_17_23",
@@ -6631,7 +7166,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "とまります",
     "romaji": "",
-    "arti": "Berhenti/Menginap"
+    "arti": "Berhenti/Menginap",
+    "image": "assets/images_ai/tekisuto/640.webp"
   },
   {
     "id": "imj_17_24",
@@ -6641,7 +7177,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "なります",
     "romaji": "",
-    "arti": "Menjadi"
+    "arti": "Menjadi",
+    "image": "assets/images_ai/tekisuto/641.webp"
   },
   {
     "id": "imj_17_25",
@@ -6651,7 +7188,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "何（なん）でも",
     "romaji": "",
-    "arti": "Apa Saja/Apa pun"
+    "arti": "Apa Saja/Apa pun",
+    "image": "assets/images_ai/tekisuto/642.webp"
   },
   {
     "id": "imj_17_26",
@@ -6661,7 +7199,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "にっき",
     "romaji": "",
-    "arti": "Buku Catatan Harian"
+    "arti": "Buku Catatan Harian",
+    "image": "assets/images_ai/tekisuto/643.webp"
   },
   {
     "id": "imj_17_27",
@@ -6671,7 +7210,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "ぬぎます",
     "romaji": "",
-    "arti": "Membuka Pakaian"
+    "arti": "Membuka Pakaian",
+    "image": "assets/images_ai/tekisuto/644.webp"
   },
   {
     "id": "imj_17_28",
@@ -6681,7 +7221,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "はしります",
     "romaji": "",
-    "arti": "Berlari"
+    "arti": "Berlari",
+    "image": "assets/images_ai/tekisuto/645.webp"
   },
   {
     "id": "imj_17_29",
@@ -6691,7 +7232,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "はらいます",
     "romaji": "",
-    "arti": "Membayar"
+    "arti": "Membayar",
+    "image": "assets/images_ai/tekisuto/646.webp"
   },
   {
     "id": "imj_17_30",
@@ -6701,7 +7243,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "ばんごうじゅん",
     "romaji": "",
-    "arti": "Nomor Urut"
+    "arti": "Nomor Urut",
+    "image": "assets/images_ai/tekisuto/647.webp"
   },
   {
     "id": "imj_17_31",
@@ -6711,7 +7254,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "火（ひ）",
     "romaji": "",
-    "arti": "Api"
+    "arti": "Api",
+    "image": "assets/images_ai/tekisuto/648.webp"
   },
   {
     "id": "imj_17_32",
@@ -6721,7 +7265,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "ベルトコンベヤー",
     "romaji": "",
-    "arti": "Ban berjalan/Conveyor"
+    "arti": "Ban berjalan/Conveyor",
+    "image": "assets/images_ai/tekisuto/649.webp"
   },
   {
     "id": "imj_17_33",
@@ -6731,7 +7276,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "ヘルメット",
     "romaji": "",
-    "arti": "Helm"
+    "arti": "Helm",
+    "image": "assets/images_ai/tekisuto/650.webp"
   },
   {
     "id": "imj_17_34",
@@ -6741,7 +7287,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "ペンケース",
     "romaji": "",
-    "arti": "Tempat pensil/Kotak Tempat Pensil"
+    "arti": "Tempat pensil/Kotak Tempat Pensil",
+    "image": "assets/images_ai/tekisuto/651.webp"
   },
   {
     "id": "imj_17_35",
@@ -6751,7 +7298,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "ほかの",
     "romaji": "",
-    "arti": "Yang lain"
+    "arti": "Yang lain",
+    "image": "assets/images_ai/tekisuto/652.webp"
   },
   {
     "id": "imj_17_36",
@@ -6761,7 +7309,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "保護帽（ほごぼう）",
     "romaji": "",
-    "arti": "Pelindung kepala"
+    "arti": "Pelindung kepala",
+    "image": "assets/images_ai/tekisuto/653.webp"
   },
   {
     "id": "imj_17_37",
@@ -6771,7 +7320,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "ボタン",
     "romaji": "",
-    "arti": "Tombol/kancing"
+    "arti": "Tombol/kancing",
+    "image": "assets/images_ai/tekisuto/654.webp"
   },
   {
     "id": "imj_17_38",
@@ -6781,7 +7331,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "まもります",
     "romaji": "",
-    "arti": "Mematuhi/Menjaga"
+    "arti": "Mematuhi/Menjaga",
+    "image": "assets/images_ai/tekisuto/655.webp"
   },
   {
     "id": "imj_17_39",
@@ -6791,7 +7342,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "見（み）せます",
     "romaji": "",
-    "arti": "Memperlihatkan"
+    "arti": "Memperlihatkan",
+    "image": "assets/images_ai/tekisuto/656.webp"
   },
   {
     "id": "imj_17_40",
@@ -6801,7 +7353,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "みぶんしょうめいしょ",
     "romaji": "",
-    "arti": "Kartu Identitas/Ktp"
+    "arti": "Kartu Identitas/Ktp",
+    "image": "assets/images_ai/tekisuto/657.webp"
   },
   {
     "id": "imj_17_41",
@@ -6811,7 +7364,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "よごします",
     "romaji": "",
-    "arti": "Mengotori"
+    "arti": "Mengotori",
+    "image": "assets/images_ai/tekisuto/658.webp"
   },
   {
     "id": "imj_17_42",
@@ -6821,7 +7375,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "れんらくします",
     "romaji": "",
-    "arti": "Menghubungi"
+    "arti": "Menghubungi",
+    "image": "assets/images_ai/tekisuto/659.webp"
   },
   {
     "id": "imj_17_43",
@@ -6831,7 +7386,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "わすれます",
     "romaji": "",
-    "arti": "Lupa"
+    "arti": "Lupa",
+    "image": "assets/images_ai/tekisuto/660.webp"
   },
   {
     "id": "imj_17_44",
@@ -6841,7 +7397,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Larangan & Keselamatan",
     "jp": "わたします",
     "romaji": "",
-    "arti": "Menyerahkan"
+    "arti": "Menyerahkan",
+    "image": "assets/images_ai/tekisuto/661.webp"
   },
   {
     "id": "imj_18_1",
@@ -7225,7 +7782,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "じこ",
     "romaji": "",
-    "arti": "Kecelakaan"
+    "arti": "Kecelakaan",
+    "image": "assets/images_ai/tekisuto/696.webp"
   },
   {
     "id": "imj_19_10",
@@ -7235,7 +7793,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "じしん",
     "romaji": "",
-    "arti": "Gempa"
+    "arti": "Gempa",
+    "image": "assets/images_ai/tekisuto/697.webp"
   },
   {
     "id": "imj_19_11",
@@ -7245,7 +7804,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "しにます",
     "romaji": "",
-    "arti": "Meninggal dunia"
+    "arti": "Meninggal dunia",
+    "image": "assets/images_ai/tekisuto/698.webp"
   },
   {
     "id": "imj_19_12",
@@ -7255,7 +7815,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "ストーブ",
     "romaji": "",
-    "arti": "Pemanas ruangan"
+    "arti": "Pemanas ruangan",
+    "image": "assets/images_ai/tekisuto/699.webp"
   },
   {
     "id": "imj_19_13",
@@ -7265,7 +7826,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "たいいんします",
     "romaji": "",
-    "arti": "Keluar dari rumah sakit"
+    "arti": "Keluar dari rumah sakit",
+    "image": "assets/images_ai/tekisuto/700.webp"
   },
   {
     "id": "imj_19_14",
@@ -7275,7 +7837,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "たいふう",
     "romaji": "",
-    "arti": "Badai"
+    "arti": "Badai",
+    "image": "assets/images_ai/tekisuto/701.webp"
   },
   {
     "id": "imj_19_15",
@@ -7285,7 +7848,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "だんだん",
     "romaji": "",
-    "arti": "Sedikit demi sedikit"
+    "arti": "Sedikit demi sedikit",
+    "image": "assets/images_ai/tekisuto/702.webp"
   },
   {
     "id": "imj_19_16",
@@ -7295,7 +7859,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "ディズニーランド",
     "romaji": "",
-    "arti": "Disney land"
+    "arti": "Disney land",
+    "image": "assets/images_ai/tekisuto/703.webp"
   },
   {
     "id": "imj_19_17",
@@ -7305,7 +7870,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "テーブル",
     "romaji": "",
-    "arti": "Meja bundar"
+    "arti": "Meja bundar",
+    "image": "assets/images_ai/tekisuto/704.webp"
   },
   {
     "id": "imj_19_18",
@@ -7315,7 +7881,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "天気（てんき）",
     "romaji": "",
-    "arti": "Cuaca"
+    "arti": "Cuaca",
+    "image": "assets/images_ai/tekisuto/705.webp"
   },
   {
     "id": "imj_19_19",
@@ -7325,7 +7892,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "とびます",
     "romaji": "",
-    "arti": "Terbang"
+    "arti": "Terbang",
+    "image": "assets/images_ai/tekisuto/706.webp"
   },
   {
     "id": "imj_19_20",
@@ -7335,7 +7903,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "なつ休（やす）み",
     "romaji": "",
-    "arti": "Libur musim panas"
+    "arti": "Libur musim panas",
+    "image": "assets/images_ai/tekisuto/707.webp"
   },
   {
     "id": "imj_19_21",
@@ -7345,7 +7914,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "にゅういんします",
     "romaji": "",
-    "arti": "Masuk rumah sakit"
+    "arti": "Masuk rumah sakit",
+    "image": "assets/images_ai/tekisuto/708.webp"
   },
   {
     "id": "imj_19_22",
@@ -7355,7 +7925,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "のど",
     "romaji": "",
-    "arti": "Tenggorokan"
+    "arti": "Tenggorokan",
+    "image": "assets/images_ai/tekisuto/709.webp"
   },
   {
     "id": "imj_19_23",
@@ -7365,7 +7936,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "のどがかわきます",
     "romaji": "",
-    "arti": "Haus"
+    "arti": "Haus",
+    "image": "assets/images_ai/tekisuto/710.webp"
   },
   {
     "id": "imj_19_24",
@@ -7375,7 +7947,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "のぼります",
     "romaji": "",
-    "arti": "Memanjat/Naik (Pohon, gunung)"
+    "arti": "Memanjat/Naik (Pohon, gunung)",
+    "image": "assets/images_ai/tekisuto/711.webp"
   },
   {
     "id": "imj_19_25",
@@ -7385,7 +7958,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "ふね",
     "romaji": "",
-    "arti": "Kapal laut"
+    "arti": "Kapal laut",
+    "image": "assets/images_ai/tekisuto/712.webp"
   },
   {
     "id": "imj_19_26",
@@ -7395,7 +7969,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "やけます",
     "romaji": "",
-    "arti": "Terbakar"
+    "arti": "Terbakar",
+    "image": "assets/images_ai/tekisuto/713.webp"
   },
   {
     "id": "imj_19_27",
@@ -7405,7 +7980,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "ゆうべ",
     "romaji": "",
-    "arti": "Tadi malam"
+    "arti": "Tadi malam",
+    "image": "assets/images_ai/tekisuto/714.webp"
   },
   {
     "id": "imj_19_28",
@@ -7415,7 +7991,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengalaman, Alam & Kondisi",
     "jp": "ゆき",
     "romaji": "",
-    "arti": "Salju"
+    "arti": "Salju",
+    "image": "assets/images_ai/tekisuto/715.webp"
   },
   {
     "id": "imj_20_1",
@@ -7425,7 +8002,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "足元注意（あしもとちゅうい）",
     "romaji": "",
-    "arti": "Hati-hati langkah"
+    "arti": "Hati-hati langkah",
+    "image": "assets/images_ai/tekisuto/716.webp"
   },
   {
     "id": "imj_20_2",
@@ -7435,7 +8013,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "あな",
     "romaji": "",
-    "arti": "Lubang"
+    "arti": "Lubang",
+    "image": "assets/images_ai/tekisuto/717.webp"
   },
   {
     "id": "imj_20_3",
@@ -7445,7 +8024,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "あやまります",
     "romaji": "",
-    "arti": "Meminta maaf"
+    "arti": "Meminta maaf",
+    "image": "assets/images_ai/tekisuto/718.webp"
   },
   {
     "id": "imj_20_4",
@@ -7455,7 +8035,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "安全（あんぜん）ぐつ",
     "romaji": "",
-    "arti": "Sepatu pengaman"
+    "arti": "Sepatu pengaman",
+    "image": "assets/images_ai/tekisuto/719.webp"
   },
   {
     "id": "imj_20_5",
@@ -7465,7 +8046,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "オイル",
     "romaji": "",
-    "arti": "Oli"
+    "arti": "Oli",
+    "image": "assets/images_ai/tekisuto/720.webp"
   },
   {
     "id": "imj_20_6",
@@ -7475,7 +8057,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "おきば",
     "romaji": "",
-    "arti": "Tempat menyimpan barang"
+    "arti": "Tempat menyimpan barang",
+    "image": "assets/images_ai/tekisuto/721.webp"
   },
   {
     "id": "imj_20_7",
@@ -7485,7 +8068,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "おこります",
     "romaji": "",
-    "arti": "Marah"
+    "arti": "Marah",
+    "image": "assets/images_ai/tekisuto/722.webp"
   },
   {
     "id": "imj_20_8",
@@ -7495,7 +8079,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "かいしょうします",
     "romaji": "",
-    "arti": "Menghilangkan (stress)"
+    "arti": "Menghilangkan (stress)",
+    "image": "assets/images_ai/tekisuto/723.webp"
   },
   {
     "id": "imj_20_9",
@@ -7505,7 +8090,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "かんかく",
     "romaji": "",
-    "arti": "Jarak"
+    "arti": "Jarak",
+    "image": "assets/images_ai/tekisuto/724.webp"
   },
   {
     "id": "imj_20_10",
@@ -7515,7 +8101,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "ざいりょう",
     "romaji": "",
-    "arti": "Bahan baku"
+    "arti": "Bahan baku",
+    "image": "assets/images_ai/tekisuto/725.webp"
   },
   {
     "id": "imj_20_11",
@@ -7525,7 +8112,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "さげます",
     "romaji": "",
-    "arti": "Menurunkan"
+    "arti": "Menurunkan",
+    "image": "assets/images_ai/tekisuto/726.webp"
   },
   {
     "id": "imj_20_12",
@@ -7535,7 +8123,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "さわぎます",
     "romaji": "",
-    "arti": "Gaduh, berisik"
+    "arti": "Gaduh, berisik",
+    "image": "assets/images_ai/tekisuto/727.webp"
   },
   {
     "id": "imj_20_13",
@@ -7545,7 +8134,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "じゅんばん",
     "romaji": "",
-    "arti": "Urutan"
+    "arti": "Urutan",
+    "image": "assets/images_ai/tekisuto/728.webp"
   },
   {
     "id": "imj_20_14",
@@ -7555,7 +8145,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "頭上注意（ずじょうちゅうい）",
     "romaji": "",
-    "arti": "Hati-hati sebelah atas"
+    "arti": "Hati-hati sebelah atas",
+    "image": "assets/images_ai/tekisuto/729.webp"
   },
   {
     "id": "imj_20_15",
@@ -7565,7 +8156,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "ストレス",
     "romaji": "",
-    "arti": "Stres"
+    "arti": "Stres",
+    "image": "assets/images_ai/tekisuto/730.webp"
   },
   {
     "id": "imj_20_16",
@@ -7575,7 +8167,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "ぜい金（きん）",
     "romaji": "",
-    "arti": "Pajak"
+    "arti": "Pajak",
+    "image": "assets/images_ai/tekisuto/731.webp"
   },
   {
     "id": "imj_20_17",
@@ -7585,7 +8178,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "整理整頓（せいりせいとん）",
     "romaji": "",
-    "arti": "Penyusunan, membereskan"
+    "arti": "Penyusunan, membereskan",
+    "image": "assets/images_ai/tekisuto/732.webp"
   },
   {
     "id": "imj_20_18",
@@ -7595,7 +8189,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "大（おお）ごえ",
     "romaji": "",
-    "arti": "Suara keras/besar"
+    "arti": "Suara keras/besar",
+    "image": "assets/images_ai/tekisuto/733.webp"
   },
   {
     "id": "imj_20_19",
@@ -7605,7 +8200,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "駐輪禁止（ちゅうりんきんし）",
     "romaji": "",
-    "arti": "Larangan parkir sepeda"
+    "arti": "Larangan parkir sepeda",
+    "image": "assets/images_ai/tekisuto/734.webp"
   },
   {
     "id": "imj_20_20",
@@ -7615,7 +8211,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "ちょっと",
     "romaji": "",
-    "arti": "Sedikit/sebentar"
+    "arti": "Sedikit/sebentar",
+    "image": "assets/images_ai/tekisuto/735.webp"
   },
   {
     "id": "imj_20_21",
@@ -7625,7 +8222,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "てつくず",
     "romaji": "",
-    "arti": "Besi tua"
+    "arti": "Besi tua",
+    "image": "assets/images_ai/tekisuto/736.webp"
   },
   {
     "id": "imj_20_22",
@@ -7635,7 +8233,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "てっぱん",
     "romaji": "",
-    "arti": "Plat besi"
+    "arti": "Plat besi",
+    "image": "assets/images_ai/tekisuto/737.webp"
   },
   {
     "id": "imj_20_23",
@@ -7645,7 +8244,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "どけます",
     "romaji": "",
-    "arti": "Menyingkirkan/memindahkan"
+    "arti": "Menyingkirkan/memindahkan",
+    "image": "assets/images_ai/tekisuto/738.webp"
   },
   {
     "id": "imj_20_24",
@@ -7655,7 +8255,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "とめます",
     "romaji": "",
-    "arti": "Menghentikan/memarkir"
+    "arti": "Menghentikan/memarkir",
+    "image": "assets/images_ai/tekisuto/739.webp"
   },
   {
     "id": "imj_20_25",
@@ -7665,7 +8266,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "とりかえます",
     "romaji": "",
-    "arti": "Mengganti"
+    "arti": "Mengganti",
+    "image": "assets/images_ai/tekisuto/740.webp"
   },
   {
     "id": "imj_20_26",
@@ -7675,7 +8277,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "ドリル",
     "romaji": "",
-    "arti": "Bor"
+    "arti": "Bor",
+    "image": "assets/images_ai/tekisuto/741.webp"
   },
   {
     "id": "imj_20_27",
@@ -7685,7 +8288,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "なきます",
     "romaji": "",
-    "arti": "Menangis"
+    "arti": "Menangis",
+    "image": "assets/images_ai/tekisuto/742.webp"
   },
   {
     "id": "imj_20_28",
@@ -7695,7 +8299,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "はなをかみます",
     "romaji": "",
-    "arti": "Buang ingus"
+    "arti": "Buang ingus",
+    "image": "assets/images_ai/tekisuto/743.webp"
   },
   {
     "id": "imj_20_29",
@@ -7705,7 +8310,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "ふまん",
     "romaji": "",
-    "arti": "Tidak puas"
+    "arti": "Tidak puas",
+    "image": "assets/images_ai/tekisuto/744.webp"
   },
   {
     "id": "imj_20_30",
@@ -7715,7 +8321,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "ふりょうひん",
     "romaji": "",
-    "arti": "Barang cacat"
+    "arti": "Barang cacat",
+    "image": "assets/images_ai/tekisuto/745.webp"
   },
   {
     "id": "imj_20_31",
@@ -7725,7 +8332,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "防塵（ぼうじん）マスク",
     "romaji": "",
-    "arti": "Masker pelindung"
+    "arti": "Masker pelindung",
+    "image": "assets/images_ai/tekisuto/746.webp"
   },
   {
     "id": "imj_20_32",
@@ -7735,7 +8343,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "指差呼称励行（ゆびさしこしょうれいこう）",
     "romaji": "",
-    "arti": "Penunjukan dengan jari sambil menyebutkan"
+    "arti": "Penunjukan dengan jari sambil menyebutkan",
+    "image": "assets/images_ai/tekisuto/747.webp"
   },
   {
     "id": "imj_20_33",
@@ -7745,7 +8354,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "レバー",
     "romaji": "",
-    "arti": "Tuas"
+    "arti": "Tuas",
+    "image": "assets/images_ai/tekisuto/748.webp"
   },
   {
     "id": "imj_20_34",
@@ -7755,7 +8365,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pabrik, Keselamatan & 5S",
     "jp": "わらいます",
     "romaji": "",
-    "arti": "Tertawa"
+    "arti": "Tertawa",
+    "image": "assets/images_ai/tekisuto/749.webp"
   },
   {
     "id": "imj_21_1",
@@ -7765,7 +8376,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "うごかします",
     "romaji": "",
-    "arti": "Menggerakkan"
+    "arti": "Menggerakkan",
+    "image": "assets/images_ai/tekisuto/750.webp"
   },
   {
     "id": "imj_21_2",
@@ -7775,7 +8387,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "おつり",
     "romaji": "",
-    "arti": "Uang kembalian"
+    "arti": "Uang kembalian",
+    "image": "assets/images_ai/tekisuto/751.webp"
   },
   {
     "id": "imj_21_3",
@@ -7785,7 +8398,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "おと",
     "romaji": "",
-    "arti": "Bunyi/suara benda"
+    "arti": "Bunyi/suara benda",
+    "image": "assets/images_ai/tekisuto/752.webp"
   },
   {
     "id": "imj_21_4",
@@ -7795,7 +8409,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "きちんと",
     "romaji": "",
-    "arti": "Rapi"
+    "arti": "Rapi",
+    "image": "assets/images_ai/tekisuto/753.webp"
   },
   {
     "id": "imj_21_5",
@@ -7805,7 +8420,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "くすりや",
     "romaji": "",
-    "arti": "Toko Obat"
+    "arti": "Toko Obat",
+    "image": "assets/images_ai/tekisuto/754.webp"
   },
   {
     "id": "imj_21_6",
@@ -7815,7 +8431,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "けんこうしんだん",
     "romaji": "",
-    "arti": "Pemeriksaan kesehatan"
+    "arti": "Pemeriksaan kesehatan",
+    "image": "assets/images_ai/tekisuto/755.webp"
   },
   {
     "id": "imj_21_7",
@@ -7825,7 +8442,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "けんぶつします",
     "romaji": "",
-    "arti": "Melancong"
+    "arti": "Melancong",
+    "image": "assets/images_ai/tekisuto/756.webp"
   },
   {
     "id": "imj_21_8",
@@ -7835,7 +8453,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "こうばん",
     "romaji": "",
-    "arti": "Pos polisi"
+    "arti": "Pos polisi",
+    "image": "assets/images_ai/tekisuto/757.webp"
   },
   {
     "id": "imj_21_9",
@@ -7845,7 +8464,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "こまかい",
     "romaji": "",
-    "arti": "Kecil"
+    "arti": "Kecil",
+    "image": "assets/images_ai/tekisuto/758.webp"
   },
   {
     "id": "imj_21_10",
@@ -7855,7 +8475,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "こまります",
     "romaji": "",
-    "arti": "Bingung, susah"
+    "arti": "Bingung, susah",
+    "image": "assets/images_ai/tekisuto/759.webp"
   },
   {
     "id": "imj_21_11",
@@ -7865,7 +8486,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "さがします",
     "romaji": "",
-    "arti": "Mencari"
+    "arti": "Mencari",
+    "image": "assets/images_ai/tekisuto/760.webp"
   },
   {
     "id": "imj_21_12",
@@ -7875,7 +8497,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "さきます",
     "romaji": "",
-    "arti": "Mekar"
+    "arti": "Mekar",
+    "image": "assets/images_ai/tekisuto/761.webp"
   },
   {
     "id": "imj_21_13",
@@ -7885,7 +8508,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "さくら",
     "romaji": "",
-    "arti": "Sakura"
+    "arti": "Sakura",
+    "image": "assets/images_ai/tekisuto/762.webp"
   },
   {
     "id": "imj_21_14",
@@ -7895,7 +8519,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "さら",
     "romaji": "",
-    "arti": "Piring"
+    "arti": "Piring",
+    "image": "assets/images_ai/tekisuto/763.webp"
   },
   {
     "id": "imj_21_15",
@@ -7905,7 +8530,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "しじ",
     "romaji": "",
-    "arti": "Perintah"
+    "arti": "Perintah",
+    "image": "assets/images_ai/tekisuto/764.webp"
   },
   {
     "id": "imj_21_16",
@@ -7915,7 +8541,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "セーター",
     "romaji": "",
-    "arti": "Sweater"
+    "arti": "Sweater",
+    "image": "assets/images_ai/tekisuto/765.webp"
   },
   {
     "id": "imj_21_17",
@@ -7925,7 +8552,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "そうさします",
     "romaji": "",
-    "arti": "Mengoperasikan"
+    "arti": "Mengoperasikan",
+    "image": "assets/images_ai/tekisuto/766.webp"
   },
   {
     "id": "imj_21_18",
@@ -7935,7 +8563,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "たいてい",
     "romaji": "",
-    "arti": "Kira-kira/Pada umumnya"
+    "arti": "Kira-kira/Pada umumnya",
+    "image": "assets/images_ai/tekisuto/767.webp"
   },
   {
     "id": "imj_21_19",
@@ -7945,7 +8574,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "ちょうちん",
     "romaji": "",
-    "arti": "Lampion"
+    "arti": "Lampion",
+    "image": "assets/images_ai/tekisuto/768.webp"
   },
   {
     "id": "imj_21_20",
@@ -7955,7 +8585,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "ちります",
     "romaji": "",
-    "arti": "Berguguran"
+    "arti": "Berguguran",
+    "image": "assets/images_ai/tekisuto/769.webp"
   },
   {
     "id": "imj_21_21",
@@ -7965,7 +8596,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "出（で）かけます",
     "romaji": "",
-    "arti": "Keluar rumah"
+    "arti": "Keluar rumah",
+    "image": "assets/images_ai/tekisuto/770.webp"
   },
   {
     "id": "imj_21_22",
@@ -7975,7 +8607,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "なくします",
     "romaji": "",
-    "arti": "Menghilangkan"
+    "arti": "Menghilangkan",
+    "image": "assets/images_ai/tekisuto/771.webp"
   },
   {
     "id": "imj_21_23",
@@ -7985,7 +8618,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "はし",
     "romaji": "",
-    "arti": "Jembatan"
+    "arti": "Jembatan",
+    "image": "assets/images_ai/tekisuto/772.webp"
   },
   {
     "id": "imj_21_24",
@@ -7995,7 +8629,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "ばしょ",
     "romaji": "",
-    "arti": "Tempat"
+    "arti": "Tempat",
+    "image": "assets/images_ai/tekisuto/773.webp"
   },
   {
     "id": "imj_21_25",
@@ -8005,7 +8640,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "ぶひん",
     "romaji": "",
-    "arti": "Onderdil"
+    "arti": "Onderdil",
+    "image": "assets/images_ai/tekisuto/774.webp"
   },
   {
     "id": "imj_21_26",
@@ -8015,7 +8651,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "マニュアル",
     "romaji": "",
-    "arti": "Manual/Buku panduan"
+    "arti": "Manual/Buku panduan",
+    "image": "assets/images_ai/tekisuto/775.webp"
   },
   {
     "id": "imj_21_27",
@@ -8025,7 +8662,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "まわします",
     "romaji": "",
-    "arti": "Memutar"
+    "arti": "Memutar",
+    "image": "assets/images_ai/tekisuto/776.webp"
   },
   {
     "id": "imj_21_28",
@@ -8035,7 +8673,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "ミーティング",
     "romaji": "",
-    "arti": "Rapat"
+    "arti": "Rapat",
+    "image": "assets/images_ai/tekisuto/777.webp"
   },
   {
     "id": "imj_21_29",
@@ -8045,7 +8684,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "やります",
     "romaji": "",
-    "arti": "Melakukan"
+    "arti": "Melakukan",
+    "image": "assets/images_ai/tekisuto/778.webp"
   },
   {
     "id": "imj_21_30",
@@ -8055,7 +8695,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Operasi Mesin & Lingkungan",
     "jp": "れんしゅうします",
     "romaji": "",
-    "arti": "Berlatih"
+    "arti": "Berlatih",
+    "image": "assets/images_ai/tekisuto/779.webp"
   },
   {
     "id": "imj_22_1",
@@ -8065,7 +8706,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "おゆ",
     "romaji": "",
-    "arti": "Air panas"
+    "arti": "Air panas",
+    "image": "assets/images_ai/tekisuto/780.webp"
   },
   {
     "id": "imj_22_2",
@@ -8075,7 +8717,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "かぐ",
     "romaji": "",
-    "arti": "Perabot"
+    "arti": "Perabot",
+    "image": "assets/images_ai/tekisuto/781.webp"
   },
   {
     "id": "imj_22_3",
@@ -8085,7 +8728,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "かびん",
     "romaji": "",
-    "arti": "Vas bunga"
+    "arti": "Vas bunga",
+    "image": "assets/images_ai/tekisuto/782.webp"
   },
   {
     "id": "imj_22_4",
@@ -8095,7 +8739,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "きいろい",
     "romaji": "",
-    "arti": "Kuning"
+    "arti": "Kuning",
+    "image": "assets/images_ai/tekisuto/783.webp"
   },
   {
     "id": "imj_22_5",
@@ -8105,7 +8750,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "くみたてます",
     "romaji": "",
-    "arti": "Merakit"
+    "arti": "Merakit",
+    "image": "assets/images_ai/tekisuto/784.webp"
   },
   {
     "id": "imj_22_6",
@@ -8115,7 +8761,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "こしょうします",
     "romaji": "",
-    "arti": "Rusak"
+    "arti": "Rusak",
+    "image": "assets/images_ai/tekisuto/785.webp"
   },
   {
     "id": "imj_22_7",
@@ -8125,7 +8772,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "このへん",
     "romaji": "",
-    "arti": "Sekitar sini"
+    "arti": "Sekitar sini",
+    "image": "assets/images_ai/tekisuto/786.webp"
   },
   {
     "id": "imj_22_8",
@@ -8135,7 +8783,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "こんど",
     "romaji": "",
-    "arti": "Saat ini/nanti"
+    "arti": "Saat ini/nanti",
+    "image": "assets/images_ai/tekisuto/787.webp"
   },
   {
     "id": "imj_22_9",
@@ -8145,7 +8794,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "さいふ",
     "romaji": "",
-    "arti": "Dompet"
+    "arti": "Dompet",
+    "image": "assets/images_ai/tekisuto/788.webp"
   },
   {
     "id": "imj_22_10",
@@ -8155,7 +8805,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "さそいます",
     "romaji": "",
-    "arti": "Mengajak"
+    "arti": "Mengajak",
+    "image": "assets/images_ai/tekisuto/789.webp"
   },
   {
     "id": "imj_22_11",
@@ -8165,7 +8816,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "ざんねん",
     "romaji": "",
-    "arti": "Menyesal, disayangkan"
+    "arti": "Menyesal, disayangkan",
+    "image": "assets/images_ai/tekisuto/790.webp"
   },
   {
     "id": "imj_22_12",
@@ -8175,7 +8827,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "すいはんき",
     "romaji": "",
-    "arti": "Rice Cooker"
+    "arti": "Rice Cooker",
+    "image": "assets/images_ai/tekisuto/791.webp"
   },
   {
     "id": "imj_22_13",
@@ -8185,7 +8838,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "スープ",
     "romaji": "",
-    "arti": "Sup"
+    "arti": "Sup",
+    "image": "assets/images_ai/tekisuto/792.webp"
   },
   {
     "id": "imj_22_14",
@@ -8195,7 +8849,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "たきます",
     "romaji": "",
-    "arti": "Menanak"
+    "arti": "Menanak",
+    "image": "assets/images_ai/tekisuto/793.webp"
   },
   {
     "id": "imj_22_15",
@@ -8205,7 +8860,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "なべ",
     "romaji": "",
-    "arti": "Panci"
+    "arti": "Panci",
+    "image": "assets/images_ai/tekisuto/794.webp"
   },
   {
     "id": "imj_22_16",
@@ -8215,7 +8871,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "ならびます",
     "romaji": "",
-    "arti": "Antri, berderet"
+    "arti": "Antri, berderet",
+    "image": "assets/images_ai/tekisuto/795.webp"
   },
   {
     "id": "imj_22_17",
@@ -8225,7 +8882,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "ならべます",
     "romaji": "",
-    "arti": "Menyusun, menjajarkan"
+    "arti": "Menyusun, menjajarkan",
+    "image": "assets/images_ai/tekisuto/796.webp"
   },
   {
     "id": "imj_22_18",
@@ -8235,7 +8893,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "にます",
     "romaji": "",
-    "arti": "Merebus"
+    "arti": "Merebus",
+    "image": "assets/images_ai/tekisuto/797.webp"
   },
   {
     "id": "imj_22_19",
@@ -8245,7 +8904,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "のせます",
     "romaji": "",
-    "arti": "Menaruh"
+    "arti": "Menaruh",
+    "image": "assets/images_ai/tekisuto/798.webp"
   },
   {
     "id": "imj_22_20",
@@ -8255,7 +8915,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "ビル",
     "romaji": "",
-    "arti": "Bangunan"
+    "arti": "Bangunan",
+    "image": "assets/images_ai/tekisuto/799.webp"
   },
   {
     "id": "imj_22_21",
@@ -8265,7 +8926,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "フライパン",
     "romaji": "",
-    "arti": "Wajan"
+    "arti": "Wajan",
+    "image": "assets/images_ai/tekisuto/800.webp"
   },
   {
     "id": "imj_22_22",
@@ -8275,7 +8937,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "ほうちょう",
     "romaji": "",
-    "arti": "Pisau dapur"
+    "arti": "Pisau dapur",
+    "image": "assets/images_ai/tekisuto/801.webp"
   },
   {
     "id": "imj_22_23",
@@ -8285,7 +8948,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "やかん",
     "romaji": "",
-    "arti": "Cerek"
+    "arti": "Cerek",
+    "image": "assets/images_ai/tekisuto/802.webp"
   },
   {
     "id": "imj_22_24",
@@ -8295,7 +8959,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "やきます",
     "romaji": "",
-    "arti": "Membakar, memanggang"
+    "arti": "Membakar, memanggang",
+    "image": "assets/images_ai/tekisuto/803.webp"
   },
   {
     "id": "imj_22_25",
@@ -8305,7 +8970,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "やくそく",
     "romaji": "",
-    "arti": "Janji"
+    "arti": "Janji",
+    "image": "assets/images_ai/tekisuto/804.webp"
   },
   {
     "id": "imj_22_26",
@@ -8315,7 +8981,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Dapur, Perakitan & Kondisi",
     "jp": "わかします",
     "romaji": "",
-    "arti": "Mendidihkan"
+    "arti": "Mendidihkan",
+    "image": "assets/images_ai/tekisuto/805.webp"
   },
   {
     "id": "imj_23_1",
@@ -8325,7 +8992,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "いなか",
     "romaji": "",
-    "arti": "Kampung"
+    "arti": "Kampung",
+    "image": "assets/images_ai/tekisuto/806.webp"
   },
   {
     "id": "imj_23_2",
@@ -8335,7 +9003,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "おかしい",
     "romaji": "",
-    "arti": "Makanan kecil"
+    "arti": "Makanan kecil",
+    "image": "assets/images_ai/tekisuto/807.webp"
   },
   {
     "id": "imj_23_3",
@@ -8345,7 +9014,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "おぼん休（やす）み",
     "romaji": "",
-    "arti": "Liburan musim panas"
+    "arti": "Liburan musim panas",
+    "image": "assets/images_ai/tekisuto/808.webp"
   },
   {
     "id": "imj_23_4",
@@ -8355,7 +9025,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "おもさ",
     "romaji": "",
-    "arti": "Beratnya"
+    "arti": "Beratnya",
+    "image": "assets/images_ai/tekisuto/809.webp"
   },
   {
     "id": "imj_23_5",
@@ -8365,7 +9036,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "かぞえます",
     "romaji": "",
-    "arti": "Menghitung"
+    "arti": "Menghitung",
+    "image": "assets/images_ai/tekisuto/810.webp"
   },
   {
     "id": "imj_23_6",
@@ -8375,7 +9047,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "きめます",
     "romaji": "",
-    "arti": "Mematikan"
+    "arti": "Mematikan",
+    "image": "assets/images_ai/tekisuto/811.webp"
   },
   {
     "id": "imj_23_7",
@@ -8385,7 +9058,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "下（さ）がります",
     "romaji": "",
-    "arti": "Menurunkan"
+    "arti": "Menurunkan",
+    "image": "assets/images_ai/tekisuto/812.webp"
   },
   {
     "id": "imj_23_8",
@@ -8395,7 +9069,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "しゅっせきします",
     "romaji": "",
-    "arti": "Absen/hadir"
+    "arti": "Absen/hadir",
+    "image": "assets/images_ai/tekisuto/813.webp"
   },
   {
     "id": "imj_23_9",
@@ -8405,7 +9080,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "しらべます",
     "romaji": "",
-    "arti": "Memeriksa"
+    "arti": "Memeriksa",
+    "image": "assets/images_ai/tekisuto/814.webp"
   },
   {
     "id": "imj_23_10",
@@ -8415,7 +9091,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "そうだんします",
     "romaji": "",
-    "arti": "Berdiskusi"
+    "arti": "Berdiskusi",
+    "image": "assets/images_ai/tekisuto/815.webp"
   },
   {
     "id": "imj_23_11",
@@ -8425,7 +9102,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "たのみます",
     "romaji": "",
-    "arti": "Meminta"
+    "arti": "Meminta",
+    "image": "assets/images_ai/tekisuto/816.webp"
   },
   {
     "id": "imj_23_12",
@@ -8435,7 +9113,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "たります",
     "romaji": "",
-    "arti": "Cukup"
+    "arti": "Cukup",
+    "image": "assets/images_ai/tekisuto/817.webp"
   },
   {
     "id": "imj_23_13",
@@ -8445,7 +9124,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "とじます",
     "romaji": "",
-    "arti": "Menutup"
+    "arti": "Menutup",
+    "image": "assets/images_ai/tekisuto/818.webp"
   },
   {
     "id": "imj_23_14",
@@ -8455,7 +9135,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "長（なが）さ",
     "romaji": "",
-    "arti": "Panjangnya"
+    "arti": "Panjangnya",
+    "image": "assets/images_ai/tekisuto/819.webp"
   },
   {
     "id": "imj_23_15",
@@ -8465,7 +9146,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "はかります",
     "romaji": "",
-    "arti": "Mengukur"
+    "arti": "Mengukur",
+    "image": "assets/images_ai/tekisuto/820.webp"
   },
   {
     "id": "imj_23_16",
@@ -8475,7 +9157,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "ひろば",
     "romaji": "",
-    "arti": "Lapangan"
+    "arti": "Lapangan",
+    "image": "assets/images_ai/tekisuto/821.webp"
   },
   {
     "id": "imj_23_17",
@@ -8485,7 +9168,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "フィルム",
     "romaji": "",
-    "arti": "Film"
+    "arti": "Film",
+    "image": "assets/images_ai/tekisuto/822.webp"
   },
   {
     "id": "imj_23_18",
@@ -8495,7 +9179,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "ふく",
     "romaji": "",
-    "arti": "Pakaian"
+    "arti": "Pakaian",
+    "image": "assets/images_ai/tekisuto/823.webp"
   },
   {
     "id": "imj_23_19",
@@ -8505,7 +9190,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "まにあいます",
     "romaji": "",
-    "arti": "Hampir terlambat"
+    "arti": "Hampir terlambat",
+    "image": "assets/images_ai/tekisuto/824.webp"
   },
   {
     "id": "imj_23_20",
@@ -8515,7 +9201,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "もどります",
     "romaji": "",
-    "arti": "Kembali"
+    "arti": "Kembali",
+    "image": "assets/images_ai/tekisuto/825.webp"
   },
   {
     "id": "imj_23_21",
@@ -8525,7 +9212,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "やめます",
     "romaji": "",
-    "arti": "Berhenti"
+    "arti": "Berhenti",
+    "image": "assets/images_ai/tekisuto/826.webp"
   },
   {
     "id": "imj_23_22",
@@ -8535,7 +9223,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Pengukuran & Diskusi",
     "jp": "ランプ",
     "romaji": "",
-    "arti": "Lampu"
+    "arti": "Lampu",
+    "image": "assets/images_ai/tekisuto/827.webp"
   },
   {
     "id": "imj_24_1",
@@ -8545,7 +9234,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "あきます",
     "romaji": "",
-    "arti": "Kosong/Terbuka"
+    "arti": "Kosong/Terbuka",
+    "image": "assets/images_ai/tekisuto/828.webp"
   },
   {
     "id": "imj_24_2",
@@ -8555,7 +9245,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "あつめます",
     "romaji": "",
-    "arti": "Mengumpulkan"
+    "arti": "Mengumpulkan",
+    "image": "assets/images_ai/tekisuto/829.webp"
   },
   {
     "id": "imj_24_3",
@@ -8565,7 +9256,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "安全（あんぜん）ひょうしき",
     "romaji": "",
-    "arti": "Tanda keselamatan"
+    "arti": "Tanda keselamatan",
+    "image": "assets/images_ai/tekisuto/830.webp"
   },
   {
     "id": "imj_24_4",
@@ -8575,7 +9267,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "入（い）れます",
     "romaji": "",
-    "arti": "Memasukan"
+    "arti": "Memasukan",
+    "image": "assets/images_ai/tekisuto/831.webp"
   },
   {
     "id": "imj_24_5",
@@ -8585,7 +9278,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "うごきます",
     "romaji": "",
-    "arti": "Bergerak"
+    "arti": "Bergerak",
+    "image": "assets/images_ai/tekisuto/832.webp"
   },
   {
     "id": "imj_24_6",
@@ -8595,7 +9289,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "駅（えき）いん",
     "romaji": "",
-    "arti": "Petugas stasiun"
+    "arti": "Petugas stasiun",
+    "image": "assets/images_ai/tekisuto/833.webp"
   },
   {
     "id": "imj_24_7",
@@ -8605,7 +9300,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "おします",
     "romaji": "",
-    "arti": "Menekan/Mendorong"
+    "arti": "Menekan/Mendorong",
+    "image": "assets/images_ai/tekisuto/834.webp"
   },
   {
     "id": "imj_24_8",
@@ -8615,7 +9311,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "かかります",
     "romaji": "",
-    "arti": "Memerlukan waktu"
+    "arti": "Memerlukan waktu",
+    "image": "assets/images_ai/tekisuto/835.webp"
   },
   {
     "id": "imj_24_9",
@@ -8625,7 +9322,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "かけます",
     "romaji": "",
-    "arti": "Menaruh/Menggantungin"
+    "arti": "Menaruh/Menggantungin",
+    "image": "assets/images_ai/tekisuto/836.webp"
   },
   {
     "id": "imj_24_10",
@@ -8635,7 +9333,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "かぜをひきます",
     "romaji": "",
-    "arti": "Masuk angin"
+    "arti": "Masuk angin",
+    "image": "assets/images_ai/tekisuto/837.webp"
   },
   {
     "id": "imj_24_11",
@@ -8645,7 +9344,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "カレンダー",
     "romaji": "",
-    "arti": "Kalender"
+    "arti": "Kalender",
+    "image": "assets/images_ai/tekisuto/838.webp"
   },
   {
     "id": "imj_24_12",
@@ -8655,7 +9355,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "きゅうに",
     "romaji": "",
-    "arti": "Tiba-tiba"
+    "arti": "Tiba-tiba",
+    "image": "assets/images_ai/tekisuto/839.webp"
   },
   {
     "id": "imj_24_13",
@@ -8665,7 +9366,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "ころびます",
     "romaji": "",
-    "arti": "Jatuh/Terpeleset"
+    "arti": "Jatuh/Terpeleset",
+    "image": "assets/images_ai/tekisuto/840.webp"
   },
   {
     "id": "imj_24_14",
@@ -8675,7 +9377,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "こわします",
     "romaji": "",
-    "arti": "Merusak"
+    "arti": "Merusak",
+    "image": "assets/images_ai/tekisuto/841.webp"
   },
   {
     "id": "imj_24_15",
@@ -8685,7 +9388,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "さします",
     "romaji": "",
-    "arti": "Menunjuk"
+    "arti": "Menunjuk",
+    "image": "assets/images_ai/tekisuto/842.webp"
   },
   {
     "id": "imj_24_16",
@@ -8695,7 +9399,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "しばらく",
     "romaji": "",
-    "arti": "Sebentar"
+    "arti": "Sebentar",
+    "image": "assets/images_ai/tekisuto/843.webp"
   },
   {
     "id": "imj_24_17",
@@ -8705,7 +9410,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "しまります",
     "romaji": "",
-    "arti": "Tertutup"
+    "arti": "Tertutup",
+    "image": "assets/images_ai/tekisuto/844.webp"
   },
   {
     "id": "imj_24_18",
@@ -8715,7 +9421,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "せんぷうき",
     "romaji": "",
-    "arti": "Kipas angin"
+    "arti": "Kipas angin",
+    "image": "assets/images_ai/tekisuto/845.webp"
   },
   {
     "id": "imj_24_19",
@@ -8725,7 +9432,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "そうじき",
     "romaji": "",
-    "arti": "Penghisap debu"
+    "arti": "Penghisap debu",
+    "image": "assets/images_ai/tekisuto/846.webp"
   },
   {
     "id": "imj_24_20",
@@ -8735,7 +9443,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "たんす",
     "romaji": "",
-    "arti": "Lemari Pakaian"
+    "arti": "Lemari Pakaian",
+    "image": "assets/images_ai/tekisuto/847.webp"
   },
   {
     "id": "imj_24_21",
@@ -8745,7 +9454,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "つきます",
     "romaji": "",
-    "arti": "Menyala"
+    "arti": "Menyala",
+    "image": "assets/images_ai/tekisuto/848.webp"
   },
   {
     "id": "imj_24_22",
@@ -8755,7 +9465,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "つけます",
     "romaji": "",
-    "arti": "Menyalakan"
+    "arti": "Menyalakan",
+    "image": "assets/images_ai/tekisuto/849.webp"
   },
   {
     "id": "imj_24_23",
@@ -8765,7 +9476,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "ていでん",
     "romaji": "",
-    "arti": "Mati lampu/Mati Listrik"
+    "arti": "Mati lampu/Mati Listrik",
+    "image": "assets/images_ai/tekisuto/850.webp"
   },
   {
     "id": "imj_24_24",
@@ -8775,7 +9487,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "トラック",
     "romaji": "",
-    "arti": "Truk"
+    "arti": "Truk",
+    "image": "assets/images_ai/tekisuto/851.webp"
   },
   {
     "id": "imj_24_25",
@@ -8785,7 +9498,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "はります",
     "romaji": "",
-    "arti": "Menempel"
+    "arti": "Menempel",
+    "image": "assets/images_ai/tekisuto/852.webp"
   },
   {
     "id": "imj_24_26",
@@ -8795,7 +9509,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "ひきだし",
     "romaji": "",
-    "arti": "Laci"
+    "arti": "Laci",
+    "image": "assets/images_ai/tekisuto/853.webp"
   },
   {
     "id": "imj_24_27",
@@ -8805,7 +9520,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "ひょうし",
     "romaji": "",
-    "arti": "Tanda /Petunjuk"
+    "arti": "Tanda /Petunjuk",
+    "image": "assets/images_ai/tekisuto/854.webp"
   },
   {
     "id": "imj_24_28",
@@ -8815,7 +9531,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "へんじ",
     "romaji": "",
-    "arti": "Jawab"
+    "arti": "Jawab",
+    "image": "assets/images_ai/tekisuto/855.webp"
   },
   {
     "id": "imj_24_29",
@@ -8825,7 +9542,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "ホーム",
     "romaji": "",
-    "arti": "Peron/Tempat Tunggu Kereta"
+    "arti": "Peron/Tempat Tunggu Kereta",
+    "image": "assets/images_ai/tekisuto/856.webp"
   },
   {
     "id": "imj_24_30",
@@ -8835,7 +9553,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "ホワイトボード",
     "romaji": "",
-    "arti": "Papan tulis"
+    "arti": "Papan tulis",
+    "image": "assets/images_ai/tekisuto/857.webp"
   },
   {
     "id": "imj_24_31",
@@ -8845,7 +9564,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "本（ほん）だな",
     "romaji": "",
-    "arti": "Rak buku"
+    "arti": "Rak buku",
+    "image": "assets/images_ai/tekisuto/858.webp"
   },
   {
     "id": "imj_24_32",
@@ -8855,7 +9575,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "まちがえます",
     "romaji": "",
-    "arti": "Salah"
+    "arti": "Salah",
+    "image": "assets/images_ai/tekisuto/859.webp"
   },
   {
     "id": "imj_24_33",
@@ -8865,7 +9586,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "まわります",
     "romaji": "",
-    "arti": "Memutar"
+    "arti": "Memutar",
+    "image": "assets/images_ai/tekisuto/860.webp"
   },
   {
     "id": "imj_24_34",
@@ -8875,7 +9597,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Peralatan & Keadaan Benda",
     "jp": "もんだいしゅう",
     "romaji": "",
-    "arti": "Kumpulan Soal-soal"
+    "arti": "Kumpulan Soal-soal",
+    "image": "assets/images_ai/tekisuto/861.webp"
   },
   {
     "id": "imj_25_1",
@@ -8885,7 +9608,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "じゃがいも",
     "romaji": "",
-    "arti": "Kentang"
+    "arti": "Kentang",
+    "image": "assets/images_ai/tekisuto/862.webp"
   },
   {
     "id": "imj_25_2",
@@ -8895,7 +9619,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "しゅうちゅうします",
     "romaji": "",
-    "arti": "Konsentrasi"
+    "arti": "Konsentrasi",
+    "image": "assets/images_ai/tekisuto/863.webp"
   },
   {
     "id": "imj_25_3",
@@ -8905,7 +9630,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "しょう月（がつ）",
     "romaji": "",
-    "arti": "Tahun baru"
+    "arti": "Tahun baru",
+    "image": "assets/images_ai/tekisuto/864.webp"
   },
   {
     "id": "imj_25_4",
@@ -8915,7 +9641,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "たおれます",
     "romaji": "",
-    "arti": "Roboh"
+    "arti": "Roboh",
+    "image": "assets/images_ai/tekisuto/865.webp"
   },
   {
     "id": "imj_25_5",
@@ -8925,7 +9652,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "ちょうせつします",
     "romaji": "",
-    "arti": "Mengoperasikan"
+    "arti": "Mengoperasikan",
+    "image": "assets/images_ai/tekisuto/866.webp"
   },
   {
     "id": "imj_25_6",
@@ -8935,7 +9663,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "つづけます",
     "romaji": "",
-    "arti": "Melanjutkan"
+    "arti": "Melanjutkan",
+    "image": "assets/images_ai/tekisuto/867.webp"
   },
   {
     "id": "imj_25_7",
@@ -8945,7 +9674,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "つよい",
     "romaji": "",
-    "arti": "Kuat"
+    "arti": "Kuat",
+    "image": "assets/images_ai/tekisuto/868.webp"
   },
   {
     "id": "imj_25_8",
@@ -8955,7 +9685,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "とうもろこし",
     "romaji": "",
-    "arti": "Jagung"
+    "arti": "Jagung",
+    "image": "assets/images_ai/tekisuto/869.webp"
   },
   {
     "id": "imj_25_9",
@@ -8965,7 +9696,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "ねだん",
     "romaji": "",
-    "arti": "Harga"
+    "arti": "Harga",
+    "image": "assets/images_ai/tekisuto/870.webp"
   },
   {
     "id": "imj_25_10",
@@ -8975,7 +9707,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "はれます",
     "romaji": "",
-    "arti": "Cerah"
+    "arti": "Cerah",
+    "image": "assets/images_ai/tekisuto/871.webp"
   },
   {
     "id": "imj_25_11",
@@ -8985,7 +9718,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "日（ひ）の出（で）",
     "romaji": "",
-    "arti": "Matahari terbit"
+    "arti": "Matahari terbit",
+    "image": "assets/images_ai/tekisuto/872.webp"
   },
   {
     "id": "imj_25_12",
@@ -8995,7 +9729,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "ふきます",
     "romaji": "",
-    "arti": "Mengelap"
+    "arti": "Mengelap",
+    "image": "assets/images_ai/tekisuto/873.webp"
   },
   {
     "id": "imj_25_13",
@@ -9005,7 +9740,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "ボート",
     "romaji": "",
-    "arti": "Kapal/Boat"
+    "arti": "Kapal/Boat",
+    "image": "assets/images_ai/tekisuto/874.webp"
   },
   {
     "id": "imj_25_14",
@@ -9015,7 +9751,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "ボーナス",
     "romaji": "",
-    "arti": "Bonus"
+    "arti": "Bonus",
+    "image": "assets/images_ai/tekisuto/875.webp"
   },
   {
     "id": "imj_25_15",
@@ -9025,7 +9762,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "ゆうがた",
     "romaji": "",
-    "arti": "Sore/senja"
+    "arti": "Sore/senja",
+    "image": "assets/images_ai/tekisuto/876.webp"
   },
   {
     "id": "imj_25_16",
@@ -9035,7 +9773,8 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "よてい",
     "romaji": "",
-    "arti": "Rencana"
+    "arti": "Rencana",
+    "image": "assets/images_ai/tekisuto/877.webp"
   },
   {
     "id": "imj_25_17",
@@ -9045,6 +9784,7 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Rencana, Cuaca & Kerja",
     "jp": "リーダー",
     "romaji": "",
-    "arti": "Ketua"
+    "arti": "Ketua",
+    "image": "assets/images_ai/tekisuto/878.webp"
   }
 ];
