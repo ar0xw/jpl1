@@ -192,7 +192,7 @@ const IMJAPAN_VOCAB = [
     "babTitle": "Perkenalan & Negara",
     "jp": "おいくつ",
     "romaji": "",
-    "arti": "Berapa umurnya..?",
+    "arti": "Umur berapa (sopan)",
     "image": "assets/images_ai/tekisuto/006.webp"
   },
   {

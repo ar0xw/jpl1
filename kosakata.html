@@ -638,7 +638,8 @@
       .ar-select { font-size: 11px; }
     }
     @media (orientation: landscape) and (max-height: 600px) {
-      #gridContainer { grid-template-columns: 1fr !important; }
+      #gridContainer { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      #gridContainer .grid-card-text { text-align: center; }
     }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
@@ -1399,7 +1400,7 @@
           ${mediaHtml}
 
           ${vocabInsideBox ? '' : `
-          <div>
+          <div class="grid-card-text">
             <div class="font-jp grid-word ${gridWordSizeClass(card)} font-black">
               ${formatRuby(card)}
             </div>
