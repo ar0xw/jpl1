@@ -212,6 +212,41 @@
     }
 
     .kanji-level-btn.active { background-color: var(--nb-blue) !important; border-color: var(--nb-blue) !important; color: var(--nb-bg) !important; }
+    .kanji-diff-btn.active[data-difficulty="easy"] { background-color: var(--nb-mint) !important; border-color: var(--nb-mint-ink) !important; color: var(--nb-mint-ink) !important; }
+    .kanji-diff-btn.active[data-difficulty="neutral"] { background-color: var(--nb-yellow) !important; border-color: var(--nb-yellow-ink) !important; color: var(--nb-yellow-ink) !important; }
+    .kanji-diff-btn.active[data-difficulty="hard"] { background-color: var(--nb-coral) !important; border-color: var(--nb-coral-ink) !important; color: var(--nb-coral-ink) !important; }
+    .kanji-swipe-guide {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 520px;
+      margin: 10px auto 0;
+      padding: 9px 11px;
+      border: 1px solid var(--nb-border);
+      border-radius: 4px;
+      background: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .kanji-swipe-guide[hidden] { display: none !important; }
+    .kanji-swipe-guide .ksg-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      line-height: 1;
+      flex: 0 0 auto;
+      animation: ksgSlide 1.4s ease-in-out infinite;
+    }
+    .kanji-swipe-guide .ksg-text { flex: 1 1 auto; min-width: 0; }
+    .kanji-swipe-guide .ksg-text small { display: block; margin-top: 1px; font-size: 10px; font-weight: 500; color: var(--nb-muted); }
+    .kanji-swipe-guide button { flex: 0 0 auto; font-size: 10px !important; padding: 5px 8px !important; }
+    @keyframes ksgSlide {
+      0%, 100% { transform: translateX(-3px); opacity: .65; }
+      50% { transform: translateX(3px); opacity: 1; }
+    }
     #kanjiStage { width: 100%; height: 340px; perspective: 1200px; }
     #kanjiChar { font-size: 7rem; }
 
@@ -417,6 +452,12 @@
             <select id="kanjiBabSelect" class="nb-btn px-2 py-1 text-[11px] font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);"></select>
           </label>
         </div>
+        <div id="kanjiDifficultyRow" class="flex flex-wrap items-center gap-2 px-1 py-1">
+          <span class="text-[11px] font-bold" style="color: var(--nb-muted);">Tandai:</span>
+          <button type="button" class="kanji-diff-btn nb-btn px-2.5 py-1 text-[11px] font-bold" data-difficulty="easy" aria-pressed="false" style="background-color: var(--nb-surface); color: var(--nb-ink);">Mudah</button>
+          <button type="button" class="kanji-diff-btn nb-btn px-2.5 py-1 text-[11px] font-bold" data-difficulty="neutral" aria-pressed="false" style="background-color: var(--nb-surface); color: var(--nb-ink);">Netral</button>
+          <button type="button" class="kanji-diff-btn nb-btn px-2.5 py-1 text-[11px] font-bold" data-difficulty="hard" aria-pressed="false" style="background-color: var(--nb-surface); color: var(--nb-ink);">Sulit</button>
+        </div>
         <div class="w-full h-2 border-[1.5px] rounded-sm overflow-hidden" id="kanjiProgressWrap" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
           <div id="kanjiProgressBar" class="h-full transition-all duration-300" style="width: 0%; background-color: var(--nb-blue);"></div>
         </div>
@@ -573,6 +614,11 @@
             <span class="fc-hint-bar">Ketuk untuk kembali ke depan</span>
           </div>
         </div>
+      </div>
+      <div id="kanjiSwipeGuide" class="kanji-swipe-guide" hidden>
+        <span class="ksg-arrows" aria-hidden="true"><span>&larr;</span><span>&rarr;</span></span>
+        <span class="ksg-text">Geser kartu kiri / kanan<small>Untuk ganti kanji tanpa menekan tombol.</small></span>
+        <button type="button" id="kanjiSwipeGuideClose" class="nb-btn font-bold" style="background: var(--nb-surface); color: var(--nb-ink);">Mengerti</button>
       </div>
     </div>
 
@@ -1043,11 +1089,15 @@
     const KANJI_ALL = (typeof KANJI_600_DATA !== 'undefined') ? KANJI_600_DATA.slice() : [];
     const KANJI_BAB_ALL = (typeof KANJI_BAB_DATA !== 'undefined') ? KANJI_BAB_DATA.slice() : [];
     const KANJI_STORE = 'nihongo_kanji_flash_v1';
+    const KANJI_DIFF_STORE = 'nihongo_kanji_difficulty_v1';
+    const KANJI_GUIDE_STORE = 'nihongo_kanji_swipe_guide_v1';
     let flashKind = 'kana'; // 'kana' | 'kanji'
     let kanjiLevelFilter = 'all';
     let kanjiBabFilter = 'all';
     let kanjiDeck = KANJI_ALL.slice();
     let kanjiIndex = 0;
+    let kanjiDifficulty = {};
+    try { kanjiDifficulty = JSON.parse(localStorage.getItem(KANJI_DIFF_STORE) || '{}') || {}; } catch (e) { kanjiDifficulty = {}; }
 
     let hiraganaMastered = new Set();
     let katakanaMastered = new Set();
@@ -1113,6 +1163,10 @@
     const kanjiControls = document.getElementById('kanjiControls');
     const kanjiBabRow = document.getElementById('kanjiBabRow');
     const kanjiBabSelect = document.getElementById('kanjiBabSelect');
+    const kanjiDifficultyRow = document.getElementById('kanjiDifficultyRow');
+    const kanjiSwipeGuide = document.getElementById('kanjiSwipeGuide');
+    const kanjiSwipeGuideClose = document.getElementById('kanjiSwipeGuideClose');
+    const kanjiStageEl = document.getElementById('kanjiStage');
     const kanjiView = document.getElementById('kanjiView');
     const voicePanel = document.getElementById('voicePanel');
     const kanaFooterNav = document.getElementById('kanaFooterNav');
