@@ -1910,8 +1910,12 @@
     });
 
     const layout = navLayoutFromOverrides(map);
-    applyNavOrder(layout.order);
-    applyNavHidden(layout);
+    const navGroups = document.querySelectorAll('[data-nav-group]');
+    const onlyLainnya = navGroups.length === 1 && navGroups[0].dataset.navGroup === 'lainnya';
+    if (!onlyLainnya) {
+      applyNavOrder(layout.order);
+      applyNavHidden(layout);
+    }
 
     navApplied = map;
     updateResetMenuButton();
