@@ -2524,8 +2524,15 @@
     initAuth();
     loadCardOverrides();
     const initParams = new URLSearchParams(location.search);
-    const initialKind = (initParams.get('kind') === 'kanji' || initParams.get('deck') === 'kanji') ? 'kanji' : 'kana';
+    const onlyKanji = initParams.get('only') === 'kanji';
+    const initialKind = (onlyKanji || initParams.get('kind') === 'kanji' || initParams.get('deck') === 'kanji') ? 'kanji' : 'kana';
     setFlashKind(initialKind);
+    if (onlyKanji) {
+      const kindSwitch = document.getElementById('flashKindSwitch');
+      if (kindSwitch) kindSwitch.style.display = 'none';
+      const systemBadge = document.getElementById('systemIconBadge');
+      if (systemBadge) systemBadge.textContent = '漢';
+    }
   </script>
   <script src="data/live-edit.js" defer></script>
   <script src="data/page-track.js" defer></script>
