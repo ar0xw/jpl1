@@ -60,10 +60,23 @@
       { label: 'Profil', href: 'profile.html', key: 'profile' },
     ],
     lainnya: [
-      { label: 'About', href: 'about.html', key: 'about' },
-      { label: 'Contact', href: 'contact.html', key: 'contact' },
+      { label: 'Cetak', href: 'print.html', key: 'print', ownerOnly: true },
+      { label: 'About', href: 'about.html', key: 'about', ownerOnly: true },
+      { label: 'Contact', href: 'contact.html', key: 'contact', ownerOnly: true },
+      { label: 'Panel Admin', href: 'admin.html', key: 'admin', ownerOnly: true },
     ],
   };
+
+  const OWNER_EMAIL = 'aridlwan1@gmail.com';
+
+  function isOwner() {
+    try {
+      const user = JSON.parse(localStorage.getItem('nihongo_user_v1') || 'null');
+      return String(user && user.email || '').toLowerCase() === OWNER_EMAIL;
+    } catch (e) {
+      return false;
+    }
+  }
 
   function escapeHtml(str) {
     return String(str || '')
@@ -213,17 +226,22 @@
       },
     ];
 
-    const groupsMarkup = groups.map((g) => `
+    const owner = isOwner();
+    const visibleGroups = groups.filter((g) => g.key !== 'lainnya' || owner);
+    const groupsMarkup = visibleGroups.map((g) => {
+      const items = (SITE_ITEMS[g.key] || []).filter((item) => !item.ownerOnly || owner);
+      return `
       <div data-nav-group="${g.key}">
         <button type="button" id="btnBurgerGroup_${g.key}" onclick="window.toggleBurgerGroup('${g.key}')" aria-expanded="${g.defaultOpen}" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: ${g.bg}; color: ${g.ink};">
           <span data-nav-text="group:${g.key}">${g.label}</span>
           ${chevronSvg(g.defaultOpen)}
         </button>
         <div id="burgerGroup_${g.key}" data-burger-group="${g.key}" class="${g.defaultOpen ? '' : 'hidden '}mt-1.5 pl-2.5 ml-1.5 border-l space-y-1" style="border-color: var(--nb-border);">
-          ${renderSubRows(SITE_ITEMS[g.key], activePage, g.key)}
+          ${renderSubRows(items, activePage, g.key)}
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
 
     const profName = getActiveProfileName();
     const profileLabel = profName ? escapeHtml(profName) : 'Profil';
@@ -352,4 +370,5 @@
 
   window.mountSiteNav = mountSiteNav;
   mountSiteNav();
+  window.addEventListener('nihongo-auth-change', mountSiteNav);
 })();
