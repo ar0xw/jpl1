@@ -401,6 +401,7 @@
             <button type="button" data-kanji-level="N5" class="kanji-level-btn nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap">N5 79</button>
             <button type="button" data-kanji-level="N4" class="kanji-level-btn nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap">N4 166</button>
             <button type="button" data-kanji-level="N3" class="kanji-level-btn nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap">N3 367</button>
+            <button type="button" data-kanji-level="tekisuto" id="kanjiBabTabBtn" class="kanji-level-btn nb-btn px-1 py-1.5 text-[11px] font-bold whitespace-nowrap">Tekisuto 131</button>
           </div>
           <div class="flash-toolbar-right">
             <span id="kanjiCounter" class="font-mono font-bold text-xs">1 / 612</span>
@@ -409,6 +410,12 @@
               <span>Acak</span>
             </button>
           </div>
+        </div>
+        <div id="kanjiBabRow" class="flex items-center gap-2 px-1 py-1" style="display: none;">
+          <label class="flex items-center gap-2 text-[11px] font-bold" style="color: var(--nb-muted);">
+            <span>Filter Bab Tekisuto</span>
+            <select id="kanjiBabSelect" class="nb-btn px-2 py-1 text-[11px] font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);"></select>
+          </label>
         </div>
         <div class="w-full h-2 border-[1.5px] rounded-sm overflow-hidden" id="kanjiProgressWrap" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
           <div id="kanjiProgressBar" class="h-full transition-all duration-300" style="width: 0%; background-color: var(--nb-blue);"></div>
@@ -790,6 +797,7 @@
   <script src="data/nihongo-auth.js"></script>
   <script src="data/kana-cards.js"></script>
   <script src="data/kanji-600.js"></script>
+  <script src="data/kanji-bab.js"></script>
   <script>
     // =========================================================================
     // DATABASE HIRAGANA (71 KARAKTER)
@@ -1033,9 +1041,11 @@
 
     // State Flashcard Kanji (digabung ke halaman ini)
     const KANJI_ALL = (typeof KANJI_600_DATA !== 'undefined') ? KANJI_600_DATA.slice() : [];
+    const KANJI_BAB_ALL = (typeof KANJI_BAB_DATA !== 'undefined') ? KANJI_BAB_DATA.slice() : [];
     const KANJI_STORE = 'nihongo_kanji_flash_v1';
     let flashKind = 'kana'; // 'kana' | 'kanji'
     let kanjiLevelFilter = 'all';
+    let kanjiBabFilter = 'all';
     let kanjiDeck = KANJI_ALL.slice();
     let kanjiIndex = 0;
 
@@ -1101,6 +1111,8 @@
     const kanaInfoRow = document.getElementById('kanaInfoRow');
     const kanaProgressWrap = document.getElementById('kanaProgressWrap');
     const kanjiControls = document.getElementById('kanjiControls');
+    const kanjiBabRow = document.getElementById('kanjiBabRow');
+    const kanjiBabSelect = document.getElementById('kanjiBabSelect');
     const kanjiView = document.getElementById('kanjiView');
     const voicePanel = document.getElementById('voicePanel');
     const kanaFooterNav = document.getElementById('kanaFooterNav');
@@ -2048,13 +2060,36 @@
     }
 
     function kanjiDeckFor(level) {
+      if (level === 'tekisuto') {
+        if (!KANJI_BAB_ALL.length) return [];
+        let list = KANJI_BAB_ALL.slice();
+        if (kanjiBabFilter !== 'all') {
+          const bab = Number(kanjiBabFilter);
+          list = list.filter((k) => Array.isArray(k.babs) && k.babs.includes(bab));
+        }
+        return list;
+      }
       if (!KANJI_ALL.length) return [];
       return level === 'all' ? KANJI_ALL.slice() : KANJI_ALL.filter((k) => k.level === level);
     }
 
+    function initKanjiBabOptions() {
+      if (kanjiBabSelect) {
+        const opts = ['<option value="all">Semua Bab 1–25</option>'];
+        for (let bab = 1; bab <= 25; bab += 1) {
+          const count = KANJI_BAB_ALL.filter((k) => Array.isArray(k.babs) && k.babs.includes(bab)).length;
+          opts.push(`<option value="${bab}">Bab ${bab} (${count})</option>`);
+        }
+        kanjiBabSelect.innerHTML = opts.join('');
+        kanjiBabSelect.value = kanjiBabFilter;
+      }
+      const babTab = document.getElementById('kanjiBabTabBtn');
+      if (babTab && KANJI_BAB_ALL.length) babTab.textContent = `Tekisuto ${KANJI_BAB_ALL.length}`;
+    }
+
     function saveKanjiState() {
       try {
-        localStorage.setItem(KANJI_STORE, JSON.stringify({ level: kanjiLevelFilter, index: kanjiIndex }));
+        localStorage.setItem(KANJI_STORE, JSON.stringify({ level: kanjiLevelFilter, bab: kanjiBabFilter, index: kanjiIndex }));
       } catch (e) {}
     }
 
@@ -2094,12 +2129,14 @@
     }
 
     function setKanjiLevel(level) {
-      kanjiLevelFilter = ['all', 'N5', 'N4', 'N3'].includes(level) ? level : 'all';
+      kanjiLevelFilter = ['all', 'N5', 'N4', 'N3', 'tekisuto'].includes(level) ? level : 'all';
       kanjiDeck = kanjiDeckFor(kanjiLevelFilter);
       kanjiIndex = 0;
+      if (kanjiBabRow) kanjiBabRow.style.display = kanjiLevelFilter === 'tekisuto' ? 'flex' : 'none';
       document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.kanjiLevel === kanjiLevelFilter);
       });
+      updatePanelHead();
       renderKanji();
       saveKanjiState();
     }
@@ -2109,7 +2146,13 @@
       if (isKanji) {
         panelIcon.textContent = '漢';
         panelTitle.textContent = 'Flashcard Kanji';
-        panelSubtitle.textContent = '612 kanji · JLPT N5–N3 · ketuk kartu untuk balik';
+        if (kanjiLevelFilter === 'tekisuto') {
+          const range = kanjiBabFilter === 'all' ? 'Bab 1–25' : `Bab ${kanjiBabFilter}`;
+          panelSubtitle.textContent = `${kanjiDeck.length} kanji · Tekisuto ${range} · ketuk kartu untuk balik`;
+          masteredSummaryEl.textContent = `${kanjiDeck.length} kanji · Tekisuto`;
+        } else {
+          panelSubtitle.textContent = '612 kanji · JLPT N5–N3 · ketuk kartu untuk balik';
+        }
         return;
       }
       const isHira = currentSystem === 'hiragana';
@@ -2144,7 +2187,10 @@
         studyFooterEl.classList.remove('hidden');
         kanaFooterNav.style.display = 'none';
         kanjiFooterNav.style.display = 'flex';
-        masteredSummaryEl.textContent = `${KANJI_ALL.length} kanji · N5–N3`;
+        masteredSummaryEl.textContent = kanjiLevelFilter === 'tekisuto'
+          ? `${kanjiDeck.length} kanji · Tekisuto`
+          : `${KANJI_ALL.length} kanji · N5–N3`;
+        if (kanjiBabRow) kanjiBabRow.style.display = kanjiLevelFilter === 'tekisuto' ? 'flex' : 'none';
         renderKanji();
       } else {
         kanjiView.style.display = 'none';
@@ -2177,6 +2223,18 @@
         setKanjiLevel(btn.dataset.kanjiLevel);
       });
     });
+    if (kanjiBabSelect) {
+      kanjiBabSelect.addEventListener('change', () => {
+        kanjiBabFilter = kanjiBabSelect.value || 'all';
+        if (kanjiLevelFilter === 'tekisuto') {
+          kanjiDeck = kanjiDeckFor('tekisuto');
+          kanjiIndex = 0;
+          updatePanelHead();
+          renderKanji();
+        }
+        saveKanjiState();
+      });
+    }
     kanjiShuffleBtn.addEventListener('click', () => {
       if (!kanjiDeck.length) return;
       triggerHaptic(15);
@@ -2203,15 +2261,21 @@
       else if (event.key === 'ArrowLeft') kanjiGo(-1);
     });
 
+    initKanjiBabOptions();
     try {
       const savedKanji = JSON.parse(localStorage.getItem(KANJI_STORE) || 'null');
-      if (savedKanji && ['all', 'N5', 'N4', 'N3'].includes(savedKanji.level)) {
+      if (savedKanji && ['all', 'N5', 'N4', 'N3', 'tekisuto'].includes(savedKanji.level)) {
         kanjiLevelFilter = savedKanji.level;
+        if (savedKanji.bab === 'all' || (Number(savedKanji.bab) >= 1 && Number(savedKanji.bab) <= 25)) {
+          kanjiBabFilter = String(savedKanji.bab);
+        }
+        if (kanjiBabSelect) kanjiBabSelect.value = kanjiBabFilter;
         kanjiDeck = kanjiDeckFor(kanjiLevelFilter);
         const idx = Number(savedKanji.index);
         if (Number.isFinite(idx) && idx >= 0 && idx < kanjiDeck.length) kanjiIndex = idx;
       }
     } catch (e) {}
+    if (kanjiBabRow) kanjiBabRow.style.display = kanjiLevelFilter === 'tekisuto' ? 'flex' : 'none';
     document.querySelectorAll('[data-kanji-level]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.kanjiLevel === kanjiLevelFilter);
     });
