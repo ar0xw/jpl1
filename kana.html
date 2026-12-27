@@ -2147,6 +2147,38 @@
       } catch (e) {}
     }
 
+    function renderKanjiDifficulty() {
+      const current = kanjiDeck[kanjiIndex];
+      const rating = current ? kanjiDifficulty[current.kanji] : '';
+      document.querySelectorAll('.kanji-diff-btn').forEach((btn) => {
+        const active = btn.dataset.difficulty === rating;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function setKanjiDifficulty(level) {
+      const current = kanjiDeck[kanjiIndex];
+      if (!current || !['easy', 'neutral', 'hard'].includes(level)) return;
+      kanjiDifficulty[current.kanji] = level;
+      try { localStorage.setItem(KANJI_DIFF_STORE, JSON.stringify(kanjiDifficulty)); } catch (e) {}
+      renderKanjiDifficulty();
+      const labels = { easy: 'Mudah', neutral: 'Netral', hard: 'Sulit' };
+      showToast(`"${current.kanji}" ditandai ${labels[level]}.`);
+    }
+
+    function hideKanjiSwipeGuide() {
+      if (kanjiSwipeGuide) kanjiSwipeGuide.hidden = true;
+      try { localStorage.setItem(KANJI_GUIDE_STORE, '1'); } catch (e) {}
+    }
+
+    function maybeShowKanjiSwipeGuide() {
+      if (!kanjiSwipeGuide) return;
+      let seen = false;
+      try { seen = localStorage.getItem(KANJI_GUIDE_STORE) === '1'; } catch (e) {}
+      kanjiSwipeGuide.hidden = seen || flashKind !== 'kanji';
+    }
+
     function renderKanji() {
       if (!kanjiCounterEl) return;
       if (!kanjiDeck.length) {
@@ -2158,6 +2190,7 @@
         kanjiLevelBackEl.textContent = '—';
         kanjiCounterEl.textContent = '0 / 0';
         kanjiProgressBarEl.style.width = '0%';
+        renderKanjiDifficulty();
         return;
       }
       if (kanjiIndex < 0) kanjiIndex = 0;
@@ -2173,6 +2206,7 @@
       kanjiCounterEl.textContent = `${kanjiIndex + 1} / ${kanjiDeck.length}`;
       kanjiProgressBarEl.style.width = `${((kanjiIndex + 1) / kanjiDeck.length) * 100}%`;
       kanjiCardEl.classList.remove('is-flipped');
+      renderKanjiDifficulty();
     }
 
     function kanjiGo(delta) {
