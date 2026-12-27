@@ -1,24 +1,8 @@
 (function () {
   var SITE_ITEMS = {
-    belajar: [
-      { label: 'Roadmap & Rencana', href: 'roadmap.html', key: 'roadmap' },
-      { label: 'Mengenal Kana', href: 'mengenal-kana.html', key: 'mengenal-kana' },
-      { label: 'Flashcard Kana & Kanji', href: 'kana.html', key: 'kana' },
-      { label: 'Flashcard Kata', href: 'flashcard-deck.html?deck=kerja', key: 'flashcard-deck' },
-      { label: 'Kosakata Bergambar (914)', href: 'kosakata.html', key: 'kosakata' },
-      { label: 'Kotoba Tekisuto (878)', href: 'imjapan.html', key: 'imjapan' },
-      { label: 'Catatan Penting per Bab', href: 'catatan-penting.html', key: 'catatan-penting' },
-      { label: 'Buku Tekisito (Bab 1–25)', href: 'modul.html', key: 'modul' }
-    ],
-    latihan: [
-      { label: 'Hafalan 4 Lembar', href: 'hafalan-4-lembar.html', key: 'hafalan-4-lembar' },
-      { label: 'Latihan Tulis Kana', href: 'tulis.html', key: 'tulis' },
-      { label: 'Tekisuto no Kotoba (878)', href: 'tekisuto.html', key: 'tekisuto' }
-    ],
-    akun: [
-      { label: 'Track Progress', href: 'progress.html', key: 'progress' },
-      { label: 'Profil', href: 'profile.html', key: 'profile' }
-    ],
+    belajar: [],
+    latihan: [],
+    akun: [],
     lainnya: [
       { label: 'Cetak', href: 'print.html', key: 'print', ownerOnly: true },
       { label: 'About', href: 'about.html', key: 'about', ownerOnly: true },
@@ -39,9 +23,6 @@
   }
 
   var GROUPS = [
-    { key: 'belajar', label: 'Belajar', cls: 'belajar' },
-    { key: 'latihan', label: 'Latihan', cls: 'latihan' },
-    { key: 'akun', label: 'Akun & Progress', cls: 'akun' },
     { key: 'lainnya', label: 'Lainnya', cls: 'lainnya' }
   ];
 
@@ -55,11 +36,16 @@
 
   function buildPanel() {
     var panel = document.getElementById('navBurgerPanel');
+    var btn = document.getElementById('appBurgerBtn');
     if (!panel) return;
     var owner = isOwner();
-    panel.innerHTML = GROUPS.filter(function (group) {
-      return group.key !== 'lainnya' || owner;
-    }).map(function (group) {
+    if (!owner) {
+      panel.hidden = true;
+      if (btn) btn.style.display = 'none';
+      return;
+    }
+    if (btn) btn.style.display = '';
+    panel.innerHTML = GROUPS.map(function (group) {
       var items = (SITE_ITEMS[group.key] || []).filter(function (item) {
         return !item.ownerOnly || owner;
       });

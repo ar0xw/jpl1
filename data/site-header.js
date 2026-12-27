@@ -15,34 +15,6 @@
 
   const NAV_GROUPS = [
     {
-      label: 'Belajar',
-      items: [
-        { key: 'roadmap', label: 'Roadmap & Rencana', href: 'roadmap.html' },
-        { key: 'mengenal-kana', label: 'Mengenal Kana', href: 'mengenal-kana.html' },
-        { key: 'kana', label: 'Flashcard Kana & Kanji', href: 'kana.html' },
-        { key: 'flashcard-deck', label: 'Flashcard Kata', href: 'flashcard-deck.html?deck=kerja' },
-        { key: 'kosakata', label: 'Kosakata Bergambar', href: 'kosakata.html' },
-        { key: 'imjapan', label: 'Kotoba Tekisuto (878)', href: 'imjapan.html' },
-        { key: 'catatan-penting', label: 'Catatan Penting per Bab', href: 'catatan-penting.html' },
-        { key: 'modul', label: 'Buku Tekisito', href: 'modul.html' },
-      ],
-    },
-    {
-      label: 'Latihan',
-      items: [
-        { key: 'hafalan-4-lembar', label: 'Hafalan 4 Lembar', href: 'hafalan-4-lembar.html' },
-        { key: 'tulis', label: 'Latihan Tulis Kana', href: 'tulis.html' },
-        { key: 'tekisuto', label: 'Tekisuto no Kotoba', href: 'tekisuto.html' },
-      ],
-    },
-    {
-      label: 'Akun',
-      items: [
-        { key: 'progress', label: 'Track Progress', href: 'progress.html' },
-        { key: 'profile', label: 'Profil', href: 'profile.html' },
-      ],
-    },
-    {
       label: 'Lainnya',
       items: [
         { key: 'print', label: 'Cetak', href: 'print.html', ownerOnly: true },
@@ -309,7 +281,6 @@
             <span>Menu</span>
           </button>
           <div id="nbshMenuPanel" class="nbsh-panel" hidden>
-            <a class="nbsh-home-link" href="index.html">&larr; Kembali ke Beranda</a>
             ${groupsHtml}
           </div>
         </div>
@@ -321,6 +292,7 @@
   document.body.classList.add('nbsh-has-header');
 
   const menuBtn = header.querySelector('#nbshMenuBtn');
+  if (menuBtn && !groupsHtml) menuBtn.style.display = 'none';
   const menuIcon = header.querySelector('#nbshMenuIcon');
   const panel = header.querySelector('#nbshMenuPanel');
 
