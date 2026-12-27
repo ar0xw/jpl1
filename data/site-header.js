@@ -45,11 +45,24 @@
     {
       label: 'Lainnya',
       items: [
-        { key: 'about', label: 'About', href: 'about.html' },
-        { key: 'contact', label: 'Contact', href: 'contact.html' },
+        { key: 'print', label: 'Cetak', href: 'print.html', ownerOnly: true },
+        { key: 'about', label: 'About', href: 'about.html', ownerOnly: true },
+        { key: 'contact', label: 'Contact', href: 'contact.html', ownerOnly: true },
+        { key: 'admin', label: 'Panel Admin', href: 'admin.html', ownerOnly: true },
       ],
     },
   ];
+
+  const OWNER_EMAIL = 'aridlwan1@gmail.com';
+
+  function isOwner() {
+    try {
+      const user = JSON.parse(localStorage.getItem('nihongo_user_v1') || 'null');
+      return String(user && user.email || '').toLowerCase() === OWNER_EMAIL;
+    } catch (e) {
+      return false;
+    }
+  }
 
   const currentPage = (() => {
     const file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/i, '');
@@ -266,7 +279,11 @@
   `;
   document.head.appendChild(style);
 
-  const groupsHtml = NAV_GROUPS.map((group) => `
+  const owner = isOwner();
+  const groupsHtml = NAV_GROUPS.map((group) => ({
+    ...group,
+    items: group.items.filter((item) => !item.ownerOnly || owner),
+  })).filter((group) => group.items.length).map((group) => `
     <div class="nbsh-group">
       <div class="nbsh-group-label">${group.label}</div>
       ${group.items.map((item) => `

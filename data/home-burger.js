@@ -20,10 +20,23 @@
       { label: 'Profil', href: 'profile.html', key: 'profile' }
     ],
     lainnya: [
-      { label: 'About', href: 'about.html', key: 'about' },
-      { label: 'Contact', href: 'contact.html', key: 'contact' }
+      { label: 'Cetak', href: 'print.html', key: 'print', ownerOnly: true },
+      { label: 'About', href: 'about.html', key: 'about', ownerOnly: true },
+      { label: 'Contact', href: 'contact.html', key: 'contact', ownerOnly: true },
+      { label: 'Panel Admin', href: 'admin.html', key: 'admin', ownerOnly: true }
     ]
   };
+
+  var OWNER_EMAIL = 'aridlwan1@gmail.com';
+
+  function isOwner() {
+    try {
+      var user = JSON.parse(localStorage.getItem('nihongo_user_v1') || 'null');
+      return String(user && user.email || '').toLowerCase() === OWNER_EMAIL;
+    } catch (e) {
+      return false;
+    }
+  }
 
   var GROUPS = [
     { key: 'belajar', label: 'Belajar', cls: 'belajar' },
@@ -43,8 +56,13 @@
   function buildPanel() {
     var panel = document.getElementById('navBurgerPanel');
     if (!panel) return;
-    panel.innerHTML = GROUPS.map(function (group) {
-      var items = SITE_ITEMS[group.key] || [];
+    var owner = isOwner();
+    panel.innerHTML = GROUPS.filter(function (group) {
+      return group.key !== 'lainnya' || owner;
+    }).map(function (group) {
+      var items = (SITE_ITEMS[group.key] || []).filter(function (item) {
+        return !item.ownerOnly || owner;
+      });
       return '<div class="app-burger__group">' +
         '<div class="app-burger__group-title app-burger__group-title--' + group.cls + '">' + escapeHtml(group.label) + '</div>' +
         items.map(function (item) {
@@ -69,6 +87,7 @@
   }
 
   buildPanel();
+  window.addEventListener('nihongo-auth-change', buildPanel);
 
   var btn = document.getElementById('appBurgerBtn');
   var panel = document.getElementById('navBurgerPanel');

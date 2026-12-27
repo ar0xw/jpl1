@@ -60,6 +60,9 @@
         fn(user);
       } catch {}
     });
+    try {
+      window.dispatchEvent(new CustomEvent('nihongo-auth-change', { detail: user }));
+    } catch {}
   }
 
   async function api(path, options = {}) {
