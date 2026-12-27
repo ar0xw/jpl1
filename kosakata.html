@@ -724,6 +724,9 @@
         <button onclick="setViewMode('grid')" id="btnViewGrid" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">
           Galeri Grid
         </button>
+        <button onclick="setViewMode('single')" id="btnViewSingle" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+          Single
+        </button>
         <button onclick="setViewMode('table')" id="btnViewTable" class="view-btn nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Tabel
         </button>
@@ -787,6 +790,29 @@
         <!-- Rendered by JS -->
       </div>
 
+    </section>
+
+    <!-- =======================================================================
+         2b. MODE SINGLE VIEW PER KOTOBA
+         ======================================================================= -->
+    <section id="viewSingle" class="w-full hidden flex-col items-center max-w-xl">
+      <div class="w-full flex items-center justify-between gap-2 mb-3">
+        <span class="font-mono text-xs font-bold" id="singleProgress" style="color: var(--nb-muted);">0 / 0</span>
+        <span class="text-xs font-mono font-bold px-2.5 py-1 rounded border-[1.5px]" id="singleBadge" style="background-color: var(--nb-surface-alt); border-color: var(--nb-border); color: var(--nb-ink);"></span>
+      </div>
+
+      <div id="singleCard" class="w-full nb-card p-5 sm:p-7 flex flex-col items-center text-center gap-4"></div>
+
+      <div class="w-full flex items-center justify-between gap-3 mt-5">
+        <button type="button" onclick="prevSingle()" class="nb-btn flex-1 py-3 px-4 font-bold text-sm flex items-center justify-center gap-2" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span>Sebelumnya</span>
+        </button>
+        <button type="button" onclick="nextSingle()" class="nb-btn flex-1 py-3 px-4 font-bold text-sm flex items-center justify-center gap-2" style="background-color: var(--nb-blue); color: #FFFFFF;">
+          <span>Selanjutnya</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
     </section>
 
     <!-- =======================================================================
@@ -1187,6 +1213,7 @@
       updateImjapanFilterUI();
       currentIndex = 0;
       if (currentView === 'grid') handleSearch();
+      else if (currentView === 'single') renderSingle();
       else if (currentView === 'table') renderTable();
       else if (currentView === 'quiz') startQuiz();
     }
@@ -1236,6 +1263,8 @@
 
       if (currentView === 'grid') {
         renderGrid();
+      } else if (currentView === 'single') {
+        renderSingle();
       } else if (currentView === 'table') {
         renderTable();
       } else if (currentView === 'quiz') {
@@ -1247,9 +1276,10 @@
     function setViewMode(mode) {
       clearQuizAutoNext();
       if (typeof stopAutoRead === 'function') stopAutoRead();
-      if (!['grid', 'table', 'quiz'].includes(mode)) mode = 'grid';
+      if (!['grid', 'single', 'table', 'quiz'].includes(mode)) mode = 'grid';
       currentView = mode;
       document.getElementById('viewGrid').classList.toggle('hidden', mode !== 'grid');
+      document.getElementById('viewSingle').classList.toggle('hidden', mode !== 'single');
       document.getElementById('viewTable').classList.toggle('hidden', mode !== 'table');
       document.getElementById('viewQuiz').classList.toggle('hidden', mode !== 'quiz');
 
@@ -1263,6 +1293,11 @@
         b.style.backgroundColor = 'var(--nb-yellow)';
         b.style.color = 'var(--nb-yellow-ink)';
         renderGrid();
+      } else if (mode === 'single') {
+        const b = document.getElementById('btnViewSingle');
+        b.style.backgroundColor = 'var(--nb-yellow)';
+        b.style.color = 'var(--nb-yellow-ink)';
+        renderSingle();
       } else if (mode === 'table') {
         const b = document.getElementById('btnViewTable');
         b.style.backgroundColor = 'var(--nb-yellow)';
@@ -1678,7 +1713,7 @@
       } else if (urlCat && ['sifat', 'kerja', 'benda', 'imjapan', 'fav'].includes(urlCat)) {
         setCategory(urlCat);
       }
-      if (urlMode === 'table' || urlMode === 'grid' || urlMode === 'quiz') {
+      if (urlMode === 'table' || urlMode === 'grid' || urlMode === 'single' || urlMode === 'quiz') {
         setViewMode(urlMode);
       }
     });
