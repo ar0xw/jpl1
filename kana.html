@@ -300,8 +300,8 @@
     .flash-footer { width: 100%; max-width: 520px; margin: 0 auto; padding: 10px 0 0; }
     #kanaFooterNav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     #kanaFooterNav button { padding: 9px 10px; font-size: 11.5px; }
-    #kanjiFooterNav { display: flex; justify-content: space-between; gap: 8px; }
-    #kanjiFooterNav button { padding: 7px 12px; font-size: 11.5px; flex: 0 1 auto; }
+    #kanjiFooterNav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    #kanjiFooterNav button { padding: 9px 10px; font-size: 11.5px; }
     @media (max-width: 640px) {
       .flash-page { padding: 12px 12px 32px; }
       .flash-panel { padding: 14px 12px 16px; }
@@ -312,7 +312,8 @@
       .flash-kind-tab small { font-size: 8.5px; }
       #kanjiStage { height: 300px; }
       #kanjiChar { font-size: 6.5rem; }
-      #kanjiFooterNav button { padding: 7px 10px; }
+      #kanjiFooterNav { gap: 6px; }
+      #kanjiFooterNav button { padding: 8px 6px; }
     }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
@@ -451,12 +452,6 @@
             <span>Filter Bab Tekisuto</span>
             <select id="kanjiBabSelect" class="nb-btn px-2 py-1 text-[11px] font-bold" style="background-color: var(--nb-surface); color: var(--nb-ink);"></select>
           </label>
-        </div>
-        <div id="kanjiDifficultyRow" class="flex flex-wrap items-center gap-2 px-1 py-1">
-          <span class="text-[11px] font-bold" style="color: var(--nb-muted);">Tandai:</span>
-          <button type="button" class="kanji-diff-btn nb-btn px-2.5 py-1 text-[11px] font-bold" data-difficulty="easy" aria-pressed="false" style="background-color: var(--nb-surface); color: var(--nb-ink);">Mudah</button>
-          <button type="button" class="kanji-diff-btn nb-btn px-2.5 py-1 text-[11px] font-bold" data-difficulty="neutral" aria-pressed="false" style="background-color: var(--nb-surface); color: var(--nb-ink);">Netral</button>
-          <button type="button" class="kanji-diff-btn nb-btn px-2.5 py-1 text-[11px] font-bold" data-difficulty="hard" aria-pressed="false" style="background-color: var(--nb-surface); color: var(--nb-ink);">Sulit</button>
         </div>
         <div class="w-full h-2 border-[1.5px] rounded-sm overflow-hidden" id="kanjiProgressWrap" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
           <div id="kanjiProgressBar" class="h-full transition-all duration-300" style="width: 0%; background-color: var(--nb-blue);"></div>
@@ -663,13 +658,10 @@
         Selanjutnya <span>&rarr;</span>
       </button>
     </div>
-    <div id="kanjiFooterNav" class="grid-cols-2 gap-2.5" style="display: none;">
-      <button id="kanjiPrevBtn" class="nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" style="background-color: var(--nb-surface); color: var(--nb-ink);">
-        <span>&larr;</span> Sebelumnya
-      </button>
-      <button id="kanjiNextBtn" class="nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" style="background-color: var(--nb-blue); color: #FFFFFF;">
-        Berikutnya <span>&rarr;</span>
-      </button>
+    <div id="kanjiFooterNav" class="gap-2.5" style="display: none;">
+      <button type="button" class="kanji-diff-btn nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" data-difficulty="easy" aria-pressed="false" style="background-color: var(--nb-surface); color: var(--nb-ink);">Mudah</button>
+      <button type="button" class="kanji-diff-btn nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" data-difficulty="neutral" aria-pressed="false" style="background-color: var(--nb-surface); color: var(--nb-ink);">Netral</button>
+      <button type="button" class="kanji-diff-btn nb-btn py-3 font-bold text-xs flex items-center justify-center gap-1" data-difficulty="hard" aria-pressed="false" style="background-color: var(--nb-surface); color: var(--nb-ink);">Sulit</button>
     </div>
   </footer>
     </div>
@@ -1163,7 +1155,6 @@
     const kanjiControls = document.getElementById('kanjiControls');
     const kanjiBabRow = document.getElementById('kanjiBabRow');
     const kanjiBabSelect = document.getElementById('kanjiBabSelect');
-    const kanjiDifficultyRow = document.getElementById('kanjiDifficultyRow');
     const kanjiSwipeGuide = document.getElementById('kanjiSwipeGuide');
     const kanjiSwipeGuideClose = document.getElementById('kanjiSwipeGuideClose');
     const kanjiStageEl = document.getElementById('kanjiStage');
@@ -1182,8 +1173,6 @@
     const kanjiCounterEl = document.getElementById('kanjiCounter');
     const kanjiProgressBarEl = document.getElementById('kanjiProgressBar');
     const kanjiShuffleBtn = document.getElementById('kanjiShuffleBtn');
-    const kanjiPrevBtn = document.getElementById('kanjiPrevBtn');
-    const kanjiNextBtn = document.getElementById('kanjiNextBtn');
     const openGridBtn = document.getElementById('openGridBtn');
 
     const modeStudyBtn = document.getElementById('modeStudyBtn');
@@ -2274,7 +2263,7 @@
         kanjiView.style.display = 'flex';
         studyFooterEl.classList.remove('hidden');
         kanaFooterNav.style.display = 'none';
-        kanjiFooterNav.style.display = 'flex';
+        kanjiFooterNav.style.display = 'grid';
         masteredSummaryEl.textContent = kanjiLevelFilter === 'tekisuto'
           ? `${kanjiDeck.length} kanji · Tekisuto`
           : `${KANJI_ALL.length} kanji · N5–N3`;
@@ -2334,8 +2323,8 @@
       saveKanjiState();
       showToast('Kartu kanji diacak.');
     });
-    if (kanjiDifficultyRow) {
-      kanjiDifficultyRow.addEventListener('click', (event) => {
+    if (kanjiFooterNav) {
+      kanjiFooterNav.addEventListener('click', (event) => {
         const btn = event.target.closest('.kanji-diff-btn');
         if (!btn) return;
         triggerHaptic(15);
@@ -2372,8 +2361,6 @@
         }
       });
     }
-    kanjiPrevBtn.addEventListener('click', () => kanjiGo(-1));
-    kanjiNextBtn.addEventListener('click', () => kanjiGo(1));
     kanjiCardEl.addEventListener('click', () => {
       if (kanjiSwipeBlockClick) return;
       kanjiCardEl.classList.toggle('is-flipped');
