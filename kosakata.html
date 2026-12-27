@@ -1466,6 +1466,7 @@
       if (!cardEl) return;
 
       if (list.length === 0) {
+        delete cardEl.dataset.vocabId;
         if (progressEl) progressEl.textContent = '0 / 0';
         if (badgeEl) badgeEl.textContent = 'Kotoba';
         cardEl.innerHTML = `
@@ -1481,6 +1482,7 @@
       if (currentIndex < 0) currentIndex = list.length - 1;
       const card = list[currentIndex];
 
+      cardEl.dataset.vocabId = card.id;
       if (progressEl) progressEl.textContent = `${currentIndex + 1} / ${list.length}`;
       if (badgeEl) badgeEl.textContent = card.category === 'imjapan' ? 'Tekisuto' : (card.category_name || 'Kotoba');
 
