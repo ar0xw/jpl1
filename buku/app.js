@@ -203,7 +203,32 @@
     6: {
       href: "../catatan-bab-6.html",
       title: "Pembahasan Bab 6",
-      desc: "Active recall, partikel を・で, ajakan ～ませんか / ～ましょう, dan interleaving Bab 5.",
+      desc: "Partikel を・で, ajakan ～ませんか / ～ましょう, dan negatif total 何も～ません.",
+    },
+    7: {
+      href: "../catatan-bab-7.html",
+      title: "Pembahasan Bab 7",
+      desc: "Alat で, arah あげます・もらいます・くれます, dan もう～ました.",
+    },
+    8: {
+      href: "../catatan-bab-8.html",
+      title: "Pembahasan Bab 8",
+      desc: "Kata sifat な dan い: bentuk negatif, tingkat, dan menerangkan benda.",
+    },
+    9: {
+      href: "../catatan-bab-9.html",
+      title: "Pembahasan Bab 9",
+      desc: "すき・きらい, 上手・下手, 分かります, alasan から, dan tingkat frekuensi.",
+    },
+    10: {
+      href: "../catatan-bab-10.html",
+      title: "Pembahasan Bab 10",
+      desc: "います・あります, posisi の～, negatif total, dan daftar や～や～.",
+    },
+    11: {
+      href: "../catatan-bab-11.html",
+      title: "Pembahasan Bab 11",
+      desc: "Satuan bilangan, periode, frekuensi, だけ, dan から～まで～かかります.",
     },
   };
 

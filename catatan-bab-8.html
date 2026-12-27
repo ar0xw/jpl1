@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+    <script src="data/site-theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pembahasan Bab 8 — Kata Sifat &amp; Keadaan</title>
+  <meta name="description" content="Pembahasan lengkap Bab 8: Kata Sifat &amp; Keadaan. 9 pola, 56 kosakata, tabel bantu, jebakan, dan latihan." />
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="data/tailwind-cdn.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Geist"', '"Noto Sans JP"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"Geist Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="data/pembahasan.css" />
+  <link rel="stylesheet" href="data/site-serif.css" id="nihongoSiteSerif" />
+<script src="data/site-runtime.js"></script>
+  <script src="data/content-guard.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="border-b-2 px-4 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[1100px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="progress.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Timeline">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="index.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Beranda (Home)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></svg>
+        </a>
+        <div class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base shrink-0" style="background-color: var(--nb-lilac); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-lilac-ink);">
+          文
+        </div>
+        <span class="text-base sm:text-lg font-extrabold tracking-tight">Bab 8</span>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <div data-nav-root="catatan-bab-8" class="flex items-center gap-1.5 sm:gap-2 flex-wrap"></div>
+      </nav>
+    </div>
+  </header>
+  <script src="data/nav-menu.js"></script>
+
+  <main class="flex-1 w-full max-w-[1100px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7 space-y-4">
+
+    <section id="atas" class="nb-card p-4 sm:p-5 space-y-3" data-note="atas">
+      <div class="flex flex-wrap items-center gap-2"><span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 8 · 第８課</span>
+        <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">56 kosakata</span>
+        <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">9 pola</span></div>
+      <div>
+        <h1>Pembahasan Bab 8 — <span class="font-jp">Kata Sifat & Keadaan</span></h1>
+        <p class="mt-1.5 text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">Bab 8 membagi kata sifat menjadi dua golongan: な-keiyoushi dan い-keiyoushi. Bentuk negatif, tingkat, dan cara menerangkan benda berbeda di antara keduanya.</p>
+      </div>
+      <div class="toc-grid no-print">
+        <a class="toc-item" href="#bab8"><span class="toc-num">基</span>Pola inti</a>
+        <a class="toc-item" href="#tabel"><span class="toc-num">表</span>Tabel bantu</a>
+        <a class="toc-item" href="#jebakan"><span class="toc-num">⚠</span>Jebakan</a>
+        <a class="toc-item" href="#kosakata"><span class="toc-num">語</span>Kosakata</a>
+        <a class="toc-item" href="#latihan"><span class="toc-num">✓</span>Latihan + jawaban</a>
+      </div>
+      <div class="note-hint" data-le-skip>
+        <span aria-hidden="true">✎</span>
+        <span><b>Catatan pribadi:</b> klik kanan pada bagian pembahasan mana pun untuk menambah catatan. Catatan tersimpan di browser ini, jadi tidak mengubah materi untuk pengguna lain.</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5 no-print"><a href="imjapan.html?bab=bab_8" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Flashcard Tekisuto &rarr;</a>
+        <a href="catatan-bab-7.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Bab 7</a>
+        <a href="catatan-bab-9.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Lanjut Bab 9</a>
+        <button type="button" onclick="window.print()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak pembahasan</button></div>
+    </section>
+
+<section id="bab8" class="space-y-3" data-note="bab8">
+      <div class="nb-card p-4 sm:p-5 space-y-3">
+        <div class="sec-head">
+          <div>
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 8 · 第８課</span>
+            <h2 class="sec-title mt-1.5">Kata Sifat & Keadaan</h2>
+            <p class="pattern-id">山さんは有名です — “Gunung itu terkenal.”</p>
+          </div>
+          <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">9 pola</span>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">Bab 8 membagi kata sifat menjadi dua golongan: な-keiyoushi dan い-keiyoushi. Bentuk negatif, tingkat, dan cara menerangkan benda berbeda di antara keduanya.</p>
+        <div class="table-wrap">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">～は（なけいようし）です</span></td><td><span class="jp">山さんは有名です。</span></td><td>Gunung itu terkenal.</td></tr>
+              <tr><td>2</td><td><span class="jp">～は（なけいようし）では（じゃ）ありません</span></td><td><span class="jp">ジャカルタはしずかではありません。</span></td><td>Jakarta tidak tenang.</td></tr>
+              <tr><td>3</td><td><span class="jp">～は（いけいようし）です</span></td><td><span class="jp">バリはあついです。</span></td><td>Bali panas.</td></tr>
+              <tr><td>4</td><td><span class="jp">～は（いけいようし）くないです</span></td><td><span class="jp">この雑誌は新しくないです。</span></td><td>Majalah ini tidak baru.</td></tr>
+              <tr><td>5</td><td><span class="jp">とても／あまり</span></td><td><span class="jp">ウテンさんはとてもしんせつです。</span></td><td>Uten sangat ramah.</td></tr>
+              <tr><td>6</td><td><span class="jp">～はどうですか</span></td><td><span class="jp">実習はどうですか。→ たいへんです。</span></td><td>Bagaimana magangnya? → Berat.</td></tr>
+              <tr><td>7</td><td><span class="jp">（なけいようし）な＋（めいし）／（いけいようし）＋（めいし）</span></td><td><span class="jp">ワティさんはしんせつな人です。</span></td><td>Wati orang yang ramah.</td></tr>
+              <tr><td>8</td><td><span class="jp">～はどんな～ですか</span></td><td><span class="jp">ダダンさんのこい人はどんな人ですか。→ きれいな人です。</span></td><td>Kekasih Dadan orang seperti apa? → Orang cantik.</td></tr>
+              <tr><td>9</td><td><span class="jp">～はどれですか</span></td><td><span class="jp">ウテンさんのくつはどれですか。→ その黒いくつです。</span></td><td>Sepatu Uten yang mana? → Sepatu hitam itu.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="nb-card pattern" data-note="bab8-p1">
+        <div class="pattern-head">
+          <span class="pattern-no">1</span>
+          <div>
+            <div class="pattern-kicker">Sifat な</div>
+            <h3 class="pattern-title"><span class="jp">～は（なけいようし）です</span></h3>
+            <p class="pattern-id">山さんは有名です — “Gunung itu terkenal.”</p>
+          </div>
+        </div>
+        <div class="formula">（topik） ＋ は ＋ （な-keiyoushi） ＋ です</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">山さんは有名です。</div>
+            <div class="ex-romaji">Yama-san wa yuumei desu.</div>
+            <div class="ex-id">Gunung itu terkenal.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">ワティさんはしんせつです。</div>
+            <div class="ex-romaji">Wati-san wa shinsetsu desu.</div>
+            <div class="ex-id">Wati ramah.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>な-keiyoushi</b> tidak berakhiran い (umumnya): <b>しずか・げん気・ゆうめい・きれい</b>.</li>
+          <li>Saat menerangkan benda, tambahkan <b>な</b>: <b>有名な山</b>.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab8-p2">
+        <div class="pattern-head">
+          <span class="pattern-no">2</span>
+          <div>
+            <div class="pattern-kicker">Sifat な (negatif)</div>
+            <h3 class="pattern-title"><span class="jp">～は（なけいようし）では（じゃ）ありません</span></h3>
+            <p class="pattern-id">ジャカルタはしずかではありません — “Jakarta tidak tenang.”</p>
+          </div>
+        </div>
+        <div class="formula">（topik） ＋ は ＋ （な-keiyoushi） ＋ では／じゃ ありません</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">ジャカルタはしずかではありません。</div>
+            <div class="ex-romaji">Jakaruta wa shizuka de wa arimasen.</div>
+            <div class="ex-id">Jakarta tidak tenang.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">ダニエルさんはげん気ではありません。</div>
+            <div class="ex-romaji">Danieru-san wa genki de wa arimasen.</div>
+            <div class="ex-id">Daniel tidak sehat/bugar.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li>Negatif な-keiyoushi sama seperti negatif kata benda.</li>
+          <li>Bentuk biasa: <b>じゃない</b>.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab8-p3">
+        <div class="pattern-head">
+          <span class="pattern-no">3</span>
+          <div>
+            <div class="pattern-kicker">Sifat い</div>
+            <h3 class="pattern-title"><span class="jp">～は（いけいようし）です</span></h3>
+            <p class="pattern-id">バリはあついです — “Bali panas.”</p>
+          </div>
+        </div>
+        <div class="formula">（topik） ＋ は ＋ （い-keiyoushi） ＋ です</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">バリはあついです。</div>
+            <div class="ex-romaji">Bari wa atsui desu.</div>
+            <div class="ex-id">Bali panas.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">田中さんのいもうとはかわいいです。</div>
+            <div class="ex-romaji">Tanaka-san no imouto wa kawaii desu.</div>
+            <div class="ex-id">Adik Tanaka cantik.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>い-keiyoushi</b> berakhiran <b>い</b>: <b>あつい・たかい・おいしい・いい</b>.</li>
+          <li>Saat menerangkan benda, langsung tanpa <b>な</b>: <b>あつい日</b>.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab8-p4">
+        <div class="pattern-head">
+          <span class="pattern-no">4</span>
+          <div>
+            <div class="pattern-kicker">Sifat い (negatif)</div>
+            <h3 class="pattern-title"><span class="jp">～は（いけいようし）くないです</span></h3>
+            <p class="pattern-id">この雑誌は新しくないです — “Majalah ini tidak baru.”</p>
+          </div>
+        </div>
+        <div class="formula">（topik） ＋ は ＋ （い-keiyoushi tanpa い） ＋ くないです</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">この雑誌は新しくないです。</div>
+            <div class="ex-romaji">Kono zasshi wa atarashikunai desu.</div>
+            <div class="ex-id">Majalah ini tidak baru.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">今日、田中さんはいそがしくないです。</div>
+            <div class="ex-romaji">Kyou, Tanaka-san wa isogashikunai desu.</div>
+            <div class="ex-id">Hari ini Tanaka tidak sibuk.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li>Buang <b>い</b> akhir, tambah <b>くないです</b>: <b>あつい → あつくないです</b>.</li>
+          <li>Pengecualian: <b>いい → よくないです</b> (bukan <b>いくない</b>).</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab8-p5">
+        <div class="pattern-head">
+          <span class="pattern-no">5</span>
+          <div>
+            <div class="pattern-kicker">Tingkat</div>
+            <h3 class="pattern-title"><span class="jp">とても／あまり</span></h3>
+            <p class="pattern-id">とてもしんせつです — “Sangat ramah.”</p>
+          </div>
+        </div>
+        <div class="formula">とても ＋ （sifat positif）／あまり ＋ （sifat negatif）</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">ウテンさんはとてもしんせつです。</div>
+            <div class="ex-romaji">Uten-san wa totemo shinsetsu desu.</div>
+            <div class="ex-id">Uten sangat ramah.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">このカメラはあまりよくないです。</div>
+            <div class="ex-romaji">Kono kamera wa amari yokunai desu.</div>
+            <div class="ex-id">Kamera ini tidak begitu bagus.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">あのかしゅはあまり有名じゃありません。</div>
+            <div class="ex-romaji">Ano kashu wa amari yuumei ja arimasen.</div>
+            <div class="ex-id">Penyanyi itu tidak begitu terkenal.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>とても</b> = sangat, untuk positif.</li>
+          <li><b>あまり</b> wajib berpasangan dengan bentuk negatif.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab8-p6">
+        <div class="pattern-head">
+          <span class="pattern-no">6</span>
+          <div>
+            <div class="pattern-kicker">Menanyakan keadaan</div>
+            <h3 class="pattern-title"><span class="jp">～はどうですか</span></h3>
+            <p class="pattern-id">実習はどうですか — “Bagaimana magangnya?”</p>
+          </div>
+        </div>
+        <div class="formula">（topik） ＋ は ＋ どう ＋ ですか。→ （sifat）です。</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">実習はどうですか。→ たいへんです。</div>
+            <div class="ex-romaji">Jisshuu wa dou desu ka. → Taihen desu.</div>
+            <div class="ex-id">Bagaimana magangnya? → Berat.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">日本のふゆはどうですか。→ とてもさむいです。</div>
+            <div class="ex-romaji">Nihon no fuyu wa dou desu ka. → Totemo samui desu.</div>
+            <div class="ex-id">Bagaimana musim dingin Jepang? → Sangat dingin.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>どう</b> menanyakan sifat/keadaan, bukan benda.</li>
+          <li>Untuk benda tertentu: <b>どんな～ですか</b>; untuk pilihan: <b>どれ</b>.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab8-p7">
+        <div class="pattern-head">
+          <span class="pattern-no">7</span>
+          <div>
+            <div class="pattern-kicker">Sifat + benda</div>
+            <h3 class="pattern-title"><span class="jp">（なけいようし）な＋（めいし）／（いけいようし）＋（めいし）</span></h3>
+            <p class="pattern-id">しんせつな人 — “Orang yang ramah.”</p>
+          </div>
+        </div>
+        <div class="formula">な-keiyoushi ＋ な ＋ benda　／　い-keiyoushi ＋ benda</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">ワティさんはしんせつな人です。</div>
+            <div class="ex-romaji">Wati-san wa shinsetsu na hito desu.</div>
+            <div class="ex-id">Wati orang yang ramah.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">これはいい雑誌です。</div>
+            <div class="ex-romaji">Kore wa ii zasshi desu.</div>
+            <div class="ex-id">Ini majalah bagus.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">かべを白いペンキでぬります。</div>
+            <div class="ex-romaji">Kabe o shiroi penki de nurimasu.</div>
+            <div class="ex-id">Mengecat dinding dengan cat putih.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li>な-keiyoushi wajib <b>な</b> sebelum benda; い-keiyoushi langsung.</li>
+          <li><b>きれい</b> dan <b>ゆうめい</b> termasuk な-keiyoushi meski berakhiran い.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab8-p8">
+        <div class="pattern-head">
+          <span class="pattern-no">8</span>
+          <div>
+            <div class="pattern-kicker">Seperti apa</div>
+            <h3 class="pattern-title"><span class="jp">～はどんな～ですか</span></h3>
+            <p class="pattern-id">どんな人ですか — “Orang seperti apa?”</p>
+          </div>
+        </div>
+        <div class="formula">（topik） ＋ は ＋ どんな ＋ （benda） ＋ ですか</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">ダダンさんのこい人はどんな人ですか。→ きれいな人です。</div>
+            <div class="ex-romaji">Dadan-san no koibito wa donna hito desu ka. → Kirei na hito desu.</div>
+            <div class="ex-id">Kekasih Dadan orang seperti apa? → Orang cantik.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">アユタヤはどんな町ですか。→ 古い町です。</div>
+            <div class="ex-romaji">Ayutaya wa donna machi desu ka. → Furui machi desu.</div>
+            <div class="ex-id">Ayutthaya kota seperti apa? → Kota tua.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>どんな</b> selalu diikuti kata benda.</li>
+          <li>Jawaban memakai sifat + benda: <b>きれいな人</b>, <b>古い町</b>.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab8-p9">
+        <div class="pattern-head">
+          <span class="pattern-no">9</span>
+          <div>
+            <div class="pattern-kicker">Yang mana</div>
+            <h3 class="pattern-title"><span class="jp">～はどれですか</span></h3>
+            <p class="pattern-id">くつはどれですか — “Sepatu yang mana?”</p>
+          </div>
+        </div>
+        <div class="formula">（topik） ＋ は ＋ どれ ＋ ですか。→ （sifat）＋ benda ＋ です。</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">ウテンさんのくつはどれですか。→ その黒いくつです。</div>
+            <div class="ex-romaji">Uten-san no kutsu wa dore desu ka. → Sono kuroi kutsu desu.</div>
+            <div class="ex-id">Sepatu Uten yang mana? → Sepatu hitam itu.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">実習生のりょうはどれですか。→ あの新しいりょうです。</div>
+            <div class="ex-romaji">Jisshuusei no ryou wa dore desu ka. → Ano atarashii ryou desu.</div>
+            <div class="ex-id">Asrama peserta magang yang mana? → Asrama baru itu.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>どれ</b> berdiri sendiri; <b>どの</b> harus diikuti benda.</li>
+          <li>Jawaban biasanya <b>その／あの</b> + sifat + benda.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="tabel" class="space-y-3" data-note="tabel-bab8">
+      <div class="nb-card p-4 sm:p-5 space-y-3">
+        <div class="sec-head">
+          <div>
+            <span class="badge" style="background-color: var(--nb-yellow-soft); color: var(--nb-yellow-soft-ink);">Tabel bantu</span>
+            <h2 class="sec-title mt-1.5">Tabel ringkas Bab 8</h2>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">Baca tabel ini sebagai rujukan cepat, bukan hafalan terpisah. Setiap baris sudah dipakai di contoh pola.</p>
+      </div>
+      <div class="nb-card p-4 sm:p-5 space-y-3" data-note="tabel">
+        <h3 class="sub-h">Dua golongan kata sifat</h3>
+        <div class="table-wrap">
+          <table class="rules">
+            <thead><tr><th></th><th>Positif</th><th>Negatif</th><th>Sebelum benda</th></tr></thead>
+            <tbody>
+              <tr><td>な-keiyoushi</td><td>げん気です</td><td>げん気じゃありません</td><td>げん気な人</td></tr>
+              <tr><td>い-keiyoushi</td><td>高いです</td><td>高くないです</td><td>高いかばん</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="jebakan" class="nb-card p-4 sm:p-5 space-y-3" data-note="jebakan">
+      <div class="sec-head">
+        <div>
+          <span class="badge" style="background-color: var(--nb-yellow-soft); color: var(--nb-yellow-soft-ink);">Jebakan</span>
+          <h2 class="sec-title mt-1.5">Yang sering salah di Bab 8</h2>
+        </div>
+      </div>
+      <ul class="pattern-notes">
+          <li><b>きれい</b> dan <b>ゆうめい</b> adalah な-keiyoushi meski berakhiran い.</li>
+          <li>Negatif い-keiyoushi: <b>高い → 高くない</b>, bukan <b>高いくない</b>.</li>
+          <li><b>いい</b> negatifnya <b>よくない</b>, bukan <b>いくない</b>.</li>
+          <li><b>あまり</b> harus dengan negatif; <b>とても</b> dengan positif.</li>
+          <li><b>どんな</b> + benda; <b>どれ</b> berdiri sendiri.</li>
+      </ul>
+    </section>
+
+    <section id="kosakata" class="nb-card p-4 sm:p-5 space-y-3" data-note="kosakata">
+      <div class="sec-head">
+        <div>
+          <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Kosakata</span>
+          <h2 class="sec-title mt-1.5">56 kata inti Bab 8</h2>
+        </div>
+        <a href="imjapan.html?bab=bab_8" class="nb-btn px-2.5 py-1 text-xs font-bold no-print" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Latihan kartu &rarr;</a>
+      </div>
+      <div class="vocab-grid" id="vocab-bab-8"></div>
+    </section>
+
+    <section id="latihan" class="nb-card p-4 sm:p-5 space-y-3" data-note="latihan">
+      <div class="sec-head">
+        <div>
+          <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Latihan</span>
+          <h2 class="sec-title mt-1.5">6 soal Bab 8</h2>
+        </div>
+        <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Klik untuk buka jawaban</span>
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+        Kerjakan dulu tanpa membuka jawaban. Setelah itu, cek alasan di balik setiap bentuk.
+      </p>
+
+      <details class="qa">
+        <summary>1. “Bali panas.” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">バリはあついです。</div>
+          <div class="qa-romaji">Bari wa atsui desu.</div>
+          <p class="qa-note">い-keiyoushi + <b>です</b>.</p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>2. “Jakarta tidak tenang.” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">ジャカルタはしずかではありません。</div>
+          <div class="qa-romaji">Jakaruta wa shizuka de wa arimasen.</div>
+          <p class="qa-note">な-keiyoushi negatif.</p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>3. “Majalah ini tidak baru.” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">この雑誌は新しくないです。</div>
+          <div class="qa-romaji">Kono zasshi wa atarashikunai desu.</div>
+          <p class="qa-note">い → <b>くない</b>.</p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>4. “Kamera ini tidak begitu bagus.” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">このカメラはあまりよくないです。</div>
+          <div class="qa-romaji">Kono kamera wa amari yokunai desu.</div>
+          <p class="qa-note"><b>あまり</b> + negatif; <b>いい → よくない</b>.</p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>5. “Orang yang ramah.” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">しんせつな人</div>
+          <div class="qa-romaji">Shinsetsu na hito</div>
+          <p class="qa-note">な-keiyoushi + <b>な</b> + benda.</p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>6. “Kota seperti apa?” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">どんな町ですか。</div>
+          <div class="qa-romaji">Donna machi desu ka.</div>
+          <p class="qa-note"><b>どんな</b> + benda.</p>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <script src="data/imjapan.js"></script>
+  <script>
+    // Isi kosakata dari data utama agar tetap sinkron dengan halaman IM Japan.
+    (() => {
+      const esc = (value) => String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+      const target = document.getElementById('vocab-bab-8');
+      if (!target || typeof IMJAPAN_VOCAB === 'undefined') return;
+      target.innerHTML = IMJAPAN_VOCAB
+        .filter((item) => item.bab === 8)
+        .map((item) => `
+          <div class="vocab-item">
+            <span class="vocab-jp">${esc(item.jp)} <i>${esc(item.romaji)}</i></span>
+            <span class="vocab-arti">${esc(item.arti)}</span>
+          </div>`)
+        .join('');
+    })();
+  </script>
+  <script src="data/pembahasan-notes.js" defer></script>
+  <script src="data/live-edit.js" defer></script>
+  <script src="data/page-track.js" defer></script>
+</body>
+</html>

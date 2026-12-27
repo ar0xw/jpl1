@@ -5,7 +5,8 @@
     <script src="data/site-theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <title>Pembahasan Lengkap Bab 2 — Kore/Kono, Partikel no, wa, dan 8 Pola</title>
+  <title>Pembahasan Bab 2 — Benda &amp; Alat Kerja</title>
+  <meta name="description" content="Pembahasan lengkap Bab 2: Benda &amp; Alat Kerja. 8 pola, 41 kosakata, tabel bantu, jebakan, dan latihan." />
   <script>
     const urlTheme = new URLSearchParams(location.search).get('theme');
     if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
@@ -30,411 +31,7 @@
       }
     }
   </script>
-  <style>
-    :root {
-      --nb-bg: #FFFFFF;
-      --nb-surface: #FFFFFF;
-      --nb-surface-alt: #F2F4F5;
-      --nb-ink: #00254A;
-      --nb-border: #D6DEE8;
-      --nb-muted: #4A5B6E;
-      --nb-shadow: rgba(0, 37, 74, 0.08);
-      --nb-yellow: #014A7C;
-      --nb-yellow-ink: #FFFFFF;
-      --nb-blue: #1D55A2;
-      --nb-blue-soft: #EAF1F8;
-      --nb-blue-ink: #00254A;
-      --nb-mint: #EAF1F8;
-      --nb-mint-ink: #00254A;
-      --nb-lilac: #EEF2F7;
-      --nb-lilac-ink: #00254A;
-      --nb-coral: #EEF2F7;
-      --nb-coral-ink: #00254A;
-      --nb-yellow-soft: #EAF1F8;
-      --nb-yellow-soft-ink: #00254A;
-      --nb-row-alt: #F7F9FB;
-    }
-    html.dark {
-      --nb-bg: #00182F;
-      --nb-surface: #00254A;
-      --nb-surface-alt: #06335E;
-      --nb-ink: #EDF3FA;
-      --nb-border: #2E4F73;
-      --nb-muted: #9DB4CC;
-      --nb-shadow: rgba(0, 0, 0, 0.35);
-      --nb-yellow: #2B6CAE;
-      --nb-yellow-ink: #FFFFFF;
-      --nb-blue: #2B6CAE;
-      --nb-blue-soft: #0A3558;
-      --nb-blue-ink: #CFE3F7;
-      --nb-mint: #0A3558;
-      --nb-mint-ink: #CFE3F7;
-      --nb-lilac: #0A3558;
-      --nb-lilac-ink: #CFE3F7;
-      --nb-coral: #0A3558;
-      --nb-coral-ink: #CFE3F7;
-      --nb-yellow-soft: #0A3558;
-      --nb-yellow-soft-ink: #CFE3F7;
-      --nb-row-alt: #02203D;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Geist', 'Noto Sans JP', system-ui, sans-serif;
-      background-color: var(--nb-bg);
-      color: var(--nb-ink);
-      padding-bottom: 56px;
-    }
-    h1 { font-size: 1.55rem; line-height: 1.18; font-weight: 800; }
-    [id] { scroll-margin-top: 16px; }
-    .nb-card {
-      background-color: var(--nb-surface);
-      border: 2px solid var(--nb-border);
-      border-radius: 10px;
-      box-shadow: 3px 3px 0 var(--nb-shadow);
-    }
-    .nb-btn {
-      border: 1.5px solid var(--nb-border);
-      border-radius: 7px;
-      box-shadow: 2px 2px 0 var(--nb-shadow);
-      transition: transform .1s ease, box-shadow .1s ease, background-color .12s ease;
-      cursor: pointer;
-    }
-    .nb-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--nb-shadow); }
-    .nb-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--nb-shadow); }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 6px;
-      font-family: 'Geist Mono', monospace;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: .03em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .soal-card { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .75rem; }
-    .soal-top { display: flex; align-items: flex-start; gap: .65rem; }
-    .soal-num {
-      flex: 0 0 auto;
-      width: 2rem;
-      height: 2rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--nb-border);
-      border-radius: 8px;
-      background: var(--nb-lilac);
-      color: var(--nb-lilac-ink);
-      font-family: 'Geist Mono', monospace;
-      font-size: .8rem;
-      font-weight: 800;
-      box-shadow: 2px 2px 0 var(--nb-shadow);
-    }
-    .soal-question { font-size: .9rem; font-weight: 800; line-height: 1.35; }
-    .soal-question span { display: block; margin-top: 2px; font-size: .72rem; font-weight: 600; color: var(--nb-muted); }
-
-    .answer-wrong,
-    .answer-ok {
-      padding: .55rem .65rem;
-      border: 1.5px dashed var(--nb-coral-ink);
-      border-radius: 7px;
-      background: var(--nb-coral);
-      color: var(--nb-coral-ink);
-      font-size: .78rem;
-      line-height: 1.45;
-    }
-    .answer-ok {
-      border-color: var(--nb-mint-ink);
-      background: var(--nb-mint);
-      color: var(--nb-mint-ink);
-    }
-    .answer-wrong b, .answer-ok b { display: block; font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 1px; }
-    .answer-wrong .jp, .answer-ok .jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 700; }
-
-    .mistakes { margin: 0; padding-left: 1.1rem; font-size: .78rem; line-height: 1.55; color: var(--nb-muted); }
-    .mistakes li { margin: .18rem 0; }
-    .mistakes b { color: var(--nb-ink); }
-
-    .fix {
-      position: relative;
-      padding: .7rem .75rem;
-      padding-right: 4.1rem;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 8px;
-      background: var(--nb-surface-alt);
-      display: grid;
-      gap: .35rem;
-    }
-    .fix-row { display: flex; flex-direction: column; gap: 0; min-width: 0; }
-    .fix-lbl {
-      font-family: 'Geist Mono', monospace;
-      font-size: .58rem;
-      font-weight: 700;
-      letter-spacing: .07em;
-      text-transform: uppercase;
-      color: var(--nb-muted);
-    }
-    .fix-text { margin: 0; font-size: .82rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
-    .fix-text.jp { font-family: 'Noto Sans JP', sans-serif; font-size: .9rem; }
-    .copy-btn {
-      position: absolute;
-      top: .6rem;
-      right: .6rem;
-      padding: .32rem .5rem;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 6px;
-      background: var(--nb-surface);
-      color: var(--nb-ink);
-      font: inherit;
-      font-size: .64rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 1.5px 1.5px 0 var(--nb-shadow);
-    }
-    .copy-btn:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--nb-shadow); }
-
-    .rules { width: 100%; border-collapse: collapse; font-size: .78rem; }
-    .rules th, .rules td { border: 1.5px solid var(--nb-border); padding: .5rem .6rem; text-align: left; vertical-align: top; }
-    .rules th { background: var(--nb-yellow); color: var(--nb-yellow-ink); font-size: .66rem; text-transform: uppercase; letter-spacing: .04em; }
-    .rules td b { font-weight: 800; }
-    .rules .jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 700; }
-    .table-wrap { overflow-x: auto; border-radius: 8px; }
-
-    .tip-list { display: grid; gap: .5rem; }
-    .tip {
-      display: flex;
-      align-items: flex-start;
-      gap: .55rem;
-      padding: .6rem .7rem;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 8px;
-      background: var(--nb-surface-alt);
-      font-size: .78rem;
-      line-height: 1.5;
-    }
-    .tip-k {
-      flex: 0 0 auto;
-      min-width: 2.9rem;
-      padding: 2px 6px;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 5px;
-      background: var(--nb-surface);
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: .95rem;
-      font-weight: 900;
-      text-align: center;
-    }
-
-    .point-card { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .7rem; }
-    .point-head { display: flex; align-items: flex-start; gap: .65rem; }
-    .point-no {
-      flex: 0 0 auto;
-      width: 2rem;
-      height: 2rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--nb-border);
-      border-radius: 8px;
-      background: var(--nb-blue-soft);
-      color: var(--nb-blue-ink);
-      font-family: 'Geist Mono', monospace;
-      font-size: .8rem;
-      font-weight: 800;
-      box-shadow: 2px 2px 0 var(--nb-shadow);
-    }
-    .point-kicker {
-      font-family: 'Geist Mono', monospace;
-      font-size: .58rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--nb-muted);
-    }
-    .point-title { font-size: .95rem; font-weight: 800; line-height: 1.35; }
-    .point-title .jp { font-family: 'Noto Sans JP', sans-serif; font-size: 1.02rem; }
-    .point-id { margin-top: 2px; font-size: .76rem; font-weight: 600; color: var(--nb-muted); }
-    .formula {
-      padding: .5rem .6rem;
-      border: 1.5px dashed var(--nb-border);
-      border-radius: 7px;
-      background: var(--nb-surface-alt);
-      font-family: 'Geist Mono', monospace;
-      font-size: .68rem;
-      font-weight: 700;
-      line-height: 1.6;
-      overflow-wrap: anywhere;
-    }
-    .point-notes {
-      margin: 0;
-      padding-left: 1.05rem;
-      display: grid;
-      gap: .28rem;
-      font-size: .78rem;
-      line-height: 1.55;
-      color: var(--nb-muted);
-    }
-    .point-notes li { margin: 0; }
-    .point-notes b { color: var(--nb-ink); }
-    .ex-list { display: grid; gap: .45rem; }
-    .ex {
-      padding: .5rem .6rem;
-      border-left: 4px solid var(--nb-blue);
-      border-radius: 0 7px 7px 0;
-      background: var(--nb-surface-alt);
-    }
-    .ex-jp { font-family: 'Noto Sans JP', sans-serif; font-size: .9rem; font-weight: 700; line-height: 1.5; }
-    .ex-romaji { font-family: 'Geist Mono', monospace; font-size: .68rem; color: var(--nb-muted); line-height: 1.5; }
-    .ex-id { font-size: .76rem; font-weight: 600; line-height: 1.45; }
-
-    .sub-h { margin-top: .35rem; font-size: .84rem; font-weight: 800; line-height: 1.35; }
-    .sub-h .jp { font-family: 'Noto Sans JP', sans-serif; }
-    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .4rem; }
-    .toc-item {
-      display: flex;
-      align-items: center;
-      gap: .45rem;
-      padding: .45rem .55rem;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 7px;
-      background: var(--nb-surface-alt);
-      color: var(--nb-ink);
-      text-decoration: none;
-      font-size: .72rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .toc-item:hover { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
-    .toc-num {
-      flex: 0 0 auto;
-      width: 1.35rem;
-      height: 1.35rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 5px;
-      background: var(--nb-surface);
-      color: var(--nb-ink);
-      font-family: 'Geist Mono', monospace;
-      font-size: .62rem;
-      font-weight: 800;
-    }
-
-    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .4rem; }
-    .vocab-item {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: .45rem;
-      padding: .4rem .55rem;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 6px;
-      background: var(--nb-surface-alt);
-      font-size: .78rem;
-    }
-    .vocab-jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 700; }
-    .vocab-jp i { font-style: normal; font-family: 'Geist Mono', monospace; font-size: .6rem; font-weight: 600; color: var(--nb-muted); }
-    .vocab-arti { color: var(--nb-muted); text-align: right; font-size: .7rem; line-height: 1.25; }
-
-    details.qa {
-      border: 1.5px solid var(--nb-border);
-      border-radius: 8px;
-      background: var(--nb-surface);
-      box-shadow: 2px 2px 0 var(--nb-shadow);
-    }
-    details.qa summary {
-      display: flex;
-      align-items: flex-start;
-      gap: .5rem;
-      padding: .6rem .7rem;
-      cursor: pointer;
-      font-size: .8rem;
-      font-weight: 700;
-      line-height: 1.45;
-      list-style: none;
-    }
-    details.qa summary::-webkit-details-marker { display: none; }
-    details.qa summary::before {
-      content: '+';
-      flex: 0 0 auto;
-      width: 1.25rem;
-      height: 1.25rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 5px;
-      background: var(--nb-yellow);
-      color: var(--nb-yellow-ink);
-      font-family: 'Geist Mono', monospace;
-      font-size: .8rem;
-      font-weight: 800;
-      line-height: 1;
-    }
-    details.qa[open] summary::before { content: '−'; background: var(--nb-mint); color: var(--nb-mint-ink); }
-    .qa-body { padding: .15rem .7rem .7rem; border-top: 1.5px dashed var(--nb-border); }
-    .qa-jp { font-family: 'Noto Sans JP', sans-serif; font-size: .92rem; font-weight: 700; line-height: 1.5; margin-top: .45rem; }
-    .qa-romaji { font-family: 'Geist Mono', monospace; font-size: .66rem; color: var(--nb-muted); line-height: 1.5; }
-    .qa-note { margin-top: .25rem; font-size: .74rem; line-height: 1.5; color: var(--nb-muted); }
-    .qa-note b { color: var(--nb-ink); }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translate(-50%, 14px);
-      z-index: 70;
-      padding: 8px 14px;
-      border: 1.5px solid var(--nb-border);
-      border-radius: 7px;
-      background: var(--nb-ink);
-      color: var(--nb-surface);
-      font-size: 11px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .18s ease, transform .18s ease;
-    }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-    @media (max-width: 640px) {
-      /* Tabel tetap terbaca: biarkan bisa digeser horizontal, jangan dipepetkan. */
-      .rules { min-width: 560px; }
-      /* Peta pola cukup # + pola + contoh di layar sempit. */
-      .peta-table { min-width: 0; }
-      .peta-table th:nth-child(3), .peta-table td:nth-child(3) { display: none; }
-    }
-
-    @media (max-width: 480px) {
-      h1 { font-size: 1.3rem; }
-      .soal-card { padding: .85rem .8rem; }
-      .point-card { padding: .85rem .8rem; }
-      .formula { font-size: .63rem; }
-      .fix { padding-right: .75rem; padding-top: 2.1rem; }
-      .copy-btn { top: .5rem; right: .5rem; }
-      .rules { font-size: .72rem; }
-      .vocab-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
-    }
-
-    @media print {
-      header, .no-print, .copy-btn, .toast { display: none !important; }
-      body { background: #fff; padding: 0; }
-      .nb-card, .soal-card, .point-card { box-shadow: none; }
-      .soal-card, .ex, .tip, .rules tr, details.qa { break-inside: avoid; }
-      h1, h2, h3, .sub-h { break-after: avoid; }
-      .fix { background: #f4f4f5; }
-      .vocab-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-  </style>
-  <link rel="stylesheet" href="data/washi-theme.css" />
-  <link rel="stylesheet" href="data/catatan-notes.css" />
+  <link rel="stylesheet" href="data/pembahasan.css" />
   <link rel="stylesheet" href="data/site-serif.css" id="nihongoSiteSerif" />
 <script src="data/site-runtime.js"></script>
   <script src="data/content-guard.js"></script>
@@ -469,1068 +66,436 @@
 
   <main class="flex-1 w-full max-w-[1100px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7 space-y-4">
 
-    <!-- HERO -->
-    <section id="atas" class="nb-card p-4 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="badge" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Bab 2 · これ / この</span>
-        <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">8 pola ぶんけい</span>
-        <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">41 kosakata</span>
-        <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Latihan + pembahasan</span>
-      </div>
+    <section id="atas" class="nb-card p-4 sm:p-5 space-y-3" data-note="atas">
+      <div class="flex flex-wrap items-center gap-2"><span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 2 · 第２課</span>
+        <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">41 kosakata</span>
+        <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">8 pola</span></div>
       <div>
-        <h1>Bab 2 Lengkap — <span class="font-jp">これ・それ・あれ</span> &amp; <span class="font-jp">この・その・あの</span></h1>
-        <p class="mt-1.5 text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
-          Pembahasan utuh Bab 2: delapan pola <b>ぶんけい</b>, perbedaan <b>kore</b> dan <b>kono</b>, partikel <b>は・の・か</b>, kata tanya <b>何・だれ</b>, 41 kosakata inti, dan latihan yang dibahas satu per satu.
-        </p>
+        <h1>Pembahasan Bab 2 — <span class="font-jp">Benda & Alat Kerja</span></h1>
+        <p class="mt-1.5 text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">Bab 2 memperkenalkan kata tunjuk benda dan cara menanyakan kepemilikan. Ada dua keluarga kata: これ・それ・あれ (berdiri sendiri) dan この・その・あの (menempel pada kata benda).</p>
       </div>
       <div class="toc-grid no-print">
-        <a class="toc-item" href="#peta"><span class="toc-num">全</span>Peta semua pola</a>
-        <a class="toc-item" href="#dasar"><span class="toc-num">基</span>Dasar &amp; partikel</a>
-        <a class="toc-item" href="#pola-1"><span class="toc-num">1</span>Pola 1–4</a>
-        <a class="toc-item" href="#pola-5"><span class="toc-num">5</span>Pola 5–8</a>
-        <a class="toc-item" href="#kosakata"><span class="toc-num">語</span>Kosakata (41)</a>
-        <a class="toc-item" href="#latihan"><span class="toc-num">✓</span>Latihan</a>
-        <a class="toc-item" href="#koreksi"><span class="toc-num">✎</span>Koreksi jawabanmu</a>
-      </div>
-      <div class="flex flex-wrap gap-1.5 no-print">
-        <a href="modul.html#bab-2" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Buka Bab 2 &rarr;</a>
-        <a href="catatan-bab-1.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Bab 1</a>
-        <a href="catatan-bab-3.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Bab 3</a>
-        <a href="tekisuto.html?bab=2" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Kosakata Bab 2</a>
-        <a href="hafalan-4-lembar.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Hafalan 4 Lembar</a>
-        <button type="button" onclick="window.print()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak catatan</button>
+        <a class="toc-item" href="#bab2"><span class="toc-num">基</span>Pola inti</a>
+        <a class="toc-item" href="#tabel"><span class="toc-num">表</span>Tabel bantu</a>
+        <a class="toc-item" href="#jebakan"><span class="toc-num">⚠</span>Jebakan</a>
+        <a class="toc-item" href="#kosakata"><span class="toc-num">語</span>Kosakata</a>
+        <a class="toc-item" href="#latihan"><span class="toc-num">✓</span>Latihan + jawaban</a>
       </div>
       <div class="note-hint" data-le-skip>
         <span aria-hidden="true">✎</span>
-        <span><b>Catatan pribadi:</b> klik kanan pada bagian pembahasan mana pun untuk menambah catatan. Catatan tersimpan di browser ini.</span>
+        <span><b>Catatan pribadi:</b> klik kanan pada bagian pembahasan mana pun untuk menambah catatan. Catatan tersimpan di browser ini, jadi tidak mengubah materi untuk pengguna lain.</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5 no-print"><a href="imjapan.html?bab=bab_2" class="nb-btn px-3 py-1.5 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Flashcard Tekisuto &rarr;</a>
+        <a href="catatan-bab-1.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Bab 1</a>
+        <a href="catatan-bab-3.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Lanjut Bab 3</a>
+        <button type="button" onclick="window.print()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak pembahasan</button></div>
+    </section>
+
+<section id="bab2" class="space-y-3" data-note="bab2">
+      <div class="nb-card p-4 sm:p-5 space-y-3">
+        <div class="sec-head">
+          <div>
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 2 · 第２課</span>
+            <h2 class="sec-title mt-1.5">Benda & Alat Kerja</h2>
+            <p class="pattern-id">これは本です — “Ini buku.”</p>
+          </div>
+          <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">8 pola</span>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">Bab 2 memperkenalkan kata tunjuk benda dan cara menanyakan kepemilikan. Ada dua keluarga kata: これ・それ・あれ (berdiri sendiri) dan この・その・あの (menempel pada kata benda).</p>
+        <div class="table-wrap">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">これ・それ・あれは～です</span></td><td><span class="jp">これは本です。</span></td><td>Ini buku.</td></tr>
+              <tr><td>2</td><td><span class="jp">これは～ですか</span></td><td><span class="jp">これはボールペンですか。→ はい、そうです。</span></td><td>Apakah ini pulpen? → Ya, benar.</td></tr>
+              <tr><td>3</td><td><span class="jp">～は何ですか</span></td><td><span class="jp">これは何ですか。→ それはコンピュータです。</span></td><td>Ini apa? → Itu komputer.</td></tr>
+              <tr><td>4</td><td><span class="jp">～は（人）の～です</span></td><td><span class="jp">これはわたしの本です。</span></td><td>Ini buku saya.</td></tr>
+              <tr><td>5</td><td><span class="jp">～は（人）の～ですか</span></td><td><span class="jp">これはあなたのえんぴつですか。→ はい、わたしのえんぴつです。</span></td><td>Ini pensil Anda? → Ya, pensil saya.</td></tr>
+              <tr><td>6</td><td><span class="jp">これはだれの～ですか</span></td><td><span class="jp">これはだれのノートですか。→ すずきさんのノートです。</span></td><td>Ini catatan siapa? → Catatan Suzuki.</td></tr>
+              <tr><td>7</td><td><span class="jp">この・その・あの～は～です</span></td><td><span class="jp">このかぎはわたしのです。</span></td><td>Kunci ini milik saya.</td></tr>
+              <tr><td>8</td><td><span class="jp">～ですか、～ですか</span></td><td><span class="jp">これは本ですか、雑誌ですか。→ 雑誌です。</span></td><td>Ini buku atau majalah? → Majalah.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="nb-card pattern" data-note="bab2-p1">
+        <div class="pattern-head">
+          <span class="pattern-no">1</span>
+          <div>
+            <div class="pattern-kicker">Kata tunjuk benda</div>
+            <h3 class="pattern-title"><span class="jp">これ・それ・あれは～です</span></h3>
+            <p class="pattern-id">これは本です — “Ini buku.”</p>
+          </div>
+        </div>
+        <div class="formula">これ／それ／あれ ＋ は ＋ （kata benda） ＋ です</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">これは本です。</div>
+            <div class="ex-romaji">Kore wa hon desu.</div>
+            <div class="ex-id">Ini buku.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">それはパソコンです。</div>
+            <div class="ex-romaji">Sore wa pasokon desu.</div>
+            <div class="ex-id">Itu komputer.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">あれは車です。</div>
+            <div class="ex-romaji">Are wa kuruma desu.</div>
+            <div class="ex-id">Itu (jauh) mobil.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>これ</b> = dekat pembicara, <b>それ</b> = dekat lawan bicara, <b>あれ</b> = jauh dari keduanya.</li>
+          <li><b>これ・それ・あれ</b> berdiri sendiri; tidak boleh langsung diikuti kata benda.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab2-p2">
+        <div class="pattern-head">
+          <span class="pattern-no">2</span>
+          <div>
+            <div class="pattern-kicker">Pertanyaan ya/tidak</div>
+            <h3 class="pattern-title"><span class="jp">これは～ですか</span></h3>
+            <p class="pattern-id">これはボールペンですか — “Apakah ini pulpen?”</p>
+          </div>
+        </div>
+        <div class="formula">これ／それ／あれ ＋ は ＋ （benda） ＋ ですか。→ はい、そうです。／いいえ、ちがいます。</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">これはボールペンですか。→ はい、そうです。</div>
+            <div class="ex-romaji">Kore wa boorupen desu ka. → Hai, sou desu.</div>
+            <div class="ex-id">Apakah ini pulpen? → Ya, benar.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">それは本ですか。→ いいえ、ちがいます。これはノートです。</div>
+            <div class="ex-romaji">Sore wa hon desu ka. → Iie, chigaimasu. Kore wa nooto desu.</div>
+            <div class="ex-id">Itu buku? → Tidak, bukan. Ini catatan.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>ちがいます</b> = salah/bukan, lebih halus daripada langsung <b>いいえ、～じゃありません</b>.</li>
+          <li>Setelah menyangkal, sebutkan benda yang benar agar jawaban lengkap.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab2-p3">
+        <div class="pattern-head">
+          <span class="pattern-no">3</span>
+          <div>
+            <div class="pattern-kicker">Kata tanya benda</div>
+            <h3 class="pattern-title"><span class="jp">～は何ですか</span></h3>
+            <p class="pattern-id">これは何ですか — “Ini apa?”</p>
+          </div>
+        </div>
+        <div class="formula">これ／それ／あれ ＋ は ＋ 何 ＋ ですか</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">これは何ですか。→ それはコンピュータです。</div>
+            <div class="ex-romaji">Kore wa nan desu ka. → Sore wa konpyuuta desu.</div>
+            <div class="ex-id">Ini apa? → Itu komputer.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">それは何ですか。→ これはハンマーです。</div>
+            <div class="ex-romaji">Sore wa nan desu ka. → Kore wa hanmaa desu.</div>
+            <div class="ex-id">Itu apa? → Ini palu.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>何</b> dibaca <b>なん</b> sebelum <b>です</b>.</li>
+          <li>Penutur menjawab dengan <b>それ</b> karena benda ada di dekat lawan bicara.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab2-p4">
+        <div class="pattern-head">
+          <span class="pattern-no">4</span>
+          <div>
+            <div class="pattern-kicker">Kepemilikan</div>
+            <h3 class="pattern-title"><span class="jp">～は（人）の～です</span></h3>
+            <p class="pattern-id">これはわたしの本です — “Ini buku saya.”</p>
+          </div>
+        </div>
+        <div class="formula">これ／それ／あれ ＋ は ＋ （人） ＋ の ＋ （benda） ＋ です</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">これはわたしの本です。</div>
+            <div class="ex-romaji">Kore wa watashi no hon desu.</div>
+            <div class="ex-id">Ini buku saya.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">それは先生のかばんです。</div>
+            <div class="ex-romaji">Sore wa sensei no kaban desu.</div>
+            <div class="ex-id">Itu tas guru.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>の</b> = milik. Pemilik dulu, lalu <b>の</b>, lalu benda.</li>
+          <li>Bila sudah jelas, benda bisa dihilangkan: <b>それはわたしのです。</b></li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab2-p5">
+        <div class="pattern-head">
+          <span class="pattern-no">5</span>
+          <div>
+            <div class="pattern-kicker">Kepemilikan (tanya)</div>
+            <h3 class="pattern-title"><span class="jp">～は（人）の～ですか</span></h3>
+            <p class="pattern-id">これはあなたのえんぴつですか — “Apakah ini pensil Anda?”</p>
+          </div>
+        </div>
+        <div class="formula">これ／それ／あれ ＋ は ＋ （人）の（benda） ＋ ですか</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">これはあなたのえんぴつですか。→ はい、わたしのえんぴつです。</div>
+            <div class="ex-romaji">Kore wa anata no enpitsu desu ka. → Hai, watashi no enpitsu desu.</div>
+            <div class="ex-id">Ini pensil Anda? → Ya, pensil saya.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">あれはアグスさんのカメラですか。→ いいえ、アグスさんのじゃありません。</div>
+            <div class="ex-romaji">Are wa Agusu-san no kamera desu ka. → Iie, Agusu-san no ja arimasen.</div>
+            <div class="ex-id">Itu kamera Agus? → Bukan, bukan milik Agus.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li>Jangan lupa <b>の</b>: <b>あなたえんぴつ</b> salah.</li>
+          <li>Saat menyangkal, <b>の</b> bisa menggantikan benda: <b>アグスさんのじゃありません</b>.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab2-p6">
+        <div class="pattern-head">
+          <span class="pattern-no">6</span>
+          <div>
+            <div class="pattern-kicker">Milik siapa</div>
+            <h3 class="pattern-title"><span class="jp">これはだれの～ですか</span></h3>
+            <p class="pattern-id">これはだれのノートですか — “Ini catatan siapa?”</p>
+          </div>
+        </div>
+        <div class="formula">これ／それ／あれ ＋ は ＋ だれの ＋ （benda） ＋ ですか</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">これはだれのノートですか。→ すずきさんのノートです。</div>
+            <div class="ex-romaji">Kore wa dare no nooto desu ka. → Suzuki-san no nooto desu.</div>
+            <div class="ex-id">Ini catatan siapa? → Catatan Suzuki.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">あれはだれの車ですか。→ アグスさんの車です。</div>
+            <div class="ex-romaji">Are wa dare no kuruma desu ka. → Agusu-san no kuruma desu.</div>
+            <div class="ex-id">Itu mobil siapa? → Mobil Agus.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li>Urutan: <b>だれ</b> + <b>の</b> + benda.</li>
+          <li>Jangan jawab <b>だれのですか</b>; jawab <b>（人）のです</b>.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab2-p7">
+        <div class="pattern-head">
+          <span class="pattern-no">7</span>
+          <div>
+            <div class="pattern-kicker">Kata tunjuk + benda</div>
+            <h3 class="pattern-title"><span class="jp">この・その・あの～は～です</span></h3>
+            <p class="pattern-id">このかぎはわたしのです — “Kunci ini milik saya.”</p>
+          </div>
+        </div>
+        <div class="formula">この／その／あの ＋ （benda） ＋ は ＋ ～ ＋ です</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">このかぎはわたしのです。</div>
+            <div class="ex-romaji">Kono kagi wa watashi no desu.</div>
+            <div class="ex-id">Kunci ini milik saya.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">そのつくえはダダンさんのです。</div>
+            <div class="ex-romaji">Sono tsukue wa Dadan-san no desu.</div>
+            <div class="ex-id">Meja itu milik Dadan.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">あのかばんはアグスさんのです。</div>
+            <div class="ex-romaji">Ano kaban wa Agusu-san no desu.</div>
+            <div class="ex-id">Tas itu milik Agus.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li><b>この・その・あの</b> wajib diikuti kata benda; <b>これ・それ・あれ</b> tidak.</li>
+          <li><b>この本</b> = buku ini; <b>これは本</b> = ini adalah buku.</li>
+        </ul>
+      </article>
+
+      <article class="nb-card pattern" data-note="bab2-p8">
+        <div class="pattern-head">
+          <span class="pattern-no">8</span>
+          <div>
+            <div class="pattern-kicker">Pilihan</div>
+            <h3 class="pattern-title"><span class="jp">～ですか、～ですか</span></h3>
+            <p class="pattern-id">これは本ですか、雑誌ですか — “Ini buku atau majalah?”</p>
+          </div>
+        </div>
+        <div class="formula">A ＋ ですか、 ＋ B ＋ ですか。→ A／B です。</div>
+        <div class="ex-list">
+          <div class="ex">
+            <div class="ex-jp">これは本ですか、雑誌ですか。→ 雑誌です。</div>
+            <div class="ex-romaji">Kore wa hon desu ka, zasshi desu ka. → Zasshi desu.</div>
+            <div class="ex-id">Ini buku atau majalah? → Majalah.</div>
+          </div>
+          <div class="ex">
+            <div class="ex-jp">あの人はアグスさんですか、ダダンさんですか。→ ダダンさんです。</div>
+            <div class="ex-romaji">Ano hito wa Agusu-san desu ka, Dadan-san desu ka. → Dadan-san desu.</div>
+            <div class="ex-id">Orang itu Agus atau Dadan? → Dadan.</div>
+          </div>
+        </div>
+        <ul class="pattern-notes">
+          <li>Dua <b>か</b> dipakai, satu untuk tiap pilihan.</li>
+          <li>Jawab salah satu, tidak perlu mengulang <b>です</b> dua kali.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="tabel" class="space-y-3" data-note="tabel-bab2">
+      <div class="nb-card p-4 sm:p-5 space-y-3">
+        <div class="sec-head">
+          <div>
+            <span class="badge" style="background-color: var(--nb-yellow-soft); color: var(--nb-yellow-soft-ink);">Tabel bantu</span>
+            <h2 class="sec-title mt-1.5">Tabel ringkas Bab 2</h2>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">Baca tabel ini sebagai rujukan cepat, bukan hafalan terpisah. Setiap baris sudah dipakai di contoh pola.</p>
+      </div>
+      <div class="nb-card p-4 sm:p-5 space-y-3" data-note="tabel">
+        <h3 class="sub-h">Keluarga kata tunjuk</h3>
+        <div class="table-wrap">
+          <table class="rules">
+            <thead><tr><th></th><th>Dekat saya</th><th>Dekat lawan</th><th>Jauh</th><th>Tanya</th></tr></thead>
+            <tbody>
+              <tr><td>Benda (mandiri)</td><td>これ</td><td>それ</td><td>あれ</td><td>どれ</td></tr>
+              <tr><td>Benda + kata benda</td><td>この～</td><td>その～</td><td>あの～</td><td>どの～</td></tr>
+              <tr><td>Tempat</td><td>ここ</td><td>そこ</td><td>あそこ</td><td>どこ</td></tr>
+              <tr><td>Arah (sopan)</td><td>こちら</td><td>そちら</td><td>あちら</td><td>どちら</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <!-- PETA 8 POLA -->
-    <section id="peta" class="nb-card p-4 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Peta Bab 2</span>
-        <h2 class="text-base font-extrabold">Delapan pola dalam satu tampilan</h2>
+    <section id="jebakan" class="nb-card p-4 sm:p-5 space-y-3" data-note="jebakan">
+      <div class="sec-head">
+        <div>
+          <span class="badge" style="background-color: var(--nb-yellow-soft); color: var(--nb-yellow-soft-ink);">Jebakan</span>
+          <h2 class="sec-title mt-1.5">Yang sering salah di Bab 2</h2>
+        </div>
       </div>
-      <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-        Semua soal Bab 2 pada dasarnya adalah gabungan dari delapan pola ini. Klik nomor untuk melompat ke penjelasan lengkapnya.
-      </p>
-      <div class="table-wrap">
-        <table class="rules peta-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Pola</th>
-              <th>Fungsi</th>
-              <th>Contoh jawaban</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><a href="#pola-1" class="font-extrabold underline">1</a></td>
-              <td class="jp">これ・それ・あれは～です。</td>
-              <td>Menunjuk benda: “ini / itu adalah ~”.</td>
-              <td class="jp">これは本です。</td>
-            </tr>
-            <tr>
-              <td><a href="#pola-2" class="font-extrabold underline">2</a></td>
-              <td class="jp">～は～ですか。</td>
-              <td>Pertanyaan ya/tidak tentang benda.</td>
-              <td class="jp">はい、そうです。／いいえ、ちがいます。</td>
-            </tr>
-            <tr>
-              <td><a href="#pola-3" class="font-extrabold underline">3</a></td>
-              <td class="jp">これ・それ・あれは何ですか。</td>
-              <td>Menanyakan identitas benda.</td>
-              <td class="jp">（それは）コンピュータです。</td>
-            </tr>
-            <tr>
-              <td><a href="#pola-4" class="font-extrabold underline">4</a></td>
-              <td class="jp">～は〔人〕の～です。</td>
-              <td>Menyatakan kepemilikan.</td>
-              <td class="jp">それは先生のかばんです。</td>
-            </tr>
-            <tr>
-              <td><a href="#pola-5" class="font-extrabold underline">5</a></td>
-              <td class="jp">～は〔人〕の～ですか。</td>
-              <td>Menanyakan benar/salah kepemilikan.</td>
-              <td class="jp">はい、そうです。／いいえ、ちがいます。</td>
-            </tr>
-            <tr>
-              <td><a href="#pola-6" class="font-extrabold underline">6</a></td>
-              <td class="jp">～はだれの～ですか。</td>
-              <td>Menanyakan pemilik benda.</td>
-              <td class="jp">すずきさんのです。</td>
-            </tr>
-            <tr>
-              <td><a href="#pola-7" class="font-extrabold underline">7</a></td>
-              <td class="jp">この・その・あの～は〔人〕の～です。</td>
-              <td>Menunjuk benda tertentu + pemiliknya.</td>
-              <td class="jp">このかぎはわたしのです。</td>
-            </tr>
-            <tr>
-              <td><a href="#pola-8" class="font-extrabold underline">8</a></td>
-              <td class="jp">～ですか、～ですか。</td>
-              <td>Pertanyaan pilihan: “A atau B?”</td>
-              <td class="jp">雑誌です。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- DASAR -->
-    <section id="dasar" class="nb-card p-4 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="badge" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Fondasi</span>
-        <h2 class="text-base font-extrabold">Dasar yang harus dikunci dulu</h2>
-      </div>
-
-      <h3 class="sub-h">1. Tiga kata tunjuk, dua bentuk</h3>
-      <div class="table-wrap">
-        <table class="rules">
-          <thead>
-            <tr>
-              <th>Jarak</th>
-              <th>Berdiri sendiri</th>
-              <th>+ kata benda</th>
-              <th>Arti</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Dekat pembicara</td>
-              <td class="jp">これ <span class="font-mono text-[10px]">kore</span></td>
-              <td class="jp">この本 <span class="font-mono text-[10px]">kono hon</span></td>
-              <td>ini</td>
-            </tr>
-            <tr>
-              <td>Dekat lawan bicara</td>
-              <td class="jp">それ <span class="font-mono text-[10px]">sore</span></td>
-              <td class="jp">その本 <span class="font-mono text-[10px]">sono hon</span></td>
-              <td>itu</td>
-            </tr>
-            <tr>
-              <td>Jauh dari keduanya</td>
-              <td class="jp">あれ <span class="font-mono text-[10px]">are</span></td>
-              <td class="jp">あの本 <span class="font-mono text-[10px]">ano hon</span></td>
-              <td>itu (jauh)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="tip-list">
-        <div class="tip"><span class="tip-k">これ</span><span><b>Kore / sore / are</b> berdiri sendiri sebagai kata benda: “ini / itu”. Tidak boleh langsung diikuti kata benda. ✓ <span class="jp">これは本です。</span> ✗ <span class="jp">これ本です。</span></span></div>
-        <div class="tip"><span class="tip-k">この</span><span><b>Kono / sono / ano</b> selalu menempel ke kata benda: <span class="jp">この本</span>, <span class="jp">そのかばん</span>. Tidak bisa berdiri sendiri. ✓ <span class="jp">この本はわたしのです。</span> ✗ <span class="jp">このはわたしのです。</span></span></div>
-        <div class="tip"><span class="tip-k">形</span><span>Dalam bahasa Indonesia keduanya sama-sama “ini / itu”. Kuncinya: <b>ada kata benda di belakangnya atau tidak</b>. Ada kata benda → pakai <b>kono/sono/ano</b>.</span></div>
-      </div>
-
-      <h3 class="sub-h">2. Partikel <span class="jp">は・の・か</span></h3>
-      <div class="tip-list">
-        <div class="tip"><span class="tip-k">は</span><span><b>Dibaca “wa”</b>, bukan “ha”. Berfungsi menandai topik: <span class="jp">これは本です。</span> = “(Kalau) ini, adalah buku.” Topik selalu di depan, predikat di belakang.</span></div>
-        <div class="tip"><span class="tip-k">の</span><span><b>Menghubungkan dua kata benda</b>: pemilik/asal + <b>の</b> + benda. Urutannya kebalikan bahasa Indonesia: <span class="jp">わたしの本</span> = buku <u>saya</u> (bukan “buku-nya saya”).</span></div>
-        <div class="tip"><span class="tip-k">か</span><span><b>Penanda tanya</b> di akhir kalimat. Urutan kata tidak berubah, cukup tambahkan <b>か</b>: <span class="jp">本です。</span> → <span class="jp">本ですか。</span></span></div>
-      </div>
-
-      <h3 class="sub-h">3. Kerangka kalimat Bab 2</h3>
-      <div class="formula">
-        Positif&nbsp;&nbsp;&nbsp;: 〔topik〕 は 〔predikat〕 です。<br>
-        Negatif&nbsp;&nbsp;&nbsp;: 〔topik〕 は 〔predikat〕 では ありません。<br>
-        Tanya&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 〔topik〕 は 〔predikat〕 ですか。
-      </div>
-      <ul class="point-notes">
-        <li><b>です</b> adalah kopula sopan (“adalah”). Bentuk negatifnya <b>では ありません</b>; dalam percakapan sering menjadi <b>じゃ ありません</b>.</li>
-        <li><b>ではありません</b> menyangkal isi kalimat. <b>ちがいます</b> dipakai untuk menjawab “salah/bukan” pada pertanyaan.</li>
-        <li>Kalimat Jepang menaruh predikat di akhir. Jangan menyusun mengikuti urutan bahasa Indonesia.</li>
-      </ul>
-
-      <h3 class="sub-h">4. Kata tanya yang muncul di Bab 2</h3>
-      <div class="table-wrap">
-        <table class="rules">
-          <thead>
-            <tr>
-              <th>Kata tanya</th>
-              <th>Arti</th>
-              <th>Contoh</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="jp">何（なん）</td>
-              <td>apa</td>
-              <td class="jp">これは何ですか。</td>
-            </tr>
-            <tr>
-              <td class="jp">だれ</td>
-              <td>siapa</td>
-              <td class="jp">あの人はだれですか。</td>
-            </tr>
-            <tr>
-              <td class="jp">だれの</td>
-              <td>milik siapa</td>
-              <td class="jp">これはだれのノートですか。</td>
-            </tr>
-            <tr>
-              <td class="jp">どこの</td>
-              <td>buatan / asal mana <span class="font-mono text-[10px]">(tambahan)</span></td>
-              <td class="jp">その新聞はどこのですか。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-        <b>Catatan:</b> <span class="jp">何</span> dibaca <b>nan</b> di depan <b>です</b> (<span class="jp">何ですか</span> = <i>nan desu ka</i>). Dalam gabungan lain bisa dibaca <i>nani</i>, tetapi untuk Bab 2 cukup ingat <b>nan desu ka</b>.
-      </p>
-
-      <h3 class="sub-h">5. Strategi menjawab soal Bab 2</h3>
-      <ul class="point-notes">
-        <li><b>Cek ada か?</b> Kalau ada, itu pertanyaan. Tentukan dulu: pertanyaan ya/tidak atau pertanyaan pilihan.</li>
-        <li><b>Cek kata tanya.</b> Ada <b>何</b> → jawab benda; <b>だれ</b> → jawab orang; <b>だれの</b> → jawab pemilik.</li>
-        <li><b>Cek kata setelah tunjuk.</b> Langsung diikuti kata benda → <b>kono/sono/ano</b>. Berdiri sendiri → <b>kore/sore/are</b>.</li>
-        <li><b>Cek urutan の.</b> Pemilik/asal selalu di depan <b>の</b>, benda di belakang.</li>
-        <li><b>Cek partikel は.</b> Topik di awal kalimat harus ditutup <b>は</b> sebelum predikat.</li>
+      <ul class="pattern-notes">
+          <li><b>これ</b> tidak boleh diikuti kata benda: <b>これ本</b> salah; pakai <b>この本</b>.</li>
+          <li><b>そうです</b> menjawab “ya, benar”, <b>ちがいます</b> menjawab “bukan”.</li>
+          <li><b>だれの</b> hanya untuk orang; untuk benda pakai <b>何の</b>.</li>
+          <li>Jangan campur <b>この</b> dengan <b>は</b> dua kali: <b>この本は</b> cukup satu <b>は</b>.</li>
+          <li><b>どの</b> harus menempel pada benda: <b>どの本</b>, bukan <b>どれ本</b>.</li>
       </ul>
     </section>
 
-    <!-- PEMBUKA DELAPAN POLA -->
-    <section class="nb-card p-4 sm:p-5 space-y-1">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Penjelasan Pola</span>
-        <h2 class="text-base font-extrabold">Delapan pola inti, satu per satu</h2>
+    <section id="kosakata" class="nb-card p-4 sm:p-5 space-y-3" data-note="kosakata">
+      <div class="sec-head">
+        <div>
+          <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Kosakata</span>
+          <h2 class="sec-title mt-1.5">41 kata inti Bab 2</h2>
+        </div>
+        <a href="imjapan.html?bab=bab_2" class="nb-btn px-2.5 py-1 text-xs font-bold no-print" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Latihan kartu &rarr;</a>
       </div>
-      <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-        Setiap pola memuat rumus, aturan pemakaian, contoh dari buku, dan contoh tambahan. Urutannya sama dengan urutan <b>ぶんけい</b> di buku.
-      </p>
+      <div class="vocab-grid" id="vocab-bab-2"></div>
     </section>
 
-    <!-- POLA 1 -->
-    <article class="nb-card point-card" id="pola-1">
-      <div class="point-head">
-        <span class="point-no">1</span>
-        <div class="flex-1 min-w-0">
-          <div class="point-kicker">Pola 1 · Menunjuk benda</div>
-          <h2 class="point-title"><span class="jp">これ・それ・あれは～です。</span></h2>
-          <p class="point-id">“Ini / itu adalah ~.”</p>
+    <section id="latihan" class="nb-card p-4 sm:p-5 space-y-3" data-note="latihan">
+      <div class="sec-head">
+        <div>
+          <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Latihan</span>
+          <h2 class="sec-title mt-1.5">6 soal Bab 2</h2>
         </div>
+        <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Klik untuk buka jawaban</span>
       </div>
-
-      <div class="formula">これ・それ・あれ ＋ は ＋ 〔benda〕 ＋ です</div>
-
-      <ul class="point-notes">
-        <li><b>これ / それ / あれ</b> berdiri sendiri sebagai kata benda. Setelahnya langsung <b>は</b>, bukan kata benda lain.</li>
-        <li><b>は</b> dibaca <b>wa</b> dan menandai topik kalimat. <b>です</b> di akhir membuat kalimat menjadi sopan.</li>
-        <li>Pemilihan kata tunjuk bergantung jarak: <b>これ</b> dekat pembicara, <b>それ</b> dekat lawan bicara, <b>あれ</b> jauh dari keduanya.</li>
-        <li>Benda yang ditunjuk bisa benda sehari-hari: <span class="jp">本、車、かばん、時計、テレビ</span>.</li>
-      </ul>
-
-      <div class="ex-list">
-        <div class="ex">
-          <p class="ex-jp">これは本です。</p>
-          <p class="ex-romaji">Kore wa hon desu.</p>
-          <p class="ex-id">Ini buku.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">それはパソコンです。</p>
-          <p class="ex-romaji">Sore wa pasokon desu.</p>
-          <p class="ex-id">Itu laptop.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">あれは車です。</p>
-          <p class="ex-romaji">Are wa kuruma desu.</p>
-          <p class="ex-id">Itu (jauh) mobil.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">これは時計です。</p>
-          <p class="ex-romaji">Kore wa tokei desu.</p>
-          <p class="ex-id">Ini jam.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- POLA 2 -->
-    <article class="nb-card point-card" id="pola-2">
-      <div class="point-head">
-        <span class="point-no">2</span>
-        <div class="flex-1 min-w-0">
-          <div class="point-kicker">Pola 2 · Pertanyaan ya/tidak</div>
-          <h2 class="point-title"><span class="jp">これは～ですか。 → はい、そうです。／いいえ、ちがいます。</span></h2>
-          <p class="point-id">“Apakah ini ~?” → “Ya, benar.” / “Tidak, bukan.”</p>
-        </div>
-      </div>
-
-      <div class="formula">これ・それ・あれ ＋ は ＋ 〔benda〕 ＋ ですか。 → はい、そうです。／いいえ、ちがいます。</div>
-
-      <ul class="point-notes">
-        <li><b>か</b> di akhir kalimat mengubah pernyataan menjadi pertanyaan. Urutan kata tidak berubah.</li>
-        <li><b>そうです</b> berarti “benar / betul”, bukan sekadar “ya”. <b>ちがいます</b> berarti “bukan / salah”.</li>
-        <li>Jawaban negatif biasanya dilengkapi koreksi: <span class="jp">いいえ、ちがいます。これはノートです。</span></li>
-        <li>Bisa juga menjawab dengan kalimat penuh: <span class="jp">はい、これはペンです。</span> Tetapi jawaban singkat <b>そうです</b> sudah sopan dan wajar.</li>
-        <li>Jangan menjawab <b>はい、ちがいます</b> — itu bertentangan. “Ya” hanya untuk <b>そうです</b>.</li>
-      </ul>
-
-      <div class="ex-list">
-        <div class="ex">
-          <p class="ex-jp">これはボールペンですか。 → はい、そうです。</p>
-          <p class="ex-romaji">Kore wa boorupen desu ka. → Hai, sou desu.</p>
-          <p class="ex-id">Apakah ini pulpen? → Ya, benar.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">それは本ですか。 → いいえ、ちがいます。（これはノートです。）</p>
-          <p class="ex-romaji">Sore wa hon desu ka. → Iie, chigaimasu. (Kore wa nooto desu.)</p>
-          <p class="ex-id">Apakah itu buku? → Tidak, bukan. (Ini buku catatan.)</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">あれはテレビですか。 → はい、そうです。</p>
-          <p class="ex-romaji">Are wa terebi desu ka. → Hai, sou desu.</p>
-          <p class="ex-id">Apakah itu (jauh) televisi? → Ya, benar.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- POLA 3 -->
-    <article class="nb-card point-card" id="pola-3">
-      <div class="point-head">
-        <span class="point-no">3</span>
-        <div class="flex-1 min-w-0">
-          <div class="point-kicker">Pola 3 · Menanyakan identitas</div>
-          <h2 class="point-title"><span class="jp">これ・それ・あれは何ですか。</span></h2>
-          <p class="point-id">“Ini / itu apa?”</p>
-        </div>
-      </div>
-
-      <div class="formula">これ・それ・あれ ＋ は ＋ 何（なん） ＋ ですか。 → （それ・これ は）〔benda〕です。</div>
-
-      <ul class="point-notes">
-        <li><b>何</b> dibaca <b>nan</b> sebelum <b>です</b>: <span class="jp">何ですか</span> = <i>nan desu ka</i>.</li>
-        <li>Ini pertanyaan terbuka, bukan pilihan. Jawab dengan nama bendanya + <b>です</b>.</li>
-        <li>Topik boleh dihilangkan saat menjawab. Perspektifnya bergeser: benda di dekat lawan disebut <b>それ</b> oleh penjawab.</li>
-        <li>Kalau tidak tahu, jawab <span class="jp">わかりません。</span> (“tidak tahu”) atau tanyakan lagi <span class="jp">何ですか。</span></li>
-        <li>Jangan menjawab dengan <b>はい / いいえ</b> — pertanyaannya bukan ya/tidak.</li>
-      </ul>
-
-      <div class="ex-list">
-        <div class="ex">
-          <p class="ex-jp">これは何ですか。 → （それは）コンピュータです。</p>
-          <p class="ex-romaji">Kore wa nan desu ka. → (Sore wa) konpyuuta desu.</p>
-          <p class="ex-id">Ini apa? → (Itu) komputer.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">それは何ですか。 → （これは）ハンマーです。</p>
-          <p class="ex-romaji">Sore wa nan desu ka. → (Kore wa) hanmaa desu.</p>
-          <p class="ex-id">Itu apa? → (Ini) palu.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">あれは何ですか。 → あれはラジオです。</p>
-          <p class="ex-romaji">Are wa nan desu ka. → Are wa rajio desu.</p>
-          <p class="ex-id">Itu (jauh) apa? → Itu radio.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- POLA 4 -->
-    <article class="nb-card point-card" id="pola-4">
-      <div class="point-head">
-        <span class="point-no">4</span>
-        <div class="flex-1 min-w-0">
-          <div class="point-kicker">Pola 4 · Kepemilikan</div>
-          <h2 class="point-title"><span class="jp">これ・それ・あれは〔人〕の～です。</span></h2>
-          <p class="point-id">“Ini / itu adalah ~ milik [orang].”</p>
-        </div>
-      </div>
-
-      <div class="formula">これ・それ・あれ ＋ は ＋ 〔pemilik〕 ＋ の ＋  benda ＋ です</div>
-
-      <ul class="point-notes">
-        <li><b>これ/それ/あれ</b> berdiri sendiri sebagai topik, jadi langsung diikuti <b>は</b>. Jangan diganti <b>この</b> karena tidak ada kata benda di belakangnya.</li>
-        <li><b>の</b> menghubungkan pemilik dengan benda. Urutannya <b>pemilik → の → benda</b>, kebalikan dari bahasa Indonesia: <span class="jp">わたしの本</span> = buku saya (bukan <span class="jp">本のわたし</span>).</li>
-        <li>Pemilik bisa berupa nama (<span class="jp">ウテンさん</span>), kata ganti (<span class="jp">わたし</span>, <span class="jp">あなた</span>), atau profesi (<span class="jp">先生</span>).</li>
-        <li>Kalau bendanya sudah jelas dari konteks, benda setelah <b>の</b> boleh dihilangkan: <span class="jp">わたしのです</span> = “punya saya”.</li>
-      </ul>
-
-      <div class="ex-list">
-        <div class="ex">
-          <p class="ex-jp">これはわたしの本です。</p>
-          <p class="ex-romaji">Kore wa watashi no hon desu.</p>
-          <p class="ex-id">Ini buku saya.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">それは先生のかばんです。</p>
-          <p class="ex-romaji">Sore wa sensei no kaban desu.</p>
-          <p class="ex-id">Itu tas milik guru.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">あれはアグスさんの車です。</p>
-          <p class="ex-romaji">Are wa Agusu-san no kuruma desu.</p>
-          <p class="ex-id">Itu mobil milik Pak Agus.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">これはだれのノートですか。 → すずきさんのです。</p>
-          <p class="ex-romaji">Kore wa dare no nooto desu ka. → Suzuki-san no desu.</p>
-          <p class="ex-id">Ini buku catatan siapa? → Milik Suzuki.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- POLA 5 -->
-    <article class="nb-card point-card" id="pola-5">
-      <div class="point-head">
-        <span class="point-no">5</span>
-        <div class="flex-1 min-w-0">
-          <div class="point-kicker">Pola 5 · Tanya kepemilikan</div>
-          <h2 class="point-title"><span class="jp">これ・それ・あれは〔人〕の～ですか。</span></h2>
-          <p class="point-id">“Apakah ini / itu ~ milik [orang]?”</p>
-        </div>
-      </div>
-
-      <div class="formula">これ・それ・あれ ＋ は ＋ 〔pemilik〕 ＋ の ＋  benda ＋ ですか。<br>→ はい、そうです。／はい、〔人〕のです。<br>→ いいえ、ちがいます。／いいえ、〔人〕のではありません。</div>
-
-      <ul class="point-notes">
-        <li>Ini gabungan pola 2 (tanya ya/tidak) dan pola 4 (kepemilikan).</li>
-        <li><b>はい、そうです</b> = “ya, benar (itu miliknya)”. Kalau ingin lebih spesifik: <b>はい、わたしのです</b>.</li>
-        <li>Jawaban negatif: <b>いいえ、ちがいます。</b> Bisa diperjelas dengan <b>〔人〕のではありません</b>.</li>
-        <li><b>ではありません</b> sering menjadi <b>じゃありません</b> dalam percakapan. Keduanya sopan; <b>じゃ</b> lebih santai.</li>
-        <li>Perhatikan: yang ditanyakan adalah <b>kepemilikannya</b>, bukan jenis bendanya.</li>
-      </ul>
-
-      <div class="ex-list">
-        <div class="ex">
-          <p class="ex-jp">これはあなたのえんぴつですか。 → はい、これはわたしのえんぴつです。</p>
-          <p class="ex-romaji">Kore wa anata no enpitsu desu ka. → Hai, kore wa watashi no enpitsu desu.</p>
-          <p class="ex-id">Apakah ini pensil Anda? → Ya, ini pensil saya.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">あれはアグスさんのカメラですか。 → いいえ、（あれは）アグスさんの（カメラ）ではありません。</p>
-          <p class="ex-romaji">Are wa Agusu-san no kamera desu ka. → Iie, (are wa) Agusu-san no (kamera) de wa arimasen.</p>
-          <p class="ex-id">Apakah itu kamera Pak Agus? → Bukan, itu bukan kamera Pak Agus.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">それは先生のかばんですか。 → はい、そうです。</p>
-          <p class="ex-romaji">Sore wa sensei no kaban desu ka. → Hai, sou desu.</p>
-          <p class="ex-id">Apakah itu tas guru? → Ya, benar.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- POLA 6 -->
-    <article class="nb-card point-card" id="pola-6">
-      <div class="point-head">
-        <span class="point-no">6</span>
-        <div class="flex-1 min-w-0">
-          <div class="point-kicker">Pola 6 · Menanyakan pemilik</div>
-          <h2 class="point-title"><span class="jp">これはだれの（～）ですか。</span></h2>
-          <p class="point-id">“Ini ~ milik siapa?”</p>
-        </div>
-      </div>
-
-      <div class="formula">これ・それ・あれ ＋ は ＋ だれ ＋ の ＋ （〔benda〕） ＋ ですか。 → 〔人〕の（〔benda〕）です。</div>
-
-      <ul class="point-notes">
-        <li><b>だれの</b> = “milik siapa”. Urutannya tetap <b>pemilik → の → benda</b>.</li>
-        <li>Benda dalam tanda kurung boleh dihilangkan kalau sudah jelas: <span class="jp">だれのですか</span> → <span class="jp">わたしのです。</span></li>
-        <li>Bedakan <b>だれですか</b> (menanyakan orang) dan <b>だれのですか</b> (menanyakan pemilik).</li>
-        <li>Saat menjawab nama orang, tambahkan <b>さん</b>: <span class="jp">すずきさんのです。</span></li>
-        <li>Bentuk lebih sopan untuk menanyakan orang: <b>どなた</b>. Untuk Bab 2, <b>だれ</b> sudah cukup.</li>
-      </ul>
-
-      <div class="table-wrap">
-        <table class="rules">
-          <thead>
-            <tr>
-              <th>Pertanyaan</th>
-              <th>Yang ditanyakan</th>
-              <th>Contoh jawaban</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="jp">あの人はだれですか。</td>
-              <td>Orangnya</td>
-              <td class="jp">アグスさんです。</td>
-            </tr>
-            <tr>
-              <td class="jp">これはだれのですか。</td>
-              <td>Pemiliknya</td>
-              <td class="jp">アグスさんのです。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="ex-list">
-        <div class="ex">
-          <p class="ex-jp">これはだれの（ノート）ですか。 → それはすずきさんの（ノート）です。</p>
-          <p class="ex-romaji">Kore wa dare no (nooto) desu ka. → Sore wa Suzuki-san no (nooto) desu.</p>
-          <p class="ex-id">Ini buku catatan siapa? → Itu buku catatan milik Suzuki.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">あれはだれの（車）ですか。 → アグスさんの（車）です。</p>
-          <p class="ex-romaji">Are wa dare no (kuruma) desu ka. → Agusu-san no (kuruma) desu.</p>
-          <p class="ex-id">Itu mobil siapa? → Mobil Pak Agus.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">これはだれのかぎですか。 → わたしのかぎです。</p>
-          <p class="ex-romaji">Kore wa dare no kagi desu ka. → Watashi no kagi desu.</p>
-          <p class="ex-id">Ini kunci siapa? → Kunci saya.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- POLA 7 -->
-    <article class="nb-card point-card" id="pola-7">
-      <div class="point-head">
-        <span class="point-no">7</span>
-        <div class="flex-1 min-w-0">
-          <div class="point-kicker">Pola 7 · Kepemilikan + kata benda</div>
-          <h2 class="point-title"><span class="jp">この・その・あの～は〔人〕の（～）です。</span></h2>
-          <p class="point-id">“~ ini / itu adalah ~ milik [orang].”</p>
-        </div>
-      </div>
-
-      <div class="formula">この・その・あの ＋ benda ＋ は ＋ 〔pemilik〕 ＋ の ＋ （benda） ＋ です</div>
-
-      <ul class="point-notes">
-        <li><b>この/その/あの</b> wajib langsung diikuti kata benda. Bentuk ini tidak bisa berdiri sendiri seperti <b>これ/それ/あれ</b>.</li>
-        <li>Bandingkan: <span class="jp">これは本です</span> (kore = topik) dengan <span class="jp">この本は…</span> (kono = penjelas untuk 本).</li>
-        <li>Urutan <b>の</b> tetap sama seperti poin 4: <b>pemilik → の → benda</b>.</li>
-        <li>Benda di dalam tanda kurung boleh dihilangkan kalau sudah disebut sebelumnya, cukup <b>〔pemilik〕の です</b>.</li>
-      </ul>
-
-      <div class="table-wrap">
-        <table class="rules">
-          <thead>
-            <tr>
-              <th>Jarak</th>
-              <th>Berdiri sendiri</th>
-              <th>+ kata benda</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Dekat pembicara</td><td class="jp">これ</td><td class="jp">この本</td></tr>
-            <tr><td>Dekat lawan bicara</td><td class="jp">それ</td><td class="jp">その本</td></tr>
-            <tr><td>Jauh dari keduanya</td><td class="jp">あれ</td><td class="jp">あの本</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="ex-list">
-        <div class="ex">
-          <p class="ex-jp">このかぎはわたしの（かぎ）です。</p>
-          <p class="ex-romaji">Kono kagi wa watashi no (kagi) desu.</p>
-          <p class="ex-id">Kunci ini milik saya.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">そのつくえはダダンさんの（つくえ）です。</p>
-          <p class="ex-romaji">Sono tsukue wa Dadan-san no (tsukue) desu.</p>
-          <p class="ex-id">Meja itu milik Pak Dadan.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">あのかばんはアグスさんの（かばん）です。</p>
-          <p class="ex-romaji">Ano kaban wa Agusu-san no (kaban) desu.</p>
-          <p class="ex-id">Tas itu milik Pak Agus.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">この本はだれのですか。 → わたしのです。</p>
-          <p class="ex-romaji">Kono hon wa dare no desu ka. → Watashi no desu.</p>
-          <p class="ex-id">Buku ini milik siapa? → Milik saya.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- POLA 8 -->
-    <article class="nb-card point-card" id="pola-8">
-      <div class="point-head">
-        <span class="point-no">8</span>
-        <div class="flex-1 min-w-0">
-          <div class="point-kicker">Pola 8 · Pertanyaan pilihan</div>
-          <h2 class="point-title"><span class="jp">～ですか、～ですか。</span></h2>
-          <p class="point-id">“Apakah A atau B?”</p>
-        </div>
-      </div>
-
-      <div class="formula">A ＋ ですか、 B ＋ ですか。 → jawab: A / B ＋ です</div>
-
-      <ul class="point-notes">
-        <li>Dua alternatif disebut berurutan, masing-masing ditutup <b>ですか</b>. Ini pertanyaan pilihan, bukan dua pertanyaan terpisah.</li>
-        <li>Jawab langsung dengan pilihan yang benar + <b>です</b>. Tidak perlu <b>はい</b> atau <b>いいえ</b>.</li>
-        <li>Bisa dipakai untuk benda (<span class="jp">本 / 雑誌</span>), orang (<span class="jp">アグスさん / ダダンさん</span>), atau kepemilikan (<span class="jp">アリさんのもの / リンさんのもの</span>).</li>
-        <li>Intonasi naik di kedua pilihan, lalu turun saat menjawab. Dalam tulisan, koma (、) memisahkan kedua pilihan.</li>
-        <li>Jangan menjawab <b>はい、雑誌です</b> untuk pertanyaan pilihan; cukup <b>雑誌です</b>.</li>
-      </ul>
-
-      <div class="ex-list">
-        <div class="ex">
-          <p class="ex-jp">これは本ですか、雑誌ですか。 → 雑誌です。</p>
-          <p class="ex-romaji">Kore wa hon desu ka, zasshi desu ka. → Zasshi desu.</p>
-          <p class="ex-id">Ini buku atau majalah? → Majalah.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">そのかばんはアリさんのものですか、リンさんのものですか。 → アリさんのものです。</p>
-          <p class="ex-romaji">Sono kaban wa Ari-san no mono desu ka, Rin-san no mono desu ka. → Ari-san no mono desu.</p>
-          <p class="ex-id">Tas itu milik Ari atau Rin? → Milik Ari.</p>
-        </div>
-        <div class="ex">
-          <p class="ex-jp">あの人はアグスさんですか、ダダンさんですか。 → ダダンさんです。</p>
-          <p class="ex-romaji">Ano hito wa Agusu-san desu ka, Dadan-san desu ka. → Dadan-san desu.</p>
-          <p class="ex-id">Orang itu Agus atau Dadan? → Dadan.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- RANGKUMAN KESALAHAN -->
-    <section class="nb-card p-4 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Rangkuman</span>
-        <h2 class="text-base font-extrabold">Kesalahan umum &amp; aturan kuncinya</h2>
-      </div>
-
-      <div class="table-wrap">
-        <table class="rules">
-          <thead>
-            <tr>
-              <th>Kesalahan umum</th>
-              <th>Aturan yang benar</th>
-              <th>Contoh</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><b>kore / sore + kata benda</b></td>
-              <td>Pakai <b>kono / sono / ano</b> jika langsung diikuti kata benda.</td>
-              <td><span class="jp">kono hon</span> (buku ini), <span class="jp">sono shinbun</span> (koran itu)</td>
-            </tr>
-            <tr>
-              <td><b>Urutan の kebalik</b></td>
-              <td>Pemilik/asal + <b>の</b> + kata benda (dibalik dari bahasa Indonesia).</td>
-              <td><span class="jp">dare no hon</span> (buku milik siapa), <span class="jp">Chuugoku no shinbun</span> (koran buatan China)</td>
-            </tr>
-            <tr>
-              <td><b>Lupa partikel topik</b></td>
-              <td>Topik di awal kalimat selalu ditutup dengan <b>は</b> sebelum masuk ke predikat.</td>
-              <td><span class="jp">Sono zasshi wa ...</span> (Majalah itu adalah ...)</td>
-            </tr>
-            <tr>
-              <td><b>Menjawab “はい、ちがいます”</b></td>
-              <td>“Ya” hanya untuk <b>そうです</b>; “bukan” untuk <b>ちがいます</b>.</td>
-              <td><span class="jp">はい、そうです。</span> / <span class="jp">いいえ、ちがいます。</span></td>
-            </tr>
-            <tr>
-              <td><b>Pertanyaan pilihan dijawab はい / いいえ</b></td>
-              <td>Sebut langsung pilihannya + <b>です</b>.</td>
-              <td><span class="jp">雑誌です。</span></td>
-            </tr>
-            <tr>
-              <td><b>だれ vs だれの</b></td>
-              <td><b>だれ</b> = orangnya; <b>だれの</b> = pemiliknya.</td>
-              <td><span class="jp">あの人はだれですか。</span> vs <span class="jp">これはだれのですか。</span></td>
-            </tr>
-            <tr>
-              <td><b>何 dibaca “nani” di depan です</b></td>
-              <td>Di depan <b>です</b>, <b>何</b> dibaca <b>nan</b>.</td>
-              <td><span class="jp">これは何ですか。</span> → <i>kore wa nan desu ka</i></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="tip-list">
-        <div class="tip"><span class="tip-k">これ</span><span><b>Kore / sore / are</b> berdiri sendiri: “ini / itu”. Tidak boleh langsung diikuti kata benda.</span></div>
-        <div class="tip"><span class="tip-k">この</span><span><b>Kono / sono / ano</b> selalu menempel ke kata benda: <b>kono hon</b>, <b>sono zasshi</b>.</span></div>
-        <div class="tip"><span class="tip-k">の</span><span>Urutannya <b>pemilik/asal → の → benda</b>: <b>Uten-san no hon</b>, <b>Amerika no zasshi</b>.</span></div>
-        <div class="tip"><span class="tip-k">は</span><span>Topik + <b>は</b> + predikat: <b>Sono shinbun wa Chuugoku no desu.</b></span></div>
-      </div>
-    </section>
-
-    <!-- KOSAKATA -->
-    <section id="kosakata" class="nb-card p-4 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Kotoba</span>
-        <h2 class="text-base font-extrabold">Kosakata inti Bab 2 (41)</h2>
-      </div>
-      <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-        Kata tunjuk, kata tanya, dan benda/alat kerja yang dipakai di Bab 2. Bacaan kanji ditulis kecil di sampingnya.
-      </p>
-      <div class="vocab-grid">
-        <div class="vocab-item"><span class="vocab-jp">これ</span><span class="vocab-arti">ini</span></div>
-        <div class="vocab-item"><span class="vocab-jp">それ</span><span class="vocab-arti">itu</span></div>
-        <div class="vocab-item"><span class="vocab-jp">あれ</span><span class="vocab-arti">itu (jauh)</span></div>
-        <div class="vocab-item"><span class="vocab-jp">何 <i>なん</i></span><span class="vocab-arti">apa</span></div>
-        <div class="vocab-item"><span class="vocab-jp">そうです</span><span class="vocab-arti">ya, benar</span></div>
-        <div class="vocab-item"><span class="vocab-jp">ちがいます</span><span class="vocab-arti">bukan, salah</span></div>
-        <div class="vocab-item"><span class="vocab-jp">本 <i>ほん</i></span><span class="vocab-arti">buku</span></div>
-        <div class="vocab-item"><span class="vocab-jp">いす</span><span class="vocab-arti">kursi</span></div>
-        <div class="vocab-item"><span class="vocab-jp">えんぴつ</span><span class="vocab-arti">pensil</span></div>
-        <div class="vocab-item"><span class="vocab-jp">かぎ</span><span class="vocab-arti">kunci</span></div>
-        <div class="vocab-item"><span class="vocab-jp">かばん</span><span class="vocab-arti">tas</span></div>
-        <div class="vocab-item"><span class="vocab-jp">紙 <i>かみ</i></span><span class="vocab-arti">kertas</span></div>
-        <div class="vocab-item"><span class="vocab-jp">カメラ</span><span class="vocab-arti">kamera</span></div>
-        <div class="vocab-item"><span class="vocab-jp">車 <i>くるま</i></span><span class="vocab-arti">mobil</span></div>
-        <div class="vocab-item"><span class="vocab-jp">けいたい電話 <i>けいたいでんわ</i></span><span class="vocab-arti">ponsel</span></div>
-        <div class="vocab-item"><span class="vocab-jp">ゴミばこ</span><span class="vocab-arti">tempat sampah</span></div>
-        <div class="vocab-item"><span class="vocab-jp">コンベックス</span><span class="vocab-arti">meteran</span></div>
-        <div class="vocab-item"><span class="vocab-jp">ざっし</span><span class="vocab-arti">majalah</span></div>
-        <div class="vocab-item"><span class="vocab-jp">じ書 <i>じしょ</i></span><span class="vocab-arti">kamus</span></div>
-        <div class="vocab-item"><span class="vocab-jp">シャープペンシル</span><span class="vocab-arti">pensil mekanik</span></div>
-        <div class="vocab-item"><span class="vocab-jp">社長 <i>しゃちょう</i></span><span class="vocab-arti">direktur</span></div>
-        <div class="vocab-item"><span class="vocab-jp">新聞 <i>しんぶん</i></span><span class="vocab-arti">koran</span></div>
-        <div class="vocab-item"><span class="vocab-jp">たばこ</span><span class="vocab-arti">rokok</span></div>
-        <div class="vocab-item"><span class="vocab-jp">つくえ</span><span class="vocab-arti">meja</span></div>
-        <div class="vocab-item"><span class="vocab-jp">手紙 <i>てがみ</i></span><span class="vocab-arti">surat</span></div>
-        <div class="vocab-item"><span class="vocab-jp">テレビ</span><span class="vocab-arti">televisi</span></div>
-        <div class="vocab-item"><span class="vocab-jp">電たく <i>でんたく</i></span><span class="vocab-arti">kalkulator</span></div>
-        <div class="vocab-item"><span class="vocab-jp">電話 <i>でんわ</i></span><span class="vocab-arti">telepon</span></div>
-        <div class="vocab-item"><span class="vocab-jp">時計 <i>とけい</i></span><span class="vocab-arti">jam</span></div>
-        <div class="vocab-item"><span class="vocab-jp">ノート</span><span class="vocab-arti">buku catatan</span></div>
-        <div class="vocab-item"><span class="vocab-jp">はいざら</span><span class="vocab-arti">asbak</span></div>
-        <div class="vocab-item"><span class="vocab-jp">はさみ</span><span class="vocab-arti">gunting</span></div>
-        <div class="vocab-item"><span class="vocab-jp">パソコン</span><span class="vocab-arti">laptop</span></div>
-        <div class="vocab-item"><span class="vocab-jp">ハンマー</span><span class="vocab-arti">palu</span></div>
-        <div class="vocab-item"><span class="vocab-jp">ベッド</span><span class="vocab-arti">tempat tidur</span></div>
-        <div class="vocab-item"><span class="vocab-jp">ボールペン</span><span class="vocab-arti">pulpen</span></div>
-        <div class="vocab-item"><span class="vocab-jp">めがね</span><span class="vocab-arti">kacamata</span></div>
-        <div class="vocab-item"><span class="vocab-jp">メモちょう</span><span class="vocab-arti">buku catatan kecil</span></div>
-        <div class="vocab-item"><span class="vocab-jp">ライター</span><span class="vocab-arti">korek api</span></div>
-        <div class="vocab-item"><span class="vocab-jp">ラジオ</span><span class="vocab-arti">radio</span></div>
-        <div class="vocab-item"><span class="vocab-jp">ラジカセ</span><span class="vocab-arti">radio kaset</span></div>
-      </div>
-      <p class="text-[11px] leading-relaxed" style="color: var(--nb-muted);">
-        Latihan kosakata lengkap + audio ada di <a href="tekisuto.html?bab=2" class="font-bold underline">Tekisuto no Kotoba — Bab 2</a>.
-      </p>
-    </section>
-
-    <!-- LATIHAN -->
-    <section id="latihan" class="nb-card p-4 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Latihan</span>
-        <h2 class="text-base font-extrabold">Latihan mandiri + pembahasan</h2>
-      </div>
-      <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-        Terjemahkan ke bahasa Jepang, lalu buka jawabannya. Setiap jawaban disertai pola yang dipakai.
+      <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">
+        Kerjakan dulu tanpa membuka jawaban. Setelah itu, cek alasan di balik setiap bentuk.
       </p>
 
-      <div class="space-y-2">
-        <details class="qa">
-          <summary>“Ini buku.” → bahasa Jepang</summary>
-          <div class="qa-body">
-            <p class="qa-jp">これは本です。</p>
-            <p class="qa-romaji">Kore wa hon desu.</p>
-            <p class="qa-note">Pola 1: <b>これ</b> berdiri sendiri + <b>は</b> + benda + <b>です</b>.</p>
-          </div>
-        </details>
+      <details class="qa">
+        <summary>1. “Ini tas saya.” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">これはわたしのかばんです。</div>
+          <div class="qa-romaji">Kore wa watashi no kaban desu.</div>
+          <p class="qa-note">Pemilik + <b>の</b> + benda.</p>
+        </div>
+      </details>
 
-        <details class="qa">
-          <summary>“Itu (dekat lawan bicara) kursi.” → bahasa Jepang</summary>
-          <div class="qa-body">
-            <p class="qa-jp">それはいすです。</p>
-            <p class="qa-romaji">Sore wa isu desu.</p>
-            <p class="qa-note">Benda di dekat lawan bicara → <b>それ</b>. Jangan pakai <b>その</b> karena tidak ada kata benda setelahnya.</p>
-          </div>
-        </details>
+      <details class="qa">
+        <summary>2. “Itu (dekat lawan bicara) apa?” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">それは何ですか。</div>
+          <div class="qa-romaji">Sore wa nan desu ka.</div>
+          <p class="qa-note"><b>何</b> dibaca <b>なん</b> sebelum <b>です</b>.</p>
+        </div>
+      </details>
 
-        <details class="qa">
-          <summary>“Itu (jauh) mobil.” → bahasa Jepang</summary>
-          <div class="qa-body">
-            <p class="qa-jp">あれは車です。</p>
-            <p class="qa-romaji">Are wa kuruma desu.</p>
-            <p class="qa-note">Jauh dari pembicara dan lawan bicara → <b>あれ</b>.</p>
-          </div>
-        </details>
+      <details class="qa">
+        <summary>3. “Apakah ini pulpen?” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">これはボールペンですか。</div>
+          <div class="qa-romaji">Kore wa boorupen desu ka.</div>
+          <p class="qa-note"><b>か</b> di akhir = pertanyaan.</p>
+        </div>
+      </details>
 
-        <details class="qa">
-          <summary>“Apakah ini pulpen?” → jawab “Ya, benar.”</summary>
-          <div class="qa-body">
-            <p class="qa-jp">これはボールペンですか。 → はい、そうです。</p>
-            <p class="qa-romaji">Kore wa boorupen desu ka. → Hai, sou desu.</p>
-            <p class="qa-note">Pola 2: pertanyaan ya/tidak dijawab <b>はい、そうです</b> (bukan <b>はい、ちがいます</b>).</p>
-          </div>
-        </details>
+      <details class="qa">
+        <summary>4. “Kunci ini milik siapa?” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">このかぎはだれのですか。</div>
+          <div class="qa-romaji">Kono kagi wa dare no desu ka.</div>
+          <p class="qa-note"><b>この</b> + benda, lalu <b>だれの</b>.</p>
+        </div>
+      </details>
 
-        <details class="qa">
-          <summary>“Apakah itu kamus?” → jawab “Tidak, ini majalah.”</summary>
-          <div class="qa-body">
-            <p class="qa-jp">それは辞書ですか。 → いいえ、ちがいます。これは雑誌です。</p>
-            <p class="qa-romaji">Sore wa jisho desu ka. → Iie, chigaimasu. Kore wa zasshi desu.</p>
-            <p class="qa-note">Jawaban negatif + koreksi. Perhatikan ejaan <b>jisho</b> (bukan <i>jishou</i>) dan <b>zasshi</b> (bukan <i>zashi</i>).</p>
-          </div>
-        </details>
+      <details class="qa">
+        <summary>5. “Ini buku atau majalah?” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">これは本ですか、雑誌ですか。</div>
+          <div class="qa-romaji">Kore wa hon desu ka, zasshi desu ka.</div>
+          <p class="qa-note">Dua pilihan, dua <b>か</b>.</p>
+        </div>
+      </details>
 
-        <details class="qa">
-          <summary>“Ini apa?” → “Itu jam.”</summary>
-          <div class="qa-body">
-            <p class="qa-jp">これは何ですか。 → それは時計です。</p>
-            <p class="qa-romaji">Kore wa nan desu ka. → Sore wa tokei desu.</p>
-            <p class="qa-note">Pola 3: <b>何</b> dibaca <b>nan</b> sebelum <b>です</b>. Benda di dekat penanya disebut <b>それ</b> oleh penjawab.</p>
-          </div>
-        </details>
-
-        <details class="qa">
-          <summary>“Ini kunci siapa?” → “Kunci Pak Dadan.”</summary>
-          <div class="qa-body">
-            <p class="qa-jp">これはだれのかぎですか。 → ダダンさんのかぎです。</p>
-            <p class="qa-romaji">Kore wa dare no kagi desu ka. → Dadan-san no kagi desu.</p>
-            <p class="qa-note">Pola 6: <b>だれの</b> = milik siapa. Urutan <b>pemilik → の → benda</b>.</p>
-          </div>
-        </details>
-
-        <details class="qa">
-          <summary>“Tas itu (jauh) milik siapa?” → “Milik Rin.”</summary>
-          <div class="qa-body">
-            <p class="qa-jp">あのかばんはだれのですか。 → リンさんのです。</p>
-            <p class="qa-romaji">Ano kaban wa dare no desu ka. → Rin-san no desu.</p>
-            <p class="qa-note">Pola 7 + 6: <b>あの + benda</b> sebagai topik; benda setelah <b>の</b> boleh dihilangkan.</p>
-          </div>
-        </details>
-
-        <details class="qa">
-          <summary>“Ini majalah atau koran?” → “Majalah.”</summary>
-          <div class="qa-body">
-            <p class="qa-jp">これは雑誌ですか、新聞ですか。 → 雑誌です。</p>
-            <p class="qa-romaji">Kore wa zasshi desu ka, shinbun desu ka. → Zasshi desu.</p>
-            <p class="qa-note">Pola 8: pertanyaan pilihan. Jangan jawab <b>はい</b>; sebut pilihannya + <b>です</b>.</p>
-          </div>
-        </details>
-
-        <details class="qa">
-          <summary>“Mobil itu buatan mana?” → “Mobil buatan Jepang.”</summary>
-          <div class="qa-body">
-            <p class="qa-jp">その車はどこのですか。 → 日本の車です。</p>
-            <p class="qa-romaji">Sono kuruma wa doko no desu ka. → Nihon no kuruma desu.</p>
-            <p class="qa-note">Tambahan dari soal: <b>どこの</b> = buatan/asal mana. Urutan tetap <b>asal → の → benda</b>.</p>
-          </div>
-        </details>
-
-        <details class="qa">
-          <summary>Perbaiki: 「あれはアグスさんのかばんですか。 → はい、ちがいます。」</summary>
-          <div class="qa-body">
-            <p class="qa-jp">あれはアグスさんのかばんですか。 → はい、そうです。</p>
-            <p class="qa-romaji">Are wa Agusu-san no kaban desu ka. → Hai, sou desu.</p>
-            <p class="qa-note">Kalau jawabannya “ya”, gunakan <b>そうです</b>. <b>ちがいます</b> hanya untuk jawaban “bukan”.</p>
-          </div>
-        </details>
-      </div>
+      <details class="qa">
+        <summary>6. “Meja itu milik Dadan.” → bahasa Jepang</summary>
+        <div class="qa-body">
+          <div class="qa-jp">そのつくえはダダンさんのです。</div>
+          <div class="qa-romaji">Sono tsukue wa Dadan-san no desu.</div>
+          <p class="qa-note">Benda bisa dihilangkan setelah <b>の</b>.</p>
+        </div>
+      </details>
     </section>
-
-    <!-- KOREKSI 4 JAWABAN -->
-    <section id="koreksi" class="nb-card p-4 sm:p-5 space-y-1">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Koreksi</span>
-        <h2 class="text-base font-extrabold">Koreksi 4 jawabanmu</h2>
-        <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">1 dari 4 sudah benar</span>
-      </div>
-      <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-        Empat jawaban yang perlu dibahas ulang, lengkap dengan kesalahan dan versi yang benar.
-      </p>
-    </section>
-
-    <!-- SOAL 1 -->
-    <article class="nb-card soal-card">
-      <div class="soal-top">
-        <span class="soal-num">01</span>
-        <div class="flex-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Perlu koreksi</span>
-            <span class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-muted);">kono · no · -san</span>
-          </div>
-          <p class="soal-question mt-1">“Buku ini milik siapa? Milik saudara Uten.”</p>
-        </div>
-      </div>
-
-      <div class="answer-wrong">
-        <b>Jawabanmu</b>
-        <span class="jp">kore wa no dare desuka, uten no desu</span>
-      </div>
-
-      <ul class="mistakes">
-        <li><b>kore vs kono:</b> karena langsung diikuti kata benda (<span class="font-jp">ほん</span> / buku), pakai <b>kono</b>, bukan <b>kore</b>.</li>
-        <li><b>Urutan の:</b> pemilik diletakkan sebelum <b>の</b> → <b>dare no</b> (milik siapa), bukan <b>no dare</b>.</li>
-        <li><b>Panggilan nama:</b> tambahkan <b>-san</b> setelah nama orang → <b>Uten-san</b>.</li>
-      </ul>
-
-      <div class="fix">
-        <div class="fix-row">
-          <span class="fix-lbl">Romaji</span>
-          <p class="fix-text">Kono hon wa dare no desu ka. / Uten-san no desu.</p>
-        </div>
-        <div class="fix-row">
-          <span class="fix-lbl">Kana</span>
-          <p class="fix-text jp">この ほんは だれのですか。／ ウテンさんのです。</p>
-        </div>
-        <button type="button" class="copy-btn no-print" data-copy="Kono hon wa dare no desu ka. / Uten-san no desu.&#10;この ほんは だれのですか。／ ウテンさんのです。">Salin</button>
-      </div>
-    </article>
-
-    <!-- SOAL 2 -->
-    <article class="nb-card soal-card">
-      <div class="soal-top">
-        <span class="soal-num" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">02</span>
-        <div class="flex-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Sudah benar</span>
-            <span class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-muted);">sore · kore</span>
-          </div>
-          <p class="soal-question mt-1">“Itu apa? Ini meteran milik sdr. Mono.”</p>
-        </div>
-      </div>
-
-      <div class="answer-ok">
-        <b>Jawabanmu</b>
-        <span class="jp">sore wa nandesuka, kore wa mono san no konbekkusu desu</span>
-      </div>
-
-      <ul class="mistakes">
-        <li>Struktur sudah tepat: <b>sore wa</b> untuk “itu” yang berdiri sendiri, lalu <b>kore wa ... no ...</b> untuk “ini meteran milik ...”.</li>
-        <li>Catatan kecil: ejaan romaji cukup <b>konbekkusu</b> atau <b>konbekusu</b>; tulis <b>nan desu ka</b> dipisah agar mudah dibaca.</li>
-      </ul>
-
-      <div class="fix">
-        <div class="fix-row">
-          <span class="fix-lbl">Romaji</span>
-          <p class="fix-text">Sore wa nan desu ka. / Kore wa Mono-san no konbekkusu desu.</p>
-        </div>
-        <div class="fix-row">
-          <span class="fix-lbl">Kana</span>
-          <p class="fix-text jp">それは なんですか。／ これは モノさんの コンベックスです。</p>
-        </div>
-        <button type="button" class="copy-btn no-print" data-copy="Sore wa nan desu ka. / Kore wa Mono-san no konbekkusu desu.&#10;それは なんですか。／ これは モノさんの コンベックスです。">Salin</button>
-      </div>
-    </article>
-
-    <!-- SOAL 3 -->
-    <article class="nb-card soal-card">
-      <div class="soal-top">
-        <span class="soal-num">03</span>
-        <div class="flex-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Perlu koreksi</span>
-            <span class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-muted);">sono · wa · doko no</span>
-          </div>
-          <p class="soal-question mt-1">“Koran itu buatan mana? Koran ini buatan China.”</p>
-        </div>
-      </div>
-
-      <div class="answer-wrong">
-        <b>Jawabanmu</b>
-        <span class="jp">sore shinbun no doko desuka, kore shinbun no chugokku desu</span>
-      </div>
-
-      <ul class="mistakes">
-        <li><b>sore/kore + kata benda:</b> wajib diganti menjadi <b>sono shinbun</b> dan <b>kono shinbun</b>.</li>
-        <li><b>Partikel は hilang:</b> setelah topik (<b>sono shinbun</b> / <b>kono shinbun</b>) wajib ada <b>は</b>.</li>
-        <li><b>Urutan の:</b> negara/asal diletakkan sebelum <b>の</b> → <b>doko no</b> (buatan mana) dan <b>Chuugoku no</b> (buatan China).</li>
-        <li><b>Ejaan China:</b> vokal panjang di awal, pendek di akhir → <b>Chuugoku</b> (ちゅうごく), bukan <b>chugokku</b>.</li>
-      </ul>
-
-      <div class="fix">
-        <div class="fix-row">
-          <span class="fix-lbl">Romaji</span>
-          <p class="fix-text">Sono shinbun wa doko no desu ka. / Kono shinbun wa Chuugoku no desu.</p>
-        </div>
-        <div class="fix-row">
-          <span class="fix-lbl">Kana</span>
-          <p class="fix-text jp">その しんぶんは どこのですか。／ この しんぶんは ちゅうごくのです。</p>
-        </div>
-        <button type="button" class="copy-btn no-print" data-copy="Sono shinbun wa doko no desu ka. / Kono shinbun wa Chuugoku no desu.&#10;その しんぶんは どこのですか。／ この しんぶんは ちゅうごくのです。">Salin</button>
-      </div>
-    </article>
-
-    <!-- SOAL 4 -->
-    <article class="nb-card soal-card">
-      <div class="soal-top">
-        <span class="soal-num">04</span>
-        <div class="flex-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Perlu koreksi</span>
-            <span class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-muted);">sore wa · jisho · zasshi</span>
-          </div>
-          <p class="soal-question mt-1">“Itu apakah kamus, itu apakah majalah? Itu majalah milik saudara Rina buatan Amerika.”</p>
-        </div>
-      </div>
-
-      <div class="answer-wrong">
-        <b>Jawabanmu</b>
-        <span class="jp">sono jishou desuka, sono zashi desuka. sono zashi no Rina san Amerika desu</span>
-      </div>
-
-      <ul class="mistakes">
-        <li><b>sono tanpa kata benda:</b> pada kalimat tanya (“Itu apakah kamus...”)， “itu” berdiri sendiri sebagai subjek → pakai <b>sore wa</b>, bukan <b>sono</b>.</li>
-        <li><b>Ejaan kosakata:</b> kamus = <b>jisho</b> (o pendek, bukan jishou); majalah = <b>zasshi</b> (<b>ss</b> ganda, bukan zashi).</li>
-        <li><b>Partikel は hilang:</b> setelah <b>sono zasshi</b> di kalimat jawaban harus ada <b>は</b>.</li>
-        <li><b>Keterangan bertumpuk:</b> keterangan ditaruh di depan kata benda inti dan dihubungkan dengan <b>の</b> → <b>Amerika no Rina-san no zasshi</b>. Karena <b>zasshi</b> sudah disebut, cukup <b>Rina-san no desu</b>.</li>
-      </ul>
-
-      <div class="fix">
-        <div class="fix-row">
-          <span class="fix-lbl">Romaji</span>
-          <p class="fix-text">Sore wa jisho desu ka, zasshi desu ka. / Sono zasshi wa Amerika no Rina-san no desu. (lengkap: ... Amerika no Rina-san no zasshi desu.)</p>
-        </div>
-        <div class="fix-row">
-          <span class="fix-lbl">Kana</span>
-          <p class="fix-text jp">それは じしょですか、ざっしですか。／ その ざっしは アメリカの リナさんのです。</p>
-        </div>
-        <button type="button" class="copy-btn no-print" data-copy="Sore wa jisho desu ka, zasshi desu ka. / Sono zasshi wa Amerika no Rina-san no desu.&#10;それは じしょですか、ざっしですか。／ その ざっしは アメリカの リナさんのです。">Salin</button>
-      </div>
-    </article>
-
-    <div class="flex flex-wrap gap-2 no-print">
-      <a href="modul.html#bab-2" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Latihan lagi di Bab 2 &rarr;</a>
-      <a href="#atas" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">&uarr; Kembali ke atas</a>
-      <a href="progress.html" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">&larr; Kembali ke Timeline</a>
-    </div>
 
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
+  <script src="data/imjapan.js"></script>
   <script>
-    function toggleSiteTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    }
-
-    document.querySelectorAll('.copy-btn').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const text = btn.dataset.copy || '';
-        const ok = await copyText(text);
-        showToast(ok ? 'Tersalin ke clipboard' : 'Gagal menyalin');
-      });
-    });
-
-    async function copyText(text) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          return true;
-        }
-      } catch (e) {}
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        const ok = document.execCommand('copy');
-        ta.remove();
-        return ok;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    let toastTimer = null;
-    function showToast(message) {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      el.textContent = message;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    // Saat mencetak, buka semua jawaban latihan agar ikut tercetak.
-    window.addEventListener('beforeprint', () => {
-      document.querySelectorAll('details.qa').forEach((d) => d.open = true);
-    });
+    // Isi kosakata dari data utama agar tetap sinkron dengan halaman IM Japan.
+    (() => {
+      const esc = (value) => String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+      const target = document.getElementById('vocab-bab-2');
+      if (!target || typeof IMJAPAN_VOCAB === 'undefined') return;
+      target.innerHTML = IMJAPAN_VOCAB
+        .filter((item) => item.bab === 2)
+        .map((item) => `
+          <div class="vocab-item">
+            <span class="vocab-jp">${esc(item.jp)} <i>${esc(item.romaji)}</i></span>
+            <span class="vocab-arti">${esc(item.arti)}</span>
+          </div>`)
+        .join('');
+    })();
   </script>
   <script src="data/pembahasan-notes.js" defer></script>
   <script src="data/live-edit.js" defer></script>
