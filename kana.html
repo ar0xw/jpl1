@@ -2280,12 +2280,14 @@
           : `${KANJI_ALL.length} kanji · N5–N3`;
         if (kanjiBabRow) kanjiBabRow.style.display = kanjiLevelFilter === 'tekisuto' ? 'flex' : 'none';
         renderKanji();
+        maybeShowKanjiSwipeGuide();
       } else {
         kanjiView.style.display = 'none';
         studyViewEl.style.display = '';
         testViewEl.style.display = '';
         kanaFooterNav.style.display = '';
         kanjiFooterNav.style.display = 'none';
+        if (kanjiSwipeGuide) kanjiSwipeGuide.hidden = true;
         saveMastered(true);
         setAppMode(appMode);
       }
@@ -2332,9 +2334,50 @@
       saveKanjiState();
       showToast('Kartu kanji diacak.');
     });
+    if (kanjiDifficultyRow) {
+      kanjiDifficultyRow.addEventListener('click', (event) => {
+        const btn = event.target.closest('.kanji-diff-btn');
+        if (!btn) return;
+        triggerHaptic(15);
+        setKanjiDifficulty(btn.dataset.difficulty);
+      });
+    }
+    if (kanjiSwipeGuideClose) {
+      kanjiSwipeGuideClose.addEventListener('click', hideKanjiSwipeGuide);
+    }
+    let kanjiTouchStartX = 0;
+    let kanjiTouchStartY = 0;
+    let kanjiSwipeActive = false;
+    let kanjiSwipeBlockClick = false;
+    if (kanjiStageEl) {
+      kanjiStageEl.addEventListener('touchstart', (event) => {
+        kanjiTouchStartX = event.changedTouches[0].screenX;
+        kanjiTouchStartY = event.changedTouches[0].screenY;
+        kanjiSwipeActive = false;
+      }, { passive: true });
+      kanjiStageEl.addEventListener('touchmove', (event) => {
+        const dx = Math.abs(event.changedTouches[0].screenX - kanjiTouchStartX);
+        const dy = Math.abs(event.changedTouches[0].screenY - kanjiTouchStartY);
+        if (dx > 14 && dx > dy) kanjiSwipeActive = true;
+      }, { passive: true });
+      kanjiStageEl.addEventListener('touchend', (event) => {
+        if (!kanjiSwipeActive) return;
+        hideKanjiSwipeGuide();
+        const dx = event.changedTouches[0].screenX - kanjiTouchStartX;
+        const dy = event.changedTouches[0].screenY - kanjiTouchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          kanjiSwipeBlockClick = true;
+          kanjiGo(dx < 0 ? 1 : -1);
+          setTimeout(() => { kanjiSwipeBlockClick = false; }, 350);
+        }
+      });
+    }
     kanjiPrevBtn.addEventListener('click', () => kanjiGo(-1));
     kanjiNextBtn.addEventListener('click', () => kanjiGo(1));
-    kanjiCardEl.addEventListener('click', () => kanjiCardEl.classList.toggle('is-flipped'));
+    kanjiCardEl.addEventListener('click', () => {
+      if (kanjiSwipeBlockClick) return;
+      kanjiCardEl.classList.toggle('is-flipped');
+    });
     kanjiCardEl.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
