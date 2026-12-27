@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <title>Flashcard</title>
-  <script>location.replace('kana.html?kind=kanji&only=kanji');</script>
+  <script>
+    const theme = new URLSearchParams(location.search).get('theme');
+    location.replace('kana.html?kind=kanji&only=kanji' + (theme ? '&theme=' + encodeURIComponent(theme) : ''));
+  </script>
 </head>
 <body>
   <p>Membuka <a href="kana.html?kind=kanji&only=kanji">Flashcard Kanji</a>…</p>

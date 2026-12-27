@@ -2528,6 +2528,7 @@
     const initialKind = (onlyKanji || initParams.get('kind') === 'kanji' || initParams.get('deck') === 'kanji') ? 'kanji' : 'kana';
     setFlashKind(initialKind);
     if (onlyKanji) {
+      document.title = 'Flashcard Kanji — JFT Basic';
       const kindSwitch = document.getElementById('flashKindSwitch');
       if (kindSwitch) kindSwitch.style.display = 'none';
       const systemBadge = document.getElementById('systemIconBadge');
