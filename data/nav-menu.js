@@ -40,25 +40,9 @@
   }
 
   const SITE_ITEMS = {
-    belajar: [
-      { label: 'Roadmap & Rencana', href: 'roadmap.html', key: 'roadmap' },
-      { label: 'Mengenal Kana', href: 'mengenal-kana.html', key: 'mengenal-kana' },
-      { label: 'Flashcard Kana & Kanji', href: 'kana.html', key: 'kana' },
-      { label: 'Flashcard Kata', href: 'flashcard-deck.html?deck=kerja', key: 'flashcard-deck' },
-      { label: 'Kosakata Bergambar (914)', href: 'kosakata.html', key: 'kosakata' },
-      { label: 'Kotoba Tekisuto (878)', href: 'imjapan.html', key: 'imjapan' },
-      { label: 'Catatan Penting per Bab', href: 'catatan-penting.html', key: 'catatan-penting' },
-      { label: 'Buku Tekisito (Bab 1–25)', href: 'modul.html', key: 'modul' },
-    ],
-    latihan: [
-      { label: 'Hafalan 4 Lembar', href: 'hafalan-4-lembar.html', key: 'hafalan-4-lembar' },
-      { label: 'Latihan Tulis Kana', href: 'tulis.html', key: 'tulis' },
-      { label: 'Tekisuto no Kotoba (878)', href: 'tekisuto.html', key: 'tekisuto' },
-    ],
-    akun: [
-      { label: 'Track Progress', href: 'progress.html', key: 'progress' },
-      { label: 'Profil', href: 'profile.html', key: 'profile' },
-    ],
+    belajar: [],
+    latihan: [],
+    akun: [],
     lainnya: [
       { label: 'Cetak', href: 'print.html', key: 'print', ownerOnly: true },
       { label: 'About', href: 'about.html', key: 'about', ownerOnly: true },
@@ -220,7 +204,7 @@
         label: 'Lainnya',
         bg: 'var(--nb-surface-alt)',
         ink: 'var(--nb-ink)',
-        defaultOpen: ['about', 'contact'].includes(activePage),
+        defaultOpen: true,
       },
     ];
 
@@ -228,6 +212,7 @@
     const visibleGroups = groups.filter((g) => g.key !== 'lainnya' || owner);
     const groupsMarkup = visibleGroups.map((g) => {
       const items = (SITE_ITEMS[g.key] || []).filter((item) => !item.ownerOnly || owner);
+      if (!items.length) return '';
       return `
       <div data-nav-group="${g.key}">
         <button type="button" id="btnBurgerGroup_${g.key}" onclick="window.toggleBurgerGroup('${g.key}')" aria-expanded="${g.defaultOpen}" class="nb-btn w-full px-3 py-2 text-xs font-extrabold flex items-center justify-between" style="background-color: ${g.bg}; color: ${g.ink};">
@@ -284,7 +269,7 @@
           <span class="text-[11px] font-mono opacity-80">A4 &rarr;</span>
         </a>`;
 
-    return `${homeMarkup}<div data-nav-groups class="space-y-2.5">${groupsMarkup}</div>${printMarkup}${flashMarkup}`;
+    return `<div data-nav-groups class="space-y-2.5">${groupsMarkup}</div>`;
   }
 
   function fitPanelWithinViewport(panel) {
@@ -333,6 +318,7 @@
   };
 
   function buildBurgerHtml(activePage, compact) {
+    if (!isOwner()) return '';
     return `
       <div class="inline-flex items-center gap-2.5">
       <div class="relative" id="burgerNavWrap" data-nav-wrap>
