@@ -17,9 +17,9 @@
     {
       label: 'Lainnya',
       items: [
-        { key: 'print', label: 'Cetak', href: 'print.html', ownerOnly: true },
-        { key: 'about', label: 'About', href: 'about.html', ownerOnly: true },
-        { key: 'contact', label: 'Contact', href: 'contact.html', ownerOnly: true },
+        { key: 'print', label: 'Cetak', href: 'print.html' },
+        { key: 'about', label: 'About', href: 'about.html' },
+        { key: 'contact', label: 'Contact', href: 'contact.html' },
         { key: 'admin', label: 'Panel Admin', href: 'admin.html', ownerOnly: true },
       ],
     },

@@ -44,9 +44,9 @@
     latihan: [],
     akun: [],
     lainnya: [
-      { label: 'Cetak', href: 'print.html', key: 'print', ownerOnly: true },
-      { label: 'About', href: 'about.html', key: 'about', ownerOnly: true },
-      { label: 'Contact', href: 'contact.html', key: 'contact', ownerOnly: true },
+      { label: 'Cetak', href: 'print.html', key: 'print' },
+      { label: 'About', href: 'about.html', key: 'about' },
+      { label: 'Contact', href: 'contact.html', key: 'contact' },
       { label: 'Panel Admin', href: 'admin.html', key: 'admin', ownerOnly: true },
     ],
   };
@@ -209,7 +209,7 @@
     ];
 
     const owner = isOwner();
-    const visibleGroups = groups.filter((g) => g.key !== 'lainnya' || owner);
+    const visibleGroups = groups;
     const groupsMarkup = visibleGroups.map((g) => {
       const items = (SITE_ITEMS[g.key] || []).filter((item) => !item.ownerOnly || owner);
       if (!items.length) return '';
@@ -318,7 +318,6 @@
   };
 
   function buildBurgerHtml(activePage, compact) {
-    if (!isOwner()) return '';
     return `
       <div class="inline-flex items-center gap-2.5">
       <div class="relative" id="burgerNavWrap" data-nav-wrap>

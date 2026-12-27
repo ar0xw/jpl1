@@ -4,9 +4,9 @@
     latihan: [],
     akun: [],
     lainnya: [
-      { label: 'Cetak', href: 'print.html', key: 'print', ownerOnly: true },
-      { label: 'About', href: 'about.html', key: 'about', ownerOnly: true },
-      { label: 'Contact', href: 'contact.html', key: 'contact', ownerOnly: true },
+      { label: 'Cetak', href: 'print.html', key: 'print' },
+      { label: 'About', href: 'about.html', key: 'about' },
+      { label: 'Contact', href: 'contact.html', key: 'contact' },
       { label: 'Panel Admin', href: 'admin.html', key: 'admin', ownerOnly: true }
     ]
   };
@@ -39,11 +39,6 @@
     var btn = document.getElementById('appBurgerBtn');
     if (!panel) return;
     var owner = isOwner();
-    if (!owner) {
-      panel.hidden = true;
-      if (btn) btn.style.display = 'none';
-      return;
-    }
     if (btn) btn.style.display = '';
     panel.innerHTML = GROUPS.map(function (group) {
       var items = (SITE_ITEMS[group.key] || []).filter(function (item) {
