@@ -1448,6 +1448,79 @@
       });
     }
 
+    // =========================================================================
+    // LOGIKA MODE SINGLE VIEW
+    // =========================================================================
+    function singleWordClass(card) {
+      const raw = String(card.kana || card.kanji || '');
+      if (raw.length > 18) return 'text-xl sm:text-2xl';
+      if (raw.length > 12) return 'text-2xl sm:text-3xl';
+      return 'text-3xl sm:text-4xl';
+    }
+
+    function renderSingle() {
+      const list = filteredList;
+      const cardEl = document.getElementById('singleCard');
+      const progressEl = document.getElementById('singleProgress');
+      const badgeEl = document.getElementById('singleBadge');
+      if (!cardEl) return;
+
+      if (list.length === 0) {
+        if (progressEl) progressEl.textContent = '0 / 0';
+        if (badgeEl) badgeEl.textContent = 'Kotoba';
+        cardEl.innerHTML = `
+          <div class="py-12 text-center">
+            <p class="text-base font-bold">Tidak ada kosakata yang cocok</p>
+            <p class="text-xs mt-1" style="color: var(--nb-muted);">Coba ubah kategori atau filter bab.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentIndex >= list.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = list.length - 1;
+      const card = list[currentIndex];
+
+      if (progressEl) progressEl.textContent = `${currentIndex + 1} / ${list.length}`;
+      if (badgeEl) badgeEl.textContent = card.category === 'imjapan' ? 'Tekisuto' : (card.category_name || 'Kotoba');
+
+      const activeImg = getActiveImage(card);
+      const mediaHtml = activeImg
+        ? `<div class="w-full h-56 sm:h-64 rounded-lg bg-white p-2 border-[1.5px] flex items-center justify-center" style="border-color: var(--nb-border);"><img src="${activeImg}" alt="${escapeHtmlTable(card.romaji)}" class="max-h-full max-w-full object-contain" loading="lazy" /></div>`
+        : '';
+      const typeLabel = card.category === 'imjapan'
+        ? `Bab ${card.bab} · ${card.babTitle || ''}`
+        : (card.type || card.category_name || '');
+      const exampleHtml = card.example
+        ? `<div class="text-sm font-medium" style="color: var(--nb-muted);"><span class="font-jp">${escapeHtmlTable(card.example)}</span><br><span>${escapeHtmlTable(card.example_id || '')}</span></div>`
+        : '';
+
+      cardEl.innerHTML = `
+        <div class="w-full flex items-center justify-between gap-2">
+          <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">${escapeHtmlTable(typeLabel)}</span>
+          <button onclick="playAudioText('${jpReading(card.kana || card.kanji)}')" class="nb-btn w-8 h-8 flex items-center justify-center" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" title="Dengarkan Suara">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          </button>
+        </div>
+        ${mediaHtml}
+        <div class="font-jp grid-word ${singleWordClass(card)} font-black">${formatRuby(card)}</div>
+        <div class="text-xl sm:text-2xl font-extrabold leading-snug">${escapeHtmlTable(card.indonesian)}</div>
+        ${exampleHtml}
+      `;
+    }
+
+    function nextSingle() {
+      if (!filteredList.length) return;
+      currentIndex = (currentIndex + 1) % filteredList.length;
+      renderSingle();
+    }
+
+    function prevSingle() {
+      if (!filteredList.length) return;
+      currentIndex = (currentIndex - 1 + filteredList.length) % filteredList.length;
+      renderSingle();
+    }
+
     function handleSearch() {
       if (typeof stopAutoRead === 'function') stopAutoRead();
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
