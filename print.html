@@ -788,7 +788,9 @@
               } else {
                 let currentImg = card.image;
                 if (imgStyle === 'canva') {
-                  currentImg = `/assets/images_canva/${card.category}/${card.num}.webp`;
+                  currentImg = card.category === 'imjapan'
+                    ? card.image
+                    : `/assets/images_canva/${card.category}/${card.num}.webp`;
                 } else if (imgStyle === 'ai') {
                   currentImg = card.ai_image || card.image;
                 } else if (imgStyle === 'classic') {
@@ -904,7 +906,9 @@
               } else {
                 let currentImg = card.image;
                 if (imgStyle === 'canva') {
-                  currentImg = `/assets/images_canva/${card.category}/${card.num}.webp`;
+                  currentImg = card.category === 'imjapan'
+                    ? card.image
+                    : `/assets/images_canva/${card.category}/${card.num}.webp`;
                 } else if (imgStyle === 'ai') {
                   currentImg = card.ai_image || card.image;
                 } else if (imgStyle === 'classic') {
