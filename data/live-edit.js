@@ -869,7 +869,7 @@
     Object.entries(map).forEach(([key, entry]) => {
       if (key === '__layout' || !entry || entry.kind !== 'style') return;
       const el = resolveOverrideEl(key);
-      if (!el || siteDefaults.has(key)) return;
+      if (!el || el.closest('header') || siteDefaults.has(key)) return;
       siteDefaults.set(key, { kind: 'style', value: el.getAttribute('style') || '' });
     });
 
@@ -883,7 +883,7 @@
         if (keySide) only = LAYOUT_PROPS;
       }
       const el = resolveOverrideEl(key);
-      if (!el) return;
+      if (!el || el.closest('header')) return;
       if (entry.kind === 'style') {
         renderStyleProps(el, parseStyleValue(entry.value), only);
         return;
