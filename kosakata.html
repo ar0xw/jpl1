@@ -714,6 +714,9 @@
         <button onclick="setCategory('imjapan')" id="tab_imjapan" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Tekisuto no Kotoba (878)
         </button>
+        <button onclick="setCategory('kanji')" id="tab_kanji" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
+          Kanji (131)
+        </button>
         <button onclick="setCategory('fav')" id="tab_fav" class="cat-tab nb-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap" style="background-color: var(--nb-surface); color: var(--nb-ink);">
           Favorit (<span id="favCount">0</span>)
         </button>
@@ -748,7 +751,7 @@
 
     <!-- Filter Bab Tekisuto no Kotoba -->
     <div id="imjapanFilterBar" class="w-full nb-card-sm mb-4 flex flex-wrap items-center gap-2 sm:gap-3" hidden>
-      <span class="text-xs font-bold" style="color: var(--nb-muted);">Filter Bab Tekisuto</span>
+      <span id="babFilterLabel" class="text-xs font-bold" style="color: var(--nb-muted);">Filter Bab Tekisuto</span>
       <select id="imjapanMode" onchange="handleImjapanFilterChange()" class="nb-btn px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="background-color: var(--nb-surface); color: var(--nb-ink);" aria-label="Cakupan bab Tekisuto">
         <option value="single" selected>Per bab</option>
         <option value="pair">Per 2 bab</option>
@@ -958,6 +961,7 @@
   <!-- Load Database Kosakata -->
   <script src="data/vocab.js"></script>
   <script src="data/imjapan.js"></script>
+  <script src="data/kanji-bab.js"></script>
   <script src="data/hafalan-audio.js"></script>
   <script>
     if (typeof IMJAPAN_VOCAB !== 'undefined') {
@@ -980,6 +984,33 @@
           image: v.image || '',
           classic_image: '',
           ai_image: v.image || ''
+        });
+      });
+    }
+    if (typeof KANJI_BAB_DATA !== 'undefined') {
+      KANJI_BAB_DATA.forEach((k) => {
+        const babs = Array.isArray(k.babs) ? k.babs.slice() : [];
+        VOCAB_DATA.push({
+          id: `kanji_bab_${k.no}`,
+          num: k.no,
+          category: 'kanji',
+          category_name: 'Kanji',
+          indonesian: k.arti || '',
+          kanji: k.kanji || '',
+          kana: k.kanji || '',
+          romaji: [k.on, k.kun].filter(Boolean).join(' '),
+          type: `Kanji #${k.no}`,
+          on: k.on || '',
+          kun: k.kun || '',
+          babs,
+          bab: babs.length ? babs[0] : undefined,
+          babTitle: '',
+          example: '',
+          example_kana: '',
+          example_id: '',
+          image: '',
+          classic_image: '',
+          ai_image: ''
         });
       });
     }
