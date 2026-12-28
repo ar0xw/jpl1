@@ -257,19 +257,17 @@ h3 {
 /* Panduan kunjungan pertama */
 
 .first-visit-guide {
-  position: fixed;
-  top: calc(var(--topbar-h) + 0.5rem);
-  left: 0.8rem;
-  z-index: 70;
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;
-  width: min(320px, calc(100vw - 1.6rem));
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto 1rem;
   padding: 0.7rem 0.75rem;
   border: 1px solid var(--nb-border);
   border-radius: 12px;
   background-color: var(--nb-surface);
-  box-shadow: 0 10px 24px var(--nb-shadow);
+  box-shadow: 0 1px 4px var(--nb-shadow);
 }
 
 .first-visit-guide[hidden] {
@@ -326,12 +324,6 @@ h3 {
 .first-visit-close:hover {
   background-color: var(--nb-yellow);
   color: var(--nb-yellow-ink);
-}
-
-@media (min-width: 721px) {
-  .first-visit-guide {
-    left: calc(var(--sidebar-width) + 1.2rem);
-  }
 }
 
 .theme-toggle .icon-sun {
