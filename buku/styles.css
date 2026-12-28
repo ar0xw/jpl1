@@ -242,6 +242,92 @@ h3 {
   color: var(--nb-yellow-ink);
 }
 
+.chapter-menu-kanji {
+  font-family: var(--jp);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chapter-menu-button.is-hinting {
+  border-color: var(--nb-blue);
+  box-shadow: 0 0 0 3px var(--nb-blue-soft);
+}
+
+/* Panduan kunjungan pertama */
+
+.first-visit-guide {
+  position: fixed;
+  top: calc(var(--topbar-h) + 0.5rem);
+  left: 0.8rem;
+  z-index: 70;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: min(320px, calc(100vw - 1.6rem));
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--nb-border);
+  border-radius: 12px;
+  background-color: var(--nb-surface);
+  box-shadow: 0 10px 24px var(--nb-shadow);
+}
+
+.first-visit-guide[hidden] {
+  display: none;
+}
+
+.first-visit-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--nb-border);
+  border-radius: 8px;
+  background-color: var(--nb-yellow);
+  color: var(--nb-yellow-ink);
+  font-family: var(--jp);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.first-visit-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.first-visit-body strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.first-visit-body p {
+  margin: 0.15rem 0 0;
+  color: var(--nb-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.first-visit-close {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  padding: 0.22rem 0.45rem;
+  border: 1px solid var(--nb-border);
+  border-radius: 7px;
+  background-color: var(--nb-surface-alt);
+  color: var(--nb-ink);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.first-visit-close:hover {
+  background-color: var(--nb-yellow);
+  color: var(--nb-yellow-ink);
+}
+
 .theme-toggle .icon-sun {
   display: none;
   color: #F59E0B;

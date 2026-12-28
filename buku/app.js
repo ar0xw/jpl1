@@ -579,6 +579,11 @@
   }
 
   function bindEvents() {
+    if (guideClose) {
+      guideClose.addEventListener("click", () => {
+        dismissGuide();
+      });
+    }
     els.romajiToggle.addEventListener("change", () => {
       state.showRomaji = els.romajiToggle.checked;
       applyPreferences();
@@ -612,6 +617,7 @@
     });
 
     els.menuButton.addEventListener("click", () => {
+      dismissGuide();
       if (isMobile()) {
         if (document.body.classList.contains("sidebar-open")) closeSidebar();
         else openSidebar();
@@ -681,6 +687,32 @@
     });
   }
 
+  const guideEl = document.getElementById("firstVisitGuide");
+  const guideClose = document.getElementById("firstVisitClose");
+  const GUIDE_KEY = "tekisuto.guideSeen";
+
+  function dismissGuide() {
+    if (guideEl) guideEl.hidden = true;
+    els.menuButton.classList.remove("is-hinting");
+    try {
+      localStorage.setItem(GUIDE_KEY, "1");
+    } catch {
+      /* localStorage diblokir */
+    }
+  }
+
+  function maybeShowGuide() {
+    let seen = false;
+    try {
+      seen = localStorage.getItem(GUIDE_KEY) === "1";
+    } catch {
+      seen = true;
+    }
+    if (seen || !guideEl) return;
+    guideEl.hidden = false;
+    els.menuButton.classList.add("is-hinting");
+  }
+
   function boot() {
     if (!book || !Array.isArray(book.chapters)) {
       els.chapter.innerHTML = `<p class="block block-paragraph">Data buku belum termuat. Jalankan <code>python3 scripts/build_book.py</code> lalu <code>python3 scripts/export_js.py</code>.</p>`;
@@ -697,6 +729,7 @@
 
     bindEvents();
     updateConverter();
+    maybeShowGuide();
   }
 
   boot();
