@@ -1168,43 +1168,76 @@
       return { mode: 'all', from: 1, to: 25 };
     }
 
-    function initImjapanFilter() {
+    function isBabFilterCategory() {
+      return currentCategory === 'imjapan' || currentCategory === 'kanji';
+    }
+
+    function getKanjiForBab(bab) {
+      if (typeof KANJI_BAB_DATA === 'undefined') return [];
+      return KANJI_BAB_DATA.filter(k => Array.isArray(k.babs) && k.babs.includes(bab));
+    }
+
+    function syncBabFilterOptions() {
       const chapters = getImjapanChapters();
       if (!chapters.length) return;
+      const isKanji = currentCategory === 'kanji';
+      const countFor = (ch) => isKanji ? getKanjiForBab(ch.bab).length : (Number(ch.count) || 0);
       const babEl = document.getElementById('imjapanBab');
       const pairEl = document.getElementById('imjapanPair');
       const fromEl = document.getElementById('imjapanFrom');
       const toEl = document.getElementById('imjapanTo');
       if (babEl) {
-        babEl.innerHTML = chapters.map(ch => `<option value="${ch.bab}">Bab ${ch.bab} · ${escapeHtmlTable(ch.title)} (${ch.count})</option>`).join('');
+        const val = babEl.value || '1';
+        babEl.innerHTML = chapters.map(ch => `<option value="${ch.bab}">Bab ${ch.bab} · ${escapeHtmlTable(ch.title)} (${countFor(ch)})</option>`).join('');
+        babEl.value = val;
       }
       if (fromEl) {
+        const val = fromEl.value || '1';
         fromEl.innerHTML = chapters.map(ch => `<option value="${ch.bab}">Bab ${ch.bab}</option>`).join('');
-        fromEl.value = '1';
+        fromEl.value = val;
       }
       if (toEl) {
+        const val = toEl.value || '25';
         toEl.innerHTML = chapters.map(ch => `<option value="${ch.bab}">Bab ${ch.bab}</option>`).join('');
-        toEl.value = '25';
+        toEl.value = val;
       }
       if (pairEl) {
+        const val = pairEl.value || '1';
         const opts = [];
         for (let start = 1; start <= 25; start += 2) {
           const end = Math.min(start + 1, 25);
           const count = chapters
             .filter(ch => ch.bab >= start && ch.bab <= end)
-            .reduce((sum, ch) => sum + (Number(ch.count) || 0), 0);
+            .reduce((sum, ch) => sum + countFor(ch), 0);
           opts.push(`<option value="${start}">Bab ${start}–${end} (${count})</option>`);
         }
         pairEl.innerHTML = opts.join('');
+        pairEl.value = val;
       }
+    }
+
+    function initImjapanFilter() {
+      const chapters = getImjapanChapters();
+      if (!chapters.length) return;
+      const babEl = document.getElementById('imjapanBab');
+      const fromEl = document.getElementById('imjapanFrom');
+      const toEl = document.getElementById('imjapanTo');
+      if (fromEl) fromEl.value = '1';
+      if (toEl) toEl.value = '25';
+      if (babEl) babEl.value = '1';
+      syncBabFilterOptions();
       updateImjapanFilterUI();
     }
 
     function updateImjapanFilterUI() {
       const bar = document.getElementById('imjapanFilterBar');
-      const visible = currentCategory === 'imjapan';
+      const visible = isBabFilterCategory();
       if (bar) bar.hidden = !visible;
       if (!visible) return;
+      syncBabFilterOptions();
+      const isKanji = currentCategory === 'kanji';
+      const labelEl = document.getElementById('babFilterLabel');
+      if (labelEl) labelEl.textContent = isKanji ? 'Filter Bab Kanji' : 'Filter Bab Tekisuto';
       const modeEl = document.getElementById('imjapanMode');
       const mode = modeEl ? modeEl.value : 'single';
       const babWrap = document.getElementById('imjapanBabWrap');
@@ -1216,14 +1249,15 @@
       const range = getImjapanRange();
       const infoEl = document.getElementById('imjapanRangeInfo');
       if (infoEl) {
-        const count = filteredList.filter(item => item.category === 'imjapan').length;
+        const count = filteredList.filter(item => item.category === currentCategory).length;
+        const unit = isKanji ? 'kanji' : 'kata';
         if (mode === 'single') {
           const ch = getImjapanChapters().find(c => c.bab === range.from);
-          infoEl.textContent = `Bab ${range.from}${ch ? ' · ' + ch.title : ''} · ${count} kata`;
+          infoEl.textContent = `Bab ${range.from}${ch ? ' · ' + ch.title : ''} · ${count} ${unit}`;
         } else if (mode === 'all') {
-          infoEl.textContent = `Bab 1–25 · ${count} kata`;
+          infoEl.textContent = `Bab 1–25 · ${count} ${unit}`;
         } else {
-          infoEl.textContent = `Bab ${range.from}–${range.to} · ${count} kata`;
+          infoEl.textContent = `Bab ${range.from}–${range.to} · ${count} ${unit}`;
         }
       }
     }
@@ -1265,6 +1299,10 @@
       if (currentCategory === 'imjapan') {
         const range = getImjapanRange();
         filteredList = filteredList.filter(item => item.bab >= range.from && item.bab <= range.to);
+      }
+      if (currentCategory === 'kanji') {
+        const range = getImjapanRange();
+        filteredList = filteredList.filter(item => Array.isArray(item.babs) && item.babs.some(b => b >= range.from && b <= range.to));
       }
 
       const favCountEl = document.getElementById('favCount');
@@ -1381,6 +1419,10 @@
       return `<ruby>${card.kanji}<rt>${card.kana}</rt></ruby>`;
     }
 
+    function kanjiReadingText(card) {
+      return [card.on, card.kun].filter(Boolean).join(' ・ ');
+    }
+
     // Perkecil kata panjang agar tidak terpotong canggung di kartu grid.
     function gridWordSizeClass(card) {
       const raw = String(card.kana || card.kanji || '');
@@ -1449,7 +1491,8 @@
             mediaHtml = `
             <div class="w-full rounded-md border-[1.5px] flex flex-col items-center justify-center gap-1 mb-3 px-1.5 py-3 text-center" style="min-height: 8rem; border-color: var(--nb-border); background-color: var(--nb-surface-alt);">
               <span class="font-jp grid-word ${gridWordSizeClass(card)} font-black">${formatRuby(card)}</span>
-              <span class="text-sm font-extrabold leading-snug line-clamp-2" title="${card.indonesian}">${card.indonesian}</span>
+              ${card.category === 'kanji' ? `<span class="font-jp text-[0.7rem] font-bold leading-tight line-clamp-2" style="color: var(--nb-muted);">${escapeHtmlTable(kanjiReadingText(card))}</span>` : ''}
+              <span class="text-sm font-extrabold leading-snug line-clamp-2" title="${card.indonesian}">${escapeHtmlTable(card.indonesian)}</span>
             </div>
           `;
           }
@@ -1523,7 +1566,12 @@
         : '';
       const typeLabel = card.category === 'imjapan'
         ? `Bab ${card.bab} · ${card.babTitle || ''}`
-        : (card.type || card.category_name || '');
+        : (card.category === 'kanji'
+          ? `${card.type || 'Kanji'}${Array.isArray(card.babs) && card.babs.length ? ' · Bab ' + card.babs.join(', ') : ''}`
+          : (card.type || card.category_name || ''));
+      const readingHtml = card.category === 'kanji'
+        ? `<div class="font-jp text-base sm:text-lg font-bold leading-snug" style="color: var(--nb-muted);">${escapeHtmlTable(kanjiReadingText(card))}</div>`
+        : '';
       const exampleHtml = card.example
         ? `<div class="text-sm font-medium" style="color: var(--nb-muted);"><span class="font-jp">${escapeHtmlTable(card.example)}</span><br><span>${escapeHtmlTable(card.example_id || '')}</span></div>`
         : '';
@@ -1537,6 +1585,7 @@
         </div>
         ${mediaHtml}
         <div class="font-jp grid-word ${singleWordClass(card)} font-black">${formatRuby(card)}</div>
+        ${readingHtml}
         <div class="text-xl sm:text-2xl font-extrabold leading-snug">${escapeHtmlTable(card.indonesian)}</div>
         ${exampleHtml}
       `;
@@ -1750,11 +1799,12 @@
       const countEl = document.getElementById('tableResultCount');
       if (countEl) countEl.textContent = items.length;
 
+      const isKanjiTable = currentCategory === 'kanji';
       thead.innerHTML = `
         <tr>
           <th class="table-kana-col">Kosakata Jepang</th>
           <th>Arti Indonesia</th>
-          <th class="hidden lg:table-cell">Contoh Kalimat</th>
+          <th class="hidden lg:table-cell">${isKanjiTable ? 'On / Kun' : 'Contoh Kalimat'}</th>
         </tr>
       `;
 
@@ -1780,7 +1830,9 @@
 
         const exHtml = card.example
           ? `<div class="font-jp text-xs font-bold">${escapeHtmlTable(card.example)}</div><div class="text-xs" style="color: var(--nb-muted);">${escapeHtmlTable(card.example_id || '')}</div>`
-          : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`;
+          : (card.category === 'kanji'
+            ? `<div class="font-jp text-xs font-bold">${escapeHtmlTable(kanjiReadingText(card))}</div><div class="text-xs" style="color: var(--nb-muted);">Bab ${escapeHtmlTable((card.babs || []).join(', '))}</div>`
+            : `<span class="text-xs" style="color: var(--nb-muted);">-</span>`);
         return `
           <tr data-vocab-id="${escapeHtmlTable(card.id)}" style="cursor: pointer;" title="Klik untuk mendengarkan suara Jepang">
             <td class="table-kana-col">${jpCell}</td>
@@ -1816,7 +1868,7 @@
       if (urlCat === 'kerja_1_2' || urlCat === 'benda_1_2') {
         applyFocusedScope(urlCat);
         setCategory(urlCat);
-      } else if (urlCat && ['sifat', 'kerja', 'benda', 'imjapan', 'fav'].includes(urlCat)) {
+      } else if (urlCat && ['sifat', 'kerja', 'benda', 'imjapan', 'kanji', 'fav'].includes(urlCat)) {
         setCategory(urlCat);
       }
       if (urlMode === 'table' || urlMode === 'grid' || urlMode === 'single' || urlMode === 'quiz') {
