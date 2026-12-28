@@ -41,6 +41,17 @@
     kanaModes: document.querySelectorAll("[data-kana-mode]"),
   };
 
+  const VISITED_KEY = "tekisuto.visitedChapters";
+  const LAST_KEY = "tekisuto.lastChapter";
+  const visitedChapters = new Set();
+  let lastChapter = Number(localStorage.getItem(LAST_KEY)) || 0;
+  try {
+    const stored = JSON.parse(localStorage.getItem(VISITED_KEY) || "[]");
+    if (Array.isArray(stored)) stored.forEach((id) => visitedChapters.add(Number(id)));
+  } catch {
+    /* localStorage bisa kosong atau rusak */
+  }
+
   const escapeHtml = (value = "") =>
     String(value).replace(/[&<>"']/g, (char) => ({
       "&": "&amp;",
@@ -310,6 +321,7 @@
     els.chapterNav.hidden = false;
     renderChapterNav(chapter);
     setActiveChapter(id);
+    markChapterOpened(id);
     updateHash(id);
 
     if (options.scroll !== false) {
@@ -350,14 +362,30 @@
     });
   }
 
+  const KANJI_DIGITS = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+
+  function kanjiNumber(value) {
+    const n = Number(value);
+    if (!Number.isInteger(n) || n < 1) return String(value);
+    if (n < 10) return KANJI_DIGITS[n];
+    if (n === 10) return "十";
+    if (n < 20) return `十${KANJI_DIGITS[n % 10] || ""}`;
+    if (n < 100) return `${KANJI_DIGITS[Math.floor(n / 10)]}十${KANJI_DIGITS[n % 10] || ""}`;
+    return String(n);
+  }
+
+  function chapterKanjiLabel(id) {
+    return `第${kanjiNumber(id)}課`;
+  }
+
   function renderSidebar() {
     els.chapterList.innerHTML = book.chapters
       .map(
         (chapter) => `<button class="chapter-link" type="button" data-chapter="${chapter.id}">
-          <span class="chapter-number">${chapter.id}</span>
+          <span class="chapter-number" aria-hidden="true">${kanjiNumber(chapter.id)}</span>
           <span class="chapter-meta">
-            <strong>${escapeHtml(chapterLabel(chapter))}</strong>
-            <small>${escapeHtml(chapter.title || "ぶんけい")}</small>
+            <strong>${chapterKanjiLabel(chapter.id)}</strong>
+            <span class="chapter-badge" hidden></span>
           </span>
         </button>`
       )
@@ -369,6 +397,38 @@
         closeSidebar();
       });
     });
+    updateChapterBadges();
+  }
+
+  function updateChapterBadges() {
+    els.chapterList.querySelectorAll(".chapter-link").forEach((button) => {
+      const id = Number(button.dataset.chapter);
+      const badge = button.querySelector(".chapter-badge");
+      if (!badge) return;
+      if (id === lastChapter) {
+        badge.textContent = "Terakhir";
+        badge.classList.remove("is-new");
+        badge.hidden = false;
+      } else if (!visitedChapters.has(id)) {
+        badge.textContent = "Baru";
+        badge.classList.add("is-new");
+        badge.hidden = false;
+      } else {
+        badge.hidden = true;
+      }
+    });
+  }
+
+  function markChapterOpened(id) {
+    visitedChapters.add(id);
+    lastChapter = id;
+    try {
+      localStorage.setItem(VISITED_KEY, JSON.stringify([...visitedChapters]));
+      localStorage.setItem(LAST_KEY, String(id));
+    } catch {
+      /* localStorage penuh atau diblokir */
+    }
+    updateChapterBadges();
   }
 
   function setActiveChapter(id) {
