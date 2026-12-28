@@ -141,17 +141,22 @@ h3 {
 }
 
 .topbar-main,
-.top-actions {
+.topbar-end,
+.reading-bar {
   display: flex;
   align-items: center;
   gap: 0.45rem;
   min-width: 0;
 }
 
-.top-actions {
+.topbar-end {
+  flex-shrink: 0;
+}
+
+.reading-bar {
   flex-wrap: wrap;
   justify-content: flex-end;
-  flex-shrink: 0;
+  margin-left: auto;
 }
 
 .brand {
@@ -166,23 +171,6 @@ h3 {
 
 .brand:hover {
   opacity: 1;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  flex: 0 0 auto;
-  border: 1px solid var(--nb-border);
-  border-radius: var(--radius);
-  background-color: var(--nb-bg);
-  color: var(--nb-ink);
-  box-shadow: none;
-  font-family: var(--jp);
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1;
 }
 
 .brand-text {
@@ -558,9 +546,9 @@ html.dark .theme-toggle .icon-moon {
   border-radius: 6px;
   background-color: var(--nb-surface);
   color: var(--nb-ink);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-family: var(--jp);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .chapter-link.is-active .chapter-number {
@@ -572,18 +560,50 @@ html.dark .theme-toggle .icon-moon {
 .chapter-meta {
   min-width: 0;
   display: flex;
-  flex-direction: column;
-  gap: 0.05rem;
+  align-items: center;
+  gap: 0.4rem;
   padding-top: 0.1rem;
 }
 
 .chapter-meta strong {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.01em;
+}
+
+.chapter-badge {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0.06rem 0.34rem;
+  border: 1px solid var(--nb-border);
+  border-radius: 999px;
+  background-color: var(--nb-surface-alt);
+  color: var(--nb-muted);
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.chapter-badge.is-new {
+  background-color: var(--nb-blue-soft);
+  color: var(--nb-blue-ink);
+  border-color: var(--nb-blue);
+}
+
+.chapter-link.is-active .chapter-badge {
+  background-color: var(--nb-surface);
+  color: var(--nb-ink);
+}
+
+.chapter-badge[hidden] {
+  display: none;
 }
 
 .chapter-meta small {
@@ -1396,15 +1416,19 @@ body.show-kana .kana {
   }
 
   .topbar-main {
-    flex: 1 1 100%;
+    flex: 1 1 auto;
     order: 1;
   }
 
-  .top-actions {
-    flex: 1 1 100%;
+  .topbar-end {
     order: 2;
+  }
+
+  .reading-bar {
+    flex: 1 1 100%;
+    order: 3;
+    margin-left: 0;
     justify-content: flex-start;
-    flex-wrap: wrap;
     gap: 0.35rem;
   }
 
@@ -1412,11 +1436,6 @@ body.show-kana .kana {
     margin-left: 0.1rem;
   }
 
-  .brand-mark {
-    width: 2.1rem;
-    height: 2.1rem;
-    font-size: 1.05rem;
-  }
 
   .shell {
     display: block;
@@ -1496,7 +1515,7 @@ body.show-kana .kana {
   }
 
   .font-controls {
-    display: none;
+    flex: 0 0 auto;
   }
 
   .kana-switch button {
