@@ -37,8 +37,8 @@
   <header class="topbar" id="bukuTopbar">
     <div class="topbar-inner">
       <div class="topbar-main">
-        <button class="icon-button menu-button" id="menuButton" aria-label="Buka daftar bab" aria-controls="sidebar" aria-expanded="true" title="Tampilkan daftar bab">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button class="icon-button menu-button chapter-menu-button" id="menuButton" aria-label="Buka daftar bab" aria-controls="sidebar" aria-expanded="true" title="Tampilkan daftar bab">
+          <span class="chapter-menu-kanji" aria-hidden="true">課</span>
         </button>
         <a class="icon-button back-link" id="backButton" href="../roadmap.html" title="Kembali ke Timeline" aria-label="Kembali ke Timeline">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -122,6 +122,15 @@
       </div>
     </div>
   </header>
+
+  <div class="first-visit-guide" id="firstVisitGuide" role="status" aria-live="polite" hidden>
+    <span class="first-visit-mark" aria-hidden="true">課</span>
+    <div class="first-visit-body">
+      <strong>Baru di sini?</strong>
+      <p>Ketuk <b>課</b> untuk membuka daftar bab. Atur Romaji, Kana, Furigana, dan ukuran teks lewat tombol di bawahnya.</p>
+    </div>
+    <button type="button" class="first-visit-close" id="firstVisitClose">Mengerti</button>
+  </div>
 
   <div class="shell">
     <aside class="sidebar" id="sidebar">
