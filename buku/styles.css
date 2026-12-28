@@ -328,6 +328,12 @@ h3 {
   color: var(--nb-yellow-ink);
 }
 
+@media (min-width: 721px) {
+  .first-visit-guide {
+    left: calc(var(--sidebar-width) + 1.2rem);
+  }
+}
+
 .theme-toggle .icon-sun {
   display: none;
   color: #F59E0B;
