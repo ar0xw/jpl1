@@ -265,6 +265,7 @@
     details.qa[open] summary::before { content: '−'; background: var(--nb-mint); color: var(--nb-mint-ink); }
     .qa-body { padding: .15rem .7rem .7rem; border-top: 1.5px dashed var(--nb-border); }
     .qa-jp { font-family: 'Noto Sans JP', sans-serif; font-size: .92rem; font-weight: 700; line-height: 1.5; margin-top: .45rem; }
+    .qa-kana { font-family: 'Noto Sans JP', sans-serif; font-size: .78rem; color: var(--nb-blue-ink); line-height: 1.6; margin-top: .1rem; }
     .qa-romaji { font-family: 'Geist Mono', monospace; font-size: .66rem; color: var(--nb-muted); line-height: 1.5; }
     .qa-note { margin-top: .25rem; font-size: .74rem; line-height: 1.5; color: var(--nb-muted); }
     .qa-note b { color: var(--nb-ink); }
