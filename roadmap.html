@@ -963,7 +963,7 @@
 
       <div class="relative space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Hari Efektif 19 &middot; Bab 7 &middot; Target Bab 1–25</span>
+          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Hari Efektif 23 &middot; Bab 11 &middot; Target Bab 1–25</span>
           <div class="flex items-center gap-2 flex-wrap">
             <span id="todayStatus" class="today-status">Hari ini</span>
             <label class="start-date" for="startDate">
@@ -980,7 +980,7 @@
             <strong>2 hari hafalan</strong> 2 lembar kata kerja + 2 lembar kata benda, lalu
             <strong>2 hari angka &amp; golongan kata benda</strong>. Modul utamanya
             <a href="buku/index.html" class="font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">Buku Bahasa Jepang Tekisuto</a>.
-            Progres saat ini: <strong>hari efektif ke-19, Bab 1–7 selesai</strong>, ulas kembali Bab 1–7, lalu lanjut <strong>Bab 8: hafalan kata sifat + kotoba Bab 8</strong>.
+            Progres saat ini: <strong>hari efektif ke-23, Bab 1–11 selesai</strong>, fokus <strong>hafalan kotoba Bab 11 (28 kata)</strong>, lalu lanjut <strong>Bab 12</strong>.
           </p>
         </div>
 
@@ -1008,10 +1008,8 @@
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
           <a href="buku/index.html" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Buku Tekisuto &rarr;</a>
-          <a href="print.html?filter=kerja_1-2" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak Kata Kerja Hal 1–2</a>
-          <a href="print.html?filter=benda_1-2" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Cetak Kata Benda Hal 1–2</a>
+          <a href="cetak-tekisuto.html" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak Kotoba</a>
           <button id="copyBtn" onclick="copyMethod()" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Salin metode</button>
-          <a href="#myPlanSection" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Rencana Saya &darr;</a>
           <button id="resetBtn" onclick="resetTimeline()" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Reset centang</button>
         </div>
       </div>
@@ -1029,9 +1027,9 @@
         <div class="flex items-start justify-between gap-2">
           <div class="space-y-1">
             <h2>Buku Bahasa Jepang Tekisuto</h2>
-            <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Progres Bab 1–7 selesai. Ulas kembali Bab 1–7, lalu lanjut Bab 8: hafalan kata sifat dan kotoba Bab 8. Target akhir tetap Bab 1–25.</p>
+            <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Progres Bab 1–11 selesai. Fokus hafalan kotoba Bab 11, lalu lanjut Bab 12. Target akhir tetap Bab 1–25.</p>
           </div>
-          <span id="babCount" class="badge shrink-0" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">7 / 25 Bab</span>
+          <span id="babCount" class="badge shrink-0" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">11 / 25 Bab</span>
         </div>
 
         <div id="babGrid" class="bab-grid" aria-label="Checklist Bab 1–25"></div>
@@ -1095,109 +1093,6 @@
       <noscript>
         <p class="text-sm" style="color: var(--nb-muted);">Aktifkan JavaScript untuk melihat timeline interaktif.</p>
       </noscript>
-    </section>
-
-    <!-- RUANG BELAJAR PRIBADI -->
-    <section class="nb-card space-y-4" id="myPlanSection">
-      <div class="flex flex-wrap items-start justify-between gap-2">
-        <div class="space-y-1">
-          <span class="badge" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Ruang Belajar Pribadi</span>
-          <h2>Rencana &amp; Metode Belajar Saya</h2>
-          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-            Buat rencana belajar, tulis metode sendiri, dan catat hasil belajarmu. Bisa diisi tanpa login dan tersimpan di browser ini; login Google untuk sinkron ke akunmu.
-          </p>
-        </div>
-        <span id="personalStatus" class="badge shrink-0" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Tersimpan lokal</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <label class="plan-field">Judul rencana
-          <input type="text" id="planTitle" maxlength="100" placeholder="Contoh: Belajar JFT Basic 60 hari" />
-        </label>
-        <label class="plan-field">Target / tujuan
-          <input type="text" id="planGoal" maxlength="160" placeholder="Contoh: Bab 1–25 selesai dan hafal kotoba" />
-        </label>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-end">
-        <label class="plan-field">Tanggal mulai
-          <input type="date" id="planStart" />
-        </label>
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2 text-xs font-mono font-bold" style="color: var(--nb-muted);">
-            <span>Progres rencana pribadi</span>
-            <span id="planProgressText">0 / 0 langkah</span>
-          </div>
-          <div class="bar"><div class="bar-fill" id="planBarFill"></div></div>
-        </div>
-      </div>
-
-      <label class="plan-field">Metode belajar saya
-        <textarea id="planMethod" maxlength="4000" placeholder="Tulis cara belajarmu sendiri: ritme harian, urutan materi, cara review, sumber yang dipakai, dll."></textarea>
-      </label>
-
-      <div class="plan-block">
-        <button type="button" class="plan-head-btn" data-toggle-target="planTaskBody" aria-expanded="false" aria-controls="planTaskBody">
-          <span class="plan-head-main">
-            <h3>Langkah / tugas rencana</h3>
-          </span>
-          <span class="plan-head-meta">
-            <span id="planTaskCount">0 / 0</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-          </span>
-        </button>
-        <div id="planTaskBody" class="plan-task-body" hidden>
-          <form id="planTaskForm" class="plan-add">
-            <input type="text" id="planTaskInput" maxlength="160" placeholder="Tambah langkah, misal: Hafal kotoba Bab 8" autocomplete="off" />
-            <button type="submit">+ Tambah</button>
-          </form>
-          <div id="planTaskList" class="plan-list"></div>
-        </div>
-      </div>
-
-      <div class="plan-block">
-        <div class="flex items-center justify-between gap-2">
-          <h3>Catatan hasil belajar</h3>
-          <span id="planResultCount" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 catatan</span>
-        </div>
-        <form id="planResultForm" class="plan-result-form">
-          <input type="date" id="planResultDate" aria-label="Tanggal hasil belajar" />
-          <input type="text" id="planResultTopic" maxlength="120" placeholder="Materi / bab" autocomplete="off" />
-          <input type="text" id="planResultScore" maxlength="30" placeholder="Nilai / skor" autocomplete="off" />
-          <input type="text" id="planResultNote" maxlength="240" placeholder="Catatan singkat" autocomplete="off" />
-          <button type="submit">+ Catat</button>
-        </form>
-        <div id="planResultList" class="plan-list"></div>
-      </div>
-    </section>
-
-    <!-- CARA PAKAI -->
-    <section class="nb-card space-y-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="badge" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Panduan Umum</span>
-        <h2>Cara Pakai Timeline Ini</h2>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs leading-relaxed" style="color: var(--nb-muted);">
-        <div class="nb-card-sm">
-          <p class="font-extrabold mb-1" style="color: var(--nb-ink);">1. Ikuti urutannya</p>
-          Kana dulu supaya bisa membaca tanpa romaji, baru hafalan kotoba, lalu angka &amp; golongan kata benda.
-        </div>
-        <div class="nb-card-sm">
-          <p class="font-extrabold mb-1" style="color: var(--nb-ink);">2. Login untuk mencentang</p>
-          Materi bebas dicek tanpa login. Untuk mencentang tugas dan menyimpan progres pribadi, login dengan Google.
-        </div>
-        <div class="nb-card-sm">
-          <p class="font-extrabold mb-1" style="color: var(--nb-ink);">3. Sesuaikan tanggal</p>
-          Setelah login, ubah tanggal mulai di atas untuk melihat hari ini ada di hari ke berapa. Progres tetap tersimpan.
-        </div>
-      </div>
-      <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">
-        Timeline ini dibuat sebagai panduan umum — siapa pun boleh melihat dan mengikuti ritme 9 hari yang sama.
-        Materi belajar bisa dibuka tanpa login; untuk menyalin metode dan mencentang progres pribadi, login dengan Google.
-        Modul utama: <strong>Buku Bahasa Jepang Tekisuto</strong>, dengan lembar hafalan dari
-        <a href="print.html" class="font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">halaman cetak</a>
-        (Kata Kerja Hal 1–2 dan Kata Benda Hal 1–2).
-      </p>
     </section>
 
   </main>
@@ -1369,10 +1264,11 @@
     ];
 
     const MODULE_TASKS = [
-      { id: 'm1', label: 'Bab 1–7 Buku Tekisuto — selesai, termasuk 4 soal Bab 7' },
-      { id: 'm_review_1_7', label: 'Ulas kembali Bab 1–7' },
+      { id: 'm1', label: 'Bab 1–11 Buku Tekisuto — selesai' },
+      { id: 'm_review_1_7', label: 'Ulas kembali Bab 1–11' },
       { id: 'm_bab8_sifat', label: 'Bab 8: hafalan kata sifat' },
-      { id: 'm_bab8_kotoba', label: 'Bab 8: hafalan kotoba Bab 8' }
+      { id: 'm_bab8_kotoba', label: 'Bab 8: hafalan kotoba Bab 8' },
+      { id: 'm_bab11_kotoba', label: 'Hafalkan kotoba Bab 11 (28 kata)' }
     ];
 
     const BAB_TASKS = Array.from({ length: 25 }, (_, i) => {
@@ -1381,7 +1277,7 @@
     });
 
     const PR_TASKS = [
-      { id: 'pr_kotoba_1_7', label: 'Hafal/ulang kotoba Bab 1–7 tiap hari' },
+      { id: 'pr_kotoba_1_7', label: 'Hafal/ulang kotoba Bab 1–11 tiap hari' },
       { id: 'pr_bilangan', label: 'Hafal bilangan: 0–100, ratusan, ribuan, 万' },
       { id: 'pr_kalender', label: 'Hafal hari, tanggal, bulan, tahun' },
       { id: 'pr_waktu', label: 'Hafal waktu & jam' },
@@ -1505,13 +1401,13 @@
       let seeded = Boolean(saved.seeded);
       if (!seeded) {
         done.m1 = true;
-        for (let i = 1; i <= 7; i++) done[`bab_${i}`] = true;
+        for (let i = 1; i <= 11; i++) done[`bab_${i}`] = true;
         seeded = true;
       } else {
         if (done.m1 && !done.bab_1) done.bab_1 = true;
         const marked = BAB_TASKS.filter(t => done[t.id]).map(t => t.num);
-        if (done.m1 && Math.max(0, ...marked) <= 1) {
-          for (let i = 1; i <= 7; i++) done[`bab_${i}`] = true;
+        if (done.m1 && Math.max(0, ...marked) <= 7) {
+          for (let i = 1; i <= 11; i++) done[`bab_${i}`] = true;
         }
       }
       return {
@@ -1887,12 +1783,12 @@
         `;
         if (hint) hint.textContent = 'Centang tugas yang sudah selesai. Progres dan rencana pribadimu tersimpan ke akun Google.';
       } else {
-        badge.textContent = 'Lihat + rencana pribadi';
+        badge.textContent = 'Mode lihat saja';
         badge.style.backgroundColor = 'var(--nb-coral)';
         badge.style.color = 'var(--nb-coral-ink)';
-        text.innerHTML = 'Timeline pemilik situs bisa dilihat tanpa login. Kamu bisa membuat rencana, metode, dan catatan hasil belajarmu sendiri di <strong>Ruang Belajar Pribadi</strong> di bawah. <strong>Login Google</strong> untuk sinkron ke akunmu.';
+        text.innerHTML = 'Timeline dan semua materi bisa dilihat tanpa login. <strong>Login Google</strong> untuk menyalin metode dan mencentang progres pribadimu.';
         area.innerHTML = `<button type="button" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;" onclick="openLoginModal()">Login Google</button>`;
-        if (hint) hint.textContent = 'Timeline pemilik situs hanya lihat. Rencana pribadi di bawah bisa diisi tanpa login.';
+        if (hint) hint.textContent = 'Mode lihat saja — login Google untuk mencentang dan menyimpan progres.';
       }
       syncLockUI();
     }
@@ -2142,90 +2038,6 @@
       markToday();
     });
 
-    /* ================= RENCANA PRIBADI ================= */
-    const planFields = [
-      ['planTitle', 'title', 'input'],
-      ['planGoal', 'goal', 'input'],
-      ['planStart', 'start', 'change'],
-      ['planMethod', 'method', 'input']
-    ];
-    planFields.forEach(([id, key, eventName]) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.addEventListener(eventName, () => {
-        personalPlan[key] = el.value;
-        savePersonalPlan();
-      });
-    });
-
-    document.getElementById('planTaskForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = document.getElementById('planTaskInput');
-      const text = input.value.trim();
-      if (!text) return;
-      personalPlan.tasks.push({
-        id: 'pt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        text,
-        done: false
-      });
-      input.value = '';
-      savePersonalPlan();
-      renderPersonalPlan();
-      input.focus();
-    });
-
-    document.getElementById('planTaskList').addEventListener('change', (e) => {
-      const input = e.target.closest('input[data-plan-task]');
-      if (!input) return;
-      const task = personalPlan.tasks.find(t => t.id === input.dataset.planTask);
-      if (!task) return;
-      task.done = input.checked;
-      savePersonalPlan();
-      renderPersonalPlan();
-    });
-
-    document.getElementById('planTaskList').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-plan-del-task]');
-      if (!btn) return;
-      e.preventDefault();
-      personalPlan.tasks = personalPlan.tasks.filter(t => t.id !== btn.dataset.planDelTask);
-      savePersonalPlan();
-      renderPersonalPlan();
-    });
-
-    document.getElementById('planResultForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const dateEl = document.getElementById('planResultDate');
-      const topicEl = document.getElementById('planResultTopic');
-      const scoreEl = document.getElementById('planResultScore');
-      const noteEl = document.getElementById('planResultNote');
-      const topic = topicEl.value.trim();
-      const note = noteEl.value.trim();
-      if (!topic && !note) return;
-      personalPlan.results.unshift({
-        id: 'pr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        date: dateEl.value || todayISO(),
-        topic: topic || 'Hasil belajar',
-        score: scoreEl.value.trim(),
-        note
-      });
-      topicEl.value = '';
-      scoreEl.value = '';
-      noteEl.value = '';
-      savePersonalPlan();
-      renderPersonalPlan();
-      topicEl.focus();
-    });
-
-    document.getElementById('planResultList').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-plan-del-result]');
-      if (!btn) return;
-      e.preventDefault();
-      personalPlan.results = personalPlan.results.filter(r => r.id !== btn.dataset.planDelResult);
-      savePersonalPlan();
-      renderPersonalPlan();
-    });
-
     function resetTimeline() {
       if (!canEdit) {
         openLoginModal('Login Google dulu untuk mengubah timeline.');
@@ -2233,7 +2045,7 @@
       }
       if (!confirm('Hapus semua centang timeline? Tanggal mulai tetap disimpan.')) return;
       state.done = { m1: true };
-      for (let i = 1; i <= 7; i++) state.done[`bab_${i}`] = true;
+      for (let i = 1; i <= 11; i++) state.done[`bab_${i}`] = true;
       state.seeded = true;
       saveState();
       renderAll();
