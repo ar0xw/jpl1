@@ -171,6 +171,19 @@
     </div>
   </header>
 
+  <!-- ================= PANEL KETIK KANA ================= -->
+  <section class="no-print max-w-4xl w-full mb-4 nb-card p-3.5">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h2 class="text-sm font-extrabold">Panel Ketik Kana</h2>
+        <p class="text-xs mt-0.5" style="color: var(--nb-muted);">Ketik kana per baris. Kanji dan arti muncul otomatis di bawah.</p>
+      </div>
+      <span class="font-mono text-[10px] font-bold px-2 py-1 rounded border-[1.5px] shrink-0" style="border-color: var(--nb-border); background-color: var(--nb-surface-alt); color: var(--nb-muted);">KANA → 漢字</span>
+    </div>
+    <textarea id="kanaTypeInput" rows="4" autocomplete="off" spellcheck="false" class="w-full mt-2.5 rounded-lg border-[1.5px] p-2.5 text-base focus:outline-none" style="border-color: var(--nb-border); background-color: var(--nb-surface); color: var(--nb-ink); font-family: 'Noto Sans JP', sans-serif; resize: vertical;" placeholder="Contoh:&#10;だんじきします&#10;どのくらい&#10;りょうしん"></textarea>
+    <div id="kanaTypeResults" class="mt-3 grid gap-2"></div>
+  </section>
+
   <!-- ================= AUTHENTIC A4 WORKSHEET SHEET ================= -->
   <main class="sheet-paper max-w-4xl w-full p-4 sm:p-7 relative select-none">
     
@@ -511,6 +524,119 @@
     window.addEventListener('load', () => {
       renderWorksheet(4);
     });
+  </script>
+  <script src="data/vocab.js"></script>
+  <script src="data/tekisuto.js"></script>
+  <script src="buku/vendor/wanakana.min.js"></script>
+  <script>
+    (() => {
+      const input = document.getElementById('kanaTypeInput');
+      const results = document.getElementById('kanaTypeResults');
+      if (!input || !results) return;
+      const index = new Map();
+
+      function escapeHtml(value) {
+        return String(value || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function readingOf(text) {
+        let value = String(text || '');
+        value = value.replace(/([\u3400-\u9fff々]+)[（(]([^（）()]+)[）)]/g, (_, kanji, reading) => reading.split(/[、,]/)[0]);
+        value = value.replace(/[（(][^（）()]*[）)]/g, '');
+        value = value.normalize('NFKC').replace(/[\s　]/g, '').toLowerCase();
+        if (window.wanakana) value = window.wanakana.toHiragana(value);
+        return value;
+      }
+
+      function displayOf(text) {
+        return String(text || '').replace(/[（(][^（）()]*[）)]/g, '').replace(/[\s　]/g, '');
+      }
+
+      function addEntry(reading, display, arti) {
+        const key = readingOf(reading);
+        if (!key) return;
+        const shown = displayOf(display) || displayOf(reading);
+        const meaning = String(arti || '').trim();
+        if (!shown && !meaning) return;
+        const list = index.get(key) || [];
+        if (list.some((item) => item.display === shown && item.arti === meaning)) return;
+        list.push({ display: shown, arti: meaning, reading: key });
+        index.set(key, list);
+      }
+
+      if (typeof VOCAB_DATA !== 'undefined') {
+        VOCAB_DATA.forEach((item) => {
+          if (item.category === 'pertanian') return;
+          addEntry(item.kana || item.kanji, item.kanji || item.kana, item.indonesian);
+        });
+      }
+      if (typeof TEKISUTO_VOCAB !== 'undefined') {
+        TEKISUTO_VOCAB.forEach((item) => {
+          addEntry(item.jp, item.jp, item.arti);
+        });
+      }
+
+      function lookup(line) {
+        const key = readingOf(line);
+        if (!key) return { exact: [], suggestions: [] };
+        const exact = index.get(key) || [];
+        if (exact.length) return { exact, suggestions: [] };
+        const suggestions = [];
+        for (const [reading, list] of index) {
+          if (reading.startsWith(key) || key.startsWith(reading)) {
+            suggestions.push(...list);
+            if (suggestions.length >= 4) break;
+          }
+        }
+        return { exact: [], suggestions: suggestions.slice(0, 4) };
+      }
+
+      function resultCard(item, line) {
+        const meaning = item.arti || 'Tanpa arti';
+        const showKanji = item.display && item.display !== line;
+        return `
+          <div class="rounded-lg border p-2.5" style="border-color: var(--nb-border); background-color: var(--nb-surface-alt);">
+            ${showKanji ? `<div class="font-jp text-lg font-bold leading-tight">${escapeHtml(item.display)}</div>` : ''}
+            <div class="text-sm font-semibold ${showKanji ? 'mt-0.5' : ''}" style="color: var(--nb-muted);">${escapeHtml(meaning)}</div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const lines = input.value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+        if (!lines.length) {
+          results.innerHTML = '<p class="text-xs" style="color: var(--nb-muted);">Hasil kanji dan arti akan muncul di sini.</p>';
+          return;
+        }
+        results.innerHTML = lines.map((line) => {
+          const found = lookup(line);
+          const exact = found.exact;
+          const suggestions = found.suggestions;
+          const cards = exact.length ? exact.slice(0, 6) : suggestions;
+          const note = !exact.length && suggestions.length
+            ? '<div class="text-[10px] font-bold uppercase tracking-wide mb-1" style="color: var(--nb-muted);">Mungkin maksudnya</div>'
+            : '';
+          const empty = cards.length
+            ? ''
+            : '<div class="text-xs" style="color: var(--nb-muted);">Tidak ditemukan di daftar kosakata.</div>';
+          return `
+            <div class="pb-2 border-b last:border-b-0" style="border-color: var(--nb-border);">
+              <div class="font-mono text-[11px] font-bold mb-1.5" style="color: var(--nb-muted);">${escapeHtml(line)}</div>
+              ${note}
+              <div class="grid gap-1.5 sm:grid-cols-2">${cards.map((item) => resultCard(item, line)).join('')}</div>
+              ${empty}
+            </div>
+          `;
+        }).join('');
+      }
+
+      input.addEventListener('input', render);
+      render();
+    })();
   </script>
   <script src="data/fullscreen-fab.js"></script>
   <script src="data/live-edit.js" defer></script>
