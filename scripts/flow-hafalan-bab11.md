@@ -108,3 +108,14 @@ Jika tempo terasa cepat, pecah video ～つ dan ～人 menjadi dua bagian 10 det
 3. Tandai yang salah, tonton ulang hanya 3–4 video terkait.
 4. Ulangi tes kosong 5 menit besok.
 Total sesi efektif: sekitar 20 menit.
+
+---
+
+## Catatan hasil tes Flow (29 Des 2026)
+
+- Model Flow `Omni 1.2 Flash`: **4 detik per klip**, biaya **12 kredit per klip**. Prompt durasi 15 detik diabaikan.
+- Jangan pakai **Perpanjang video** untuk klip berikutnya: teks kana rusak/duplikat (`ひとつ` jadi `よっつ`, item hilang).
+- Buat tiap klip sebagai **project terpisah**, lalu gabungkan dengan `ffmpeg concat`.
+- 3 klip × 4 detik = **12 detik per pola**. Isi tiap klip maksimal 3–4 item agar kana akurat.
+- Sertakan `latar kertas krem polos, tanpa meja kayu` di setiap prompt agar visual konsisten.
+- Hasil tes pola 01: `videos/flow-hafalan-bab11/01-tsu-12s.mp4`.
