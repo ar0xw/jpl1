@@ -1016,37 +1016,7 @@
     </section>
 
     <!-- MODUL + TUGAS -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-      <!-- MODUL UTAMA -->
-      <article class="nb-card space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Modul Utama</span>
-          <a href="buku/index.html" class="text-xs font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">Buka modul &rarr;</a>
-        </div>
-        <div class="flex items-start justify-between gap-2">
-          <div class="space-y-1">
-            <h2>Buku Bahasa Jepang Tekisuto</h2>
-            <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Progres Bab 1–11 selesai. Fokus hafalan kotoba Bab 11, lalu lanjut Bab 12. Target akhir tetap Bab 1–25.</p>
-          </div>
-          <span id="babCount" class="badge shrink-0" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">11 / 25 Bab</span>
-        </div>
-
-        <div id="babGrid" class="bab-grid" aria-label="Checklist Bab 1–25"></div>
-
-        <button type="button" class="collapse-toggle" data-toggle-target="moduleTasks" aria-expanded="false" aria-controls="moduleTasks">
-          <span class="collapse-label">Tugas modul</span>
-          <span class="collapse-meta" id="moduleTaskCount">0 / 0</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div id="moduleTasks" class="tl-tasks" hidden></div>
-
-        <div class="flex flex-wrap gap-1.5 pt-1">
-          <a href="buku/index.html" class="tl-link">Modul Bab 1–25</a>
-          <a href="tekisuto.html" class="tl-link">Tekisuto no Kotoba</a>
-          <a href="kosakata.html" class="tl-link">Kosakata Bergambar</a>
-        </div>
-      </article>
+    <section class="grid grid-cols-1 gap-4">
 
       <!-- TUGAS AKTIF -->
       <article class="nb-card space-y-3">
@@ -1581,11 +1551,14 @@
     }
 
     function renderModule() {
-      document.getElementById('moduleTasks').innerHTML = MODULE_TASKS.map(checkboxHtml).join('');
+      const el = document.getElementById('moduleTasks');
+      if (el) el.innerHTML = MODULE_TASKS.map(checkboxHtml).join('');
     }
 
     function renderBabGrid() {
-      document.getElementById('babGrid').innerHTML = BAB_TASKS.map(b => {
+      const el = document.getElementById('babGrid');
+      if (!el) return;
+      el.innerHTML = BAB_TASKS.map(b => {
         const checked = Boolean(state.done[b.id]);
         const lockAttr = canEdit ? '' : ' aria-disabled="true" tabindex="-1"';
         return `<label class="bab-chip${checked ? ' is-done' : ''}">
@@ -1726,7 +1699,8 @@
       document.getElementById('ringFill').style.strokeDashoffset = String(RING_LEN * (1 - pct / 100));
       document.getElementById('ringText').textContent = pct + '%';
       document.getElementById('progressText').textContent = `${doneCount} / ${ids.length} tugas roadmap selesai · Bab ${babDone} / ${BAB_TASKS.length}`;
-      document.getElementById('babCount').textContent = `${babDone} / ${BAB_TASKS.length} Bab`;
+      const babCountEl = document.getElementById('babCount');
+      if (babCountEl) babCountEl.textContent = `${babDone} / ${BAB_TASKS.length} Bab`;
 
       const prDone = PR_TASKS.filter(t => state.done[t.id]).length;
       document.getElementById('prCount').textContent = `${prDone} / ${PR_TASKS.length}`;
