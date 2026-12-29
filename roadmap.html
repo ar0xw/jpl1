@@ -465,6 +465,7 @@
       margin: .3rem 0 .7rem;
     }
 
+    .tl-details[hidden] { display: none; }
     .tl-tasks { display: flex; flex-direction: column; gap: .1rem; }
     .tl-tasks[hidden] { display: none; }
 
@@ -1671,9 +1672,11 @@
               </button>
             </div>
             <h3>${day.title}</h3>
-            <p class="tl-focus">${day.focus}</p>
-            <div class="tl-tasks" id="${taskId}" hidden>${day.tasks.map(checkboxHtml).join('')}</div>
-            <div class="tl-links">${day.links.map(l => `<a class="tl-link" href="${l.href}">${l.label}</a>`).join('')}</div>
+            <div class="tl-details" id="${taskId}" hidden>
+              <p class="tl-focus">${day.focus}</p>
+              <div class="tl-tasks">${day.tasks.map(checkboxHtml).join('')}</div>
+              <div class="tl-links">${day.links.map(l => `<a class="tl-link" href="${l.href}">${l.label}</a>`).join('')}</div>
+            </div>
           </div>
         </article>`;
       });
