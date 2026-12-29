@@ -466,6 +466,42 @@
     }
 
     .tl-tasks { display: flex; flex-direction: column; gap: .1rem; }
+    .tl-tasks[hidden] { display: none; }
+
+    .tl-toggle,
+    .collapse-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      margin-left: auto;
+      padding: .22rem .5rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 999px;
+      background: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      font-family: 'Geist Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .15s ease;
+    }
+    .tl-toggle:hover,
+    .collapse-toggle:hover { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
+    .tl-toggle:focus-visible,
+    .collapse-toggle:focus-visible { outline: 2px solid var(--nb-blue); outline-offset: 2px; }
+
+    .tl-toggle svg,
+    .collapse-toggle svg {
+      width: 12px;
+      height: 12px;
+      transition: transform .18s ease;
+    }
+    .tl-toggle[aria-expanded="true"] svg,
+    .collapse-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+    .collapse-toggle { width: 100%; margin-left: 0; justify-content: space-between; padding: .4rem .6rem; border-radius: 8px; }
+    .collapse-toggle .collapse-label { display: inline-flex; align-items: center; gap: .35rem; }
+    .collapse-toggle .collapse-meta { margin-left: auto; color: var(--nb-muted); }
 
     .task {
       display: flex;
@@ -641,6 +677,26 @@
       background: var(--nb-surface-alt);
     }
     .plan-block h3 { margin: 0; font-size: .82rem; font-weight: 800; }
+    .plan-head-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--nb-ink);
+      text-align: left;
+      cursor: pointer;
+    }
+    .plan-head-btn .plan-head-main { display: inline-flex; align-items: center; gap: .45rem; }
+    .plan-head-btn .plan-head-meta { display: inline-flex; align-items: center; gap: .4rem; color: var(--nb-muted); font-family: 'Geist Mono', monospace; font-size: .72rem; font-weight: 700; }
+    .plan-head-btn svg { width: 14px; height: 14px; transition: transform .18s ease; }
+    .plan-head-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .plan-head-btn:focus-visible { outline: 2px solid var(--nb-blue); outline-offset: 2px; border-radius: 6px; }
+    .plan-task-body { display: grid; gap: .6rem; }
+    .plan-task-body[hidden] { display: none; }
     .plan-add {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -747,6 +803,50 @@
     body.locked .start-date input { opacity: .65; }
     body.locked .task:hover { background: var(--nb-surface-alt); }
 
+    .roadmap-guide {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      padding: .8rem .95rem;
+      border: 1.5px solid var(--nb-border);
+      background: var(--nb-blue-soft);
+    }
+    .roadmap-guide[hidden] { display: none; }
+    .roadmap-guide-mark {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 2rem;
+      height: 2rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 8px;
+      background: var(--nb-yellow);
+      color: var(--nb-yellow-ink);
+      font-family: 'Geist Mono', monospace;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+    .roadmap-guide-body { flex: 1; min-width: 0; }
+    .roadmap-guide-body strong { display: block; font-size: .82rem; font-weight: 800; color: var(--nb-ink); }
+    .roadmap-guide-body p { margin: .15rem 0 0; font-size: .74rem; line-height: 1.55; color: var(--nb-muted); }
+    .roadmap-guide-close {
+      flex: 0 0 auto;
+      align-self: center;
+      padding: .32rem .65rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font: 700 .68rem/1 'Geist', system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .roadmap-guide-close:hover { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
+    @media (max-width: 560px) {
+      .roadmap-guide { flex-wrap: wrap; }
+      .roadmap-guide-body { flex-basis: calc(100% - 2.8rem); }
+      .roadmap-guide-close { margin-left: auto; }
+    }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -835,6 +935,16 @@
   <script src="data/nav-menu.js"></script>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- PANDUAN KUNJUNGAN PERTAMA -->
+    <section class="nb-card roadmap-guide" id="roadmapGuide" role="status" aria-live="polite" hidden>
+      <span class="roadmap-guide-mark" aria-hidden="true">道</span>
+      <div class="roadmap-guide-body">
+        <strong>Baru di halaman ini?</strong>
+        <p>Tugas disembunyikan supaya halaman ringkas. Tekan tombol panah <b>▼</b> di kartu hari, tugas modul, atau panel langkah untuk membuka daftarnya. Progres tetap tersimpan di browser ini.</p>
+      </div>
+      <button type="button" class="roadmap-guide-close" id="roadmapGuideClose">Mengerti</button>
+    </section>
 
     <!-- AKSES: PUBLIK vs LOGIN -->
     <section id="accessBar" class="nb-card access-bar" aria-live="polite">
@@ -925,7 +1035,12 @@
 
         <div id="babGrid" class="bab-grid" aria-label="Checklist Bab 1–25"></div>
 
-        <div id="moduleTasks" class="tl-tasks"></div>
+        <button type="button" class="collapse-toggle" data-toggle-target="moduleTasks" aria-expanded="false" aria-controls="moduleTasks">
+          <span class="collapse-label">Tugas modul</span>
+          <span class="collapse-meta" id="moduleTaskCount">0 / 0</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="moduleTasks" class="tl-tasks" hidden></div>
 
         <div class="flex flex-wrap gap-1.5 pt-1">
           <a href="buku/index.html" class="tl-link">Modul Bab 1–25</a>
@@ -945,7 +1060,11 @@
           <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Fokus ulasan: kotoba, bilangan, hari, tanggal, bulan, tahun, waktu, dan materi dasar lain yang harus sering dihafal.</p>
         </div>
 
-        <div id="prTasks" class="tl-tasks"></div>
+        <button type="button" class="collapse-toggle" data-toggle-target="prTasks" aria-expanded="false" aria-controls="prTasks">
+          <span class="collapse-label">Lihat daftar tugas</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="prTasks" class="tl-tasks" hidden></div>
 
         <div class="flex flex-wrap gap-1.5 pt-1">
           <a href="print.html?filter=kerja_1-2" class="tl-link">Kerja Hal 1–2</a>
@@ -1017,15 +1136,22 @@
       </label>
 
       <div class="plan-block">
-        <div class="flex items-center justify-between gap-2">
-          <h3>Langkah / tugas rencana</h3>
-          <span id="planTaskCount" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 / 0</span>
+        <button type="button" class="plan-head-btn" data-toggle-target="planTaskBody" aria-expanded="false" aria-controls="planTaskBody">
+          <span class="plan-head-main">
+            <h3>Langkah / tugas rencana</h3>
+          </span>
+          <span class="plan-head-meta">
+            <span id="planTaskCount">0 / 0</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div id="planTaskBody" class="plan-task-body" hidden>
+          <form id="planTaskForm" class="plan-add">
+            <input type="text" id="planTaskInput" maxlength="160" placeholder="Tambah langkah, misal: Hafal kotoba Bab 8" autocomplete="off" />
+            <button type="submit">+ Tambah</button>
+          </form>
+          <div id="planTaskList" class="plan-list"></div>
         </div>
-        <form id="planTaskForm" class="plan-add">
-          <input type="text" id="planTaskInput" maxlength="160" placeholder="Tambah langkah, misal: Hafal kotoba Bab 8" autocomplete="off" />
-          <button type="submit">+ Tambah</button>
-        </form>
-        <div id="planTaskList" class="plan-list"></div>
       </div>
 
       <div class="plan-block">
@@ -1526,7 +1652,9 @@
         }
 
         const allDone = day.tasks.every(t => state.done[t.id]);
+        const doneToday = day.tasks.filter(t => state.done[t.id]).length;
         const side = i % 2 === 0 ? 'side-left' : 'side-right';
+        const taskId = `day-tasks-${day.d}`;
         html += `<article class="tl-item ${side}${allDone ? ' is-complete' : ''}" data-day="${day.d}" data-phase="${day.phase}">
           <div class="tl-node">
             <span class="tl-num">${day.d}</span>
@@ -1536,10 +1664,14 @@
             <div class="tl-head">
               <span class="tl-daytag">Hari ${day.d}</span>
               <span class="tl-today-badge">HARI INI</span>
+              <button type="button" class="tl-toggle" data-toggle-target="${taskId}" aria-expanded="false" aria-controls="${taskId}">
+                <span class="tl-toggle-count" data-day-count="${day.d}">${doneToday}/${day.tasks.length}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+              </button>
             </div>
             <h3>${day.title}</h3>
             <p class="tl-focus">${day.focus}</p>
-            <div class="tl-tasks">${day.tasks.map(checkboxHtml).join('')}</div>
+            <div class="tl-tasks" id="${taskId}" hidden>${day.tasks.map(checkboxHtml).join('')}</div>
             <div class="tl-links">${day.links.map(l => `<a class="tl-link" href="${l.href}">${l.label}</a>`).join('')}</div>
           </div>
         </article>`;
@@ -1698,6 +1830,15 @@
 
       const prDone = PR_TASKS.filter(t => state.done[t.id]).length;
       document.getElementById('prCount').textContent = `${prDone} / ${PR_TASKS.length}`;
+      const modDone = MODULE_TASKS.filter(t => state.done[t.id]).length;
+      const modCount = document.getElementById('moduleTaskCount');
+      if (modCount) modCount.textContent = `${modDone} / ${MODULE_TASKS.length}`;
+      document.querySelectorAll('.tl-toggle-count').forEach(el => {
+        const day = DAYS.find(d => d.d === Number(el.dataset.dayCount));
+        if (!day) return;
+        const count = day.tasks.filter(t => state.done[t.id]).length;
+        el.textContent = `${count}/${day.tasks.length}`;
+      });
 
       document.querySelectorAll('.chip').forEach(chip => {
         const day = DAYS.find(d => d.d === Number(chip.dataset.chipDay));
@@ -1963,6 +2104,16 @@
       }
     }, true);
 
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-toggle-target]');
+      if (!btn) return;
+      const target = document.getElementById(btn.dataset.toggleTarget);
+      if (!target) return;
+      const open = target.hidden;
+      target.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+
     document.getElementById('dayChips').addEventListener('click', (e) => {
       const chip = e.target.closest('[data-chip-day]');
       if (!chip) return;
@@ -2145,9 +2296,28 @@
       syncLockUI();
     }
 
+    const ROADMAP_GUIDE_KEY = 'jpl1_roadmap_guide_seen';
+
+    function dismissRoadmapGuide() {
+      const guide = document.getElementById('roadmapGuide');
+      if (guide) guide.hidden = true;
+      try { localStorage.setItem(ROADMAP_GUIDE_KEY, '1'); } catch (e) {}
+    }
+
+    function maybeShowRoadmapGuide() {
+      const guide = document.getElementById('roadmapGuide');
+      if (!guide) return;
+      let seen = false;
+      try { seen = localStorage.getItem(ROADMAP_GUIDE_KEY) === '1'; } catch (e) { seen = true; }
+      if (!seen) guide.hidden = false;
+    }
+
     function init() {
       renderAll();
       updateAuthUI();
+      maybeShowRoadmapGuide();
+      const guideClose = document.getElementById('roadmapGuideClose');
+      if (guideClose) guideClose.addEventListener('click', dismissRoadmapGuide);
 
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
