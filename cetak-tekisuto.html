@@ -354,6 +354,13 @@
     color: var(--muted);
   }
 
+  .counter-appendix {
+    margin-top: 5mm;
+  }
+  .counter-appendix .counter-legend {
+    display: none;
+  }
+
   .doc-foot {
     display: flex;
     justify-content: space-between;
@@ -398,6 +405,7 @@
     .page-head { break-after: avoid; page-break-after: avoid; }
     /* Tiap bab mulai di halaman baru; sisa halaman dibiarkan kosong. */
     .chapter + .chapter { break-before: page; page-break-before: always; }
+    .counter-appendix { break-before: page; page-break-before: always; }
     .chapter-title { break-after: avoid; page-break-after: avoid; }
     .cut-sheet { break-after: page; page-break-after: always; }
     .cut-sheet:last-child { break-after: auto; page-break-after: auto; }
@@ -406,6 +414,7 @@
 </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
   <link rel="stylesheet" href="data/print-theme.css" />
+  <link rel="stylesheet" href="data/japanese-counters.css" />
 <script src="data/site-runtime.js"></script>
   <script src="data/content-guard.js"></script>
 </head>
@@ -468,6 +477,14 @@
 
     <div id="chapters" class="chapters"></div>
 
+    <section class="chapter counter-appendix" id="counterAppendix">
+      <div class="chapter-title">
+        <span>Lampiran &middot; Kata Bantu Bilangan (助数詞)</span>
+        <span class="count">1&ndash;10 + 何</span>
+      </div>
+      <div id="counterMount"></div>
+    </section>
+
     <footer class="doc-foot">
       <span id="footMeta">Tekisuto no Kotoba &middot; 878 kata &middot; Bab 1&ndash;25</span>
       <span id="footDate"></span>
@@ -475,6 +492,7 @@
   </main>
 
   <script src="data/tekisuto.js"></script>
+  <script src="data/japanese-counters.js"></script>
   <script>
     (function () {
       'use strict';
@@ -779,6 +797,10 @@
 
       // Init
       populateBabSelect();
+      const counterMount = document.getElementById('counterMount');
+      if (counterMount && window.JapaneseCounters) {
+        counterMount.innerHTML = window.JapaneseCounters.render();
+      }
       els.search.value = query;
       applyOrientation();
       render();

@@ -1184,8 +1184,16 @@ body.show-source .source-pages {
   background-color: var(--nb-muted);
 }
 
-.block-table {
+.block-table,
+.block-counter {
   margin: 0.9rem 0 1.2rem;
+}
+
+.counter-jp {
+  margin-left: 0.35rem;
+  color: var(--nb-muted);
+  font-size: 0.8em;
+  font-weight: 500;
 }
 
 .table-scroll {

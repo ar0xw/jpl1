@@ -1,0 +1,127 @@
+/* Tabel kata bantu bilangan — mengikuti token tema situs (nb-*). */
+.jp-counter-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--nb-border);
+  border-radius: 10px;
+  background-color: var(--nb-surface);
+  box-shadow: 0 1px 2px var(--nb-shadow);
+}
+
+.jp-counter-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-family: "Noto Sans JP", "Geist", system-ui, sans-serif;
+  font-size: 0.78rem;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.jp-counter-table th,
+.jp-counter-table td {
+  padding: 0.45rem 0.35rem;
+  border-bottom: 1px solid var(--nb-border);
+  border-right: 1px solid var(--nb-surface-alt);
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+
+.jp-counter-table th:last-child,
+.jp-counter-table td:last-child {
+  border-right: 0;
+}
+
+.jp-counter-table tbody tr:last-child th,
+.jp-counter-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.jp-counter-table thead th {
+  background-color: var(--nb-surface-alt);
+  color: var(--nb-muted);
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.jp-counter-table .jp-counter-cat {
+  min-width: 108px;
+  padding-left: 0.65rem;
+  text-align: left;
+  background-color: var(--nb-surface-alt);
+  color: var(--nb-ink);
+  font-family: "Geist", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.jp-counter-table .jp-counter-cat small {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--nb-muted);
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+
+.jp-counter-kana {
+  display: block;
+  margin-bottom: 0.12rem;
+  color: var(--nb-muted);
+  font-size: 0.7em;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.jp-counter-word {
+  display: block;
+  color: var(--nb-ink);
+  font-size: 1em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.jp-counter-td.is-irregular {
+  background-color: var(--nb-yellow-soft);
+  box-shadow: inset 0 0 0 1px var(--nb-border);
+}
+
+.jp-counter-td.is-irregular .jp-counter-kana {
+  color: var(--nb-yellow-soft-ink);
+}
+
+.jp-counter-legend {
+  margin: 0.55rem 0 0;
+  color: var(--nb-muted);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+@media print {
+  .jp-counter-scroll {
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .jp-counter-table {
+    min-width: 0;
+    font-size: 6.8pt;
+  }
+
+  .jp-counter-table th,
+  .jp-counter-table td {
+    padding: 0.28rem 0.22rem;
+  }
+
+  .jp-counter-table .jp-counter-cat {
+    min-width: 78px;
+    font-size: 6pt;
+  }
+
+  .jp-counter-table .jp-counter-cat small {
+    font-size: 5.6pt;
+  }
+}

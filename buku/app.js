@@ -311,6 +311,11 @@
       </header>
       ${noteHtml}
       ${blocks}
+      ${chapter.id === 26 && window.JapaneseCounters ? `
+        <h2 class="block block-section" id="block-counter">Kata Bantu Bilangan <span class="counter-jp">助数詞</span></h2>
+        <p class="block-note">Tabel satuan bilangan 1–10 dan 何.</p>
+        <div class="block block-counter">${window.JapaneseCounters.render()}</div>
+      ` : ''}
     `;
 
     els.chapter.dataset.note = `buku-bab-${id}`;
