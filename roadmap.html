@@ -1029,54 +1029,70 @@
   <style id="roadmapDarkReadability">
     @media screen {
       html.dark {
-        --ed-paper: #12110F;
-        --ed-paper-2: #1B1A17;
-        --ed-card: #25231F;
-        --ed-ink: #F3F0E8;
-        --ed-muted: #C2BCB1;
-        --ed-line: #403C35;
-        --ed-red: #9FC4F5;
-        --ed-slate: #D9C9B3;
-        --app-bg: #12110F;
-        --app-bg-2: #1B1A17;
-        --app-surface: #1B1A17;
-        --app-surface-2: #25231F;
-        --app-soft: #25231F;
-        --app-ink: #F3F0E8;
-        --app-muted: #C2BCB1;
-        --app-border: #403C35;
-        --app-accent: #9FC4F5;
-        --app-accent-2: #9FC4F5;
-        --nb-bg: #12110F;
-        --nb-surface: #1B1A17;
-        --nb-surface-alt: #25231F;
-        --nb-ink: #F3F0E8;
-        --nb-muted: #C2BCB1;
-        --nb-border: #403C35;
-        --nb-row-alt: #201E1B;
+        --ed-paper: #0A0A0B;
+        --ed-paper-2: #121214;
+        --ed-card: #1B1B1F;
+        --ed-ink: #F2F2F3;
+        --ed-muted: #B4B4BE;
+        --ed-line: #2D2D35;
+        --ed-red: #8AB4F8;
+        --ed-slate: #D7DCE4;
+        --app-bg: #0A0A0B;
+        --app-bg-2: #121214;
+        --app-surface: #121214;
+        --app-surface-2: #1B1B1F;
+        --app-soft: #1B1B1F;
+        --app-ink: #F2F2F3;
+        --app-muted: #B4B4BE;
+        --app-border: #2D2D35;
+        --app-accent: #8AB4F8;
+        --app-accent-2: #8AB4F8;
+        --nb-bg: #0A0A0B;
+        --nb-surface: #121214;
+        --nb-surface-alt: #1B1B1F;
+        --nb-ink: #F2F2F3;
+        --nb-muted: #B4B4BE;
+        --nb-border: #2D2D35;
+        --nb-row-alt: #17171A;
+      }
+      html.dark body,
+      html.dark body *:not(.font-mono):not([class*="font-mono"]):not(code):not(pre):not(kbd):not(samp) {
+        font-family: "Geist", "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif !important;
+      }
+      html.dark body .font-mono,
+      html.dark body [class*="font-mono"],
+      html.dark body code,
+      html.dark body pre,
+      html.dark body kbd,
+      html.dark body samp {
+        font-family: "Geist Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
       }
       html.dark body {
-        -webkit-font-smoothing: auto;
-        -moz-osx-font-smoothing: auto;
-        line-height: 1.7;
-        font-weight: 500;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-size: 16px;
+        line-height: 1.65;
+        font-weight: 400;
+        letter-spacing: 0;
       }
       html.dark body * { text-shadow: none !important; }
       html.dark h1,
       html.dark h2,
-      html.dark h3 { letter-spacing: -0.01em; }
-      html.dark main h2 { font-size: 1.35rem; }
-      html.dark .text-xs { font-size: .875rem !important; line-height: 1.6 !important; }
-      html.dark .text-sm { font-size: .9375rem !important; line-height: 1.7 !important; }
+      html.dark h3 { letter-spacing: -0.015em; font-weight: 600; }
+      html.dark main h2 { font-size: 1.5rem; }
+      html.dark strong,
+      html.dark b { font-weight: 600; }
+      html.dark .text-xs { font-size: .875rem !important; line-height: 1.55 !important; }
+      html.dark .text-sm { font-size: 1rem !important; line-height: 1.65 !important; }
       html.dark .access-main > p,
       html.dark .gate-desc,
       html.dark .tl-focus,
-      html.dark .task .txt,
-      html.dark .roadmap-guide-body p { font-size: .9rem; line-height: 1.65; }
-      html.dark .badge { font-size: 12px; }
+      html.dark .roadmap-guide-body p { font-size: .9375rem; line-height: 1.6; }
+      html.dark .task .txt { font-size: .9375rem; line-height: 1.55; }
+      html.dark .badge { font-size: 12.5px; }
       html.dark .today-status,
       html.dark .start-date,
-      html.dark .sync-badge { font-size: 12px; }
+      html.dark .sync-badge { font-size: 12.5px; }
       html.dark .tl-phase,
       html.dark .tl-phase-pill,
       html.dark .tl-daytag,
@@ -1085,12 +1101,12 @@
       html.dark .gate-score,
       html.dark .gate-day,
       html.dark .panel-toggle-btn,
-      html.dark .panel-hide-btn { font-size: 12px; }
+      html.dark .panel-hide-btn { font-size: 12.5px; }
       html.dark .tl-card h3 { font-size: 1rem; }
-      html.dark .tl-link { font-size: 12.5px; padding: 4px 10px; }
-      html.dark .gate-title { font-size: .95rem; }
-      html.dark .gate-score input { font-size: .8rem; }
-      html.dark .panel-toggle-label { font-size: 11.5px; }
+      html.dark .tl-link { font-size: 13px; padding: 4px 10px; }
+      html.dark .gate-title { font-size: 1rem; }
+      html.dark .gate-score input { font-size: .85rem; }
+      html.dark .panel-toggle-label { font-size: 12px; }
       html.dark .ring-label { font-size: 18px; }
       html.dark .nb-card,
       html.dark .nb-card-sm,
@@ -1102,7 +1118,7 @@
       html.dark .app-nav__item.is-active {
         background: var(--app-accent) !important;
         border-color: var(--app-accent) !important;
-        color: #12110F !important;
+        color: #0A0A0B !important;
       }
     }
   </style>
