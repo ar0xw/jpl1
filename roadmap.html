@@ -263,7 +263,8 @@
       align-items: center;
       gap: .5rem;
       flex-wrap: wrap;
-      flex: 0 0 auto;
+      flex: 0 1 auto;
+      max-width: 100%;
     }
     .section-kicker {
       display: block;
@@ -1576,6 +1577,11 @@
         line-height: 1.45;
       }
       html body .roadmap-utility .access-actions { gap: .5rem; }
+      @media (max-width: 700px) {
+        html body .roadmap-utility #accessBar,
+        html body .roadmap-utility #panelToggleBar,
+        html body .roadmap-utility .access-main > p { flex-basis: 100%; }
+      }
       html body .roadmap-guide-body {
         display: flex;
         align-items: baseline;
@@ -1612,7 +1618,8 @@
         align-items: center;
         gap: .5rem;
         flex-wrap: wrap;
-        flex: 0 0 auto;
+        flex: 0 1 auto;
+        max-width: 100%;
       }
       html body .section-kicker {
         display: block;
