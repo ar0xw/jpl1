@@ -1693,6 +1693,37 @@
       }
       html body main .tl-item .tl-card::before { display: none; }
       html body main .tl-item.is-complete .tl-card { border-color: var(--nb-accent-text) !important; }
+      html body main .timeline-drop {
+        border-top: 1px solid var(--nb-border);
+        padding-top: .85rem;
+      }
+      html body main .timeline-drop-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        list-style: none;
+        cursor: pointer;
+        user-select: none;
+        color: var(--nb-accent-text);
+        font-size: .875rem;
+        font-weight: 500;
+      }
+      html body main .timeline-drop-summary::-webkit-details-marker { display: none; }
+      html body main .timeline-drop-summary:focus-visible {
+        outline: 2px solid var(--nb-accent-text);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+      html body main .timeline-drop-summary svg {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 auto;
+        color: var(--nb-muted);
+        transition: transform .15s ease;
+      }
+      html body main .timeline-drop[open] .timeline-drop-summary svg { transform: rotate(180deg); }
+      html body main .timeline-drop-body { margin-top: 1.25rem; }
 
       @media (max-width: 640px) {
         html body.app--timeline main > * + * { margin-top: 1.25rem !important; }
@@ -1881,25 +1912,33 @@
       </div>
     </section>
 
-    <!-- TIMELINE -->
+    <!-- PROGRESS HARIAN -->
     <section id="timelineSection" class="space-y-4">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2>Timeline 9 Hari</h2>
+          <h2>Progress day 23</h2>
           <p id="timelineHint" class="text-xs mt-0.5" style="color: var(--nb-muted);">Mode lihat saja — login untuk mencentang dan menyimpan progres.</p>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
-          <button type="button" class="panel-hide-btn" data-hide-panel="timelineSection" aria-label="Sembunyikan Timeline">Sembunyikan</button>
+          <button type="button" class="panel-hide-btn" data-hide-panel="timelineSection" aria-label="Sembunyikan Progress">Sembunyikan</button>
         </div>
       </div>
 
-      <div class="tl-wrap" id="tlWrap">
-        <div class="tl-line"><div class="tl-line-fill" id="lineFill"></div></div>
-        <div class="tl-items" id="timeline"></div>
-      </div>
-      <noscript>
-        <p class="text-sm" style="color: var(--nb-muted);">Aktifkan JavaScript untuk melihat timeline interaktif.</p>
-      </noscript>
+      <details class="timeline-drop" id="timelineDetails">
+        <summary class="timeline-drop-summary">
+          <span>Lihat progress harian</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="timeline-drop-body">
+          <div class="tl-wrap" id="tlWrap">
+            <div class="tl-line"><div class="tl-line-fill" id="lineFill"></div></div>
+            <div class="tl-items" id="timeline"></div>
+          </div>
+          <noscript>
+            <p class="text-sm" style="color: var(--nb-muted);">Aktifkan JavaScript untuk melihat timeline interaktif.</p>
+          </noscript>
+        </div>
+      </details>
     </section>
 
   </main>
@@ -3094,7 +3133,7 @@
       { id: 'heroSection', label: 'Ringkasan' },
       { id: 'prSection', label: 'PR' },
       { id: 'gerbangBab13', label: 'Gerbang' },
-      { id: 'timelineSection', label: 'Timeline' }
+      { id: 'timelineSection', label: 'Progress' }
     ];
     const HIDDEN_PANELS_KEY = 'jpl1_roadmap_hidden_v1';
     let hiddenPanels = loadHiddenPanels();
@@ -3181,6 +3220,8 @@
       maybeShowRoadmapGuide();
       const guideClose = document.getElementById('roadmapGuideClose');
       if (guideClose) guideClose.addEventListener('click', dismissRoadmapGuide);
+      const timelineDrop = document.getElementById('timelineDetails');
+      if (timelineDrop) timelineDrop.addEventListener('toggle', () => { updateLineFill(); onScroll(); });
 
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
