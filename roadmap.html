@@ -764,6 +764,87 @@
       .plan-result-form button { grid-column: 1 / -1; }
     }
 
+    /* ===== GERBANG BAB 13 ===== */
+    .gate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .7rem;
+    }
+    .gate-card {
+      display: grid;
+      gap: .4rem;
+      padding: .75rem .8rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 9px;
+      background: var(--nb-surface-alt);
+    }
+    .gate-card.is-passed {
+      background: var(--nb-mint);
+      color: var(--nb-mint-ink);
+      border-color: var(--nb-mint-ink);
+    }
+    .gate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .gate-title { font-size: .84rem; font-weight: 800; }
+    .gate-status {
+      padding: 2px 8px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 999px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font: 700 .66rem/1.4 'Geist Mono', monospace;
+      white-space: nowrap;
+    }
+    .gate-card.is-passed .gate-status {
+      background: var(--nb-blue);
+      border-color: var(--nb-blue);
+      color: #FFFFFF;
+    }
+    .gate-desc {
+      margin: 0;
+      font-size: .73rem;
+      line-height: 1.5;
+      color: var(--nb-muted);
+    }
+    .gate-card.is-passed .gate-desc { color: inherit; }
+    .gate-score {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      flex-wrap: wrap;
+      margin-top: .15rem;
+      font: 700 .68rem/1.4 'Geist Mono', monospace;
+      color: var(--nb-muted);
+    }
+    .gate-card.is-passed .gate-score { color: inherit; }
+    .gate-score input {
+      width: 64px;
+      padding: .28rem .4rem;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface);
+      color: var(--nb-ink);
+      font: 700 .72rem/1.2 'Geist Mono', monospace;
+    }
+    .gate-score input:focus-visible { outline: 2px solid var(--nb-blue); outline-offset: 1px; }
+    .gate-schedule { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .gate-day {
+      padding: 3px 8px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 6px;
+      background: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      font: 700 .66rem/1.4 'Geist Mono', monospace;
+    }
+    @media (max-width: 760px) {
+      .gate-grid { grid-template-columns: 1fr; }
+    }
+
     /* ===== ACCESS / AUTH ===== */
     .access-bar { padding: 1rem 1.15rem; }
     .access-main {
@@ -965,7 +1046,7 @@
 
       <div class="relative space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Hari Efektif 23 &middot; Bab 10 &middot; Target Bab 1–25</span>
+          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 12 &middot; Gerbang Bab 13 &middot; Target Bab 1–25</span>
           <div class="flex items-center gap-2 flex-wrap">
             <span id="todayStatus" class="today-status">Hari ini</span>
             <label class="start-date" for="startDate">
@@ -982,7 +1063,7 @@
             <strong>2 hari hafalan</strong> 2 lembar kata kerja + 2 lembar kata benda, lalu
             <strong>2 hari angka &amp; golongan kata benda</strong>. Modul utamanya
             <a href="buku/index.html" class="font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">Buku Bahasa Jepang Tekisuto</a>.
-            Progres saat ini: <strong>hari efektif ke-23, Bab 1–10 selesai</strong>. Fokus <strong>hafalan kotoba Bab 10</strong>, buat <strong>2 soal tiap pola kalimat + tulis kana</strong>, dan mulai <strong>memahami kanji</strong>. Berikutnya <strong>Bab 11: hafalan kotoba dan tabel satuan</strong>.
+            Progres saat ini: <strong>Bab 1–12 selesai</strong>. Fokus sekarang: <strong>lulus 5 gerbang Bab 13</strong> (tes tulis, partikel, kotoba, kanji, output) tanpa catatan. Berikutnya <strong>Bab 13</strong> setelah semua gerbang lulus.
           </p>
         </div>
 
@@ -1024,11 +1105,11 @@
       <article class="nb-card space-y-3">
         <div class="flex items-center justify-between gap-2">
           <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Tugas Aktif</span>
-          <span id="prCount" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 / 9</span>
+          <span id="prCount" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 / 6</span>
         </div>
         <div class="space-y-1">
-          <h2>PR Saat Ini</h2>
-          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Fokus sekarang: hafalan kotoba Bab 10, latihan 2 soal tiap pola kalimat beserta kana, dan mulai memahami kanji — sebelum masuk Bab 11 hafalan kotoba dan tabel satuan.</p>
+          <h2>PR Saat Ini — Menuju Bab 13</h2>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Kerjakan PR Bab 10–12 sampai bersih sebelum tes gerbang. Semua soal dikerjakan tanpa catatan; yang salah diulang sampai paham.</p>
         </div>
 
         <button type="button" class="collapse-toggle" data-toggle-target="prTasks" aria-expanded="false" aria-controls="prTasks">
@@ -1039,15 +1120,47 @@
 
         <div class="flex flex-wrap gap-1.5 pt-1">
           <a href="catatan-bab-10.html" class="tl-link">Pembahasan Bab 10</a>
-          <a href="imjapan.html?bab=bab_10" class="tl-link">Flashcard Kotoba Bab 10</a>
-          <a href="kana.html?only=kanji" class="tl-link">Flashcard Kanji</a>
           <a href="catatan-bab-11.html" class="tl-link">Pembahasan Bab 11</a>
           <a href="catatan-bab-12.html" class="tl-link">Pembahasan Bab 12</a>
+          <a href="imjapan.html?bab=bab_12" class="tl-link">Flashcard Kotoba Bab 12</a>
+          <a href="kana.html?only=kanji" class="tl-link">Flashcard Kanji</a>
           <a href="ringkasan-bab-1-12.html" class="tl-link">Ringkasan Bab 1–12</a>
           <a href="cetak-tekisuto.html" class="tl-link">Cetak Kotoba</a>
-          <a href="print-kata-kerja.html" class="tl-link">Tabel Konjugasi Kerja</a>
         </div>
       </article>
+    </section>
+
+    <!-- GERBANG BAB 13 -->
+    <section id="gerbangBab13" class="nb-card space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div class="space-y-1">
+          <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Gerbang Bab 13</span>
+          <h2>Lulus 5 Gerbang Sebelum Bab 13</h2>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Kerjakan tanpa lihat catatan. Satu gerbang dinyatakan lulus jika semua tugasnya dicentang dan skornya mencapai target. Bab 13 baru dibuka setelah 5/5 lulus.</p>
+        </div>
+        <span id="gateCount" class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">0 / 5 lulus</span>
+      </div>
+
+      <div class="bar"><div class="bar-fill" id="gateBarFill"></div></div>
+      <p id="gateStatus" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">Bab 13 belum dibuka. Selesaikan 5 gerbang dulu.</p>
+
+      <div class="gate-schedule" aria-label="Jadwal 5 hari">
+        <span class="gate-day">Hari 1 · Diagnosa tulis 30 soal</span>
+        <span class="gate-day">Hari 2 · Drill partikel + kotoba</span>
+        <span class="gate-day">Hari 3 · Drill pola + kotoba</span>
+        <span class="gate-day">Hari 4 · Kanji + baca keras + tulis kalimat</span>
+        <span class="gate-day">Hari 5 · Tes ulang + output</span>
+      </div>
+
+      <div id="gateGrid" class="gate-grid"></div>
+
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        <a href="ringkasan-bab-1-12.html" class="tl-link">Ringkasan Bab 1–12</a>
+        <a href="catatan-bab-12.html" class="tl-link">Latihan Bab 12</a>
+        <a href="imjapan.html?bab=bab_12" class="tl-link">Flashcard Kotoba Bab 12</a>
+        <a href="kana.html?only=kanji" class="tl-link">Flashcard Kanji</a>
+        <a href="print-kata-kerja.html" class="tl-link">Tabel Konjugasi Kerja</a>
+      </div>
     </section>
 
     <!-- TIMELINE -->
