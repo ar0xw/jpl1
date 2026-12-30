@@ -1,7 +1,11 @@
 # Flow Hafalan Bab 11
 
-15 video pendek, masing-masing 12 detik, 720x1280, 24fps, tanpa audio.
+15 video pendek, masing-masing 12 detik, 720x1280, 24fps.
 Dibuat dari 3 klip Flow 4 detik per pola, lalu digabung dengan ffmpeg.
+
+Versi tanpa audio: `01-tsu.mp4` dst.
+Versi voice over Jepang (Nanami, edge-tts): `01-tsu-vo.mp4` dst.
+VO dibagi 3 segmen 4 detik agar sinkron dengan klip A/B/C.
 
 | File | Pola | Isi |
 |---|---|---|
