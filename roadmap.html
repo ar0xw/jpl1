@@ -235,137 +235,6 @@
       transition: width 0.6s cubic-bezier(.22,1,.36,1);
     }
 
-    .roadmap-utility {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .75rem 1.5rem;
-      flex-wrap: wrap;
-    }
-    .section-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem 1.5rem;
-      flex-wrap: wrap;
-    }
-    .section-head-main { flex: 1 1 420px; min-width: 0; }
-    .section-head h2 { margin: 0; }
-    .section-head p {
-      margin: .4rem 0 0;
-      max-width: 66ch;
-      font-size: .82rem;
-      line-height: 1.6;
-      color: var(--nb-muted);
-    }
-    .section-actions {
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-      flex-wrap: wrap;
-      flex: 0 1 auto;
-      max-width: 100%;
-    }
-    .section-kicker {
-      display: block;
-      margin-bottom: .3rem;
-      color: var(--nb-accent-text);
-      font-family: 'Geist Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .hero-lead {
-      margin: .45rem 0 0;
-      color: var(--nb-muted);
-      font-size: .9rem;
-      line-height: 1.55;
-    }
-    .hero-facts {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: .85rem 1.25rem;
-      margin: 0;
-      padding: 1rem 0;
-      border-top: 1px solid var(--nb-border);
-      border-bottom: 1px solid var(--nb-border);
-    }
-    .hero-fact dt {
-      margin-bottom: .2rem;
-      color: var(--nb-muted);
-      font-family: 'Geist Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .hero-fact dd {
-      margin: 0;
-      color: var(--nb-ink);
-      font-size: .85rem;
-      line-height: 1.45;
-    }
-    .hero-progress {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .hero-score {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: .25rem;
-      flex: 0 0 auto;
-    }
-    .hero-score-label {
-      color: var(--nb-muted);
-      font-family: 'Geist Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-    }
-    .progress-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .2rem .55rem;
-      color: var(--nb-muted);
-      font-family: 'Geist Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .day-nav {
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-      flex-wrap: wrap;
-    }
-    .day-nav-label {
-      color: var(--nb-muted);
-      font-family: 'Geist Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: .5rem;
-    }
-    @media (max-width: 760px) {
-      .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 520px) {
-      .hero-facts { grid-template-columns: 1fr; gap: .65rem; }
-      .hero-fact {
-        display: grid;
-        grid-template-columns: 74px minmax(0, 1fr);
-        align-items: baseline;
-        gap: .5rem;
-      }
-      .hero-fact dt { margin: 0; }
-      .hero-progress { align-items: flex-start; gap: .85rem; }
-    }
-
     /* ===== CHIPS ===== */
     .chip {
       position: relative;
@@ -902,7 +771,8 @@
       gap: .7rem;
     }
     .gate-card {
-      display: block;
+      display: grid;
+      gap: .4rem;
       padding: .75rem .8rem;
       border: 1.5px solid var(--nb-border);
       border-radius: 9px;
@@ -918,23 +788,8 @@
       align-items: center;
       justify-content: space-between;
       gap: .5rem;
-      cursor: pointer;
-      list-style: none;
-      user-select: none;
+      flex-wrap: wrap;
     }
-    .gate-head::-webkit-details-marker { display: none; }
-    .gate-head:focus-visible { outline: 2px solid var(--nb-blue); outline-offset: 2px; border-radius: 4px; }
-    .gate-head svg {
-      width: 16px;
-      height: 16px;
-      flex: 0 0 auto;
-      color: var(--nb-muted);
-      transition: transform .15s ease;
-    }
-    .gate-card[open] .gate-head svg { transform: rotate(180deg); }
-    .gate-card:not([open]) .gate-body { display: none; }
-    .gate-body { display: grid; gap: .4rem; margin-top: .55rem; }
-    .gate-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
     .gate-title { font-size: .84rem; font-weight: 800; }
     .gate-status {
       padding: 2px 8px;
@@ -1171,49 +1026,8 @@
   <link rel="stylesheet" href="data/washi-theme.css" />
   <link rel="stylesheet" href="data/app-shell.css" />
   <link rel="stylesheet" href="data/site-serif.css" id="nihongoSiteSerif" />
-  <style id="roadmapDocumentStyle">
+  <style id="roadmapDarkReadability">
     @media screen {
-      :root {
-        --ed-paper: #FFFFFF;
-        --ed-paper-2: #F7F7F8;
-        --ed-card: #F4F4F5;
-        --ed-ink: #111113;
-        --ed-muted: #5C5C66;
-        --ed-line: #E2E2E7;
-        --ed-red: #2563EB;
-        --ed-slate: #111113;
-        --app-bg: #FFFFFF;
-        --app-bg-2: #F7F7F8;
-        --app-surface: #FFFFFF;
-        --app-surface-2: #F4F4F5;
-        --app-soft: #F4F4F5;
-        --app-ink: #111113;
-        --app-muted: #5C5C66;
-        --app-border: #E2E2E7;
-        --app-accent: #2563EB;
-        --app-accent-2: #2563EB;
-        --nb-bg: #FFFFFF;
-        --nb-surface: #FFFFFF;
-        --nb-surface-alt: #F5F5F6;
-        --nb-ink: #111113;
-        --nb-muted: #5C5C66;
-        --nb-border: #E2E2E7;
-        --nb-row-alt: #FAFAFB;
-        --nb-blue: #2563EB;
-        --nb-blue-soft: #F0F4FF;
-        --nb-blue-ink: #111113;
-        --nb-accent-text: #2563EB;
-        --nb-yellow: #2563EB;
-        --nb-yellow-soft: #F0F4FF;
-        --nb-yellow-soft-ink: #111113;
-        --nb-yellow-ink: #FFFFFF;
-        --nb-mint: #F0F4FF;
-        --nb-mint-ink: #111113;
-        --nb-lilac: #F4F4F5;
-        --nb-lilac-ink: #111113;
-        --nb-coral: #F4F4F5;
-        --nb-coral-ink: #111113;
-      }
       html.dark {
         --ed-paper: #0A0A0B;
         --ed-paper-2: #121214;
@@ -1240,518 +1054,72 @@
         --nb-muted: #B4B4BE;
         --nb-border: #2D2D35;
         --nb-row-alt: #17171A;
-        --nb-blue: #8AB4F8;
-        --nb-blue-soft: #171A20;
-        --nb-blue-ink: #F2F2F3;
-        --nb-accent-text: #8AB4F8;
-        --nb-yellow: #8AB4F8;
-        --nb-yellow-soft: #17171A;
-        --nb-yellow-soft-ink: #F2F2F3;
-        --nb-yellow-ink: #0A0A0B;
-        --nb-mint: #17171A;
-        --nb-mint-ink: #F2F2F3;
-        --nb-lilac: #17171A;
-        --nb-lilac-ink: #F2F2F3;
-        --nb-coral: #17171A;
-        --nb-coral-ink: #F2F2F3;
       }
-      html body,
-      html body.app,
-      html body *:not(.font-mono):not([class*="font-mono"]):not(code):not(pre):not(kbd):not(samp) {
+      html.dark body,
+      html.dark body *:not(.font-mono):not([class*="font-mono"]):not(code):not(pre):not(kbd):not(samp) {
         font-family: "Geist", "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif !important;
       }
-      html body .font-mono,
-      html body [class*="font-mono"],
-      html body code,
-      html body pre,
-      html body kbd,
-      html body samp {
+      html.dark body .font-mono,
+      html.dark body [class*="font-mono"],
+      html.dark body code,
+      html.dark body pre,
+      html.dark body kbd,
+      html.dark body samp {
         font-family: "Geist Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
       }
-      html body {
+      html.dark body {
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         font-size: 16px;
         line-height: 1.65;
         font-weight: 400;
         letter-spacing: 0;
-        background: var(--nb-bg) !important;
-        color: var(--nb-ink) !important;
       }
-      html body * { text-shadow: none !important; }
-      html body h1,
-      html body h2,
-      html body h3 { letter-spacing: -0.015em; font-weight: 600; }
-      html body strong,
-      html body b { font-weight: 600; }
-      html body header {
-        background: var(--nb-bg) !important;
-        border-top: 0 !important;
-        border-bottom: 1px solid var(--nb-border) !important;
-        box-shadow: none !important;
+      html.dark body * { text-shadow: none !important; }
+      html.dark h1,
+      html.dark h2,
+      html.dark h3 { letter-spacing: -0.015em; font-weight: 600; }
+      html.dark main h2 { font-size: 1.5rem; }
+      html.dark strong,
+      html.dark b { font-weight: 600; }
+      html.dark .text-xs { font-size: .875rem !important; line-height: 1.55 !important; }
+      html.dark .text-sm { font-size: 1rem !important; line-height: 1.65 !important; }
+      html.dark .access-main > p,
+      html.dark .gate-desc,
+      html.dark .tl-focus,
+      html.dark .roadmap-guide-body p { font-size: .9375rem; line-height: 1.6; }
+      html.dark .task .txt { font-size: .9375rem; line-height: 1.55; }
+      html.dark .badge { font-size: 12.5px; }
+      html.dark .today-status,
+      html.dark .start-date,
+      html.dark .sync-badge { font-size: 12.5px; }
+      html.dark .tl-phase,
+      html.dark .tl-phase-pill,
+      html.dark .tl-daytag,
+      html.dark .collapse-toggle,
+      html.dark .tl-toggle,
+      html.dark .gate-score,
+      html.dark .gate-day,
+      html.dark .panel-toggle-btn,
+      html.dark .panel-hide-btn { font-size: 12.5px; }
+      html.dark .tl-card h3 { font-size: 1rem; }
+      html.dark .tl-link { font-size: 13px; padding: 4px 10px; }
+      html.dark .gate-title { font-size: 1rem; }
+      html.dark .gate-score input { font-size: .85rem; }
+      html.dark .panel-toggle-label { font-size: 12px; }
+      html.dark .ring-label { font-size: 18px; }
+      html.dark .nb-card,
+      html.dark .nb-card-sm,
+      html.dark .nb-btn,
+      html.dark .badge,
+      html.dark .panel-toggle-btn,
+      html.dark .panel-hide-btn { box-shadow: none !important; }
+      html.dark body.locked .task .txt { opacity: 1; }
+      html.dark .app-nav__item.is-active {
+        background: var(--app-accent) !important;
+        border-color: var(--app-accent) !important;
+        color: #0A0A0B !important;
       }
-      html body header h1 { font-size: 1.35rem !important; }
-      html body header .nb-btn {
-        background: transparent !important;
-        color: var(--nb-ink) !important;
-        border-color: var(--nb-border) !important;
-        box-shadow: none !important;
-      }
-      html body main {
-        max-width: 1080px !important;
-        padding: 28px 24px 48px !important;
-      }
-      html body main > section,
-      html body main > article {
-        border-bottom: 1px solid var(--nb-border);
-        padding-bottom: 28px;
-      }
-      html body main > section:last-child { border-bottom: 0; padding-bottom: 0; }
-      html body main .nb-card,
-      html body main .nb-card-sm {
-        background: transparent !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-      }
-      html body main .access-bar { padding: 0 !important; }
-      html body main .panel-toggle-bar { padding: .9rem 0 !important; }
-      html body main .roadmap-guide {
-        background: transparent !important;
-        border: 0 !important;
-        border-left: 2px solid var(--nb-accent-text) !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        padding: .7rem 0 .7rem 1rem !important;
-      }
-      html body main .roadmap-guide-mark {
-        background: transparent !important;
-        border: 1px solid var(--nb-border) !important;
-        border-radius: 6px !important;
-        box-shadow: none !important;
-        color: var(--nb-ink) !important;
-      }
-      html body .badge {
-        background: transparent !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        padding: 0 !important;
-        color: var(--nb-muted) !important;
-        font-size: 12.5px !important;
-        font-weight: 500 !important;
-        letter-spacing: .01em;
-        box-shadow: none !important;
-      }
-      html body main h2 { font-size: 1.5rem; }
-      html body .text-xs { font-size: .875rem !important; line-height: 1.55 !important; }
-      html body .text-sm { font-size: 1rem !important; line-height: 1.65 !important; }
-      html body main .access-main > p,
-      html body main .gate-desc,
-      html body main .tl-focus,
-      html body main .roadmap-guide-body p { font-size: .9375rem; line-height: 1.65; }
-      html body main .task .txt { font-size: .9375rem; line-height: 1.55; }
-      html body main .nb-btn,
-      html body main .panel-hide-btn,
-      html body main .panel-toggle-btn,
-      html body main .collapse-toggle,
-      html body main .tl-toggle,
-      html body main .roadmap-guide-close {
-        background: transparent !important;
-        border: 1px solid var(--nb-border) !important;
-        border-radius: 6px !important;
-        color: var(--nb-ink) !important;
-        box-shadow: none !important;
-        font-family: "Geist Mono", ui-monospace, monospace !important;
-        font-size: 12.5px !important;
-        font-weight: 500 !important;
-        transform: none !important;
-      }
-      html body main .nb-btn:hover,
-      html body main .panel-hide-btn:hover,
-      html body main .panel-toggle-btn:hover,
-      html body main .collapse-toggle:hover,
-      html body main .tl-toggle:hover,
-      html body main .roadmap-guide-close:hover {
-        background: var(--nb-surface-alt) !important;
-        color: var(--nb-ink) !important;
-        box-shadow: none !important;
-        transform: none !important;
-      }
-      html body main .panel-toggle-btn.is-panel-hidden {
-        background: transparent !important;
-        border-style: dashed !important;
-        color: var(--nb-muted) !important;
-        text-decoration: line-through;
-      }
-      html body main .tl-link {
-        background: transparent !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        padding: 0 !important;
-        color: var(--nb-accent-text) !important;
-        font-family: inherit !important;
-        font-size: 14px !important;
-        font-weight: 500 !important;
-        text-decoration: underline !important;
-        text-underline-offset: 3px;
-        box-shadow: none !important;
-        transform: none !important;
-      }
-      html body main .tl-link:hover {
-        background: transparent !important;
-        box-shadow: none !important;
-        opacity: .78;
-        transform: none !important;
-      }
-      html body main .tl-links {
-        gap: .45rem .9rem;
-        border-top: 1px dashed var(--nb-border);
-        padding-top: .75rem;
-      }
-      html body main .bar {
-        height: 6px;
-        border: 0;
-        border-radius: 999px;
-        background: var(--nb-surface-alt);
-      }
-      html body main .bar-fill { background: var(--nb-accent-text); }
-      html body main .ring-wrap { width: auto; height: auto; }
-      html body main .ring-wrap svg { display: none; }
-      html body main .ring-label {
-        position: static;
-        display: block;
-        font-family: inherit !important;
-        font-size: 2rem;
-        font-weight: 600;
-        letter-spacing: -.03em;
-        line-height: 1;
-      }
-      html body main .chip {
-        width: 28px;
-        height: 28px;
-        background: transparent !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        color: var(--nb-muted) !important;
-        font-family: "Geist Mono", ui-monospace, monospace !important;
-        font-size: 12px !important;
-        font-weight: 500 !important;
-      }
-      html body main .chip:hover { background: var(--nb-surface-alt) !important; box-shadow: none !important; transform: none !important; }
-      html body main .chip.is-done { background: transparent !important; color: var(--nb-ink) !important; }
-      html body main .chip.is-today {
-        outline: none !important;
-        box-shadow: inset 0 -2px 0 var(--nb-accent-text) !important;
-        color: var(--nb-ink) !important;
-      }
-      html body main .chip.is-today::after { display: none; }
-      html body main .tl-phase { font-size: 12.5px; color: var(--nb-muted); }
-      html body main .tl-phase-pill {
-        background: transparent !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        padding: 0 !important;
-        box-shadow: none !important;
-        color: var(--nb-muted) !important;
-        font-size: 12.5px !important;
-      }
-      html body main .tl-node {
-        background: transparent;
-        border: 1px solid var(--nb-border);
-        box-shadow: none;
-      }
-      html body main .tl-item.is-complete .tl-node {
-        background: var(--nb-accent-text);
-        border-color: var(--nb-accent-text);
-        color: var(--nb-bg);
-      }
-      html body main .tl-item.is-today .tl-node {
-        background: transparent;
-        color: var(--nb-ink);
-        box-shadow: inset 0 0 0 1px var(--nb-accent-text);
-      }
-      html body main .tl-card {
-        background: transparent !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        padding: .35rem 0 .35rem .85rem !important;
-        overflow: visible;
-      }
-      html body main .tl-card::before { width: 2px; background: var(--nb-border); }
-      html body main .tl-card:hover { transform: none; box-shadow: none; }
-      html body main .tl-card h3 { font-size: 1rem; }
-      html body main .task { padding: .35rem 0; border-radius: 0; }
-      html body main .task:hover { background: transparent; }
-      html body main .task .box { background: transparent; border-color: var(--nb-border); border-radius: 4px; }
-      html body main .task input:checked + .box {
-        background: var(--nb-accent-text);
-        border-color: var(--nb-accent-text);
-      }
-      html body main .task input:checked + .box svg { stroke: var(--nb-bg); }
-      html body main .gate-grid { grid-template-columns: 1fr !important; gap: 0 !important; }
-      html body main .gate-card {
-        background: transparent !important;
-        border: 0 !important;
-        border-top: 1px solid var(--nb-border) !important;
-        border-radius: 0 !important;
-        padding: .8rem 0 !important;
-      }
-      html body main .gate-card.is-passed {
-        background: transparent !important;
-        color: inherit !important;
-        border-color: var(--nb-border) !important;
-      }
-      html body main .gate-head { color: var(--nb-ink); }
-      html body main .gate-head:hover .gate-title { color: var(--nb-accent-text); }
-      html body main .gate-head svg { width: 16px; height: 16px; color: var(--nb-muted); }
-      html body main .gate-body { margin-top: .65rem; gap: .55rem; }
-      html body main .gate-meta { gap: .75rem; }
-      html body main .gate-title { font-size: 1rem; font-weight: 600; }
-      html body main .gate-status,
-      html body main .gate-card.is-passed .gate-status {
-        background: transparent !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        padding: 0 !important;
-        color: var(--nb-muted) !important;
-        font-family: "Geist Mono", ui-monospace, monospace !important;
-        font-size: 12px !important;
-        font-weight: 500 !important;
-      }
-      html body main .gate-card.is-passed .gate-status { color: var(--nb-accent-text) !important; }
-      html body main .gate-score { font-size: 12.5px; }
-      html body main .gate-score input {
-        background: transparent !important;
-        border: 1px solid var(--nb-border) !important;
-        border-radius: 4px !important;
-        color: var(--nb-ink) !important;
-      }
-      html body main .gate-schedule { gap: .35rem 1rem; }
-      html body main .gate-day {
-        background: transparent !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        padding: 0 !important;
-        color: var(--nb-muted);
-        font-size: 12.5px;
-      }
-      html body main .panel-toggle-label { font-family: "Geist Mono", ui-monospace, monospace !important; font-size: 12px; color: var(--nb-muted); }
-
-      /* Struktur dokumen: pemisah konsisten dan header seksi yang seragam */
-      html body main > section,
-      html body main > article,
-      html body main > .roadmap-utility {
-        border-bottom: 1px solid var(--nb-border) !important;
-        padding-bottom: 30px;
-      }
-      html body main > section:last-child,
-      html body main > article:last-child { border-bottom: 0 !important; padding-bottom: 0; }
-      html body main > section.roadmap-guide {
-        border-bottom: 0 !important;
-        padding: .45rem 0 .45rem 1rem !important;
-      }
-      html body .roadmap-utility {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: .75rem 1.5rem;
-        flex-wrap: wrap;
-      }
-      html body .roadmap-utility #accessBar { flex: 1 1 430px; min-width: 0; }
-      html body .roadmap-utility #panelToggleBar {
-        flex: 0 0 auto;
-        display: flex;
-        align-items: center;
-        gap: .5rem;
-        flex-wrap: wrap;
-        padding: 0 !important;
-      }
-      html body .roadmap-utility .access-main { gap: .4rem .55rem; flex-wrap: wrap; }
-      html body .roadmap-utility .access-main > p {
-        flex: 1 1 220px;
-        margin: 0;
-        font-size: .875rem !important;
-        line-height: 1.45;
-      }
-      html body .roadmap-utility .access-actions { gap: .5rem; }
-      @media (max-width: 700px) {
-        html body .roadmap-utility #accessBar,
-        html body .roadmap-utility #panelToggleBar,
-        html body .roadmap-utility .access-main > p { flex-basis: 100%; }
-      }
-      html body .roadmap-guide-body {
-        display: flex;
-        align-items: baseline;
-        gap: .15rem .45rem;
-        flex-wrap: wrap;
-      }
-      html body .roadmap-guide-body strong { font-size: .875rem; }
-      html body .roadmap-guide-body p { margin: 0; font-size: .875rem !important; line-height: 1.5; }
-
-      html body .section-head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 1rem 1.5rem;
-        flex-wrap: wrap;
-      }
-      html body .section-head-main { flex: 1 1 420px; min-width: 0; }
-      html body .section-head h2 {
-        margin: 0;
-        font-size: 1.5rem;
-        font-weight: 600;
-        line-height: 1.25;
-      }
-      html body .section-head p {
-        margin: .4rem 0 0;
-        max-width: 66ch;
-        color: var(--nb-muted);
-        font-size: .9375rem;
-        line-height: 1.6;
-      }
-      html body .section-head .hero-lead { margin-top: .45rem; font-size: 1rem; line-height: 1.55; }
-      html body .section-actions {
-        display: flex;
-        align-items: center;
-        gap: .5rem;
-        flex-wrap: wrap;
-        flex: 0 1 auto;
-        max-width: 100%;
-      }
-      html body .section-kicker {
-        display: block;
-        margin-bottom: .35rem;
-        color: var(--nb-accent-text) !important;
-        font-family: "Geist Mono", ui-monospace, monospace !important;
-        font-size: 11.5px !important;
-        font-weight: 500 !important;
-        letter-spacing: .09em !important;
-        line-height: 1.4 !important;
-        text-transform: uppercase;
-      }
-
-      html body .hero-orb { display: none !important; }
-      html body .hero-facts {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: .85rem 1.25rem;
-        margin: 0;
-        padding: 1.1rem 0;
-        border: 0;
-        border-top: 1px solid var(--nb-border);
-        border-bottom: 1px solid var(--nb-border);
-      }
-      html body .hero-fact dt {
-        margin-bottom: .25rem;
-        color: var(--nb-muted);
-        font-family: "Geist Mono", ui-monospace, monospace !important;
-        font-size: 11.5px !important;
-        font-weight: 500 !important;
-        letter-spacing: .08em !important;
-        text-transform: uppercase;
-      }
-      html body .hero-fact dd {
-        margin: 0;
-        color: var(--nb-ink);
-        font-size: .95rem;
-        line-height: 1.45;
-      }
-      html body .hero-fact a {
-        color: var(--nb-accent-text) !important;
-        font-weight: 500;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-      html body .hero-fact a:hover { opacity: .78; }
-      html body .hero-progress { display: flex; align-items: center; gap: 1.25rem; }
-      html body .hero-score {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: .3rem;
-        flex: 0 0 auto;
-      }
-      html body .hero-score-label {
-        color: var(--nb-muted);
-        font-family: "Geist Mono", ui-monospace, monospace !important;
-        font-size: 11.5px !important;
-      }
-      html body .hero-score .ring-label { font-size: 2.25rem; }
-      html body .progress-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .2rem .55rem;
-        color: var(--nb-muted);
-        font-family: "Geist Mono", ui-monospace, monospace !important;
-        font-size: 12.5px !important;
-      }
-      html body .progress-meta .sep { color: var(--nb-border); }
-      html body .day-nav { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
-      html body .day-nav-label {
-        color: var(--nb-muted);
-        font-family: "Geist Mono", ui-monospace, monospace !important;
-        font-size: 12px !important;
-      }
-      html body .hero-actions { gap: .5rem; }
-      html body .hero-actions .nb-btn:first-child {
-        background: var(--nb-accent-text) !important;
-        border-color: var(--nb-accent-text) !important;
-        color: var(--nb-bg) !important;
-      }
-      html body .hero-actions .nb-btn:first-child:hover { opacity: .85; }
-      html body main .collapse-toggle {
-        width: auto !important;
-        margin-left: 0 !important;
-        gap: .45rem !important;
-        padding: .35rem .7rem !important;
-      }
-      @media (max-width: 760px) {
-        html body .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      }
-      @media (max-width: 520px) {
-        html body .hero-facts { grid-template-columns: 1fr; gap: .65rem; }
-        html body .hero-fact {
-          display: grid;
-          grid-template-columns: 74px minmax(0, 1fr);
-          align-items: baseline;
-          gap: .5rem;
-        }
-        html body .hero-fact dt { margin: 0; }
-        html body .hero-progress { align-items: flex-start; gap: .85rem; }
-        html body .section-head h2 { font-size: 1.35rem; }
-      }
-      html body .app-nav {
-        background: transparent !important;
-        border: 0 !important;
-        border-top: 1px solid var(--nb-border) !important;
-        border-bottom: 1px solid var(--nb-border) !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-      }
-      html body .app-nav__item {
-        background: transparent !important;
-        border: 0 !important;
-        color: var(--nb-muted) !important;
-        font-size: 14px !important;
-        font-weight: 500 !important;
-        padding: 12px 16px !important;
-      }
-      html body .app-nav__item.is-active {
-        background: transparent !important;
-        border-color: transparent !important;
-        color: var(--nb-ink) !important;
-        box-shadow: inset 0 -2px 0 var(--nb-accent-text) !important;
-      }
-      html body .app-nav__item svg { width: 16px; height: 16px; }
-      html body .nb-btn,
-      html body .panel-hide-btn,
-      html body .panel-toggle-btn,
-      html body .collapse-toggle,
-      html body .tl-toggle { box-shadow: none !important; }
-      html body .locked .task .txt { opacity: 1; }
     }
   </style>
 <script src="data/site-runtime.js"></script>
@@ -1795,26 +1163,24 @@
       <span class="roadmap-guide-mark" aria-hidden="true">道</span>
       <div class="roadmap-guide-body">
         <strong>Baru di halaman ini?</strong>
-        <p>Klik judul, kartu hari, atau tombol ▼ untuk membuka detail. Progres tersimpan otomatis.</p>
+        <p>Tugas disembunyikan supaya halaman ringkas. Tekan tombol panah <b>▼</b> di kartu hari, tugas modul, atau panel langkah untuk membuka daftarnya. Progres tetap tersimpan di browser ini.</p>
       </div>
       <button type="button" class="roadmap-guide-close" id="roadmapGuideClose">Mengerti</button>
     </section>
 
-    <div class="roadmap-utility">
-      <!-- AKSES: PUBLIK vs LOGIN -->
-      <section id="accessBar" class="nb-card access-bar" aria-live="polite">
-        <div class="access-main">
-          <span id="accessBadge" class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Mode lihat saja</span>
-          <p id="accessText">Login untuk mencentang progres dan menyimpan ke akun Google.</p>
-          <div id="authArea" class="access-actions"></div>
-        </div>
-      </section>
+    <!-- AKSES: PUBLIK vs LOGIN -->
+    <section id="accessBar" class="nb-card access-bar" aria-live="polite">
+      <div class="access-main">
+        <span id="accessBadge" class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Mode lihat saja</span>
+        <p id="accessText">Timeline dan semua materi bisa dilihat tanpa login. <strong>Login Google</strong> untuk menyalin metode ini dan mencentang progres pribadimu.</p>
+        <div id="authArea" class="access-actions"></div>
+      </div>
+    </section>
 
-      <section id="panelToggleBar" class="nb-card-sm panel-toggle-bar" aria-label="Atur tampilan panel roadmap">
-        <span class="panel-toggle-label">Panel:</span>
-        <div id="panelToggleButtons" class="flex flex-wrap gap-1.5"></div>
-      </section>
-    </div>
+    <section id="panelToggleBar" class="nb-card-sm panel-toggle-bar" aria-label="Atur tampilan panel roadmap">
+      <span class="panel-toggle-label">Panel:</span>
+      <div id="panelToggleButtons" class="flex flex-wrap gap-1.5"></div>
+    </section>
 
     <!-- HERO / PROGRESS -->
     <section id="heroSection" class="nb-card hero">
@@ -1822,13 +1188,9 @@
       <div class="hero-orb b"></div>
 
       <div class="relative space-y-5">
-        <div class="section-head">
-          <div class="section-head-main">
-            <span class="section-kicker">01 · Ringkasan</span>
-            <h2>Kana &rarr; Kotoba &rarr; Angka</h2>
-            <p class="hero-lead">Rencana 9 hari menuju Bab 13. Sabtu–Minggu libur.</p>
-          </div>
-          <div class="section-actions">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 12 &middot; Gerbang Bab 13 &middot; Target Bab 1–25</span>
+          <div class="flex items-center gap-2 flex-wrap">
             <span id="todayStatus" class="today-status">Hari ini</span>
             <label class="start-date" for="startDate">
               Mulai
@@ -1838,58 +1200,40 @@
           </div>
         </div>
 
-        <dl class="hero-facts">
-          <div class="hero-fact">
-            <dt>Fase</dt>
-            <dd>5 kana · 2 kotoba · 2 angka</dd>
-          </div>
-          <div class="hero-fact">
-            <dt>Materi</dt>
-            <dd><a href="buku/index.html">Buku Bahasa Jepang Tekisuto</a></dd>
-          </div>
-          <div class="hero-fact">
-            <dt>Progres</dt>
-            <dd>Bab 1–12 selesai</dd>
-          </div>
-          <div class="hero-fact">
-            <dt>Fokus</dt>
-            <dd>5 gerbang Bab 13</dd>
-          </div>
-        </dl>
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Kana &rarr; Kotoba &rarr; Angka</h2>
+          <p class="text-sm leading-relaxed" style="color: var(--nb-muted);">
+            Rencana 9 hari belajar (Senin–Jumat, <strong>Sabtu–Minggu libur</strong>): <strong>5 hari kana</strong> (termasuk menulis ulang &amp; review huruf turunan),
+            <strong>2 hari hafalan</strong> 2 lembar kata kerja + 2 lembar kata benda, lalu
+            <strong>2 hari angka &amp; golongan kata benda</strong>. Modul utamanya
+            <a href="buku/index.html" class="font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">Buku Bahasa Jepang Tekisuto</a>.
+            Progres saat ini: <strong>Bab 1–12 selesai</strong>. Fokus sekarang: <strong>lulus 5 gerbang Bab 13</strong> (tes tulis, partikel, kotoba, kanji, output) tanpa catatan. Berikutnya <strong>Bab 13</strong> setelah semua gerbang lulus.
+          </p>
+        </div>
 
-        <div class="hero-progress">
-          <div class="hero-score">
-            <div class="ring-wrap" aria-hidden="true">
-              <svg viewBox="0 0 84 84">
-                <circle cx="42" cy="42" r="34" fill="none" stroke="var(--nb-surface-alt)" stroke-width="9"/>
-                <circle id="ringFill" cx="42" cy="42" r="34" fill="none" stroke="url(#ringGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition: stroke-dashoffset .7s cubic-bezier(.22,1,.36,1);"/>
-                <defs>
-                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="var(--nb-blue)"/>
-                    <stop offset="100%" stop-color="var(--nb-mint-ink)"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div class="ring-label"><span id="ringText">0%</span></div>
-            </div>
-            <span class="hero-score-label">Progres total</span>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+          <div class="ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 84 84">
+              <circle cx="42" cy="42" r="34" fill="none" stroke="var(--nb-surface-alt)" stroke-width="9"/>
+              <circle id="ringFill" cx="42" cy="42" r="34" fill="none" stroke="url(#ringGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition: stroke-dashoffset .7s cubic-bezier(.22,1,.36,1);"/>
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--nb-blue)"/>
+                  <stop offset="100%" stop-color="var(--nb-mint-ink)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="ring-label"><span id="ringText">0%</span></div>
           </div>
 
           <div class="flex-1 space-y-2.5 min-w-0">
             <div class="bar"><div class="bar-fill" id="barFill"></div></div>
-            <div class="progress-meta">
-              <span id="progressText" aria-live="polite">0 / 0 tugas selesai</span>
-              <span class="sep" aria-hidden="true">·</span>
-              <span id="babProgressText">0 / 0 bab selesai</span>
-            </div>
-            <div class="day-nav">
-              <span class="day-nav-label">Hari</span>
-              <div id="dayChips" class="flex flex-wrap gap-1.5"></div>
-            </div>
+            <p id="progressText" class="text-xs font-mono font-bold" style="color: var(--nb-muted);" aria-live="polite">0 / 0 tugas selesai</p>
+            <div id="dayChips" class="flex flex-wrap gap-1.5 pt-0.5"></div>
           </div>
         </div>
 
-        <div class="hero-actions">
+        <div class="flex flex-wrap items-center gap-2 pt-1">
           <a href="buku/index.html" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Buku Tekisuto &rarr;</a>
           <a href="cetak-tekisuto.html" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak Kotoba</a>
           <button id="copyBtn" onclick="copyMethod()" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Salin metode</button>
@@ -1903,16 +1247,16 @@
 
       <!-- TUGAS AKTIF -->
       <article class="nb-card space-y-3">
-        <div class="section-head">
-          <div class="section-head-main">
-            <span class="section-kicker">02 · Tugas</span>
-            <h2>PR Menuju Bab 13</h2>
-            <p>Kerjakan PR Bab 10–12 tanpa catatan sebelum tes gerbang.</p>
-          </div>
-          <div class="section-actions">
-            <span id="prCount" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 / 6 selesai</span>
+        <div class="flex items-center justify-between gap-2">
+          <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Tugas Aktif</span>
+          <div class="flex items-center gap-1.5">
+            <span id="prCount" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 / 6</span>
             <button type="button" class="panel-hide-btn" data-hide-panel="prSection" aria-label="Sembunyikan PR">Sembunyikan</button>
           </div>
+        </div>
+        <div class="space-y-1">
+          <h2>PR Saat Ini — Menuju Bab 13</h2>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Kerjakan PR Bab 10–12 sampai bersih sebelum tes gerbang. Semua soal dikerjakan tanpa catatan; yang salah diulang sampai paham.</p>
         </div>
 
         <button type="button" class="collapse-toggle" data-toggle-target="prTasks" aria-expanded="false" aria-controls="prTasks">
@@ -1935,13 +1279,13 @@
 
     <!-- GERBANG BAB 13 -->
     <section id="gerbangBab13" class="nb-card space-y-4">
-      <div class="section-head">
-        <div class="section-head-main">
-          <span class="section-kicker">03 · Gerbang</span>
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div class="space-y-1">
+          <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Gerbang Bab 13</span>
           <h2>Lulus 5 Gerbang Sebelum Bab 13</h2>
-          <p>Lulus jika semua tugas dicentang dan skor mencapai target. Bab 13 dibuka setelah 5/5 lulus.</p>
+          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Kerjakan tanpa lihat catatan. Satu gerbang dinyatakan lulus jika semua tugasnya dicentang dan skornya mencapai target. Bab 13 baru dibuka setelah 5/5 lulus.</p>
         </div>
-        <div class="section-actions">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <span id="gateCount" class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">0 / 5 lulus</span>
           <button type="button" class="panel-hide-btn" data-hide-panel="gerbangBab13" aria-label="Sembunyikan Gerbang Bab 13">Sembunyikan</button>
         </div>
@@ -1971,13 +1315,13 @@
 
     <!-- TIMELINE -->
     <section id="timelineSection" class="space-y-4">
-      <div class="section-head">
-        <div class="section-head-main">
-          <span class="section-kicker">04 · Timeline</span>
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
           <h2>Timeline 9 Hari</h2>
-          <p id="timelineHint" class="text-xs" style="color: var(--nb-muted);">Mode lihat saja — login untuk mencentang progres.</p>
+          <p id="timelineHint" class="text-xs mt-0.5" style="color: var(--nb-muted);">Mode lihat saja — login Google untuk mencentang dan menyimpan progres.</p>
         </div>
-        <div class="section-actions">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="badge" style="background-color: var(--nb-surface-alt);">5 hari kana &middot; 2 hari hafalan &middot; 2 hari angka</span>
           <button type="button" class="panel-hide-btn" data-hide-panel="timelineSection" aria-label="Sembunyikan Timeline">Sembunyikan</button>
         </div>
       </div>
@@ -2570,20 +1914,15 @@
         const scoreField = g.minScore
           ? `<label class="gate-score">Skor <input type="number" min="0" max="100" inputmode="numeric" data-gate-score="${g.id}" value="${escapeHtml(score)}" aria-label="Skor ${escapeHtml(g.title)}"> / 100 · lulus ≥ ${g.minScore}</label>`
           : '<span class="gate-score">Lulus jika semua centang terpenuhi.</span>';
-        return `<details class="gate-card" data-gate="${g.id}">
-          <summary class="gate-head">
+        return `<article class="gate-card" data-gate="${g.id}">
+          <div class="gate-head">
             <span class="gate-title">${g.num}. ${escapeHtml(g.title)}</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-          </summary>
-          <div class="gate-body">
-            <div class="gate-meta">
-              <p class="gate-desc"><b>Hari ${g.day}</b> · Target ${escapeHtml(g.target)}. ${escapeHtml(g.desc)}</p>
-              <span class="gate-status">Belum lulus</span>
-            </div>
-            <div class="gate-list">${g.tasks.map(checkboxHtml).join('')}</div>
-            ${scoreField}
+            <span class="gate-status">Belum lulus</span>
           </div>
-        </details>`;
+          <p class="gate-desc"><b>Hari ${g.day}</b> · Target ${escapeHtml(g.target)}. ${escapeHtml(g.desc)}</p>
+          <div class="gate-list">${g.tasks.map(checkboxHtml).join('')}</div>
+          ${scoreField}
+        </article>`;
       }).join('');
     }
 
@@ -2736,14 +2075,12 @@
       document.getElementById('barFill').style.width = pct + '%';
       document.getElementById('ringFill').style.strokeDashoffset = String(RING_LEN * (1 - pct / 100));
       document.getElementById('ringText').textContent = pct + '%';
-      document.getElementById('progressText').textContent = `${doneCount} / ${ids.length} tugas selesai`;
-      const babProgressEl = document.getElementById('babProgressText');
-      if (babProgressEl) babProgressEl.textContent = `${babDone} / ${BAB_TASKS.length} bab selesai`;
+      document.getElementById('progressText').textContent = `${doneCount} / ${ids.length} tugas roadmap selesai · Bab ${babDone} / ${BAB_TASKS.length}`;
       const babCountEl = document.getElementById('babCount');
       if (babCountEl) babCountEl.textContent = `${babDone} / ${BAB_TASKS.length} Bab`;
 
       const prDone = PR_TASKS.filter(t => state.done[t.id]).length;
-      document.getElementById('prCount').textContent = `${prDone} / ${PR_TASKS.length} selesai`;
+      document.getElementById('prCount').textContent = `${prDone} / ${PR_TASKS.length}`;
       refreshGateProgress();
       const modDone = MODULE_TASKS.filter(t => state.done[t.id]).length;
       const modCount = document.getElementById('moduleTaskCount');
@@ -2790,20 +2127,20 @@
         badge.textContent = 'Mode edit';
         badge.style.backgroundColor = 'var(--nb-mint)';
         badge.style.color = 'var(--nb-mint-ink)';
-        text.innerHTML = `Login sebagai <strong>${escapeHtml(currentUser.name || currentUser.email)}</strong>. Progres tersimpan ke akun Google.`;
+        text.innerHTML = `Login sebagai <strong>${escapeHtml(currentUser.name || currentUser.email)}</strong>. Timeline dan rencana belajarmu tersimpan ke akun Google.`;
         area.innerHTML = `
           ${currentUser.picture ? `<img src="${escapeHtml(currentUser.picture)}" alt="" class="auth-avatar">` : ''}
           <span id="syncBadge" class="sync-badge">Tersimpan</span>
           <button type="button" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" onclick="logoutUser()">Keluar</button>
         `;
-        if (hint) hint.textContent = 'Centang tugas yang sudah selesai. Progres tersimpan ke akun Google.';
+        if (hint) hint.textContent = 'Centang tugas yang sudah selesai. Progres dan rencana pribadimu tersimpan ke akun Google.';
       } else {
         badge.textContent = 'Mode lihat saja';
         badge.style.backgroundColor = 'var(--nb-coral)';
         badge.style.color = 'var(--nb-coral-ink)';
-        text.innerHTML = 'Login untuk mencentang progres dan menyimpan ke akun Google.';
+        text.innerHTML = 'Timeline dan semua materi bisa dilihat tanpa login. <strong>Login Google</strong> untuk menyalin metode dan mencentang progres pribadimu.';
         area.innerHTML = `<button type="button" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;" onclick="openLoginModal()">Login Google</button>`;
-        if (hint) hint.textContent = 'Mode lihat saja — login untuk mencentang progres.';
+        if (hint) hint.textContent = 'Mode lihat saja — login Google untuk mencentang dan menyimpan progres.';
       }
       syncLockUI();
     }
