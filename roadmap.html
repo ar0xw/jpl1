@@ -1723,6 +1723,7 @@
         transition: transform .15s ease;
       }
       html body main .timeline-drop[open] .timeline-drop-summary svg { transform: rotate(180deg); }
+      html body main .timeline-drop:not([open]) .timeline-drop-body { display: none; }
       html body main .timeline-drop-body { margin-top: 1.25rem; }
 
       @media (max-width: 640px) {
