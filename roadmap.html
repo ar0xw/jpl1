@@ -1644,6 +1644,69 @@
         html body main .roadmap-guide { flex-wrap: wrap; }
         html body main .roadmap-guide-close { margin-left: auto; }
       }
+
+      /* ===== CARD LAYOUT ===== */
+      html body.app--timeline main > * + * { margin-top: 1.5rem !important; }
+      html body.app--timeline main #panelToggleBar + * { margin-top: 1.5rem !important; }
+      html body.app--timeline main > section,
+      html body.app--timeline main > article {
+        border-bottom: 0 !important;
+        padding-bottom: 0 !important;
+      }
+      html body.app--timeline main > #roadmapGuide,
+      html body.app--timeline main > #heroSection,
+      html body.app--timeline main > #prSection > article,
+      html body.app--timeline main > #gerbangBab13,
+      html body.app--timeline main > #timelineSection {
+        background: var(--nb-surface) !important;
+        border: 1px solid var(--nb-border) !important;
+        border-radius: 14px !important;
+        padding: 26px 28px !important;
+        box-shadow: 0 1px 2px rgba(17, 17, 19, .04), 0 8px 24px rgba(17, 17, 19, .04) !important;
+      }
+      html body.app--timeline main > #roadmapGuide {
+        padding: 14px 18px !important;
+        border-left: 2px solid var(--nb-accent-text) !important;
+        border-radius: 12px !important;
+      }
+      html body.app--timeline main > #prSection,
+      html body.app--timeline main > #prSection > article {
+        border-bottom: 0 !important;
+        padding-bottom: 0 !important;
+      }
+      html body.app--timeline main > #prSection > article { padding: 26px 28px !important; }
+      html body main .gate-grid { gap: .65rem !important; }
+      html body main .gate-card,
+      html body main .gate-card.is-passed {
+        padding: .9rem 1rem !important;
+        border: 1px solid var(--nb-border) !important;
+        border-radius: 10px !important;
+        background: var(--nb-surface-alt) !important;
+        color: inherit !important;
+      }
+      html body main .gate-card.is-passed { border-color: var(--nb-accent-text) !important; }
+      html body main .tl-item .tl-card {
+        padding: .65rem .85rem !important;
+        background: var(--nb-surface-alt) !important;
+        border: 1px solid var(--nb-border) !important;
+        border-radius: 10px !important;
+      }
+      html body main .tl-item .tl-card::before { display: none; }
+      html body main .tl-item.is-complete .tl-card { border-color: var(--nb-accent-text) !important; }
+
+      @media (max-width: 640px) {
+        html body.app--timeline main > * + * { margin-top: 1.25rem !important; }
+        html body.app--timeline main #panelToggleBar + * { margin-top: 1.25rem !important; }
+        html body.app--timeline main > #heroSection,
+        html body.app--timeline main > #prSection > article,
+        html body.app--timeline main > #gerbangBab13,
+        html body.app--timeline main > #timelineSection {
+          padding: 20px 18px !important;
+          border-radius: 12px !important;
+        }
+        html body.app--timeline main > #prSection > article { padding: 20px 18px !important; }
+        html body.app--timeline main > #roadmapGuide { padding: 12px 14px !important; }
+      }
     }
   </style>
 <script src="data/site-runtime.js"></script>
