@@ -2915,6 +2915,11 @@
       if (!seen) guide.hidden = false;
     }
 
+    window.__homeRefreshUser = function refreshRoadmapUser() {
+      if (!window.NihongoAuth) return Promise.resolve();
+      return window.NihongoAuth.init().then(applyUser).catch(() => {});
+    };
+
     function init() {
       renderAll();
       initPanelVisibility();
