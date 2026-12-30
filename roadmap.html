@@ -1026,6 +1026,63 @@
   <link rel="stylesheet" href="data/washi-theme.css" />
   <link rel="stylesheet" href="data/app-shell.css" />
   <link rel="stylesheet" href="data/site-serif.css" id="nihongoSiteSerif" />
+  <style id="roadmapDarkReadability">
+    @media screen {
+      html.dark {
+        --nb-bg: #12110F;
+        --nb-surface: #1B1A17;
+        --nb-surface-alt: #25231F;
+        --nb-ink: #F3F0E8;
+        --nb-muted: #C2BCB1;
+        --nb-border: #403C35;
+        --nb-row-alt: #201E1B;
+      }
+      html.dark body {
+        -webkit-font-smoothing: auto;
+        -moz-osx-font-smoothing: auto;
+        line-height: 1.7;
+        font-weight: 500;
+      }
+      html.dark body * { text-shadow: none !important; }
+      html.dark h1,
+      html.dark h2,
+      html.dark h3 { letter-spacing: -0.01em; }
+      html.dark main h2 { font-size: 1.35rem; }
+      html.dark .text-xs { font-size: .875rem !important; line-height: 1.6 !important; }
+      html.dark .text-sm { font-size: .9375rem !important; line-height: 1.7 !important; }
+      html.dark .access-main > p,
+      html.dark .gate-desc,
+      html.dark .tl-focus,
+      html.dark .task .txt,
+      html.dark .roadmap-guide-body p { font-size: .9rem; line-height: 1.65; }
+      html.dark .badge { font-size: 12px; }
+      html.dark .today-status,
+      html.dark .start-date,
+      html.dark .sync-badge { font-size: 12px; }
+      html.dark .tl-phase,
+      html.dark .tl-phase-pill,
+      html.dark .tl-daytag,
+      html.dark .collapse-toggle,
+      html.dark .tl-toggle,
+      html.dark .gate-score,
+      html.dark .gate-day,
+      html.dark .panel-toggle-btn,
+      html.dark .panel-hide-btn { font-size: 12px; }
+      html.dark .tl-card h3 { font-size: 1rem; }
+      html.dark .tl-link { font-size: 12.5px; padding: 4px 10px; }
+      html.dark .gate-title { font-size: .95rem; }
+      html.dark .gate-score input { font-size: .8rem; }
+      html.dark .panel-toggle-label { font-size: 11.5px; }
+      html.dark .ring-label { font-size: 18px; }
+      html.dark .nb-card,
+      html.dark .nb-card-sm,
+      html.dark .nb-btn,
+      html.dark .badge,
+      html.dark .panel-toggle-btn,
+      html.dark .panel-hide-btn { box-shadow: none !important; }
+      html.dark body.locked .task .txt { opacity: 1; }
+    }
+  </style>
 <script src="data/site-runtime.js"></script>
   <script src="data/content-guard.js"></script>
 </head>
