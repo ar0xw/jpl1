@@ -1026,8 +1026,49 @@
   <link rel="stylesheet" href="data/washi-theme.css" />
   <link rel="stylesheet" href="data/app-shell.css" />
   <link rel="stylesheet" href="data/site-serif.css" id="nihongoSiteSerif" />
-  <style id="roadmapDarkReadability">
+  <style id="roadmapDocumentStyle">
     @media screen {
+      :root {
+        --ed-paper: #FFFFFF;
+        --ed-paper-2: #F7F7F8;
+        --ed-card: #F4F4F5;
+        --ed-ink: #111113;
+        --ed-muted: #5C5C66;
+        --ed-line: #E2E2E7;
+        --ed-red: #2563EB;
+        --ed-slate: #111113;
+        --app-bg: #FFFFFF;
+        --app-bg-2: #F7F7F8;
+        --app-surface: #FFFFFF;
+        --app-surface-2: #F4F4F5;
+        --app-soft: #F4F4F5;
+        --app-ink: #111113;
+        --app-muted: #5C5C66;
+        --app-border: #E2E2E7;
+        --app-accent: #2563EB;
+        --app-accent-2: #2563EB;
+        --nb-bg: #FFFFFF;
+        --nb-surface: #FFFFFF;
+        --nb-surface-alt: #F5F5F6;
+        --nb-ink: #111113;
+        --nb-muted: #5C5C66;
+        --nb-border: #E2E2E7;
+        --nb-row-alt: #FAFAFB;
+        --nb-blue: #2563EB;
+        --nb-blue-soft: #F0F4FF;
+        --nb-blue-ink: #111113;
+        --nb-accent-text: #2563EB;
+        --nb-yellow: #2563EB;
+        --nb-yellow-soft: #F0F4FF;
+        --nb-yellow-soft-ink: #111113;
+        --nb-yellow-ink: #FFFFFF;
+        --nb-mint: #F0F4FF;
+        --nb-mint-ink: #111113;
+        --nb-lilac: #F4F4F5;
+        --nb-lilac-ink: #111113;
+        --nb-coral: #F4F4F5;
+        --nb-coral-ink: #111113;
+      }
       html.dark {
         --ed-paper: #0A0A0B;
         --ed-paper-2: #121214;
@@ -1054,72 +1095,328 @@
         --nb-muted: #B4B4BE;
         --nb-border: #2D2D35;
         --nb-row-alt: #17171A;
+        --nb-blue: #8AB4F8;
+        --nb-blue-soft: #171A20;
+        --nb-blue-ink: #F2F2F3;
+        --nb-accent-text: #8AB4F8;
+        --nb-yellow: #8AB4F8;
+        --nb-yellow-soft: #17171A;
+        --nb-yellow-soft-ink: #F2F2F3;
+        --nb-yellow-ink: #0A0A0B;
+        --nb-mint: #17171A;
+        --nb-mint-ink: #F2F2F3;
+        --nb-lilac: #17171A;
+        --nb-lilac-ink: #F2F2F3;
+        --nb-coral: #17171A;
+        --nb-coral-ink: #F2F2F3;
       }
-      html.dark body,
-      html.dark body *:not(.font-mono):not([class*="font-mono"]):not(code):not(pre):not(kbd):not(samp) {
+      html body,
+      html body.app,
+      html body *:not(.font-mono):not([class*="font-mono"]):not(code):not(pre):not(kbd):not(samp) {
         font-family: "Geist", "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif !important;
       }
-      html.dark body .font-mono,
-      html.dark body [class*="font-mono"],
-      html.dark body code,
-      html.dark body pre,
-      html.dark body kbd,
-      html.dark body samp {
+      html body .font-mono,
+      html body [class*="font-mono"],
+      html body code,
+      html body pre,
+      html body kbd,
+      html body samp {
         font-family: "Geist Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
       }
-      html.dark body {
+      html body {
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         font-size: 16px;
         line-height: 1.65;
         font-weight: 400;
         letter-spacing: 0;
+        background: var(--nb-bg) !important;
+        color: var(--nb-ink) !important;
       }
-      html.dark body * { text-shadow: none !important; }
-      html.dark h1,
-      html.dark h2,
-      html.dark h3 { letter-spacing: -0.015em; font-weight: 600; }
-      html.dark main h2 { font-size: 1.5rem; }
-      html.dark strong,
-      html.dark b { font-weight: 600; }
-      html.dark .text-xs { font-size: .875rem !important; line-height: 1.55 !important; }
-      html.dark .text-sm { font-size: 1rem !important; line-height: 1.65 !important; }
-      html.dark .access-main > p,
-      html.dark .gate-desc,
-      html.dark .tl-focus,
-      html.dark .roadmap-guide-body p { font-size: .9375rem; line-height: 1.6; }
-      html.dark .task .txt { font-size: .9375rem; line-height: 1.55; }
-      html.dark .badge { font-size: 12.5px; }
-      html.dark .today-status,
-      html.dark .start-date,
-      html.dark .sync-badge { font-size: 12.5px; }
-      html.dark .tl-phase,
-      html.dark .tl-phase-pill,
-      html.dark .tl-daytag,
-      html.dark .collapse-toggle,
-      html.dark .tl-toggle,
-      html.dark .gate-score,
-      html.dark .gate-day,
-      html.dark .panel-toggle-btn,
-      html.dark .panel-hide-btn { font-size: 12.5px; }
-      html.dark .tl-card h3 { font-size: 1rem; }
-      html.dark .tl-link { font-size: 13px; padding: 4px 10px; }
-      html.dark .gate-title { font-size: 1rem; }
-      html.dark .gate-score input { font-size: .85rem; }
-      html.dark .panel-toggle-label { font-size: 12px; }
-      html.dark .ring-label { font-size: 18px; }
-      html.dark .nb-card,
-      html.dark .nb-card-sm,
-      html.dark .nb-btn,
-      html.dark .badge,
-      html.dark .panel-toggle-btn,
-      html.dark .panel-hide-btn { box-shadow: none !important; }
-      html.dark body.locked .task .txt { opacity: 1; }
-      html.dark .app-nav__item.is-active {
-        background: var(--app-accent) !important;
-        border-color: var(--app-accent) !important;
-        color: #0A0A0B !important;
+      html body * { text-shadow: none !important; }
+      html body h1,
+      html body h2,
+      html body h3 { letter-spacing: -0.015em; font-weight: 600; }
+      html body strong,
+      html body b { font-weight: 600; }
+      html body header {
+        background: var(--nb-bg) !important;
+        border-top: 0 !important;
+        border-bottom: 1px solid var(--nb-border) !important;
+        box-shadow: none !important;
       }
+      html body header h1 { font-size: 1.35rem !important; }
+      html body header .nb-btn {
+        background: transparent !important;
+        color: var(--nb-ink) !important;
+        border-color: var(--nb-border) !important;
+        box-shadow: none !important;
+      }
+      html body main {
+        max-width: 1080px !important;
+        padding: 28px 24px 48px !important;
+      }
+      html body main > section,
+      html body main > article {
+        border-bottom: 1px solid var(--nb-border);
+        padding-bottom: 28px;
+      }
+      html body main > section:last-child { border-bottom: 0; padding-bottom: 0; }
+      html body main .nb-card,
+      html body main .nb-card-sm {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      html body main .access-bar { padding: 0 !important; }
+      html body main .panel-toggle-bar { padding: .9rem 0 !important; }
+      html body main .roadmap-guide {
+        background: transparent !important;
+        border: 0 !important;
+        border-left: 2px solid var(--nb-accent-text) !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: .7rem 0 .7rem 1rem !important;
+      }
+      html body main .roadmap-guide-mark {
+        background: transparent !important;
+        border: 1px solid var(--nb-border) !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+      }
+      html body .badge {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        color: var(--nb-muted) !important;
+        font-size: 12.5px !important;
+        font-weight: 500 !important;
+        letter-spacing: .01em;
+        box-shadow: none !important;
+      }
+      html body main h2 { font-size: 1.5rem; }
+      html body .text-xs { font-size: .875rem !important; line-height: 1.55 !important; }
+      html body .text-sm { font-size: 1rem !important; line-height: 1.65 !important; }
+      html body main .access-main > p,
+      html body main .gate-desc,
+      html body main .tl-focus,
+      html body main .roadmap-guide-body p { font-size: .9375rem; line-height: 1.65; }
+      html body main .task .txt { font-size: .9375rem; line-height: 1.55; }
+      html body main .nb-btn,
+      html body main .panel-hide-btn,
+      html body main .panel-toggle-btn,
+      html body main .collapse-toggle,
+      html body main .tl-toggle,
+      html body main .roadmap-guide-close {
+        background: transparent !important;
+        border: 1px solid var(--nb-border) !important;
+        border-radius: 6px !important;
+        color: var(--nb-ink) !important;
+        box-shadow: none !important;
+        font-family: "Geist Mono", ui-monospace, monospace !important;
+        font-size: 12.5px !important;
+        font-weight: 500 !important;
+        transform: none !important;
+      }
+      html body main .nb-btn:hover,
+      html body main .panel-hide-btn:hover,
+      html body main .panel-toggle-btn:hover,
+      html body main .collapse-toggle:hover,
+      html body main .tl-toggle:hover,
+      html body main .roadmap-guide-close:hover {
+        background: var(--nb-surface-alt) !important;
+        color: var(--nb-ink) !important;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      html body main .panel-toggle-btn.is-panel-hidden {
+        background: transparent !important;
+        border-style: dashed !important;
+        color: var(--nb-muted) !important;
+        text-decoration: line-through;
+      }
+      html body main .tl-link {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        color: var(--nb-accent-text) !important;
+        font-family: inherit !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        text-decoration: underline !important;
+        text-underline-offset: 3px;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      html body main .tl-link:hover {
+        background: transparent !important;
+        box-shadow: none !important;
+        opacity: .78;
+        transform: none !important;
+      }
+      html body main .tl-links {
+        gap: .45rem .9rem;
+        border-top: 1px dashed var(--nb-border);
+        padding-top: .75rem;
+      }
+      html body main .bar {
+        height: 6px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--nb-surface-alt);
+      }
+      html body main .bar-fill { background: var(--nb-accent-text); }
+      html body main .ring-wrap { width: auto; height: auto; }
+      html body main .ring-wrap svg { display: none; }
+      html body main .ring-label {
+        position: static;
+        display: block;
+        font-family: inherit !important;
+        font-size: 2rem;
+        font-weight: 600;
+        letter-spacing: -.03em;
+        line-height: 1;
+      }
+      html body main .chip {
+        width: 28px;
+        height: 28px;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        color: var(--nb-muted) !important;
+        font-family: "Geist Mono", ui-monospace, monospace !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+      }
+      html body main .chip:hover { background: var(--nb-surface-alt) !important; box-shadow: none !important; transform: none !important; }
+      html body main .chip.is-done { background: transparent !important; color: var(--nb-ink) !important; }
+      html body main .chip.is-today {
+        outline: none !important;
+        box-shadow: inset 0 -2px 0 var(--nb-accent-text) !important;
+        color: var(--nb-ink) !important;
+      }
+      html body main .chip.is-today::after { display: none; }
+      html body main .tl-phase { font-size: 12.5px; color: var(--nb-muted); }
+      html body main .tl-phase-pill {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        color: var(--nb-muted) !important;
+        font-size: 12.5px !important;
+      }
+      html body main .tl-node {
+        background: transparent;
+        border: 1px solid var(--nb-border);
+        box-shadow: none;
+      }
+      html body main .tl-item.is-complete .tl-node {
+        background: var(--nb-accent-text);
+        border-color: var(--nb-accent-text);
+        color: var(--nb-bg);
+      }
+      html body main .tl-item.is-today .tl-node {
+        background: transparent;
+        color: var(--nb-ink);
+        box-shadow: inset 0 0 0 1px var(--nb-accent-text);
+      }
+      html body main .tl-card {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: .35rem 0 .35rem .85rem !important;
+        overflow: visible;
+      }
+      html body main .tl-card::before { width: 2px; background: var(--nb-border); }
+      html body main .tl-card:hover { transform: none; box-shadow: none; }
+      html body main .tl-card h3 { font-size: 1rem; }
+      html body main .task { padding: .35rem 0; border-radius: 0; }
+      html body main .task:hover { background: transparent; }
+      html body main .task .box { background: transparent; border-color: var(--nb-border); border-radius: 4px; }
+      html body main .task input:checked + .box {
+        background: var(--nb-accent-text);
+        border-color: var(--nb-accent-text);
+      }
+      html body main .task input:checked + .box svg { stroke: var(--nb-bg); }
+      html body main .gate-grid { grid-template-columns: 1fr !important; gap: 0 !important; }
+      html body main .gate-card {
+        background: transparent !important;
+        border: 0 !important;
+        border-top: 1px solid var(--nb-border) !important;
+        border-radius: 0 !important;
+        padding: 1rem 0 !important;
+      }
+      html body main .gate-card.is-passed {
+        background: transparent !important;
+        color: inherit !important;
+        border-color: var(--nb-border) !important;
+      }
+      html body main .gate-title { font-size: 1rem; font-weight: 600; }
+      html body main .gate-status,
+      html body main .gate-card.is-passed .gate-status {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        color: var(--nb-muted) !important;
+        font-family: "Geist Mono", ui-monospace, monospace !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+      }
+      html body main .gate-card.is-passed .gate-status { color: var(--nb-accent-text) !important; }
+      html body main .gate-score { font-size: 12.5px; }
+      html body main .gate-score input {
+        background: transparent !important;
+        border: 1px solid var(--nb-border) !important;
+        border-radius: 4px !important;
+        color: var(--nb-ink) !important;
+      }
+      html body main .gate-schedule { gap: .35rem 1rem; }
+      html body main .gate-day {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        color: var(--nb-muted);
+        font-size: 12.5px;
+      }
+      html body main .panel-toggle-label { font-family: "Geist Mono", ui-monospace, monospace !important; font-size: 12px; color: var(--nb-muted); }
+      html body .app-nav {
+        background: transparent !important;
+        border: 0 !important;
+        border-top: 1px solid var(--nb-border) !important;
+        border-bottom: 1px solid var(--nb-border) !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      html body .app-nav__item {
+        background: transparent !important;
+        border: 0 !important;
+        color: var(--nb-muted) !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        padding: 12px 16px !important;
+      }
+      html body .app-nav__item.is-active {
+        background: transparent !important;
+        border-color: transparent !important;
+        color: var(--nb-ink) !important;
+        box-shadow: inset 0 -2px 0 var(--nb-accent-text) !important;
+      }
+      html body .app-nav__item svg { width: 16px; height: 16px; }
+      html body .nb-btn,
+      html body .panel-hide-btn,
+      html body .panel-toggle-btn,
+      html body .collapse-toggle,
+      html body .tl-toggle { box-shadow: none !important; }
+      html body .locked .task .txt { opacity: 1; }
     }
   </style>
 <script src="data/site-runtime.js"></script>
