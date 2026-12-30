@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+    <script src="data/site-theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Ringkasan Detail Bab 1–12 — JFT Basic</title>
+  <meta name="description" content="Ringkasan detail pola inti Bab 1–12: contoh, arti, jebakan, dan tautan ke pembahasan lengkap tiap bab." />
+  <script>
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'dark' || (!urlTheme && localStorage.getItem('theme') === 'dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="data/tailwind-cdn.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Geist"', '"Noto Sans JP"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"Geist Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="data/pembahasan.css" />
+  <link rel="stylesheet" href="data/site-serif.css" id="nihongoSiteSerif" />
+<script src="data/site-runtime.js"></script>
+  <script src="data/content-guard.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="border-b-2 px-4 sm:px-6 lg:px-10 py-3" style="background-color: var(--nb-surface); border-color: var(--nb-border);">
+    <div class="max-w-[1100px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="progress.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Kembali ke Timeline">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="index.html" class="nb-btn w-9 h-9 flex items-center justify-center shrink-0" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Beranda (Home)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.5 9.5V20a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></svg>
+        </a>
+        <div class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center font-jp font-black text-base shrink-0" style="background-color: var(--nb-lilac); border-color: var(--nb-border); box-shadow: 2px 2px 0 var(--nb-shadow); color: var(--nb-lilac-ink);">
+          文
+        </div>
+        <span class="text-base sm:text-lg font-extrabold tracking-tight">Bab 1–12</span>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="themeToggle" onclick="toggleSiteTheme()" class="nb-btn w-9 h-9 flex items-center justify-center" style="background-color: var(--nb-surface); color: var(--nb-ink);" title="Ganti Mode Gelap / Terang">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <div data-nav-root="ringkasan-bab-1-12" class="flex items-center gap-1.5 sm:gap-2 flex-wrap"></div>
+      </nav>
+    </div>
+  </header>
+  <script src="data/nav-menu.js"></script>
+
+  <main class="flex-1 w-full max-w-[1100px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7 space-y-4">
+
+    <section id="atas" class="nb-card p-4 sm:p-5 space-y-3" data-note="atas">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 1–12</span>
+        <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Ringkasan pola</span>
+        <span class="badge" style="background-color: var(--nb-blue-soft); color: var(--nb-blue-ink);">Mudah dipahami</span>
+      </div>
+      <h1>Ringkasan Detail Bab 1–12</h1>
+      <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--nb-muted);">Rangkuman pola inti Bab 1–12 dalam satu halaman. Setiap bab berisi tabel pola + contoh + arti, dua jebakan yang sering muncul, dan tautan ke pembahasan lengkap serta flashcard kotoba.</p>
+      <div class="toc-grid no-print" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));">
+        <a class="toc-item" href="#bab1"><span class="toc-num">1</span>Bab 1</a><a class="toc-item" href="#bab2"><span class="toc-num">2</span>Bab 2</a><a class="toc-item" href="#bab3"><span class="toc-num">3</span>Bab 3</a><a class="toc-item" href="#bab4"><span class="toc-num">4</span>Bab 4</a><a class="toc-item" href="#bab5"><span class="toc-num">5</span>Bab 5</a><a class="toc-item" href="#bab6"><span class="toc-num">6</span>Bab 6</a><a class="toc-item" href="#bab7"><span class="toc-num">7</span>Bab 7</a><a class="toc-item" href="#bab8"><span class="toc-num">8</span>Bab 8</a><a class="toc-item" href="#bab9"><span class="toc-num">9</span>Bab 9</a><a class="toc-item" href="#bab10"><span class="toc-num">10</span>Bab 10</a><a class="toc-item" href="#bab11"><span class="toc-num">11</span>Bab 11</a><a class="toc-item" href="#bab12"><span class="toc-num">12</span>Bab 12</a>
+      </div>
+      <div class="flex flex-wrap gap-1.5 no-print">
+        <a href="catatan-penting.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Catatan penting semua bab</a>
+        <a href="progress.html" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Kembali ke progres</a>
+        <button type="button" onclick="window.print()" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak ringkasan</button>
+      </div>
+    </section>
+
+    <section id="bab1" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-1">
+      <details open>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 1</span>
+            <strong class="text-sm sm:text-base">Perkenalan &amp; Negara</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">9 pola · 34 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">（人）は～です</span></td><td><span class="jp">わたしはダダンです。</span></td><td>Saya Dadan.</td></tr>
+              <tr><td>2</td><td><span class="jp">（人）は～では（じゃ）ありません</span></td><td><span class="jp">わたしはタイ人じゃありません。</span></td><td>Saya bukan orang Thailand.</td></tr>
+              <tr><td>3</td><td><span class="jp">（人）はだれ（どなた）ですか</span></td><td><span class="jp">あの人はだれですか。</span></td><td>Orang itu siapa?</td></tr>
+              <tr><td>4</td><td><span class="jp">（人）は～ですか</span></td><td><span class="jp">あなたは実習生ですか。→ はい、わたしは実習生です。</span></td><td>Apakah Anda peserta magang? → Ya, saya peserta magang.</td></tr>
+              <tr><td>5</td><td><span class="jp">（人）も～です</span></td><td><span class="jp">わたしはインドネシア人です。アグスさんもインドネシア人です。</span></td><td>Saya orang Indonesia. Agus juga orang Indonesia.</td></tr>
+              <tr><td>6</td><td><span class="jp">（人）は～の～です</span></td><td><span class="jp">わたしはアイムジャパンの実習生です。</span></td><td>Saya peserta magang AIM Japan.</td></tr>
+              <tr><td>7</td><td><span class="jp">（人）は何さい（おいくつ）ですか</span></td><td><span class="jp">アグスさんは何さいですか。</span></td><td>Agus berapa umurnya?</td></tr>
+              <tr><td>8</td><td><span class="jp">（人）は～さいです</span></td><td><span class="jp">わたしは２３さいです。</span></td><td>Saya 23 tahun.</td></tr>
+              <tr><td>9</td><td><span class="jp">お国はどちらですか</span></td><td><span class="jp">お国はどちらですか。→ インドネシアです。</span></td><td>Dari negara mana? → Indonesia.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li><b>は</b> sebagai partikel selalu dibaca <b>wa</b>. <b>こんにちは</b> juga “wa”.</li><li><b>じゃありません</b> dan <b>ではありません</b> sama-sama benar; jangan campur menjadi <b>じゃでは</b>.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-1.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 1 &rarr;</a>
+            <a href="imjapan.html?bab=bab_1" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="bab2" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-2">
+      <details>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 2</span>
+            <strong class="text-sm sm:text-base">Benda &amp; Alat Kerja</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">8 pola · 41 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">これ・それ・あれは～です</span></td><td><span class="jp">これは本です。</span></td><td>Ini buku.</td></tr>
+              <tr><td>2</td><td><span class="jp">これは～ですか</span></td><td><span class="jp">これはボールペンですか。→ はい、そうです。</span></td><td>Apakah ini pulpen? → Ya, benar.</td></tr>
+              <tr><td>3</td><td><span class="jp">～は何ですか</span></td><td><span class="jp">これは何ですか。→ それはコンピュータです。</span></td><td>Ini apa? → Itu komputer.</td></tr>
+              <tr><td>4</td><td><span class="jp">～は（人）の～です</span></td><td><span class="jp">これはわたしの本です。</span></td><td>Ini buku saya.</td></tr>
+              <tr><td>5</td><td><span class="jp">～は（人）の～ですか</span></td><td><span class="jp">これはあなたのえんぴつですか。→ はい、わたしのえんぴつです。</span></td><td>Ini pensil Anda? → Ya, pensil saya.</td></tr>
+              <tr><td>6</td><td><span class="jp">これはだれの～ですか</span></td><td><span class="jp">これはだれのノートですか。→ すずきさんのノートです。</span></td><td>Ini catatan siapa? → Catatan Suzuki.</td></tr>
+              <tr><td>7</td><td><span class="jp">この・その・あの～は～です</span></td><td><span class="jp">このかぎはわたしのです。</span></td><td>Kunci ini milik saya.</td></tr>
+              <tr><td>8</td><td><span class="jp">～ですか、～ですか</span></td><td><span class="jp">これは本ですか、雑誌ですか。→ 雑誌です。</span></td><td>Ini buku atau majalah? → Majalah.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li><b>これ</b> tidak boleh diikuti kata benda: <b>これ本</b> salah; pakai <b>この本</b>.</li><li><b>そうです</b> menjawab “ya, benar”, <b>ちがいます</b> menjawab “bukan”.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-2.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 2 &rarr;</a>
+            <a href="imjapan.html?bab=bab_2" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="bab3" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-3">
+      <details>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 3</span>
+            <strong class="text-sm sm:text-base">Tempat &amp; Lokasi</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">6 pola · 23 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">ここ・そこ・あそこは～です</span></td><td><span class="jp">ここは食堂です。</span></td><td>Di sini kantin.</td></tr>
+              <tr><td>2</td><td><span class="jp">～はここ・そこ・あそこです</span></td><td><span class="jp">トイレはここです。</span></td><td>Toilet di sini.</td></tr>
+              <tr><td>3</td><td><span class="jp">～はどこですか</span></td><td><span class="jp">じむしょはどこですか。→ そこです。</span></td><td>Kantor di mana? → Di situ.</td></tr>
+              <tr><td>4</td><td><span class="jp">～はいくらですか</span></td><td><span class="jp">これはいくらですか。→ ６５０円です。</span></td><td>Ini berapa? → 650 yen.</td></tr>
+              <tr><td>5</td><td><span class="jp">こちら・そちら・あちら・どちら</span></td><td><span class="jp">こちらはお手あらいです。</span></td><td>Di sini toilet. (sopan)</td></tr>
+              <tr><td>6</td><td><span class="jp">どこの・何の～ですか</span></td><td><span class="jp">これはどこのカメラですか。→ 日本のカメラです。</span></td><td>Kamera ini buatan mana? → Buatan Jepang.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li><b>ここ</b> (tempat) vs <b>これ</b> (benda): <b>ここは本です</b> salah.</li><li><b>いくら</b> untuk harga, <b>どこ</b> untuk tempat, <b>どれ</b> untuk pilihan benda.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-3.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 3 &rarr;</a>
+            <a href="imjapan.html?bab=bab_3" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="bab4" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-4">
+      <details>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 4</span>
+            <strong class="text-sm sm:text-base">Waktu, Hari &amp; Aktivitas</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">7 pola · 44 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">～時です／何時ですか</span></td><td><span class="jp">今、何時ですか。→ ７時です。</span></td><td>Sekarang jam berapa? → Jam 7.</td></tr>
+              <tr><td>2</td><td><span class="jp">～ます／～ません</span></td><td><span class="jp">ダダンさんは毎日はたらきますか。→ はい、はたらきます。</span></td><td>Dadan bekerja setiap hari? → Ya.</td></tr>
+              <tr><td>3</td><td><span class="jp">～ました／～ませんでした</span></td><td><span class="jp">アリさんはきのうべんきょうしましたか。→ はい、べんきょうしました。</span></td><td>Ari belajar kemarin? → Ya.</td></tr>
+              <tr><td>4</td><td><span class="jp">〔時間〕に～ます</span></td><td><span class="jp">アグスさんは毎朝何時におきますか。→ ４時におきます。</span></td><td>Agus bangun jam berapa? → Jam 4.</td></tr>
+              <tr><td>5</td><td><span class="jp">〔曜日〕に～ます</span></td><td><span class="jp">わたしは日曜日に休みます。</span></td><td>Saya libur hari Minggu.</td></tr>
+              <tr><td>6</td><td><span class="jp">～から～まで～ます</span></td><td><span class="jp">アグスさんは１２時から１時まで休みます。</span></td><td>Agus istirahat dari jam 12 sampai 1.</td></tr>
+              <tr><td>7</td><td><span class="jp">～は～から／までですか</span></td><td><span class="jp">じゅぎょうは何時からですか。→ ９時からです。</span></td><td>Pelajaran mulai jam berapa? → Jam 9.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li><b>に</b> tidak dipakai dengan <b>きょう・あした・きのう・まいにち・まいあさ</b>.</li><li>Jam 4 = <b>よじ</b>, bukan <b>しじ</b>. Jam 7 = <b>しちじ</b>, bukan <b>ななじ</b>.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-4.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 4 &rarr;</a>
+            <a href="imjapan.html?bab=bab_4" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="bab5" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-5">
+      <details>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 5</span>
+            <strong class="text-sm sm:text-base">Perpindahan &amp; Transportasi</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">5 pola · 38 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">～へ（に）行きます・来ます・かえります</span></td><td><span class="jp">わたしは来月日本へ行きます。</span></td><td>Bulan depan saya pergi ke Jepang.</td></tr>
+              <tr><td>2</td><td><span class="jp">どこへ行きますか</span></td><td><span class="jp">日曜日にどこへ行きますか。→ 友だちのうちへ行きます。</span></td><td>Minggu pergi ke mana? → Ke rumah teman.</td></tr>
+              <tr><td>3</td><td><span class="jp">～で行きます</span></td><td><span class="jp">アグスさんは何で会社へ行きますか。→ じてん車で行きます。</span></td><td>Agus ke kantor naik apa? → Naik sepeda.</td></tr>
+              <tr><td>4</td><td><span class="jp">～と行きます</span></td><td><span class="jp">だれとジャカルタへ行きますか。→ 友だちといきます。</span></td><td>Dengan siapa ke Jakarta? → Dengan teman.</td></tr>
+              <tr><td>5</td><td><span class="jp">いつ～ますか</span></td><td><span class="jp">いつバリへ行きますか。→ ５月に行きます。</span></td><td>Kapan ke Bali? → Bulan Mei.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li><b>へ</b> dibaca <b>e</b>, bukan “he”.</li><li>Jalan kaki = <b>あるいて</b>, bukan <b>あるいてで</b>.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-5.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 5 &rarr;</a>
+            <a href="imjapan.html?bab=bab_5" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="bab6" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-6">
+      <details>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 6</span>
+            <strong class="text-sm sm:text-base">Makanan &amp; Kegiatan</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">4 pola · 42 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">～を～ます</span></td><td><span class="jp">わたしは毎朝パンを食べます。</span></td><td>Saya setiap pagi makan roti.</td></tr>
+              <tr><td>2</td><td><span class="jp">～で～ます</span></td><td><span class="jp">アグスさんはへやでべんきょうします。</span></td><td>Agus belajar di kamar.</td></tr>
+              <tr><td>3</td><td><span class="jp">～ませんか → ～ましょう</span></td><td><span class="jp">明日いっしょにデパートへ行きませんか。→ はい、行きましょう。</span></td><td>Besok pergi ke departemen store bersama? → Ayo.</td></tr>
+              <tr><td>4</td><td><span class="jp">何も～ません</span></td><td><span class="jp">明日何をしますか。→ 何もしません。</span></td><td>Besok melakukan apa? → Tidak melakukan apa pun.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li><b>を</b> untuk objek, <b>で</b> untuk tempat aktivitas: <b>パンで食べます</b> salah bila maksudnya “makan roti”.</li><li><b>何も</b> harus disertai negatif; <b>何も食べます</b> salah.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-6.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 6 &rarr;</a>
+            <a href="imjapan.html?bab=bab_6" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="bab7" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-7">
+      <details>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 7</span>
+            <strong class="text-sm sm:text-base">Memberi, Menerima &amp; Alat</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">5 pola · 59 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">～で～ます</span></td><td><span class="jp">日本人は何でごはんを食べますか。→ はしで食べます。</span></td><td>Orang Jepang makan pakai apa? → Pakai sumpit.</td></tr>
+              <tr><td>2</td><td><span class="jp">～に～をあげます／～に（から）～をもらいます</span></td><td><span class="jp">アグスさんはすずきさんにプレゼントをあげました。</span></td><td>Agus memberi hadiah kepada Suzuki.</td></tr>
+              <tr><td>3</td><td><span class="jp">～は（わたしに）～をくれます</span></td><td><span class="jp">すずきさんは（わたしに）くつをくれます。</span></td><td>Suzuki memberi saya sepatu.</td></tr>
+              <tr><td>4</td><td><span class="jp">～に～ます</span></td><td><span class="jp">アグスさんは毎晩、かぞくに電話をかけます。</span></td><td>Agus setiap malam menelepon keluarga.</td></tr>
+              <tr><td>5</td><td><span class="jp">もう～ました</span></td><td><span class="jp">もうしゅくだいをしましたか。→ はい、もうしました。</span></td><td>Sudah mengerjakan PR? → Ya, sudah.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li><b>あげます</b> tidak dipakai bila penerimanya saya; pakai <b>くれます</b>.</li><li><b>もらいます</b> boleh <b>に</b> atau <b>から</b>; <b>あげます</b> hanya <b>に</b>.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-7.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 7 &rarr;</a>
+            <a href="imjapan.html?bab=bab_7" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="bab8" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-8">
+      <details>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 8</span>
+            <strong class="text-sm sm:text-base">Kata Sifat &amp; Keadaan</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">9 pola · 56 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">～は（なけいようし）です</span></td><td><span class="jp">山さんは有名です。</span></td><td>Gunung itu terkenal.</td></tr>
+              <tr><td>2</td><td><span class="jp">～は（なけいようし）では（じゃ）ありません</span></td><td><span class="jp">ジャカルタはしずかではありません。</span></td><td>Jakarta tidak tenang.</td></tr>
+              <tr><td>3</td><td><span class="jp">～は（いけいようし）です</span></td><td><span class="jp">バリはあついです。</span></td><td>Bali panas.</td></tr>
+              <tr><td>4</td><td><span class="jp">～は（いけいようし）くないです</span></td><td><span class="jp">この雑誌は新しくないです。</span></td><td>Majalah ini tidak baru.</td></tr>
+              <tr><td>5</td><td><span class="jp">とても／あまり</span></td><td><span class="jp">ウテンさんはとてもしんせつです。</span></td><td>Uten sangat ramah.</td></tr>
+              <tr><td>6</td><td><span class="jp">～はどうですか</span></td><td><span class="jp">実習はどうですか。→ たいへんです。</span></td><td>Bagaimana magangnya? → Berat.</td></tr>
+              <tr><td>7</td><td><span class="jp">（なけいようし）な＋（めいし）／（いけいようし）＋（めいし）</span></td><td><span class="jp">ワティさんはしんせつな人です。</span></td><td>Wati orang yang ramah.</td></tr>
+              <tr><td>8</td><td><span class="jp">～はどんな～ですか</span></td><td><span class="jp">ダダンさんのこい人はどんな人ですか。→ きれいな人です。</span></td><td>Kekasih Dadan orang seperti apa? → Orang cantik.</td></tr>
+              <tr><td>9</td><td><span class="jp">～はどれですか</span></td><td><span class="jp">ウテンさんのくつはどれですか。→ その黒いくつです。</span></td><td>Sepatu Uten yang mana? → Sepatu hitam itu.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li><b>きれい</b> dan <b>ゆうめい</b> adalah な-keiyoushi meski berakhiran い.</li><li>Negatif い-keiyoushi: <b>高い → 高くない</b>, bukan <b>高いくない</b>.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-8.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 8 &rarr;</a>
+            <a href="imjapan.html?bab=bab_8" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="bab9" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-9">
+      <details>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 9</span>
+            <strong class="text-sm sm:text-base">Kesukaan, Kemampuan &amp; Kesehatan</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">6 pola · 42 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">（人）は～がすき／きらいです</span></td><td><span class="jp">わたしはからいりょうりがすきです。</span></td><td>Saya suka makanan pedas.</td></tr>
+              <tr><td>2</td><td><span class="jp">（人）は～が上手／下手です</span></td><td><span class="jp">アグスさんはテニスが上手です。</span></td><td>Agus mahir tenis.</td></tr>
+              <tr><td>3</td><td><span class="jp">（人）は～があります</span></td><td><span class="jp">父はオートバイがあります。</span></td><td>Ayah punya motor.</td></tr>
+              <tr><td>4</td><td><span class="jp">（人）は～が分かります</span></td><td><span class="jp">わたしはアラビア語が分かります。</span></td><td>Saya paham bahasa Arab.</td></tr>
+              <tr><td>5</td><td><span class="jp">どうして～か → ～から、～</span></td><td><span class="jp">きのうどうして会社を休みましたか。→ ねつがありましたから。</span></td><td>Kenapa kemarin tidak masuk kerja? → Karena demam.</td></tr>
+              <tr><td>6</td><td><span class="jp">よく・だいたい・たくさん・少し・あまり・ぜんぜん</span></td><td><span class="jp">日本語がよく分かります。</span></td><td>Paham bahasa Jepang dengan baik.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li><b>すき／きらい／上手／下手／分かります</b> memakai <b>が</b>, bukan <b>を</b>.</li><li><b>あります</b> untuk benda; <b>います</b> untuk orang/hewan.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-9.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 9 &rarr;</a>
+            <a href="imjapan.html?bab=bab_9" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="bab10" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-10">
+      <details>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 10</span>
+            <strong class="text-sm sm:text-base">Posisi, Benda &amp; Bengkel</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">7 pola · 36 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">～がいます</span></td><td><span class="jp">先生と実習生がいます。</span></td><td>Ada guru dan peserta magang.</td></tr>
+              <tr><td>2</td><td><span class="jp">～があります</span></td><td><span class="jp">パソコンがあります。</span></td><td>Ada komputer.</td></tr>
+              <tr><td>3</td><td><span class="jp">〔ばしょ〕に～がいます／あります</span></td><td><span class="jp">きょうしつに先生と実習生がいます。</span></td><td>Di kelas ada guru dan peserta magang.</td></tr>
+              <tr><td>4</td><td><span class="jp">だれもいません／何もありません</span></td><td><span class="jp">じゅぎょうがありますから、りょうにだれもいません。</span></td><td>Karena ada pelajaran, di asrama tidak ada siapa pun.</td></tr>
+              <tr><td>5</td><td><span class="jp">～の～（うえ・した・なか…）</span></td><td><span class="jp">本はつくえの上にあります。</span></td><td>Buku ada di atas meja.</td></tr>
+              <tr><td>6</td><td><span class="jp">～は〔ばしょ〕にいます／あります</span></td><td><span class="jp">アグスさんのねこはうちの中にいます。</span></td><td>Kucing Agus ada di dalam rumah.</td></tr>
+              <tr><td>7</td><td><span class="jp">～や～や～（など）</span></td><td><span class="jp">日本にインドネシアやベトナムの実習生がいます。</span></td><td>Di Jepang ada peserta magang dari Indonesia, Vietnam, dan lain-lain.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li><b>います</b> untuk makhluk hidup; <b>あります</b> untuk benda mati.</li><li><b>に</b> menandai lokasi keberadaan; <b>で</b> menandai tempat aktivitas.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-10.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 10 &rarr;</a>
+            <a href="imjapan.html?bab=bab_10" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="bab11" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-11">
+      <details>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 11</span>
+            <strong class="text-sm sm:text-base">Jumlah, Keluarga &amp; Pelatihan</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">5 pola · 28 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">ひとつ・ふたつ…とお／～だい・～まい・～はい</span></td><td><span class="jp">このみかんはひとつ50円です。</span></td><td>Jeruk ini 50 yen satu buah.</td></tr>
+              <tr><td>2</td><td><span class="jp">～日・～週間・～か月・～年</span></td><td><span class="jp">一年は十二か月です。</span></td><td>Satu tahun 12 bulan.</td></tr>
+              <tr><td>3</td><td><span class="jp">〔期間〕に～かい</span></td><td><span class="jp">一週間に二かい恋人にあいます。</span></td><td>Seminggu dua kali bertemu kekasih.</td></tr>
+              <tr><td>4</td><td><span class="jp">～だけ</span></td><td><span class="jp">休みは日曜日だけです。</span></td><td>Liburnya hanya hari Minggu.</td></tr>
+              <tr><td>5</td><td><span class="jp">～から～まで～かかります</span></td><td><span class="jp">りょうから会社まであるいて５分かかります。</span></td><td>Dari asrama ke kantor jalan kaki 5 menit.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li>Bunyi satuan berubah: <b>いっぱい</b> bukan <b>いちはい</b>; <b>ろっぽん</b> bukan <b>ろくほん</b>; <b>はっぴき</b> bukan <b>はちひき</b>.</li><li>Orang: 1 = <b>ひとり</b>, 2 = <b>ふたり</b>, 4 = <b>よにん</b>.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-11.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 11 &rarr;</a>
+            <a href="imjapan.html?bab=bab_11" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="bab12" class="nb-card p-3 sm:p-4" data-note="ringkasan-bab-12">
+      <details>
+        <summary class="cursor-pointer select-none">
+          <span class="inline-flex flex-wrap items-center gap-2">
+            <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 12</span>
+            <strong class="text-sm sm:text-base">Musim, Cuaca &amp; Perbandingan</strong>
+            <span class="text-xs font-mono font-bold" style="color: var(--nb-muted);">5 pola · 22 kata</span>
+          </span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <table class="rules">
+            <thead><tr><th>#</th><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="jp">名詞／な形容詞 でした／じゃありませんでした</span></td><td><span class="jp">きのうは雨でした。</span></td><td>Kemarin hujan.</td></tr>
+              <tr><td>2</td><td><span class="jp">い形容詞 かったです／くなかったです</span></td><td><span class="jp">今日は天気がよかったです。</span></td><td>Hari ini cuacanya bagus.</td></tr>
+              <tr><td>3</td><td><span class="jp">AはBより～です</span></td><td><span class="jp">インドネシアはタイより大きいです。</span></td><td>Indonesia lebih besar daripada Thailand.</td></tr>
+              <tr><td>4</td><td><span class="jp">AとBとどちらが～ですか → ～のほうが～です</span></td><td><span class="jp">バスと電車とどちらがべんりですか。</span></td><td>Mana yang lebih praktis, bus atau kereta?</td></tr>
+              <tr><td>5</td><td><span class="jp">～の中で～がいちばん～です／どちらも～です</span></td><td><span class="jp">くだものの中でメロンがいちばんすきです。</span></td><td>Di antara buah, melon paling saya suka.</td></tr>
+            </tbody>
+          </table>
+          <div class="text-xs sm:text-sm leading-relaxed"><b>Jebakan:</b><ul class="pattern-notes mt-1"><li><b>い形容詞</b> tidak memakai <b>でした</b>: <b>たかいでした</b> salah; benar <b>たかかったです</b>.</li><li>Negatif lampau い: <b>たかくじゃありませんでした</b> salah; benar <b>たかくなかったです</b>.</li></ul></div>
+          <div class="flex flex-wrap gap-1.5 no-print pt-1">
+            <a href="catatan-bab-12.html" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-blue); color: #FFFFFF;">Pembahasan lengkap Bab 12 &rarr;</a>
+            <a href="imjapan.html?bab=bab_12" class="nb-btn px-2.5 py-1 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">Flashcard kotoba</a>
+          </div>
+        </div>
+      </details>
+    </section>
+
+  </main>
+  <script src="data/pembahasan-notes.js" defer></script>
+  <script src="data/live-edit.js" defer></script>
+  <script src="data/page-track.js" defer></script>
+</body>
+</html>
