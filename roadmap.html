@@ -845,6 +845,48 @@
       .gate-grid { grid-template-columns: 1fr; }
     }
 
+    /* ===== PANEL VISIBILITY ===== */
+    .panel-toggle-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .45rem;
+      padding: .6rem .75rem;
+    }
+    .panel-toggle-label {
+      font: 700 .68rem/1.4 'Geist Mono', monospace;
+      color: var(--nb-muted);
+    }
+    .panel-toggle-btn {
+      padding: 3px 10px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 999px;
+      background: var(--nb-mint);
+      color: var(--nb-mint-ink);
+      font: 700 .68rem/1.4 'Geist Mono', monospace;
+      cursor: pointer;
+      transition: background-color .12s ease, color .12s ease, transform .1s ease;
+    }
+    .panel-toggle-btn:hover { transform: translate(-1px, -1px); }
+    .panel-toggle-btn.is-panel-hidden {
+      background: var(--nb-surface-alt);
+      color: var(--nb-muted);
+      text-decoration: line-through;
+    }
+    .panel-toggle-btn:focus-visible,
+    .panel-hide-btn:focus-visible { outline: 2px solid var(--nb-blue); outline-offset: 2px; }
+    .panel-hide-btn {
+      padding: 3px 9px;
+      border: 1.5px solid var(--nb-border);
+      border-radius: 7px;
+      background: var(--nb-surface-alt);
+      color: var(--nb-ink);
+      font: 700 .66rem/1.4 'Geist Mono', monospace;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .panel-hide-btn:hover { background: var(--nb-yellow); color: var(--nb-yellow-ink); }
+
     /* ===== ACCESS / AUTH ===== */
     .access-bar { padding: 1rem 1.15rem; }
     .access-main {
@@ -1039,8 +1081,13 @@
       </div>
     </section>
 
+    <section id="panelToggleBar" class="nb-card-sm panel-toggle-bar" aria-label="Atur tampilan panel roadmap">
+      <span class="panel-toggle-label">Panel:</span>
+      <div id="panelToggleButtons" class="flex flex-wrap gap-1.5"></div>
+    </section>
+
     <!-- HERO / PROGRESS -->
-    <section class="nb-card hero">
+    <section id="heroSection" class="nb-card hero">
       <div class="hero-orb a"></div>
       <div class="hero-orb b"></div>
 
@@ -1053,6 +1100,7 @@
               Mulai
               <input type="date" id="startDate" aria-label="Tanggal mulai belajar">
             </label>
+            <button type="button" class="panel-hide-btn" data-hide-panel="heroSection" aria-label="Sembunyikan Ringkasan">Sembunyikan</button>
           </div>
         </div>
 
@@ -1099,13 +1147,16 @@
     </section>
 
     <!-- MODUL + TUGAS -->
-    <section class="grid grid-cols-1 gap-4">
+    <section id="prSection" class="grid grid-cols-1 gap-4">
 
       <!-- TUGAS AKTIF -->
       <article class="nb-card space-y-3">
         <div class="flex items-center justify-between gap-2">
           <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Tugas Aktif</span>
-          <span id="prCount" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 / 6</span>
+          <div class="flex items-center gap-1.5">
+            <span id="prCount" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 / 6</span>
+            <button type="button" class="panel-hide-btn" data-hide-panel="prSection" aria-label="Sembunyikan PR">Sembunyikan</button>
+          </div>
         </div>
         <div class="space-y-1">
           <h2>PR Saat Ini — Menuju Bab 13</h2>
@@ -1138,7 +1189,10 @@
           <h2>Lulus 5 Gerbang Sebelum Bab 13</h2>
           <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Kerjakan tanpa lihat catatan. Satu gerbang dinyatakan lulus jika semua tugasnya dicentang dan skornya mencapai target. Bab 13 baru dibuka setelah 5/5 lulus.</p>
         </div>
-        <span id="gateCount" class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">0 / 5 lulus</span>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="gateCount" class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">0 / 5 lulus</span>
+          <button type="button" class="panel-hide-btn" data-hide-panel="gerbangBab13" aria-label="Sembunyikan Gerbang Bab 13">Sembunyikan</button>
+        </div>
       </div>
 
       <div class="bar"><div class="bar-fill" id="gateBarFill"></div></div>
@@ -1164,13 +1218,16 @@
     </section>
 
     <!-- TIMELINE -->
-    <section class="space-y-4">
+    <section id="timelineSection" class="space-y-4">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2>Timeline 9 Hari</h2>
           <p id="timelineHint" class="text-xs mt-0.5" style="color: var(--nb-muted);">Mode lihat saja — login Google untuk mencentang dan menyimpan progres.</p>
         </div>
-        <span class="badge" style="background-color: var(--nb-surface-alt);">5 hari kana &middot; 2 hari hafalan &middot; 2 hari angka</span>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="badge" style="background-color: var(--nb-surface-alt);">5 hari kana &middot; 2 hari hafalan &middot; 2 hari angka</span>
+          <button type="button" class="panel-hide-btn" data-hide-panel="timelineSection" aria-label="Sembunyikan Timeline">Sembunyikan</button>
+        </div>
       </div>
 
       <div class="tl-wrap" id="tlWrap">
@@ -2246,6 +2303,19 @@
     }, true);
 
     document.addEventListener('click', (e) => {
+      const hideBtn = e.target.closest('[data-hide-panel]');
+      if (hideBtn) {
+        setPanelHidden(hideBtn.dataset.hidePanel, true);
+        return;
+      }
+      const toggleBtn = e.target.closest('[data-panel-toggle]');
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.panelToggle;
+        setPanelHidden(id, !hiddenPanels.has(id));
+      }
+    });
+
+    document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-toggle-target]');
       if (!btn) return;
       const target = document.getElementById(btn.dataset.toggleTarget);
@@ -2354,6 +2424,69 @@
       syncLockUI();
     }
 
+    const ROADMAP_PANELS = [
+      { id: 'heroSection', label: 'Ringkasan' },
+      { id: 'prSection', label: 'PR' },
+      { id: 'gerbangBab13', label: 'Gerbang' },
+      { id: 'timelineSection', label: 'Timeline' }
+    ];
+    const HIDDEN_PANELS_KEY = 'jpl1_roadmap_hidden_v1';
+    let hiddenPanels = loadHiddenPanels();
+
+    function loadHiddenPanels() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(HIDDEN_PANELS_KEY) || '[]');
+        return new Set(ROADMAP_PANELS.filter(p => Array.isArray(raw) && raw.includes(p.id)).map(p => p.id));
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveHiddenPanels() {
+      try { localStorage.setItem(HIDDEN_PANELS_KEY, JSON.stringify(Array.from(hiddenPanels))); } catch (e) {}
+    }
+
+    function renderPanelToggles() {
+      const wrap = document.getElementById('panelToggleButtons');
+      if (!wrap) return;
+      wrap.innerHTML = ROADMAP_PANELS.map(p =>
+        `<button type="button" class="panel-toggle-btn" data-panel-toggle="${p.id}">${escapeHtml(p.label)}</button>`
+      ).join('');
+    }
+
+    function applyPanelVisibility() {
+      ROADMAP_PANELS.forEach(panel => {
+        const el = document.getElementById(panel.id);
+        if (!el) return;
+        const hidden = hiddenPanels.has(panel.id);
+        el.hidden = hidden;
+        el.style.display = hidden ? 'none' : '';
+      });
+      document.querySelectorAll('[data-panel-toggle]').forEach(btn => {
+        const id = btn.dataset.panelToggle;
+        const hidden = hiddenPanels.has(id);
+        const panel = ROADMAP_PANELS.find(p => p.id === id);
+        btn.classList.toggle('is-panel-hidden', hidden);
+        btn.setAttribute('aria-pressed', String(!hidden));
+        if (panel) {
+          btn.title = hidden ? `Tampilkan ${panel.label}` : `Sembunyikan ${panel.label}`;
+          btn.setAttribute('aria-label', btn.title);
+        }
+      });
+    }
+
+    function setPanelHidden(id, hidden) {
+      if (hidden) hiddenPanels.add(id);
+      else hiddenPanels.delete(id);
+      saveHiddenPanels();
+      applyPanelVisibility();
+    }
+
+    function initPanelVisibility() {
+      renderPanelToggles();
+      applyPanelVisibility();
+    }
+
     const ROADMAP_GUIDE_KEY = 'jpl1_roadmap_guide_seen';
 
     function dismissRoadmapGuide() {
@@ -2372,6 +2505,7 @@
 
     function init() {
       renderAll();
+      initPanelVisibility();
       updateAuthUI();
       maybeShowRoadmapGuide();
       const guideClose = document.getElementById('roadmapGuideClose');
