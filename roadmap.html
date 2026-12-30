@@ -1538,6 +1538,184 @@
         font-size: 12.5px;
       }
       html body main .panel-toggle-label { font-family: "Geist Mono", ui-monospace, monospace !important; font-size: 12px; color: var(--nb-muted); }
+
+      /* Struktur dokumen: pemisah konsisten dan header seksi yang seragam */
+      html body main > section,
+      html body main > article,
+      html body main > .roadmap-utility {
+        border-bottom: 1px solid var(--nb-border) !important;
+        padding-bottom: 30px;
+      }
+      html body main > section:last-child,
+      html body main > article:last-child { border-bottom: 0 !important; padding-bottom: 0; }
+      html body main > section.roadmap-guide {
+        border-bottom: 0 !important;
+        padding: .45rem 0 .45rem 1rem !important;
+      }
+      html body .roadmap-utility {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem 1.5rem;
+        flex-wrap: wrap;
+      }
+      html body .roadmap-utility #accessBar { flex: 1 1 430px; min-width: 0; }
+      html body .roadmap-utility #panelToggleBar {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        flex-wrap: wrap;
+        padding: 0 !important;
+      }
+      html body .roadmap-utility .access-main { gap: .4rem .55rem; flex-wrap: wrap; }
+      html body .roadmap-utility .access-main > p {
+        flex: 1 1 220px;
+        margin: 0;
+        font-size: .875rem !important;
+        line-height: 1.45;
+      }
+      html body .roadmap-utility .access-actions { gap: .5rem; }
+      html body .roadmap-guide-body {
+        display: flex;
+        align-items: baseline;
+        gap: .15rem .45rem;
+        flex-wrap: wrap;
+      }
+      html body .roadmap-guide-body strong { font-size: .875rem; }
+      html body .roadmap-guide-body p { margin: 0; font-size: .875rem !important; line-height: 1.5; }
+
+      html body .section-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem 1.5rem;
+        flex-wrap: wrap;
+      }
+      html body .section-head-main { flex: 1 1 420px; min-width: 0; }
+      html body .section-head h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      html body .section-head p {
+        margin: .4rem 0 0;
+        max-width: 66ch;
+        color: var(--nb-muted);
+        font-size: .9375rem;
+        line-height: 1.6;
+      }
+      html body .section-head .hero-lead { margin-top: .45rem; font-size: 1rem; line-height: 1.55; }
+      html body .section-actions {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        flex-wrap: wrap;
+        flex: 0 0 auto;
+      }
+      html body .section-kicker {
+        display: block;
+        margin-bottom: .35rem;
+        color: var(--nb-accent-text) !important;
+        font-family: "Geist Mono", ui-monospace, monospace !important;
+        font-size: 11.5px !important;
+        font-weight: 500 !important;
+        letter-spacing: .09em !important;
+        line-height: 1.4 !important;
+        text-transform: uppercase;
+      }
+
+      html body .hero-orb { display: none !important; }
+      html body .hero-facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .85rem 1.25rem;
+        margin: 0;
+        padding: 1.1rem 0;
+        border: 0;
+        border-top: 1px solid var(--nb-border);
+        border-bottom: 1px solid var(--nb-border);
+      }
+      html body .hero-fact dt {
+        margin-bottom: .25rem;
+        color: var(--nb-muted);
+        font-family: "Geist Mono", ui-monospace, monospace !important;
+        font-size: 11.5px !important;
+        font-weight: 500 !important;
+        letter-spacing: .08em !important;
+        text-transform: uppercase;
+      }
+      html body .hero-fact dd {
+        margin: 0;
+        color: var(--nb-ink);
+        font-size: .95rem;
+        line-height: 1.45;
+      }
+      html body .hero-fact a {
+        color: var(--nb-accent-text) !important;
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      html body .hero-fact a:hover { opacity: .78; }
+      html body .hero-progress { display: flex; align-items: center; gap: 1.25rem; }
+      html body .hero-score {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .3rem;
+        flex: 0 0 auto;
+      }
+      html body .hero-score-label {
+        color: var(--nb-muted);
+        font-family: "Geist Mono", ui-monospace, monospace !important;
+        font-size: 11.5px !important;
+      }
+      html body .hero-score .ring-label { font-size: 2.25rem; }
+      html body .progress-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .2rem .55rem;
+        color: var(--nb-muted);
+        font-family: "Geist Mono", ui-monospace, monospace !important;
+        font-size: 12.5px !important;
+      }
+      html body .progress-meta .sep { color: var(--nb-border); }
+      html body .day-nav { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+      html body .day-nav-label {
+        color: var(--nb-muted);
+        font-family: "Geist Mono", ui-monospace, monospace !important;
+        font-size: 12px !important;
+      }
+      html body .hero-actions { gap: .5rem; }
+      html body .hero-actions .nb-btn:first-child {
+        background: var(--nb-accent-text) !important;
+        border-color: var(--nb-accent-text) !important;
+        color: var(--nb-bg) !important;
+      }
+      html body .hero-actions .nb-btn:first-child:hover { opacity: .85; }
+      html body main .collapse-toggle {
+        width: auto !important;
+        margin-left: 0 !important;
+        gap: .45rem !important;
+        padding: .35rem .7rem !important;
+      }
+      @media (max-width: 760px) {
+        html body .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 520px) {
+        html body .hero-facts { grid-template-columns: 1fr; gap: .65rem; }
+        html body .hero-fact {
+          display: grid;
+          grid-template-columns: 74px minmax(0, 1fr);
+          align-items: baseline;
+          gap: .5rem;
+        }
+        html body .hero-fact dt { margin: 0; }
+        html body .hero-progress { align-items: flex-start; gap: .85rem; }
+        html body .section-head h2 { font-size: 1.35rem; }
+      }
       html body .app-nav {
         background: transparent !important;
         border: 0 !important;
@@ -1610,24 +1788,26 @@
       <span class="roadmap-guide-mark" aria-hidden="true">道</span>
       <div class="roadmap-guide-body">
         <strong>Baru di halaman ini?</strong>
-        <p>Tugas disembunyikan supaya halaman ringkas. Tekan tombol panah <b>▼</b> di kartu hari, tugas modul, atau panel langkah untuk membuka daftarnya. Progres tetap tersimpan di browser ini.</p>
+        <p>Klik judul, kartu hari, atau tombol ▼ untuk membuka detail. Progres tersimpan otomatis.</p>
       </div>
       <button type="button" class="roadmap-guide-close" id="roadmapGuideClose">Mengerti</button>
     </section>
 
-    <!-- AKSES: PUBLIK vs LOGIN -->
-    <section id="accessBar" class="nb-card access-bar" aria-live="polite">
-      <div class="access-main">
-        <span id="accessBadge" class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Mode lihat saja</span>
-        <p id="accessText">Timeline dan semua materi bisa dilihat tanpa login. <strong>Login Google</strong> untuk menyalin metode ini dan mencentang progres pribadimu.</p>
-        <div id="authArea" class="access-actions"></div>
-      </div>
-    </section>
+    <div class="roadmap-utility">
+      <!-- AKSES: PUBLIK vs LOGIN -->
+      <section id="accessBar" class="nb-card access-bar" aria-live="polite">
+        <div class="access-main">
+          <span id="accessBadge" class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Mode lihat saja</span>
+          <p id="accessText">Login untuk mencentang progres dan menyimpan ke akun Google.</p>
+          <div id="authArea" class="access-actions"></div>
+        </div>
+      </section>
 
-    <section id="panelToggleBar" class="nb-card-sm panel-toggle-bar" aria-label="Atur tampilan panel roadmap">
-      <span class="panel-toggle-label">Panel:</span>
-      <div id="panelToggleButtons" class="flex flex-wrap gap-1.5"></div>
-    </section>
+      <section id="panelToggleBar" class="nb-card-sm panel-toggle-bar" aria-label="Atur tampilan panel roadmap">
+        <span class="panel-toggle-label">Panel:</span>
+        <div id="panelToggleButtons" class="flex flex-wrap gap-1.5"></div>
+      </section>
+    </div>
 
     <!-- HERO / PROGRESS -->
     <section id="heroSection" class="nb-card hero">
