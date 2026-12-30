@@ -1815,9 +1815,13 @@
       <div class="hero-orb b"></div>
 
       <div class="relative space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="badge" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Bab 12 &middot; Gerbang Bab 13 &middot; Target Bab 1–25</span>
-          <div class="flex items-center gap-2 flex-wrap">
+        <div class="section-head">
+          <div class="section-head-main">
+            <span class="section-kicker">01 · Ringkasan</span>
+            <h2>Kana &rarr; Kotoba &rarr; Angka</h2>
+            <p class="hero-lead">Rencana 9 hari menuju Bab 13. Sabtu–Minggu libur.</p>
+          </div>
+          <div class="section-actions">
             <span id="todayStatus" class="today-status">Hari ini</span>
             <label class="start-date" for="startDate">
               Mulai
@@ -1827,38 +1831,58 @@
           </div>
         </div>
 
-        <div class="space-y-2">
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Kana &rarr; Kotoba &rarr; Angka</h2>
-          <p class="text-sm leading-relaxed" style="color: var(--nb-muted);">
-            9 hari: <strong>5 kana, 2 kotoba, 2 angka</strong>. Sabtu–Minggu libur.
-            <a href="buku/index.html" class="font-bold underline decoration-2 underline-offset-2" style="color: var(--nb-accent-text);">Buku Bahasa Jepang Tekisuto</a>.
-            Progres: <strong>Bab 1–12 selesai</strong>. Fokus: <strong>lulus 5 gerbang Bab 13</strong>.
-          </p>
-        </div>
+        <dl class="hero-facts">
+          <div class="hero-fact">
+            <dt>Fase</dt>
+            <dd>5 kana · 2 kotoba · 2 angka</dd>
+          </div>
+          <div class="hero-fact">
+            <dt>Materi</dt>
+            <dd><a href="buku/index.html">Buku Bahasa Jepang Tekisuto</a></dd>
+          </div>
+          <div class="hero-fact">
+            <dt>Progres</dt>
+            <dd>Bab 1–12 selesai</dd>
+          </div>
+          <div class="hero-fact">
+            <dt>Fokus</dt>
+            <dd>5 gerbang Bab 13</dd>
+          </div>
+        </dl>
 
-        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-          <div class="ring-wrap" aria-hidden="true">
-            <svg viewBox="0 0 84 84">
-              <circle cx="42" cy="42" r="34" fill="none" stroke="var(--nb-surface-alt)" stroke-width="9"/>
-              <circle id="ringFill" cx="42" cy="42" r="34" fill="none" stroke="url(#ringGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition: stroke-dashoffset .7s cubic-bezier(.22,1,.36,1);"/>
-              <defs>
-                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="var(--nb-blue)"/>
-                  <stop offset="100%" stop-color="var(--nb-mint-ink)"/>
-                </linearGradient>
-              </defs>
-            </svg>
-            <div class="ring-label"><span id="ringText">0%</span></div>
+        <div class="hero-progress">
+          <div class="hero-score">
+            <div class="ring-wrap" aria-hidden="true">
+              <svg viewBox="0 0 84 84">
+                <circle cx="42" cy="42" r="34" fill="none" stroke="var(--nb-surface-alt)" stroke-width="9"/>
+                <circle id="ringFill" cx="42" cy="42" r="34" fill="none" stroke="url(#ringGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition: stroke-dashoffset .7s cubic-bezier(.22,1,.36,1);"/>
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--nb-blue)"/>
+                    <stop offset="100%" stop-color="var(--nb-mint-ink)"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="ring-label"><span id="ringText">0%</span></div>
+            </div>
+            <span class="hero-score-label">Progres total</span>
           </div>
 
           <div class="flex-1 space-y-2.5 min-w-0">
             <div class="bar"><div class="bar-fill" id="barFill"></div></div>
-            <p id="progressText" class="text-xs font-mono font-bold" style="color: var(--nb-muted);" aria-live="polite">0 / 0 tugas selesai</p>
-            <div id="dayChips" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+            <div class="progress-meta">
+              <span id="progressText" aria-live="polite">0 / 0 tugas selesai</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span id="babProgressText">0 / 0 bab selesai</span>
+            </div>
+            <div class="day-nav">
+              <span class="day-nav-label">Hari</span>
+              <div id="dayChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 pt-1">
+        <div class="hero-actions">
           <a href="buku/index.html" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;">Buku Tekisuto &rarr;</a>
           <a href="cetak-tekisuto.html" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-yellow); color: var(--nb-yellow-ink);">Cetak Kotoba</a>
           <button id="copyBtn" onclick="copyMethod()" class="nb-btn px-3.5 py-2 text-xs font-bold" style="background-color: var(--nb-lilac); color: var(--nb-lilac-ink);">Salin metode</button>
@@ -1872,16 +1896,16 @@
 
       <!-- TUGAS AKTIF -->
       <article class="nb-card space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="badge" style="background-color: var(--nb-coral); color: var(--nb-coral-ink);">Tugas Aktif</span>
-          <div class="flex items-center gap-1.5">
-            <span id="prCount" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 / 6</span>
+        <div class="section-head">
+          <div class="section-head-main">
+            <span class="section-kicker">02 · Tugas</span>
+            <h2>PR Menuju Bab 13</h2>
+            <p>Kerjakan PR Bab 10–12 tanpa catatan sebelum tes gerbang.</p>
+          </div>
+          <div class="section-actions">
+            <span id="prCount" class="text-xs font-mono font-bold" style="color: var(--nb-muted);">0 / 6 selesai</span>
             <button type="button" class="panel-hide-btn" data-hide-panel="prSection" aria-label="Sembunyikan PR">Sembunyikan</button>
           </div>
-        </div>
-        <div class="space-y-1">
-          <h2>PR Saat Ini — Menuju Bab 13</h2>
-          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Kerjakan PR Bab 10–12 sampai bersih sebelum tes gerbang. Semua soal dikerjakan tanpa catatan; yang salah diulang sampai paham.</p>
         </div>
 
         <button type="button" class="collapse-toggle" data-toggle-target="prTasks" aria-expanded="false" aria-controls="prTasks">
@@ -1904,13 +1928,13 @@
 
     <!-- GERBANG BAB 13 -->
     <section id="gerbangBab13" class="nb-card space-y-4">
-      <div class="flex flex-wrap items-start justify-between gap-2">
-        <div class="space-y-1">
-          <span class="badge" style="background-color: var(--nb-mint); color: var(--nb-mint-ink);">Gerbang Bab 13</span>
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">03 · Gerbang</span>
           <h2>Lulus 5 Gerbang Sebelum Bab 13</h2>
-          <p class="text-xs leading-relaxed" style="color: var(--nb-muted);">Kerjakan tanpa lihat catatan. Satu gerbang dinyatakan lulus jika semua tugasnya dicentang dan skornya mencapai target. Bab 13 baru dibuka setelah 5/5 lulus.</p>
+          <p>Lulus jika semua tugas dicentang dan skor mencapai target. Bab 13 dibuka setelah 5/5 lulus.</p>
         </div>
-        <div class="flex items-center gap-1.5 flex-wrap">
+        <div class="section-actions">
           <span id="gateCount" class="badge" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);">0 / 5 lulus</span>
           <button type="button" class="panel-hide-btn" data-hide-panel="gerbangBab13" aria-label="Sembunyikan Gerbang Bab 13">Sembunyikan</button>
         </div>
@@ -1940,13 +1964,13 @@
 
     <!-- TIMELINE -->
     <section id="timelineSection" class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-2">
-        <div>
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">04 · Timeline</span>
           <h2>Timeline 9 Hari</h2>
-          <p id="timelineHint" class="text-xs mt-0.5" style="color: var(--nb-muted);">Mode lihat saja — login Google untuk mencentang dan menyimpan progres.</p>
+          <p id="timelineHint" class="text-xs" style="color: var(--nb-muted);">Mode lihat saja — login untuk mencentang progres.</p>
         </div>
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="badge" style="background-color: var(--nb-surface-alt);">5 hari kana &middot; 2 hari hafalan &middot; 2 hari angka</span>
+        <div class="section-actions">
           <button type="button" class="panel-hide-btn" data-hide-panel="timelineSection" aria-label="Sembunyikan Timeline">Sembunyikan</button>
         </div>
       </div>
@@ -2705,12 +2729,14 @@
       document.getElementById('barFill').style.width = pct + '%';
       document.getElementById('ringFill').style.strokeDashoffset = String(RING_LEN * (1 - pct / 100));
       document.getElementById('ringText').textContent = pct + '%';
-      document.getElementById('progressText').textContent = `${doneCount} / ${ids.length} tugas roadmap selesai · Bab ${babDone} / ${BAB_TASKS.length}`;
+      document.getElementById('progressText').textContent = `${doneCount} / ${ids.length} tugas selesai`;
+      const babProgressEl = document.getElementById('babProgressText');
+      if (babProgressEl) babProgressEl.textContent = `${babDone} / ${BAB_TASKS.length} bab selesai`;
       const babCountEl = document.getElementById('babCount');
       if (babCountEl) babCountEl.textContent = `${babDone} / ${BAB_TASKS.length} Bab`;
 
       const prDone = PR_TASKS.filter(t => state.done[t.id]).length;
-      document.getElementById('prCount').textContent = `${prDone} / ${PR_TASKS.length}`;
+      document.getElementById('prCount').textContent = `${prDone} / ${PR_TASKS.length} selesai`;
       refreshGateProgress();
       const modDone = MODULE_TASKS.filter(t => state.done[t.id]).length;
       const modCount = document.getElementById('moduleTaskCount');
@@ -2757,20 +2783,20 @@
         badge.textContent = 'Mode edit';
         badge.style.backgroundColor = 'var(--nb-mint)';
         badge.style.color = 'var(--nb-mint-ink)';
-        text.innerHTML = `Login sebagai <strong>${escapeHtml(currentUser.name || currentUser.email)}</strong>. Timeline dan rencana belajarmu tersimpan ke akun Google.`;
+        text.innerHTML = `Login sebagai <strong>${escapeHtml(currentUser.name || currentUser.email)}</strong>. Progres tersimpan ke akun Google.`;
         area.innerHTML = `
           ${currentUser.picture ? `<img src="${escapeHtml(currentUser.picture)}" alt="" class="auth-avatar">` : ''}
           <span id="syncBadge" class="sync-badge">Tersimpan</span>
           <button type="button" class="nb-btn px-3 py-1.5 text-xs font-bold" style="background-color: var(--nb-surface-alt); color: var(--nb-ink);" onclick="logoutUser()">Keluar</button>
         `;
-        if (hint) hint.textContent = 'Centang tugas yang sudah selesai. Progres dan rencana pribadimu tersimpan ke akun Google.';
+        if (hint) hint.textContent = 'Centang tugas yang sudah selesai. Progres tersimpan ke akun Google.';
       } else {
         badge.textContent = 'Mode lihat saja';
         badge.style.backgroundColor = 'var(--nb-coral)';
         badge.style.color = 'var(--nb-coral-ink)';
-        text.innerHTML = 'Timeline dan semua materi bisa dilihat tanpa login. <strong>Login Google</strong> untuk menyalin metode dan mencentang progres pribadimu.';
+        text.innerHTML = 'Login untuk mencentang progres dan menyimpan ke akun Google.';
         area.innerHTML = `<button type="button" class="nb-btn px-3.5 py-2 text-xs font-extrabold" style="background-color: var(--nb-blue); color: #FFFFFF;" onclick="openLoginModal()">Login Google</button>`;
-        if (hint) hint.textContent = 'Mode lihat saja — login Google untuk mencentang dan menyimpan progres.';
+        if (hint) hint.textContent = 'Mode lihat saja — login untuk mencentang progres.';
       }
       syncLockUI();
     }
