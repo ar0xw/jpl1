@@ -241,6 +241,11 @@
       title: "Pembahasan Bab 11",
       desc: "Satuan bilangan, periode, frekuensi, だけ, dan から～まで～かかります.",
     },
+    12: {
+      href: "../catatan-bab-12.html",
+      title: "Pembahasan Bab 12",
+      desc: "Bentuk lampau kata sifat, より, どちら, のほうが, dan いちばん.",
+    },
   };
 
   function titleRomaji(chapter) {
