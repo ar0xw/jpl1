@@ -771,8 +771,7 @@
       gap: .7rem;
     }
     .gate-card {
-      display: grid;
-      gap: .4rem;
+      display: block;
       padding: .75rem .8rem;
       border: 1.5px solid var(--nb-border);
       border-radius: 9px;
@@ -788,8 +787,22 @@
       align-items: center;
       justify-content: space-between;
       gap: .5rem;
-      flex-wrap: wrap;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
     }
+    .gate-head::-webkit-details-marker { display: none; }
+    .gate-head:focus-visible { outline: 2px solid var(--nb-blue); outline-offset: 2px; border-radius: 4px; }
+    .gate-head svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      color: var(--nb-muted);
+      transition: transform .15s ease;
+    }
+    .gate-card[open] .gate-head svg { transform: rotate(180deg); }
+    .gate-body { display: grid; gap: .4rem; margin-top: .55rem; }
+    .gate-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
     .gate-title { font-size: .84rem; font-weight: 800; }
     .gate-status {
       padding: 2px 8px;
@@ -1352,13 +1365,18 @@
         border: 0 !important;
         border-top: 1px solid var(--nb-border) !important;
         border-radius: 0 !important;
-        padding: 1rem 0 !important;
+        padding: .8rem 0 !important;
       }
       html body main .gate-card.is-passed {
         background: transparent !important;
         color: inherit !important;
         border-color: var(--nb-border) !important;
       }
+      html body main .gate-head { color: var(--nb-ink); }
+      html body main .gate-head:hover .gate-title { color: var(--nb-accent-text); }
+      html body main .gate-head svg { width: 16px; height: 16px; color: var(--nb-muted); }
+      html body main .gate-body { margin-top: .65rem; gap: .55rem; }
+      html body main .gate-meta { gap: .75rem; }
       html body main .gate-title { font-size: 1rem; font-weight: 600; }
       html body main .gate-status,
       html body main .gate-card.is-passed .gate-status {
@@ -2210,15 +2228,20 @@
         const scoreField = g.minScore
           ? `<label class="gate-score">Skor <input type="number" min="0" max="100" inputmode="numeric" data-gate-score="${g.id}" value="${escapeHtml(score)}" aria-label="Skor ${escapeHtml(g.title)}"> / 100 · lulus ≥ ${g.minScore}</label>`
           : '<span class="gate-score">Lulus jika semua centang terpenuhi.</span>';
-        return `<article class="gate-card" data-gate="${g.id}">
-          <div class="gate-head">
+        return `<details class="gate-card" data-gate="${g.id}">
+          <summary class="gate-head">
             <span class="gate-title">${g.num}. ${escapeHtml(g.title)}</span>
-            <span class="gate-status">Belum lulus</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="gate-body">
+            <div class="gate-meta">
+              <p class="gate-desc"><b>Hari ${g.day}</b> · Target ${escapeHtml(g.target)}. ${escapeHtml(g.desc)}</p>
+              <span class="gate-status">Belum lulus</span>
+            </div>
+            <div class="gate-list">${g.tasks.map(checkboxHtml).join('')}</div>
+            ${scoreField}
           </div>
-          <p class="gate-desc"><b>Hari ${g.day}</b> · Target ${escapeHtml(g.target)}. ${escapeHtml(g.desc)}</p>
-          <div class="gate-list">${g.tasks.map(checkboxHtml).join('')}</div>
-          ${scoreField}
-        </article>`;
+        </details>`;
       }).join('');
     }
 
