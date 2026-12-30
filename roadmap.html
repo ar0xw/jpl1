@@ -1368,15 +1368,55 @@
     });
 
     const PR_TASKS = [
-      { id: 'pr_kotoba_10', label: 'Hafalkan kotoba Bab 10 (36 kata)' },
-      { id: 'pr_soal_bab10', label: 'Buat 2 soal tiap pola kalimat Bab 10 + tulis kana' },
-      { id: 'pr_kanji', label: 'Mulai memahami kanji' },
-      { id: 'pr_kotoba_1_7', label: 'Ulang kotoba Bab 1–9 tiap hari' },
-      { id: 'pr_bilangan', label: 'Hafal bilangan: 0–100, ratusan, ribuan, 万' },
-      { id: 'pr_kalender', label: 'Hafal hari, tanggal, bulan, tahun' },
-      { id: 'pr_waktu', label: 'Hafal waktu & jam' },
-      { id: 'pr_dasar_lain', label: 'Hafal kosakata dasar lain yang sering keluar' },
-      { id: 'pr_soal_bab7', label: 'Latihan ulang 4 soal Bab 7' }
+      { id: 'pr_kotoba_12', label: 'Hafalkan kotoba Bab 12 (22 kata) + ulang acak Bab 10–11' },
+      { id: 'pr_soal_10_12', label: 'Buat 2 soal tiap pola Bab 10–12 + tulis kana' },
+      { id: 'pr_partikel', label: 'Latihan partikel は・が・を・に・で・より・だけ・から・まで + alasan' },
+      { id: 'pr_kanji_10_12', label: 'Tulis kanji kosakata Bab 10–12 + on/kun + arti' },
+      { id: 'pr_output', label: 'Tulis paragraf 8–10 kalimat dengan minimal 6 pola Bab 10–12' },
+      { id: 'pr_review_kanji', label: 'Review kanji besok dan 3 hari kemudian' }
+    ];
+
+    const GATE13 = [
+      {
+        id: 'tulis', num: 1, title: 'Tes Tulis', target: '≥ 80%', minScore: 80, day: '1',
+        desc: 'Ambil 10 soal dari latihan Bab 10, 10 dari Bab 11, dan 10 dari Bab 12. Kerjakan tanpa catatan, lalu hitung skor.',
+        tasks: [
+          { id: 'g13_tulis_1', label: 'Kerjakan 30 soal campuran Bab 10–12 tanpa catatan' },
+          { id: 'g13_tulis_2', label: 'Koreksi jawaban dan ulangi pola yang salah sampai bisa jelaskan rumusnya' }
+        ]
+      },
+      {
+        id: 'partikel', num: 2, title: 'Partikel', target: '≥ 80%', minScore: 80, day: '2–3',
+        desc: 'Latihan rumpang khusus は・が・を・に・で・より・だけ・から・まで. Setiap jawaban wajib disertai alasan.',
+        tasks: [
+          { id: 'g13_partikel_1', label: 'Kerjakan 10 kalimat rumpang partikel Bab 10–12' },
+          { id: 'g13_partikel_2', label: 'Tulis alasan tiap jawaban; ulangi pola jika ada partikel salah' }
+        ]
+      },
+      {
+        id: 'kotoba', num: 3, title: 'Kotoba', target: '≥ 85%', minScore: 85, day: '2–4',
+        desc: 'Tes 3 arah acak Bab 10–12: Jepang→Indonesia, Indonesia→Jepang, dengar→tulis. Kelompokkan per tema.',
+        tasks: [
+          { id: 'g13_kotoba_1', label: 'Tes 3 arah acak Bab 10–12 tanpa melihat catatan' },
+          { id: 'g13_kotoba_2', label: 'Ulangi tema yang salah: posisi, satuan bilangan, keluarga, waktu, cuaca, sifat' }
+        ]
+      },
+      {
+        id: 'kanji', num: 4, title: 'Kanji', target: '≥ 80%', minScore: 80, day: '4',
+        desc: 'Tulis kanji dari ingatan, lalu baca on/kun di kata nyata. Jangan hafal kanji lepas dari kosakata.',
+        tasks: [
+          { id: 'g13_kanji_1', label: 'Tulis kanji kosakata Bab 10–12 dari ingatan + on/kun + arti' },
+          { id: 'g13_kanji_2', label: 'Review ulang besok dan 3 hari kemudian' }
+        ]
+      },
+      {
+        id: 'output', num: 5, title: 'Output', target: 'Wajib lengkap', minScore: null, day: '5',
+        desc: 'Tulis 1 paragraf 8–10 kalimat memakai minimal 6 pola dari Bab 10–12.',
+        tasks: [
+          { id: 'g13_output_1', label: 'Tulis paragraf 8–10 kalimat dengan minimal 6 pola Bab 10–12' },
+          { id: 'g13_output_2', label: 'Wajib ada だけ, より/のほうが, dan 1 bentuk lampau sifat; koreksi dengan catatan' }
+        ]
+      }
     ];
 
     /* ================= STATE & AUTH ================= */
@@ -1492,6 +1532,15 @@
     function normalizeState(raw) {
       const saved = raw && typeof raw === 'object' ? raw : {};
       const done = saved.done && typeof saved.done === 'object' ? Object.assign({}, saved.done) : {};
+      const gateScores = {};
+      if (saved.gateScores && typeof saved.gateScores === 'object') {
+        GATE13.forEach(g => {
+          const v = Number(saved.gateScores[g.id]);
+          if (saved.gateScores[g.id] !== '' && Number.isFinite(v)) {
+            gateScores[g.id] = Math.max(0, Math.min(100, Math.round(v)));
+          }
+        });
+      }
       let seeded = Boolean(saved.seeded);
       if (!seeded) {
         done.m1 = true;
@@ -1507,6 +1556,7 @@
       return {
         start: normalizeStartISO(typeof saved.start === 'string' && saved.start ? saved.start : todayISO()),
         done,
+        gateScores,
         seeded,
         personalPlan: saved.personalPlan && typeof saved.personalPlan === 'object'
           ? normalizePersonalPlan(saved.personalPlan)
@@ -1696,6 +1746,56 @@
       document.getElementById('prTasks').innerHTML = PR_TASKS.map(checkboxHtml).join('');
     }
 
+    function gatePassed(g) {
+      if (!g.tasks.every(t => state.done[t.id])) return false;
+      if (!g.minScore) return true;
+      const score = Number(state.gateScores && state.gateScores[g.id]);
+      return Number.isFinite(score) && score >= g.minScore;
+    }
+
+    function renderGate() {
+      const wrap = document.getElementById('gateGrid');
+      if (!wrap) return;
+      wrap.innerHTML = GATE13.map(g => {
+        const score = state.gateScores && state.gateScores[g.id] != null ? state.gateScores[g.id] : '';
+        const scoreField = g.minScore
+          ? `<label class="gate-score">Skor <input type="number" min="0" max="100" inputmode="numeric" data-gate-score="${g.id}" value="${escapeHtml(score)}" aria-label="Skor ${escapeHtml(g.title)}"> / 100 · lulus ≥ ${g.minScore}</label>`
+          : '<span class="gate-score">Lulus jika semua centang terpenuhi.</span>';
+        return `<article class="gate-card" data-gate="${g.id}">
+          <div class="gate-head">
+            <span class="gate-title">${g.num}. ${escapeHtml(g.title)}</span>
+            <span class="gate-status">Belum lulus</span>
+          </div>
+          <p class="gate-desc"><b>Hari ${g.day}</b> · Target ${escapeHtml(g.target)}. ${escapeHtml(g.desc)}</p>
+          <div class="gate-list">${g.tasks.map(checkboxHtml).join('')}</div>
+          ${scoreField}
+        </article>`;
+      }).join('');
+    }
+
+    function refreshGateProgress() {
+      const total = GATE13.length;
+      const passedCount = GATE13.filter(gatePassed).length;
+      const countEl = document.getElementById('gateCount');
+      const barEl = document.getElementById('gateBarFill');
+      const statusEl = document.getElementById('gateStatus');
+      if (countEl) countEl.textContent = `${passedCount} / ${total} lulus`;
+      if (barEl) barEl.style.width = Math.round((passedCount / total) * 100) + '%';
+      if (statusEl) {
+        statusEl.textContent = passedCount === total
+          ? 'Semua gerbang lulus. Bab 13 siap dilanjutkan.'
+          : `Bab 13 belum dibuka. ${total - passedCount} gerbang lagi harus lulus.`;
+      }
+      document.querySelectorAll('.gate-card[data-gate]').forEach(card => {
+        const g = GATE13.find(item => item.id === card.dataset.gate);
+        if (!g) return;
+        const passed = gatePassed(g);
+        card.classList.toggle('is-passed', passed);
+        const badge = card.querySelector('.gate-status');
+        if (badge) badge.textContent = passed ? 'Lulus' : 'Belum lulus';
+      });
+    }
+
     function renderPlanTasks() {
       const list = document.getElementById('planTaskList');
       if (!list) return;
@@ -1828,6 +1928,7 @@
 
       const prDone = PR_TASKS.filter(t => state.done[t.id]).length;
       document.getElementById('prCount').textContent = `${prDone} / ${PR_TASKS.length}`;
+      refreshGateProgress();
       const modDone = MODULE_TASKS.filter(t => state.done[t.id]).length;
       const modCount = document.getElementById('moduleTaskCount');
       if (modCount) modCount.textContent = `${modDone} / ${MODULE_TASKS.length}`;
@@ -1896,6 +1997,12 @@
       document.querySelectorAll('input[data-task]').forEach(input => {
         input.setAttribute('aria-disabled', String(!canEdit));
         input.tabIndex = canEdit ? 0 : -1;
+      });
+      document.querySelectorAll('input[data-gate-score]').forEach(input => {
+        input.readOnly = !canEdit;
+        input.setAttribute('aria-disabled', String(!canEdit));
+        input.tabIndex = canEdit ? 0 : -1;
+        input.title = canEdit ? '' : 'Login Google untuk mengisi skor gerbang';
       });
       const date = document.getElementById('startDate');
       if (date) {
@@ -2031,6 +2138,14 @@
       lines.push('TUGAS AKTIF / PR');
       PR_TASKS.forEach(t => lines.push(`- [${state.done[t.id] ? 'x' : ' '}] ${t.label}`));
       lines.push('');
+      lines.push('GERBANG LULUS BAB 13 (target tanpa catatan)');
+      GATE13.forEach(g => {
+        const score = state.gateScores && state.gateScores[g.id] != null ? state.gateScores[g.id] : '-';
+        lines.push(`${g.num}. ${g.title} — target ${g.target} · Hari ${g.day}${g.minScore ? ` · skor ${score}/100` : ''}`);
+        lines.push(g.desc);
+        g.tasks.forEach(t => lines.push(`- [${state.done[t.id] ? 'x' : ' '}] ${t.label}`));
+      });
+      lines.push('');
       lines.push('Sumber: ' + absoluteUrl('roadmap.html'));
       return lines.join('\n');
     }
@@ -2091,11 +2206,39 @@
       updateDayCompletion(input);
     });
 
+    document.addEventListener('change', (e) => {
+      const scoreInput = e.target.closest('input[data-gate-score]');
+      if (!scoreInput) return;
+      const gateId = scoreInput.dataset.gateScore;
+      if (!canEdit) {
+        scoreInput.value = state.gateScores && state.gateScores[gateId] != null ? state.gateScores[gateId] : '';
+        openLoginModal('Login Google dulu untuk mengisi skor gerbang.');
+        return;
+      }
+      const raw = scoreInput.value.trim();
+      if (raw === '') {
+        delete state.gateScores[gateId];
+        scoreInput.value = '';
+      } else {
+        const num = Number(raw);
+        if (!Number.isFinite(num)) {
+          scoreInput.value = state.gateScores && state.gateScores[gateId] != null ? state.gateScores[gateId] : '';
+          return;
+        }
+        const clamped = Math.max(0, Math.min(100, Math.round(num)));
+        state.gateScores[gateId] = clamped;
+        scoreInput.value = String(clamped);
+      }
+      saveState();
+      refreshGateProgress();
+    });
+
     document.addEventListener('click', (e) => {
       if (canEdit) return;
       const task = e.target.closest('.task, .bab-chip');
+      const scoreField = e.target.closest('.gate-score');
       const dateLabel = e.target.closest('.start-date');
-      if (task || dateLabel) {
+      if (task || scoreField || dateLabel) {
         e.preventDefault();
         e.stopPropagation();
         openLoginModal('Login Google dulu untuk mengubah timeline.');
@@ -2201,6 +2344,7 @@
       renderModule();
       renderBabGrid();
       renderPR();
+      renderGate();
       renderPersonalPlan();
       renderChips();
       bindReveal();
