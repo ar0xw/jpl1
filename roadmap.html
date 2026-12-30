@@ -801,6 +801,7 @@
       transition: transform .15s ease;
     }
     .gate-card[open] .gate-head svg { transform: rotate(180deg); }
+    .gate-card:not([open]) .gate-body { display: none; }
     .gate-body { display: grid; gap: .4rem; margin-top: .55rem; }
     .gate-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
     .gate-title { font-size: .84rem; font-weight: 800; }
