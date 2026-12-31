@@ -87,6 +87,14 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
   .hero--split .hero__media { grid-column: 8 / -1; }
 }
 .hero__media { background: transparent; border-radius: 0; }
+.hero__rail { grid-column: 7 / span 1; align-self: center; justify-self: center; height: clamp(300px, 34vw, 440px);
+  font-family: "Noto Serif JP", serif; writing-mode: vertical-rl; text-orientation: mixed;
+  font-size: 14px; line-height: 2.1; letter-spacing: .2em; color: var(--muted); }
+@media (min-width: 1024px) {
+  .hero--split .hero__text { grid-column: 1 / span 6; }
+  .hero--split .hero__media { grid-column: 8 / -1; }
+}
+@media (max-width: 1023px) { .hero__rail { display: none; } }
 .hero__media > .rv { position: absolute; inset: 0; border: 1px solid var(--line-strong); background: var(--p-surface); }
 .hero__media > .rv .rv__rates span:last-child { background: var(--ink); border-color: var(--ink); color: var(--p-bg); }
 .hero__media .ly-float { border-radius: 0; box-shadow: none; border-color: var(--line-strong); }
