@@ -576,6 +576,23 @@
       text-decoration-thickness: 1.5px;
     }
 
+    .task-item { display: flex; flex-direction: column; }
+    .task-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .15rem .75rem;
+      padding: 0 .45rem .35rem calc(19px + .6rem + .45rem);
+    }
+    .task-link {
+      font-size: .74rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--nb-accent-text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .task-link:hover { opacity: .78; }
+
     .tl-links {
       display: flex;
       flex-wrap: wrap;
@@ -1223,6 +1240,8 @@
       html body main .tl-focus,
       html body main .roadmap-guide-body p { font-size: .9375rem; line-height: 1.65; }
       html body main .task .txt { font-size: .9375rem; line-height: 1.55; }
+      html body main .task-links { gap: .2rem .9rem; padding: 0 0 .4rem calc(19px + .6rem); }
+      html body main .task-link { font-size: .8125rem; line-height: 1.45; }
       html body main .nb-btn,
       html body main .panel-hide-btn,
       html body main .panel-toggle-btn,
@@ -2141,40 +2160,99 @@
         id: 'tulis', num: 1, title: 'Tes Tulis', target: '≥ 80%', minScore: 80, day: '1',
         desc: 'Ambil 10 soal dari latihan Bab 10, 10 dari Bab 11, dan 10 dari Bab 12. Kerjakan tanpa catatan, lalu hitung skor.',
         tasks: [
-          { id: 'g13_tulis_1', label: 'Kerjakan 30 soal campuran Bab 10–12 tanpa catatan' },
-          { id: 'g13_tulis_2', label: 'Koreksi jawaban dan ulangi pola yang salah sampai bisa jelaskan rumusnya' }
+          {
+            id: 'g13_tulis_1',
+            label: 'Kerjakan 30 soal campuran Bab 10–12 tanpa catatan',
+            links: [
+              { label: 'Soal Bab 10', href: 'catatan-bab-10.html#latihan' },
+              { label: 'Soal Bab 11', href: 'catatan-bab-11.html#latihan' },
+              { label: 'Soal Bab 12', href: 'catatan-bab-12.html#latihan' }
+            ]
+          },
+          {
+            id: 'g13_tulis_2',
+            label: 'Koreksi jawaban dan ulangi pola yang salah sampai bisa jelaskan rumusnya',
+            links: [{ label: 'Ringkasan pola', href: 'ringkasan-bab-1-12.html' }]
+          }
         ]
       },
       {
         id: 'partikel', num: 2, title: 'Partikel', target: '≥ 80%', minScore: 80, day: '2–3',
         desc: 'Latihan rumpang khusus は・が・を・に・で・より・だけ・から・まで. Setiap jawaban wajib disertai alasan.',
         tasks: [
-          { id: 'g13_partikel_1', label: 'Kerjakan 10 kalimat rumpang partikel Bab 10–12' },
-          { id: 'g13_partikel_2', label: 'Tulis alasan tiap jawaban; ulangi pola jika ada partikel salah' }
+          {
+            id: 'g13_partikel_1',
+            label: 'Kerjakan 10 kalimat rumpang partikel Bab 10–12',
+            links: [
+              { label: 'Soal Bab 10', href: 'catatan-bab-10.html#latihan-pola' },
+              { label: 'Soal Bab 11', href: 'catatan-bab-11.html#latihan-pola' },
+              { label: 'Soal Bab 12', href: 'catatan-bab-12.html#latihan-pola' }
+            ]
+          },
+          {
+            id: 'g13_partikel_2',
+            label: 'Tulis alasan tiap jawaban; ulangi pola jika ada partikel salah',
+            links: [{ label: 'Ringkasan pola', href: 'ringkasan-bab-1-12.html' }]
+          }
         ]
       },
       {
         id: 'kotoba', num: 3, title: 'Kotoba', target: '≥ 85%', minScore: 85, day: '2–4',
         desc: 'Tes 3 arah acak Bab 10–12: Jepang→Indonesia, Indonesia→Jepang, dengar→tulis. Kelompokkan per tema.',
         tasks: [
-          { id: 'g13_kotoba_1', label: 'Tes 3 arah acak Bab 10–12 tanpa melihat catatan' },
-          { id: 'g13_kotoba_2', label: 'Ulangi tema yang salah: posisi, satuan bilangan, keluarga, waktu, cuaca, sifat' }
+          {
+            id: 'g13_kotoba_1',
+            label: 'Tes 3 arah acak Bab 10–12 tanpa melihat catatan',
+            links: [
+              { label: 'Kartu Bab 10', href: 'imjapan.html?bab=bab_10' },
+              { label: 'Kartu Bab 11', href: 'imjapan.html?bab=bab_11' },
+              { label: 'Kartu Bab 12', href: 'imjapan.html?bab=bab_12' }
+            ]
+          },
+          {
+            id: 'g13_kotoba_2',
+            label: 'Ulangi tema yang salah: posisi, satuan bilangan, keluarga, waktu, cuaca, sifat',
+            links: [
+              { label: 'Ulangi Bab 10', href: 'imjapan.html?bab=bab_10' },
+              { label: 'Ulangi Bab 11', href: 'imjapan.html?bab=bab_11' },
+              { label: 'Ulangi Bab 12', href: 'imjapan.html?bab=bab_12' }
+            ]
+          }
         ]
       },
       {
         id: 'kanji', num: 4, title: 'Kanji', target: '≥ 80%', minScore: 80, day: '4',
         desc: 'Tulis kanji dari ingatan, lalu baca on/kun di kata nyata. Jangan hafal kanji lepas dari kosakata.',
         tasks: [
-          { id: 'g13_kanji_1', label: 'Tulis kanji kosakata Bab 10–12 dari ingatan + on/kun + arti' },
-          { id: 'g13_kanji_2', label: 'Review ulang besok dan 3 hari kemudian' }
+          {
+            id: 'g13_kanji_1',
+            label: 'Tulis kanji kosakata Bab 10–12 dari ingatan + on/kun + arti',
+            links: [{ label: 'Flashcard Kanji', href: 'kana.html?only=kanji' }]
+          },
+          {
+            id: 'g13_kanji_2',
+            label: 'Review ulang besok dan 3 hari kemudian',
+            links: [{ label: 'Flashcard Kanji', href: 'kana.html?only=kanji' }]
+          }
         ]
       },
       {
         id: 'output', num: 5, title: 'Output', target: 'Wajib lengkap', minScore: null, day: '5',
         desc: 'Tulis 1 paragraf 8–10 kalimat memakai minimal 6 pola dari Bab 10–12.',
         tasks: [
-          { id: 'g13_output_1', label: 'Tulis paragraf 8–10 kalimat dengan minimal 6 pola Bab 10–12' },
-          { id: 'g13_output_2', label: 'Wajib ada だけ, より/のほうが, dan 1 bentuk lampau sifat; koreksi dengan catatan' }
+          {
+            id: 'g13_output_1',
+            label: 'Tulis paragraf 8–10 kalimat dengan minimal 6 pola Bab 10–12',
+            links: [{ label: 'Ringkasan pola', href: 'ringkasan-bab-1-12.html' }]
+          },
+          {
+            id: 'g13_output_2',
+            label: 'Wajib ada だけ, より/のほうが, dan 1 bentuk lampau sifat; koreksi dengan catatan',
+            links: [
+              { label: 'Ringkasan pola', href: 'ringkasan-bab-1-12.html' },
+              { label: 'Tabel Bab 12', href: 'catatan-bab-12.html#tabel' }
+            ]
+          }
         ]
       }
     ];
@@ -2437,6 +2515,15 @@
       </label>`;
     }
 
+    function gateTaskHtml(t) {
+      const links = Array.isArray(t.links) ? t.links : [];
+      if (!links.length) return checkboxHtml(t);
+      return `<div class="task-item">
+        ${checkboxHtml(t)}
+        <div class="task-links">${links.map(l => `<a class="task-link" href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a>`).join('')}</div>
+      </div>`;
+    }
+
     function renderTimeline() {
       const wrap = document.getElementById('timeline');
       let html = '';
@@ -2530,7 +2617,7 @@
               <p class="gate-desc"><b>Hari ${g.day}</b> · Target ${escapeHtml(g.target)}. ${escapeHtml(g.desc)}</p>
               <span class="gate-status">Belum lulus</span>
             </div>
-            <div class="gate-list">${g.tasks.map(checkboxHtml).join('')}</div>
+            <div class="gate-list">${g.tasks.map(gateTaskHtml).join('')}</div>
             ${scoreField}
           </div>
         </details>`;
