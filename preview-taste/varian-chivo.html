@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id" data-type="software" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manabi JFT: latihan JFT-Basic untuk pekerja IM Japan</title>
+<meta name="description" content="Buku Tekisuto IM Japan 25 bab, 495 kartu kanji dan kotoba dengan jadwal ulang berjeda, dan kuis untuk mengukur kesiapan JFT-Basic.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manabi JFT: latihan JFT-Basic untuk pekerja IM Japan">
+<meta property="og:description" content="25 bab, 495 kartu, kuis 12 bab. Belajar 45 sampai 60 menit sehari.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="share.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400..700&family=Chivo+Mono:wght@400..500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/cursor-spotlight/moment.js">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f2f4f5; --p-ink: #00182f; --p-muted: #4a5b6e;
+  --p-accent: #014a7c; --p-accent-ink: #ffffff; --p-action: #014a7c; --p-action-ink: #ffffff;
+  --p-inv-bg: #00182f; --p-inv-surface: #0d263c; --p-inv-ink: #ffffff; --p-inv-muted: #949fab;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #00182f; --p-inv-action: #ffffff; --p-inv-action-ink: #00182f;
+  --font-display: "Chivo", system-ui, sans-serif;
+  --font-text: "Chivo", system-ui, sans-serif;
+  --font-mono: "Chivo Mono", ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.96;
+}
+.rows__name small { display: block; margin-top: 2px; font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+/* the review card, drawn once and used in the hero and in the app frame */
+.rv { display: flex; flex-direction: column; gap: var(--s-4); height: 100%; padding: var(--s-6); }
+.rv__bar { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-small); color: var(--u-muted); }
+.rv__bar b { color: var(--u-ink); font-weight: 500; }
+.rv__glyph { flex: 1 1 auto; display: grid; place-items: center; align-content: center; gap: var(--s-2); text-align: center; padding: var(--s-6) 0; }
+.rv__glyph p { margin: 0; }
+.rv__jp { font-family: "Noto Sans JP", var(--font-text); font-size: clamp(64px, 9vw, 112px); font-weight: 500; line-height: 1; letter-spacing: .02em; }
+.rv__read { font-family: "Noto Sans JP", var(--font-text); font-size: var(--t-lead); color: var(--p-accent); }
+.rv__arti { font-size: var(--t-body); color: var(--muted); }
+.rv__rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.rv__rates span { display: grid; place-items: center; height: 40px; border-radius: var(--r-sm); border: 1px solid var(--u-line-2); font-size: var(--t-small); font-weight: 500; }
+.rv__rates span:last-child { background: var(--p-action); border-color: var(--p-action); color: var(--p-action-ink); }
+.hero .hero__media > .rv { position: absolute; inset: 0; }
+.hero .hero__media > .ly-float { position: absolute; left: var(--s-5); right: auto; top: auto; bottom: var(--s-5); }
+.app__pane--open .rv { gap: var(--s-5); }
+.app__pane--open .rv__jp { font-size: 96px; }
+.rv__ex { margin: 0; display: grid; gap: var(--s-1); padding-top: var(--s-4); border-top: 1px solid var(--u-line); }
+.rv__ex .jp { font-family: "Noto Sans JP", var(--font-text); font-size: var(--t-card); }
+.rv__ex small { font-size: var(--t-small); color: var(--muted); }
+/* app frame (sections-library.md, app-frame): the window is the frame, the panes are its columns */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+#mulai .app { height: 470px; }
+/* the week the roadmap plans, seven tiles in a panel */
+.week { display: grid; gap: var(--s-3); }
+.week__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-2); }
+.week__row span { display: grid; place-items: center; aspect-ratio: 1 / 1.15; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: var(--t-label); color: var(--ink); }
+.week__row span.is-on { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
+.week__caption { display: flex; justify-content: space-between; font-size: var(--t-small); color: var(--ink); }
+.close__word { font-size: clamp(40px, 8vw, 116px); }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (min-width: 640px) and (max-width: 1023px) { #mulai .app { height: 480px; } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+  #mulai { --hm: 1 }
+  #mulai .app { height: 480px; }
+  .hero__facts { display: none; }
+  .hero__media .ly-float { display: none; }
+  .hero__media .rv__bar { display: none; }
+  .close__word { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero split, nav nav--split, close close-word, footer footer-columns, rhythm surface-pairs, buttons tonal, mark initial
+     palette: the client's own colours from DESIGN.md, not a dealt palette: navy ink on white paper with one JPF blue.
+     moments: cursor-spotlight (hero). -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Lewati ke konten</a>
+    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">M</span>Manabi JFT</a>
+    <nav class="nav__links" aria-label="Utama">
+      <div class="nav__item"><a class="nav__link" href="#mulai">Modul</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cara">Flashcard</a></div>
+      <div class="nav__item"><a class="nav__link" href="#roadmap">Roadmap</a></div>
+      <div class="nav__item"><a class="nav__link" href="#roadmap">Kuis</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#mulai">Mulai belajar</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-6">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Tekisuto IM Japan · 25 bab, 495 kartu</p>
+        <h1 id="hero-h">Latihan JFT&#8209;Basic untuk pekerja</h1>
+        <p class="hero__lead">Buku Tekisuto IM Japan: baca 25 babnya, ulangi 495 kartu sesuai jadwal berjeda, lalu ukur kesiapan lewat kuis. 45 sampai 60 menit sehari.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#mulai">Mulai belajar</a>
+          <a class="btn btn--secondary" href="#cara">Baca cara ulang</a>
+        </div>
+        <dl class="hero__facts">
+          <div><dt>Bab buku</dt><dd>25</dd></div>
+          <div><dt>Kartu</dt><dd>495</dd></div>
+          <div><dt>Target lulus</dt><dd>80%</dd></div>
+        </dl>
+      </div>
+      <div class="hero__media span-6 start-7" data-moment="cursor-spotlight" data-moment-opts='{"rest":[0.68,0.3],"radius":440}'>
+        <div class="rv ui" role="img" aria-label="Satu kartu kanji 時間 dengan bacaan じかん, arti waktu atau jam, dan tiga tombol nilai: Lagi, Hampir, Bisa">
+          <div class="rv__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Sesi hari ini</b><span class="ui-spacer"></span><span>6 / 20 kartu</span></div>
+          <div class="rv__glyph">
+            <p class="rv__jp">時間</p>
+            <p class="rv__read">じかん</p>
+            <p class="rv__arti">waktu, jam</p>
+          </div>
+          <div class="rv__rates"><span>Lagi</span><span>Hampir</span><span>Bisa</span></div>
+        </div>
+        <div class="ly-float ly-float--tr">
+          <div class="ly-float__row"><span class="ly-live">Jadwal ulang</span><span>Besok 07:30</span></div>
+          <div class="ly-float__title">Kanji Bab 4, ulang H+3</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="mulai" aria-labelledby="mulai-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5"><h2 id="mulai-h">Satu layar untuk 25 bab dan 495 kartu.</h2></div>
+        <div class="span-6 start-7"><p class="t-body">Pilih bab, buka kartu yang jatuh tempo, lalu nilai sendiri: lagi, hampir, atau bisa. Nilai itu yang menentukan kapan kartu kembali. <a class="link" href="#cara">Lihat jadwalnya</a>.</p></div>
+      </div>
+      <div class="ui app" role="img" aria-label="Jendela aplikasi: daftar 25 bab di kiri, kartu kanji 時間 yang sedang diulang di kanan dengan contoh kalimat dan tiga tombol nilai">
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Manabi <i>/</i> <b>Modul</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__crumb">495 kartu</span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on">Modul<em>25</em></span>
+                <span class="ui-win__nav">Flashcard<em>495</em></span>
+                <span class="ui-win__nav">Kuis<em>12</em></span>
+                <span class="ui-win__nav">Roadmap</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Bab</span><span>Tema</span><span>Status</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 1</span><span class="ui-win__sub">Perkenalan &amp; negara</span><span class="ui-win__st" data-st>Selesai</span></li>
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 2</span><span class="ui-win__sub">Benda &amp; alat kerja</span><span class="ui-win__st" data-st>Selesai</span></li>
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 3</span><span class="ui-win__sub">Tempat &amp; lokasi</span><span class="ui-win__st" data-st>Selesai</span></li>
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 4</span><span class="ui-win__sub">Waktu, hari &amp; aktivitas</span><span class="ui-win__st">Sedang dibuka</span></li>
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 5</span><span class="ui-win__sub">Perpindahan &amp; transportasi</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 6</span><span class="ui-win__sub">Makanan &amp; kegiatan</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 7</span><span class="ui-win__sub">Memberi, menerima &amp; alat</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 8</span><span class="ui-win__sub">Kata sifat &amp; keadaan</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 9</span><span class="ui-win__sub">Kesukaan &amp; kesehatan</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 10</span><span class="ui-win__sub">Posisi, benda &amp; bengkel</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 11</span><span class="ui-win__sub">Pola kalimat kerja</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-win__who">Bab 12</span><span class="ui-win__sub">Ringkasan 1 sampai 12</span><span class="ui-win__st" data-st>Antre</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="rv ui">
+            <div class="rv__bar"><b>Kartu 7 / 20</b><span>·</span><span class="ui-chip ui-chip--accent">Kanji</span><span class="ui-spacer"></span><span>Bab 4</span></div>
+            <div class="rv__glyph">
+              <p class="rv__jp">時間</p>
+              <p class="rv__read">じかん</p>
+              <p class="rv__arti">waktu, jam</p>
+            </div>
+            <p class="rv__ex"><span class="jp">時間がありません。</span><small>jikan ga arimasen. · tidak ada waktu.</small></p>
+            <div class="rv__rates"><span>Lagi</span><span>Hampir</span><span>Bisa</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="cara" aria-labelledby="cara-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="cara-h">Ulangi kartu yang jatuh tempo hari ini.</h2>
+          <p class="t-body">Kartu yang dijawab bisa kembali tiga hari lagi; yang dijawab lagi, besok. Tidak ada tumpukan 495 kartu sekaligus: satu sesi berisi 20 kartu.</p>
+        </div>
+        <p class="t-body">441 kosakata dan 54 kanji dari bab 1 sampai 12 ikut jadwal ini. Kana punya jalurnya sendiri, 46 hiragana dan 46 katakana.</p>
+      </div>
+      <div class="span-6 start-7">
+        <div class="card card--open">
+          <h3>Antrean minggu ini</h3>
+          <p>Setiap kartu menunggu di salah satu keranjang ini.</p>
+          <div class="panel" style="--p-h: 420px">
+            <div class="stage">
+              <div class="ui ui-panel ui-win">
+                <div class="ui-win__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-win__crumb">Manabi <i>/</i> <b>Antrean</b></span><span class="ui-spacer"></span><span class="ui-chip">Hari ini 14</span></div>
+                <div class="ui-win__main">
+                  <div class="ui-win__cols" aria-hidden="true"><span>Keranjang</span><span>Kartu</span><span>Jumlah</span></div>
+                  <ul class="ui-win__rows">
+                    <li class="ui-win__row"><span class="ui-win__who">Hari ini</span><span class="ui-win__sub">Sesi 20 kartu, 18 menit</span><span class="ui-win__st" data-st>14</span></li>
+                    <li class="ui-win__row"><span class="ui-win__who">Besok, H+1</span><span class="ui-win__sub">Kartu yang dinilai lagi</span><span class="ui-win__st" data-st>46</span></li>
+                    <li class="ui-win__row"><span class="ui-win__who">Tiga hari, H+3</span><span class="ui-win__sub">Kartu yang dinilai hampir</span><span class="ui-win__st" data-st>28</span></li>
+                    <li class="ui-win__row"><span class="ui-win__who">Seminggu, H+7</span><span class="ui-win__sub">Kartu yang dinilai bisa</span><span class="ui-win__st" data-st>12</span></li>
+                    <li class="ui-win__row"><span class="ui-win__who">Kotoba</span><span class="ui-win__sub">441 kata, tiga arah</span><span class="ui-win__st" data-st>441</span></li>
+                    <li class="ui-win__row"><span class="ui-win__who">Kanji</span><span class="ui-win__sub">54 kanji kata nyata</span><span class="ui-win__st" data-st>54</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap" aria-labelledby="roadmap-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="roadmap-h">Lima gerbang dari bab 10 ke bab 13.</h2>
+          <p class="t-body">Lima gerbang berjalan berurutan: pola kalimat, partikel, kotoba tiga arah, kanji, lalu satu paragraf jawaban sendiri. Gerbang lewat kalau kuisnya 80% atau lebih, kotoba 85%.</p>
+        </div>
+      </div>
+      <div class="span-6 start-7">
+        <div class="panel" style="--p-h: 420px">
+          <div class="week">
+            <div class="week__caption"><span>Senin sampai Jumat</span><span>45 sampai 60 menit</span></div>
+            <div class="week__row">
+              <span class="is-on">19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+            </div>
+            <div class="week__row">
+              <span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span><span>M</span>
+            </div>
+            <p class="t-small">Hari 19 pola kalimat, 20 partikel, 21 kotoba enam tema, 22 kanji kata nyata, 23 satu paragraf jawaban. Sabtu dan Minggu dipakai mengulang kartu yang tertinggal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Mulai bab pertama hari ini.</h2><p class="t-lead">20 kartu, 18 menit, tanpa memasang apa pun.</p></div>
+        <a class="btn btn--primary" href="#mulai">Mulai belajar</a>
+      </div>
+      <p class="close__word" aria-hidden="true">Manabi JFT</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <p class="footer__logo"><a href="#top"><span class="mark mark--initial" aria-hidden="true">M</span>Manabi JFT</a></p>
+          <p class="footer__lede">Latihan JFT-Basic dari buku Tekisuto IM Japan, untuk calon pekerja yang menyiapkan ujian dari Indonesia.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Belajar</h3><ul><li><a href="#mulai">Modul 25 bab</a></li><li><a href="#cara">Flashcard</a></li><li><a href="#roadmap">Roadmap</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Buku</h3><ul><li><a href="#mulai">Sumber materi</a></li><li><a href="#cara">Jadwal ulang</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Bantuan</h3><ul><li><a href="#cara">Jadwal ulang</a></li><li><a href="#contact">Kontak</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Mulai</h3><ul><li><a href="#mulai">Mulai belajar</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Manabi JFT</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
