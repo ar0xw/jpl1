@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
@@ -129,7 +130,7 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Tekisuto IM Japan · 25 bab, 495 kartu</p>
-        <h1 id="hero-h">JFT&#8209;Basic untuk pekerja</h1>
+        <h1 id="hero-h">Latihan JFT&#8209;Basic untuk pekerja</h1>
         <p class="hero__lead">Buku Tekisuto IM Japan: baca 25 babnya, ulangi 495 kartu sesuai jadwal berjeda, lalu ukur kesiapan lewat kuis. 45 sampai 60 menit sehari.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#mulai">Mulai belajar</a>
@@ -163,7 +164,7 @@
     <div class="wrap">
       <div class="grid">
         <div class="span-5"><h2 id="mulai-h">Satu layar untuk 25 bab dan 495 kartu.</h2></div>
-        <div class="span-6 start-7"><p class="t-body muted">Pilih bab, buka kartu yang jatuh tempo, lalu nilai sendiri: lagi, hampir, atau bisa. Nilai itu yang menentukan kapan kartu kembali. <a class="link" href="#cara">Lihat jadwalnya</a>.</p></div>
+        <div class="span-6 start-7"><p class="t-body">Pilih bab, buka kartu yang jatuh tempo, lalu nilai sendiri: lagi, hampir, atau bisa. Nilai itu yang menentukan kapan kartu kembali. <a class="link" href="#cara">Lihat jadwalnya</a>.</p></div>
       </div>
       <div class="ui app" role="img" aria-label="Jendela aplikasi: daftar 25 bab di kiri, kartu kanji 時間 yang sedang diulang di kanan dengan contoh kalimat dan tiga tombol nilai">
         <div class="app__pane app__pane--list">
@@ -172,7 +173,7 @@
               <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="ui-win__crumb">Manabi <i>/</i> <b>Modul</b></span>
               <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><span class="ui-win__ph">Cari kosakata</span><span class="ui-kbd">/</span></span>
+              <span class="ui-win__crumb">495 kartu</span>
             </div>
             <div class="ui-win__body">
               <nav class="ui-win__side" aria-hidden="true">
@@ -211,7 +212,7 @@
             </div>
             <p class="rv__ex"><span class="jp">時間がありません。</span><small>jikan ga arimasen. · tidak ada waktu.</small></p>
             <div class="rv__rates"><span>Lagi</span><span>Hampir</span><span>Bisa</span></div>
-            <div class="rv__bar"><span>13 kartu lagi sore ini</span><span class="ui-spacer"></span><span>Ulang berikutnya besok 07:30</span></div>
+            <div class="rv__bar"><span>Sisa 13 kartu sore ini</span><span class="ui-spacer"></span><span>Ulang besok</span></div>
           </div>
         </div>
       </div>
@@ -225,28 +226,34 @@
           <h2 id="cara-h">Ulangi kartu yang jatuh tempo hari ini.</h2>
           <p class="t-body">Kartu yang dijawab bisa kembali tiga hari lagi; yang dijawab lagi, besok. Tidak ada tumpukan 495 kartu sekaligus: satu sesi berisi 20 kartu.</p>
         </div>
-        <p class="t-body muted">441 kosakata dan 54 kanji dari bab 1 sampai 12 ikut jadwal ini. Kana punya jalurnya sendiri, 46 hiragana dan 46 katakana.</p>
+        <p class="t-body">441 kosakata dan 54 kanji dari bab 1 sampai 12 ikut jadwal ini. Kana punya jalurnya sendiri, 46 hiragana dan 46 katakana.</p>
       </div>
-      <div class="span-6 start-7 stack-5">
-        <div class="card">
+      <div class="span-6 start-7">
+        <div class="card card--open">
           <h3>Antrean minggu ini</h3>
-          <ul class="rows">
-            <li><span class="rows__name">Besok, H+1<small>Kartu yang belum terbuka</small></span><span class="rows__value">46</span></li>
-            <li><span class="rows__name">Tiga hari, H+3<small>Kartu yang dinilai hampir</small></span><span class="rows__value">28</span></li>
-            <li><span class="rows__name">Seminggu, H+7<small>Kartu yang dinilai bisa</small></span><span class="rows__value">12</span></li>
-            <li><span class="rows__name">Hari ini<small>Sesi 20 kartu, sekitar 18 menit</small></span><span class="rows__value">14</span></li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Dua jalur kartu</h3>
-          <ul class="rows">
-            <li><span class="rows__name">Kotoba<small>441 kata dari 25 bab, tiga arah</small></span><span class="rows__value">441</span></li>
-            <li><span class="rows__name">Kanji<small>54 kanji kata nyata, baca dan tulis</small></span><span class="rows__value">54</span></li>
-            <li><span class="rows__name">Kana<small>46 hiragana dan 46 katakana, jalur sendiri</small></span><span class="rows__value">92</span></li>
-          </ul>
+          <p>Setiap kartu menunggu di salah satu keranjang ini.</p>
+          <div class="panel" style="--p-h: 320px">
+            <div class="stage">
+              <div class="at-fill">
+                <div class="ui ui-panel ui-win">
+                  <div class="ui-win__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-win__crumb">Manabi <i>/</i> <b>Antrean</b></span><span class="ui-spacer"></span><span class="ui-chip">Hari ini 14</span></div>
+                  <div class="ui-win__main">
+                    <div class="ui-win__cols" aria-hidden="true"><span>Keranjang</span><span>Kartu</span><span>Jumlah</span></div>
+                    <ul class="ui-win__rows">
+                      <li class="ui-win__row"><span class="ui-win__who">Hari ini</span><span class="ui-win__sub">Sesi 20 kartu, 18 menit</span><span class="ui-win__st is-you">14</span></li>
+                      <li class="ui-win__row"><span class="ui-win__who">Besok, H+1</span><span class="ui-win__sub">Kartu yang dinilai lagi</span><span class="ui-win__st" data-st>46</span></li>
+                      <li class="ui-win__row"><span class="ui-win__who">Tiga hari, H+3</span><span class="ui-win__sub">Kartu yang dinilai hampir</span><span class="ui-win__st" data-st>28</span></li>
+                      <li class="ui-win__row"><span class="ui-win__who">Seminggu, H+7</span><span class="ui-win__sub">Kartu yang dinilai bisa</span><span class="ui-win__st is-done" data-st>12</span></li>
+                      <li class="ui-win__row"><span class="ui-win__who">Kotoba</span><span class="ui-win__sub">441 kata, tiga arah</span><span class="ui-win__st" data-st>441</span></li>
+                      <li class="ui-win__row"><span class="ui-win__who">Kanji</span><span class="ui-win__sub">54 kanji kata nyata</span><span class="ui-win__st" data-st>54</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
   </section>
 
   <section class="section" id="roadmap" aria-labelledby="roadmap-h">
@@ -254,29 +261,12 @@
       <div class="span-5">
         <div class="section-head">
           <h2 id="roadmap-h">Lima gerbang dari bab 10 ke bab 13.</h2>
-          <p class="t-body">Roadmap membagi lima hari kerja menjadi satu gerbang per hari. Gerbang lewat kalau kuisnya 80% atau lebih.</p>
+          <p class="t-body">Lima gerbang berjalan berurutan: pola kalimat, partikel, kotoba tiga arah, kanji, lalu satu paragraf jawaban sendiri. Gerbang lewat kalau kuisnya 80% atau lebih, kotoba 85%.</p>
         </div>
-        <ul class="rows">
-          <li><span class="rows__name">Hari 19<small>Pola kalimat bab 10</small></span><span class="rows__value">80%</span></li>
-          <li><span class="rows__name">Hari 20<small>Partikel から sampai まで</small></span><span class="rows__value">80%</span></li>
-          <li><span class="rows__name">Hari 21<small>Kotoba enam tema, tiga arah</small></span><span class="rows__value">85%</span></li>
-          <li><span class="rows__name">Hari 22<small>Kanji kata nyata, H+1 dan H+3</small></span><span class="rows__value">80%</span></li>
-          <li><span class="rows__name">Hari 23<small>Satu paragraf jawaban sendiri</small></span><span class="rows__value">Lulus</span></li>
-        </ul>
       </div>
       <div class="span-6 start-7">
-        <div class="card">
-          <h3>Jadwal lima hari</h3>
-          <div class="week">
-            <div class="week__caption"><span>Senin sampai Jumat</span><span>45 sampai 60 menit</span></div>
-            <div class="week__row" aria-hidden="true">
-              <span class="is-on">19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
-            </div>
-            <div class="week__row" aria-hidden="true">
-              <span class="is-on">S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span><span>M</span>
-            </div>
-            <p class="t-small muted">Sabtu dan Minggu dipakai untuk mengulang kartu yang tertinggal, tanpa gerbang baru.</p>
-          </div>
+        <div class="panel">
+          <div class="dg" data-diagram='{"layout":"timeline","steps":[{"label":"Pola kalimat bab 10","sub":"Hari 19","icon":"ui:file-text"},{"label":"Partikel から sampai まで","sub":"Hari 20","icon":"ui:mail-check"},{"label":"Kotoba enam tema","sub":"Hari 21","icon":"ui:landmark"},{"label":"Kanji kata nyata","sub":"Hari 22","icon":"ui:user-plus"},{"label":"Satu paragraf jawaban","sub":"Hari 23","icon":"ui:banknote"}]}'></div>
         </div>
       </div>
     </div>
@@ -315,5 +305,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>
