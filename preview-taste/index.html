@@ -69,6 +69,11 @@
 .week__row span { display: grid; place-items: center; gap: 6px; aspect-ratio: 1 / 1.15; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: var(--t-label); color: var(--muted); }
 .week__row span.is-on { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
 .week__caption { display: flex; justify-content: space-between; font-size: var(--t-small); color: var(--muted); }
+/* the app frame takes what the section head leaves, per screen size (sections-library.md) */
+#mulai .app { height: 470px; }
+.close__word { font-size: clamp(40px, 8vw, 116px); }
+@media (min-width: 640px) and (max-width: 1023px) { #mulai { --h: 2 } #mulai .app { height: 640px; } }
+@media (max-width: 639px) { #mulai { --hm: 2 } #mulai .app { height: 600px; } .hero__facts { display: none; } }
 </style>
 </head>
 <body>
