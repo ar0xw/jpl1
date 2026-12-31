@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/ui/calendar/fragment.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
@@ -254,6 +254,7 @@
           </div>
         </div>
       </div>
+    </div>
   </section>
 
   <section class="section" id="roadmap" aria-labelledby="roadmap-h">
@@ -265,8 +266,40 @@
         </div>
       </div>
       <div class="span-6 start-7">
-        <div class="panel" style="--p-h: calc(100svh - 360px)">
-          <div class="dg" data-diagram='{"layout":"timeline","steps":[{"label":"Pola kalimat bab 10","sub":"Hari 19","icon":"ui:file-text"},{"label":"Partikel から sampai まで","sub":"Hari 20","icon":"ui:mail-check"},{"label":"Kotoba enam tema","sub":"Hari 21","icon":"ui:landmark"},{"label":"Kanji kata nyata","sub":"Hari 22","icon":"ui:user-plus"},{"label":"Satu paragraf jawaban","sub":"Hari 23","icon":"ui:banknote"}]}'></div>
+        <div class="panel" style="--p-h: 420px">
+          <div class="fit" style="--fit-max: 400px" data-ui-loop>
+            <div class="ui ui-panel ui-calendar" data-ui="calendar" data-start="19" data-end="23" data-month="Okt">
+              <div class="ui-cal__head">
+                <div class="ui-cal__month">Okt <span>2026</span></div>
+                <span class="ui-spacer"></span>
+                <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>19 sampai 23 Okt</span>
+                <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M10 4 6 8l4 4"/></svg></span>
+                <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></span>
+              </div>
+              <div class="ui-cal__dow" aria-hidden="true"><span>Se</span><span>Se</span><span>Ra</span><span>Ka</span><span>Ju</span><span>Sa</span><span>Mi</span></div>
+              <div class="ui-cal__days">
+                <span class="ui-cal__d is-out"><b>28</b></span><span class="ui-cal__d is-out"><b>29</b></span><span class="ui-cal__d is-out"><b>30</b></span><span class="ui-cal__d" data-d="1"><b>1</b></span><span class="ui-cal__d" data-d="2"><b>2</b></span><span class="ui-cal__d" data-d="3"><b>3</b></span><span class="ui-cal__d" data-d="4"><b>4</b></span>
+                <span class="ui-cal__d" data-d="5"><b>5</b></span><span class="ui-cal__d" data-d="6"><b>6</b></span><span class="ui-cal__d" data-d="7"><b>7</b></span><span class="ui-cal__d" data-d="8"><b>8</b></span><span class="ui-cal__d" data-d="9"><b>9</b></span><span class="ui-cal__d" data-d="10"><b>10</b></span><span class="ui-cal__d" data-d="11"><b>11</b></span>
+                <span class="ui-cal__d" data-d="12"><b>12</b></span><span class="ui-cal__d" data-d="13"><b>13</b></span><span class="ui-cal__d" data-d="14"><b>14</b></span><span class="ui-cal__d" data-d="15"><b>15</b></span><span class="ui-cal__d" data-d="16"><b>16</b></span><span class="ui-cal__d" data-d="17"><b>17</b></span><span class="ui-cal__d" data-d="18"><b>18</b></span>
+                <span class="ui-cal__d is-today" data-d="19"><b>19</b></span><span class="ui-cal__d" data-d="20"><b>20</b></span><span class="ui-cal__d" data-d="21"><b>21</b></span><span class="ui-cal__d" data-d="22"><b>22</b></span><span class="ui-cal__d is-mark" data-d="23"><b>23</b></span><span class="ui-cal__d" data-d="24"><b>24</b></span><span class="ui-cal__d" data-d="25"><b>25</b></span>
+                <span class="ui-cal__d" data-d="26"><b>26</b></span><span class="ui-cal__d" data-d="27"><b>27</b></span><span class="ui-cal__d" data-d="28"><b>28</b></span><span class="ui-cal__d" data-d="29"><b>29</b></span><span class="ui-cal__d" data-d="30"><b>30</b></span><span class="ui-cal__d" data-d="31"><b>31</b></span><span class="ui-cal__d is-out"><b>1</b></span>
+              </div>
+              <div class="ui-cal__events">
+                <div class="ui-cal__ev" data-ev="19">
+                  <span class="ui-cal__date"><b>19</b><i>Okt</i></span>
+                  <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Pola kalimat bab 10</span><span class="ui-cal__evsub">Gerbang 1, kuis 80%</span></span>
+                </div>
+                <div class="ui-cal__ev" data-ev="21">
+                  <span class="ui-cal__date"><b>21</b><i>Okt</i></span>
+                  <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Kotoba enam tema</span><span class="ui-cal__evsub">Gerbang 3, kuis 85%</span></span>
+                </div>
+                <div class="ui-cal__ev" data-ev="23">
+                  <span class="ui-cal__date"><b>23</b><i>Okt</i></span>
+                  <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Satu paragraf jawaban</span><span class="ui-cal__evsub">Gerbang 5, masuk bab 13</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -305,6 +338,10 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module">
+import ui from './assets/ui/ui.js';
+ui.startAll(document);
+</script>
+
 </body>
 </html>
