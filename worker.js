@@ -14,6 +14,8 @@ const ALLOWED_HOSTS = new Set([
   'jpl1.aridlwan1.workers.dev',
   'jpl1.my.id',
   'www.jpl1.my.id',
+  'inpdia.my.id',
+  'www.inpdia.my.id',
   'localhost',
   '127.0.0.1',
 ]);
@@ -354,6 +356,28 @@ function ensurePageHitsSchema(env) {
   return pageHitsSchemaPromise;
 }
 
+function normalizeStudyLogs(raw) {
+  if (!Array.isArray(raw)) return null;
+  const out = [];
+  raw.slice(0, 400).forEach((item) => {
+    if (!item || typeof item !== 'object') return;
+    const date = String(item.date || '').slice(0, 10);
+    const start = String(item.start || '').slice(0, 5);
+    const end = String(item.end || '').slice(0, 5);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    if (!/^\d{2}:\d{2}$/.test(start) || !/^\d{2}:\d{2}$/.test(end)) return;
+    out.push({
+      id: String(item.id || '').slice(0, 40) || `${date}-${start.replace(':', '')}`,
+      date,
+      start,
+      end,
+      topic: String(item.topic || '').slice(0, 160),
+      note: String(item.note || '').slice(0, 240),
+    });
+  });
+  return out;
+}
+
 async function mergeUserData(env, sub, patch) {
   const row = await loadUser(env, sub);
   if (!row) throw new HttpError(401, 'Akun tidak ditemukan, silakan login ulang.');
@@ -361,6 +385,8 @@ async function mergeUserData(env, sub, patch) {
   if (Array.isArray(patch.katakanaMastered)) row.data.katakanaMastered = patch.katakanaMastered;
   if (patch.progress && typeof patch.progress === 'object') row.data.progress = patch.progress;
   if (patch.timeline && typeof patch.timeline === 'object') row.data.timeline = patch.timeline;
+  const studyLogs = normalizeStudyLogs(patch.studyLogs);
+  if (studyLogs) row.data.studyLogs = studyLogs;
   await saveUser(env, row);
   return row;
 }
@@ -579,6 +605,13 @@ async function handleApi(request, env, url, origin) {
       await env.DB.prepare('DELETE FROM admin_roles WHERE email = ?').bind(email).run();
     }
     return json({ ok: true, email, admin: makeAdmin, by: session.email }, 200, origin);
+  }
+
+  if (method === 'GET' && path === '/api/study-logs') {
+    const session = await requireUser(env, request);
+    const row = await loadUser(env, session.sub);
+    const logs = row && row.data ? normalizeStudyLogs(row.data.studyLogs) || [] : [];
+    return json({ logs, updated_at: (row && row.updated_at) || 0 }, 200, origin);
   }
 
   if (method === 'POST' && (path === '/api/progress' || path === '/api/sync')) {
