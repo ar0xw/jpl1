@@ -173,6 +173,12 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 .card--open > h3 { margin-bottom: var(--s-2); }
 .card--open > p { color: var(--muted); max-width: 40ch; }
 .card--open > .panel { margin-top: var(--s-6); border: 1px solid var(--line-strong); border-radius: 0; background: var(--p-surface); }
+/* the queue and the roadmap: the window sits on the paper itself, not on a lit stage */
+#cara .panel, #roadmap .panel { height: auto; min-height: 0; background: none; border: 0; border-radius: 0; }
+#cara .panel::after, #roadmap .panel::after { display: none; }
+#cara .panel .stage, #roadmap .panel .stage { position: static; }
+#cara .panel .stage > *, #roadmap .panel .stage > * { position: static; }
+#cara .panel .ui-win, #roadmap .panel .ui-calendar { width: 100%; max-width: none; box-shadow: none; border: 1px solid var(--line-strong); border-radius: 0; }
 .panel { border-radius: 0; }
 .panel > .fit { margin-inline: auto; }
 .panel .ui-panel { border-radius: 0; box-shadow: none; }
@@ -355,7 +361,7 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
           <p>Setiap kartu menunggu di salah satu keranjang ini.</p>
           <div class="panel" style="--p-h: 420px">
             <div class="stage">
-              <div class="ui ui-panel ui-win">
+              <div class="ui ui-panel ui-win ui-win--compact">
                   <div class="ui-win__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-win__crumb">Manabi <i>/</i> <b>Antrean</b></span><span class="ui-spacer"></span><span class="ui-chip">Hari ini 14</span></div>
                   <div class="ui-win__main">
                     <div class="ui-win__cols" aria-hidden="true"><span>Keranjang</span><span>Kartu</span><span>Jumlah</span></div>
