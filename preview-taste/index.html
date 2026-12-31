@@ -69,10 +69,30 @@
 .week__row span { display: grid; place-items: center; gap: 6px; aspect-ratio: 1 / 1.15; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: var(--t-label); color: var(--muted); }
 .week__row span.is-on { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
 .week__caption { display: flex; justify-content: space-between; font-size: var(--t-small); color: var(--muted); }
+/* app frame (sections-library.md, app-frame): the window is the frame, the panes are its columns */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
 /* the app frame takes what the section head leaves, per screen size (sections-library.md) */
 #mulai .app { height: 470px; }
 .close__word { font-size: clamp(40px, 8vw, 116px); }
-@media (min-width: 640px) and (max-width: 1023px) { #mulai { --h: 2 } #mulai .app { height: 640px; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (min-width: 640px) and (max-width: 1023px) { #mulai .app { height: 480px; } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
 @media (max-width: 639px) { #mulai { --hm: 2 } #mulai .app { height: 600px; } .hero__facts { display: none; } }
 </style>
 </head>
@@ -106,8 +126,8 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Tekisuto IM Japan · 25 bab, 495 kartu</p>
-        <h1 id="hero-h">Latihan JFT&#8209;Basic untuk IM Japan</h1>
-        <p class="hero__lead">Baca 25 bab buku aslinya, ulangi 495 kartu sesuai jadwal berjeda, lalu ukur kesiapan lewat kuis. 45 sampai 60 menit sehari.</p>
+        <h1 id="hero-h">JFT&#8209;Basic untuk pekerja</h1>
+        <p class="hero__lead">Buku Tekisuto IM Japan: baca 25 babnya, ulangi 495 kartu sesuai jadwal berjeda, lalu ukur kesiapan lewat kuis. 45 sampai 60 menit sehari.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#mulai">Mulai belajar</a>
           <a class="btn btn--secondary" href="#cara">Baca cara ulang</a>
