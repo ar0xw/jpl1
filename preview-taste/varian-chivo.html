@@ -77,6 +77,9 @@
 .week__row span.is-on { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
 .week__caption { display: flex; justify-content: space-between; font-size: var(--t-small); color: var(--ink); }
 .close__word { font-size: clamp(40px, 8vw, 116px); }
+.ui-panel--pad { padding: var(--s-6); display: block; background: var(--u-bg); }
+.week-panel { min-height: calc(100svh - 344px); display: flex; align-items: center; }
+.week { gap: var(--s-4); }
 @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 @media (min-width: 640px) and (max-width: 1023px) { #mulai .app { height: 480px; } }
 @media (max-width: 1023px) {
@@ -228,26 +231,20 @@
         <p class="t-body">441 kosakata dan 54 kanji dari bab 1 sampai 12 ikut jadwal ini. Kana punya jalurnya sendiri, 46 hiragana dan 46 katakana.</p>
       </div>
       <div class="span-6 start-7">
-        <div class="card card--open">
-          <h3>Antrean minggu ini</h3>
-          <p>Setiap kartu menunggu di salah satu keranjang ini.</p>
-          <div class="panel" style="--p-h: 420px">
-            <div class="stage">
-              <div class="ui ui-panel ui-win">
-                <div class="ui-win__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-win__crumb">Manabi <i>/</i> <b>Antrean</b></span><span class="ui-spacer"></span><span class="ui-chip">Hari ini 14</span></div>
-                <div class="ui-win__main">
-                  <div class="ui-win__cols" aria-hidden="true"><span>Keranjang</span><span>Kartu</span><span>Jumlah</span></div>
-                  <ul class="ui-win__rows">
-                    <li class="ui-win__row"><span class="ui-win__who">Hari ini</span><span class="ui-win__sub">Sesi 20 kartu, 18 menit</span><span class="ui-win__st" data-st>14</span></li>
-                    <li class="ui-win__row"><span class="ui-win__who">Besok, H+1</span><span class="ui-win__sub">Kartu yang dinilai lagi</span><span class="ui-win__st" data-st>46</span></li>
-                    <li class="ui-win__row"><span class="ui-win__who">Tiga hari, H+3</span><span class="ui-win__sub">Kartu yang dinilai hampir</span><span class="ui-win__st" data-st>28</span></li>
-                    <li class="ui-win__row"><span class="ui-win__who">Seminggu, H+7</span><span class="ui-win__sub">Kartu yang dinilai bisa</span><span class="ui-win__st" data-st>12</span></li>
-                    <li class="ui-win__row"><span class="ui-win__who">Kotoba</span><span class="ui-win__sub">441 kata, tiga arah</span><span class="ui-win__st" data-st>441</span></li>
-                    <li class="ui-win__row"><span class="ui-win__who">Kanji</span><span class="ui-win__sub">54 kanji kata nyata</span><span class="ui-win__st" data-st>54</span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+        <h3>Antrean minggu ini</h3>
+        <p class="t-body">Setiap kartu menunggu di salah satu keranjang ini.</p>
+        <div class="ui ui-panel ui-win ui-panel--pad">
+          <div class="ui-win__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-win__crumb">Manabi <i>/</i> <b>Antrean</b></span><span class="ui-spacer"></span><span class="ui-chip">Hari ini 14</span></div>
+          <div class="ui-win__main">
+            <div class="ui-win__cols" aria-hidden="true"><span>Keranjang</span><span>Kartu</span><span>Jumlah</span></div>
+            <ul class="ui-win__rows">
+              <li class="ui-win__row"><span class="ui-win__who">Hari ini</span><span class="ui-win__sub">Sesi 20 kartu, 18 menit</span><span class="ui-win__st" data-st>14</span></li>
+              <li class="ui-win__row"><span class="ui-win__who">Besok, H+1</span><span class="ui-win__sub">Kartu yang dinilai lagi</span><span class="ui-win__st" data-st>46</span></li>
+              <li class="ui-win__row"><span class="ui-win__who">Tiga hari, H+3</span><span class="ui-win__sub">Kartu yang dinilai hampir</span><span class="ui-win__st" data-st>28</span></li>
+              <li class="ui-win__row"><span class="ui-win__who">Seminggu, H+7</span><span class="ui-win__sub">Kartu yang dinilai bisa</span><span class="ui-win__st" data-st>12</span></li>
+              <li class="ui-win__row"><span class="ui-win__who">Kotoba</span><span class="ui-win__sub">441 kata, tiga arah</span><span class="ui-win__st" data-st>441</span></li>
+              <li class="ui-win__row"><span class="ui-win__who">Kanji</span><span class="ui-win__sub">54 kanji kata nyata</span><span class="ui-win__st" data-st>54</span></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -263,7 +260,7 @@
         </div>
       </div>
       <div class="span-6 start-7">
-        <div class="panel" style="--p-h: calc(100svh - 344px)">
+        <div class="ui ui-panel ui-panel--pad week-panel">
           <div class="week">
             <div class="week__caption"><span>Senin sampai Jumat</span><span>45 sampai 60 menit</span></div>
             <div class="week__row">
