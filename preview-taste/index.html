@@ -70,7 +70,7 @@
 /* the week the roadmap section plans, seven tiles on the section's right column */
 .week { display: grid; gap: var(--s-2); }
 .week__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-2); }
-.week__row span { display: grid; place-items: center; gap: 6px; aspect-ratio: 1 / 1.15; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: var(--t-label); color: var(--muted); }
+.week__row span { display: grid; place-items: center; gap: 6px; aspect-ratio: 1 / 1.15; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: var(--t-label); color: var(--ink); }
 .week__row span.is-on { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
 .week__caption { display: flex; justify-content: space-between; font-size: var(--t-small); color: var(--muted); }
 /* app frame (sections-library.md, app-frame): the window is the frame, the panes are its columns */
@@ -82,6 +82,7 @@
 /* the app frame takes what the section head leaves, per screen size (sections-library.md) */
 #mulai .app { height: 470px; }
 .close__word { font-size: clamp(40px, 8vw, 116px); }
+.footer__logo a { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--font-display); font-size: 20px; color: var(--ink); text-decoration: none; }
 @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 @media (min-width: 640px) and (max-width: 1023px) { #mulai .app { height: 480px; } }
 @media (max-width: 1023px) {
@@ -292,7 +293,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">M</span>Manabi JFT</a>
+          <p class="footer__logo"><a href="#top"><span class="mark mark--initial" aria-hidden="true">M</span>Manabi JFT</a></p>
           <p class="footer__lede">Latihan JFT-Basic dari buku Tekisuto IM Japan, untuk calon pekerja yang menyiapkan ujian dari Indonesia.</p>
         </div>
         <div class="span-2 footer__col"><h3>Belajar</h3><ul><li><a href="#mulai">Modul 25 bab</a></li><li><a href="#cara">Flashcard</a></li><li><a href="#roadmap">Roadmap</a></li></ul></div>
