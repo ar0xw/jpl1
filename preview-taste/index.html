@@ -87,13 +87,17 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
   .hero--split .hero__media { grid-column: 8 / -1; }
 }
 .hero__media { background: transparent; border-radius: 0; }
-.hero__media > .rv { border: 1px solid var(--line-strong); background: var(--p-surface); }
+.hero__media > .rv { position: absolute; inset: 0; border: 1px solid var(--line-strong); background: var(--p-surface); }
 .hero__media > .rv .rv__rates span:last-child { background: var(--ink); border-color: var(--ink); color: var(--p-bg); }
 .hero__media .ly-float { border-radius: 0; box-shadow: none; border-color: var(--line-strong); }
 
 /* the review card: one kanji, its reading, three plain answers */
-.rv { gap: var(--s-4); padding: var(--s-6); }
-.rv__bar { font: 400 11px/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.rv { display: flex; flex-direction: column; gap: var(--s-4); height: 100%; padding: var(--s-6); }
+.rv__bar { display: flex; align-items: center; gap: var(--s-3); font: 400 11px/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-muted); }
+.rv__glyph { flex: 1 1 auto; display: grid; place-items: center; align-content: center; gap: var(--s-2); text-align: center; padding: var(--s-6) 0; }
+.rv__glyph p { margin: 0; }
+.rv__rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rv__rates span { display: grid; place-items: center; border-radius: 0; border: 1px solid var(--u-line-2); }
 .rv__bar b { font-weight: 500; }
 .rv__jp { font-family: "Noto Serif JP", serif; font-weight: 500; font-size: clamp(64px, 8vw, 118px); }
 .rv__read { font-family: "Noto Serif JP", serif; font-size: var(--t-body); color: var(--accent); }
