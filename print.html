@@ -442,6 +442,115 @@
     }
 
     /* =========================================================================
+       KARTU POIN PENTING BAB 1–12
+       ========================================================================= */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 4mm;
+      flex: 1;
+      min-height: 0;
+      font-family: 'Archivo', 'Noto Sans JP', sans-serif;
+    }
+
+    body.is-landscape .summary-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-height: 0;
+      padding: 8px 9px;
+      overflow: hidden;
+      border: 1.5px solid #0f172a;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .summary-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .summary-num {
+      flex: none;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 7.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+    }
+
+    .summary-title {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 9.5px;
+      line-height: 1.38;
+      color: #334155;
+    }
+
+    .summary-list li {
+      position: relative;
+      padding-left: 9px;
+    }
+
+    .summary-list li::before {
+      content: '';
+      position: absolute;
+      top: 0.48em;
+      left: 0;
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background: #2563EB;
+    }
+
+    .summary-list b {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .summary-tip {
+      flex: none;
+      margin-top: auto;
+      padding: 4px 6px;
+      border-left: 2.5px solid #2563EB;
+      border-radius: 0 5px 5px 0;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 8.5px;
+      line-height: 1.35;
+    }
+
+    .summary-tip b {
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+
+    /* =========================================================================
        MEDIA PRINT CSS: OPTIMALISASI KERTAS A4 & FIT-TO-PAGE
        ========================================================================= */
     @media print {
@@ -496,6 +605,13 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
+
+      .summary-card,
+      .summary-num,
+      .summary-tip {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
     }
   </style>
   <link rel="stylesheet" href="data/washi-theme.css" />
@@ -536,6 +652,9 @@
           <option value="benda">Semua Kata Benda (11 Lembar)</option>
           <option value="imjapan">Semua Tekisuto no Kotoba (37 Lembar)</option>
           <option value="fav" id="printOptFav">Favorit (0 Kata)</option>
+        </optgroup>
+        <optgroup label="Ringkasan Belajar">
+          <option value="ringkasan">Poin Penting Bab 1–12 (12 Kartu • 2 Lembar)</option>
         </optgroup>
       </select>
     </div>
@@ -601,6 +720,10 @@
     <!-- Menu Cetak Layout -->
     <div class="control-group" style="margin-top: auto;">
       <label class="control-label">Menu Cetak Layout</label>
+      <a href="print.html?filter=ringkasan" class="btn btn-secondary" style="flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; border-color: #fcd34d; background: #fefce8; color: #713f12; text-align: left;">
+        <strong style="font-size: 12.5px;">Poin Penting Bab 1–12</strong>
+        <span style="font-size: 10.5px; font-weight: 600; line-height: 1.3; opacity: 0.85;">12 kartu ringkasan · 6 kartu/lembar A4 (2×3 potret / 3×2 lanskap)</span>
+      </a>
       <a href="print-kanji-flashcard.html" class="btn btn-secondary" style="flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; border-color: #93c5fd; background: #eff6ff; color: #1e3a8a; text-align: left;">
         <strong style="font-size: 12.5px;">Flashcard Kanji</strong>
         <span style="font-size: 10.5px; font-weight: 600; line-height: 1.3; opacity: 0.85;">Lipat 6 × 3,5 cm · 10 kartu/lembar A4 lanskap · duplex 20</span>
@@ -662,6 +785,165 @@
   </script>
   <script>
     const CARDS_PER_PAGE = 24;
+
+    const RINGKASAN_BAB = [
+      {
+        num: 1, title: 'Perkenalan &amp; Negara',
+        points: [
+          '<b>（人）は～です</b> · negatif <b>じゃ／ではありません</b>',
+          '<b>は</b> dibaca <b>wa</b>; <b>も</b> = juga; <b>の</b> = milik/atribut',
+          '<b>だれ／どなた</b> = siapa; <b>何さい／おいくつ</b> = umur',
+          '<b>～は～の～です</b> · <b>お国はどちらですか</b>',
+          '<b>～は～ですか</b> = pertanyaan ya/tidak'
+        ],
+        tip: 'Jangan campur <b>じゃ</b> dan <b>では</b>. Kata <b>こんにちは</b> juga dibaca “wa”.'
+      },
+      {
+        num: 2, title: 'Benda &amp; Alat Kerja',
+        points: [
+          '<b>これ・それ・あれ</b> berdiri sendiri; <b>この・その・あの</b> + benda',
+          '<b>～は何ですか</b> · <b>～はだれの～ですか</b>',
+          '<b>～は～ですか</b> → <b>はい、そうです</b>／<b>いいえ、ちがいます</b>',
+          '<b>～ですか、～ですか</b> = pertanyaan pilihan'
+        ],
+        tip: '<b>これ本</b> salah → <b>この本</b>. <b>そうです</b> = ya, benar.'
+      },
+      {
+        num: 3, title: 'Tempat &amp; Lokasi',
+        points: [
+          '<b>ここ・そこ・あそこ</b> = tempat; <b>こちら・そちら・あちら</b> = sopan',
+          '<b>～はどこですか</b> · <b>～はここです</b>',
+          '<b>～はいくらですか</b> = menanyakan harga',
+          '<b>どこの・何の～ですか</b>'
+        ],
+        tip: '<b>ここ</b> (tempat) ≠ <b>これ</b> (benda). Harga = <b>いくら</b>, tempat = <b>どこ</b>.'
+      },
+      {
+        num: 4, title: 'Waktu, Hari &amp; Aktivitas',
+        points: [
+          '<b>～ます／ません／ました／ませんでした</b>',
+          '<b>〔時間・曜日〕に～ます</b> · <b>～から～まで～ます</b>',
+          '<b>何時ですか</b> · <b>何時から／までですか</b>',
+          '<b>～は～から／までですか</b>'
+        ],
+        tip: 'Tanpa <b>に</b> untuk <b>きょう・あした・きのう・まいにち</b>. Jam 4 = <b>よじ</b>, jam 7 = <b>しちじ</b>.'
+      },
+      {
+        num: 5, title: 'Perpindahan &amp; Transportasi',
+        points: [
+          '<b>～へ（に）行きます・来ます・かえります</b>',
+          '<b>どこへ行きますか</b> · <b>いつ～ますか</b>',
+          '<b>～で行きます</b> = naik alat transportasi',
+          '<b>～と行きます</b> = dengan siapa'
+        ],
+        tip: '<b>へ</b> dibaca <b>e</b>. Jalan kaki = <b>あるいて</b>, bukan <b>あるいてで</b>.'
+      },
+      {
+        num: 6, title: 'Makanan &amp; Kegiatan',
+        points: [
+          '<b>～を～ます</b> = objek tindakan',
+          '<b>～で～ます</b> = tempat aktivitas',
+          '<b>～ませんか → ～ましょう</b> = ajakan',
+          '<b>何も～ません</b> = tidak melakukan apa pun'
+        ],
+        tip: '<b>を</b> ≠ <b>で</b>. <b>何も</b> wajib diikuti bentuk negatif.'
+      },
+      {
+        num: 7, title: 'Memberi, Menerima &amp; Alat',
+        points: [
+          '<b>～で～ます</b> = alat atau cara',
+          '<b>～に～をあげます</b> · <b>～に（から）～をもらいます</b>',
+          '<b>～は（わたしに）～をくれます</b>',
+          '<b>もう～ました</b> = sudah'
+        ],
+        tip: 'Untuk penerima “saya” pakai <b>くれます</b>, bukan <b>あげます</b>. <b>もらいます</b> boleh <b>に</b> atau <b>から</b>.'
+      },
+      {
+        num: 8, title: 'Kata Sifat &amp; Keadaan',
+        points: [
+          '<b>な形容詞 + です／じゃありません</b>',
+          '<b>い形容詞 + です／くないです</b>',
+          '<b>とても + positif</b>; <b>あまり + negatif</b>',
+          '<b>な + 名詞</b>; <b>い + 名詞</b>',
+          '<b>どんな～ですか</b> · <b>どれですか</b>'
+        ],
+        tip: '<b>きれい・ゆうめい</b> = な形容詞 walau berakhiran い. <b>高い → 高くない</b>.'
+      },
+      {
+        num: 9, title: 'Kesukaan, Kemampuan &amp; Kesehatan',
+        points: [
+          '<b>すき・きらい・上手・下手・分かります + が</b>',
+          '<b>～があります</b> = memiliki',
+          '<b>どうして～か → ～から</b>',
+          '<b>よく・だいたい・たくさん・少し</b>; <b>あまり・ぜんぜん + negatif</b>'
+        ],
+        tip: '<b>すき／上手／分かります</b> pakai <b>が</b>, bukan <b>を</b>. <b>あまり／ぜんぜん</b> wajib negatif.'
+      },
+      {
+        num: 10, title: 'Posisi, Benda &amp; Bengkel',
+        points: [
+          '<b>います</b> (makhluk hidup) vs <b>あります</b> (benda)',
+          '<b>〔場所〕に～がいます／あります</b>',
+          '<b>～の上・下・中・前・後ろ・隣</b>',
+          '<b>だれもいません／何もありません</b>',
+          '<b>～や～や～（など）</b>'
+        ],
+        tip: '<b>に</b> = lokasi keberadaan; <b>で</b> = tempat aktivitas.'
+      },
+      {
+        num: 11, title: 'Jumlah, Keluarga &amp; Pelatihan',
+        points: [
+          '<b>ひとつ・ふたつ…とお</b>; satuan <b>～だい・～まい・～はい・～にん</b>',
+          '<b>～日・～週間・～か月・～年</b>',
+          '<b>〔期間〕に～かい</b> = frekuensi',
+          '<b>～だけ</b> = hanya; <b>～から～まで～かかります</b>'
+        ],
+        tip: '<b>いっぱい・ろっぽん・はっぴき</b> (bukan いちはい…). Orang: <b>ひとり・ふたり・よにん</b>.'
+      },
+      {
+        num: 12, title: 'Musim, Cuaca &amp; Perbandingan',
+        points: [
+          '<b>名詞／な形容詞 でした／じゃありませんでした</b>',
+          '<b>い形容詞 かったです／くなかったです</b>',
+          '<b>AはBより～です</b>',
+          '<b>AとBとどちらが～ですか → ～のほうが</b>',
+          '<b>～の中で～がいちばん～です</b> · <b>どちらも～です</b>'
+        ],
+        tip: '<b>たかいでした</b> salah → <b>たかかったです</b>. Negatif lampau: <b>たかくなかったです</b>.'
+      }
+    ];
+
+    function renderRingkasanPages(container) {
+      const perSheet = 6;
+      const totalSheets = Math.ceil(RINGKASAN_BAB.length / perSheet);
+      for (let p = 0; p < totalSheets; p++) {
+        const items = RINGKASAN_BAB.slice(p * perSheet, (p + 1) * perSheet);
+        const sheet = document.createElement('section');
+        sheet.className = 'a4-sheet';
+        sheet.innerHTML = `
+          <header class="sheet-header">
+            <div><h1 class="sheet-title">Poin Penting Bab 1–12</h1></div>
+            <div class="sheet-sub">Ringkasan pola &amp; jebakan • Lembar ${p + 1} dari ${totalSheets}</div>
+          </header>
+          <div class="summary-grid">
+            ${items.map(b => `
+              <article class="summary-card">
+                <div class="summary-head">
+                  <span class="summary-num">BAB ${b.num}</span>
+                  <h2 class="summary-title">${b.title}</h2>
+                </div>
+                <ul class="summary-list">${b.points.map(point => `<li>${point}</li>`).join('')}</ul>
+                <div class="summary-tip"><b>Ingat:</b> ${b.tip}</div>
+              </article>`).join('')}
+          </div>
+          <footer class="sheet-footer">
+            <span>Ringkasan Belajar Bahasa Jepang • Bab 1–12</span>
+            <span>Hal. ${p + 1} / ${totalSheets}</span>
+          </footer>
+        `;
+        container.appendChild(sheet);
+      }
+    }
 
     function toggleSidebar() {
       document.body.classList.toggle('sidebar-collapsed');
@@ -727,6 +1009,14 @@
       const imgStyle = document.getElementById('illustrationStyle')?.value || 'modern';
       const container = document.getElementById('pagesContainer');
       container.innerHTML = '';
+
+      if (filter === 'ringkasan') {
+        renderRingkasanPages(container);
+        toggleLayout();
+        document.getElementById('infoCardCount').textContent = RINGKASAN_BAB.length;
+        document.getElementById('infoPageCount').textContent = Math.ceil(RINGKASAN_BAB.length / 6);
+        return;
+      }
 
       // Check if 3-page batch is selected (e.g. kerja_4-6)
       if (filter.includes('_')) {
