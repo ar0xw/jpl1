@@ -95,8 +95,8 @@
    "width": 390,
    "height": 844,
    "navH": 56,
-   "scrollHeight": 4570,
-   "screens": 5.41,
+   "scrollHeight": 4561,
+   "screens": 5.4,
    "sections": [
     {
      "n": 1,
@@ -140,9 +140,9 @@
      "id": "cara",
      "cls": "section ground-surface",
      "top": 1712,
-     "h": 978,
+     "h": 977,
      "hScreens": 1.16,
-     "offGrid": 134,
+     "offGrid": 133,
      "tiles": [
       {
        "file": "mobile-sec-03-a.jpg",
@@ -150,7 +150,7 @@
       },
       {
        "file": "mobile-sec-03-b.jpg",
-       "scrollY": 1846
+       "scrollY": 1845
       }
      ]
     },
@@ -159,18 +159,18 @@
      "tag": "section",
      "id": "roadmap",
      "cls": "section",
-     "top": 2691,
-     "h": 905,
-     "hScreens": 1.07,
-     "offGrid": 61,
+     "top": 2689,
+     "h": 915,
+     "hScreens": 1.08,
+     "offGrid": 71,
      "tiles": [
       {
        "file": "mobile-sec-04-a.jpg",
-       "scrollY": 2691
+       "scrollY": 2689
       },
       {
        "file": "mobile-sec-04-b.jpg",
-       "scrollY": 2752
+       "scrollY": 2760
       }
      ]
     },
@@ -179,18 +179,18 @@
      "tag": "footer",
      "id": "contact",
      "cls": "footer closing",
-     "top": 3596,
-     "h": 974,
-     "hScreens": 1.15,
-     "offGrid": 130,
+     "top": 3605,
+     "h": 957,
+     "hScreens": 1.13,
+     "offGrid": 113,
      "tiles": [
       {
        "file": "mobile-sec-05-a.jpg",
-       "scrollY": 3596
+       "scrollY": 3605
       },
       {
        "file": "mobile-sec-05-b.jpg",
-       "scrollY": 3726
+       "scrollY": 3717
       }
      ]
     }
@@ -198,5 +198,5 @@
    "consoleErrors": []
   }
  },
- "at": "2026-12-31T13:57:48.235Z"
+ "at": "2026-12-31T14:13:24.365Z"
 }
