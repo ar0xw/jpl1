@@ -143,7 +143,7 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 @media (max-width: 767px) { .split-copy { grid-template-columns: minmax(0, 1fr); } }
 
 /* the app frame: a screenshot on paper, square, hairline, no floating windows */
-.app.ui { margin-top: var(--s-8); border: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; background: var(--p-surface); }
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-8); border: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; background: var(--p-surface); }
 .app > .app__pane + .app__pane { border-left: 1px solid var(--line); }
 .app > .app__pane::after { background: linear-gradient(transparent, var(--p-surface)); }
 .app .ui-panel { border-radius: 0; box-shadow: none; border: 0; }
