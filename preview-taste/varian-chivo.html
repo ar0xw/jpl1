@@ -82,7 +82,7 @@
 .week-panel { min-height: calc(100svh - 460px); display: flex; align-items: center; }
 .week { gap: var(--s-4); }
 @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-@media (min-width: 640px) and (max-width: 1023px) { #mulai .app { height: 480px; } }
+@media (min-width: 640px) and (max-width: 1023px) { #mulai .app { height: 480px; } .rv__ex { display: none; } }
 @media (max-width: 1023px) {
   .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .app > .app__pane--list { max-height: 252px; }
@@ -101,6 +101,7 @@
   .hero__media .ly-float { display: none; }
   .hero__media .rv__bar { display: none; }
   .close__word { font-size: 34px; }
+  #cara, #roadmap { --hm: 2 }
 }
 </style>
 </head>
@@ -143,6 +144,7 @@
         <dl class="hero__facts">
           <div><dt>Bab buku</dt><dd>25</dd></div>
           <div><dt>Kartu</dt><dd>495</dd></div>
+          <div><dt>Kanji</dt><dd>54</dd></div>
           <div><dt>Target lulus</dt><dd>80%</dd></div>
         </dl>
       </div>
