@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-type="software" data-radius="soft" data-buttons="tonal" data-motion>
+<html lang="id" data-type="software" data-radius="sharp" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,77 +12,136 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="share.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#eee6d4">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400..700&family=Chivo+Mono:wght@400..500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Chivo+Mono:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
-
+<link rel="stylesheet" href="assets/ui/calendar/fragment.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/cursor-spotlight/moment.js">
 <style>
 :root {
-  --p-bg: #ffffff; --p-surface: #f2f4f5; --p-ink: #00182f; --p-muted: #4a5b6e;
-  --p-accent: #014a7c; --p-accent-ink: #ffffff; --p-action: #014a7c; --p-action-ink: #ffffff;
-  --p-inv-bg: #00182f; --p-inv-surface: #0d263c; --p-inv-ink: #ffffff; --p-inv-muted: #949fab;
-  --p-inv-accent: #ffffff; --p-inv-accent-ink: #00182f; --p-inv-action: #ffffff; --p-inv-action-ink: #00182f;
-  --font-display: "Chivo", system-ui, sans-serif;
-  --font-text: "Chivo", system-ui, sans-serif;
+  /* warm printing paper, one ink, one deep blue for the rare accent: the client's JPF blue, warmed to the ground */
+  --p-bg: #eee6d4; --p-surface: #f7f1e2; --p-ink: #1b1916; --p-muted: #655c4e;
+  --p-accent: #1d4e7c; --p-accent-ink: #f7f1e2; --p-action: #1b1916; --p-action-ink: #f7f1e2;
+  --p-inv-bg: #1b1916; --p-inv-surface: #29251f; --p-inv-ink: #f2ebda; --p-inv-muted: #a79d8b;
+  --p-inv-accent: #f2ebda; --p-inv-accent-ink: #1b1916; --p-inv-action: #f2ebda; --p-inv-action-ink: #1b1916;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-text: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "Chivo Mono", ui-monospace, monospace;
   --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-  --ly-scale: 0.96;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+  --ly-scale: 0.98;
+  --r-sm: 2px; --r-md: 0px; --r-lg: 0px; --r-btn: 2px;
+  --ui-radius: 6px;
+  --t-body: 17px;
+  --ink-2: color-mix(in oklab, var(--p-ink) 78%, var(--p-bg));
 }
-.jp { font-family: "Noto Sans JP", var(--font-text); }
-.rows__name small { display: block; margin-top: 2px; font-size: var(--t-small); font-weight: 400; color: var(--muted); }
-.hero .hero__media > .rv { position: absolute; inset: 0; }
-.hero .hero__media > .ly-float { position: absolute; left: var(--s-5); right: auto; top: auto; bottom: var(--s-5); }
-/* the review card, drawn once and reused in the hero and the app frame */
-.rv { display: flex; flex-direction: column; gap: var(--s-4); height: 100%; padding: var(--s-6); }
-.rv__bar { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-small); color: var(--u-muted); }
-.rv__bar b { color: var(--u-ink); font-weight: 500; }
-.rv__glyph { flex: 1 1 auto; display: grid; place-items: center; align-content: center; gap: var(--s-2); text-align: center; padding: var(--s-6) 0; }
-.rv__glyph p { margin: 0; }
-.rv__jp { font-family: "Noto Sans JP", var(--font-text); font-size: clamp(64px, 9vw, 112px); font-weight: 500; line-height: 1; letter-spacing: .02em; }
-.rv__read { font-family: "Noto Sans JP", var(--font-text); font-size: var(--t-lead); color: var(--p-accent); }
-.rv__arti { font-size: var(--t-body); color: var(--muted); }
-.rv__rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
-.rv__rates span { display: grid; place-items: center; height: 40px; border-radius: var(--r-sm); border: 1px solid var(--u-line-2); font-size: var(--t-small); font-weight: 500; }
-.rv__rates span:last-child { background: var(--p-action); border-color: var(--p-action); color: var(--p-action-ink); }
-.hero__media > .rv { position: absolute; inset: 0; }
-/* the app frame's open pane: the same card, wider, with the example sentence */
+.jp { font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif; }
+body { font-variant-ligatures: common-ligatures; text-rendering: optimizeLegibility; }
+h1, h2, .close__word { font-weight: var(--display-weight); letter-spacing: var(--display-tracking); text-wrap: balance; }
+h1 { font-size: clamp(42px, 4.6vw + 6px, 78px); line-height: 1.04; }
+h2 { font-size: clamp(30px, 2.7vw + 12px, 54px); line-height: 1.06; }
+h3 { font-weight: 400; letter-spacing: -0.015em; }
+
+/* micro labels: the small, wide-tracked line that names a thing, never a badge */
+.eyebrow { display: block; font: 400 11px/1.4 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.eyebrow--ink { color: var(--ink); }
+
+/* nav: wordmark left, the four quiet links right, no slab, no rule */
+.nav { position: absolute; inset: 0 0 auto; height: auto; min-height: var(--nav); background: transparent; border-bottom: 0; }
+.nav__bar { height: var(--nav); }
+.nav__logo { font: 500 23px/1 var(--font-display); letter-spacing: -0.01em; gap: 0; }
+.nav__logo .mark { display: none; }
+.nav__links { margin-left: auto; gap: var(--s-7); }
+.nav__link { font: 400 11px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.nav__link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.nav__actions .btn { background: none; border: 0; padding: 0; height: auto; border-radius: 0; color: var(--ink);
+  font: 400 11px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+@media (max-width: 1023px) { .nav__links, .nav__actions { display: none; } .nav__logo { margin-right: auto; } }
+
+/* hero: the sentence sets first, the card answers on the right */
+.hero { padding-top: calc(var(--nav) + var(--hgap)); }
+.hero__kicker { font: 400 11px/1.4 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); gap: var(--s-3); }
+.hero__kicker .dot { width: 28px; height: 1px; border-radius: 0; background: var(--ink); }
+.hero__text > h1 { max-width: 15ch; }
+.hero__lead { font-size: var(--t-lead); line-height: 1.55; color: var(--ink-2); max-width: 44ch; }
+.hero .btn-row { gap: var(--s-6); align-items: center; }
+.hero__facts { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.hero__facts dt { font: 400 10px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.hero__facts dd { font: 400 26px/1.1 var(--font-display); letter-spacing: -0.02em; }
+@media (min-width: 1024px) {
+  .hero--split .hero__text { grid-column: 1 / span 7; }
+  .hero--split .hero__media { grid-column: 8 / -1; }
+}
+.hero__media { background: transparent; border-radius: 0; }
+.hero__media > .rv { border: 1px solid var(--line-strong); background: var(--p-surface); }
+.hero__media > .rv .rv__rates span:last-child { background: var(--ink); border-color: var(--ink); color: var(--p-bg); }
+.hero__media .ly-float { border-radius: 0; box-shadow: none; border-color: var(--line-strong); }
+
+/* the review card: one kanji, its reading, three plain answers */
+.rv { gap: var(--s-4); padding: var(--s-6); }
+.rv__bar { font: 400 11px/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.rv__bar b { font-weight: 500; }
+.rv__jp { font-family: "Noto Serif JP", serif; font-weight: 500; font-size: clamp(64px, 8vw, 118px); }
+.rv__read { font-family: "Noto Serif JP", serif; font-size: var(--t-body); color: var(--accent); }
+.rv__arti { font-size: var(--t-body); color: var(--muted); font-style: italic; }
+.rv__rates { gap: var(--s-2); }
+.rv__rates span { height: 42px; border-radius: 0; border: 1px solid var(--line-strong); font: 400 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.hero__media > .rv { position: absolute; inset: 0; border: 0; background: transparent; }
 .app__pane--open .rv { gap: var(--s-5); }
-.app__pane--open .rv__jp { font-size: 96px; }
-.rv__ex { margin: 0; display: grid; gap: var(--s-1); padding-top: var(--s-4); border-top: 1px solid var(--u-line); }
-.rv__ex .jp { font-size: var(--t-card); }
-.rv__ex small { font-size: var(--t-small); color: var(--muted); }
-/* the week the roadmap section plans, seven tiles on the section's right column */
-.week { display: grid; gap: var(--s-2); }
-.week__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-2); }
-.week__row span { display: grid; place-items: center; gap: 6px; aspect-ratio: 1 / 1.15; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: var(--t-label); color: var(--ink); }
-.week__row span.is-on { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
-.week__caption { display: flex; justify-content: space-between; font-size: var(--t-small); color: var(--muted); }
-/* app frame (sections-library.md, app-frame): the window is the frame, the panes are its columns */
-.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-/* the app frame takes what the section head leaves, per screen size (sections-library.md) */
+.app__pane--open .rv__jp { font-size: 104px; }
+.rv__ex { border-top: 1px solid var(--line); }
+.rv__ex .jp { font-family: "Noto Serif JP", serif; font-size: var(--t-card); }
+.rv__ex small { font: 400 11px/1.5 var(--font-mono); letter-spacing: .06em; }
+
+/* the quiet band: two short paragraphs, one vertical Japanese passage, the counts on the right */
+.note { border-top: 1px solid var(--line); padding-block: clamp(80px, 9vw, 132px); }
+.note__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); align-items: start; }
+.note__copy { grid-column: 1 / span 5; display: grid; gap: var(--s-6); }
+.note__copy h2 { max-width: 16ch; }
+.note__copy p { font-size: var(--t-lead); line-height: 1.58; max-width: 42ch; color: var(--ink-2); }
+.note__rail { grid-column: 7 / span 2; justify-self: center; height: clamp(300px, 34vw, 440px);
+  font-family: "Noto Serif JP", serif; writing-mode: vertical-rl; text-orientation: mixed;
+  font-size: 14px; line-height: 2.1; letter-spacing: .2em; color: var(--muted); }
+.note__side { grid-column: 10 / -1; align-self: end; display: grid; }
+.note__side div { display: flex; justify-content: space-between; gap: var(--s-4); align-items: baseline;
+  padding-block: var(--s-3); border-top: 1px solid var(--line); }
+.note__side dt { font: 400 10px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.note__side dd { margin: 0; font: 400 22px/1 var(--font-display); letter-spacing: -0.02em; }
+@media (max-width: 1023px) {
+  .note__copy { grid-column: 1 / -1; }
+  .note__rail { display: none; }
+  .note__side { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+}
+
+/* section rhythm: a printed rule, the heading, then the one picture the section is about */
+.section + .section, .note + .section { border-top: 1px solid var(--line); }
+.section-head h2 { max-width: 18ch; }
+.split-copy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
+.split-copy p { font-size: var(--t-lead); line-height: 1.58; color: var(--ink-2); }
+.split-copy p + p { padding-top: var(--s-5); border-top: 1px solid var(--line); }
+@media (max-width: 767px) { .split-copy { grid-template-columns: minmax(0, 1fr); } }
+
+/* the app frame: a screenshot on paper, square, hairline, no floating windows */
+.app.ui { margin-top: var(--s-8); border: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; background: var(--p-surface); }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--line); }
+.app > .app__pane::after { background: linear-gradient(transparent, var(--p-surface)); }
+.app .ui-panel { border-radius: 0; box-shadow: none; border: 0; }
+.app .ui-win__bar, .app .rv__bar { border-radius: 0; }
 #mulai .app { height: 470px; }
-.close__word { font-size: clamp(40px, 8vw, 116px); }
-.footer__logo a { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--font-display); font-size: 20px; color: var(--ink); text-decoration: none; }
 @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 @media (min-width: 640px) and (max-width: 1023px) { #mulai .app { height: 480px; } }
 @media (max-width: 1023px) {
@@ -91,26 +150,56 @@
   .app > .app__pane--list::after { display: none; }
   .app .ui-win__side { display: none; }
   .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 639px) {
   .app.ui { grid-template-rows: minmax(0, 1fr); }
   .app > .app__pane--list { display: none; }
   .app > .app__pane + .app__pane { border-top: 0; }
 }
-@media (max-width: 639px) { #mulai { --hm: 1 } #mulai .app { height: 480px; } .hero__facts { display: none; } .hero__media .ly-float { display: none; } .hero__media .rv__bar { display: none; } .close__word { font-size: 34px; } }
+
+/* the queue: the card opens into the page, no card chrome */
+.card--open { background: transparent; border: 0; padding: 0; }
+.card--open > h3 { margin-bottom: var(--s-2); }
+.card--open > p { color: var(--muted); max-width: 40ch; }
+.card--open > .panel { margin-top: var(--s-6); border: 1px solid var(--line-strong); border-radius: 0; background: var(--p-surface); }
+.panel { border-radius: 0; }
+.panel .ui-panel { border-radius: 0; box-shadow: none; }
+
+/* the roadmap week */
+.week__row span { border-radius: 0; font-family: var(--font-mono); }
+.week__row span.is-on { background: var(--ink); border-color: var(--ink); color: var(--p-bg); }
+
+/* closing: the name set as the wordmark, then the columns */
+.closing__cta h2 { max-width: 22ch; }
+.close__word { font-family: var(--font-display); font-size: clamp(64px, 13.5vw, 200px); line-height: .9; letter-spacing: -0.035em; }
+.closing__cta .btn--primary { align-self: flex-start; }
+.footer__col h3 { font: 400 10px/1.4 var(--font-mono) !important; letter-spacing: .16em; text-transform: uppercase; }
+.footer__legal { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.footer__lede { font-size: var(--t-lead); max-width: 34ch; color: var(--ink-2); }
+
+/* the imprint: one small line at the foot of every screen, as on the reference */
+.imprint { position: fixed; left: var(--gut); bottom: var(--s-4); z-index: 2; pointer-events: none;
+  font: 400 10px/1.5 var(--font-mono); letter-spacing: .06em; color: var(--muted); max-width: 18ch; }
+@media (max-width: 1023px) { .imprint { display: none; } }
+
+@media (max-width: 639px) {
+  #mulai { --hm: 1 } #mulai .app { height: 480px; }
+  .hero__facts { display: none; } .hero__media .ly-float { display: none; } .hero__media .rv__bar { display: none; }
+  .close__word { font-size: 34px; }
+}
 </style>
 </head>
-<body>
+<body class="bg-paper">
 <!-- type: software
-     deal: hero split, nav nav--split, close close-word, footer footer-columns, rhythm surface-pairs, buttons tonal, mark initial, palette Karl project (navy ink, JPF blue)
-     moments: cursor-spotlight (hero)
-     Palette: the client's own colours from DESIGN.md, not a dealt palette: navy ink on white paper with one JPF blue, the exam-slip world the app already uses. -->
+     Reference: editorial archive page, cream paper, one serif, tiny mono labels, a vertical Japanese
+     passage, screenshots treated as the only pictures. Palette kept from DESIGN.md (JPF blue as accent),
+     type moved to Newsreader + Noto Serif JP. -->
 
-<header class="nav nav--split">
+<header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Lewati ke konten</a>
-    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">M</span>Manabi JFT</a>
+    <a class="nav__logo" href="#top">Manabi JFT</a>
     <nav class="nav__links" aria-label="Utama">
       <div class="nav__item"><a class="nav__link" href="#mulai">Modul</a></div>
       <div class="nav__item"><a class="nav__link" href="#cara">Flashcard</a></div>
@@ -129,10 +218,10 @@
 <main id="top">
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-6">
+      <div class="hero__text span-7">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Tekisuto IM Japan · 25 bab, 495 kartu</p>
-        <h1 id="hero-h">Latihan JFT&#8209;Basic untuk pekerja</h1>
-        <p class="hero__lead">Buku Tekisuto IM Japan: baca 25 babnya, ulangi 495 kartu sesuai jadwal berjeda, lalu ukur kesiapan lewat kuis. 45 sampai 60 menit sehari.</p>
+        <h1 id="hero-h">Latihan JFT-Basic untuk pekerja yang berangkat ke Jepang</h1>
+        <p class="hero__lead">Baca 25 bab buku Tekisuto, ulangi 495 kartu sesuai jadwal berjeda, lalu ukur kesiapan lewat kuis. Empat puluh lima sampai enam puluh menit sehari.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#mulai">Mulai belajar</a>
           <a class="btn btn--secondary" href="#cara">Baca cara ulang</a>
@@ -143,7 +232,7 @@
           <div><dt>Target lulus</dt><dd>80%</dd></div>
         </dl>
       </div>
-      <div class="hero__media span-6 start-7" data-moment="cursor-spotlight" data-moment-opts='{"rest":[0.68,0.3],"radius":440}'>
+      <div class="hero__media span-5 start-8">
         <div class="rv ui" role="img" aria-label="Satu kartu kanji 時間 dengan bacaan じかん, arti waktu atau jam, dan tiga tombol nilai: Lagi, Hampir, Bisa">
           <div class="rv__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Sesi hari ini</b><span class="ui-spacer"></span><span>6 / 20 kartu</span></div>
           <div class="rv__glyph">
@@ -161,11 +250,35 @@
     </div></div>
   </section>
 
+  <section class="section note" aria-labelledby="note-h">
+    <div class="wrap note__grid">
+      <div class="note__copy">
+        <span class="eyebrow">Cara kerja</span>
+        <h2 id="note-h">Kartu kembali saat hampir lupa, bukan saat sudah lupa.</h2>
+        <p>Setiap kartu punya jadwalnya sendiri. Kartu yang dinilai bisa kembali tiga hari lagi; yang dinilai lagi, besok. Satu sesi selalu 20 kartu, tidak pernah 495 sekaligus.</p>
+        <p>441 kosakata dan 54 kanji dari bab 1 sampai 12 ikut jadwal ini. Kana berjalan di jalurnya sendiri: 46 hiragana dan 46 katakana.</p>
+      </div>
+      <div class="note__rail" lang="ja" aria-hidden="true">一枚ずつ、<br>自分の順番で<br>戻ってくる。<br>無理のない反復が<br>言葉を残す。</div>
+      <dl class="note__side">
+        <div><dt>Bab buku</dt><dd>25</dd></div>
+        <div><dt>Kartu</dt><dd>495</dd></div>
+        <div><dt>Setiap sesi</dt><dd>20</dd></div>
+        <div><dt>Sehari</dt><dd>45–60 mnt</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <section class="section" id="mulai" aria-labelledby="mulai-h">
     <div class="wrap">
       <div class="grid">
-        <div class="span-5"><h2 id="mulai-h">Satu layar untuk 25 bab dan 495 kartu.</h2></div>
-        <div class="span-6 start-7"><p class="t-body">Pilih bab, buka kartu yang jatuh tempo, lalu nilai sendiri: lagi, hampir, atau bisa. Nilai itu yang menentukan kapan kartu kembali. <a class="link" href="#cara">Lihat jadwalnya</a>.</p></div>
+        <div class="span-5">
+          <span class="eyebrow" style="margin-bottom: var(--s-4)">Modul</span>
+          <h2 id="mulai-h">Satu layar untuk 25 bab dan 495 kartu.</h2>
+        </div>
+        <div class="span-6 start-7 split-copy">
+          <p>Pilih bab, buka kartu yang jatuh tempo, lalu nilai sendiri: lagi, hampir, atau bisa. Nilai itu yang menentukan kapan kartu kembali.</p>
+          <p>Daftar bab menandai mana yang sudah selesai, mana yang sedang dibuka, dan mana yang masih antre. <a class="link" href="#cara">Lihat jadwalnya</a>.</p>
+        </div>
       </div>
       <div class="ui app" role="img" aria-label="Jendela aplikasi: daftar 25 bab di kiri, kartu kanji 時間 yang sedang diulang di kanan dengan contoh kalimat dan tiga tombol nilai">
         <div class="app__pane app__pane--list">
@@ -219,14 +332,14 @@
     </div>
   </section>
 
-  <section class="section ground-surface" id="cara" aria-labelledby="cara-h">
+  <section class="section" id="cara" aria-labelledby="cara-h">
     <div class="wrap grid grid--top">
       <div class="span-5">
         <div class="section-head">
+          <span class="eyebrow" style="margin-bottom: var(--s-4)">Antrean</span>
           <h2 id="cara-h">Ulangi kartu yang jatuh tempo hari ini.</h2>
-          <p class="t-body">Kartu yang dijawab bisa kembali tiga hari lagi; yang dijawab lagi, besok. Tidak ada tumpukan 495 kartu sekaligus: satu sesi berisi 20 kartu.</p>
+          <p class="t-body">Kartu tidak menunggu di satu tumpukan besar. Ia berpindah keranjang sesuai nilai terakhir, jadi sesi hari ini hampir selalu selesai dalam 18 menit.</p>
         </div>
-        <p class="t-body">441 kosakata dan 54 kanji dari bab 1 sampai 12 ikut jadwal ini. Kana punya jalurnya sendiri, 46 hiragana dan 46 katakana.</p>
       </div>
       <div class="span-6 start-7">
         <div class="card card--open">
@@ -259,26 +372,52 @@
     <div class="wrap grid grid--top">
       <div class="span-5">
         <div class="section-head">
+          <span class="eyebrow" style="margin-bottom: var(--s-4)">Roadmap</span>
           <h2 id="roadmap-h">Lima gerbang dari bab 10 ke bab 13.</h2>
           <p class="t-body">Lima gerbang berjalan berurutan: pola kalimat, partikel, kotoba tiga arah, kanji, lalu satu paragraf jawaban sendiri. Gerbang lewat kalau kuisnya 80% atau lebih, kotoba 85%.</p>
         </div>
       </div>
       <div class="span-6 start-7">
         <div class="panel" style="--p-h: 420px">
-          <div class="week">
-            <div class="week__caption"><span>Senin sampai Jumat</span><span>45 sampai 60 menit</span></div>
-            <div class="week__row">
-              <span class="is-on">19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+          <div class="fit" style="--fit-max: 400px" data-ui-loop>
+            <div class="ui ui-panel ui-calendar" data-ui="calendar" data-start="19" data-end="23" data-month="Okt">
+              <div class="ui-cal__head">
+                <div class="ui-cal__month">Okt <span>2026</span></div>
+                <span class="ui-spacer"></span>
+                <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>19 sampai 23 Okt</span>
+                <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M10 4 6 8l4 4"/></svg></span>
+                <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></span>
+              </div>
+              <div class="ui-cal__dow" aria-hidden="true"><span>Se</span><span>Se</span><span>Ra</span><span>Ka</span><span>Ju</span><span>Sa</span><span>Mi</span></div>
+              <div class="ui-cal__days">
+                <span class="ui-cal__d is-out"><b>28</b></span><span class="ui-cal__d is-out"><b>29</b></span><span class="ui-cal__d is-out"><b>30</b></span><span class="ui-cal__d" data-d="1"><b>1</b></span><span class="ui-cal__d" data-d="2"><b>2</b></span><span class="ui-cal__d" data-d="3"><b>3</b></span><span class="ui-cal__d" data-d="4"><b>4</b></span>
+                <span class="ui-cal__d" data-d="5"><b>5</b></span><span class="ui-cal__d" data-d="6"><b>6</b></span><span class="ui-cal__d" data-d="7"><b>7</b></span><span class="ui-cal__d" data-d="8"><b>8</b></span><span class="ui-cal__d" data-d="9"><b>9</b></span><span class="ui-cal__d" data-d="10"><b>10</b></span><span class="ui-cal__d" data-d="11"><b>11</b></span>
+                <span class="ui-cal__d" data-d="12"><b>12</b></span><span class="ui-cal__d" data-d="13"><b>13</b></span><span class="ui-cal__d" data-d="14"><b>14</b></span><span class="ui-cal__d" data-d="15"><b>15</b></span><span class="ui-cal__d" data-d="16"><b>16</b></span><span class="ui-cal__d" data-d="17"><b>17</b></span><span class="ui-cal__d" data-d="18"><b>18</b></span>
+                <span class="ui-cal__d is-today" data-d="19"><b>19</b></span><span class="ui-cal__d" data-d="20"><b>20</b></span><span class="ui-cal__d" data-d="21"><b>21</b></span><span class="ui-cal__d" data-d="22"><b>22</b></span><span class="ui-cal__d is-mark" data-d="23"><b>23</b></span><span class="ui-cal__d" data-d="24"><b>24</b></span><span class="ui-cal__d" data-d="25"><b>25</b></span>
+                <span class="ui-cal__d" data-d="26"><b>26</b></span><span class="ui-cal__d" data-d="27"><b>27</b></span><span class="ui-cal__d" data-d="28"><b>28</b></span><span class="ui-cal__d" data-d="29"><b>29</b></span><span class="ui-cal__d" data-d="30"><b>30</b></span><span class="ui-cal__d" data-d="31"><b>31</b></span><span class="ui-cal__d is-out"><b>1</b></span>
+              </div>
+              <div class="ui-cal__events">
+                <div class="ui-cal__ev" data-ev="19">
+                  <span class="ui-cal__date"><b>19</b><i>Okt</i></span>
+                  <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Pola kalimat bab 10</span><span class="ui-cal__evsub">Gerbang 1, kuis 80%</span></span>
+                </div>
+                <div class="ui-cal__ev" data-ev="21">
+                  <span class="ui-cal__date"><b>21</b><i>Okt</i></span>
+                  <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Kotoba enam tema</span><span class="ui-cal__evsub">Gerbang 3, kuis 85%</span></span>
+                </div>
+                <div class="ui-cal__ev" data-ev="23">
+                  <span class="ui-cal__date"><b>23</b><i>Okt</i></span>
+                  <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Satu paragraf jawaban</span><span class="ui-cal__evsub">Gerbang 5, masuk bab 13</span></span>
+                </div>
+              </div>
             </div>
-            <div class="week__row">
-              <span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span><span>M</span>
-            </div>
-            <p class="t-small">Hari 19 pola kalimat, 20 partikel, 21 kotoba enam tema, 22 kanji kata nyata, 23 satu paragraf jawaban. Sabtu dan Minggu dipakai mengulang kartu yang tertinggal.</p>
           </div>
         </div>
+      </div>
     </div>
   </section>
 
+  <p class="imprint" aria-hidden="true">* Situs latihan mandiri. Bukan produk resmi IM Japan.</p>
 </main>
 
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
@@ -293,7 +432,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <p class="footer__logo"><a href="#top"><span class="mark mark--initial" aria-hidden="true">M</span>Manabi JFT</a></p>
+          <a class="nav__logo" href="#top">Manabi JFT</a>
           <p class="footer__lede">Latihan JFT-Basic dari buku Tekisuto IM Japan, untuk calon pekerja yang menyiapkan ujian dari Indonesia.</p>
         </div>
         <div class="span-2 footer__col"><h3>Belajar</h3><ul><li><a href="#mulai">Modul 25 bab</a></li><li><a href="#cara">Flashcard</a></li><li><a href="#roadmap">Roadmap</a></li></ul></div>
@@ -312,6 +451,10 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script type="module">
+import ui from './assets/ui/ui.js';
+ui.startAll(document);
+</script>
 
 </body>
 </html>
