@@ -70,7 +70,7 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 .nav__link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .nav__actions .btn { background: none; border: 0; padding: 0; height: auto; border-radius: 0; color: var(--ink);
   font: 400 11px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-@media (max-width: 1023px) { .nav__links, .nav__actions { display: none; } .nav__logo { margin-right: auto; } }
+@media (max-width: 1023px) { .nav .nav__links, .nav .nav__actions { display: none; } .nav__logo { margin-right: auto; } }
 
 /* hero: the sentence sets first, the card answers on the right */
 .hero { padding-top: calc(var(--nav) + var(--hgap)); }
@@ -78,7 +78,7 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 .hero__kicker .dot { width: 28px; height: 1px; border-radius: 0; background: var(--ink); }
 .hero__text > h1 { max-width: 18ch; }
 .hero__lead { font-size: var(--t-lead); line-height: 1.55; color: var(--ink-2); max-width: 44ch; }
-.hero .btn-row { gap: var(--s-6); align-items: center; }
+.hero .btn-row { gap: var(--s-6); align-items: flex-start; }
 .hero__facts { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--line); }
 .hero__facts dt { font: 400 10px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
 .hero__facts dd { font: 400 26px/1.1 var(--font-display); letter-spacing: -0.02em; }
