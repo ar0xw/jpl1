@@ -78,7 +78,7 @@
 .week__caption { display: flex; justify-content: space-between; font-size: var(--t-small); color: var(--ink); }
 .close__word { font-size: clamp(40px, 8vw, 116px); }
 .ui-panel--pad { padding: var(--s-6); display: block; background: var(--u-bg); }
-.week-panel { min-height: calc(100svh - 344px); display: flex; align-items: center; }
+.week-panel { min-height: calc(100svh - 460px); display: flex; align-items: center; }
 .week { gap: var(--s-4); }
 @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 @media (min-width: 640px) and (max-width: 1023px) { #mulai .app { height: 480px; } }
@@ -155,10 +155,6 @@
           </div>
           <div class="rv__rates"><span>Lagi</span><span>Hampir</span><span>Bisa</span></div>
         </div>
-        <div class="ly-float ly-float--tr">
-          <div class="ly-float__row"><span class="ly-live">Jadwal ulang</span><span>Besok 07:30</span></div>
-          <div class="ly-float__title">Kanji Bab 4, ulang H+3</div>
-        </div>
       </div>
     </div></div>
   </section>
@@ -188,18 +184,18 @@
               <div class="ui-win__main">
                 <div class="ui-win__cols" aria-hidden="true"><span>Bab</span><span>Tema</span><span>Status</span></div>
                 <ul class="ui-win__rows">
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 1</span><span class="ui-win__sub">Perkenalan &amp; negara</span><span class="ui-win__st" data-st>Selesai</span></li>
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 2</span><span class="ui-win__sub">Benda &amp; alat kerja</span><span class="ui-win__st" data-st>Selesai</span></li>
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 3</span><span class="ui-win__sub">Tempat &amp; lokasi</span><span class="ui-win__st" data-st>Selesai</span></li>
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 4</span><span class="ui-win__sub">Waktu, hari &amp; aktivitas</span><span class="ui-win__st">Sedang dibuka</span></li>
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 5</span><span class="ui-win__sub">Perpindahan &amp; transportasi</span><span class="ui-win__st" data-st>Antre</span></li>
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 6</span><span class="ui-win__sub">Makanan &amp; kegiatan</span><span class="ui-win__st" data-st>Antre</span></li>
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 7</span><span class="ui-win__sub">Memberi, menerima &amp; alat</span><span class="ui-win__st" data-st>Antre</span></li>
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 8</span><span class="ui-win__sub">Kata sifat &amp; keadaan</span><span class="ui-win__st" data-st>Antre</span></li>
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 9</span><span class="ui-win__sub">Kesukaan &amp; kesehatan</span><span class="ui-win__st" data-st>Antre</span></li>
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 10</span><span class="ui-win__sub">Posisi, benda &amp; bengkel</span><span class="ui-win__st" data-st>Antre</span></li>
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 11</span><span class="ui-win__sub">Pola kalimat kerja</span><span class="ui-win__st" data-st>Antre</span></li>
-                  <li class="ui-win__row"><span class="ui-win__who">Bab 12</span><span class="ui-win__sub">Ringkasan 1 sampai 12</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 1</span><span class="ui-win__sub">Perkenalan &amp; negara</span><span class="ui-win__st" data-st>Selesai</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 2</span><span class="ui-win__sub">Benda &amp; alat kerja</span><span class="ui-win__st" data-st>Selesai</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 3</span><span class="ui-win__sub">Tempat &amp; lokasi</span><span class="ui-win__st" data-st>Selesai</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 4</span><span class="ui-win__sub">Waktu, hari &amp; aktivitas</span><span class="ui-win__st">Sedang dibuka</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 5</span><span class="ui-win__sub">Perpindahan &amp; transportasi</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 6</span><span class="ui-win__sub">Makanan &amp; kegiatan</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 7</span><span class="ui-win__sub">Memberi, menerima &amp; alat</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 8</span><span class="ui-win__sub">Kata sifat &amp; keadaan</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 9</span><span class="ui-win__sub">Kesukaan &amp; kesehatan</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 10</span><span class="ui-win__sub">Posisi, benda &amp; bengkel</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 11</span><span class="ui-win__sub">Pola kalimat kerja</span><span class="ui-win__st" data-st>Antre</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Bab 12</span><span class="ui-win__sub">Ringkasan 1 sampai 12</span><span class="ui-win__st" data-st>Antre</span></li>
                 </ul>
               </div>
             </div>
@@ -233,17 +229,17 @@
       <div class="span-6 start-7">
         <h3>Antrean minggu ini</h3>
         <p class="t-body">Setiap kartu menunggu di salah satu keranjang ini.</p>
-        <div class="ui ui-panel ui-win ui-panel--pad">
+        <div class="ui ui-panel ui-win ui-win--compact ui-panel--pad">
           <div class="ui-win__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-win__crumb">Manabi <i>/</i> <b>Antrean</b></span><span class="ui-spacer"></span><span class="ui-chip">Hari ini 14</span></div>
           <div class="ui-win__main">
             <div class="ui-win__cols" aria-hidden="true"><span>Keranjang</span><span>Kartu</span><span>Jumlah</span></div>
             <ul class="ui-win__rows">
-              <li class="ui-win__row"><span class="ui-win__who">Hari ini</span><span class="ui-win__sub">Sesi 20 kartu, 18 menit</span><span class="ui-win__st" data-st>14</span></li>
-              <li class="ui-win__row"><span class="ui-win__who">Besok, H+1</span><span class="ui-win__sub">Kartu yang dinilai lagi</span><span class="ui-win__st" data-st>46</span></li>
-              <li class="ui-win__row"><span class="ui-win__who">Tiga hari, H+3</span><span class="ui-win__sub">Kartu yang dinilai hampir</span><span class="ui-win__st" data-st>28</span></li>
-              <li class="ui-win__row"><span class="ui-win__who">Seminggu, H+7</span><span class="ui-win__sub">Kartu yang dinilai bisa</span><span class="ui-win__st" data-st>12</span></li>
-              <li class="ui-win__row"><span class="ui-win__who">Kotoba</span><span class="ui-win__sub">441 kata, tiga arah</span><span class="ui-win__st" data-st>441</span></li>
-              <li class="ui-win__row"><span class="ui-win__who">Kanji</span><span class="ui-win__sub">54 kanji kata nyata</span><span class="ui-win__st" data-st>54</span></li>
+              <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Hari ini</span><span class="ui-win__sub">Sesi 20 kartu, 18 menit</span><span class="ui-win__st" data-st>14</span></li>
+              <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Besok, H+1</span><span class="ui-win__sub">Kartu yang dinilai lagi</span><span class="ui-win__st" data-st>46</span></li>
+              <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Tiga hari, H+3</span><span class="ui-win__sub">Kartu yang dinilai hampir</span><span class="ui-win__st" data-st>28</span></li>
+              <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Seminggu, H+7</span><span class="ui-win__sub">Kartu yang dinilai bisa</span><span class="ui-win__st" data-st>12</span></li>
+              <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Kotoba</span><span class="ui-win__sub">441 kata, tiga arah</span><span class="ui-win__st" data-st>441</span></li>
+              <li class="ui-win__row"><span class="ui-avatar" data-tone="1"></span><span class="ui-win__who">Kanji</span><span class="ui-win__sub">54 kanji kata nyata</span><span class="ui-win__st" data-st>54</span></li>
             </ul>
           </div>
         </div>

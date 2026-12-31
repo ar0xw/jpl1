@@ -144,11 +144,13 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 
 /* the app frame: a screenshot on paper, square, hairline, no floating windows */
 .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-8); border: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; background: var(--p-surface); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
 .app > .app__pane + .app__pane { border-left: 1px solid var(--line); }
 .app > .app__pane::after { background: linear-gradient(transparent, var(--p-surface)); }
 .app .ui-panel { border-radius: 0; box-shadow: none; border: 0; }
 .app .ui-win__bar, .app .rv__bar { border-radius: 0; }
-#mulai .app { height: 470px; }
+#mulai .app { height: 470px; grid-template-rows: minmax(0, 1fr); }
 @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 @media (min-width: 640px) and (max-width: 1023px) { #mulai .app { height: 480px; } }
 @media (max-width: 1023px) {
