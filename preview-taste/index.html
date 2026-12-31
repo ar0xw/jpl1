@@ -116,7 +116,7 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 
 /* the quiet band: two short paragraphs, one vertical Japanese passage, the counts on the right */
 .note { border-top: 1px solid var(--line); padding-block: clamp(80px, 9vw, 132px); }
-.note__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); align-items: start; }
+.note__grid { row-gap: var(--s-8); align-items: start; }
 .note__copy { grid-column: 1 / span 5; display: grid; gap: var(--s-6); }
 .note__copy h2 { max-width: 16ch; }
 .note__copy p { font-size: var(--t-lead); line-height: 1.58; max-width: 42ch; color: var(--ink-2); }
@@ -255,7 +255,7 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
   </section>
 
   <section class="section note" aria-labelledby="note-h">
-    <div class="wrap note__grid">
+    <div class="wrap grid note__grid">
       <div class="note__copy">
         <span class="eyebrow">Cara kerja</span>
         <h2 id="note-h">Kartu kembali saat hampir lupa, bukan saat sudah lupa.</h2>
