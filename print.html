@@ -501,7 +501,9 @@
 
     .summary-list {
       display: flex;
+      flex: 1;
       flex-direction: column;
+      justify-content: space-evenly;
       gap: 3px;
       margin: 0;
       padding: 0;
@@ -568,7 +570,6 @@
 
     .summary-tip {
       flex: none;
-      margin-top: auto;
       padding: 4px 6px;
       border-left: 2.5px solid #2563EB;
       border-radius: 0 5px 5px 0;
@@ -834,7 +835,8 @@
         ],
         examples: [
           { jp: 'わたしはインドネシア人です。', id: 'Saya orang Indonesia.' },
-          { jp: 'わたしはタイ人じゃありません。', id: 'Saya bukan orang Thailand.' }
+          { jp: 'わたしはタイ人じゃありません。', id: 'Saya bukan orang Thailand.' },
+          { jp: 'わたしは２３さいです。', id: 'Saya 23 tahun.' }
         ],
         tip: 'Jangan campur <b>じゃ</b> dan <b>では</b>. Kata <b>こんにちは</b> juga dibaca “wa”.'
       },
@@ -848,7 +850,8 @@
         ],
         examples: [
           { jp: 'これは本です。', id: 'Ini buku.' },
-          { jp: 'このかぎはわたしのです。', id: 'Kunci ini milik saya.' }
+          { jp: 'このかぎはわたしのです。', id: 'Kunci ini milik saya.' },
+          { jp: 'これは本ですか、雑誌ですか。', id: 'Ini buku atau majalah?' }
         ],
         tip: '<b>これ本</b> salah → <b>この本</b>. <b>そうです</b> = ya, benar.'
       },
@@ -862,7 +865,8 @@
         ],
         examples: [
           { jp: 'ここは食堂です。', id: 'Di sini kantin.' },
-          { jp: 'トイレはここです。', id: 'Toilet di sini.' }
+          { jp: 'トイレはここです。', id: 'Toilet di sini.' },
+          { jp: 'これはいくらですか。→ ６５０円です。', id: 'Ini berapa? → 650 yen.' }
         ],
         tip: '<b>ここ</b> (tempat) ≠ <b>これ</b> (benda). Harga = <b>いくら</b>, tempat = <b>どこ</b>.'
       },
@@ -876,7 +880,8 @@
         ],
         examples: [
           { jp: '今、何時ですか。→ ７時です。', id: 'Sekarang jam berapa? → Jam 7.' },
-          { jp: 'わたしは日曜日に休みます。', id: 'Saya libur hari Minggu.' }
+          { jp: 'わたしは日曜日に休みます。', id: 'Saya libur hari Minggu.' },
+          { jp: '毎朝４時におきます。', id: 'Bangun jam 4 setiap pagi.' }
         ],
         tip: 'Tanpa <b>に</b> untuk <b>きょう・あした・きのう・まいにち</b>. Jam 4 = <b>よじ</b>, jam 7 = <b>しちじ</b>.'
       },
@@ -890,7 +895,8 @@
         ],
         examples: [
           { jp: 'わたしは来月日本へ行きます。', id: 'Bulan depan saya pergi ke Jepang.' },
-          { jp: 'じてん車で会社へ行きます。', id: 'Ke kantor naik sepeda.' }
+          { jp: 'じてん車で会社へ行きます。', id: 'Ke kantor naik sepeda.' },
+          { jp: '日曜日に友だちのうちへ行きます。', id: 'Minggu ke rumah teman.' }
         ],
         tip: '<b>へ</b> dibaca <b>e</b>. Jalan kaki = <b>あるいて</b>, bukan <b>あるいてで</b>.'
       },
@@ -904,7 +910,8 @@
         ],
         examples: [
           { jp: 'わたしは毎朝パンを食べます。', id: 'Saya setiap pagi makan roti.' },
-          { jp: 'アグスさんはへやでべんきょうします。', id: 'Agus belajar di kamar.' }
+          { jp: 'アグスさんはへやでべんきょうします。', id: 'Agus belajar di kamar.' },
+          { jp: '明日は何もしません。', id: 'Besok tidak melakukan apa pun.' }
         ],
         tip: '<b>を</b> ≠ <b>で</b>. <b>何も</b> wajib diikuti bentuk negatif.'
       },
@@ -918,7 +925,8 @@
         ],
         examples: [
           { jp: 'はしでごはんを食べます。', id: 'Makan nasi pakai sumpit.' },
-          { jp: 'すずきさんは（わたしに）くつをくれます。', id: 'Suzuki memberi saya sepatu.' }
+          { jp: 'すずきさんは（わたしに）くつをくれます。', id: 'Suzuki memberi saya sepatu.' },
+          { jp: 'アグスさんは毎晩電話をかけます。', id: 'Agus menelepon setiap malam.' }
         ],
         tip: 'Untuk penerima “saya” pakai <b>くれます</b>, bukan <b>あげます</b>. <b>もらいます</b> boleh <b>に</b> atau <b>から</b>.'
       },
@@ -933,7 +941,8 @@
         ],
         examples: [
           { jp: 'バリはあついです。', id: 'Bali panas.' },
-          { jp: 'ワティさんはしんせつな人です。', id: 'Wati orang yang ramah.' }
+          { jp: 'ワティさんはしんせつな人です。', id: 'Wati orang yang ramah.' },
+          { jp: 'この雑誌は新しくないです。', id: 'Majalah ini tidak baru.' }
         ],
         tip: '<b>きれい・ゆうめい</b> = な形容詞 walau berakhiran い. <b>高い → 高くない</b>.'
       },
@@ -947,7 +956,8 @@
         ],
         examples: [
           { jp: 'わたしはからいりょうりがすきです。', id: 'Saya suka makanan pedas.' },
-          { jp: 'アグスさんはテニスが上手です。', id: 'Agus mahir tenis.' }
+          { jp: 'アグスさんはテニスが上手です。', id: 'Agus mahir tenis.' },
+          { jp: 'わたしはアラビア語が分かります。', id: 'Saya paham bahasa Arab.' }
         ],
         tip: '<b>すき／上手／分かります</b> pakai <b>が</b>, bukan <b>を</b>. <b>あまり／ぜんぜん</b> wajib negatif.'
       },
@@ -962,7 +972,8 @@
         ],
         examples: [
           { jp: 'きょうしつに先生がいます。', id: 'Di kelas ada guru.' },
-          { jp: '本はつくえの上にあります。', id: 'Buku ada di atas meja.' }
+          { jp: '本はつくえの上にあります。', id: 'Buku ada di atas meja.' },
+          { jp: 'アグスさんのねこはうちの中にいます。', id: 'Kucing Agus ada di dalam rumah.' }
         ],
         tip: '<b>に</b> = lokasi keberadaan; <b>で</b> = tempat aktivitas.'
       },
@@ -976,7 +987,8 @@
         ],
         examples: [
           { jp: 'このみかんはひとつ50円です。', id: 'Jeruk ini 50 yen satu buah.' },
-          { jp: 'りょうから会社まであるいて５分かかります。', id: 'Dari asrama ke kantor jalan kaki 5 menit.' }
+          { jp: 'りょうから会社まであるいて５分かかります。', id: 'Dari asrama ke kantor jalan kaki 5 menit.' },
+          { jp: '休みは日曜日だけです。', id: 'Liburnya hanya hari Minggu.' }
         ],
         tip: '<b>いっぱい・ろっぽん・はっぴき</b> (bukan いちはい…). Orang: <b>ひとり・ふたり・よにん</b>.'
       },
@@ -991,7 +1003,8 @@
         ],
         examples: [
           { jp: 'きのうは雨でした。', id: 'Kemarin hujan.' },
-          { jp: 'インドネシアはタイより大きいです。', id: 'Indonesia lebih besar daripada Thailand.' }
+          { jp: 'インドネシアはタイより大きいです。', id: 'Indonesia lebih besar daripada Thailand.' },
+          { jp: '今日は天気がよかったです。', id: 'Hari ini cuacanya bagus.' }
         ],
         tip: '<b>たかいでした</b> salah → <b>たかかったです</b>. Negatif lampau: <b>たかくなかったです</b>.'
       }
