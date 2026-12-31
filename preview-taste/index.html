@@ -82,10 +82,6 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 .hero__facts { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--line); }
 .hero__facts dt { font: 400 10px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
 .hero__facts dd { font: 400 26px/1.1 var(--font-display); letter-spacing: -0.02em; }
-@media (min-width: 1024px) {
-  .hero--split .hero__text { grid-column: 1 / span 7; }
-  .hero--split .hero__media { grid-column: 8 / -1; }
-}
 .hero__media { background: transparent; border-radius: 0; }
 .hero__rail { grid-column: 7 / span 1; align-self: center; justify-self: center; height: clamp(300px, 34vw, 440px);
   font-family: "Noto Serif JP", serif; writing-mode: vertical-rl; text-orientation: mixed;
@@ -229,7 +225,7 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 <main id="top">
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-7">
+      <div class="hero__text span-6">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Tekisuto IM Japan · 25 bab, 495 kartu</p>
         <h1 id="hero-h">Latihan JFT-Basic untuk pekerja yang berangkat ke Jepang</h1>
         <p class="hero__lead">Baca 25 bab buku Tekisuto, ulangi 495 kartu sesuai jadwal berjeda, lalu ukur kesiapan lewat kuis. Empat puluh lima sampai enam puluh menit sehari.</p>
@@ -243,6 +239,7 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
           <div><dt>Target lulus</dt><dd>80%</dd></div>
         </dl>
       </div>
+      <div class="hero__rail" lang="ja" aria-hidden="true">二十五章、<br>四百九十五枚の<br>カード。<br>一日の反復が<br>試験を越える。</div>
       <div class="hero__media span-5 start-8">
         <div class="rv ui" role="img" aria-label="Satu kartu kanji 時間 dengan bacaan じかん, arti waktu atau jam, dan tiga tombol nilai: Lagi, Hampir, Bisa">
           <div class="rv__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Sesi hari ini</b><span class="ui-spacer"></span><span>6 / 20 kartu</span></div>
