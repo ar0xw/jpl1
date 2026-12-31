@@ -77,7 +77,8 @@
 .week__row span.is-on { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
 .week__caption { display: flex; justify-content: space-between; font-size: var(--t-small); color: var(--ink); }
 .close__word { font-size: clamp(40px, 8vw, 116px); }
-.ui-panel--pad { padding: var(--s-6); display: block; background: var(--u-bg); }
+.ui-panel--pad { width: 100%; padding: var(--s-6); display: flex; flex-direction: column; background: var(--u-bg); }
+.ui-panel--pad .ui-win__bar { margin: calc(-1 * var(--s-3)) 0 var(--s-3); }
 .week-panel { min-height: calc(100svh - 460px); display: flex; align-items: center; }
 .week { gap: var(--s-4); }
 @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
