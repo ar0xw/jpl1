@@ -1378,7 +1378,7 @@
     }
 
     // Tabel hafalan: bilangan, jangka waktu, hari/bulan/tahun, kata bantu bilangan
-    const TABEL_PER_SHEET = 60;
+    const TABEL_PER_SHEET = 80;
 
     function tabelSource(key) {
       if (key === 'tabel_satuan') {
@@ -1412,12 +1412,15 @@
 
       const data = tabelSource(key);
       const sections = data.sections || [];
+      const total = sections.reduce((n, section) => n + (section.items || []).length, 0);
+      const pageCount = Math.max(1, Math.ceil(total / TABEL_PER_SHEET));
+      const perPage = Math.ceil(total / pageCount);
       const pages = [];
       let current = [];
       let budget = 0;
       sections.forEach(section => {
         const size = (section.items || []).length;
-        if (current.length && budget + size > TABEL_PER_SHEET) {
+        if (current.length && budget + size > perPage) {
           pages.push(current);
           current = [];
           budget = 0;
