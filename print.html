@@ -1855,7 +1855,7 @@
 
           const items = lampiranItems(chapter);
           const heights = items.map(item => (item.type === 'table'
-            ? 5 + item.rows.length * (item.rows[0].length > 6 ? 4.8 : 5.4)
+            ? 5 + item.rows.length * (item.rows[0].length > 6 ? 6.4 : 7.4)
             : (item.type === 'section' ? 7 : 5)));
           const totalHeight = heights.reduce((sum, value) => sum + value, 0);
           const pageCount = Math.max(1, Math.min(items.length, Math.ceil(totalHeight / LAMPIRAN_BUDGET_MM)));
