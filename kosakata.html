@@ -1486,7 +1486,7 @@
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'ja-JP';
       const voice = pickSpeechVoice('ja-JP');
-      if (voice) utterance.voice = voice;
+      if (voice) { try { utterance.voice = voice; } catch (e) {} }
       const isSlow = document.getElementById('slowAudio')?.checked;
       utterance.rate = isSlow ? 0.7 : 1.0;
       window.speechSynthesis.speak(utterance);
@@ -2043,7 +2043,7 @@
             const u = new SpeechSynthesisUtterance(spoken);
             u.lang = lang;
             const voice = typeof pickSpeechVoice === 'function' ? pickSpeechVoice(lang) : null;
-            if (voice) u.voice = voice;
+            if (voice) { try { u.voice = voice; } catch (e) {} }
             u.rate = state.rate;
             u.onend = finish;
             u.onerror = finish;
