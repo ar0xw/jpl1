@@ -89,6 +89,9 @@
     .pf-theme__day { display: none; color: #F59E0B; }
     html.dark .pf-theme__day { display: block; }
     html.dark .pf-theme__night { display: none; }
+    .pf-row__day { display: none; }
+    html.dark .pf-row__day { display: block; }
+    html.dark .pf-row__night { display: none; }
 
     .pf-wrap {
       width: min(100%, 560px);
@@ -378,7 +381,7 @@
     </a>
 
     <button type="button" class="pf-row" id="pfTheme">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="3.6"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><text class="pf-row__day" x="12" y="19" text-anchor="middle" font-size="19" font-weight="600" fill="currentColor" style="font-family:var(--site-serif-jp,'Noto Serif JP','Noto Sans JP',serif)">昼</text><text class="pf-row__night" x="12" y="19" text-anchor="middle" font-size="19" font-weight="600" fill="currentColor" style="font-family:var(--site-serif-jp,'Noto Serif JP','Noto Sans JP',serif)">夜</text></svg>
       <span>
         <b>Tema</b>
         <small id="pfThemeVal">Terang</small>
