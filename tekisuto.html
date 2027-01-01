@@ -808,6 +808,7 @@
   </div>
 
   <script src="data/tekisuto.js"></script>
+  <script src="data/hafalan-audio.js"></script>
   <script src="data/chapter-notes.js"></script>
   <script>
     const FAV_KEY = 'tekisuto_favs_v1';
@@ -939,16 +940,58 @@
         .trim();
     }
 
-    /* ===== Auto baca (TTS Jepang + arti, loop) ===== */
+    /* ===== Auto baca (klip MP3 + TTS cadangan, loop) ===== */
     const AUTO_RATE_KEY = 'tekisuto_auto_rate_v1';
-    const supportsAutoAudio = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    const audioMap = window.HAFALAN_AUDIO || {};
+    const hasTts = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    const hasClips = Object.keys(audioMap).length > 0;
+    const supportsAutoAudio = hasTts || hasClips;
+    const clipEl = new Audio();
+    clipEl.preload = 'none';
+    let abortClip = null;
+    function jpReading(text) {
+      return String(text || '')
+        .replace(/([\u3400-\u9fff々]+)[（(]([^（）()]+)[）)]/g, (_, kanji, reading) => reading.split(/[、,]/)[0].trim())
+        .replace(/[（(][^（）()]*[）)]/g, '')
+        .trim();
+    }
+    function clipText(text, lang) {
+      return String(lang).toLowerCase().startsWith('id')
+        ? String(text || '').replace(/\s*\/\s*/g, ', ').replace(/[()]/g, ' ')
+        : jpReading(text);
+    }
+    function clipUrl(text, lang) {
+      return audioMap[`${String(lang).slice(0, 2).toLowerCase()}|${text}`] || '';
+    }
+    function playClip(src, rate) {
+      return new Promise((resolve) => {
+        let settled = false;
+        const finish = (status) => {
+          if (settled) return;
+          settled = true;
+          clipEl.removeEventListener('ended', onEnded);
+          clipEl.removeEventListener('error', onError);
+          if (abortClip === abort) abortClip = null;
+          resolve(status);
+        };
+        const abort = () => finish('skip');
+        const onEnded = () => finish('ok');
+        const onError = () => finish('fail');
+        abortClip = abort;
+        clipEl.addEventListener('ended', onEnded);
+        clipEl.addEventListener('error', onError);
+        clipEl.src = src;
+        try { clipEl.playbackRate = Number(rate) || autoPlayer.rate; } catch (e) {}
+        clipEl.play().catch(() => finish('fail'));
+      });
+    }
     let ttsVoicesCache = [];
     const ttsVoiceByLang = new Map();
     function normTtsLang(lang) {
       return String(lang || '').toLowerCase().replace(/_/g, '-');
     }
     function refreshTtsVoices() {
-      if (!supportsAutoAudio || typeof window.speechSynthesis.getVoices !== 'function') {
+      if (!hasTts || typeof window.speechSynthesis.getVoices !== 'function') {
         ttsVoicesCache = [];
         return ttsVoicesCache;
       }
@@ -973,7 +1016,7 @@
       ttsVoiceByLang.set(key, String(voice.voiceURI || voice.name || ''));
       return voice;
     }
-    if (supportsAutoAudio) {
+    if (hasTts) {
       refreshTtsVoices();
       const synth = window.speechSynthesis;
       if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', refreshTtsVoices);
@@ -1003,17 +1046,9 @@
       autoToastTimer = setTimeout(() => el.classList.remove('show'), 3000);
     }
 
-    function cleanArtiSpeech(text) {
-      return String(text || '')
-        .replace(/\s*\/\s*/g, ', ')
-        .replace(/[()]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function speakAuto(text, lang) {
+    function speakAutoTTS(text, lang) {
       return new Promise((resolve) => {
-        if (!supportsAutoAudio || !text) { resolve(); return; }
+        if (!hasTts || !text) { resolve(); return; }
         let settled = false;
         const finish = () => {
           if (settled) return;
@@ -1041,6 +1076,16 @@
           finish();
         }
       });
+    }
+
+    function speakAuto(text, lang) {
+      const spoken = clipText(text, lang);
+      if (!spoken) return Promise.resolve();
+      const clip = clipUrl(spoken, lang);
+      if (clip) {
+        return playClip(clip, autoPlayer.rate).then((status) => (status === 'fail' ? speakAutoTTS(spoken, lang) : undefined));
+      }
+      return speakAutoTTS(spoken, lang);
     }
 
     function waitAuto(ms) {
@@ -1078,7 +1123,9 @@
     function stopAutoRead(hide) {
       autoPlayer.active = false;
       autoPlayer.token += 1;
-      if (supportsAutoAudio) {
+      if (abortClip) abortClip();
+      try { clipEl.pause(); clipEl.removeAttribute('src'); clipEl.load(); } catch (e) {}
+      if (hasTts) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
       if (hide) hideAutoBar();
@@ -1118,13 +1165,13 @@
         }
         updateAutoUI();
 
-        await speakAuto(cleanTtsText(item.jp), 'ja-JP');
+        await speakAuto(item.jp, 'ja-JP');
         if (!autoPlayer.active || token !== autoPlayer.token) return;
         await waitAuto(300);
         if (!autoPlayer.active || token !== autoPlayer.token) return;
 
         if (autoPlayer.speakArti) {
-          await speakAuto(cleanArtiSpeech(item.arti), 'id-ID');
+          await speakAuto(item.arti, 'id-ID');
           if (!autoPlayer.active || token !== autoPlayer.token) return;
           await waitAuto(450);
         } else {
@@ -1145,19 +1192,30 @@
       }
     }
 
-    function playAudioText(jpText) {
-      if (!('speechSynthesis' in window)) return;
-      stopAutoRead(true);
-      const text = cleanTtsText(jpText);
-      if (!text) return;
+    function speakManualJapanese(text, rate) {
+      if (!hasTts) return;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'ja-JP';
       const voice = autoVoice('ja-JP');
       if (voice) { try { utterance.voice = voice; } catch (e) {} }
-      const isSlow = document.getElementById('slowAudio')?.checked;
-      utterance.rate = isSlow ? 0.72 : 1.0;
+      utterance.rate = rate;
       window.speechSynthesis.speak(utterance);
+    }
+    function playAudioText(jpText) {
+      stopAutoRead(true);
+      const text = clipText(jpText, 'ja-JP');
+      if (!text) return;
+      const isSlow = document.getElementById('slowAudio')?.checked;
+      const rate = isSlow ? 0.72 : 1.0;
+      const clip = clipUrl(text, 'ja-JP');
+      if (clip) {
+        playClip(clip, rate).then((status) => {
+          if (status === 'fail') speakManualJapanese(text, rate);
+        });
+        return;
+      }
+      speakManualJapanese(text, rate);
     }
 
     function playCurrentAudio() {

@@ -1478,18 +1478,30 @@
       else synth.onvoiceschanged = refreshSpeechVoices;
     }
 
-    // Audio TTS Suara Jepang
-    function playAudioText(text) {
-      if (typeof stopAutoRead === 'function') stopAutoRead();
+    // Audio TTS Suara Jepang (pakai klip yang sama dengan auto baca bila ada).
+    function speakManualJapanese(text, rate) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'ja-JP';
       const voice = pickSpeechVoice('ja-JP');
       if (voice) { try { utterance.voice = voice; } catch (e) {} }
-      const isSlow = document.getElementById('slowAudio')?.checked;
-      utterance.rate = isSlow ? 0.7 : 1.0;
+      utterance.rate = rate;
       window.speechSynthesis.speak(utterance);
+    }
+    function playAudioText(text) {
+      if (typeof stopAutoRead === 'function') stopAutoRead();
+      const isSlow = document.getElementById('slowAudio')?.checked;
+      const rate = isSlow ? 0.7 : 1.0;
+      const clips = window.__kosakataClips;
+      const clip = clips ? clips.url(text, 'ja-JP') : '';
+      if (clip) {
+        clips.play(clip, rate).then((status) => {
+          if (status === 'fail') speakManualJapanese(text, rate);
+        });
+        return;
+      }
+      speakManualJapanese(text, rate);
     }
 
     // =========================================================================
@@ -2000,7 +2012,7 @@
         preloadSrc = clip;
         try { preloadEl.src = clip; preloadEl.load(); } catch (e) {}
       }
-      function playClip(src) {
+      function playClip(src, rate) {
         return new Promise((resolve) => {
           let settled = false;
           const finish = (status) => {
@@ -2018,10 +2030,14 @@
           mediaEl.addEventListener('ended', onEnded);
           mediaEl.addEventListener('error', onError);
           mediaEl.src = src;
-          try { mediaEl.playbackRate = state.rate; } catch (e) {}
+          try { mediaEl.playbackRate = Number(rate) || state.rate; } catch (e) {}
           mediaEl.play().catch(() => finish('fail'));
         });
       }
+      window.__kosakataClips = {
+        url: (text, lang) => clipUrl(spokenText(text, lang), lang),
+        play: (src, rate) => playClip(src, rate),
+      };
       function speakTTS(spoken, lang) {
         return new Promise((resolve) => {
           if (!('speechSynthesis' in window)) { resolve(); return; }

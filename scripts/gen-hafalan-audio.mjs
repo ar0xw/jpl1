@@ -5,7 +5,7 @@
 // Butuh `edge-tts` di PATH (atau set EDGE_TTS=/path/ke/edge-tts).
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -25,11 +25,11 @@ const vo = loadScript('data/vocab.js', 'VOCAB_DATA');
 const imj = loadScript('data/imjapan.js', 'IMJAPAN_VOCAB');
 const sifatDetail = loadScript('data/sifat-detail.js', 'SIFAT_DETAIL_VOCAB');
 
-const work = vo.filter((v) => v.category === 'kerja' && v.num <= 96);
-const thing = vo.filter((v) => v.category === 'benda' && v.num <= 96);
-const sifat = vo.filter((v) => v.category === 'sifat');
-const sifat2 = sifatDetail.map((v) => ({ kana: v.kana, indonesian: v.indonesian }));
-const kotoba = imj.filter((v) => v.bab >= 1 && v.bab <= 4).map((v) => ({ kana: v.jp, indonesian: v.arti }));
+// Samakan dengan bacaan di kosakata.html/tekisuto.html supaya kunci klip cocok.
+const jpReading = (text) => String(text || '')
+  .replace(/([\u3400-\u9fff々]+)[（(]([^（）()]+)[）)]/g, (_, kanji, reading) => reading.split(/[、,]/)[0].trim())
+  .replace(/[（(][^（）()]*[）)]/g, '')
+  .trim();
 
 // Teks Indonesian dibersihkan sama seperti di halaman (pemisah "/" jadi koma).
 const cleanId = (text) => String(text).replace(/\s*\/\s*/g, ', ').replace(/[()]/g, ' ');
@@ -37,14 +37,31 @@ const cleanId = (text) => String(text).replace(/\s*\/\s*/g, ', ').replace(/[()]/
 const jobs = new Map();
 const add = (lang, raw) => {
   const text = lang === 'id' ? cleanId(raw) : String(raw);
+  if (!text.trim()) return;
   const key = `${lang}|${text}`;
   if (jobs.has(key)) return;
   const hash = createHash('sha1').update(key).digest('hex').slice(0, 10);
   jobs.set(key, { lang, text, file: `${lang}-${hash}.mp3` });
 };
-[...work, ...thing, ...sifat, ...sifat2, ...kotoba].forEach((v) => {
-  add('ja', v.kana);
+
+// VOCAB_DATA: raw kana untuk hafalan-4-lembar, bacaan normal untuk kosakata.
+vo.filter((v) => v.category !== 'pertanian').forEach((v) => {
+  const kana = v.kana || v.kanji || '';
+  add('ja', kana);
+  add('ja', jpReading(kana));
   add('id', v.indonesian);
+});
+
+sifatDetail.forEach((v) => {
+  add('ja', v.kana);
+  add('ja', jpReading(v.kana));
+  add('id', v.indonesian);
+});
+
+// Tekisuto no Kotoba Bab 1-25 (878 kata).
+imj.forEach((v) => {
+  add('ja', jpReading(v.jp));
+  add('id', v.arti);
 });
 
 mkdirSync(outDir, { recursive: true });
@@ -64,15 +81,19 @@ function trimSilence(file) {
   });
 }
 
+function hasValidFile(target) {
+  try { return existsSync(target) && statSync(target).size > 200; } catch { return false; }
+}
+
 function run(job) {
   return new Promise((resolve) => {
     const target = path.join(outDir, job.file);
-    if (existsSync(target)) { resolve(true); return; }
+    if (hasValidFile(target)) { resolve(true); return; }
     let tries = 0;
     const attempt = () => {
       tries += 1;
       execFile(ttsBin, ['--voice', voiceFor(job.lang), '--text', job.text, '--write-media', target], { timeout: 60000 }, async (err) => {
-        if (!err) { await trimSilence(target); resolve(true); return; }
+        if (!err && hasValidFile(target)) { await trimSilence(target); resolve(true); return; }
         if (tries < 3) { attempt(); return; }
         console.warn('gagal', job.lang, job.text);
         resolve(false);
@@ -95,7 +116,7 @@ async function worker() {
     if (done % 25 === 0) console.log(`${done}/${list.length}`);
   }
 }
-await Promise.all(Array.from({ length: 6 }, worker));
+await Promise.all(Array.from({ length: 8 }, worker));
 
 const sorted = Object.fromEntries(Object.keys(manifest).sort().map((k) => [k, manifest[k]]));
 const js = '// Dibuat oleh scripts/gen-hafalan-audio.mjs. Jangan diedit manual.\n'
