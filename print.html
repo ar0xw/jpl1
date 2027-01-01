@@ -1367,7 +1367,8 @@
       const filter = document.getElementById('categoryFilter')?.value || '';
       const isKanji = filter.indexOf('kanji_') === 0;
       const isTabel = filter.indexOf('tabel_') === 0;
-      const isLandscape = isKanji || filter === 'tabel_satuan'
+      const isMatrix = MATRIX_FILTERS.indexOf(filter) >= 0;
+      const isLandscape = isKanji || isMatrix
         || (!isTabel && document.getElementById('orientationMode')?.value === 'landscape');
       document.body.classList.toggle('is-landscape', isLandscape);
       document.getElementById('dynamicPageStyle').textContent = isLandscape
@@ -1729,8 +1730,8 @@
         menuSelect.value = [...menuSelect.options].some(opt => opt.value === filter) ? filter : '';
       }
 
-      if (filter === 'tabel_satuan') {
-        const info = renderSatuanPages(container);
+      if (MATRIX_FILTERS.indexOf(filter) >= 0) {
+        const info = renderMatrixPages(container, filter);
         document.getElementById('infoCardCount').textContent = info.cards;
         document.getElementById('infoPageCount').textContent = info.sheets;
         toggleLayout();
