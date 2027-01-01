@@ -1364,12 +1364,102 @@
         </article>`;
     }
 
-    function pilihCetakKanji(key) {
+    function pilihMenuCetak(value) {
+      if (!value) return;
+      if (value.indexOf('page:') === 0) {
+        location.href = value.slice(5);
+        return;
+      }
       const cf = document.getElementById('categoryFilter');
       if (!cf) return;
-      cf.value = key;
+      cf.value = value;
       renderPrintPages();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Tabel hafalan: bilangan, jangka waktu, hari/bulan/tahun, kata bantu bilangan
+    const TABEL_PER_SHEET = 60;
+
+    function tabelSource(key) {
+      if (key === 'tabel_satuan') {
+        const rows = typeof JapaneseCounters !== 'undefined' ? JapaneseCounters.rows : [];
+        return {
+          title: 'Kata Bantu Bilangan (助数詞)',
+          subtitle: '一覧 · 1 – 10 + 何',
+          sections: rows.map(row => ({
+            label: row.label,
+            suffix: row.suffix,
+            items: row.cells.map(cell => [cell[1], cell[0], cell[2]])
+          }))
+        };
+      }
+      const tables = typeof JAPANESE_TABLES !== 'undefined' ? JAPANESE_TABLES : {};
+      return tables[key.replace('tabel_', '')] || { title: 'Tabel', subtitle: '', sections: [] };
+    }
+
+    function tabelChipHtml(item) {
+      const jp = kanjiEsc(item[0]);
+      const kana = kanjiEsc(String(item[1] || '').replace(/\*+$/, ''));
+      return `<span class="tchip${item[2] ? ' is-irregular' : ''}">
+        <span class="tchip-jp">${jp}</span><span class="tchip-kana">${kana}</span>
+      </span>`;
+    }
+
+    function renderTabelPages(container, key) {
+      const om = document.getElementById('orientationMode');
+      if (om && om.value !== 'portrait') om.value = 'portrait';
+      toggleOrientation();
+
+      const data = tabelSource(key);
+      const sections = data.sections || [];
+      const pages = [];
+      let current = [];
+      let budget = 0;
+      sections.forEach(section => {
+        const size = (section.items || []).length;
+        if (current.length && budget + size > TABEL_PER_SHEET) {
+          pages.push(current);
+          current = [];
+          budget = 0;
+        }
+        current.push(section);
+        budget += size;
+      });
+      if (current.length) pages.push(current);
+
+      let totalItems = 0;
+      pages.forEach((pageSections, index) => {
+        const blocks = pageSections.map(section => {
+          totalItems += (section.items || []).length;
+          return `<section class="tabel-block">
+            <div class="tabel-block-title">
+              <strong>${kanjiEsc(section.label)}</strong>
+              ${section.suffix ? `<small>${kanjiEsc(section.suffix)}</small>` : ''}
+            </div>
+            <div class="tabel-items">${(section.items || []).map(tabelChipHtml).join('')}</div>
+          </section>`;
+        }).join('');
+
+        const sheet = document.createElement('section');
+        sheet.className = 'a4-sheet tabel-sheet';
+        sheet.innerHTML = `
+          <header class="sheet-header">
+            <h1 class="sheet-title">${kanjiEsc(data.title)}</h1>
+            <div class="sheet-sub">${kanjiEsc(data.subtitle || '')}</div>
+          </header>
+          <div class="tabel-body">${blocks}</div>
+          <p class="tabel-legend">Kotak kuning = bacaan berubah (hatsuonbin / rendaku).</p>
+          <footer class="sheet-footer">
+            <span>Tabel Hafalan · jpl1.my.id/print</span>
+            <span>Hal. ${index + 1} / ${pages.length}</span>
+          </footer>`;
+        container.appendChild(sheet);
+      });
+
+      if (!pages.length) {
+        container.innerHTML = '<div class="print-empty"><b>Tidak ada tabel untuk dicetak.</b></div>';
+      }
+      return { cards: totalItems, sheets: pages.length };
     }
 
     function renderKanjiFlashcardPages(container, key) {
@@ -1403,8 +1493,22 @@
       container.innerHTML = '';
 
       const isKanji = filter === 'kanji_bab' || filter === 'kanji_jlpt';
+      const isTabel = filter.indexOf('tabel_') === 0;
       const omControl = document.getElementById('orientationMode');
-      if (omControl) omControl.disabled = isKanji;
+      if (omControl) omControl.disabled = isKanji || isTabel;
+
+      const menuSelect = document.getElementById('menuCetak');
+      if (menuSelect) {
+        menuSelect.value = [...menuSelect.options].some(opt => opt.value === filter) ? filter : '';
+      }
+
+      if (isTabel) {
+        const info = renderTabelPages(container, filter);
+        document.getElementById('infoCardCount').textContent = info.cards;
+        document.getElementById('infoPageCount').textContent = info.sheets;
+        toggleLayout();
+        return;
+      }
 
       if (isKanji) {
         const info = renderKanjiFlashcardPages(container, filter);
