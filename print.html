@@ -634,7 +634,7 @@
     /* =========================================================================
        TABEL KATA BANTU BILANGAN (MATRIKS: KATEGORI SEBAGAI KOLOM)
        ========================================================================= */
-    .satuan-wrap {
+    .ref-wrap {
       flex: 1;
       min-height: 0;
       display: flex;
@@ -643,31 +643,31 @@
       justify-content: center;
     }
 
-    .satuan-sheet .sheet-header {
+    .ref-sheet .sheet-header {
       padding-bottom: 3px;
       margin-bottom: 3px;
     }
 
-    .satuan-sheet .sheet-title { font-size: 12px; }
+    .ref-sheet .sheet-title { font-size: 12px; }
 
-    .satuan-sheet .sheet-footer { padding-top: 2px; }
+    .ref-sheet .sheet-footer { padding-top: 2px; }
 
-    .satuan-table {
+    .ref-table {
       width: 100%;
       border-collapse: collapse;
       font-family: 'Noto Sans JP', sans-serif;
       table-layout: fixed;
     }
 
-    .satuan-table th,
-    .satuan-table td {
+    .ref-table th,
+    .ref-table td {
       border: 0.3mm solid #cbd5e1;
       padding: 0.5mm 1.2mm;
       text-align: center;
       vertical-align: middle;
     }
 
-    .satuan-table thead th {
+    .ref-table thead th {
       background: #f1f5f9;
       font-family: 'Archivo', sans-serif;
       font-size: 7pt;
@@ -678,7 +678,7 @@
       line-height: 1.15;
     }
 
-    .satuan-table thead th small {
+    .ref-table thead th small {
       display: block;
       margin-top: 0.3mm;
       font-family: 'Noto Sans JP', sans-serif;
@@ -689,9 +689,9 @@
       color: #64748b;
     }
 
-    .satuan-table thead th:first-child { width: 7mm; }
+    .ref-table thead th:first-child { width: 7mm; }
 
-    .satuan-table tbody th {
+    .ref-table tbody th {
       font-family: 'Archivo', sans-serif;
       font-size: 7.5pt;
       font-weight: 700;
@@ -699,14 +699,14 @@
       background: #f8fafc;
     }
 
-    .satuan-table tbody td {
+    .ref-table tbody td {
       font-size: 9.5pt;
       font-weight: 700;
       color: #18181b;
       line-height: 1.05;
     }
 
-    .satuan-table tbody td small {
+    .ref-table tbody td small {
       display: block;
       font-size: 5.8pt;
       font-weight: 500;
@@ -714,8 +714,8 @@
       color: #52525b;
     }
 
-    .satuan-table tbody tr:last-child td,
-    .satuan-table tbody tr:last-child th {
+    .ref-table tbody tr:last-child td,
+    .ref-table tbody tr:last-child th {
       background: #f8fafc;
     }
 
@@ -920,7 +920,7 @@
 
       .kanji-sheet,
       .tabel-sheet,
-      .satuan-sheet {
+      .ref-sheet {
         padding: 0 !important;
       }
 
@@ -1626,7 +1626,7 @@
         }).join('');
         return `<tr><th scope="row">${label}</th>${cells}</tr>`;
       }).join('');
-      return `<table class="satuan-table">
+      return `<table class="ref-table">
         <thead><tr><th scope="col"></th>${head}</tr></thead>
         <tbody>${body}</tbody>
       </table>`;
@@ -1654,13 +1654,13 @@
 
       sheets.forEach((tables, index) => {
         const sheet = document.createElement('section');
-        sheet.className = 'a4-sheet satuan-sheet';
+        sheet.className = 'a4-sheet ref-sheet';
         sheet.innerHTML = `
           <header class="sheet-header">
             <h1 class="sheet-title">Kata Bantu Bilangan (助数詞)</h1>
             <div class="sheet-sub">1 – 10 + 何</div>
           </header>
-          <div class="satuan-wrap">${tables.map(satuanTableHtml).join('')}</div>
+          <div class="ref-wrap">${tables.map(satuanTableHtml).join('')}</div>
           <footer class="sheet-footer">
             <span>Tabel Hafalan · jpl1.my.id/print</span>
             <span>Hal. ${index + 1} / ${sheets.length}</span>
