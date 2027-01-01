@@ -1601,6 +1601,66 @@
       return { cards: cards.length, sheets };
     }
 
+    // Kata bantu bilangan: matriks kategori sebagai kolom (5 kategori per tabel).
+    const SATUAN_TABLES_PER_SHEET = 2;
+    const SATUAN_COLUMNS_PER_TABLE = 5;
+
+    function satuanTableHtml(rows) {
+      const head = rows.map(row => `<th scope="col">${kanjiEsc(row.label)}<small>${kanjiEsc(row.suffix || '')}</small></th>`).join('');
+      const body = Array.from({ length: 11 }, (_, i) => {
+        const label = i < 10 ? String(i + 1) : '?';
+        const cells = rows.map(row => {
+          const cell = row.cells[i] || [];
+          const kana = String(cell[0] || '').replace(/\*+$/, '');
+          return `<td>${kanjiEsc(cell[1] || '')}<small>${kanjiEsc(kana)}</small></td>`;
+        }).join('');
+        return `<tr><th scope="row">${label}</th>${cells}</tr>`;
+      }).join('');
+      return `<table class="satuan-table">
+        <thead><tr><th scope="col"></th>${head}</tr></thead>
+        <tbody>${body}</tbody>
+      </table>`;
+    }
+
+    function renderSatuanPages(container) {
+      const om = document.getElementById('orientationMode');
+      if (om && om.value !== 'landscape') om.value = 'landscape';
+      toggleOrientation();
+
+      const rows = typeof JapaneseCounters !== 'undefined' ? JapaneseCounters.rows : [];
+      if (!rows.length) {
+        container.innerHTML = '<div class="print-empty"><b>Tidak ada tabel untuk dicetak.</b></div>';
+        return { cards: 0, sheets: 0 };
+      }
+
+      const groups = [];
+      for (let i = 0; i < rows.length; i += SATUAN_COLUMNS_PER_TABLE) {
+        groups.push(rows.slice(i, i + SATUAN_COLUMNS_PER_TABLE));
+      }
+      const sheets = [];
+      for (let i = 0; i < groups.length; i += SATUAN_TABLES_PER_SHEET) {
+        sheets.push(groups.slice(i, i + SATUAN_TABLES_PER_SHEET));
+      }
+
+      sheets.forEach((tables, index) => {
+        const sheet = document.createElement('section');
+        sheet.className = 'a4-sheet satuan-sheet';
+        sheet.innerHTML = `
+          <header class="sheet-header">
+            <h1 class="sheet-title">Kata Bantu Bilangan (助数詞)</h1>
+            <div class="sheet-sub">1 – 10 + 何</div>
+          </header>
+          <div class="satuan-wrap">${tables.map(satuanTableHtml).join('')}</div>
+          <footer class="sheet-footer">
+            <span>Tabel Hafalan · jpl1.my.id/print</span>
+            <span>Hal. ${index + 1} / ${sheets.length}</span>
+          </footer>`;
+        container.appendChild(sheet);
+      });
+
+      return { cards: rows.length * 11, sheets: sheets.length };
+    }
+
     function renderPrintPages() {
       const filter = document.getElementById('categoryFilter').value;
       const imgStyle = document.getElementById('illustrationStyle')?.value || 'modern';
@@ -1615,6 +1675,14 @@
       const menuSelect = document.getElementById('menuCetak');
       if (menuSelect) {
         menuSelect.value = [...menuSelect.options].some(opt => opt.value === filter) ? filter : '';
+      }
+
+      if (filter === 'tabel_satuan') {
+        const info = renderSatuanPages(container);
+        document.getElementById('infoCardCount').textContent = info.cards;
+        document.getElementById('infoPageCount').textContent = info.sheets;
+        toggleLayout();
+        return;
       }
 
       if (isTabel) {
