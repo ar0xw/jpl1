@@ -264,11 +264,11 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
         <dl class="hero__facts">
           <div><dt>Bab buku</dt><dd>25</dd></div>
           <div><dt>Kartu</dt><dd>495</dd></div>
+          <div><dt>Kanji</dt><dd>54</dd></div>
           <div><dt>Target lulus</dt><dd>80%</dd></div>
         </dl>
       </div>
-      <div class="hero__rail" lang="ja" aria-hidden="true">二十五章、<br>四百九十五枚の<br>カード。<br>一日の反復が<br>試験を越える。</div>
-      <div class="hero__media span-5 start-8">
+      <div class="hero__media span-6 start-7">
         <div class="rv ui" role="img" aria-label="Satu kartu kanji 時間 dengan bacaan じかん, arti waktu atau jam, dan tiga tombol nilai: Lagi, Hampir, Bisa">
           <div class="rv__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Sesi hari ini</b><span class="ui-spacer"></span><span>6 / 20 kartu</span></div>
           <div class="rv__glyph">
@@ -280,24 +280,6 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
         </div>
       </div>
     </div></div>
-  </section>
-
-  <section class="section note" aria-labelledby="note-h">
-    <div class="wrap grid note__grid">
-      <div class="note__copy">
-        <span class="eyebrow">Cara kerja</span>
-        <h2 id="note-h">Kartu kembali saat hampir lupa, bukan saat sudah lupa.</h2>
-        <p>Setiap kartu punya jadwalnya sendiri. Kartu yang dinilai bisa kembali tiga hari lagi; yang dinilai lagi, besok. Satu sesi selalu 20 kartu, tidak pernah 495 sekaligus.</p>
-        <p>441 kosakata dan 54 kanji dari bab 1 sampai 12 ikut jadwal ini. Kana berjalan di jalurnya sendiri: 46 hiragana dan 46 katakana.</p>
-      </div>
-      <div class="note__rail" lang="ja" aria-hidden="true">一枚ずつ、<br>自分の順番で<br>戻ってくる。<br>無理のない反復が<br>言葉を残す。</div>
-      <dl class="note__side">
-        <div><dt>Bab buku</dt><dd>25</dd></div>
-        <div><dt>Kartu</dt><dd>495</dd></div>
-        <div><dt>Setiap sesi</dt><dd>20</dd></div>
-        <div><dt>Sehari</dt><dd>45–60 mnt</dd></div>
-      </dl>
-    </div>
   </section>
 
   <section class="section" id="mulai" aria-labelledby="mulai-h">
@@ -373,31 +355,19 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
           <p class="t-body">Kartu tidak menunggu di satu tumpukan besar. Ia berpindah keranjang sesuai nilai terakhir, jadi sesi hari ini hampir selalu selesai dalam 18 menit.</p>
         </div>
       </div>
-      <div class="span-6 start-7">
-        <div class="card card--open">
-          <h3>Antrean minggu ini</h3>
-          <p>Setiap kartu menunggu di salah satu keranjang ini.</p>
-          <div class="panel" style="--p-h: 420px">
-            <div class="stage">
-              <div class="ui ui-panel ui-win ui-win--compact">
-                  <div class="ui-win__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-win__crumb">Manabi <i>/</i> <b>Antrean</b></span><span class="ui-spacer"></span><span class="ui-chip">Hari ini 14</span></div>
-                  <div class="ui-win__main">
-                    <div class="ui-win__cols" aria-hidden="true"><span>Keranjang</span><span>Kartu</span><span>Jumlah</span></div>
-                    <ul class="ui-win__rows">
-                      <li class="ui-win__row"><span class="ui-win__who">Hari ini</span><span class="ui-win__sub">Sesi 20 kartu, 18 menit</span><span class="ui-win__st" data-st>14</span></li>
-                      <li class="ui-win__row"><span class="ui-win__who">Besok, H+1</span><span class="ui-win__sub">Kartu yang dinilai lagi</span><span class="ui-win__st" data-st>46</span></li>
-                      <li class="ui-win__row"><span class="ui-win__who">Tiga hari, H+3</span><span class="ui-win__sub">Kartu yang dinilai hampir</span><span class="ui-win__st" data-st>28</span></li>
-                      <li class="ui-win__row"><span class="ui-win__who">Seminggu, H+7</span><span class="ui-win__sub">Kartu yang dinilai bisa</span><span class="ui-win__st" data-st>12</span></li>
-                      <li class="ui-win__row"><span class="ui-win__who">Kotoba</span><span class="ui-win__sub">441 kata, tiga arah</span><span class="ui-win__st" data-st>441</span></li>
-                      <li class="ui-win__row"><span class="ui-win__who">Kanji</span><span class="ui-win__sub">54 kanji kata nyata</span><span class="ui-win__st" data-st>54</span></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="span-6 start-7 queue">
+        <h3>Antrean kartu minggu ini</h3>
+        <p>Setiap kartu menunggu di salah satu keranjang ini.</p>
+        <ul class="queue__rows">
+          <li><span><b>Hari ini</b><small>Sesi 20 kartu, 18 menit</small></span><em>14</em></li>
+          <li><span><b>Besok, H+1</b><small>Kartu yang dinilai lagi</small></span><em>46</em></li>
+          <li><span><b>Tiga hari, H+3</b><small>Kartu yang dinilai hampir</small></span><em>28</em></li>
+          <li><span><b>Seminggu, H+7</b><small>Kartu yang dinilai bisa</small></span><em>12</em></li>
+          <li><span><b>Kotoba</b><small>441 kata, tiga arah</small></span><em>441</em></li>
+          <li><span><b>Kanji</b><small>54 kanji kata nyata</small></span><em>54</em></li>
+        </ul>
       </div>
+    </div>
   </section>
 
   <section class="section" id="roadmap" aria-labelledby="roadmap-h">

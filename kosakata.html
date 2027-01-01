@@ -2019,10 +2019,12 @@
           const step = () => {
             if (!state.active) { resolve(); return; }
             if (state.paused) { bgTimer(100, step); return; }
+            if (left <= 0) { resolve(); return; }
             const slice = Math.min(100, left);
-            left -= slice;
-            if (left <= 0) resolve();
-            else bgTimer(slice, step);
+            bgTimer(slice, () => {
+              left -= slice;
+              step();
+            });
           };
           step();
         });
