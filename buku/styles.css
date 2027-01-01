@@ -710,138 +710,6 @@ html.dark .theme-toggle .icon-moon {
   opacity: 0.85;
 }
 
-/* ---------- WanaKana converter ---------- */
-
-.converter {
-  padding: 0.85rem;
-  border: 1px solid var(--nb-border);
-  border-radius: 12px;
-  background-color: var(--nb-surface);
-  box-shadow: 0 1px 3px var(--nb-shadow);
-}
-
-.converter-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem 0.3rem;
-  margin-bottom: 0.25rem;
-}
-
-.converter h2 {
-  margin: 0;
-  font-size: 0.86rem;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.kana-switch {
-  display: inline-flex;
-  flex: none;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--nb-border);
-  border-radius: 8px;
-  background-color: var(--nb-surface-alt);
-}
-
-.kana-switch button {
-  padding: 0.1rem 0.34rem;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--nb-muted);
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  font-weight: 700;
-  line-height: 1.6;
-  cursor: pointer;
-}
-
-.kana-switch button:hover {
-  color: var(--nb-ink);
-}
-
-.kana-switch button.is-active {
-  background-color: var(--nb-blue);
-  color: #FFFFFF;
-}
-
-.converter-help {
-  margin: 0 0 0.55rem;
-  color: var(--nb-muted);
-  font-size: 0.68rem;
-  font-weight: 500;
-  line-height: 1.45;
-}
-
-.converter-hint {
-  margin: 0.5rem 0 0;
-  color: var(--nb-muted);
-  font-size: 0.62rem;
-  line-height: 1.4;
-}
-
-.converter-hint kbd {
-  padding: 0.02rem 0.28rem;
-  border: 1px solid var(--nb-border);
-  border-radius: 5px;
-  background-color: var(--nb-surface-alt);
-  color: var(--nb-ink);
-  box-shadow: 0 1px 0 var(--nb-border);
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  font-weight: 600;
-}
-
-.converter input {
-  width: 100%;
-  padding: 0.48rem 0.55rem;
-  border: 1px solid var(--nb-border);
-  border-radius: 8px;
-  background-color: var(--nb-bg);
-  color: var(--nb-ink);
-  font-size: 0.8rem;
-  outline: none;
-}
-
-.converter input:focus {
-  border-color: var(--nb-blue);
-  box-shadow: 0 0 0 2px var(--nb-blue-soft);
-}
-
-.converter-output {
-  display: grid;
-  gap: 0.4rem;
-  margin-top: 0.55rem;
-}
-
-.converter-output > div {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 0.4rem;
-  align-items: baseline;
-  padding-top: 0.35rem;
-  border-top: 1.5px dashed var(--nb-surface-alt);
-}
-
-.output-label {
-  color: var(--nb-muted);
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.converter output {
-  font-family: var(--jp);
-  font-size: 0.85rem;
-  font-weight: 500;
-  word-break: break-word;
-}
-
 .sidebar-note {
   margin: 0;
   color: var(--nb-muted);
@@ -1643,9 +1511,6 @@ body.show-kana .kana {
     flex: 0 0 auto;
   }
 
-  .kana-switch button {
-    padding: 0.1rem 0.28rem;
-  }
 }
 
 /* ---------- Jarak baca desktop ---------- */
@@ -1721,7 +1586,6 @@ h3,
 .chapter-number,
 .chapter-title-jp,
 .chapter-note-body b,
-.converter h2,
 .search-results h2,
 .result-item strong,
 .chapter-nav strong,
@@ -1764,8 +1628,6 @@ rt,
 }
 
 thead th,
-.kana-switch button,
-.output-label,
 .menu-group-label {
   font-weight: 600;
 }

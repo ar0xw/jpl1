@@ -4,9 +4,6 @@
   const book = window.BOOK;
   const $ = (selector) => document.querySelector(selector);
 
-  const KANA_MODES = ["auto", "hiragana", "katakana"];
-  const savedKanaMode = localStorage.getItem("tekisuto.kanaMode");
-
   const state = {
     id: 1,
     query: "",
@@ -16,7 +13,6 @@
     showSource: localStorage.getItem("tekisuto.source") === "1",
     sidebarHidden: localStorage.getItem("tekisuto.sidebarHidden") === "1",
     scale: Number(localStorage.getItem("tekisuto.scale")) || 1,
-    kanaMode: KANA_MODES.includes(savedKanaMode) ? savedKanaMode : "auto",
   };
 
   const els = {
@@ -35,10 +31,6 @@
     fontUp: $("#fontUp"),
     fontDown: $("#fontDown"),
     menuButton: $("#menuButton"),
-    wanakanaInput: $("#wanakanaInput"),
-    kanaOutput: $("#kanaOutput"),
-    romajiOutput: $("#romajiOutput"),
-    kanaModes: document.querySelectorAll("[data-kana-mode]"),
   };
 
   const VISITED_KEY = "tekisuto.visitedChapters";
@@ -548,52 +540,6 @@
     }, 1600);
   }
 
-  function convertKana(value) {
-    if (state.kanaMode === "hiragana") return wanakana.toHiragana(value);
-    if (state.kanaMode === "katakana") return wanakana.toKatakana(value);
-    // Mode auto: WanaKana sudah memetakan romaji huruf kecil ke hiragana
-    // dan romaji HURUF BESAR ke katakana.
-    return wanakana.toKana(value);
-  }
-
-  function updateKanaModeUI() {
-    els.kanaModes.forEach((button) => {
-      const active = button.dataset.kanaMode === state.kanaMode;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-  }
-
-  function setKanaMode(mode) {
-    if (!KANA_MODES.includes(mode)) return;
-
-    state.kanaMode = mode;
-    localStorage.setItem("tekisuto.kanaMode", mode);
-    updateKanaModeUI();
-
-    // Ubah teks yang sudah ada di kolom input, seperti tombol henkan di IME.
-    const value = els.wanakanaInput.value;
-    const converted = convertKana(value);
-    if (converted !== value) {
-      els.wanakanaInput.value = converted;
-      els.wanakanaInput.setSelectionRange(converted.length, converted.length);
-    }
-
-    updateConverter();
-  }
-
-  function updateConverter() {
-    const value = els.wanakanaInput.value;
-    if (!value.trim()) {
-      els.kanaOutput.textContent = "—";
-      els.romajiOutput.textContent = "—";
-      return;
-    }
-    const kana = convertKana(value);
-    els.kanaOutput.textContent = kana;
-    els.romajiOutput.textContent = wanakana.toRomaji(kana);
-  }
-
   function bindEvents() {
     if (guideClose) {
       guideClose.addEventListener("click", () => {
@@ -658,24 +604,6 @@
       state.query = els.search.value;
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => showSearchResults(state.query), 120);
-    });
-
-    els.wanakanaInput.addEventListener("input", updateConverter);
-    els.wanakanaInput.addEventListener("keydown", (event) => {
-      if (event.key === "F6") {
-        event.preventDefault();
-        setKanaMode("hiragana");
-      } else if (event.key === "F7") {
-        event.preventDefault();
-        setKanaMode("katakana");
-      }
-    });
-
-    els.kanaModes.forEach((button) => {
-      button.addEventListener("click", () => {
-        setKanaMode(button.dataset.kanaMode);
-        els.wanakanaInput.focus();
-      });
     });
 
     document.addEventListener("keydown", (event) => {
