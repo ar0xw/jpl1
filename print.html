@@ -430,24 +430,50 @@
       justify-content: center;
     }
 
+    .kanji-wrap {
+      position: relative;
+      width: fit-content;
+    }
+
     .kanji-board {
       display: grid;
       grid-template-columns: repeat(2, 120mm);
       grid-auto-rows: 35mm;
       width: 240mm;
-      border-top: 0.4mm dashed #27272a;
-      border-left: 0.4mm dashed #27272a;
+      border-top: 0.5mm dashed #18181b;
+      border-left: 0.5mm dashed #18181b;
       background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .kpair {
       display: grid;
       grid-template-columns: 60mm 60mm;
       height: 35mm;
-      border-right: 0.4mm dashed #27272a;
-      border-bottom: 0.4mm dashed #27272a;
+      border-right: 0.5mm dashed #18181b;
+      border-bottom: 0.5mm dashed #18181b;
       break-inside: avoid;
       page-break-inside: avoid;
+    }
+
+    /* Garis potong diperpanjang keluar grid agar mudah dipotong. */
+    .kanji-cut {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .kanji-cut--v {
+      width: 0;
+      height: 4mm;
+      border-left: 0.4mm solid #18181b;
+    }
+
+    .kanji-cut--h {
+      height: 0;
+      width: 4mm;
+      border-top: 0.4mm solid #18181b;
     }
 
     .kface {
@@ -461,7 +487,7 @@
       align-items: center;
       justify-content: center;
       padding: 1.5mm 2mm 4.5mm 8mm;
-      border-right: 0.35mm dashed #a1a1aa;
+      border-right: 0.35mm dashed #71717a;
     }
 
     .kface.back {
