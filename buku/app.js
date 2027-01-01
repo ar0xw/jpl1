@@ -153,7 +153,7 @@
     </div>`;
   }
 
-  function renderBlock(block, index) {
+  function renderBlock(block, index, bunkeiNo = 0) {
     const id = `block-${index}`;
     const jp = block.ruby || escapeHtml(block.jp || "");
     const extra = subLines(block);
@@ -167,9 +167,11 @@
       case "section":
         return `<h2 class="block block-section" ${attrs}>${jp}${extra}</h2>`;
       case "pattern":
-        return `<div class="block block-pattern" ${attrs}>${jp}${extra}</div>`;
-      case "example":
-        return `<div class="block block-example" ${attrs}>${jp}${extra}</div>`;
+        return `<div class="block block-pattern" ${attrs}>${bunkeiNo ? `<span class="bunkei-no" aria-label="Bunkei ${bunkeiNo}">${bunkeiNo}</span>` : ""}<div class="bunkei-body">${jp}${extra}</div></div>`;
+      case "example": {
+        const numbered = jp.replace(/^(\d+\))\s*/, '<span class="example-no">$1</span> ');
+        return `<div class="block block-example" ${attrs}>${numbered}${extra}</div>`;
+      }
       case "question":
         return `<div class="block block-question" ${attrs}>${jp}${extra}</div>`;
       case "line":
@@ -287,8 +289,12 @@
       visibleBlocks = visibleBlocks.slice(1);
     }
     const blockOffset = chapter.blocks.length - visibleBlocks.length;
+    let bunkeiNo = 0;
     const blocks = visibleBlocks
-      .map((block, index) => renderBlock(block, index + blockOffset))
+      .map((block, index) => {
+        if (block.type === "pattern") bunkeiNo += 1;
+        return renderBlock(block, index + blockOffset, bunkeiNo);
+      })
       .join("");
 
     const note = CHAPTER_NOTES[chapter.id];

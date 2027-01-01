@@ -1093,6 +1093,9 @@ body.show-source .source-pages {
 }
 
 .block-pattern {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
   margin: 1rem 0 0.6rem;
   padding: 0.65rem 0.85rem;
   border: 1px solid var(--nb-border);
@@ -1105,6 +1108,33 @@ body.show-source .source-pages {
   font-size: calc(0.96rem * var(--reading-scale));
   font-weight: 600;
   line-height: 1.7;
+}
+
+.bunkei-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 7px;
+  background-color: var(--nb-yellow);
+  color: var(--nb-yellow-ink);
+  font-family: var(--mono) !important;
+  font-size: calc(0.84rem * var(--reading-scale));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.bunkei-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.example-no {
+  margin-right: 0.12rem;
+  color: var(--nb-accent-text);
+  font-family: var(--mono) !important;
+  font-weight: 700;
 }
 
 .block-example,
@@ -1612,6 +1642,65 @@ body.show-kana .kana {
 
   .kana-switch button {
     padding: 0.1rem 0.28rem;
+  }
+}
+
+/* ---------- Jarak baca desktop ---------- */
+
+@media (min-width: 721px) {
+  .chapter {
+    padding: clamp(1.7rem, 3vw, 2.8rem);
+  }
+
+  .chapter-header {
+    margin-bottom: 2.4rem;
+    padding-bottom: 1.35rem;
+  }
+
+  .block {
+    margin-bottom: 1.1rem;
+  }
+
+  .block-section {
+    margin: 2.35rem 0 1.1rem;
+  }
+
+  .block-paragraph {
+    margin-bottom: 1.35rem;
+    font-size: calc(1.04rem * var(--reading-scale));
+    line-height: 2.1;
+  }
+
+  .block-pattern {
+    gap: 0.8rem;
+    margin: 1.4rem 0 0.75rem;
+    padding: 0.85rem 1.05rem;
+    font-size: calc(1rem * var(--reading-scale));
+    line-height: 1.85;
+  }
+
+  .block-example,
+  .block-question,
+  .block-line {
+    margin-top: 0.42rem;
+    margin-bottom: 0.42rem;
+    font-size: calc(1rem * var(--reading-scale));
+    line-height: 2.05;
+  }
+
+  .block-example {
+    margin-left: 1.45rem;
+    padding-left: 0.85rem;
+  }
+
+  .block-question {
+    margin-left: 1.65rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .block-note {
+    margin: 0.35rem 0;
+    line-height: 1.7;
   }
 }
 

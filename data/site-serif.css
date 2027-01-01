@@ -222,23 +222,58 @@
   .pf-theme,
   .app-theme,
   .app-user {
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
     padding: 0 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    border: 1px solid var(--nb-border, #DDD5C6) !important;
-    border-radius: 3px !important;
-    background-color: var(--nb-surface, #FBF8F1) !important;
+    border: 1px solid color-mix(in srgb, var(--nb-ink) 22%, transparent) !important;
+    border-radius: 2px !important;
+    background-color: transparent !important;
     color: var(--nb-ink, #1F1C18) !important;
     box-shadow: none !important;
   }
 
-  .app-theme svg { width: 18px !important; height: 18px !important; }
-  .pf-theme svg { width: 18px !important; height: 18px !important; }
+  .pf-back:hover,
+  .pf-theme:hover,
+  .app-theme:hover,
+  .app-user:hover {
+    background-color: var(--nb-surface-alt, #F3F1EC) !important;
+  }
+
+  .app-theme svg,
+  .pf-theme svg { width: 19px !important; height: 19px !important; stroke-width: 1.6; }
+  .app-user svg { width: 19px !important; height: 19px !important; stroke-width: 1.6; }
   .app-top__actions { gap: 8px !important; }
+
+  /* Menu: satu tombol tinta di atas kertas, label mono seperti label mikro halaman. */
+  html body .app-burger__btn {
+    height: 40px !important;
+    padding: 0 14px !important;
+    gap: 8px !important;
+    border: 1px solid var(--nb-ink) !important;
+    border-radius: 2px !important;
+    background: var(--nb-ink) !important;
+    color: var(--nb-bg) !important;
+    font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase;
+  }
+  html body .app-burger__btn:hover { opacity: .9; }
+  html body .app-burger__btn svg { width: 16px !important; height: 16px !important; stroke-width: 2; }
+
+  /* Ikon kartu materi: kisi kertas berambut tipis, bukan tile berwarna. */
+  html body .app-card__icon {
+    width: 40px !important;
+    height: 40px !important;
+    border: 1px solid var(--nb-border) !important;
+    border-radius: 2px !important;
+    background: transparent !important;
+    color: var(--nb-ink) !important;
+  }
+  html body .app-card__icon svg { width: 19px !important; height: 19px !important; stroke-width: 1.6; }
 
   /* Tombol primer: teks selalu kontras dengan latar aksi di terang maupun gelap. */
   html body [style*="background-color: var(--nb-blue)"],
