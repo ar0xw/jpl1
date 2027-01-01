@@ -263,6 +263,10 @@
   }
   html body .app-burger__btn:hover { opacity: .9; }
   html body .app-burger__btn svg { width: 16px !important; height: 16px !important; stroke-width: 2; }
+  @media (max-width: 479px) {
+    html body .app-burger__btn { width: 40px; padding: 0 !important; justify-content: center; gap: 0 !important; }
+    html body .app-burger__btn span { display: none; }
+  }
 
   /* Ikon kartu materi: kisi kertas berambut tipis, bukan tile berwarna. */
   html body .app-card__icon {
