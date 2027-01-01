@@ -1397,12 +1397,50 @@
       return tables[key.replace('tabel_', '')] || { title: 'Tabel', subtitle: '', sections: [] };
     }
 
-    function tabelChipHtml(item) {
-      const jp = kanjiEsc(item[0]);
+    function tabelChipHtml(item) {      const jp = kanjiEsc(item[0]);
       const kana = kanjiEsc(String(item[1] || '').replace(/\*+$/, ''));
       return `<span class="tchip${item[2] ? ' is-irregular' : ''}">
         <span class="tchip-jp">${jp}</span><span class="tchip-kana">${kana}</span>
       </span>`;
+    }
+
+    // Bagi urutan section ke sejumlah halaman dengan selisih isi sekecil mungkin.
+    function splitSections(sizes, pageCount) {
+      const n = sizes.length;
+      if (pageCount <= 1 || n <= 1) return [{ start: 0, end: n }];
+      const prefix = [0];
+      sizes.forEach(size => prefix.push(prefix[prefix.length - 1] + size));
+      let bestMax = Infinity;
+      let bestCuts = null;
+      const cuts = [];
+      const walk = (start, depth) => {
+        if (depth === pageCount - 1) {
+          let prev = 0;
+          let max = 0;
+          [...cuts, n].forEach(cut => {
+            max = Math.max(max, prefix[cut] - prefix[prev]);
+            prev = cut;
+          });
+          if (max < bestMax) {
+            bestMax = max;
+            bestCuts = [...cuts];
+          }
+          return;
+        }
+        for (let i = start; i <= n - (pageCount - depth); i++) {
+          cuts.push(i);
+          walk(i + 1, depth + 1);
+          cuts.pop();
+        }
+      };
+      walk(1, 0);
+      const ranges = [];
+      let prev = 0;
+      [...bestCuts, n].forEach(cut => {
+        ranges.push({ start: prev, end: cut });
+        prev = cut;
+      });
+      return ranges;
     }
 
     function renderTabelPages(container, key) {
@@ -1413,18 +1451,10 @@
       const data = tabelSource(key);
       const sections = data.sections || [];
       const total = sections.reduce((n, section) => n + (section.items || []).length, 0);
-      const pageCount = Math.max(1, Math.ceil(total / TABEL_PER_SHEET));
-      const pages = [[]];
-      let remaining = total;
-      sections.forEach(section => {
-        const size = (section.items || []).length;
-        const current = pages[pages.length - 1];
-        const used = current.reduce((n, item) => n + (item.items || []).length, 0);
-        const target = Math.ceil(remaining / (pageCount - pages.length + 1));
-        if (current.length && used + size > target) pages.push([]);
-        pages[pages.length - 1].push(section);
-        remaining -= size;
-      });
+      const pageCount = Math.max(1, Math.min(sections.length, Math.ceil(total / TABEL_PER_SHEET)));
+      const sizes = sections.map(section => (section.items || []).length);
+      const pages = splitSections(sizes, pageCount)
+        .map(range => sections.slice(range.start, range.end));
 
       let totalItems = 0;
       pages.forEach((pageSections, index) => {
