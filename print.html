@@ -631,6 +631,84 @@
       color: #64748b;
     }
 
+    /* =========================================================================
+       TABEL KATA BANTU BILANGAN (MATRIKS: KATEGORI SEBAGAI KOLOM)
+       ========================================================================= */
+    .satuan-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5mm;
+      justify-content: center;
+    }
+
+    .satuan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Noto Sans JP', sans-serif;
+      table-layout: fixed;
+    }
+
+    .satuan-table th,
+    .satuan-table td {
+      border: 0.3mm solid #cbd5e1;
+      padding: 1.1mm 1.4mm;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .satuan-table thead th {
+      background: #f1f5f9;
+      font-family: 'Archivo', sans-serif;
+      font-size: 7.5pt;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .satuan-table thead th small {
+      display: block;
+      margin-top: 0.6mm;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 6pt;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      color: #64748b;
+    }
+
+    .satuan-table thead th:first-child { width: 7mm; }
+
+    .satuan-table tbody th {
+      font-family: 'Archivo', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+    }
+
+    .satuan-table tbody td {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #18181b;
+      line-height: 1.15;
+    }
+
+    .satuan-table tbody td small {
+      display: block;
+      font-size: 6.5pt;
+      font-weight: 500;
+      color: #52525b;
+    }
+
+    .satuan-table tbody tr:last-child td,
+    .satuan-table tbody tr:last-child th {
+      background: #f8fafc;
+    }
+
     /* FOOTER LEMBAR CETAK */
     .sheet-footer {
       display: flex;
@@ -831,7 +909,8 @@
       }
 
       .kanji-sheet,
-      .tabel-sheet {
+      .tabel-sheet,
+      .satuan-sheet {
         padding: 0 !important;
       }
 
@@ -1278,7 +1357,8 @@
       const filter = document.getElementById('categoryFilter')?.value || '';
       const isKanji = filter.indexOf('kanji_') === 0;
       const isTabel = filter.indexOf('tabel_') === 0;
-      const isLandscape = isKanji || (!isTabel && document.getElementById('orientationMode')?.value === 'landscape');
+      const isLandscape = isKanji || filter === 'tabel_satuan'
+        || (!isTabel && document.getElementById('orientationMode')?.value === 'landscape');
       document.body.classList.toggle('is-landscape', isLandscape);
       document.getElementById('dynamicPageStyle').textContent = isLandscape
         ? '@page { size: A4 landscape; margin: 8mm 10mm; }'
