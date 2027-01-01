@@ -942,6 +942,43 @@
     /* ===== Auto baca (TTS Jepang + arti, loop) ===== */
     const AUTO_RATE_KEY = 'tekisuto_auto_rate_v1';
     const supportsAutoAudio = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    let ttsVoicesCache = [];
+    const ttsVoiceByLang = new Map();
+    function normTtsLang(lang) {
+      return String(lang || '').toLowerCase().replace(/_/g, '-');
+    }
+    function refreshTtsVoices() {
+      if (!supportsAutoAudio || typeof window.speechSynthesis.getVoices !== 'function') {
+        ttsVoicesCache = [];
+        return ttsVoicesCache;
+      }
+      try { ttsVoicesCache = window.speechSynthesis.getVoices() || []; } catch (e) { ttsVoicesCache = []; }
+      return ttsVoicesCache;
+    }
+    function autoVoice(lang) {
+      const key = normTtsLang(lang);
+      if (!key) return null;
+      const list = refreshTtsVoices();
+      if (!list.length) return null;
+      const savedId = ttsVoiceByLang.get(key);
+      if (savedId) {
+        const saved = list.find((v) => String(v.voiceURI || v.name || '') === savedId);
+        if (saved) return saved;
+      }
+      const exact = list.filter((v) => normTtsLang(v.lang) === key);
+      const prefix = key.slice(0, 2);
+      const pool = exact.length ? exact : list.filter((v) => normTtsLang(v.lang).startsWith(prefix));
+      if (!pool.length) return null;
+      const voice = pool.find((v) => v.localService) || pool[0];
+      ttsVoiceByLang.set(key, String(voice.voiceURI || voice.name || ''));
+      return voice;
+    }
+    if (supportsAutoAudio) {
+      refreshTtsVoices();
+      const synth = window.speechSynthesis;
+      if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', refreshTtsVoices);
+      else synth.onvoiceschanged = refreshTtsVoices;
+    }
     const autoPlayer = {
       active: false,
       items: [],
@@ -966,15 +1003,6 @@
       autoToastTimer = setTimeout(() => el.classList.remove('show'), 3000);
     }
 
-    function autoVoice(lang) {
-      let voices = [];
-      try { voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
-      const lower = String(lang).toLowerCase();
-      return voices.find((v) => String(v.lang || '').toLowerCase() === lower)
-        || voices.find((v) => String(v.lang || '').toLowerCase().startsWith(lower.slice(0, 2)))
-        || null;
-    }
-
     function cleanArtiSpeech(text) {
       return String(text || '')
         .replace(/\s*\/\s*/g, ', ')
@@ -993,12 +1021,18 @@
           clearTimeout(timer);
           resolve();
         };
-        const timer = setTimeout(finish, Math.max(3000, String(text).length * 320));
+        const perChar = String(lang).toLowerCase().startsWith('id') ? 125 : 280;
+        const limit = Math.max(2200, Math.round((String(text).length * perChar + 1400) / Math.max(0.5, autoPlayer.rate)));
+        const timer = setTimeout(() => {
+          if (settled) return;
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          finish();
+        }, limit);
         try {
           const u = new SpeechSynthesisUtterance(text);
           u.lang = lang;
           const voice = autoVoice(lang);
-          if (voice) u.voice = voice;
+          if (voice) { try { u.voice = voice; } catch (e) {} }
           u.rate = autoPlayer.rate;
           u.onend = finish;
           u.onerror = finish;
@@ -1119,6 +1153,8 @@
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'ja-JP';
+      const voice = autoVoice('ja-JP');
+      if (voice) { try { utterance.voice = voice; } catch (e) {} }
       const isSlow = document.getElementById('slowAudio')?.checked;
       utterance.rate = isSlow ? 0.72 : 1.0;
       window.speechSynthesis.speak(utterance);
