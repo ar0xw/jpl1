@@ -1793,10 +1793,124 @@
       return { cards: columns.length * (REF_MAX_ROWS + 1), sheets: sheets.length };
     }
 
+    // Lampiran buku (Bab 26): tabel diambil langsung dari buku/data/book.json.
+    const LAMPIRAN_FILTER = 'lampiran_bab26';
+    const LAMPIRAN_BUDGET_MM = 245;
+
+    let LAMPIRAN_CHAPTER = null;
+    let LAMPIRAN_LOADING = null;
+    let RENDER_SEQ = 0;
+
+    function loadLampiranChapter() {
+      if (LAMPIRAN_CHAPTER) return Promise.resolve(LAMPIRAN_CHAPTER);
+      if (LAMPIRAN_LOADING) return LAMPIRAN_LOADING;
+      LAMPIRAN_LOADING = fetch('buku/data/book.json', { cache: 'force-cache' })
+        .then(res => (res.ok ? res.json() : Promise.reject(new Error('Gagal memuat buku'))))
+        .then(json => {
+          const chapter = (json.chapters || []).find(item => Number(item.id) === 26);
+          if (!chapter) throw new Error('Bab 26 tidak ditemukan');
+          LAMPIRAN_CHAPTER = chapter;
+          return chapter;
+        })
+        .finally(() => { LAMPIRAN_LOADING = null; });
+      return LAMPIRAN_LOADING;
+    }
+
+    function lampiranItems(chapter) {
+      const items = [];
+      (chapter.blocks || []).forEach(block => {
+        if (block.type === 'table' && Array.isArray(block.rows) && block.rows.length) {
+          items.push({ type: 'table', rows: block.rows });
+        } else if (block.type === 'section') {
+          items.push({ type: 'section', text: block.jp });
+        } else if (block.type === 'line' || block.type === 'note' || block.type === 'pattern') {
+          items.push({ type: 'line', text: block.jp });
+        }
+      });
+      return items;
+    }
+
+    function lampiranTableHtml(rows) {
+      const cols = rows[0].length;
+      const head = rows[0].map(cell => `<th>${kanjiEsc(cell)}</th>`).join('');
+      const body = rows.slice(1)
+        .map(row => `<tr>${row.map(cell => `<td>${kanjiEsc(cell)}</td>`).join('')}</tr>`)
+        .join('');
+      return `<table class="book-table${cols > 6 ? ' compact' : ''}">
+        <thead><tr>${head}</tr></thead>
+        <tbody>${body}</tbody>
+      </table>`;
+    }
+
+    function renderLampiranPages(container, token) {
+      const om = document.getElementById('orientationMode');
+      if (om && om.value !== 'portrait') om.value = 'portrait';
+      toggleOrientation();
+
+      container.innerHTML = '<div class="print-empty"><b>Memuat lampiran…</b></div>';
+
+      loadLampiranChapter()
+        .then(chapter => {
+          if (token !== RENDER_SEQ) return;
+
+          const items = lampiranItems(chapter);
+          const pages = [];
+          let current = [];
+          let used = 0;
+          items.forEach(item => {
+            const height = item.type === 'table'
+              ? 5 + item.rows.length * (item.rows[0].length > 6 ? 3.9 : 4.6)
+              : (item.type === 'section' ? 7 : 5);
+            if (current.length && used + height > LAMPIRAN_BUDGET_MM) {
+              pages.push(current);
+              current = [];
+              used = 0;
+            }
+            current.push(item);
+            used += height;
+          });
+          if (current.length) pages.push(current);
+
+          const pageRange = Array.isArray(chapter.pages) && chapter.pages.length
+            ? `hal. ${chapter.pages[0]}–${chapter.pages[chapter.pages.length - 1]}`
+            : '';
+
+          container.innerHTML = pages.map((pageItems, index) => {
+            const blocks = pageItems.map(item => {
+              if (item.type === 'table') return lampiranTableHtml(item.rows);
+              if (item.type === 'section') return `<div class="lampiran-section">${kanjiEsc(item.text)}</div>`;
+              return `<div class="lampiran-line">${kanjiEsc(item.text)}</div>`;
+            }).join('');
+            return `
+              <section class="a4-sheet lampiran-sheet">
+                <header class="sheet-header">
+                  <h1 class="sheet-title">Lampiran · ${kanjiEsc(chapter.title || '')}</h1>
+                  <div class="sheet-sub">${kanjiEsc(pageRange)}</div>
+                </header>
+                <div class="lampiran-body">${blocks}</div>
+                <footer class="sheet-footer">
+                  <span>Buku Tekisuto · jpl1.my.id/buku</span>
+                  <span>Hal. ${index + 1} / ${pages.length}</span>
+                </footer>
+              </section>`;
+          }).join('');
+
+          document.getElementById('infoCardCount').textContent = items.filter(item => item.type === 'table').length + ' tabel';
+          document.getElementById('infoPageCount').textContent = pages.length;
+        })
+        .catch(error => {
+          if (token !== RENDER_SEQ) return;
+          container.innerHTML = `<div class="print-empty"><b>Gagal memuat lampiran.</b><span>${kanjiEsc(error.message)}</span></div>`;
+          document.getElementById('infoCardCount').textContent = 0;
+          document.getElementById('infoPageCount').textContent = 0;
+        });
+    }
+
     function renderPrintPages() {
       const filter = document.getElementById('categoryFilter').value;
       const imgStyle = document.getElementById('illustrationStyle')?.value || 'modern';
       const container = document.getElementById('pagesContainer');
+      const token = ++RENDER_SEQ;
       container.innerHTML = '';
 
       const isKanji = filter === 'kanji_bab' || filter === 'kanji_jlpt';
@@ -1807,6 +1921,12 @@
       const menuSelect = document.getElementById('menuCetak');
       if (menuSelect) {
         menuSelect.value = [...menuSelect.options].some(opt => opt.value === filter) ? filter : '';
+      }
+
+      if (filter === LAMPIRAN_FILTER) {
+        renderLampiranPages(container, token);
+        toggleLayout();
+        return;
       }
 
       if (MATRIX_FILTERS.indexOf(filter) >= 0) {
