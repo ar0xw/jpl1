@@ -269,9 +269,9 @@
   header.setAttribute('role', 'banner');
   header.innerHTML = `
     <div class="nbsh-inner">
-      <a class="nbsh-brand" href="index.html" aria-label="Belajar JFT Basic — Beranda">
+      <a class="nbsh-brand" href="index.html" aria-label="Catatan Nihongo — Beranda">
         <span class="nbsh-logo font-jp" aria-hidden="true">日</span>
-        <span class="nbsh-title">Belajar JFT Basic</span>
+        <span class="nbsh-title">Catatan Nihongo</span>
       </a>
       <nav class="nbsh-actions" aria-label="Navigasi utama">
         <a class="nbsh-btn nbsh-icon-btn" href="index.html" title="Beranda" aria-label="Beranda">${HOME_SVG}</a>

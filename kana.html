@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <title>Flashcard Kana &amp; Kanji — JFT Basic</title>
+  <title>Flashcard Kana &amp; Kanji — Catatan Nihongo</title>
   <script src="data/site-theme.js"></script>
   <script src="data/tailwind-cdn.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -2710,7 +2710,7 @@
     const initialKind = (onlyKanji || initParams.get('kind') === 'kanji' || initParams.get('deck') === 'kanji') ? 'kanji' : 'kana';
     setFlashKind(initialKind);
     if (onlyKanji) {
-      document.title = 'Flashcard Kanji — JFT Basic';
+      document.title = 'Flashcard Kanji — Catatan Nihongo';
       const kindSwitch = document.getElementById('flashKindSwitch');
       if (kindSwitch) kindSwitch.style.display = 'none';
       const systemBadge = document.getElementById('systemIconBadge');
