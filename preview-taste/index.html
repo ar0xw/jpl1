@@ -60,7 +60,7 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 .eyebrow { display: block; font: 400 11px/1.4 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .eyebrow--ink { color: var(--ink); }
 
-/* nav: wordmark left, the four quiet links right, no slab, no rule */
+/* nav: the links left, the wordmark in the middle, the one action right */
 .nav { position: absolute; inset: 0 0 auto; height: auto; min-height: var(--nav); background: transparent; border-bottom: 0; }
 .nav__bar { height: var(--nav); }
 .nav__logo { font: 500 23px/1 var(--font-display); letter-spacing: -0.01em; gap: 0; }
@@ -70,6 +70,12 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 .nav__link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .nav__actions .btn { background: none; border: 0; padding: 0; height: auto; border-radius: 0; color: var(--ink);
   font: 400 11px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+@media (min-width: 1024px) {
+  .nav__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .nav__links { order: 1; justify-self: start; margin: 0; }
+  .nav__logo { order: 2; justify-self: center; }
+  .nav__actions { order: 3; justify-self: end; }
+}
 @media (max-width: 1023px) { .nav .nav__links { display: none; } .nav__logo { margin-right: auto; } }
 
 /* hero: the sentence sets first, the card answers on the right */
@@ -83,14 +89,10 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 .hero__facts dt { font: 400 10px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
 .hero__facts dd { font: 400 26px/1.1 var(--font-display); letter-spacing: -0.02em; }
 .hero__media { background: transparent; border-radius: 0; }
-.hero__rail { grid-column: 6 / span 2; align-self: center; justify-self: center; height: clamp(300px, 34vw, 440px);
-  font-family: "Noto Serif JP", serif; writing-mode: vertical-rl; text-orientation: mixed;
-  font-size: 15px; line-height: 2.15; letter-spacing: .2em; color: var(--muted); }
 @media (min-width: 1024px) {
   .hero--split .hero__text { grid-column: 1 / span 5; }
-  .hero--split .hero__media { grid-column: 8 / -1; }
+  .hero--split .hero__media { grid-column: 7 / -1; }
 }
-@media (max-width: 1023px) { .hero__rail { display: none; } }
 .hero__media > .rv { position: absolute; inset: 0; border: 1px solid var(--line-strong); background: var(--p-surface); }
 .hero__media > .rv .rv__rates span:last-child,
 .rv__rates span:last-child { background: var(--ink); border-color: var(--ink); color: var(--p-bg); }

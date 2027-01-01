@@ -1901,7 +1901,6 @@
         active: false, paused: false, index: 0, items: [], token: 0,
         rate: 0.9, gap: 0.3, speakArti: true, loop: true, artiFirst: false, round,
       };
-      let programmaticScrollUntil = 0;
       let userScrollIntentAt = 0;
       let manualScrollTimer = null;
       let skipNextAutoScroll = false;
@@ -2049,7 +2048,6 @@
           skipNextAutoScroll = false;
           return;
         }
-        programmaticScrollUntil = Date.now() + 1100;
         try { target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
       }
       function updateUI() {
@@ -2200,9 +2198,9 @@
 
       function syncReaderToViewport() {
         if (!state.active || !state.items.length) return;
-        if (Date.now() < programmaticScrollUntil && Date.now() - userScrollIntentAt > 800) return;
+        if (Date.now() - userScrollIntentAt > 800) return;
         const indexById = new Map(state.items.map((item, index) => [item.id, index]));
-        const focusY = window.innerHeight * 0.42;
+        const focusY = window.innerHeight * 0.5;
         let bestIndex = -1;
         let bestDist = Infinity;
         document.querySelectorAll('[data-vocab-id]').forEach((node) => {
@@ -2217,8 +2215,6 @@
           }
         });
         if (bestIndex < 0 || bestIndex === state.index) return;
-        state.round += 1;
-        try { localStorage.setItem(ROUND_KEY, String(state.round)); } catch (e) {}
         skipNextAutoScroll = true;
         goToReaderIndex(bestIndex);
       }
@@ -2233,7 +2229,7 @@
       });
       window.addEventListener('scroll', () => {
         if (!state.active) return;
-        if (Date.now() < programmaticScrollUntil && Date.now() - userScrollIntentAt > 800) return;
+        if (Date.now() - userScrollIntentAt > 800) return;
         clearTimeout(manualScrollTimer);
         manualScrollTimer = setTimeout(syncReaderToViewport, 220);
       }, { passive: true });
