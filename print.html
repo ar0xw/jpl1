@@ -700,21 +700,22 @@
       background: #f8fafc;
     }
 
-    .ref-table tbody tr { height: 6.8mm; }
+    .ref-table tbody tr { height: 6.6mm; }
 
     .ref-table tbody td {
       font-size: 10pt;
       font-weight: 700;
       color: #18181b;
-      line-height: 1.1;
+      line-height: 1.15;
+      white-space: nowrap;
     }
 
     .ref-table tbody td small {
-      display: block;
-      margin-top: 0.5mm;
-      font-size: 6.5pt;
+      display: inline;
+      margin-left: 1mm;
+      font-size: 6.8pt;
       font-weight: 500;
-      line-height: 1.1;
+      line-height: 1.15;
       color: #52525b;
     }
 
@@ -1658,9 +1659,8 @@
         `<th scope="col">${kanjiEsc(column.label)}<small>${kanjiEsc(column.suffix || '')}</small></th>`).join('');
       const cellHtml = (column, index) => {
         const cell = column.cells[index] || { word: '', kana: '' };
-        return `<td>${kanjiEsc(cell.word)}<small>${kanjiEsc(cell.kana)}</small></td>`;
-      };
-      const rows = Array.from({ length: REF_MAX_ROWS + 1 }, (_, i) => {
+        return `<td>${kanjiEsc(cell.word)}<small>（${kanjiEsc(cell.kana)}）</small></td>`;
+      };      const rows = Array.from({ length: REF_MAX_ROWS + 1 }, (_, i) => {
         const label = i < REF_MAX_ROWS ? String(i + 1) : '?';
         const cells = columns.map(column => {
           if (i < REF_MAX_ROWS) return cellHtml(column, i);
