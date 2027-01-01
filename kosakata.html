@@ -2072,7 +2072,7 @@
             navigator.mediaSession.metadata = new MediaMetadata({
               title: current ? jpReading(current.kana || current.kanji) : '自動',
               artist: current ? (current.indonesian || 'Kosakata') : 'Kosakata',
-              album: 'Kosakata JFT Basic',
+              album: 'Catatan Nihongo',
             });
             navigator.mediaSession.playbackState = state.active ? (state.paused ? 'paused' : 'playing') : 'none';
           } catch (e) {}
