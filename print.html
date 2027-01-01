@@ -1414,21 +1414,17 @@
       const sections = data.sections || [];
       const total = sections.reduce((n, section) => n + (section.items || []).length, 0);
       const pageCount = Math.max(1, Math.ceil(total / TABEL_PER_SHEET));
-      const perPage = Math.ceil(total / pageCount);
-      const pages = [];
-      let current = [];
-      let budget = 0;
+      const pages = [[]];
+      let remaining = total;
       sections.forEach(section => {
         const size = (section.items || []).length;
-        if (current.length && budget + size > perPage) {
-          pages.push(current);
-          current = [];
-          budget = 0;
-        }
-        current.push(section);
-        budget += size;
+        const current = pages[pages.length - 1];
+        const used = current.reduce((n, item) => n + (item.items || []).length, 0);
+        const target = Math.ceil(remaining / (pageCount - pages.length + 1));
+        if (current.length && used + size > target) pages.push([]);
+        pages[pages.length - 1].push(section);
+        remaining -= size;
       });
-      if (current.length) pages.push(current);
 
       let totalItems = 0;
       pages.forEach((pageSections, index) => {
