@@ -1798,7 +1798,7 @@
       }
       toggleOrientation();
       renderPrintPages();
-      if (filterParam && filterParam.includes('_') && !filterParam.startsWith('kanji_')) {
+      if (filterParam && filterParam.includes('_') && !/^(kanji|tabel)_/.test(filterParam)) {
         const parts = filterParam.split('_');
         const [sP, eP] = parts[1].split('-').map(Number);
         const catCount = VOCAB_DATA.filter(i => i.category === parts[0]).slice((sP - 1) * CARDS_PER_PAGE, eP * CARDS_PER_PAGE).length;
