@@ -1378,7 +1378,10 @@
     }
 
     // Tabel hafalan: bilangan, jangka waktu, hari/bulan/tahun, kata bantu bilangan
-    const TABEL_PER_SHEET = 80;
+    // Kapasitas 1 halaman dihitung dari baris chip (6 chip/baris) + tinggi judul section.
+    const TABEL_ROWS_PER_SHEET = 18;
+    const TABEL_CHIPS_PER_ROW = 6;
+    const TABEL_SECTION_HEADER_ROWS = 0.7;
 
     function tabelSource(key) {
       if (key === 'tabel_satuan') {
@@ -1450,10 +1453,13 @@
 
       const data = tabelSource(key);
       const sections = data.sections || [];
-      const total = sections.reduce((n, section) => n + (section.items || []).length, 0);
-      const pageCount = Math.max(1, Math.min(sections.length, Math.ceil(total / TABEL_PER_SHEET)));
-      const sizes = sections.map(section => (section.items || []).length);
-      const pages = splitSections(sizes, pageCount)
+      const costs = sections.map(section => {
+        const size = (section.items || []).length;
+        return Math.ceil(size / TABEL_CHIPS_PER_ROW) + TABEL_SECTION_HEADER_ROWS;
+      });
+      const totalCost = costs.reduce((n, cost) => n + cost, 0);
+      const pageCount = Math.max(1, Math.min(sections.length, Math.ceil(totalCost / TABEL_ROWS_PER_SHEET)));
+      const pages = splitSections(costs, pageCount)
         .map(range => sections.slice(range.start, range.end));
 
       let totalItems = 0;
