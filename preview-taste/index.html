@@ -25,7 +25,6 @@
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/calendar/fragment.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
@@ -118,7 +117,7 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
 .rv__ex small { font: 400 11px/1.5 var(--font-mono); letter-spacing: .06em; }
 
 /* the queue: plain ruled rows on a surface band, no window chrome */
-#cara { background: var(--p-surface); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+#cara { background: var(--p-surface); }
 .queue h3 { margin-bottom: var(--s-2); font-size: var(--t-h3); }
 .queue > p { color: var(--muted); max-width: 40ch; }
 .queue__rows, .gates__rows { margin: var(--s-6) 0 0; padding: 0; list-style: none; }
@@ -179,28 +178,9 @@ h3 { font-weight: 400; letter-spacing: -0.015em; }
   .app > .app__pane + .app__pane { border-top: 0; }
 }
 
-/* the queue: the card opens into the page, no card chrome */
-.card--open { background: transparent; border: 0; padding: 0; }
-.card--open > h3 { margin-bottom: var(--s-2); }
-.card--open > p { color: var(--muted); max-width: 40ch; }
-.card--open > .panel { margin-top: var(--s-6); border: 1px solid var(--line-strong); border-radius: 0; background: var(--p-surface); }
 /* the band is one screen tall; its words sit in the middle of it, as a page in a book */
 #mulai > .wrap { justify-content: center; }
 #cara > .wrap.grid, #roadmap > .wrap.grid { align-content: center; }
-
-/* the queue and the roadmap: the window sits on the paper itself, not on a lit stage */
-#cara .panel, #roadmap .panel { height: auto; min-height: 0; background: none; border: 0; border-radius: 0; }
-#cara .panel::after, #roadmap .panel::after { display: none; }
-#cara .panel .stage, #roadmap .panel .stage { position: static; }
-#cara .panel .stage > *, #roadmap .panel .stage > * { position: static; }
-#cara .panel .ui-win, #roadmap .panel .ui-calendar { width: 100%; max-width: none; box-shadow: none; border: 1px solid var(--line-strong); border-radius: 0; }
-.panel { border-radius: 0; }
-.panel > .fit { margin-inline: auto; }
-.panel .ui-panel { border-radius: 0; box-shadow: none; }
-
-/* the roadmap week */
-.week__row span { border-radius: 0; font-family: var(--font-mono); }
-.week__row span.is-on { background: var(--ink); border-color: var(--ink); color: var(--p-bg); }
 
 /* closing: the name set as the wordmark, then the columns */
 .closing__cta h2 { max-width: 22ch; }

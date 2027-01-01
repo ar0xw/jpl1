@@ -27,6 +27,8 @@
     --n5-soft: #e0f2fe;
     --n4: #7c3aed;
     --n4-soft: #ede9fe;
+    --tk: #15803d;
+    --tk-soft: #dcfce7;
   }
 
   * { box-sizing: border-box; }
@@ -214,6 +216,7 @@
   }
   .pair.n5 { --accent: var(--n5); --accent-soft: var(--n5-soft); }
   .pair.n4 { --accent: var(--n4); --accent-soft: var(--n4-soft); }
+  .pair.tekisuto { --accent: var(--tk); --accent-soft: var(--tk-soft); }
 
   /* Mode bolak-balik: satu kartu 60 x 35 mm per sel. */
   .grid.duplex-grid {
@@ -445,7 +448,7 @@
 <body>
 
   <div class="toolbar no-print">
-    <strong>Flashcard Kanji JFT A2 Lipat <span id="meta">245 kanji · 6 × 3,5 cm</span></strong>
+    <strong>Flashcard Kanji Lipat <span id="meta">245 kanji · 6 × 3,5 cm</span></strong>
     <div class="spacer"></div>
     <label class="paper-pick">Model
       <select id="printMode" aria-label="Model cetak">
@@ -457,6 +460,7 @@
       <select id="dataSource" aria-label="Sumber data kanji">
         <option value="jlpt">JFT A2 · 245 kanji</option>
         <option value="irodori">JFT A2 + Irodori · 613 kata</option>
+        <option value="bab">Tekisuto Bab 1–25 · 131 kanji</option>
       </select>
     </label>
     <label class="paper-pick">Kertas
@@ -487,11 +491,15 @@
   <main class="pages" id="pages"></main>
 
   <script src="data/kanji-jft.js"></script>
+  <script src="data/kanji-bab.js"></script>
   <script>
     (function () {
       'use strict';
 
       const JFT_DATA = typeof KANJI_JFT_DATA !== 'undefined' ? KANJI_JFT_DATA : [];
+      const BAB_DATA = (typeof KANJI_BAB_DATA !== 'undefined' ? KANJI_BAB_DATA : []).map((item) => ({
+        kanji: item.kanji, level: 'Tekisuto', on: item.on, kun: item.kun, arti: item.arti, babs: item.babs || [],
+      }));
       let DATA = JFT_DATA.slice();
       let sourceKey = 'jlpt';
       let printMode = 'fold';
@@ -594,7 +602,7 @@
             }
           }`;
         }
-        document.title = `Flashcard Kanji JFT A2 ${printMode === 'duplex' ? 'Bolak-balik' : 'Lipat'} 6 × 3,5 cm — ${s.paper} Lanskap`;
+        document.title = `Flashcard Kanji ${printMode === 'duplex' ? 'Bolak-balik' : 'Lipat'} 6 × 3,5 cm — ${s.paper} Lanskap`;
         if (els.paper) els.paper.value = paperKey;
         if (els.mode) els.mode.value = printMode;
         if (els.noticePaper) els.noticePaper.textContent = s.paper;
@@ -621,37 +629,10 @@
         return `<div class="read"><span class="lab">${label}</span><span class="val">${esc(v)}</span></div>`;
       }
 
-      function pairHtml(card) {
-        const levelClass = card.level === 'N4' ? 'n4' : 'n5';
-        const isIrodori = sourceKey === 'irodori';
-        const lenClass = card.kanji.length >= 3 ? ` len-${Math.min(8, card.kanji.length)}` : '';
-        const code = isIrodori ? 'JFT A2 · Irodori' : `JFT A2 · ${card.level}`;
-        const readingLen = String(card.on || '').length;
-        const readingClass = readingLen > 10 ? ' xlong' : (readingLen > 7 ? ' long' : '');
-        const backBody = isIrodori
-          ? `<div class="reading${readingClass}">${esc(card.on)}</div>
-             <div class="arti">${esc(card.arti)}</div>`
-          : `${readRow('音', card.on)}
-             ${readRow('訓', card.kun)}
-             <div class="arti">${esc(card.arti)}</div>`;
-        return `
-          <article class="pair ${levelClass}">
-            <div class="face front">
-              <span class="hole" aria-hidden="true"></span>
-              <div class="jp">
-                <div class="kanji${lenClass}">${esc(card.kanji)}</div>
-              </div>
-              <span class="card-code">${esc(code)}</span>
-            </div>
-            <div class="face back">
-              ${backBody}
-              <span class="card-code">${esc(code)}</span>
-            </div>
-          </article>`;
-      }
-
       function cardCode(card) {
-        return sourceKey === 'irodori' ? 'JFT A2 · Irodori' : `JFT A2 · ${card.level}`;
+        if (sourceKey === 'irodori') return 'JFT A2 · Irodori';
+        if (sourceKey === 'bab') return `Tekisuto · Bab ${(card.babs || []).join('·')}`;
+        return `JFT A2 · ${card.level}`;
       }
 
       function backBodyHtml(card) {
@@ -664,6 +645,26 @@
         return `${readRow('音', card.on)}
                 ${readRow('訓', card.kun)}
                 <div class="arti">${esc(card.arti)}</div>`;
+      }
+
+      function pairHtml(card) {
+        const levelClass = sourceKey === 'bab' ? 'tekisuto' : (card.level === 'N4' ? 'n4' : 'n5');
+        const lenClass = card.kanji.length >= 3 ? ` len-${Math.min(8, card.kanji.length)}` : '';
+        const code = cardCode(card);
+        return `
+          <article class="pair ${levelClass}">
+            <div class="face front">
+              <span class="hole" aria-hidden="true"></span>
+              <div class="jp">
+                <div class="kanji${lenClass}">${esc(card.kanji)}</div>
+              </div>
+              <span class="card-code">${esc(code)}</span>
+            </div>
+            <div class="face back">
+              ${backBodyHtml(card)}
+              <span class="card-code">${esc(code)}</span>
+            </div>
+          </article>`;
       }
 
       function duplexFrontHtml(card) {
@@ -747,14 +748,19 @@
         if (els.total) els.total.textContent = String(DATA.length);
         if (els.noticeKind) els.noticeKind.textContent = sourceKey === 'irodori'
           ? 'kata kanji JFT A2 + Irodori'
-          : 'kanji JFT-Basic A2 (N5 + N4)';
+          : (sourceKey === 'bab' ? 'kanji dari Tekisuto no Kotoba Bab 1–25' : 'kanji JFT-Basic A2 (N5 + N4)');
       }
 
       function applySource(key) {
-        sourceKey = key === 'irodori' ? 'irodori' : 'jlpt';
+        sourceKey = key === 'irodori' ? 'irodori' : (key === 'bab' ? 'bab' : 'jlpt');
         if (els.source) els.source.value = sourceKey;
         if (sourceKey === 'jlpt') {
           DATA = JFT_DATA.slice();
+          render();
+          return;
+        }
+        if (sourceKey === 'bab') {
+          DATA = BAB_DATA.slice();
           render();
           return;
         }
@@ -801,7 +807,7 @@
         els.source.addEventListener('change', () => applySource(els.source.value));
       }
       applyPaper(paperKey);
-      applySource(params.get('source') === 'irodori' ? 'irodori' : 'jlpt');
+      applySource(params.get('source') === 'irodori' ? 'irodori' : (params.get('source') === 'bab' ? 'bab' : 'jlpt'));
     })();
   </script>
   <script src="data/live-edit.js" defer></script>
