@@ -1611,56 +1611,98 @@
       return { cards: cards.length, sheets };
     }
 
-    // Kata bantu bilangan: matriks kategori sebagai kolom (5 kategori per tabel).
-    const SATUAN_TABLES_PER_SHEET = 2;
-    const SATUAN_COLUMNS_PER_TABLE = 5;
+    // Tabel referensi bentuk matriks: kolom = kategori, baris = 1–10 + ? (何).
+    const REF_TABLES_PER_SHEET = 2;
+    const REF_MAX_ROWS = 10;
+    const MATRIX_FILTERS = ['tabel_satuan', 'tabel_waktu'];
 
-    function satuanTableHtml(rows) {
-      const head = rows.map(row => `<th scope="col">${kanjiEsc(row.label)}<small>${kanjiEsc(row.suffix || '')}</small></th>`).join('');
-      const body = Array.from({ length: 11 }, (_, i) => {
-        const label = i < 10 ? String(i + 1) : '?';
-        const cells = rows.map(row => {
-          const cell = row.cells[i] || [];
-          const kana = String(cell[0] || '').replace(/\*+$/, '');
-          return `<td>${kanjiEsc(cell[1] || '')}<small>${kanjiEsc(kana)}</small></td>`;
+    // Ambil kolom matriks dari data sumber: { label, suffix, cells:[{word,kana}] }.
+    function matrixColumns(key) {
+      if (key === 'tabel_satuan') {
+        const rows = typeof JapaneseCounters !== 'undefined' ? JapaneseCounters.rows : [];
+        return rows.map(row => ({
+          label: row.label,
+          suffix: row.suffix,
+          cells: row.cells.map(cell => ({
+            word: cell[1],
+            kana: String(cell[0] || '').replace(/\*+$/, '')
+          }))
+        }));
+      }
+      const tables = typeof JAPANESE_TABLES !== 'undefined' ? JAPANESE_TABLES : {};
+      const data = tables[key.replace('tabel_', '')] || {};
+      return (data.sections || [])
+        .filter(section => (section.items || []).length > REF_MAX_ROWS)
+        .map(section => {
+          const parts = /^～?([^（(]+)[（(]([^）)]+)[）)]\s*$/.exec(String(section.label || '').trim());
+          return {
+            label: parts ? parts[1].trim() : String(section.label || ''),
+            suffix: parts
+              ? `${parts[2].trim()} · ${section.suffix || ''}`.replace(/ · $/, '')
+              : (section.suffix || ''),
+            cells: (section.items || []).map(item => ({
+              word: item[0],
+              kana: String(item[1] || '').replace(/\*+$/, '')
+            }))
+          };
+        });
+    }
+
+    function matrixTableHtml(columns) {
+      const head = columns.map(column =>
+        `<th scope="col">${kanjiEsc(column.label)}<small>${kanjiEsc(column.suffix || '')}</small></th>`).join('');
+      const cellHtml = (column, index) => {
+        const cell = column.cells[index] || { word: '', kana: '' };
+        return `<td>${kanjiEsc(cell.word)}<small>${kanjiEsc(cell.kana)}</small></td>`;
+      };
+      const rows = Array.from({ length: REF_MAX_ROWS + 1 }, (_, i) => {
+        const label = i < REF_MAX_ROWS ? String(i + 1) : '?';
+        const cells = columns.map(column => {
+          if (i < REF_MAX_ROWS) return cellHtml(column, i);
+          const askIndex = column.cells.findIndex(cell => /^何/.test(cell.word));
+          return cellHtml(column, askIndex >= 0 ? askIndex : REF_MAX_ROWS);
         }).join('');
         return `<tr><th scope="row">${label}</th>${cells}</tr>`;
       }).join('');
       return `<table class="ref-table">
         <thead><tr><th scope="col"></th>${head}</tr></thead>
-        <tbody>${body}</tbody>
+        <tbody>${rows}</tbody>
       </table>`;
     }
 
-    function renderSatuanPages(container) {
+    function renderMatrixPages(container, key) {
       const om = document.getElementById('orientationMode');
       if (om && om.value !== 'landscape') om.value = 'landscape';
       toggleOrientation();
 
-      const rows = typeof JapaneseCounters !== 'undefined' ? JapaneseCounters.rows : [];
-      if (!rows.length) {
+      const columns = matrixColumns(key);
+      if (!columns.length) {
         container.innerHTML = '<div class="print-empty"><b>Tidak ada tabel untuk dicetak.</b></div>';
         return { cards: 0, sheets: 0 };
       }
 
+      const perTable = Math.min(5, Math.ceil(columns.length / REF_TABLES_PER_SHEET));
       const groups = [];
-      for (let i = 0; i < rows.length; i += SATUAN_COLUMNS_PER_TABLE) {
-        groups.push(rows.slice(i, i + SATUAN_COLUMNS_PER_TABLE));
-      }
+      for (let i = 0; i < columns.length; i += perTable) groups.push(columns.slice(i, i + perTable));
       const sheets = [];
-      for (let i = 0; i < groups.length; i += SATUAN_TABLES_PER_SHEET) {
-        sheets.push(groups.slice(i, i + SATUAN_TABLES_PER_SHEET));
+      for (let i = 0; i < groups.length; i += REF_TABLES_PER_SHEET) {
+        sheets.push(groups.slice(i, i + REF_TABLES_PER_SHEET));
       }
 
-      sheets.forEach((tables, index) => {
+      const tables = typeof JAPANESE_TABLES !== 'undefined' ? JAPANESE_TABLES : {};
+      const meta = key === 'tabel_satuan'
+        ? { title: 'Kata Bantu Bilangan (助数詞)', subtitle: '1 – 10 + 何' }
+        : (tables[key.replace('tabel_', '')] || { title: 'Tabel', subtitle: '' });
+
+      sheets.forEach((grouped, index) => {
         const sheet = document.createElement('section');
         sheet.className = 'a4-sheet ref-sheet';
         sheet.innerHTML = `
           <header class="sheet-header">
-            <h1 class="sheet-title">Kata Bantu Bilangan (助数詞)</h1>
-            <div class="sheet-sub">1 – 10 + 何</div>
+            <h1 class="sheet-title">${kanjiEsc(meta.title)}</h1>
+            <div class="sheet-sub">${kanjiEsc(meta.subtitle || '')}</div>
           </header>
-          <div class="ref-wrap">${tables.map(satuanTableHtml).join('')}</div>
+          <div class="ref-wrap">${grouped.map(matrixTableHtml).join('')}</div>
           <footer class="sheet-footer">
             <span>Tabel Hafalan · jpl1.my.id/print</span>
             <span>Hal. ${index + 1} / ${sheets.length}</span>
@@ -1668,7 +1710,7 @@
         container.appendChild(sheet);
       });
 
-      return { cards: rows.length * 11, sheets: sheets.length };
+      return { cards: columns.length * (REF_MAX_ROWS + 1), sheets: sheets.length };
     }
 
     function renderPrintPages() {
