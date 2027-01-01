@@ -1694,6 +1694,23 @@
       return { cards: totalItems, sheets: pages.length };
     }
 
+    function kanjiCutMarksHtml(rows, cols) {
+      const h = rows * 35;
+      const w = cols * 120;
+      const marks = [];
+      for (let c = 0; c <= cols; c++) {
+        const x = c * 120;
+        marks.push(`<span class="kanji-cut kanji-cut--v" style="left:${x}mm;top:-4mm"></span>`);
+        marks.push(`<span class="kanji-cut kanji-cut--v" style="left:${x}mm;top:${h}mm"></span>`);
+      }
+      for (let r = 0; r <= rows; r++) {
+        const y = r * 35;
+        marks.push(`<span class="kanji-cut kanji-cut--h" style="left:-4mm;top:${y}mm"></span>`);
+        marks.push(`<span class="kanji-cut kanji-cut--h" style="left:${w}mm;top:${y}mm"></span>`);
+      }
+      return marks.join('');
+    }
+
     function renderKanjiFlashcardPages(container, key) {
       const om = document.getElementById('orientationMode');
       if (om && om.value !== 'landscape') om.value = 'landscape';
@@ -1707,12 +1724,17 @@
 
       const sheets = Math.ceil(cards.length / KANJI_PER_SHEET);
       for (let p = 0; p < sheets; p++) {
+        const pageCards = cards.slice(p * KANJI_PER_SHEET, (p + 1) * KANJI_PER_SHEET);
+        const cols = Math.min(2, pageCards.length);
+        const rows = Math.ceil(pageCards.length / 2);
+        const boardStyle = cols < 2
+          ? ` style="width:${cols * 120}mm;grid-template-columns:repeat(${cols},120mm)"`
+          : '';
         const sheet = document.createElement('section');
         sheet.className = 'a4-sheet kanji-sheet';
-        sheet.innerHTML = `<div class="kanji-board">${cards
-          .slice(p * KANJI_PER_SHEET, (p + 1) * KANJI_PER_SHEET)
+        sheet.innerHTML = `<div class="kanji-wrap"><div class="kanji-board"${boardStyle}>${pageCards
           .map(kanjiPairHtml)
-          .join('')}</div>`;
+          .join('')}</div>${kanjiCutMarksHtml(rows, cols)}</div>`;
         container.appendChild(sheet);
       }
       return { cards: cards.length, sheets };
