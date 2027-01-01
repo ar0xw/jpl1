@@ -664,7 +664,6 @@
     }
 
     applyPreferences();
-    updateKanaModeUI();
     renderSidebar();
 
     const hashMatch = window.location.hash.match(/bab-(\d+)/);
@@ -672,7 +671,6 @@
     renderChapter(chapterById(initial) ? initial : 1, { scroll: false });
 
     bindEvents();
-    updateConverter();
     maybeShowGuide();
   }
 
