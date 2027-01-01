@@ -551,6 +551,86 @@
       overflow-wrap: anywhere;
     }
 
+    /* =========================================================================
+       TABEL HAFALAN (BILANGAN, WAKTU, HARI/BULAN/TAHUN, KATA BANTU BILANGAN)
+       ========================================================================= */
+    .tabel-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+    }
+
+    .tabel-block-title {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 1.6mm;
+      padding-bottom: 1mm;
+      border-bottom: 1.5px solid #0f172a;
+    }
+
+    .tabel-block-title strong {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+
+    .tabel-block-title small {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .tabel-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(26mm, 1fr));
+      gap: 1.6mm;
+    }
+
+    .tchip {
+      border: 0.35mm solid #cbd5e1;
+      border-radius: 1.5mm;
+      padding: 1.4mm 1.6mm;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .tchip .tchip-jp {
+      display: block;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12pt;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #18181b;
+      white-space: nowrap;
+    }
+
+    .tchip .tchip-kana {
+      display: block;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 7.5pt;
+      font-weight: 500;
+      line-height: 1.25;
+      color: #52525b;
+    }
+
+    .tchip.is-irregular {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .tabel-legend {
+      margin-top: 3mm;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
     /* FOOTER LEMBAR CETAK */
     .sheet-footer {
       display: flex;
@@ -750,6 +830,11 @@
         max-height: 190mm !important;
       }
 
+      .kanji-sheet,
+      .tabel-sheet {
+        padding: 0 !important;
+      }
+
       .a4-sheet:last-child {
         page-break-after: auto !important;
         break-after: auto !important;
@@ -816,6 +901,12 @@
         </optgroup>
         <optgroup label="Ringkasan Belajar">
           <option value="ringkasan">Poin Penting Bab 1–12 (12 Kartu • 2 Lembar)</option>
+        </optgroup>
+        <optgroup label="Tabel Hafalan (Referensi)">
+          <option value="tabel_bilangan">Bilangan &amp; Angka (0 – 1億, ～番)</option>
+          <option value="tabel_waktu">Jangka Waktu (秒・分・時間・日・週間・か月・年・歳)</option>
+          <option value="tabel_hari">Hari, Tanggal, Bulan &amp; Tahun</option>
+          <option value="tabel_satuan">Kata Bantu Bilangan (助数詞)</option>
         </optgroup>
         <optgroup label="Flashcard Kanji Lipat (6 × 3,5 cm)">
           <option value="kanji_bab">Kanji Bab 1–25 (131 Kanji • 14 Lembar A4)</option>
@@ -925,6 +1016,8 @@
   <script src="data/imjapan.js"></script>
   <script src="data/kanji-bab.js"></script>
   <script src="data/kanji-jft.js"></script>
+  <script src="data/japanese-counters.js"></script>
+  <script src="data/japanese-tables.js"></script>
   <script>
     if (typeof IMJAPAN_VOCAB !== 'undefined') {
       IMJAPAN_VOCAB.forEach((v) => {
@@ -1184,7 +1277,8 @@
     function toggleOrientation() {
       const filter = document.getElementById('categoryFilter')?.value || '';
       const isKanji = filter.indexOf('kanji_') === 0;
-      const isLandscape = isKanji || document.getElementById('orientationMode')?.value === 'landscape';
+      const isTabel = filter.indexOf('tabel_') === 0;
+      const isLandscape = isKanji || (!isTabel && document.getElementById('orientationMode')?.value === 'landscape');
       document.body.classList.toggle('is-landscape', isLandscape);
       document.getElementById('dynamicPageStyle').textContent = isLandscape
         ? '@page { size: A4 landscape; margin: 8mm 10mm; }'
