@@ -153,9 +153,9 @@ body.app ::selection {
   height: 18px;
 }
 
-.app-theme__sun { display: none; }
-html.dark .app-theme__sun { display: block; }
-html.dark .app-theme__moon { display: none; }
+.app-theme__day { display: none; color: #F59E0B; }
+html.dark .app-theme__day { display: block; }
+html.dark .app-theme__night { display: none; }
 
 /* Hero: plain document heading block on white. */
 .app-hero {
