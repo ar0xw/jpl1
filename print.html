@@ -769,10 +769,10 @@
     .book-table th,
     .book-table td {
       border: 0.3mm solid #cbd5e1;
-      padding: 0.8mm 1.2mm;
+      padding: 1.1mm 1.2mm;
       text-align: center;
       vertical-align: middle;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .book-table thead th {
@@ -787,10 +787,10 @@
 
     .book-table tbody td:first-child { font-weight: 700; }
 
-    .book-table.compact { font-size: 6.8pt; }
+    .book-table.compact { font-size: 7pt; }
 
     .book-table.compact th,
-    .book-table.compact td { padding: 0.5mm 0.8mm; }
+    .book-table.compact td { padding: 0.7mm 0.8mm; }
 
     /* FOOTER LEMBAR CETAK */
     .sheet-footer {
@@ -1854,22 +1854,24 @@
           if (token !== RENDER_SEQ) return;
 
           const items = lampiranItems(chapter);
-          const pages = [];
-          let current = [];
-          let used = 0;
-          items.forEach(item => {
-            const height = item.type === 'table'
-              ? 5 + item.rows.length * (item.rows[0].length > 6 ? 3.9 : 4.6)
-              : (item.type === 'section' ? 7 : 5);
-            if (current.length && used + height > LAMPIRAN_BUDGET_MM) {
-              pages.push(current);
-              current = [];
-              used = 0;
+          const heights = items.map(item => (item.type === 'table'
+            ? 5 + item.rows.length * (item.rows[0].length > 6 ? 4.8 : 5.4)
+            : (item.type === 'section' ? 7 : 5)));
+          const totalHeight = heights.reduce((sum, value) => sum + value, 0);
+          const pageCount = Math.max(1, Math.min(items.length, Math.ceil(totalHeight / LAMPIRAN_BUDGET_MM)));
+          const ranges = splitSections(heights, pageCount);
+
+          // Jangan biarkan judul section menggantung di dasar halaman.
+          for (let i = 0; i < ranges.length - 1; i++) {
+            let end = ranges[i].end;
+            while (end > ranges[i].start && items[end - 1].type === 'section') end -= 1;
+            if (end !== ranges[i].end) {
+              ranges[i].end = end;
+              ranges[i + 1].start = end;
             }
-            current.push(item);
-            used += height;
-          });
-          if (current.length) pages.push(current);
+          }
+
+          const pages = ranges.map(range => items.slice(range.start, range.end));
 
           const pageRange = Array.isArray(chapter.pages) && chapter.pages.length
             ? `hal. ${chapter.pages[0]}–${chapter.pages[chapter.pages.length - 1]}`
