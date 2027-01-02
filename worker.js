@@ -614,6 +614,22 @@ async function handleApi(request, env, url, origin) {
     return json({ logs, updated_at: (row && row.updated_at) || 0 }, 200, origin);
   }
 
+  // Tambah satu sesi (dipakai pencatatan otomatis): id sama tidak dobel
+  if (method === 'POST' && path === '/api/study-logs') {
+    const session = await requireUser(env, request);
+    const body = await readJson(request);
+    const incoming = normalizeStudyLogs([body.log]);
+    if (!incoming || !incoming.length) throw new HttpError(400, 'Data sesi tidak valid.');
+    const row = await loadUser(env, session.sub);
+    if (!row) throw new HttpError(401, 'Akun tidak ditemukan, silakan login ulang.');
+    const logs = normalizeStudyLogs(row.data.studyLogs) || [];
+    const entry = incoming[0];
+    if (!logs.some((item) => item.id === entry.id)) logs.push(entry);
+    row.data.studyLogs = logs.slice(-400);
+    await saveUser(env, row);
+    return json({ ok: true, logs: row.data.studyLogs }, 200, origin);
+  }
+
   if (method === 'POST' && (path === '/api/progress' || path === '/api/sync')) {
     const session = await requireUser(env, request);
     const body = await readJson(request);
